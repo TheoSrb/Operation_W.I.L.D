@@ -220,6 +220,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
     private int webOutcome = OUTCOME_MISS;
     private int webItemEntityId = -1;
     private BlockPos webAnchorBlock = null;
+    private Vec3 webAnchorPlatformPoint = null;
     private Direction webAnchorFace = null;
     private int anchorTicks = 0;
     private int shotWindup = -1;
@@ -1112,6 +1113,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
 
         webItemEntityId = -1;
         webAnchorBlock = null;
+        webAnchorPlatformPoint = null;
 
         if (itemHit != null) {
             webOutcome = OUTCOME_ITEM;
@@ -1123,6 +1125,8 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
         } else if (blockHit.getType() == HitResult.Type.BLOCK) {
             webOutcome = OUTCOME_BLOCK;
             webAnchorBlock = blockHit.getBlockPos();
+            webAnchorPlatformPoint = net.tiew.operationWild.entity.platform.OWPlatformSpace.isVoidY(webAnchorBlock.getY())
+                    ? net.tiew.operationWild.entity.platform.OWPlatformSpace.worldToVoid(this.level(), webAnchorBlock, blockHit.getLocation()) : null;
             webAnchorFace = blockHit.getDirection();
             launchWeb(blockHit.getLocation(), -1);
         } else {
@@ -1171,6 +1175,10 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
     }
 
     private void handleWeb() {
+        if (webAnchorPlatformPoint != null) {
+            Vec3 platformAnchor = net.tiew.operationWild.entity.platform.OWPlatformSpace.toWorld(this.level(), webAnchorPlatformPoint);
+            if (platformAnchor != null) this.entityData.set(WEB_END, platformAnchor.toVector3f());
+        }
         switch (getWebState()) {
             case WEB_EXTENDING -> extendWeb();
             case WEB_ATTACHED -> holdAnchor();
@@ -1321,6 +1329,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
                 OWAttacksConstants.Tarantula.WEB_RETRACT_MAX_TICKS));
         this.entityData.set(WEB_STATE, WEB_RETRACTING);
         webAnchorBlock = null;
+        webAnchorPlatformPoint = null;
     }
 
     private void retractWeb() {
@@ -1348,6 +1357,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
         this.entityData.set(WEB_STATE, WEB_IDLE);
         this.entityData.set(WEB_COOLDOWN, OWAttacksConstants.Tarantula.WEB_COOLDOWN_TICKS);
         webAnchorBlock = null;
+        webAnchorPlatformPoint = null;
         webAnchorFace = null;
         webItemEntityId = -1;
         webOutcome = OUTCOME_MISS;

@@ -468,6 +468,30 @@ public class OWAttacksInformation {
 
         ));
 
+        PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.class, new EntityProfile(
+
+                new AttackSlot(196, 200, "LMB",
+                        title("ow.attacks.whale.combo.title"),
+                        e -> desc("ow.attacks.whale.combo.desc",
+                                val("1.5"), val(e.getDamageToClient() / 3))
+                ),
+
+                new AttackSlot(216, 200, "RMB",
+                        title("ow.attacks.whale.secondary.title"),
+                        e -> desc("ow.attacks.whale.secondary.desc")
+                ),
+
+                new AttackSlot(236, 200, "X",
+                        title("ow.attacks.whale.ultimate.title"),
+                        e -> desc("ow.attacks.whale.ultimate.desc")
+                ),
+
+                new AttackSlot(-1, -1, "",
+                        title("ow.attacks.whale.deck.title"),
+                        e -> desc("ow.attacks.whale.deck.desc"))
+
+        ));
+
         PROFILES.put(ColossalSquidEntity.class, new EntityProfile(
 
                 new AttackSlot(176, 0, "LMB",

@@ -49,6 +49,7 @@ public final class OWPlatform {
     private boolean active = true;
     private boolean dirty;
     private int age;
+    private long lastTickTime = Long.MIN_VALUE;
     private double poseDrop;
     private double poseDropO;
     private OWPlatformTransform previous;
@@ -142,7 +143,12 @@ public final class OWPlatform {
         poseDrop += Math.max(-step, Math.min(step, target - poseDrop));
     }
 
+    public long lastTickTime() {
+        return lastTickTime;
+    }
+
     public void tick() {
+        lastTickTime = OWPlatformClock.now(carrier.level());
         tickPose();
         OWPlatformTransform next = OWPlatformTransform.of(carrier, profile, scale(), poseDrop);
         previous = current == null ? next : current;
@@ -303,6 +309,7 @@ public final class OWPlatform {
 
     public void applyWorldWrite(Level world, BlockPos grid, BlockState state) {
         if (!contains(grid)) return;
+        if (!state.isAir() && profile.isReserved(grid.getX(), grid.getY(), grid.getZ())) return;
         BlockState old = get(grid);
         if (old == state) return;
         if (!old.isAir() && !old.is(state.getBlock())) {
@@ -447,10 +454,15 @@ public final class OWPlatform {
 
     @Nullable
     public BlockHitResult raycastGrid(Vec3 from, Vec3 to) {
+        return raycastGrid(from, to, false);
+    }
+
+    @Nullable
+    public BlockHitResult raycastGrid(Vec3 from, Vec3 to, boolean collision) {
         BlockHitResult[] best = new BlockHitResult[1];
         double[] bestDistance = {Double.MAX_VALUE};
         forEachBlock((pos, state) -> {
-            VoxelShape shape = state.getShape(level, pos);
+            VoxelShape shape = collision ? state.getCollisionShape(level, pos) : state.getShape(level, pos);
             if (shape.isEmpty()) return;
             BlockHitResult hit = shape.clip(from, to, pos.immutable());
             if (hit == null) return;

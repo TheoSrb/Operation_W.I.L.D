@@ -20,12 +20,12 @@ public abstract class PlatformPlayerMovementMixin {
 
     @ModifyConstant(method = "handleMovePlayer", constant = @Constant(doubleValue = 0.0625))
     private double ow$relaxPlatformMovedWrongly(double original) {
-        if (this.player != null && OWPlatformPhysics.hasRecentContact(this.player)) return Double.MAX_VALUE;
+        if (this.player != null && (OWPlatformPhysics.hasRecentContact(this.player) || OWPlatformPhysics.isNearPlatform(this.player))) return Double.MAX_VALUE;
         return original;
     }
 
     @Inject(method = "noBlocksAround", at = @At("HEAD"), cancellable = true)
     private void ow$platformCountsAsGround(Entity entity, CallbackInfoReturnable<Boolean> cir) {
-        if (OWPlatformPhysics.hasRecentContact(entity)) cir.setReturnValue(false);
+        if (OWPlatformPhysics.hasRecentContact(entity) || OWPlatformPhysics.isNearPlatform(entity)) cir.setReturnValue(false);
     }
 }

@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_whale": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:whale"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.ocean_giant.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "ow:whale_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.ocean_giant.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_whale"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

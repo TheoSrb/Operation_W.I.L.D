@@ -22,6 +22,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.SoundType;
@@ -43,6 +45,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.platform.OWPlatform;
 import net.tiew.operationWild.entity.platform.OWPlatformRegistry;
+import net.tiew.operationWild.entity.platform.OWPlatformBuilding;
 import net.tiew.operationWild.entity.platform.OWPlatformTransform;
 import net.tiew.operationWild.networking.packets.to_server.PlatformActionPacket;
 
@@ -73,6 +76,8 @@ public final class OWPlatformClient {
 
     @Nullable
     private static Target target;
+    @Nullable
+    private static EntityHitResult carrierHit;
     @Nullable
     private static OWPlatform breakingPlatform;
     @Nullable
@@ -129,6 +134,11 @@ public final class OWPlatformClient {
         };
     }
 
+    private static boolean isCarrierEntity(net.minecraft.world.entity.Entity entity, net.minecraft.world.entity.Entity carrier) {
+        if (entity == carrier) return true;
+        return entity instanceof net.neoforged.neoforge.entity.PartEntity<?> part && part.getParent() == carrier;
+    }
+
     public static boolean hasTarget() {
         return target != null;
     }
@@ -157,6 +167,7 @@ public final class OWPlatformClient {
 
     public static void afterPick(float partialTick) {
         target = null;
+        carrierHit = null;
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         if (player == null || mc.level == null || player.isSpectator()) return;
@@ -180,16 +191,26 @@ public final class OWPlatformClient {
                 found = new Target(platform, hit.getBlockPos(), hit.getDirection(), hit.getLocation(), world);
             }
         }
-        if (found == null) return;
+        if (found == null) {
+            HitResult vanilla = mc.hitResult;
+            if (vanilla instanceof BlockHitResult blockHit && vanilla.getType() != HitResult.Type.MISS
+                    && OWPlatformSpace.isVoidY(blockHit.getBlockPos().getY())) {
+                mc.hitResult = BlockHitResult.miss(vanilla.getLocation(), blockHit.getDirection(), BlockPos.containing(vanilla.getLocation()));
+            }
+            return;
+        }
 
         HitResult vanilla = mc.hitResult;
-        double vanillaDistance = vanilla == null || vanilla.getType() == HitResult.Type.MISS
+        boolean vanillaVoid = vanilla instanceof BlockHitResult blockHit && vanilla.getType() != HitResult.Type.MISS
+                && OWPlatformSpace.isVoidY(blockHit.getBlockPos().getY());
+        double vanillaDistance = vanilla == null || vanilla.getType() == HitResult.Type.MISS || vanillaVoid
                 ? Double.MAX_VALUE : vanilla.getLocation().distanceToSqr(eye);
-        boolean vanillaIsCarrier = vanilla instanceof EntityHitResult entityHit && entityHit.getEntity() == found.platform().carrier();
+        boolean vanillaIsCarrier = vanilla instanceof EntityHitResult entityHit && isCarrierEntity(entityHit.getEntity(), found.platform().carrier());
         boolean preferPlatform = vanillaIsCarrier && (holdsBlock(player) || found.platform().contains(found.cell()));
         if (best >= vanillaDistance && !preferPlatform) return;
 
         target = found;
+        if (vanillaIsCarrier) carrierHit = (EntityHitResult) vanilla;
         mc.hitResult = BlockHitResult.miss(found.worldHit(), found.face(), BlockPos.containing(found.worldHit()));
         mc.crosshairPickEntity = null;
     }
@@ -221,7 +242,8 @@ public final class OWPlatformClient {
             if (!capturesAttack()) return;
             event.setCanceled(true);
             event.setSwingHand(true);
-            if (breakingPlatform == null && breakCooldown <= 0 && hit.platform().contains(hit.cell())) startBreaking(hit, player);
+            if (breakingPlatform == null && breakCooldown <= 0 && hit.platform().contains(hit.cell())
+                    && OWPlatformBuilding.canAttack(player, Minecraft.getInstance().level, hit.platform(), hit.cell())) startBreaking(hit, player);
             return;
         }
         if (event.isPickBlock()) {
@@ -233,13 +255,45 @@ public final class OWPlatformClient {
 
         boolean mainBlock = player.getMainHandItem().getItem() instanceof BlockItem;
         boolean offBlock = !mainBlock && player.getOffhandItem().getItem() instanceof BlockItem;
-        boolean onBlock = !hit.platform().get(hit.cell()).isAir();
-        if (!mainBlock && !offBlock && !onBlock) return;
+        BlockState clicked = hit.platform().get(hit.cell());
+        boolean onBlock = !clicked.isAir();
+        boolean emptyHand = player.getMainHandItem().isEmpty();
+
+        if (!mainBlock && !offBlock && carrierHit != null && (!onBlock || (emptyHand && !isInteractable(hit, clicked)))) {
+            event.setCanceled(true);
+            event.setSwingHand(false);
+            if (event.getHand() == InteractionHand.MAIN_HAND) interactWithCarrier(player, carrierHit);
+            return;
+        }
+        if (!mainBlock && !offBlock && !onBlock) {
+            if (!emptyHand && event.getHand() == InteractionHand.MAIN_HAND) send(hit, PlatformActionPacket.USE, false);
+            return;
+        }
 
         event.setCanceled(true);
         event.setSwingHand(false);
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
         send(hit, mainBlock || offBlock ? PlatformActionPacket.PLACE : PlatformActionPacket.USE, offBlock);
+    }
+
+    private static boolean isInteractable(Target hit, BlockState state) {
+        if (state.hasBlockEntity() || state.hasProperty(BlockStateProperties.OPEN) || state.hasProperty(BlockStateProperties.POWERED)) return true;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return false;
+        return state.getMenuProvider(mc.level, OWPlatformSpace.toVoid(hit.platform(), hit.cell())) != null;
+    }
+
+    private static void interactWithCarrier(Player player, EntityHitResult entityHit) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.gameMode == null) return;
+        for (InteractionHand hand : InteractionHand.values()) {
+            InteractionResult result = mc.gameMode.interactAt(player, entityHit.getEntity(), entityHit, hand);
+            if (!result.consumesAction()) result = mc.gameMode.interact(player, entityHit.getEntity(), hand);
+            if (result.consumesAction()) {
+                if (result.shouldSwing()) player.swing(hand);
+                return;
+            }
+        }
     }
 
     private static void startBreaking(Target hit, Player player) {
@@ -268,6 +322,41 @@ public final class OWPlatformClient {
                     breakingCell.getX(), breakingCell.getY(), breakingCell.getZ(), 0, 0f, 0f, 0f, false));
         }
         resetBreaking();
+    }
+
+    @Nullable
+    private static OWPlatform frameYawPlatform;
+    private static float frameYaw;
+
+    @SubscribeEvent
+    public static void onRenderFrame(net.neoforged.neoforge.client.event.RenderFrameEvent.Pre event) {
+        Minecraft mc = Minecraft.getInstance();
+        Player player = mc.player;
+        if (player == null || mc.level == null || mc.isPaused()) {
+            frameYawPlatform = null;
+            return;
+        }
+        net.tiew.operationWild.entity.platform.OWPlatformPhysics.StandInfo stand =
+                net.tiew.operationWild.entity.platform.OWPlatformPhysics.localStand(player);
+        if (stand == null) {
+            frameYawPlatform = null;
+            return;
+        }
+        float yaw = stand.platform().interpolated(event.getPartialTick().getGameTimeDeltaPartialTick(true)).yaw;
+        if (frameYawPlatform != stand.platform()) {
+            frameYawPlatform = stand.platform();
+            frameYaw = yaw;
+            return;
+        }
+        float delta = Mth.wrapDegrees(yaw - frameYaw);
+        frameYaw = yaw;
+        if (delta == 0f) return;
+        player.setYRot(player.getYRot() + delta);
+        player.yRotO += delta;
+        player.yBodyRot += delta;
+        player.yBodyRotO += delta;
+        player.setYHeadRot(player.getYHeadRot() + delta);
+        player.yHeadRotO += delta;
     }
 
     @SubscribeEvent
@@ -315,6 +404,10 @@ public final class OWPlatformClient {
         if (breakCooldown > 0) breakCooldown--;
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
+        if (mc.level != null && !mc.isPaused()) {
+            net.tiew.operationWild.entity.platform.OWPlatformOccupants.applyClient(mc.level);
+            if (player != null) net.tiew.operationWild.entity.platform.OWPlatformOccupants.sendLocalStand(player);
+        }
         if (player == null || mc.level == null) {
             target = null;
             resetBreaking();
@@ -324,7 +417,8 @@ public final class OWPlatformClient {
         boolean attacking = mc.options.keyAttack.isDown() && mc.screen == null;
 
         if (breakingPlatform == null) {
-            if (attacking && hit != null && capturesAttack() && breakCooldown <= 0 && !player.isUsingItem() && hit.platform().contains(hit.cell())) {
+            if (attacking && hit != null && capturesAttack() && breakCooldown <= 0 && !player.isUsingItem() && hit.platform().contains(hit.cell())
+                    && OWPlatformBuilding.canAttack(player, mc.level, hit.platform(), hit.cell())) {
                 startBreaking(hit, player);
             }
             return;

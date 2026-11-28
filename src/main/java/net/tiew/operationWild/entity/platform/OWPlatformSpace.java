@@ -94,6 +94,48 @@ public final class OWPlatformSpace {
         return platform.current().toWorld(x - origin.getX(), y - origin.getY(), z - origin.getZ());
     }
 
+    @Nullable
+    public static Vec3 toWorld(Level level, Vec3 voidPoint) {
+        return toWorld(level, voidPoint.x, voidPoint.y, voidPoint.z);
+    }
+
+    @Nullable
+    public static Vec3 worldToVoid(Level level, BlockPos voidCell, Vec3 world) {
+        OWPlatform platform = resolve(level, voidCell);
+        if (platform == null) return null;
+        return toVoid(platform, platform.current().toGrid(world));
+    }
+
+    public static net.minecraft.world.phys.BlockHitResult clip(net.minecraft.world.level.BlockGetter getter,
+                                                                net.minecraft.world.level.ClipContext context,
+                                                                net.minecraft.world.phys.BlockHitResult original) {
+        if (!(getter instanceof Level level) || OWPlatformRegistry.isEmpty(level)) return original;
+        Vec3 from = context.getFrom();
+        Vec3 to = context.getTo();
+        net.tiew.operationWild.mixin.ClipContextAccessor accessor = (net.tiew.operationWild.mixin.ClipContextAccessor) context;
+        Entity viewer = accessor.ow$collisionContext() instanceof net.minecraft.world.phys.shapes.EntityCollisionContext entityContext
+                ? entityContext.getEntity() : null;
+        boolean collision = accessor.ow$block() == net.minecraft.world.level.ClipContext.Block.COLLIDER;
+        double best = original.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? Double.MAX_VALUE : from.distanceToSqr(original.getLocation());
+        net.minecraft.world.phys.BlockHitResult result = original;
+        for (OWPlatform platform : OWPlatformRegistry.near(level, new AABB(from, to).inflate(0.5))) {
+            if (!platform.isCollidable()) continue;
+            if (viewer != null && (viewer == platform.carrier() || viewer.getRootVehicle() == platform.carrier().getRootVehicle())) continue;
+            OWPlatformTransform transform = platform.current();
+            net.minecraft.world.phys.BlockHitResult hit = platform.raycastGrid(transform.toGrid(from), transform.toGrid(to), collision);
+            if (hit == null) continue;
+            Vec3 world = transform.toWorld(hit.getLocation());
+            double distance = from.distanceToSqr(world);
+            if (distance >= best) continue;
+            best = distance;
+            net.minecraft.core.Direction face = hit.getDirection();
+            Vec3 normal = transform.vectorToWorld(new Vec3(face.getStepX(), face.getStepY(), face.getStepZ()));
+            result = new net.minecraft.world.phys.BlockHitResult(world,
+                    net.minecraft.core.Direction.getNearest(normal.x, normal.y, normal.z), toVoid(platform, hit.getBlockPos()), false);
+        }
+        return result;
+    }
+
     public static AABB remapBox(Level level, AABB box) {
         if (!isVoidY(box.minY) && !isVoidY(box.maxY)) return box;
         Vec3 center = box.getCenter();

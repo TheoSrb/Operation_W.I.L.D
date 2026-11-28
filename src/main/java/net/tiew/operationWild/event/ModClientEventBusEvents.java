@@ -70,6 +70,7 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(LionModel.LAYER_LOCATION, LionModel::createBodyLayer);
         event.registerLayerDefinition(PeacockModel.LAYER_LOCATION, PeacockModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.GiraffeModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.GiraffeModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.WhaleModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.WhaleModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.CondorModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.CondorModel::createBodyLayer);
         event.registerLayerDefinition(ColossalSquidModel.LAYER_LOCATION, ColossalSquidModel::createBodyLayer);
         event.registerLayerDefinition(SeaBugModel.LAYER_LOCATION, SeaBugModel::createBodyLayer);

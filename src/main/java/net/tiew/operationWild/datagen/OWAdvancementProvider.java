@@ -115,6 +115,9 @@ public class OWAdvancementProvider extends AdvancementProvider {
             AdvancementHolder colossalSquidTamingAdvancement =
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.COLOSSAL_SQUID_SPAWN_EGG.get(), OWEntityRegistry.COLOSSAL_SQUID.get(), "abyssal_terror", AdvancementType.CHALLENGE);
 
+            AdvancementHolder whaleTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.WHALE_SPAWN_EGG.get(), OWEntityRegistry.WHALE.get(), "ocean_giant", AdvancementType.CHALLENGE);
+
 
         }
     }

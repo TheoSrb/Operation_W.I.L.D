@@ -1278,4 +1278,16 @@ public class OWAttacksConstants {
         public static final double HERD_FLEE_RADIUS = 20.0;
         public static final int HERD_FLEE_TICKS = 160;
     }
+
+    public static class Whale {
+        public static final int COMBO_TIME_MAX = 30;
+        public static final int COMBO_HIT_TICK_1 = 24;
+        public static final int COMBO_HIT_TICK_2 = 22;
+        public static final int COMBO_HIT_TICK_3 = 20;
+        public static final double COMBO_WIDTH = 5.0;
+        public static final double COMBO_HEIGHT = 4.0;
+        public static final double COMBO_REACH = 3.5;
+        public static final float COMBO_KNOCKBACK = 1.6f;
+        public static final float COMBO_FINISHER_KNOCKBACK = 2.6f;
+    }
 }

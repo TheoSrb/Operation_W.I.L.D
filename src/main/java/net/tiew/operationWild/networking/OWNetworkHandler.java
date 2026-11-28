@@ -62,6 +62,7 @@ public class OWNetworkHandler {
         registrar.playToServer(OWPisteAdvancePacket.TYPE, OWPisteAdvancePacket.STREAM_CODEC, OWPisteAdvancePacket::handle);
         registrar.playToServer(ToggleWaypointPacket.TYPE, ToggleWaypointPacket.STREAM_CODEC, ToggleWaypointPacket::handle);
         registrar.playToServer(PlatformActionPacket.TYPE, PlatformActionPacket.STREAM_CODEC, PlatformActionPacket::handle);
+        registrar.playToServer(PlatformStandPacket.TYPE, PlatformStandPacket.STREAM_CODEC, PlatformStandPacket::handle);
 
         // Tribu player-centric (refonte)
         registrar.playToServer(OpenTribeMenuPacket.TYPE, OpenTribeMenuPacket.STREAM_CODEC, OpenTribeMenuPacket::handle);
@@ -120,6 +121,7 @@ public class OWNetworkHandler {
         registrar.playToClient(OWIndicationPacket.TYPE, OWIndicationPacket.STREAM_CODEC, OWIndicationPacket::handle);
         registrar.playToClient(SyncWaypointsPacket.TYPE, SyncWaypointsPacket.STREAM_CODEC, SyncWaypointsPacket::handle);
         registrar.playToClient(PlatformSyncPacket.TYPE, PlatformSyncPacket.STREAM_CODEC, PlatformSyncPacket::handle);
+        registrar.playToClient(PlatformOccupantsPacket.TYPE, PlatformOccupantsPacket.STREAM_CODEC, PlatformOccupantsPacket::handle);
 
         // Tribu player-centric (refonte)
         registrar.playToClient(SyncPlayerTribePacket.TYPE, SyncPlayerTribePacket.STREAM_CODEC, SyncPlayerTribePacket::handle);

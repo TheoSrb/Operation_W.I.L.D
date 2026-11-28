@@ -108,6 +108,7 @@ public class OWItems {
 
     public static final DeferredHolder<Item, Item> TIGER_SADDLE = ITEMS.register("tiger_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> GIRAFFE_PLATFORM = ITEMS.register("giraffe_platform", () -> new net.tiew.operationWild.item.custom.OWPlatformItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> WHALE_PLATFORM = ITEMS.register("whale_platform", () -> new net.tiew.operationWild.item.custom.OWPlatformItem(new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> BOA_SADDLE = ITEMS.register("boa_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> PEACOCK_SADDLE = ITEMS.register("peacock_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> TIGER_SHARK_SADDLE = ITEMS.register("tiger_shark_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
@@ -215,6 +216,8 @@ public class OWItems {
             () -> new DeferredSpawnEggItem(OWEntityRegistry.CONDOR, 0x38364c, 0xacafb7, new Item.Properties()));
     public static final DeferredHolder<Item, Item> GIRAFFE_SPAWN_EGG = ITEMS.register("giraffe_spawn_egg",
             () -> new DeferredSpawnEggItem(OWEntityRegistry.GIRAFFE, 0xe0af7b, 0x925942, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> WHALE_SPAWN_EGG = ITEMS.register("whale_spawn_egg",
+            () -> new DeferredSpawnEggItem(OWEntityRegistry.WHALE, 0x495160, 0xd6d3c8, new Item.Properties()));
 
 
     public static void register(IEventBus eventBus) { ITEMS.register(eventBus);}

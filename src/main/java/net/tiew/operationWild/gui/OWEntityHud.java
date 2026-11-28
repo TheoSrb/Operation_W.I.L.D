@@ -11,6 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.OWEntity;
+import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity;
 import net.tiew.operationWild.entity.animals.aquatic.CrocodileEntity;
 import net.tiew.operationWild.entity.animals.aquatic.HippopotamusEntity;
@@ -162,6 +163,7 @@ public class OWEntityHud {
             case "TarantulaEntity": return 21;
             case "CondorEntity": return 25;
             case "GiraffeEntity": return 18;
+            case "WhaleEntity": return 29;
             default: return 0;
         }
     }
@@ -214,39 +216,45 @@ public class OWEntityHud {
     }
 
     public static EntityIconData getEntityIconData(OWEntity entity) {
-        if (entity instanceof KodiakEntity) {
+        return getEntityIconData(entity.getType());
+    }
+
+    public static EntityIconData getEntityIconData(net.minecraft.world.entity.EntityType<?> type) {
+        if (type == OWEntityRegistry.KODIAK.get()) {
             return new EntityIconData(239, 102, 17, 16, -(17 / 2), -7);
-        } else if (entity instanceof TigerEntity) {
+        } else if (type == OWEntityRegistry.TIGER.get()) {
             return new EntityIconData(237, 21, 19, 17, -(19 / 2), -8);
-        } else if (entity instanceof CrocodileEntity) {
+        } else if (type == OWEntityRegistry.CROCODILE.get()) {
             return new EntityIconData(243, 155, 13, 14, -(13 / 2), -5);
-        } else if (entity instanceof OrcaEntity) {
+        } else if (type == OWEntityRegistry.ORCA.get()) {
             return new EntityIconData(241, 186, 15, 17, -(15 / 2), -8);
-        } else if (entity instanceof BoaEntity) {
+        } else if (type == OWEntityRegistry.BOA.get()) {
             return new EntityIconData(242, 38, 14, 11, -(14 / 2), -2);
-        } else if (entity instanceof KangarooEntity) {
+        } else if (type == OWEntityRegistry.KANGAROO.get()) {
             return new EntityIconData(239, 203, 17, 23, -(17 / 2), -14);
-        } else if (entity instanceof RedPandaEntity) {
+        } else if (type == OWEntityRegistry.RED_PANDA.get()) {
             return new EntityIconData(232, 226, 24, 19, -(24 / 2), -10);
-        } else if (entity instanceof GorillaEntity) {
+        } else if (type == OWEntityRegistry.GORILLA.get()) {
             return new EntityIconData(211, 229, 21, 27, -(21 / 2), -18);
-        } else if (entity instanceof PeacockEntity) {
+        } else if (type == OWEntityRegistry.PEACOCK.get()) {
             return new EntityIconData(247, 49, 9, 19, -(9 / 2), -11);
-        } else if (entity instanceof LionEntity) {
+        } else if (type == OWEntityRegistry.LION.get()) {
             return new EntityIconData(239, 169, 17, 17, -(17 / 2), -8);
-        } else if (entity instanceof HippopotamusEntity) {
+        } else if (type == OWEntityRegistry.HIPPOPOTAMUS.get()) {
             return new EntityIconData(188, 237, 23, 19, -(23 / 2), -10);
-        } else if (entity instanceof ElephantEntity) {
+        } else if (type == OWEntityRegistry.ELEPHANT.get()) {
             return new EntityIconData(225, 0, 31, 21, -(31 / 2), -12);
-        } else if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity) {
+        } else if (type == OWEntityRegistry.CHAMELEON.get()) {
             return new EntityIconData(189, 124, 18, 20, -(18 / 2), -11);
-        } else if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity) {
+        } else if (type == OWEntityRegistry.TARANTULA.get()) {
             return new EntityIconData(206, 203, 14, 13, -(14 / 2), -6);
-        } else if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity) {
+        } else if (type == OWEntityRegistry.GIRAFFE.get()) {
             return new EntityIconData(161, 124, 26, 20, -(26 / 2), -11);
-        } else if (entity instanceof net.tiew.operationWild.entity.animals.flying.CondorEntity) {
+        } else if (type == OWEntityRegistry.CONDOR.get()) {
             return new EntityIconData(213, 146, 14, 18, -(14 / 2), -10);
-        } else if (entity instanceof ColossalSquidEntity) {
+        } else if (type == OWEntityRegistry.WHALE.get()) {
+            return new EntityIconData(187, 170, 18, 19, -(18 / 2), -10);
+        } else if (type == OWEntityRegistry.COLOSSAL_SQUID.get()) {
             return new EntityIconData(166, 215, 22, 41, -(22 / 2), -32);
         }
         return null;

@@ -50,6 +50,7 @@ public class AnimalSoulItem extends Item {
             case "kodiak" -> 0x7D4A05;
             case "crocodile" -> 0x5E7242;
             case "orca" -> 0x3A4A5A;
+            case "whale" -> 0x495160;
             default -> 0xFFFFFF;
         };
     }

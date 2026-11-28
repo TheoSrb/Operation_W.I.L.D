@@ -13,7 +13,7 @@ import net.tiew.operationWild.entity.client.model.IOWPlatformModel;
 import net.tiew.operationWild.entity.platform.OWPlatform;
 import org.joml.Vector3f;
 
-public class OWPlatformLayer<T extends OWEntity, M extends EntityModel<T> & IOWPlatformModel> extends RenderLayer<T, M> {
+public class OWPlatformLayer<T extends OWEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
 
     public OWPlatformLayer(RenderLayerParent<T, M> renderer) {
         super(renderer);
@@ -24,9 +24,9 @@ public class OWPlatformLayer<T extends OWEntity, M extends EntityModel<T> & IOWP
                        float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks,
                        float netHeadYaw, float headPitch) {
         OWPlatform platform = entity.getPlatform();
-        if (platform == null) return;
+        if (platform == null || !(this.getParentModel() instanceof IOWPlatformModel platformModel)) return;
         poseStack.pushPose();
-        this.getParentModel().translateToPlatformDeck(poseStack);
+        platformModel.translateToPlatformDeck(poseStack);
         float scale = poseStack.last().pose().getScale(new Vector3f()).x;
         if (scale > 1.0E-4f) poseStack.scale(1f / scale, 1f / scale, 1f / scale);
         poseStack.mulPose(Axis.XP.rotationDegrees(180f));

@@ -1844,6 +1844,7 @@ public class ClientEvents {
         UUID ownerUUID;
         Vec3 lastPos = null;
         String name = "";
+        String entityTypeId = "";
         int fillColor = 0x1A8FFF, borderColor = 0xAADDFF, textColor = 0xFFFFFF;
         int entityColor = 0xFFFFFF;
         int iconSize = 7, maxDist = 2000;
@@ -1856,7 +1857,7 @@ public class ClientEvents {
 
     private record ComputedWaypoint(
             float screenX, float screenY, int dist, float popFactor, float visibility,
-            String name, int fillColor, int borderColor, int textColor,
+            String name, String entityTypeId, int fillColor, int borderColor, int textColor,
             int iconSize, float minOpacity, float fontScale) {
     }
 
@@ -1864,6 +1865,7 @@ public class ClientEvents {
             float screenX, float screenY, int dist, float popFactor, float visibility,
             List<Integer> fillColors,
             String entityTypeName,
+            String entityTypeId,
             int entityTypeColor,
             int borderColor, int textColor,
             int iconSize, float minOpacity, float fontScale,
@@ -1903,6 +1905,7 @@ public class ClientEvents {
             state.hasBeenSeen = true;
             state.lastPos = new Vec3(entry.x(), entry.y(), entry.z());
             state.name = net.tiew.operationWild.waypoint.OWClientWaypoints.displayName(entry);
+            state.entityTypeId = entry.entityTypeId();
             state.fillColor = entry.fillColor();
             state.entityColor = entry.entityColor();
             state.borderColor = entry.borderColor();
@@ -1942,6 +1945,7 @@ public class ClientEvents {
             state.hasBeenSeen = true;
             state.name = candidate.getCustomName() != null
                     ? candidate.getCustomName().getString() : w.getWaypointName();
+            state.entityTypeId = net.tiew.operationWild.gui.OWWaypointHeads.typeId(candidate.getType());
             state.fillColor = w.getWaypointFillColor();
             state.entityColor = candidate.getEntityColor();
             state.borderColor = w.getWaypointBorderColor();
@@ -2076,13 +2080,16 @@ public class ClientEvents {
 
             computedWaypoints.put(entry.getKey(), new ComputedWaypoint(
                     screenX, screenY, (int) dist, state.smoothedPop, state.visibility,
-                    state.name, state.fillColor, state.borderColor, state.textColor,
+                    state.name, state.entityTypeId, state.fillColor, state.borderColor, state.textColor,
                     state.iconSize, state.minOpacity, state.fontScale));
         }
 
         computedClusters.clear();
-        final double CLUSTER_WORLD_RADIUS = 12.0;
-        final int MIN_CLUSTER_SIZE = 3;
+        final double CLUSTER_START_DISTANCE = 32.0;
+        final double CLUSTER_MIN_RADIUS = 4.0;
+        final double CLUSTER_RADIUS_PER_BLOCK = 0.14;
+        final int MIN_CLUSTER_SIZE = 2;
+        Vec3 eye = player.position();
 
         List<UUID> allOwned = new ArrayList<>();
         for (Map.Entry<UUID, WaypointState> e : waypointStates.entrySet()) {
@@ -2101,24 +2108,31 @@ public class ClientEvents {
             if (alreadyClustered.contains(seedUUID)) continue;
 
             WaypointState seedState = waypointStates.get(seedUUID);
-            if (player.position().distanceTo(seedState.lastPos) <= 75) continue;
+            if (eye.distanceTo(seedState.lastPos) <= CLUSTER_START_DISTANCE) continue;
 
             List<UUID> group = new ArrayList<>();
             group.add(seedUUID);
 
-            for (int j = i + 1; j < allOwned.size(); j++) {
-                UUID candUUID = allOwned.get(j);
-                if (alreadyClustered.contains(candUUID)) continue;
-                WaypointState candState = waypointStates.get(candUUID);
-                if (player.position().distanceTo(candState.lastPos) <= 75) continue;
-                boolean closeToGroup = false;
-                for (UUID memberUUID : group) {
-                    if (waypointStates.get(memberUUID).lastPos.distanceTo(candState.lastPos) <= CLUSTER_WORLD_RADIUS) {
-                        closeToGroup = true;
-                        break;
+            boolean grew = true;
+            while (grew) {
+                grew = false;
+                for (int j = i + 1; j < allOwned.size(); j++) {
+                    UUID candUUID = allOwned.get(j);
+                    if (alreadyClustered.contains(candUUID) || group.contains(candUUID)) continue;
+                    Vec3 candPos = waypointStates.get(candUUID).lastPos;
+                    double candDist = eye.distanceTo(candPos);
+                    if (candDist <= CLUSTER_START_DISTANCE) continue;
+                    for (UUID memberUUID : group) {
+                        Vec3 memberPos = waypointStates.get(memberUUID).lastPos;
+                        double radius = Math.max(CLUSTER_MIN_RADIUS,
+                                CLUSTER_RADIUS_PER_BLOCK * (candDist + eye.distanceTo(memberPos)) * 0.5);
+                        if (memberPos.distanceTo(candPos) <= radius) {
+                            group.add(candUUID);
+                            grew = true;
+                            break;
+                        }
                     }
                 }
-                if (closeToGroup) group.add(candUUID);
             }
 
             if (group.size() < MIN_CLUSTER_SIZE) continue;
@@ -2209,11 +2223,21 @@ public class ClientEvents {
 
             List<Integer> colors = new ArrayList<>();
             Map<String, long[]> nameData = new LinkedHashMap<>();
+            Map<String, Integer> typeCounts = new LinkedHashMap<>();
             for (UUID u : group) {
                 WaypointState st = waypointStates.get(u);
                 if (colors.size() < 5) colors.add(st.fillColor);
                 if (!st.name.isEmpty()) {
                     nameData.computeIfAbsent(st.name, k2 -> new long[]{0, st.entityColor})[0]++;
+                }
+                if (!st.entityTypeId.isEmpty()) typeCounts.merge(st.entityTypeId, 1, Integer::sum);
+            }
+            String mostCommonType = "";
+            int bestTypeCount = 0;
+            for (Map.Entry<String, Integer> e : typeCounts.entrySet()) {
+                if (e.getValue() > bestTypeCount) {
+                    bestTypeCount = e.getValue();
+                    mostCommonType = e.getKey();
                 }
             }
 
@@ -2230,7 +2254,7 @@ public class ClientEvents {
 
             computedClusters.put(key, new ComputedCluster(
                     scrX, scrY, (int) avgDistD, curPop, curVis,
-                    colors, mostCommonName, mostCommonColor,
+                    colors, mostCommonName, mostCommonType, mostCommonColor,
                     seed.borderColor, seed.textColor,
                     seed.iconSize, seed.minOpacity, seed.fontScale,
                     group.size()));
@@ -2323,7 +2347,7 @@ public class ClientEvents {
         for (ComputedWaypoint wp : computedWaypoints.values()) {
             drawWaypoint(event.getGuiGraphics(), mc,
                     wp.screenX(), wp.screenY(), wp.dist(),
-                    wp.popFactor(), wp.visibility(), wp.name(),
+                    wp.popFactor(), wp.visibility(), wp.name(), wp.entityTypeId(),
                     wp.fillColor(), wp.borderColor(), wp.textColor(),
                     wp.iconSize(), wp.minOpacity(), wp.fontScale());
         }
@@ -2331,6 +2355,20 @@ public class ClientEvents {
         for (ComputedCluster cl : computedClusters.values()) {
             drawClusteredWaypoint(event.getGuiGraphics(), mc, cl);
         }
+    }
+
+    private static final float WAYPOINT_HEAD_IDLE_SIZE = 9f;
+    private static final float WAYPOINT_HEAD_FOCUS_SIZE = 19f;
+    private static final float WAYPOINT_HEAD_IDLE_ALPHA = 0.30f;
+
+    private static float waypointHeadScale(OWEntityHud.EntityIconData icon, float pop) {
+        float natural = (float) Math.sqrt(icon.width * icon.height);
+        return Mth.lerp(pop, WAYPOINT_HEAD_IDLE_SIZE, WAYPOINT_HEAD_FOCUS_SIZE) / natural;
+    }
+
+    private static float smoothFocus(float pop, float from) {
+        float t = Mth.clamp((pop - from) / (1f - from), 0f, 1f);
+        return t * t * (3f - 2f * t);
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -2341,44 +2379,51 @@ public class ClientEvents {
         float baseOpacity = Math.min(cl.minOpacity() + 0.10f, 0.65f);
         int fillAlpha = (int) (Mth.lerp(pop, baseOpacity * 0xCC, 0xCC) * vis);
         int borderAlpha = (int) (Mth.lerp(pop, baseOpacity * 0xFF, 0xFF) * vis);
-        int distAlpha = (int) (Mth.lerp(pop, baseOpacity * 0xBB, 0xDD) * vis);
+        int distAlpha = (int) (smoothFocus(pop, 0.25f) * 0xDD * vis);
 
-        float nameFade = Mth.clamp((pop - 0.6f) / 0.4f, 0f, 1f);
-        nameFade = nameFade * nameFade * (3f - 2f * nameFade);
-        int nameAlpha = (int) (nameFade * 0xFE * vis);
-
-        float totalScale = Mth.lerp(pop, 0.55f, 0.85f) * vis;
-        int iconHalf = cl.iconSize() + 2;
-        int border = (borderAlpha << 24) | cl.borderColor();
-
-        List<Integer> colors = cl.fillColors();
-        int n = colors.size();
+        int nameAlpha = (int) (smoothFocus(pop, 0.6f) * 0xFE * vis);
 
         PoseStack pose = gui.pose();
+        float scaledHalf;
 
-        pose.pushPose();
-        pose.translate(cl.screenX(), cl.screenY(), 300);
-        pose.scale(totalScale, totalScale, 1f);
-        pose.mulPose(Axis.ZP.rotationDegrees(45));
+        OWEntityHud.EntityIconData head = net.tiew.operationWild.gui.OWWaypointHeads.iconFor(cl.entityTypeId());
+        if (head != null) {
+            float headScale = waypointHeadScale(head, pop) * vis;
+            net.tiew.operationWild.gui.OWWaypointHeads.draw(gui, head, cl.screenX(), cl.screenY(),
+                    headScale, pop, Mth.lerp(pop, WAYPOINT_HEAD_IDLE_ALPHA, 1f) * vis);
+            scaledHalf = head.height * headScale * 0.5f;
+        } else {
+            float totalScale = Mth.lerp(pop, 0.55f, 0.85f) * vis;
+            int iconHalf = cl.iconSize() + 2;
+            int border = (borderAlpha << 24) | cl.borderColor();
 
-        int totalH = iconHalf * 2;
-        for (int i = 0; i < n; i++) {
-            int y1 = -iconHalf + (i * totalH / n);
-            int y2 = -iconHalf + ((i + 1) * totalH / n);
-            gui.fill(-iconHalf, y1, iconHalf, y2, (fillAlpha << 24) | colors.get(i));
+            List<Integer> colors = cl.fillColors();
+            int n = colors.size();
+
+            pose.pushPose();
+            pose.translate(cl.screenX(), cl.screenY(), 300);
+            pose.scale(totalScale, totalScale, 1f);
+            pose.mulPose(Axis.ZP.rotationDegrees(45));
+
+            int totalH = iconHalf * 2;
+            for (int i = 0; i < n; i++) {
+                int y1 = -iconHalf + (i * totalH / n);
+                int y2 = -iconHalf + ((i + 1) * totalH / n);
+                gui.fill(-iconHalf, y1, iconHalf, y2, (fillAlpha << 24) | colors.get(i));
+            }
+            int sepAlpha = Math.min(borderAlpha, 0x55);
+            for (int i = 1; i < n; i++) {
+                int sepY = -iconHalf + (i * totalH / n);
+                gui.fill(-iconHalf, sepY, iconHalf, sepY + 1, (sepAlpha << 24) | 0xFFFFFF);
+            }
+            gui.fill(-iconHalf, -iconHalf, iconHalf, -iconHalf + 1, border);
+            gui.fill(-iconHalf, iconHalf - 1, iconHalf, iconHalf, border);
+            gui.fill(-iconHalf, -iconHalf, -iconHalf + 1, iconHalf, border);
+            gui.fill(iconHalf - 1, -iconHalf, iconHalf, iconHalf, border);
+            pose.popPose();
+            scaledHalf = iconHalf * totalScale;
         }
-        int sepAlpha = Math.min(borderAlpha, 0x55);
-        for (int i = 1; i < n; i++) {
-            int sepY = -iconHalf + (i * totalH / n);
-            gui.fill(-iconHalf, sepY, iconHalf, sepY + 1, (sepAlpha << 24) | 0xFFFFFF);
-        }
-        gui.fill(-iconHalf, -iconHalf, iconHalf, -iconHalf + 1, border);
-        gui.fill(-iconHalf, iconHalf - 1, iconHalf, iconHalf, border);
-        gui.fill(-iconHalf, -iconHalf, -iconHalf + 1, iconHalf, border);
-        gui.fill(iconHalf - 1, -iconHalf, iconHalf, iconHalf, border);
-        pose.popPose();
 
-        float scaledHalf = iconHalf * totalScale;
         float effectiveFontSc = cl.fontScale() * (1.0f + 0.4f * pop);
 
         if (nameAlpha > 3 && !cl.entityTypeName().isEmpty()) {
@@ -2436,52 +2481,51 @@ public class ClientEvents {
 
     @OnlyIn(Dist.CLIENT)
     private static void drawWaypoint(GuiGraphics gui, Minecraft mc, float x, float y, int distance,
-                                     float popFactor, float visibility, String name,
+                                     float popFactor, float visibility, String name, String entityTypeId,
                                      int fillColor, int borderColor, int textColor, int iconSize,
                                      float minOpacity, float fontScale) {
-        float totalScale = Mth.lerp(popFactor, 0.55f, 1.35f) * visibility;
-        int iconHalf = iconSize;
-
-        float baseOpacity = Math.min(minOpacity + 0.10f, 0.65f);
-        int fillAlpha = (int) (Mth.lerp(popFactor, baseOpacity * 0xCC, 0xCC) * visibility);
-        int borderAlpha = (int) (Mth.lerp(popFactor, baseOpacity * 0xFF, 0xFF) * visibility);
-        int distAlpha = (int) (Mth.lerp(popFactor, baseOpacity * 0xBB, 0xDD) * visibility);
-        float nameFade = Mth.clamp((popFactor - 0.6f) / 0.4f, 0.0f, 1.0f);
-        nameFade = nameFade * nameFade * (3f - 2f * nameFade);
-        int nameAlpha = (int) (nameFade * 0xFE * visibility);
-
-        int fill = (fillAlpha << 24) | fillColor;
-        int border = (borderAlpha << 24) | borderColor;
+        int distAlpha = (int) (smoothFocus(popFactor, 0.25f) * 0xDD * visibility);
+        int nameAlpha = (int) (smoothFocus(popFactor, 0.6f) * 0xFE * visibility);
 
         PoseStack pose = gui.pose();
+        float scaledHalf;
 
-        pose.pushPose();
-        pose.translate(x, y, 300);
-        pose.scale(totalScale, totalScale, 1f);
-        pose.mulPose(Axis.ZP.rotationDegrees(45));
-        gui.fill(-iconHalf, -iconHalf, iconHalf, iconHalf, fill);
-        gui.fill(-iconHalf, -iconHalf, iconHalf, -iconHalf + 1, border);
-        gui.fill(-iconHalf, iconHalf - 1, iconHalf, iconHalf, border);
-        gui.fill(-iconHalf, -iconHalf, -iconHalf + 1, iconHalf, border);
-        gui.fill(iconHalf - 1, -iconHalf, iconHalf, iconHalf, border);
-        pose.popPose();
+        OWEntityHud.EntityIconData head = net.tiew.operationWild.gui.OWWaypointHeads.iconFor(entityTypeId);
+        if (head != null) {
+            float headScale = waypointHeadScale(head, popFactor) * visibility;
+            net.tiew.operationWild.gui.OWWaypointHeads.draw(gui, head, x, y,
+                    headScale, popFactor, Mth.lerp(popFactor, WAYPOINT_HEAD_IDLE_ALPHA, 1f) * visibility);
+            scaledHalf = head.height * headScale * 0.5f;
+        } else {
+            float totalScale = Mth.lerp(popFactor, 0.55f, 1.35f) * visibility;
+            float baseOpacity = Math.min(minOpacity + 0.10f, 0.65f);
+            int fillAlpha = (int) (Mth.lerp(popFactor, baseOpacity * 0xCC, 0xCC) * visibility);
+            int borderAlpha = (int) (Mth.lerp(popFactor, baseOpacity * 0xFF, 0xFF) * visibility);
+            int fill = (fillAlpha << 24) | fillColor;
+            int border = (borderAlpha << 24) | borderColor;
 
-        float scaledHalf = iconHalf * totalScale;
+            pose.pushPose();
+            pose.translate(x, y, 300);
+            pose.scale(totalScale, totalScale, 1f);
+            pose.mulPose(Axis.ZP.rotationDegrees(45));
+            gui.fill(-iconSize, -iconSize, iconSize, iconSize, fill);
+            gui.fill(-iconSize, -iconSize, iconSize, -iconSize + 1, border);
+            gui.fill(-iconSize, iconSize - 1, iconSize, iconSize, border);
+            gui.fill(-iconSize, -iconSize, -iconSize + 1, iconSize, border);
+            gui.fill(iconSize - 1, -iconSize, iconSize, iconSize, border);
+            pose.popPose();
+            scaledHalf = iconSize * totalScale;
+        }
 
         float effectiveFontScale = fontScale * (1.0f + 0.4f * popFactor);
-        String distLabel = distance >= 1000
-                ? String.format("%.1f km", distance / 1000f)
-                : distance + " m";
         float distTextY = y + scaledHalf + 3f;
-        pose.pushPose();
-        pose.translate(x, distTextY, 0);
-        pose.scale(effectiveFontScale, effectiveFontScale, 1f);
-        gui.drawString(mc.font, distLabel, -mc.font.width(distLabel) / 2, 0, (distAlpha << 24) | textColor, true);
-        pose.popPose();
 
         if (distAlpha > 3) {
+            String distLabel = distance >= 1000
+                    ? String.format("%.1f km", distance / 1000f)
+                    : distance + " m";
             pose.pushPose();
-            pose.translate(x, distTextY, 0);
+            pose.translate(x, distTextY, 300);
             pose.scale(effectiveFontScale, effectiveFontScale, 1f);
             gui.drawString(mc.font, distLabel, -mc.font.width(distLabel) / 2, 0, (distAlpha << 24) | textColor, true);
             pose.popPose();
@@ -2489,9 +2533,9 @@ public class ClientEvents {
 
         if (nameAlpha > 3 && !name.isEmpty()) {
             float nameY = y - scaledHalf - mc.font.lineHeight - 2f;
-            if (nameY < 2f) nameY = distTextY + mc.font.lineHeight * fontScale + 1f;
+            if (nameY < 2f) nameY = distTextY + mc.font.lineHeight * effectiveFontScale + 1f;
             pose.pushPose();
-            pose.translate(x, nameY, 0);
+            pose.translate(x, nameY, 300);
             gui.drawString(mc.font, name, -mc.font.width(name) / 2, 0, (nameAlpha << 24) | textColor, true);
             pose.popPose();
         }

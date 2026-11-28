@@ -181,6 +181,16 @@
       "title": {
         "fr_fr": "Seigneur des Cimes"
       }
+    },
+    {
+      "constant": "WHALE_TAMED_ADVANCEMENT",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé une Baleine !"
+      },
+      "id": "ow:ocean_giant",
+      "title": {
+        "fr_fr": "Le Géant des Mers"
+      }
     }
   ],
   "blocks": [
@@ -11891,9 +11901,9 @@
         "created": "2026-11-26T18:09:24.4723793+01:00",
         "created_date": "2026-11-26",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/ChameleonEntity.java",
-        "last_modified": "2026-11-26T18:09:24.4734871+01:00",
-        "last_modified_date": "2026-11-26",
-        "size_bytes": 96845
+        "last_modified": "2026-11-28T19:59:28.1901228+01:00",
+        "last_modified_date": "2026-11-28",
+        "size_bytes": 97615
       },
       "id": "ow:chameleon",
       "loot": {
@@ -12675,6 +12685,9 @@
         ]
       },
       "textures": [
+        "textures/entity/chameleon/chameleon_bloody_stage_0.png",
+        "textures/entity/chameleon/chameleon_bloody_stage_1.png",
+        "textures/entity/chameleon/chameleon_bloody_stage_2.png",
         "textures/entity/chameleon/chameleon_default.png"
       ],
       "tracking": {
@@ -13028,9 +13041,9 @@
         "created": "2026-11-27T22:16:09.5863952+01:00",
         "created_date": "2026-11-27",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/TarantulaEntity.java",
-        "last_modified": "2026-11-28T10:37:01.303536+01:00",
+        "last_modified": "2026-11-28T19:59:28.1896218+01:00",
         "last_modified_date": "2026-11-28",
-        "size_bytes": 73612
+        "size_bytes": 76113
       },
       "id": "ow:tarantula",
       "loot": {
@@ -13794,6 +13807,9 @@
       "textures": [
         "textures/entity/tarantula/cocoon.png",
         "textures/entity/tarantula/cocoon_overlay.png",
+        "textures/entity/tarantula/tarantula_bloody_stage_0.png",
+        "textures/entity/tarantula/tarantula_bloody_stage_1.png",
+        "textures/entity/tarantula/tarantula_bloody_stage_2.png",
         "textures/entity/tarantula/tarantula_chilean_rose.png",
         "textures/entity/tarantula/tarantula_default.png",
         "textures/entity/tarantula/tarantula_red_knee.png",
@@ -17189,26 +17205,26 @@
           {
             "desc": {
               "key": "ow.attacks.giraffe.combo.desc",
-              "plain": "Faites ruer votre girafe toutes les %s s : %s dégâts par coup. Le troisième coup frappe des deux sabots.",
+              "plain": "Votre girafe frappe du cou comme d'une massue toutes les %s s : %s dégâts par coup. Le troisième coup est une ruade cabrée qui écrase des deux sabots.",
               "translations": {
-                "fr_fr": "Faites ruer votre girafe toutes les %s s : %s dégâts par coup. Le troisième coup frappe des deux sabots."
+                "fr_fr": "Votre girafe frappe du cou comme d'une massue toutes les %s s : %s dégâts par coup. Le troisième coup est une ruade cabrée qui écrase des deux sabots."
               }
             },
             "slug": "combo",
             "title": {
               "key": "ow.attacks.giraffe.combo.title",
-              "plain": "Ruades",
+              "plain": "Coups de Cou",
               "translations": {
-                "fr_fr": "Ruades"
+                "fr_fr": "Coups de Cou"
               }
             }
           },
           {
             "desc": {
               "key": "ow.attacks.giraffe.blessing.desc",
-              "plain": "Clic droit sur un allié visé : ses ossicones s'illuminent et une colonne de lumière le soigne de %s PV, lui rend %s d'énergie et lui donne Résistance II %s s. Portée %s blocs, recharge %s s.",
+              "plain": "Maintenez le clic droit sur un allié visé : la girafe le soigne de %s PV/s, lui rend %s d'énergie/s et lui donne Résistance II, pendant %s s au plus. Portée %s blocs, recharge %s s.",
               "translations": {
-                "fr_fr": "Clic droit sur un allié visé : ses ossicones s'illuminent et une colonne de lumière le soigne de %s PV, lui rend %s d'énergie et lui donne Résistance II %s s. Portée %s blocs, recharge %s s."
+                "fr_fr": "Maintenez le clic droit sur un allié visé : la girafe le soigne de %s PV/s, lui rend %s d'énergie/s et lui donne Résistance II, pendant %s s au plus. Portée %s blocs, recharge %s s."
               }
             },
             "slug": "blessing",
@@ -17264,16 +17280,16 @@
         "AUTO_SENTINEL_SINGLE_THRESHOLD": 0.35,
         "BLESSING_AIM_RANGE": 24.0,
         "BLESSING_AIM_TOLERANCE": 1.5,
-        "BLESSING_ANIMATION_TICKS": 25,
-        "BLESSING_BEAM_TICKS": 24,
-        "BLESSING_COOLDOWN_TICKS": 160,
-        "BLESSING_ENERGY": 60.0,
-        "BLESSING_HEAL": 10.0,
-        "BLESSING_IMPACT_TICK": 12,
+        "BLESSING_COOLDOWN_TICKS": 100,
+        "BLESSING_ENERGY_PER_SECOND": 30.0,
+        "BLESSING_HEAL_PER_SECOND": 4.0,
+        "BLESSING_MAX_TICKS": 60,
         "BLESSING_MIN_AIM_DISTANCE": 1.5,
+        "BLESSING_PULSE_TICKS": 5,
         "BLESSING_RESISTANCE_AMPLIFIER": 1,
-        "BLESSING_RESISTANCE_TICKS": 200,
-        "BLESSING_VITAL_ENERGY": 40.0,
+        "BLESSING_RESISTANCE_TICKS": 60,
+        "BLESSING_START_ENERGY": 15.0,
+        "BLESSING_VITAL_PER_SECOND": 15.0,
         "HERD_FLEE_RADIUS": 20.0,
         "HERD_FLEE_TICKS": 160,
         "SENTINEL_BLESSINGS_REQUIRED": 5,
@@ -17294,7 +17310,7 @@
       "attributes": {
         "minecraft:generic.armor": 0.0,
         "minecraft:generic.armor_toughness": 0.0,
-        "minecraft:generic.attack_damage": 6.0,
+        "minecraft:generic.attack_damage": 8.0,
         "minecraft:generic.attack_knockback": 0.0,
         "minecraft:generic.burning_time": 1.0,
         "minecraft:generic.explosion_knockback_resistance": 0.0,
@@ -17456,7 +17472,7 @@
         "renderer": "GiraffeRenderer"
       },
       "constants": {
-        "BASE_DAMAGE": 6.0,
+        "BASE_DAMAGE": 8.0,
         "BASE_HEALTH": 60.0,
         "BASE_SPEED": 0.16,
         "DEFAULT_SKIN_INDEX": 1,
@@ -17517,8 +17533,8 @@
           "speed_multiplier": 1.0
         },
         "arena_terrain_mask": 1,
-        "bank_max_angle": 34.0,
-        "can_lean": false,
+        "bank_max_angle": 24.0,
+        "can_lean": true,
         "combo_pause_delay": 2,
         "default_skin_index": 1,
         "diet": {
@@ -17533,7 +17549,7 @@
         "mounted_speed_blocks_per_second": 6.217143031529019,
         "nap_particle_forward": 1.25,
         "nap_particle_height": 1.15,
-        "pitch_max_angle": 45.0,
+        "pitch_max_angle": 0.0,
         "prefers_cooked_meat": false,
         "prefers_raw_meat": false,
         "prefers_vegetables": true,
@@ -17541,7 +17557,7 @@
         "rider_seat_frame_accurate": true,
         "rolling_figure": false,
         "secondary_attack_count": 1,
-        "secondary_cooldown_ticks": 160,
+        "secondary_cooldown_ticks": 0,
         "taming_experience": 270.0,
         "teleports_to_owner": false,
         "temperament": "PASSIVE",
@@ -17554,12 +17570,12 @@
         "walk_speed_blocks_per_second": 3.2
       },
       "history": {
-        "created": "2026-11-28T11:03:02.4749031+01:00",
+        "created": "2026-11-28T16:03:47.3658326+01:00",
         "created_date": "2026-11-28",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/GiraffeEntity.java",
-        "last_modified": "2026-11-28T11:03:02.476939+01:00",
+        "last_modified": "2026-11-28T16:29:28.1538278+01:00",
         "last_modified_date": "2026-11-28",
-        "size_bytes": 49653
+        "size_bytes": 55258
       },
       "id": "ow:giraffe",
       "loot": {
@@ -17670,7 +17686,7 @@
         "max_vital_energy": 330.0,
         "needs_saddle": true,
         "rideable": true,
-        "rider_anim_y_offset": -0.0,
+        "rider_anim_y_offset": 0.0,
         "run_speed_multiplier": 3.4,
         "saddle_item": "ow:tiger_saddle",
         "vital_energy_level_gain": 0.5,
@@ -18351,8 +18367,12 @@
         ]
       },
       "textures": [
+        "textures/entity/giraffe/giraffe_bloody_stage_0.png",
+        "textures/entity/giraffe/giraffe_bloody_stage_1.png",
+        "textures/entity/giraffe/giraffe_bloody_stage_2.png",
         "textures/entity/giraffe/giraffe_default.png",
         "textures/entity/giraffe/giraffe_golden.png",
+        "textures/entity/giraffe/giraffe_platform.png",
         "textures/entity/giraffe/giraffe_reticulated.png",
         "textures/entity/giraffe/giraffe_saddle.png"
       ],
@@ -19588,6 +19608,9 @@
         ]
       },
       "textures": [
+        "textures/entity/condor/condor_bloody_stage_0.png",
+        "textures/entity/condor/condor_bloody_stage_1.png",
+        "textures/entity/condor/condor_bloody_stage_2.png",
         "textures/entity/condor/condor_default.png",
         "textures/entity/condor/condor_grey.png",
         "textures/entity/condor/condor_saddle.png"
@@ -20916,6 +20939,1170 @@
         "ColossalSquidWanderGoal",
         "ColossalSquidWildGrabGoal"
       ]
+    },
+    {
+      "abilities": {
+        "cards": [
+          {
+            "desc": {
+              "key": "ow.attacks.whale.combo.desc",
+              "plain": "Votre baleine se cabre puis plonge gueule ouverte toutes les %s s : %s dégâts par coup. Le troisième coup claque droit devant et repousse plus loin.",
+              "translations": {
+                "fr_fr": "Votre baleine se cabre puis plonge gueule ouverte toutes les %s s : %s dégâts par coup. Le troisième coup claque droit devant et repousse plus loin."
+              }
+            },
+            "slug": "combo",
+            "title": {
+              "key": "ow.attacks.whale.combo.title",
+              "plain": "Coups de Mâchoire",
+              "translations": {
+                "fr_fr": "Coups de Mâchoire"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.whale.secondary.desc",
+              "plain": "Attaque secondaire à venir, pas encore disponible.",
+              "translations": {
+                "fr_fr": "Attaque secondaire à venir, pas encore disponible."
+              }
+            },
+            "slug": "secondary",
+            "title": {
+              "key": "ow.attacks.whale.secondary.title",
+              "plain": "Attaque à venir",
+              "translations": {
+                "fr_fr": "Attaque à venir"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.whale.ultimate.desc",
+              "plain": "Ultime à venir, encore verrouillé.",
+              "translations": {
+                "fr_fr": "Ultime à venir, encore verrouillé."
+              }
+            },
+            "slug": "ultimate",
+            "title": {
+              "key": "ow.attacks.whale.ultimate.title",
+              "plain": "Ultime à venir",
+              "translations": {
+                "fr_fr": "Ultime à venir"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.whale.deck.desc",
+              "plain": "Avec la selle, la baleine porte un pilote et quatre passagers. Avec la plateforme, le pilote garde sa place et la tribu construit sur son dos.",
+              "translations": {
+                "fr_fr": "Avec la selle, la baleine porte un pilote et quatre passagers. Avec la plateforme, le pilote garde sa place et la tribu construit sur son dos."
+              }
+            },
+            "slug": "deck",
+            "title": {
+              "key": "ow.attacks.whale.deck.title",
+              "plain": "Base Flottante",
+              "translations": {
+                "fr_fr": "Base Flottante"
+              }
+            }
+          }
+        ]
+      },
+      "attack_constants": {
+        "COMBO_FINISHER_KNOCKBACK": 2.6,
+        "COMBO_HEIGHT": 4.0,
+        "COMBO_HIT_TICK_1": 24,
+        "COMBO_HIT_TICK_2": 22,
+        "COMBO_HIT_TICK_3": 20,
+        "COMBO_KNOCKBACK": 1.6,
+        "COMBO_REACH": 3.5,
+        "COMBO_TIME_MAX": 30,
+        "COMBO_WIDTH": 5.0
+      },
+      "attributes": {
+        "minecraft:generic.armor": 4.0,
+        "minecraft:generic.armor_toughness": 0.0,
+        "minecraft:generic.attack_damage": 10.0,
+        "minecraft:generic.attack_knockback": 0.0,
+        "minecraft:generic.burning_time": 1.0,
+        "minecraft:generic.explosion_knockback_resistance": 0.0,
+        "minecraft:generic.fall_damage_multiplier": 1.0,
+        "minecraft:generic.follow_range": 30.0,
+        "minecraft:generic.gravity": 0.08,
+        "minecraft:generic.jump_strength": 0.41999998688697815,
+        "minecraft:generic.knockback_resistance": 1.0,
+        "minecraft:generic.max_absorption": 0.0,
+        "minecraft:generic.max_health": 120.0,
+        "minecraft:generic.movement_efficiency": 0.0,
+        "minecraft:generic.movement_speed": 0.13,
+        "minecraft:generic.oxygen_bonus": 0.0,
+        "minecraft:generic.safe_fall_distance": 3.0,
+        "minecraft:generic.scale": 1.0,
+        "minecraft:generic.step_height": 0.6,
+        "minecraft:generic.water_movement_efficiency": 0.0,
+        "neoforge:nametag_distance": 64.0,
+        "neoforge:swim_speed": 1.0
+      },
+      "class": "net.tiew.operationWild.entity.animals.aquatic.WhaleEntity",
+      "classification": {
+        "boss": false,
+        "family": "aquatic",
+        "friendly": true,
+        "hierarchy": [
+          "WhaleEntity",
+          "OWWaterEntity",
+          "OWEntity",
+          "TamableAnimal",
+          "Animal",
+          "AgeableMob",
+          "PathfinderMob",
+          "Mob",
+          "LivingEntity",
+          "Entity",
+          "AttachmentHolder"
+        ],
+        "interfaces": [
+          "IOWEntity",
+          "IOWTamable",
+          "IOWRideable"
+        ],
+        "max_instances_per_chunk": 5,
+        "mob_category": "water_creature",
+        "persistent": false
+      },
+      "client": {
+        "animations": [
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 7.0
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 7.0
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 7.0
+          },
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 4.0
+          },
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 2.0
+          },
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 7.0
+          },
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 8.0
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 1.8333
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 1.8333
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 2.5
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 2.5
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 1.75
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 1.75
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 1.75
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 3.5
+          },
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 8.0
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 4.0
+          }
+        ],
+        "layers": [
+          "WhaleLayer"
+        ],
+        "model": "WhaleModel",
+        "renderer": "WhaleRenderer"
+      },
+      "constants": {
+        "ALL2_PIVOT_Y": 3.0,
+        "BASE_DAMAGE": 10.0,
+        "BASE_HEALTH": 120.0,
+        "BASE_SPEED": 0.13,
+        "BONE_BODY": 0,
+        "BONE_COUNT": 5,
+        "BONE_FLUKE": 4,
+        "BONE_HEAD": 1,
+        "BONE_TAIL": 2,
+        "BONE_TAIL2": 3,
+        "DEFAULT_SKIN_INDEX": 1,
+        "ENTITY_COLOR": 4804960,
+        "FOOD_WANTED_MAX": 24,
+        "FOOD_WANTED_MIN": 16,
+        "MAX_PASSENGERS": 5,
+        "MAX_SOMNOLENCE": 8000,
+        "NAP_TRANSITION_TICKS": 50,
+        "SOMNOLENCE_LOSS_INTERVAL": 3,
+        "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 4,
+        "SPAWN_CHUNK_ONE_IN": 32,
+        "TAMING_EXPERIENCE": 400.0
+      },
+      "gameplay": {
+        "allows_unowned_piloting": false,
+        "archetype": {
+          "damage_multiplier": 1.0,
+          "energy_multiplier": 1.3,
+          "health_multiplier": 1.2,
+          "name": "TANK",
+          "speed_multiplier": 0.8
+        },
+        "arena_terrain_mask": 2,
+        "bank_max_angle": 14.0,
+        "can_lean": false,
+        "combo_pause_delay": 2,
+        "default_skin_index": 1,
+        "diet": {
+          "name": "CARNIVOROUS",
+          "saturation_multiplier": 1.0
+        },
+        "entity_color": 4804960,
+        "entity_color_hex": "#495160",
+        "fights_in_arena": true,
+        "follow_owner_speed_factor": 5.0,
+        "initial_variant": 0,
+        "max_depth": 45,
+        "mounted_speed_blocks_per_second": 3.268571499415806,
+        "nap_particle_forward": 1.25,
+        "nap_particle_height": 1.15,
+        "pitch_max_angle": 25.0,
+        "prefers_cooked_meat": false,
+        "prefers_raw_meat": true,
+        "prefers_vegetables": false,
+        "rider_camera_follows_body_tilt": false,
+        "rider_seat_frame_accurate": true,
+        "rolling_figure": false,
+        "secondary_attack_count": 1,
+        "secondary_cooldown_ticks": 0,
+        "taming_experience": 400.0,
+        "teleports_to_owner": false,
+        "temperament": "NEUTRAL",
+        "theoretical_scale": 30.0,
+        "unresolved": [
+          "getRotationSpeed",
+          "maxUpStep",
+          "getDefaultGravity"
+        ],
+        "walk_speed_blocks_per_second": 2.6
+      },
+      "history": {
+        "created": "2026-11-28T20:19:40.9265248+01:00",
+        "created_date": "2026-11-28",
+        "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/WhaleEntity.java",
+        "last_modified": "2026-11-28T20:29:23.7923822+01:00",
+        "last_modified_date": "2026-11-28",
+        "size_bytes": 32459
+      },
+      "id": "ow:whale",
+      "loot": {
+        "drops": [],
+        "table": "ow:entities/whale",
+        "table_json": {
+          "type": "minecraft:entity"
+        }
+      },
+      "mount": {
+        "base_rider_y_offset": 2.026,
+        "changes_speed_during_combo": false,
+        "combo_speed_multiplier": 1.0,
+        "increases_speed_during_sprint": false,
+        "leaping_vehicle": false,
+        "max_vital_energy": 450.0,
+        "needs_saddle": true,
+        "rideable": true,
+        "rider_anim_y_offset": 0.0,
+        "run_speed_multiplier": 2.2,
+        "saddle_item": "ow:orca_saddle",
+        "vital_energy_level_gain": 0.5,
+        "vital_energy_recuperation": 0.8,
+        "walk_speed_multiplier": 1.0,
+        "water_speed_divider": 0.5
+      },
+      "names": {
+        "fr_fr": "Baleine"
+      },
+      "path": "whale",
+      "piste": {
+        "available": true,
+        "node_count": 40,
+        "nodes": [
+          {
+            "type": "START",
+            "children": [
+              1
+            ],
+            "cost": 0,
+            "exclusive_fork": false,
+            "id": 0,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 239,
+            "y": 277
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 33,
+            "required_level": 42,
+            "requires_all": false,
+            "reward": 90,
+            "x": 160,
+            "y": 0
+          },
+          {
+            "type": "XP",
+            "children": [
+              32,
+              33
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 24,
+            "required_level": 24,
+            "requires_all": false,
+            "reward": 45,
+            "x": 160,
+            "y": 61
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 32,
+            "required_level": 5,
+            "requires_all": false,
+            "reward": 0,
+            "x": 223,
+            "y": 61
+          },
+          {
+            "type": "ATTACK",
+            "children": [],
+            "cost": 75,
+            "exclusive_fork": false,
+            "id": 29,
+            "passives": [
+              {
+                "description": {
+                  "key": "piste.attack.0.desc",
+                  "plain": "Les proies tuées lâchent plus de viande crue.",
+                  "translations": {
+                    "fr_fr": "Les proies tuées lâchent plus de viande crue."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/tiger_passive_misc_0.png",
+                "id": 0,
+                "name": {
+                  "key": "piste.attack.0.name",
+                  "plain": "Festin du Prédateur",
+                  "translations": {
+                    "fr_fr": "Festin du Prédateur"
+                  }
+                }
+              },
+              {
+                "description": {
+                  "key": "piste.attack.1.desc",
+                  "plain": "Chance de désarmer la cible après un coup réussi.",
+                  "translations": {
+                    "fr_fr": "Chance de désarmer la cible après un coup réussi."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/tiger_passive_misc_1.png",
+                "id": 1,
+                "name": {
+                  "key": "piste.attack.1.name",
+                  "plain": "Griffe Désarmante",
+                  "translations": {
+                    "fr_fr": "Griffe Désarmante"
+                  }
+                }
+              }
+            ],
+            "required_level": 46,
+            "requires_all": false,
+            "reward": 0,
+            "x": 0,
+            "y": 101
+          },
+          {
+            "type": "XP",
+            "children": [
+              29,
+              30
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 22,
+            "required_level": 33,
+            "requires_all": false,
+            "reward": 55,
+            "x": 83,
+            "y": 101
+          },
+          {
+            "type": "XP",
+            "children": [
+              22,
+              23,
+              24
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 15,
+            "required_level": 36,
+            "requires_all": false,
+            "reward": 70,
+            "x": 160,
+            "y": 101
+          },
+          {
+            "type": "STEP",
+            "children": [
+              31
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 23,
+            "required_level": 19,
+            "requires_all": false,
+            "reward": 0,
+            "x": 239,
+            "y": 101
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 31,
+            "required_level": 3,
+            "requires_all": false,
+            "reward": 25,
+            "x": 293,
+            "y": 101
+          },
+          {
+            "type": "COINS",
+            "children": [
+              28
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 21,
+            "required_level": 9,
+            "requires_all": false,
+            "reward": 4,
+            "x": 104,
+            "y": 125
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 28,
+            "required_level": 12,
+            "requires_all": false,
+            "reward": 0,
+            "x": 142,
+            "y": 125
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 17,
+            "required_level": 24,
+            "requires_all": false,
+            "reward": 45,
+            "x": 207,
+            "y": 125
+          },
+          {
+            "type": "COINS",
+            "children": [
+              17,
+              18
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 10,
+            "required_level": 7,
+            "requires_all": false,
+            "reward": 4,
+            "x": 239,
+            "y": 125
+          },
+          {
+            "type": "STEP",
+            "children": [
+              26
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 18,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 276,
+            "y": 125
+          },
+          {
+            "type": "COINS",
+            "children": [
+              36
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 26,
+            "required_level": 16,
+            "requires_all": false,
+            "reward": 5,
+            "x": 346,
+            "y": 125
+          },
+          {
+            "type": "STEP",
+            "children": [
+              21
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 14,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 161
+          },
+          {
+            "type": "STEP",
+            "children": [
+              14,
+              15,
+              16
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 9,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 160,
+            "y": 161
+          },
+          {
+            "type": "COINS",
+            "children": [
+              9,
+              10,
+              11
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 6,
+            "required_level": 7,
+            "requires_all": false,
+            "reward": 4,
+            "x": 239,
+            "y": 161
+          },
+          {
+            "type": "STEP",
+            "children": [
+              6
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 4,
+            "required_level": 5,
+            "requires_all": false,
+            "reward": 0,
+            "x": 276,
+            "y": 161
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 12,
+            "required_level": 14,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 161
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 30,
+            "required_level": 27,
+            "requires_all": false,
+            "reward": 0,
+            "x": 83,
+            "y": 178
+          },
+          {
+            "type": "ATTACK",
+            "children": [],
+            "cost": 75,
+            "exclusive_fork": false,
+            "id": 36,
+            "passives": [
+              {
+                "description": {
+                  "key": "piste.attack.0.desc",
+                  "plain": "Les proies tuées lâchent plus de viande crue.",
+                  "translations": {
+                    "fr_fr": "Les proies tuées lâchent plus de viande crue."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/tiger_passive_misc_0.png",
+                "id": 0,
+                "name": {
+                  "key": "piste.attack.0.name",
+                  "plain": "Festin du Prédateur",
+                  "translations": {
+                    "fr_fr": "Festin du Prédateur"
+                  }
+                }
+              },
+              {
+                "description": {
+                  "key": "piste.attack.1.desc",
+                  "plain": "Chance de désarmer la cible après un coup réussi.",
+                  "translations": {
+                    "fr_fr": "Chance de désarmer la cible après un coup réussi."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/tiger_passive_misc_1.png",
+                "id": 1,
+                "name": {
+                  "key": "piste.attack.1.name",
+                  "plain": "Griffe Désarmante",
+                  "translations": {
+                    "fr_fr": "Griffe Désarmante"
+                  }
+                }
+              }
+            ],
+            "required_level": 46,
+            "requires_all": false,
+            "reward": 0,
+            "x": 346,
+            "y": 178
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 35,
+            "required_level": 39,
+            "requires_all": false,
+            "reward": 6,
+            "x": 83,
+            "y": 195
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 38,
+            "required_level": 5,
+            "requires_all": false,
+            "reward": 0,
+            "x": 207,
+            "y": 195
+          },
+          {
+            "type": "COINS",
+            "children": [
+              12
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 7,
+            "required_level": 39,
+            "requires_all": false,
+            "reward": 6,
+            "x": 307,
+            "y": 195
+          },
+          {
+            "type": "COINS",
+            "children": [
+              7,
+              8
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 5,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 3,
+            "x": 346,
+            "y": 195
+          },
+          {
+            "type": "COINS",
+            "children": [
+              13
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 8,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 5,
+            "x": 406,
+            "y": 195
+          },
+          {
+            "type": "STEP",
+            "children": [
+              19
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 11,
+            "required_level": 12,
+            "requires_all": false,
+            "reward": 0,
+            "x": 239,
+            "y": 219
+          },
+          {
+            "type": "ATTACK",
+            "children": [],
+            "cost": 75,
+            "exclusive_fork": false,
+            "id": 34,
+            "passives": [
+              {
+                "description": {
+                  "key": "piste.attack.0.desc",
+                  "plain": "Les proies tuées lâchent plus de viande crue.",
+                  "translations": {
+                    "fr_fr": "Les proies tuées lâchent plus de viande crue."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/tiger_passive_misc_0.png",
+                "id": 0,
+                "name": {
+                  "key": "piste.attack.0.name",
+                  "plain": "Festin du Prédateur",
+                  "translations": {
+                    "fr_fr": "Festin du Prédateur"
+                  }
+                }
+              },
+              {
+                "description": {
+                  "key": "piste.attack.1.desc",
+                  "plain": "Chance de désarmer la cible après un coup réussi.",
+                  "translations": {
+                    "fr_fr": "Chance de désarmer la cible après un coup réussi."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/tiger_passive_misc_1.png",
+                "id": 1,
+                "name": {
+                  "key": "piste.attack.1.name",
+                  "plain": "Griffe Désarmante",
+                  "translations": {
+                    "fr_fr": "Griffe Désarmante"
+                  }
+                }
+              }
+            ],
+            "required_level": 46,
+            "requires_all": false,
+            "reward": 0,
+            "x": 0,
+            "y": 240
+          },
+          {
+            "type": "STEP",
+            "children": [
+              34,
+              35
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 25,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 83,
+            "y": 240
+          },
+          {
+            "type": "COINS",
+            "children": [
+              25
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 16,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 6,
+            "x": 160,
+            "y": 240
+          },
+          {
+            "type": "COINS",
+            "children": [
+              3,
+              4
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 2,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 3,
+            "x": 276,
+            "y": 240
+          },
+          {
+            "type": "XP",
+            "children": [
+              5
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 3,
+            "required_level": 3,
+            "requires_all": false,
+            "reward": 25,
+            "x": 346,
+            "y": 240
+          },
+          {
+            "type": "COINS",
+            "children": [
+              20
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 13,
+            "required_level": 9,
+            "requires_all": false,
+            "reward": 4,
+            "x": 406,
+            "y": 240
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 37,
+            "required_level": 33,
+            "requires_all": false,
+            "reward": 55,
+            "x": 142,
+            "y": 257
+          },
+          {
+            "type": "STEP",
+            "children": [
+              37,
+              38,
+              39
+            ],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 27,
+            "required_level": 27,
+            "requires_all": false,
+            "reward": 0,
+            "x": 207,
+            "y": 257
+          },
+          {
+            "type": "STEP",
+            "children": [
+              27
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 19,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 239,
+            "y": 257
+          },
+          {
+            "type": "STEP",
+            "children": [
+              2
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 1,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 276,
+            "y": 277
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 20,
+            "required_level": 5,
+            "requires_all": false,
+            "reward": 0,
+            "x": 406,
+            "y": 277
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 39,
+            "required_level": 50,
+            "requires_all": true,
+            "reward": 250,
+            "x": 207,
+            "y": 324
+          }
+        ],
+        "start_node": 0,
+        "total_cost": 555
+      },
+      "probe_resolved": true,
+      "rarity": {
+        "spawns_naturally": false,
+        "tier": "none"
+      },
+      "simple_class": "WhaleEntity",
+      "size": {
+        "eye_height": 2.0400002,
+        "fixed": false,
+        "height": 2.4,
+        "theoretical_scale": 30.0,
+        "width": 2.6
+      },
+      "sounds": [],
+      "spawn": {
+        "biome_modifier": "ow:spawn_whale",
+        "biomes": [
+          "minecraft:ocean",
+          "minecraft:deep_ocean",
+          "minecraft:cold_ocean",
+          "minecraft:deep_cold_ocean",
+          "minecraft:lukewarm_ocean",
+          "minecraft:deep_lukewarm_ocean",
+          "minecraft:warm_ocean"
+        ],
+        "chunk_one_in": 32,
+        "max_count": 1,
+        "min_count": 1,
+        "weight": 3
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_whale",
+          "biomes": [
+            "minecraft:ocean",
+            "minecraft:deep_ocean",
+            "minecraft:cold_ocean",
+            "minecraft:deep_cold_ocean",
+            "minecraft:lukewarm_ocean",
+            "minecraft:deep_lukewarm_ocean",
+            "minecraft:warm_ocean"
+          ],
+          "chunk_one_in": 32,
+          "max_count": 1,
+          "min_count": 1,
+          "weight": 3
+        }
+      ],
+      "taming": {
+        "advancement": "ow:ocean_giant",
+        "breakout": {
+          "babies_break": false,
+          "below_percent": 80,
+          "level": 3,
+          "level_name": "stone",
+          "respects_mob_griefing": true
+        },
+        "experience": 400.0,
+        "feeding": {
+          "food_wanted_max": 24,
+          "food_wanted_min": 16,
+          "meal_interval_seconds_max": 90.0,
+          "meal_interval_seconds_min": 20.0,
+          "meal_interval_ticks_max": 1800,
+          "meal_interval_ticks_min": 400,
+          "somnolence_meal_interval_seconds_max": 45.0,
+          "somnolence_meal_interval_seconds_min": 10.0,
+          "somnolence_meal_interval_ticks_max": 900,
+          "somnolence_meal_interval_ticks_min": 200
+        },
+        "food_tags": [
+          {
+            "constant": "WHALE_FOOD",
+            "entries": [
+              "minecraft:cod",
+              "minecraft:salmon",
+              "minecraft:tropical_fish"
+            ],
+            "id": "ow:whale_food"
+          }
+        ],
+        "food_tiers": [
+          {
+            "items_from": "food_tags",
+            "kind": "diet",
+            "portions": 1,
+            "tier": 1
+          },
+          {
+            "item": "minecraft:cod",
+            "kind": "preferred",
+            "portions": 2,
+            "tier": 2
+          },
+          {
+            "item": "minecraft:salmon",
+            "kind": "adored",
+            "portions": 3,
+            "tier": 3
+          }
+        ],
+        "knockout": {
+          "bonus_lost_on_player_hit_only": false,
+          "flee_threshold_percent": 80,
+          "leash_drag_slack_blocks": 3.0,
+          "leash_drag_snap_blocks": 10.0,
+          "max_bonus_points": 5,
+          "meal_announce_seconds": 3.0,
+          "wake_warning_percent": 15
+        },
+        "somnolence": {
+          "decays": true,
+          "full_bar_asleep_seconds": 1600.0,
+          "full_bar_awake_seconds": 1200.0,
+          "loss_interval_ticks_asleep": 4,
+          "loss_interval_ticks_awake": 3,
+          "loss_per_second_asleep": 5.0,
+          "loss_per_second_awake": 6.666666666666667,
+          "max": 8000,
+          "max_max": 9600,
+          "max_min": 6400,
+          "spread_percent": 20
+        },
+        "tameable": true,
+        "valid_projectiles": [
+          "ow:tranquilizer_arrow",
+          "ow:tranquilizer_dart"
+        ]
+      },
+      "textures": [
+        "textures/entity/whale/whale_default.png",
+        "textures/entity/whale/whale_platform.png",
+        "textures/entity/whale/whale_saddle.png"
+      ],
+      "tracking": {
+        "client_tracking_range": 16,
+        "fire_immune": false,
+        "loot_table": "ow:entities/whale",
+        "serializable": true,
+        "spawns_far_from_player": false,
+        "summonable": true,
+        "update_interval": 3
+      },
+      "traits": {
+        "diver": true,
+        "grabber": false,
+        "neutral_mob": false,
+        "rideable": true,
+        "rideable_jumping": false,
+        "tameable": true,
+        "waypoint": true
+      },
+      "translation_key": "entity.ow.whale",
+      "variants": [
+        {
+          "deprecated": false,
+          "id": 0,
+          "name": "DEFAULT",
+          "ordinal": 0
+        }
+      ]
     }
   ],
   "glossary": {
@@ -21010,6 +22197,8 @@
       "VENOM_FANGS": 9,
       "WATER_SPRAY": 15,
       "WEB_GRAPPLE": 38,
+      "WHALE_SECONDARY": 41,
+      "WHALE_ULTIMATE": 42,
       "WHIRLWIND_FISTS": 11
     },
     "daily_quests": [
@@ -22361,6 +23550,32 @@
       "translation_key": "item.ow.tiger_saddle"
     },
     {
+      "class": "OWPlatformItem",
+      "fire_resistant": false,
+      "id": "ow:giraffe_platform",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Plateforme de girafe"
+      },
+      "path": "giraffe_platform",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.giraffe_platform"
+    },
+    {
+      "class": "OWPlatformItem",
+      "fire_resistant": false,
+      "id": "ow:whale_platform",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Plateforme de baleine"
+      },
+      "path": "whale_platform",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.whale_platform"
+    },
+    {
       "class": "Item",
       "fire_resistant": false,
       "id": "ow:boa_saddle",
@@ -23356,6 +24571,19 @@
       "translation_key": "item.ow.giraffe_spawn_egg"
     },
     {
+      "class": "DeferredSpawnEggItem",
+      "fire_resistant": false,
+      "id": "ow:whale_spawn_egg",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Oeuf d'apparition de baleine"
+      },
+      "path": "whale_spawn_egg",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.whale_spawn_egg"
+    },
+    {
       "class": "BlockItem",
       "fire_resistant": false,
       "id": "ow:lavender",
@@ -23860,7 +25088,7 @@
   "meta": {
     "generator": "OW Wiki Data",
     "languages": {
-      "fr_fr": 1328
+      "fr_fr": 1343
     },
     "mod_id": "ow",
     "mod_version": "0.0.1",
@@ -27584,6 +28812,15 @@
           "minecraft:tropical_fish"
         ],
         "id": "ow:colossal_squid_food"
+      },
+      {
+        "constant": "WHALE_FOOD",
+        "entries": [
+          "minecraft:cod",
+          "minecraft:salmon",
+          "minecraft:tropical_fish"
+        ],
+        "id": "ow:whale_food"
       },
       {
         "constant": "SOMNOLENCE_FOOD",
@@ -32759,6 +33996,18 @@
           "terrains": [
             "AQUATIC"
           ]
+        },
+        {
+          "archetype": "TANK",
+          "danger": 1.0,
+          "fights_in_arena": true,
+          "id": "ow:whale",
+          "path": "whale",
+          "probe_resolved": true,
+          "terrain_mask": 2,
+          "terrains": [
+            "AQUATIC"
+          ]
         }
       ],
       "terrains": [
@@ -33423,6 +34672,11 @@
           "carries_flag": false,
           "id": "ow:colossal_squid",
           "model": "ColossalSquidModel"
+        },
+        {
+          "carries_flag": true,
+          "id": "ow:whale",
+          "model": "WhaleModel"
         }
       ],
       "survives_unloaded_chunks": true
@@ -37807,6 +39061,19 @@
             "49": 78.6,
             "50": 255.0
           }
+        },
+        {
+          "danger": 1.0,
+          "id": "ow:whale",
+          "path": "whale",
+          "value_by_level": {
+            "1": 11.4,
+            "10": 24.0,
+            "25": 45.0,
+            "40": 66.0,
+            "49": 78.6,
+            "50": 255.0
+          }
         }
       ]
     },
@@ -38145,6 +39412,23 @@
         "max_count": 4,
         "min_count": 2,
         "weight": 20
+      },
+      {
+        "biome_modifier": "ow:spawn_whale",
+        "biomes": [
+          "minecraft:ocean",
+          "minecraft:deep_ocean",
+          "minecraft:cold_ocean",
+          "minecraft:deep_cold_ocean",
+          "minecraft:lukewarm_ocean",
+          "minecraft:deep_lukewarm_ocean",
+          "minecraft:warm_ocean"
+        ],
+        "chunk_one_in": 32,
+        "entity": "ow:whale",
+        "max_count": 1,
+        "min_count": 1,
+        "weight": 3
       }
     ]
   }

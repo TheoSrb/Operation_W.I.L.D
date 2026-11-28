@@ -77,6 +77,7 @@ public final class OWPlatformBuilding {
         BlockPos pos = new BlockPos(packet.x(), packet.y(), packet.z());
         Direction face = Direction.from3DDataValue(packet.face());
         Vec3 gridHit = new Vec3(packet.hitX(), packet.hitY(), packet.hitZ());
+        int revision = platform.revision();
         switch (packet.action()) {
             case PlatformActionPacket.PLACE -> interact(player, level, carrier, platform, pos, face, gridHit, packet.hand(), true);
             case PlatformActionPacket.USE -> interact(player, level, carrier, platform, pos, face, gridHit, InteractionHand.MAIN_HAND, false);
@@ -85,6 +86,12 @@ public final class OWPlatformBuilding {
             default -> {
             }
         }
+        if (packet.action() != PlatformActionPacket.START_BREAK && platform.revision() == revision) resync(player, platform);
+    }
+
+    private static void resync(ServerPlayer player, OWPlatform platform) {
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
+                new net.tiew.operationWild.networking.packets.to_client.PlatformSyncPacket(platform.carrier().getId(), platform.snapshot(false)));
     }
 
     private static BlockHitResult voidHit(OWPlatform platform, BlockPos clicked, Direction face, Vec3 gridHit) {
@@ -95,6 +102,9 @@ public final class OWPlatformBuilding {
                                    BlockPos clicked, Direction face, Vec3 gridHit) {
         if (!platform.contains(clicked) || platform.get(clicked).isAir()) return false;
         BlockState state = platform.get(clicked);
+        if (state.getBlock() instanceof net.minecraft.world.level.block.BedBlock && level.dimensionType().bedWorks()) {
+            return sleepInBed(player, level, platform, clicked, state);
+        }
         BlockHitResult hit = voidHit(platform, clicked, face, gridHit);
         float yaw = player.getYRot();
         player.setYRot(Mth.wrapDegrees(yaw - platform.current().yaw));
@@ -111,6 +121,47 @@ public final class OWPlatformBuilding {
         }
     }
 
+    private static boolean sleepInBed(Player player, net.minecraft.world.level.Level level, OWPlatform platform, BlockPos clicked, BlockState state) {
+        if (!(player instanceof ServerPlayer serverPlayer) || !(level instanceof ServerLevel serverLevel)) return true;
+        BlockPos head = state.getValue(net.minecraft.world.level.block.BedBlock.PART) == net.minecraft.world.level.block.state.properties.BedPart.HEAD
+                ? clicked : clicked.relative(state.getValue(net.minecraft.world.level.block.BedBlock.FACING));
+        if (!platform.contains(head) || !(platform.get(head).getBlock() instanceof net.minecraft.world.level.block.BedBlock)) return true;
+        if (serverPlayer.isSleeping()) return true;
+        if (serverLevel.isDay()) {
+            serverPlayer.displayClientMessage(Component.translatable("block.minecraft.bed.no_sleep"), true);
+            return true;
+        }
+        Vec3 world = platform.current().toWorld(head.getX() + 0.5, head.getY() + 0.5, head.getZ() + 0.5);
+        if (!serverPlayer.isCreative()) {
+            List<net.minecraft.world.entity.monster.Monster> monsters = serverLevel.getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class,
+                    new AABB(world, world).inflate(8.0, 5.0, 8.0), monster -> monster.isPreventingPlayerRest(serverPlayer));
+            if (!monsters.isEmpty()) {
+                serverPlayer.displayClientMessage(Component.translatable("block.minecraft.bed.not_safe"), true);
+                return true;
+            }
+        }
+        serverPlayer.startSleeping(OWPlatformSpace.toVoid(platform, head));
+        OWPlatformPhysics.keepSleeperOnBed(serverPlayer);
+        serverPlayer.awardStat(net.minecraft.stats.Stats.SLEEP_IN_BED);
+        net.minecraft.advancements.CriteriaTriggers.SLEPT_IN_BED.trigger(serverPlayer);
+        serverLevel.updateSleepingPlayerList();
+        return true;
+    }
+
+    public static boolean useItem(Player player, OWPlatform platform, BlockPos clicked, Direction face, Vec3 gridHit) {
+        ItemStack held = player.getMainHandItem();
+        if (held.isEmpty() || held.getItem() instanceof BlockItem) return false;
+        if (clicked.getY() < -1 || clicked.getY() >= platform.profile().height()) return false;
+        float yaw = player.getYRot();
+        player.setYRot(Mth.wrapDegrees(yaw - platform.current().yaw));
+        try {
+            return held.useOn(new net.minecraft.world.item.context.UseOnContext(player, InteractionHand.MAIN_HAND,
+                    voidHit(platform, clicked, face, gridHit))).consumesAction();
+        } finally {
+            player.setYRot(yaw);
+        }
+    }
+
     private static void interact(ServerPlayer player, ServerLevel level, IOWPlatformCarrier carrier, OWPlatform platform,
                                  BlockPos clicked, Direction face, Vec3 gridHit, InteractionHand placeHand, boolean allowPlace) {
         boolean bypass = player.isSecondaryUseActive() && (!player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty());
@@ -120,7 +171,15 @@ public final class OWPlatformBuilding {
             carrier.onPlatformChanged();
             return;
         }
-        if (allowPlace) place(player, level, carrier, platform, clicked, face, gridHit, placeHand);
+        if (allowPlace) {
+            place(player, level, carrier, platform, clicked, face, gridHit, placeHand);
+            return;
+        }
+        if (useItem(player, platform, clicked, face, gridHit)) {
+            player.swing(InteractionHand.MAIN_HAND, true);
+            platform.markDirty();
+            carrier.onPlatformChanged();
+        }
     }
 
     private static void place(ServerPlayer player, ServerLevel level, IOWPlatformCarrier carrier, OWPlatform platform,
@@ -250,6 +309,12 @@ public final class OWPlatformBuilding {
         return boxes;
     }
 
+    public static boolean canAttack(Player player, net.minecraft.world.level.Level level, OWPlatform platform, BlockPos cell) {
+        if (level == null || !platform.contains(cell)) return false;
+        BlockState state = platform.get(cell);
+        return player.getMainHandItem().getItem().canAttackBlock(state, level, OWPlatformSpace.toVoid(platform, cell), player);
+    }
+
     private static int requiredTicks(ServerPlayer player, OWPlatform platform, BlockPos pos, BlockState state) {
         float progress = state.getDestroyProgress(player, platform.level(), pos);
         if (progress <= 0f) return -1;
@@ -260,7 +325,7 @@ public final class OWPlatformBuilding {
                                    BlockPos pos, int entityId) {
         if (!platform.contains(pos)) return;
         BlockState state = platform.get(pos);
-        if (state.isAir()) return;
+        if (state.isAir() || !canAttack(player, level, platform, pos)) return;
         if (player.getAbilities().instabuild) {
             destroy(player, level, platform, pos, false);
             carrier.onPlatformChanged();
@@ -280,7 +345,7 @@ public final class OWPlatformBuilding {
         int required = requiredTicks(player, platform, pos, state);
         if (required < 0) return;
         long elapsed = level.getGameTime() - progress.startTick();
-        if (elapsed + 2 < required * 0.7) return;
+        if (elapsed + 5 < required * 0.5) return;
         destroy(player, level, platform, pos, true);
         carrier.onPlatformChanged();
     }

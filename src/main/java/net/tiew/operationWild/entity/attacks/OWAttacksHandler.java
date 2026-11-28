@@ -12,6 +12,7 @@ import net.tiew.operationWild.core.OWKeysBinding;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity;
 import net.tiew.operationWild.entity.animals.flying.CondorEntity;
+import net.tiew.operationWild.entity.animals.aquatic.WhaleEntity;
 import net.tiew.operationWild.entity.animals.aquatic.CrocodileEntity;
 import net.tiew.operationWild.entity.animals.aquatic.HippopotamusEntity;
 import net.tiew.operationWild.entity.animals.aquatic.OrcaEntity;
@@ -90,6 +91,8 @@ public class OWAttacksHandler {
     public static final int WEB_GRAPPLE_ID = OWAttackIds.WEB_GRAPPLE;
     public static final int GIRAFFE_BLESSING_ID = OWAttackIds.GIRAFFE_BLESSING;
     public static final int GIRAFFE_SENTINEL_ID = OWAttackIds.GIRAFFE_SENTINEL;
+    public static final int WHALE_SECONDARY_ID = OWAttackIds.WHALE_SECONDARY;
+    public static final int WHALE_ULTIMATE_ID = OWAttackIds.WHALE_ULTIMATE;
 
 
     public static void register(Class<? extends OWEntity> entityClass, OWAttack attack) {
@@ -211,6 +214,11 @@ public class OWAttacksHandler {
         registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity.class, 18);
         register(net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity.class, GiraffeAttacks.BLESSING);
         register(net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity.class, GiraffeAttacks.SENTINEL);
+
+        registerCardOrigin(WhaleEntity.class, 196, 200);
+        registerComboMaxTimer(WhaleEntity.class, OWAttacksConstants.Whale.COMBO_TIME_MAX);
+        register(WhaleEntity.class, WhaleAttacks.SECONDARY);
+        register(WhaleEntity.class, WhaleAttacks.ULTIMATE);
     }
 
     public static List<OWAttack> getAttacks(Class<?> entityClass) {
@@ -607,6 +615,26 @@ public class OWAttacksHandler {
                 entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity giraffe ? giraffe.getSentinelCharge() : 0,
                 OWAttacksConstants.Giraffe.SENTINEL_BLESSINGS_REQUIRED
         ).withUltimateDuration(OWAttacksConstants.Giraffe.SENTINEL_DURATION_MS);
+    }
+
+    public static class WhaleAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                WHALE_SECONDARY_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                WHALE_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
     }
 
     public static class CondorAttacks {

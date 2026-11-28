@@ -1538,6 +1538,7 @@ public final class OWArenaManager {
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.GIRAFFE.get(),   // HEALER, terre
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.CONDOR.get(),    // TANK, terre et air
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.COLOSSAL_SQUID.get(), // BERSERKER, eau
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.WHALE.get(),          // TANK, eau
             };
 
     /**

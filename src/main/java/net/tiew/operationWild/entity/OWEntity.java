@@ -4987,6 +4987,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
 
     @Override
     public void die(DamageSource damageSource) {
+        flushPlatform();
         super.die(damageSource);
 
         if (!this.level().isClientSide()) {
@@ -5339,19 +5340,52 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         return owned == null ? box : box.minmax(owned.worldBounds());
     }
 
+    @Override
+    public boolean platformCollidable() {
+        return !this.isKnockedOut();
+    }
+
+    @Nullable
+    @Override
+    public net.minecraft.world.entity.item.ItemEntity spawnAtLocation(net.minecraft.world.level.ItemLike item) {
+        if (!this.level().isClientSide() && this.isDeadOrDying() && this.hasPlatform() && item.asItem() == this.acceptSaddle()) {
+            flushPlatform();
+            return super.spawnAtLocation(this.equippedSaddleStack().copy());
+        }
+        return super.spawnAtLocation(item);
+    }
+
     public ItemStack equippedSaddleStack() {
         return this.itemStackHandler.getStackInSlot(0);
     }
 
+    private static final float PLATFORM_BODY_TURN_SPEED = 6.0f;
+
+    @Override
+    protected net.minecraft.world.entity.ai.control.BodyRotationControl createBodyControl() {
+        return new net.minecraft.world.entity.ai.control.BodyRotationControl(this) {
+            @Override
+            public void clientTick() {
+                OWEntity self = OWEntity.this;
+                if (self.hasPlatform()) {
+                    self.yBodyRot = Mth.approachDegrees(self.yBodyRot, self.getYRot(), PLATFORM_BODY_TURN_SPEED);
+                    self.yHeadRot = Mth.rotateIfNecessary(self.yHeadRot, self.yBodyRot, (float) self.getMaxHeadYRot());
+                    return;
+                }
+                super.clientTick();
+            }
+        };
+    }
+
     @Override
     public void push(Entity entity) {
-        if (hasPlatform() && net.tiew.operationWild.entity.platform.OWPlatformPhysics.isStandingOn(entity, this)) return;
+        if (hasPlatform() && net.tiew.operationWild.entity.platform.OWPlatformPhysics.isOverPlatform(entity, this)) return;
         super.push(entity);
     }
 
     @Override
     protected void doPush(Entity entity) {
-        if (hasPlatform() && net.tiew.operationWild.entity.platform.OWPlatformPhysics.isStandingOn(entity, this)) return;
+        if (hasPlatform() && net.tiew.operationWild.entity.platform.OWPlatformPhysics.isOverPlatform(entity, this)) return;
         super.doPush(entity);
     }
 

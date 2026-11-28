@@ -44,6 +44,8 @@ public final class OWAttackIds {
     public static final int WEB_GRAPPLE = 38;
     public static final int GIRAFFE_BLESSING = 39;
     public static final int GIRAFFE_SENTINEL = 40;
+    public static final int WHALE_SECONDARY = 41;
+    public static final int WHALE_ULTIMATE = 42;
 
     private static final Set<Integer> ULTIMATES = Set.of(
             SHADOW_STRIKE,
@@ -62,7 +64,8 @@ public final class OWAttackIds {
             ROYAL_SWEEP,
             MIMICRY,
             CONDOR_STORM,
-            GIRAFFE_SENTINEL
+            GIRAFFE_SENTINEL,
+            WHALE_ULTIMATE
     );
 
     public static boolean isUltimate(int id) {

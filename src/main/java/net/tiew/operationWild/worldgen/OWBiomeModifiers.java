@@ -49,6 +49,7 @@ public class OWBiomeModifiers {
     public static final ResourceKey<BiomeModifier> SPAWN_HIPPOPOTAMUS = registerKey("spawn_hippopotamus");
     public static final ResourceKey<BiomeModifier> SPAWN_CONDOR = registerKey("spawn_condor");
     public static final ResourceKey<BiomeModifier> SPAWN_GIRAFFE = registerKey("spawn_giraffe");
+    public static final ResourceKey<BiomeModifier> SPAWN_WHALE = registerKey("spawn_whale");
 
     public static final ArrayList<ResourceKey<Biome>> TIGER_BIOMES = new ArrayList<>(
             List.of(Biomes.BAMBOO_JUNGLE, Biomes.JUNGLE)
@@ -117,6 +118,11 @@ public class OWBiomeModifiers {
             List.of(Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_FROZEN_OCEAN)
     );
 
+    public static final ArrayList<ResourceKey<Biome>> WHALE_BIOMES = new ArrayList<>(
+            List.of(Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN,
+                    Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN)
+    );
+
     public static final ArrayList<ResourceKey<Biome>> HIPPOPOTAMUS_BIOMES = new ArrayList<>(
             List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU)
     );
@@ -152,7 +158,8 @@ public class OWBiomeModifiers {
             new SpawnRule(SPAWN_PEACOCK, OWEntityRegistry.PEACOCK, PEACOCK_BIOMES, 10, 2, 4),
             new SpawnRule(SPAWN_PEACOCK_MEADOW, OWEntityRegistry.PEACOCK, PEACOCK_MEADOW_BIOMES, 2, 2, 4),
             new SpawnRule(SPAWN_CONDOR, OWEntityRegistry.CONDOR, CONDOR_BIOMES, 12, 1, 2),
-            new SpawnRule(SPAWN_GIRAFFE, OWEntityRegistry.GIRAFFE, GIRAFFE_BIOMES, 20, 2, 4));
+            new SpawnRule(SPAWN_GIRAFFE, OWEntityRegistry.GIRAFFE, GIRAFFE_BIOMES, 20, 2, 4),
+            new SpawnRule(SPAWN_WHALE, OWEntityRegistry.WHALE, WHALE_BIOMES, 3, 1, 1, net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.SPAWN_CHUNK_ONE_IN));
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
         var placedFeature = context.lookup(Registries.PLACED_FEATURE);

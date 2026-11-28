@@ -28,8 +28,12 @@ public final class OWPlatformTransform {
         this.halfLength = halfLength;
     }
 
+    public static float bodyYaw(Entity carrier) {
+        return carrier instanceof net.minecraft.world.entity.LivingEntity living ? living.yBodyRot : carrier.getYRot();
+    }
+
     public static OWPlatformTransform of(Entity carrier, OWPlatformProfile profile, float scale, double drop) {
-        return build(carrier.getX(), carrier.getY() - drop * scale, carrier.getZ(), carrier.getYRot(), profile, scale);
+        return build(carrier.getX(), carrier.getY() - drop * scale, carrier.getZ(), bodyYaw(carrier), profile, scale);
     }
 
     public static OWPlatformTransform interpolated(Entity carrier, OWPlatformProfile profile, float scale, double drop, float partialTick) {

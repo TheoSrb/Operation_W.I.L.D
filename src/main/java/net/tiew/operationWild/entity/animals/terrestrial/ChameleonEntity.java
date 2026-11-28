@@ -252,6 +252,7 @@ public class ChameleonEntity extends OWEntity implements IOWEntity, IOWTamable, 
     private boolean retractOnAttach = false;
     private int tongueItemEntityId = -1;
     private BlockPos tongueAnchorBlock = null;
+    private Vec3 tongueAnchorPlatformPoint = null;
     private net.minecraft.core.Direction tongueAnchorFace = null;
     private int vineTicks = 0;
     private int perchReturnDelay = 0;
@@ -1146,6 +1147,7 @@ public class ChameleonEntity extends OWEntity implements IOWEntity, IOWTamable, 
         tongueAimed = true;
         tongueItemEntityId = -1;
         tongueAnchorBlock = null;
+        tongueAnchorPlatformPoint = null;
 
         if (itemHit != null) {
             tongueOutcome = OUTCOME_ITEM;
@@ -1157,6 +1159,8 @@ public class ChameleonEntity extends OWEntity implements IOWEntity, IOWTamable, 
         } else if (blockHit.getType() == HitResult.Type.BLOCK) {
             tongueOutcome = OUTCOME_BLOCK;
             tongueAnchorBlock = blockHit.getBlockPos();
+            tongueAnchorPlatformPoint = net.tiew.operationWild.entity.platform.OWPlatformSpace.isVoidY(tongueAnchorBlock.getY())
+                    ? net.tiew.operationWild.entity.platform.OWPlatformSpace.worldToVoid(this.level(), tongueAnchorBlock, blockHit.getLocation()) : null;
             tongueAnchorFace = blockHit.getDirection();
             launchTongue(blockHit.getLocation(), -1);
         } else {
@@ -1202,6 +1206,10 @@ public class ChameleonEntity extends OWEntity implements IOWEntity, IOWTamable, 
     }
 
     private void handleTongue() {
+        if (tongueAnchorPlatformPoint != null) {
+            Vec3 platformAnchor = net.tiew.operationWild.entity.platform.OWPlatformSpace.toWorld(this.level(), tongueAnchorPlatformPoint);
+            if (platformAnchor != null) this.entityData.set(TONGUE_END, platformAnchor.toVector3f());
+        }
         switch (getTongueState()) {
             case TONGUE_EXTENDING -> extendTongue();
             case TONGUE_ATTACHED -> holdVine();
@@ -1365,6 +1373,7 @@ public class ChameleonEntity extends OWEntity implements IOWEntity, IOWTamable, 
                 OWAttacksConstants.Chameleon.TONGUE_RETRACT_MAX_TICKS));
         this.entityData.set(TONGUE_STATE, TONGUE_RETRACTING);
         tongueAnchorBlock = null;
+        tongueAnchorPlatformPoint = null;
     }
 
     private void retractTongue() {
@@ -1425,6 +1434,7 @@ public class ChameleonEntity extends OWEntity implements IOWEntity, IOWTamable, 
                     net.tiew.operationWild.sound.OWSounds.CHAMELEON_EAT.get(), SoundSource.NEUTRAL, 0.8f, (float) OWUtils.generateRandomInterval(0.95, 1.1));
         }
         tongueAnchorBlock = null;
+        tongueAnchorPlatformPoint = null;
         tongueItemEntityId = -1;
         tongueOutcome = OUTCOME_MISS;
         vineTicks = 0;

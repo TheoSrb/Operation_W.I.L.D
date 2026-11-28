@@ -18,6 +18,7 @@ public final class OWPlatformEvents {
 
     @SubscribeEvent
     public static void onEntityTickPre(EntityTickEvent.Pre event) {
+        OWPlatformPhysics.rescueFromVoid(event.getEntity());
         OWPlatformPhysics.carry(event.getEntity());
     }
 
@@ -25,7 +26,11 @@ public final class OWPlatformEvents {
     public static void onEntityTickPost(EntityTickEvent.Post event) {
         if (event.getEntity() instanceof IOWPlatformCarrier carrier) {
             OWPlatform platform = carrier.getPlatform();
-            if (platform != null) platform.tick();
+            if (platform != null) {
+                platform.tick();
+                OWPlatformPhysics.carryAfterCarrier(platform);
+                if (!event.getEntity().level().isClientSide()) OWPlatformOccupants.broadcast(platform);
+            }
         }
     }
 

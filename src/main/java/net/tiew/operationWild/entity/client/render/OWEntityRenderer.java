@@ -59,6 +59,7 @@ public abstract class OWEntityRenderer<T extends OWEntity, M extends EntityModel
         // tribu et les jauges flotter au-dessus de la tête de l'orque.
         if (net.tiew.operationWild.entity.animals.aquatic.OrcaEntity.isSwallowed(entity)) return;
 
+        ensurePlatformLayer();
         float scale = entity.getScale();
         float babyScale = scale / 2.25f;
         Player player = entity.level().getNearestPlayer(entity, 64.0D);
@@ -152,5 +153,17 @@ public abstract class OWEntityRenderer<T extends OWEntity, M extends EntityModel
     @Override
     protected void renderNameTag(T entity, Component component, PoseStack poseStack, MultiBufferSource bufferSource, int i, float v) {
 
+    }
+
+    private boolean platformLayerChecked;
+
+    private void ensurePlatformLayer() {
+        if (platformLayerChecked) return;
+        platformLayerChecked = true;
+        if (!(this.model instanceof net.tiew.operationWild.entity.client.model.IOWPlatformModel)) return;
+        for (Object layer : this.layers) {
+            if (layer instanceof net.tiew.operationWild.entity.client.layer.OWPlatformLayer<?, ?>) return;
+        }
+        this.addLayer(new net.tiew.operationWild.entity.client.layer.OWPlatformLayer<>(this));
     }
 }

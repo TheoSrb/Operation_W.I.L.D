@@ -18,7 +18,8 @@
     "MimicryShadowMixin",
     "MimicryInventoryPreviewMixin",
     "MimicryPlayerPoseMixin",
-    "GameRendererPlatformPickMixin"
+    "GameRendererPlatformPickMixin",
+    "LevelRendererPlatformLightMixin"
   ],
   "mixins": [
     "VehicleMovedWronglyMixin",
@@ -30,6 +31,11 @@
     "PlatformPlayerMovementMixin",
     "ServerLevelPlatformMixin",
     "PlayerPlatformReachMixin",
-    "LevelTicksPlatformMixin"
+    "LevelTicksPlatformMixin",
+    "ClipContextAccessor",
+    "BlockGetterPlatformClipMixin",
+    "MobPlatformMixin",
+    "MobControlInvoker",
+    "LivingEntityPlatformClimbMixin"
   ]
 }
