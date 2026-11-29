@@ -87,6 +87,7 @@ public class OWAttacksHandler {
     public static final int TONGUE_VINE_ID = OWAttackIds.TONGUE_VINE;
     public static final int MIMICRY_ID = OWAttackIds.MIMICRY;
     public static final int CONDOR_TALONS_ID = OWAttackIds.CONDOR_TALONS;
+    public static final int CONDOR_WIND_ID = OWAttackIds.CONDOR_WIND;
     public static final int CONDOR_STORM_ID = OWAttackIds.CONDOR_STORM;
     public static final int WEB_GRAPPLE_ID = OWAttackIds.WEB_GRAPPLE;
     public static final int GIRAFFE_BLESSING_ID = OWAttackIds.GIRAFFE_BLESSING;
@@ -205,9 +206,10 @@ public class OWAttacksHandler {
         register(PeacockEntity.class, PeacockAttacks.FEATHER_VOLLEY);
         register(PeacockEntity.class, PeacockAttacks.ROYAL_SWEEP);
 
-        registerCardOrigin(CondorEntity.class, 196, 100);
+        registerCardOrigin(CondorEntity.class, 176, 100);
         registerComboMaxTimer(CondorEntity.class, 12);
         register(CondorEntity.class, CondorAttacks.TALONS);
+        register(CondorEntity.class, CondorAttacks.WIND_BLAST);
         register(CondorEntity.class, CondorAttacks.STORM);
 
         registerCardOrigin(net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity.class, 196, 140);
@@ -641,6 +643,14 @@ public class OWAttacksHandler {
 
         public static final OWAttack TALONS = new OWAttack(
                 CONDOR_TALONS_ID,
+                OW_ATTACK_0,
+                OWAttacksConstants.Condor.TALON_ENERGY,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack WIND_BLAST = new OWAttack(
+                CONDOR_WIND_ID,
                 OW_ATTACK_0,
                 OWAttacksConstants.Condor.TALON_ENERGY,
                 entity -> { },

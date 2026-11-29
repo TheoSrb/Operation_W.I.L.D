@@ -40,12 +40,13 @@ public final class OWAttackIds {
     public static final int TONGUE_VINE = 34;
     public static final int MIMICRY = 35;
     public static final int CONDOR_TALONS = 36;
-    public static final int CONDOR_STORM = 37;
-    public static final int WEB_GRAPPLE = 38;
-    public static final int GIRAFFE_BLESSING = 39;
-    public static final int GIRAFFE_SENTINEL = 40;
-    public static final int WHALE_SECONDARY = 41;
-    public static final int WHALE_ULTIMATE = 42;
+    public static final int CONDOR_WIND = 37;
+    public static final int CONDOR_STORM = 38;
+    public static final int WEB_GRAPPLE = 39;
+    public static final int GIRAFFE_BLESSING = 40;
+    public static final int GIRAFFE_SENTINEL = 41;
+    public static final int WHALE_SECONDARY = 42;
+    public static final int WHALE_ULTIMATE = 43;
 
     private static final Set<Integer> ULTIMATES = Set.of(
             SHADOW_STRIKE,
