@@ -20,8 +20,8 @@ public final class OWPlatformSpace {
     public static final int VOID_Y = -2000;
     private static final int MIN_Y = VOID_Y - 16;
     private static final int MAX_Y = VOID_Y + 256;
-    private static final int STRIDE = 32;
-    private static final int MARGIN = 4;
+    private static final int STRIDE = 256;
+    private static final int MARGIN = 128;
     private static final int IDS_PER_ROW = 40000;
 
     private static Level transactionLevel;

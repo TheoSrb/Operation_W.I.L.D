@@ -2446,8 +2446,28 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     }
 
     public float getSpeed() {
-        float base = (float) this.getAttributeBaseValue(Attributes.MOVEMENT_SPEED);
+        float base = (float) this.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) * this.platformLoadFactor();
         return this.sedationResponse == null ? base : base * this.sedationResponse.chaseSpeedFactor() * this.tamingSpeedFactor() * this.fleeSpeedFactor();
+    }
+
+    private static final ResourceLocation PLATFORM_LOAD_MODIFIER = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "platform_load");
+
+    public float platformLoadFactor() {
+        net.tiew.operationWild.entity.platform.OWPlatform owned = this.getPlatform();
+        return owned == null ? 1f : owned.loadSpeedFactor();
+    }
+
+    private void refreshPlatformLoadModifier() {
+        if (this.level().isClientSide()) return;
+        net.minecraft.world.entity.ai.attributes.AttributeInstance speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed == null) return;
+        float factor = this.platformLoadFactor();
+        if (factor >= 1f) {
+            speed.removeModifier(PLATFORM_LOAD_MODIFIER);
+        } else {
+            speed.addOrUpdateTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(PLATFORM_LOAD_MODIFIER,
+                    factor - 1.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        }
     }
 
     public float getDamage() {
@@ -5282,6 +5302,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             owned.clear();
             owned.deactivate();
         }
+        refreshPlatformLoadModifier();
         net.tiew.operationWild.entity.platform.OWPlatformEvents.broadcast(this, owned.snapshot(false));
     }
 
@@ -5314,6 +5335,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         net.tiew.operationWild.entity.platform.OWPlatform owned = getPlatform();
         if (owned == null || this.level().isClientSide()) return;
         flushPlatform();
+        refreshPlatformLoadModifier();
         net.tiew.operationWild.entity.platform.OWPlatformEvents.broadcast(this, owned.snapshot(false));
     }
 
@@ -5566,6 +5588,11 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity living) {
         this.setRunning(false);
+        net.tiew.operationWild.entity.platform.OWPlatform owned = this.getPlatform();
+        if (owned != null && owned.isCollidable() && this.platformDismountOnDeck()) {
+            Vec3 onDeck = owned.dismountPoint(living);
+            if (onDeck != null) return onDeck;
+        }
         return super.getDismountLocationForPassenger(living);
     }
 

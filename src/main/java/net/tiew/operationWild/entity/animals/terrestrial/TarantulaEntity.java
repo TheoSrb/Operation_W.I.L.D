@@ -352,7 +352,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
 
     @Override
     public OWEntityConfig.Archetypes getArchetype() {
-        return OWEntityConfig.Archetypes.MARAUDER;
+        return OWEntityConfig.Archetypes.NORMAL;
     }
 
     @Override

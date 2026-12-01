@@ -196,6 +196,7 @@ public class OWTabsRenderer {
             case "GorillaEntity"   -> Minecraft.getInstance().setScreen(new GorillaSkinsScreen());
             case "HippopotamusEntity" -> Minecraft.getInstance().setScreen(new HippopotamusSkinsScreen());
             case "LionEntity"      -> Minecraft.getInstance().setScreen(new LionSkinsScreen());
+            case "KomodoDragonEntity" -> Minecraft.getInstance().setScreen(new KomodoDragonSkinsScreen());
             case "RedPandaEntity"  -> Minecraft.getInstance().setScreen(new RedPandaSkinsScreen());
             default -> Minecraft.getInstance().player.sendSystemMessage(
                     Component.translatable("tooltip.noSkins").withStyle(Style.EMPTY).withColor(0xFF0000));

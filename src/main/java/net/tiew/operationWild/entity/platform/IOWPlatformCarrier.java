@@ -17,6 +17,34 @@ public interface IOWPlatformCarrier {
         return 0.0;
     }
 
+    default int platformBlockLimit() {
+        return Integer.MAX_VALUE;
+    }
+
+    default float platformOverloadPenalty() {
+        return 0.05f;
+    }
+
+    default boolean platformDismountOnDeck() {
+        return true;
+    }
+
+    default float platformRoll(float partialTick) {
+        return 0f;
+    }
+
+    default float platformPitch(float partialTick) {
+        return 0f;
+    }
+
+    default double platformTiltPivotUp() {
+        return 0.0;
+    }
+
+    default float platformCameraRoll(float partialTick) {
+        return 0f;
+    }
+
     default boolean platformCollidable() {
         return true;
     }

@@ -20,7 +20,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -33,10 +32,13 @@ public final class OWPlatform {
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
     private static final int FLUSH_INTERVAL_TICKS = 100;
     private static final double POSE_DROP_SPEED = 0.07;
+    private static final double DISMOUNT_LIFT = 0.3;
+    private static final long ANIMATED_POSE_MAX_AGE_MS = 3000L;
+    private static final boolean ANIMATED_PHYSICS = true;
 
     private final Entity carrier;
     private final OWPlatformProfile profile;
-    private final BlockState[] cells;
+    private final Map<Integer, BlockState> cells = new HashMap<>();
     private final OWPlatformLevel level;
     private final Map<Integer, BlockEntity> blockEntities = new HashMap<>();
     private final Map<Integer, BlockEntityTicker<BlockEntity>> tickers = new HashMap<>();
@@ -54,6 +56,9 @@ public final class OWPlatform {
     private double poseDropO;
     private OWPlatformTransform previous;
     private OWPlatformTransform current;
+    @Nullable
+    private OWPlatformTransform.BonePose animatedPose;
+    private long animatedPoseTime;
     private OWPlatformTransform lighting;
     private List<VoxelShape> shapes = List.of();
     private int shapesRevision = -1;
@@ -61,8 +66,6 @@ public final class OWPlatform {
     public OWPlatform(Entity carrier, OWPlatformProfile profile) {
         this.carrier = carrier;
         this.profile = profile;
-        this.cells = new BlockState[profile.volume()];
-        Arrays.fill(this.cells, AIR);
         this.level = new OWPlatformLevel(this);
     }
 
@@ -150,7 +153,7 @@ public final class OWPlatform {
     public void tick() {
         lastTickTime = OWPlatformClock.now(carrier.level());
         tickPose();
-        OWPlatformTransform next = OWPlatformTransform.of(carrier, profile, scale(), poseDrop);
+        OWPlatformTransform next = OWPlatformTransform.of(carrier, profile, scale(), poseDrop, animatedPose());
         previous = current == null ? next : current;
         current = next;
         if (!active) return;
@@ -186,7 +189,7 @@ public final class OWPlatform {
         if (current == null) {
             poseDrop = carrier instanceof IOWPlatformCarrier platformCarrier ? platformCarrier.platformPoseDrop() : 0.0;
             poseDropO = poseDrop;
-            current = OWPlatformTransform.of(carrier, profile, scale(), poseDrop);
+            current = OWPlatformTransform.of(carrier, profile, scale(), poseDrop, animatedPose());
             previous = current;
         }
         return current;
@@ -198,7 +201,24 @@ public final class OWPlatform {
     }
 
     public OWPlatformTransform interpolated(float partialTick) {
-        return OWPlatformTransform.interpolated(carrier, profile, scale(), poseDropO + (poseDrop - poseDropO) * partialTick, partialTick);
+        return OWPlatformTransform.interpolated(carrier, profile, scale(), poseDropO + (poseDrop - poseDropO) * partialTick, partialTick,
+                animatedPose());
+    }
+
+    public void setAnimatedPose(OWPlatformTransform.BonePose pose) {
+        animatedPose = pose;
+        animatedPoseTime = net.minecraft.Util.getMillis();
+    }
+
+    @Nullable
+    public OWPlatformTransform.BonePose animatedPose() {
+        if (!ANIMATED_PHYSICS || animatedPose == null) return null;
+        if (net.minecraft.Util.getMillis() - animatedPoseTime > ANIMATED_POSE_MAX_AGE_MS) return null;
+        return animatedPose;
+    }
+
+    public boolean isAnimated() {
+        return animatedPose() != null;
     }
 
     public OWPlatformTransform lightingTransform() {
@@ -209,8 +229,25 @@ public final class OWPlatform {
         this.lighting = transform;
     }
 
+    private static int key(int x, int y, int z) {
+        return ((x + 128) & 0xFF) << 16 | ((z + 128) & 0xFF) << 8 | (y & 0xFF);
+    }
+
+    private static int keyX(int key) {
+        return (key >> 16 & 0xFF) - 128;
+    }
+
+    private static int keyZ(int key) {
+        return (key >> 8 & 0xFF) - 128;
+    }
+
+    private static int keyY(int key) {
+        return key & 0xFF;
+    }
+
     public BlockState get(int x, int y, int z) {
-        return profile.contains(x, y, z) ? cells[profile.index(x, y, z)] : AIR;
+        if (!profile.contains(x, y, z)) return AIR;
+        return cells.getOrDefault(key(x, y, z), AIR);
     }
 
     public BlockState get(BlockPos pos) {
@@ -218,7 +255,7 @@ public final class OWPlatform {
     }
 
     public BlockState stateAt(int x, int y, int z) {
-        if (profile.contains(x, y, z)) return cells[profile.index(x, y, z)];
+        if (profile.contains(x, y, z)) return cells.getOrDefault(key(x, y, z), AIR);
         if (y == -1 && profile.onDeck(x, z)) return OWPlatformLevel.DECK_STATE;
         return AIR;
     }
@@ -234,7 +271,7 @@ public final class OWPlatform {
     @Nullable
     public BlockEntity blockEntity(BlockPos pos) {
         if (!contains(pos)) return null;
-        return blockEntities.get(profile.index(pos.getX(), pos.getY(), pos.getZ()));
+        return blockEntities.get(key(pos.getX(), pos.getY(), pos.getZ()));
     }
 
     public Iterable<BlockEntity> blockEntities() {
@@ -247,12 +284,13 @@ public final class OWPlatform {
 
     public void set(int x, int y, int z, BlockState state) {
         if (!profile.contains(x, y, z)) return;
-        int index = profile.index(x, y, z);
-        BlockState old = cells[index];
+        int index = key(x, y, z);
+        BlockState old = cells.getOrDefault(index, AIR);
         if (old == state) return;
         if (!old.isAir()) blockCount--;
         if (!state.isAir()) blockCount++;
-        cells[index] = state;
+        if (state.isAir()) cells.remove(index);
+        else cells.put(index, state);
         revision++;
         BlockEntity existing = blockEntities.get(index);
         if (existing != null && (!state.hasBlockEntity() || !old.is(state.getBlock()))) {
@@ -277,11 +315,11 @@ public final class OWPlatform {
 
     public void installBlockEntity(BlockPos pos, BlockEntity blockEntity) {
         if (!contains(pos)) return;
-        int index = profile.index(pos.getX(), pos.getY(), pos.getZ());
+        int index = key(pos.getX(), pos.getY(), pos.getZ());
         BlockEntity existing = blockEntities.remove(index);
         if (existing != null && existing != blockEntity) existing.setRemoved();
         blockEntity.setLevel(carrier.level());
-        blockEntity.setBlockState(cells[index]);
+        blockEntity.setBlockState(cells.getOrDefault(index, AIR));
         blockEntities.put(index, blockEntity);
         refreshTicker(index, blockEntity);
     }
@@ -323,12 +361,13 @@ public final class OWPlatform {
 
     public void replaceVanilla(Level world, BlockPos grid, BlockState state) {
         if (!contains(grid)) return;
-        int index = profile.index(grid.getX(), grid.getY(), grid.getZ());
-        BlockState old = cells[index];
+        int index = key(grid.getX(), grid.getY(), grid.getZ());
+        BlockState old = cells.getOrDefault(index, AIR);
         if (old == state) return;
         if (!old.isAir()) blockCount--;
         if (!state.isAir()) blockCount++;
-        cells[index] = state;
+        if (state.isAir()) cells.remove(index);
+        else cells.put(index, state);
         revision++;
         old.onRemove(world, OWPlatformSpace.toVoid(this, grid), state, false);
         BlockEntity existing = blockEntities.get(index);
@@ -347,7 +386,7 @@ public final class OWPlatform {
         for (BlockEntity blockEntity : blockEntities.values()) blockEntity.setRemoved();
         blockEntities.clear();
         tickers.clear();
-        Arrays.fill(cells, AIR);
+        cells.clear();
         blockCount = 0;
         revision++;
     }
@@ -357,12 +396,12 @@ public final class OWPlatform {
         Map<Integer, BlockEntity> previousEntities = new HashMap<>(blockEntities);
         blockEntities.clear();
         tickers.clear();
-        Arrays.fill(cells, AIR);
+        cells.clear();
         blockCount = 0;
         for (OWPlatformBlocks.Entry entry : blocks.entries()) {
             if (!profile.contains(entry.x(), entry.y(), entry.z()) || entry.state().isAir()) continue;
-            int index = profile.index(entry.x(), entry.y(), entry.z());
-            cells[index] = entry.state();
+            int index = key(entry.x(), entry.y(), entry.z());
+            cells.put(index, entry.state());
             blockCount++;
             if (!entry.state().hasBlockEntity()) continue;
             BlockEntity reused = previousEntities.remove(index);
@@ -389,7 +428,7 @@ public final class OWPlatform {
         List<OWPlatformBlocks.Entry> entries = new ArrayList<>(blockCount);
         forEachBlock((pos, state) -> {
             Optional<CompoundTag> data = Optional.empty();
-            BlockEntity blockEntity = blockEntities.get(profile.index(pos.getX(), pos.getY(), pos.getZ()));
+            BlockEntity blockEntity = blockEntities.get(key(pos.getX(), pos.getY(), pos.getZ()));
             if (blockEntity != null) {
                 CompoundTag tag = full ? blockEntity.saveWithoutMetadata(registries) : blockEntity.getUpdateTag(registries);
                 if (!tag.isEmpty()) data = Optional.of(tag);
@@ -404,17 +443,51 @@ public final class OWPlatform {
     }
 
     public void forEachBlock(BlockVisitor visitor) {
-        if (blockCount == 0) return;
+        if (cells.isEmpty()) return;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int y = 0; y < profile.height(); y++) {
-            for (int z = 0; z < profile.length(); z++) {
-                for (int x = 0; x < profile.width(); x++) {
-                    BlockState state = cells[profile.index(x, y, z)];
-                    if (state.isAir()) continue;
-                    visitor.visit(pos.set(x, y, z), state);
+        for (Map.Entry<Integer, BlockState> entry : new ArrayList<>(cells.entrySet())) {
+            int index = entry.getKey();
+            visitor.visit(pos.set(keyX(index), keyY(index), keyZ(index)), entry.getValue());
+        }
+    }
+
+    @Nullable
+    public Vec3 dismountPoint(Entity passenger) {
+        OWPlatformTransform transform = current();
+        Vec3 grid = transform.toGrid(passenger.position());
+        int bestX = Integer.MIN_VALUE;
+        int bestZ = 0;
+        double bestDistance = Double.MAX_VALUE;
+        for (int x = profile.deckX(); x < profile.deckX() + profile.deckWidth(); x++) {
+            for (int z = profile.deckZ(); z < profile.deckZ() + profile.deckLength(); z++) {
+                if (!profile.onDeck(x, z)) continue;
+                double dx = x + 0.5 - grid.x;
+                double dz = z + 0.5 - grid.z;
+                double distance = dx * dx + dz * dz;
+                if (distance < bestDistance) {
+                    bestDistance = distance;
+                    bestX = x;
+                    bestZ = z;
                 }
             }
         }
+        if (bestX == Integer.MIN_VALUE) return null;
+        for (int y = 0; y < profile.height(); y++) {
+            BlockPos feet = new BlockPos(bestX, y, bestZ);
+            if (!get(feet).getCollisionShape(level, feet).isEmpty()) continue;
+            BlockPos head = feet.above();
+            if (!get(head).getCollisionShape(level, head).isEmpty()) continue;
+            double floor = y == 0 ? 0.0 : Math.max(0.0, get(feet.below()).getCollisionShape(level, feet.below()).max(net.minecraft.core.Direction.Axis.Y) - 1.0);
+            return transform.toWorld(bestX + 0.5, y + floor + DISMOUNT_LIFT, bestZ + 0.5);
+        }
+        return null;
+    }
+
+    public float loadSpeedFactor() {
+        if (!(carrier instanceof IOWPlatformCarrier platformCarrier)) return 1f;
+        int excess = blockCount - platformCarrier.platformBlockLimit();
+        if (excess <= 0) return 1f;
+        return Math.max(0f, 1f - excess * platformCarrier.platformOverloadPenalty());
     }
 
     public List<AABB> deckBoxes() {
@@ -431,8 +504,21 @@ public final class OWPlatform {
         return boxes;
     }
 
+    private AABB bounds;
+    private int boundsRevision = -1;
+
     public AABB gridBounds() {
-        return new AABB(0, -profile.deckThickness(), 0, profile.width(), profile.height(), profile.length());
+        if (boundsRevision == revision && bounds != null) return bounds;
+        double minX = 0, minZ = 0, maxX = profile.width(), maxZ = profile.length();
+        for (int index : cells.keySet()) {
+            minX = Math.min(minX, keyX(index));
+            minZ = Math.min(minZ, keyZ(index));
+            maxX = Math.max(maxX, keyX(index) + 1);
+            maxZ = Math.max(maxZ, keyZ(index) + 1);
+        }
+        bounds = new AABB(minX, -profile.deckThickness(), minZ, maxX, profile.height(), maxZ);
+        boundsRevision = revision;
+        return bounds;
     }
 
     public List<VoxelShape> collisionShapes() {
@@ -449,7 +535,10 @@ public final class OWPlatform {
     }
 
     public AABB worldBounds() {
-        return current().worldBounds(profile.radius() + 0.5, profile.deckThickness() + 0.5, profile.height() + 0.5);
+        AABB grid = gridBounds();
+        double dx = Math.max(profile.centerX() - grid.minX, grid.maxX - profile.centerX());
+        double dz = Math.max(profile.centerZ() - grid.minZ, grid.maxZ - profile.centerZ());
+        return current().worldBounds(Math.sqrt(dx * dx + dz * dz) + 0.5, profile.deckThickness() + 0.5, profile.height() + 0.5);
     }
 
     @Nullable

@@ -468,6 +468,40 @@ public class OWAttacksInformation {
 
         ));
 
+        PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.class, new EntityProfile(
+
+                new AttackSlot(80, 40, "LMB",
+                        title("ow.attacks.komodo_dragon.combo.title"),
+                        e -> desc("ow.attacks.komodo_dragon.combo.desc",
+                                val("0.6"), val(e.getDamageToClient() / 3),
+                                val(OWAttacksConstants.KomodoDragon.BITE_POISON_TICKS / 20))
+                ),
+
+                new AttackSlot(100, 40, "RMB",
+                        title("ow.attacks.komodo_dragon.acid_spit.title"),
+                        e -> desc("ow.attacks.komodo_dragon.acid_spit.desc",
+                                val((int) OWAttacksConstants.KomodoDragon.ACID_HIT_DAMAGE),
+                                val(OWAttacksConstants.KomodoDragon.POOL_DURATION_TICKS / 20),
+                                val(OWAttacksConstants.KomodoDragon.ACID_MAX_STOCK),
+                                val(OWAttacksConstants.KomodoDragon.ACID_REGEN_TICKS / 20))
+                ),
+
+                new AttackSlot(120, 40, "RMB",
+                        title("ow.attacks.komodo_dragon.secondary_2.title"),
+                        e -> desc("ow.attacks.komodo_dragon.secondary_2.desc")
+                ),
+
+                new AttackSlot(140, 40, "X",
+                        title("ow.attacks.komodo_dragon.ultimate.title"),
+                        e -> desc("ow.attacks.komodo_dragon.ultimate.desc")
+                ),
+
+                new AttackSlot(-1, -1, "",
+                        title("ow.attacks.komodo_dragon.venom.title"),
+                        e -> desc("ow.attacks.komodo_dragon.venom.desc"))
+
+        ));
+
         PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.class, new EntityProfile(
 
                 new AttackSlot(196, 200, "LMB",

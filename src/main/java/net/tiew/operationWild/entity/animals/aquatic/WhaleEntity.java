@@ -338,6 +338,31 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
     }
 
     @Override
+    public float platformRoll(float partialTick) {
+        return this.getBankRoll(partialTick);
+    }
+
+    @Override
+    public int platformBlockLimit() {
+        return 50;
+    }
+
+    @Override
+    public float platformPitch(float partialTick) {
+        return this.getRidePitch(partialTick);
+    }
+
+    @Override
+    public double platformTiltPivotUp() {
+        return 21.0 / 16.0;
+    }
+
+    @Override
+    public float platformCameraRoll(float partialTick) {
+        return this.getBankCameraRoll(partialTick) * 0.5f;
+    }
+
+    @Override
     public Item acceptPlatform() {
         return OWItems.WHALE_PLATFORM.get();
     }

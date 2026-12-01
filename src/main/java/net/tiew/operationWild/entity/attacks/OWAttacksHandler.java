@@ -94,6 +94,9 @@ public class OWAttacksHandler {
     public static final int GIRAFFE_SENTINEL_ID = OWAttackIds.GIRAFFE_SENTINEL;
     public static final int WHALE_SECONDARY_ID = OWAttackIds.WHALE_SECONDARY;
     public static final int WHALE_ULTIMATE_ID = OWAttackIds.WHALE_ULTIMATE;
+    public static final int KOMODO_ACID_SPIT_ID = OWAttackIds.KOMODO_ACID_SPIT;
+    public static final int KOMODO_SECONDARY_2_ID = OWAttackIds.KOMODO_SECONDARY_2;
+    public static final int KOMODO_ULTIMATE_ID = OWAttackIds.KOMODO_ULTIMATE;
 
 
     public static void register(Class<? extends OWEntity> entityClass, OWAttack attack) {
@@ -221,6 +224,13 @@ public class OWAttacksHandler {
         registerComboMaxTimer(WhaleEntity.class, OWAttacksConstants.Whale.COMBO_TIME_MAX);
         register(WhaleEntity.class, WhaleAttacks.SECONDARY);
         register(WhaleEntity.class, WhaleAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.class, 80, 40);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.class,
+                OWAttacksConstants.KomodoDragon.COMBO_TIME_TO_HIT + 2);
+        register(net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.class, KomodoDragonAttacks.ACID_SPIT);
+        register(net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.class, KomodoDragonAttacks.SECONDARY_2);
+        register(net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.class, KomodoDragonAttacks.ULTIMATE);
     }
 
     public static List<OWAttack> getAttacks(Class<?> entityClass) {
@@ -617,6 +627,34 @@ public class OWAttacksHandler {
                 entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity giraffe ? giraffe.getSentinelCharge() : 0,
                 OWAttacksConstants.Giraffe.SENTINEL_BLESSINGS_REQUIRED
         ).withUltimateDuration(OWAttacksConstants.Giraffe.SENTINEL_DURATION_MS);
+    }
+
+    public static class KomodoDragonAttacks {
+
+        public static final OWAttack ACID_SPIT = new OWAttack(
+                KOMODO_ACID_SPIT_ID,
+                OW_ATTACK_0,
+                OWAttacksConstants.KomodoDragon.ACID_ENERGY,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack SECONDARY_2 = new OWAttack(
+                KOMODO_SECONDARY_2_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                KOMODO_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
     }
 
     public static class WhaleAttacks {

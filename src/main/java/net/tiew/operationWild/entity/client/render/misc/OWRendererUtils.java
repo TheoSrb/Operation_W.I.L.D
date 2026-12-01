@@ -469,6 +469,9 @@ public class OWRendererUtils {
             case "GiraffeEntity" -> {
                 return "entity.ow.giraffe";
             }
+            case "KomodoDragonEntity" -> {
+                return "entity.ow.komodo_dragon";
+            }
             case "WhaleEntity" -> {
                 return "entity.ow.whale";
             }

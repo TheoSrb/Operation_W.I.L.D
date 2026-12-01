@@ -11,6 +11,7 @@ import net.tiew.operationWild.entity.variants.GorillaVariant;
 import net.tiew.operationWild.entity.variants.HippopotamusVariant;
 import net.tiew.operationWild.entity.variants.KangarooVariant;
 import net.tiew.operationWild.entity.variants.KodiakVariant;
+import net.tiew.operationWild.entity.variants.KomodoDragonVariant;
 import net.tiew.operationWild.entity.variants.LionVariant;
 import net.tiew.operationWild.entity.variants.ColossalSquidVariant;
 import net.tiew.operationWild.entity.variants.OrcaVariant;
@@ -78,6 +79,39 @@ public final class SkinRegistry {
 
         public static HippopotamusSkin get(HippopotamusVariant variant) {
             return REGISTRY.getOrDefault(variant, REGISTRY.get(HippopotamusVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class KomodoDragonSkins {
+
+        private static final Map<KomodoDragonVariant, KomodoDragonSkin> REGISTRY = new EnumMap<>(KomodoDragonVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/komodo_dragon/" + path);
+        }
+
+        static {
+            register(KomodoDragonVariant.DEFAULT, KomodoDragonSkin.base(tex("komodo_dragon_default.png")));
+            register(KomodoDragonVariant.GREEN, KomodoDragonSkin.base(tex("komodo_dragon_green.png")));
+            register(KomodoDragonVariant.RED, KomodoDragonSkin.base(tex("komodo_dragon_red.png")));
+        }
+
+        public static void register(KomodoDragonVariant variant, KomodoDragonSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static KomodoDragonSkin get(KomodoDragonVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(KomodoDragonVariant.DEFAULT));
         }
 
         public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {

@@ -38,6 +38,7 @@ public class ModEventBusEvents {
         event.put(OWEntityRegistry.LION.get(), LionEntity.createAttributes().build());
         event.put(OWEntityRegistry.PEACOCK.get(), PeacockEntity.createAttributes().build());
         event.put(OWEntityRegistry.GIRAFFE.get(), net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity.createAttributes().build());
+        event.put(OWEntityRegistry.KOMODO_DRAGON.get(), net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.createAttributes().build());
         event.put(OWEntityRegistry.CONDOR.get(), net.tiew.operationWild.entity.animals.flying.CondorEntity.createAttributes().build());
         event.put(OWEntityRegistry.COLOSSAL_SQUID.get(), ColossalSquidEntity.createAttributes().build());
         event.put(OWEntityRegistry.WHALE.get(), net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.createAttributes().build());

@@ -109,6 +109,9 @@ public class OWAdvancementProvider extends AdvancementProvider {
             AdvancementHolder giraffeTamingAdvancement =
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.GIRAFFE_SPAWN_EGG.get(), OWEntityRegistry.GIRAFFE.get(), "watchtower", AdvancementType.GOAL);
 
+            AdvancementHolder komodoDragonTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.KOMODO_DRAGON_SPAWN_EGG.get(), OWEntityRegistry.KOMODO_DRAGON.get(), "living_venom", AdvancementType.GOAL);
+
             AdvancementHolder condorTamingAdvancement =
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.CONDOR_SPAWN_EGG.get(), OWEntityRegistry.CONDOR.get(), "lord_of_the_peaks", AdvancementType.GOAL);
 

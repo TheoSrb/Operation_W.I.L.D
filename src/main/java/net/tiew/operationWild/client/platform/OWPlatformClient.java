@@ -89,9 +89,26 @@ public final class OWPlatformClient {
     private OWPlatformClient() {
     }
 
-    public static void recordVisualPose(OWPlatform platform, Matrix4f pose) {
+    private static final float PASSENGER_CAMERA_ROLL_SHARE = 0.5f;
+
+    public static void recordVisualPose(OWPlatform platform, Matrix4f pose, float partialTick) {
         Vec3 camera = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
         Matrix4f copy = new Matrix4f(pose);
+        float cx = (float) platform.profile().centerX();
+        float cz = (float) platform.profile().centerZ();
+        Vector3f center = copy.transformPosition(cx, 0f, cz, new Vector3f());
+        Vector3f alongX = copy.transformPosition(cx + 1f, 0f, cz, new Vector3f()).sub(center);
+        Vector3f alongZ = copy.transformPosition(cx, 0f, cz + 1f, new Vector3f()).sub(center);
+        net.minecraft.world.entity.Entity carrier = platform.carrier();
+        float bodyYaw = carrier instanceof net.minecraft.world.entity.LivingEntity living
+                ? Mth.rotLerp(partialTick, living.yBodyRotO, living.yBodyRot)
+                : Mth.rotLerp(partialTick, carrier.yRotO, carrier.getYRot());
+        OWPlatformTransform.BonePose bone = OWPlatformTransform.measure(camera.add(center.x, center.y, center.z),
+                new Vec3(alongX.x, alongX.y, alongX.z), new Vec3(alongZ.x, alongZ.y, alongZ.z),
+                Mth.lerp(partialTick, carrier.xo, carrier.getX()), Mth.lerp(partialTick, carrier.yo, carrier.getY()),
+                Mth.lerp(partialTick, carrier.zo, carrier.getZ()), bodyYaw);
+        if (bone == null) return;
+        platform.setAnimatedPose(bone);
         VISUAL_POSES.put(platform, new VisualPose(copy, new Matrix4f(copy).invert(), camera, Util.getMillis()));
     }
 
@@ -357,6 +374,21 @@ public final class OWPlatformClient {
         player.yBodyRotO += delta;
         player.setYHeadRot(player.getYHeadRot() + delta);
         player.yHeadRotO += delta;
+    }
+
+    @SubscribeEvent
+    public static void onCameraAngles(net.neoforged.neoforge.client.event.ViewportEvent.ComputeCameraAngles event) {
+        Minecraft mc = Minecraft.getInstance();
+        Player player = mc.player;
+        if (player == null || player.isPassenger() || !mc.options.getCameraType().isFirstPerson()) return;
+        net.tiew.operationWild.entity.platform.OWPlatformPhysics.StandInfo stand =
+                net.tiew.operationWild.entity.platform.OWPlatformPhysics.localStand(player);
+        if (stand == null || !(stand.platform().carrier() instanceof net.tiew.operationWild.entity.platform.IOWPlatformCarrier carrier)) return;
+        float partialTick = (float) event.getPartialTick();
+        float roll = stand.platform().isAnimated()
+                ? stand.platform().interpolated(partialTick).roll * PASSENGER_CAMERA_ROLL_SHARE
+                : carrier.platformCameraRoll(partialTick);
+        event.setRoll((float) (event.getRoll() + roll));
     }
 
     @SubscribeEvent

@@ -34,6 +34,7 @@ public final class OWPlatformPhysics {
         Vec3 grid;
         float yaw;
         int lastGround;
+        int since;
         long tickedAt = Long.MIN_VALUE;
         long carriedAt = Long.MIN_VALUE;
     }
@@ -76,7 +77,9 @@ public final class OWPlatformPhysics {
         Vec3 gridMove = transform.vectorToGrid(movement);
         if (!platform.gridBounds().inflate(0.5).intersects(gridBox.expandTowards(gridMove))) return movement;
 
-        List<VoxelShape> shapes = platform.collisionShapes();
+        List<VoxelShape> shapes = solidShapes(entity, platform, gridBox);
+        double lift = penetration(gridBox, shapes);
+        if (lift > 0.0) gridBox = gridBox.move(0.0, lift, 0.0);
         Vec3 result = collideWithShapes(gridMove, gridBox, shapes);
         boolean horizontalBlocked = result.x != gridMove.x || result.z != gridMove.z;
         boolean downBlocked = gridMove.y < 0 && result.y != gridMove.y;
@@ -98,14 +101,56 @@ public final class OWPlatformPhysics {
         if (downBlocked || isRestingOn(gridBox.move(result), shapes)) {
             recordContact(entity, platform, transform);
         }
-        if (entity instanceof Player && (result.x != gridMove.x || result.z != gridMove.z)) {
+        if (lift > 0.0) result = result.add(0.0, lift, 0.0);
+        if (entity instanceof Player && (result.x != gridMove.x || result.z != gridMove.z) && !isStandingOnPlatform(entity, platform)) {
             (entity.level().isClientSide() ? CLIENT_SIDE_TOUCH : SERVER_SIDE_TOUCH).put(entity, OWPlatformClock.now(entity.level()));
         }
 
         if (result.equals(gridMove)) return movement;
-        Vec3 world = transform.vectorToWorld(result);
-        return new Vec3(result.x == gridMove.x && result.z == gridMove.z ? movement.x : world.x, result.y,
-                result.x == gridMove.x && result.z == gridMove.z ? movement.z : world.z);
+        boolean horizontalKept = result.x == gridMove.x && result.z == gridMove.z;
+        if (horizontalKept && downBlocked) {
+            Vec3 intended = transform.vectorToGrid(new Vec3(movement.x, 0.0, movement.z));
+            return transform.vectorToWorld(new Vec3(intended.x, result.y, intended.z));
+        }
+        return transform.vectorToWorld(result);
+    }
+
+    private static final double PENETRATION_TOLERANCE = 0.01;
+    private static final int SETTLE_TICKS = 20;
+
+    private static List<VoxelShape> solidShapes(Entity entity, OWPlatform platform, AABB gridBox) {
+        List<VoxelShape> shapes = platform.collisionShapes();
+        double deckBottom = -platform.profile().deckThickness();
+        if (gridBox.minY >= deckBottom - 1.0E-3) return shapes;
+        List<AABB> decks = platform.deckBoxes();
+        boolean player = entity instanceof Player;
+        List<VoxelShape> kept = null;
+        for (int i = 0; i < decks.size(); i++) {
+            AABB deck = decks.get(i);
+            boolean under = gridBox.maxX > deck.minX + 1.0E-3 && gridBox.minX < deck.maxX - 1.0E-3
+                    && gridBox.maxZ > deck.minZ + 1.0E-3 && gridBox.minZ < deck.maxZ - 1.0E-3;
+            if (player && !under) continue;
+            if (kept == null) kept = new java.util.ArrayList<>(shapes);
+            kept.set(i, Shapes.empty());
+        }
+        return kept == null ? shapes : kept;
+    }
+
+    private static boolean isStandingOnPlatform(Entity entity, OWPlatform platform) {
+        Contact contact = contacts(entity).get(entity);
+        return contact != null && contact.platform == platform && entity.tickCount - contact.lastGround <= 2;
+    }
+
+    public static boolean isSettledOnPlatform(Entity entity) {
+        Contact contact = contacts(entity).get(entity);
+        return contact != null && contact.platform.isActive() && entity.tickCount - contact.lastGround <= AIR_GRACE_TICKS
+                && entity.tickCount - contact.since >= SETTLE_TICKS;
+    }
+
+    private static double penetration(AABB gridBox, List<VoxelShape> shapes) {
+        double down = Shapes.collide(Direction.Axis.Y, gridBox.move(0.0, PENETRATION_TOLERANCE, 0.0), shapes, -PENETRATION_TOLERANCE);
+        double lift = PENETRATION_TOLERANCE + down;
+        return lift > 1.0E-9 ? lift : 0.0;
     }
 
     private static boolean isRestingOn(AABB gridBox, List<VoxelShape> shapes) {
@@ -143,6 +188,7 @@ public final class OWPlatformPhysics {
             contact.platform = platform;
             contact.yaw = transform.yaw;
             contact.grid = transform.toGrid(entity.position());
+            contact.since = entity.tickCount;
             map.put(entity, contact);
         }
         contact.lastGround = entity.tickCount;
@@ -187,7 +233,7 @@ public final class OWPlatformPhysics {
         }
         long now = OWPlatformClock.now(entity.level());
         contact.tickedAt = now;
-        holdStill(entity);
+        if (entity.tickCount - contact.since >= SETTLE_TICKS) holdStill(entity);
         if (!simulatesHere(entity) || contact.grid == null || contact.carriedAt == now) return;
         if (platform.lastTickTime() != now) return;
         if (!apply(entity, contact, platform.current())) map.remove(entity);
@@ -269,7 +315,7 @@ public final class OWPlatformPhysics {
         if (platform == null || !platform.isCollidable()) return false;
         Vec3 grid = platform.current().toGrid(entity.position());
         double margin = entity.getBbWidth() / 2.0 + 0.5;
-        return grid.y > -1.0 && grid.x > -margin && grid.x < platform.profile().width() + margin
+        return grid.x > -margin && grid.x < platform.profile().width() + margin
                 && grid.z > -margin && grid.z < platform.profile().length() + margin;
     }
 

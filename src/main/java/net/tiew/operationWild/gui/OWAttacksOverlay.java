@@ -131,6 +131,9 @@ public class OWAttacksOverlay {
             net.tiew.operationWild.entity.animals.terrestrial.PeacockEntity featherPeacock =
                     attack.getId() == OWAttacksHandler.FEATHER_VOLLEY_ID
                             && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.PeacockEntity fp ? fp : null;
+            net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity acidKomodo =
+                    attack.getId() == OWAttacksHandler.KOMODO_ACID_SPIT_ID
+                            && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity ak ? ak : null;
             boolean glideBlocked = entity.isGliding() && (featherPeacock != null || attack.isUltimate());
 
             boolean isCharging = attack instanceof OWChargedAttack
@@ -168,6 +171,9 @@ public class OWAttacksOverlay {
                     fillProgress = featherPeacock.getFeatherStock() > 0 ? 1.0f : featherPeacock.featherRegenProgress();
                     isGlowing    = featherPeacock.isFeatherAiming();
                 }
+            } else if (acidKomodo != null) {
+                fillProgress = acidKomodo.getAcidStock() > 0 ? 1.0f : acidKomodo.acidRegenProgress();
+                isGlowing    = acidKomodo.isAcidSpitting();
             } else if (sharedCooldown > 0f) {
                 fillProgress = 1.0f - sharedCooldown;
             } else if (isVenomFangs && entity instanceof BoaEntity boa) {
@@ -353,6 +359,10 @@ public class OWAttacksOverlay {
 
             if (featherPeacock != null) {
                 drawClanCallBadge(g, cardX, baseY, featherPeacock.getFeatherStock());
+            }
+
+            if (acidKomodo != null) {
+                drawClanCallBadge(g, cardX, baseY, acidKomodo.getAcidStock());
             }
         }
 

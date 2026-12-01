@@ -47,6 +47,7 @@ public class AnimalSoulItem extends Item {
             case "boa" -> 0x838549;
             case "peacock" -> 0x464BC1;
             case "giraffe" -> 0xE0AF7B;
+            case "komodo_dragon" -> 0x706964;
             case "kodiak" -> 0x7D4A05;
             case "crocodile" -> 0x5E7242;
             case "orca" -> 0x3A4A5A;

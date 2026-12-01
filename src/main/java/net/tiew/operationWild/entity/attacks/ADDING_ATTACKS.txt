@@ -45,6 +45,9 @@ IDs d'attaque déjà pris :
  40 → Girafe GIRAFFE_SENTINEL  (Sentinelle céleste — ultime, touche X, 5 Bénédictions requises : liens de soin, -35 % de dégâts, ange gardien)
  41 → Baleine WHALE_SECONDARY  (carte de clic droit provisoire, inutilisable : attaque à concevoir)
  42 → Baleine WHALE_ULTIMATE   (carte d'ultime provisoire, verrouillée : attaque à concevoir)
+ 44 → Komodo KOMODO_ACID_SPIT   (Crachat d'Acide — clic droit, 3 munitions : boule d'acide en cloche, flaque toxique à l'impact ; aiguillé dans ACTION_EXECUTE)
+ 45 → Komodo KOMODO_SECONDARY_2 (2e carte secondaire provisoire, inerte : attaque à concevoir)
+ 46 → Komodo KOMODO_ULTIMATE    (carte d'ultime provisoire, verrouillée : attaque à concevoir)
 
 ------------------------------------------------------------
 ARCHITECTURE — CLIENT vs SERVEUR

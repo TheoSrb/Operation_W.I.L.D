@@ -154,11 +154,13 @@ public final class OWPlatformBuilding {
         if (clicked.getY() < -1 || clicked.getY() >= platform.profile().height()) return false;
         float yaw = player.getYRot();
         player.setYRot(Mth.wrapDegrees(yaw - platform.current().yaw));
+        int count = held.getCount();
         try {
             return held.useOn(new net.minecraft.world.item.context.UseOnContext(player, InteractionHand.MAIN_HAND,
                     voidHit(platform, clicked, face, gridHit))).consumesAction();
         } finally {
             player.setYRot(yaw);
+            if (player.hasInfiniteMaterials()) held.setCount(count);
         }
     }
 
@@ -199,6 +201,20 @@ public final class OWPlatformBuilding {
         }
         player.swing(hand, true);
         carrier.onPlatformChanged();
+        reportLoad(player, carrier, platform);
+    }
+
+    private static void reportLoad(ServerPlayer player, IOWPlatformCarrier carrier, OWPlatform platform) {
+        int limit = carrier.platformBlockLimit();
+        if (limit == Integer.MAX_VALUE) return;
+        int count = platform.blockCount();
+        if (count <= limit) {
+            player.displayClientMessage(Component.translatable("message.ow.platform.load", count, limit), true);
+        } else {
+            int slowdown = Math.round((1f - platform.loadSpeedFactor()) * 100f);
+            player.displayClientMessage(Component.translatable("message.ow.platform.overloaded", count, limit, slowdown)
+                    .withStyle(net.minecraft.ChatFormatting.RED), true);
+        }
     }
 
     @Nullable

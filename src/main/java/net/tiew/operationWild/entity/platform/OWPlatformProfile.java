@@ -17,8 +17,11 @@ public record OWPlatformProfile(int width, int height, int length,
         return width * height * length;
     }
 
+    public static final int BUILD_REACH = 100;
+
     public boolean contains(int x, int y, int z) {
-        return x >= 0 && x < width && y >= 0 && y < height && z >= 0 && z < length;
+        if (y < 0 || y >= height) return false;
+        return Math.abs(x + 0.5 - centerX()) <= BUILD_REACH && Math.abs(z + 0.5 - centerZ()) <= BUILD_REACH;
     }
 
     public boolean onDeck(int x, int z) {

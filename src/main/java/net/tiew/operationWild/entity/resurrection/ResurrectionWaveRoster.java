@@ -49,6 +49,7 @@ public final class ResurrectionWaveRoster {
             Map.entry("boa", 2),
             Map.entry("tiger", 3),
             Map.entry("lion", 3),
+            Map.entry("komodo_dragon", 3),
             Map.entry("crocodile", 3),
             Map.entry("kodiak", 3),
             Map.entry("condor", 3),

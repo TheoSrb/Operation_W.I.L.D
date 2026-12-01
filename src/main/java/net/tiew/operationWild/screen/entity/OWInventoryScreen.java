@@ -174,6 +174,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
         switch (this.entity.getClass().getSimpleName()) {
             case "TigerEntity" -> entityScale = 22;
             case "CrocodileEntity" -> entityScale = 18;
+            case "KomodoDragonEntity" -> entityScale = 18;
             case "PeacockEntity" -> entityScale = 20;
             case "CondorEntity" -> entityScale = 14;
             case "GiraffeEntity" -> entityScale = 8;
@@ -449,6 +450,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             case "KodiakEntity":
                 return 160;
             case "CrocodileEntity":
+            case "KomodoDragonEntity":
                 return 144;
             case "OrcaEntity":
             case "WhaleEntity":

@@ -21,7 +21,7 @@ public abstract class MobPlatformMixin {
     @Inject(method = "updateControlFlags", at = @At("TAIL"))
     private void ow$holdStillOnPlatform(CallbackInfo ci) {
         Mob mob = (Mob) (Object) this;
-        if (OWPlatformPhysics.hasRecentContact(mob)) {
+        if (OWPlatformPhysics.isSettledOnPlatform(mob)) {
             this.goalSelector.setControlFlag(Goal.Flag.MOVE, false);
             this.goalSelector.setControlFlag(Goal.Flag.JUMP, false);
         }

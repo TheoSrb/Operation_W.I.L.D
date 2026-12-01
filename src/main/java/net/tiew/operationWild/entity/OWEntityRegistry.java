@@ -37,6 +37,7 @@ public class OWEntityRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<LionEntity>> LION = ENTITY_TYPES.register("lion", () -> EntityType.Builder.<LionEntity>of((type, world) -> new LionEntity(type, world, 1.03f, LionEntity.MAX_SOMNOLENCE, LionEntity.SOMNOLENCE_LOSS_INTERVAL), MobCategory.CREATURE).sized(1.3f, 1.5f).build("lion"));
     public static final DeferredHolder<EntityType<?>, EntityType<PeacockEntity>> PEACOCK = ENTITY_TYPES.register("peacock", () -> EntityType.Builder.<PeacockEntity>of((type, world) -> new PeacockEntity(type, world, 1.0f, PeacockEntity.MAX_SOMNOLENCE, PeacockEntity.SOMNOLENCE_LOSS_INTERVAL), MobCategory.CREATURE).sized(0.6f, 1.2f).build("peacock"));
     public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity>> GIRAFFE = ENTITY_TYPES.register("giraffe", () -> EntityType.Builder.<net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity>of((type, world) -> new net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity(type, world, 1.0f, net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity.MAX_SOMNOLENCE, net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity.SOMNOLENCE_LOSS_INTERVAL), MobCategory.CREATURE).sized(1.6f, 3.4f).clientTrackingRange(12).build("giraffe"));
+    public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity>> KOMODO_DRAGON = ENTITY_TYPES.register("komodo_dragon", () -> EntityType.Builder.<net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity>of((type, world) -> new net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity(type, world, 1.0f, net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.MAX_SOMNOLENCE, net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.SOMNOLENCE_LOSS_INTERVAL), MobCategory.CREATURE).sized(1.5f, 1.0f).build("komodo_dragon"));
     public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.animals.flying.CondorEntity>> CONDOR = ENTITY_TYPES.register("condor", () -> EntityType.Builder.<net.tiew.operationWild.entity.animals.flying.CondorEntity>of((type, world) -> new net.tiew.operationWild.entity.animals.flying.CondorEntity(type, world, 1.0f, net.tiew.operationWild.entity.animals.flying.CondorEntity.MAX_SOMNOLENCE, net.tiew.operationWild.entity.animals.flying.CondorEntity.SOMNOLENCE_LOSS_INTERVAL), MobCategory.CREATURE).sized(1.5f, 2.1f).clientTrackingRange(12).build("condor"));
     public static final DeferredHolder<EntityType<?>, EntityType<ColossalSquidEntity>> COLOSSAL_SQUID = ENTITY_TYPES.register("colossal_squid", () -> EntityType.Builder.<ColossalSquidEntity>of((type, world) -> new ColossalSquidEntity(type, world, 1.1f, ColossalSquidEntity.MAX_SOMNOLENCE, ColossalSquidEntity.SOMNOLENCE_LOSS_INTERVAL), MobCategory.WATER_CREATURE).sized(2.6f, 1.4f).build("colossal_squid"));
     public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.animals.aquatic.WhaleEntity>> WHALE = ENTITY_TYPES.register("whale", () -> EntityType.Builder.<net.tiew.operationWild.entity.animals.aquatic.WhaleEntity>of((type, world) -> new net.tiew.operationWild.entity.animals.aquatic.WhaleEntity(type, world, 1.3f, net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.MAX_SOMNOLENCE, net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.SOMNOLENCE_LOSS_INTERVAL), MobCategory.WATER_CREATURE).sized(2.6f, 2.4f).clientTrackingRange(16).build("whale"));
@@ -106,6 +107,25 @@ public class OWEntityRegistry {
                     .updateInterval(1)
                     .sized(0.6f, 0.6f)
                     .build("peacock_feather"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.misc.KomodoAcidBallEntity>> KOMODO_ACID_BALL =
+            ENTITY_TYPES.register("komodo_acid_ball", () -> EntityType.Builder
+                    .<net.tiew.operationWild.entity.misc.KomodoAcidBallEntity>of(net.tiew.operationWild.entity.misc.KomodoAcidBallEntity::new, MobCategory.MISC)
+                    .noSave()
+                    .noSummon()
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .sized(0.4f, 0.4f)
+                    .build("komodo_acid_ball"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.misc.KomodoAcidPoolEntity>> KOMODO_ACID_POOL =
+            ENTITY_TYPES.register("komodo_acid_pool", () -> EntityType.Builder
+                    .<net.tiew.operationWild.entity.misc.KomodoAcidPoolEntity>of(net.tiew.operationWild.entity.misc.KomodoAcidPoolEntity::new, MobCategory.MISC)
+                    .noSave()
+                    .noSummon()
+                    .clientTrackingRange(8)
+                    .sized(0.5f, 0.25f)
+                    .build("komodo_acid_pool"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<FeastPileEntity>> FEAST_PILE =
             ENTITY_TYPES.register("feast_pile", () -> EntityType.Builder

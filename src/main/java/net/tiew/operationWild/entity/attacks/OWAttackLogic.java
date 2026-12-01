@@ -440,6 +440,7 @@ public class OWAttackLogic {
         }
 
         tickPeacockFeathers(mc);
+        tickKomodoAcid(mc);
         tickDeferredRightPress(mc);
 
         if (peacockLinkAiming && (mc.player == null
@@ -1448,6 +1449,62 @@ public class OWAttackLogic {
         if (peacockFeatherQueued || peacockFeatherHeld) sendFeatherShot(OWAttacksHandler.PeacockAttacks.FEATHER_VOLLEY);
     }
 
+    private static boolean komodoAcidHeld = false;
+    private static long komodoAcidNextMs = 0L;
+    private static final long KOMODO_ACID_CADENCE_MS = OWAttacksConstants.KomodoDragon.ACID_CADENCE_TICKS * 50L;
+
+    private static boolean canClientSpitAcid(net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity komodo, Player player) {
+        if (komodo.getVitalEnergy() > komodo.getVitalEnergyCapacity() - OWAttacksConstants.KomodoDragon.ACID_ENERGY) {
+            komodo.canShowVitalEnergyLack = true;
+            return false;
+        }
+        return komodo.canSpitAcid() && !isCharging && !playerHoldsUsableItem(player)
+                && Minecraft.getInstance().screen == null;
+    }
+
+    private static void handleKomodoAcid(OWAttack attack,
+                                         net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity komodo,
+                                         Player player, int action) {
+        if (action == GLFW.GLFW_RELEASE) {
+            komodoAcidHeld = false;
+            return;
+        }
+        if (action != GLFW.GLFW_PRESS) return;
+        if (System.currentTimeMillis() - peacockMountedAtMs < PEACOCK_MOUNT_GRACE_MS) return;
+
+        if (!canClientSpitAcid(komodo, player)) {
+            if (komodo.getAcidStock() <= 0) player.playSound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BASS.value(), 0.6f, 0.6f);
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        komodoAcidHeld = true;
+        if (System.currentTimeMillis() >= komodoAcidNextMs) sendAcidSpit(attack);
+    }
+
+    private static void sendAcidSpit(OWAttack attack) {
+        PacketDistributor.sendToServer(new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_EXECUTE, 0f));
+        recordAttackClick(attack.getId(), false);
+        komodoAcidNextMs = System.currentTimeMillis() + KOMODO_ACID_CADENCE_MS;
+    }
+
+    private static void tickKomodoAcid(Minecraft mc) {
+        if (!komodoAcidHeld) return;
+        if (mc.player == null
+                || !(mc.player.getVehicle() instanceof net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity komodo)
+                || komodo.getControllingPassenger() != mc.player
+                || OWAttacksHandler.getActiveSecondary(komodo) != OWAttacksHandler.KomodoDragonAttacks.ACID_SPIT
+                || GLFW.glfwGetMouseButton(mc.getWindow().getWindow(), GLFW.GLFW_MOUSE_BUTTON_RIGHT) != GLFW.GLFW_PRESS) {
+            komodoAcidHeld = false;
+            return;
+        }
+        if (System.currentTimeMillis() < komodoAcidNextMs) return;
+        if (!canClientSpitAcid(komodo, mc.player)) {
+            komodoAcidHeld = false;
+            return;
+        }
+        sendAcidSpit(OWAttacksHandler.KomodoDragonAttacks.ACID_SPIT);
+    }
+
     private static void handleColossalSquidMaelstrom(OWAttack attack,
                                                      net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity squid,
                                                      Player player) {
@@ -1800,7 +1857,8 @@ public class OWAttackLogic {
         OWChargedAttack charged = OWAttacksHandler.findChargedAttack(owEntity, GLFW.GLFW_MOUSE_BUTTON_RIGHT);
         if (instant == null && charged == null) return false;
         if (instant != null && (instant.getId() == OWAttacksHandler.WHIRLWIND_FISTS_ID
-                || instant.getId() == OWAttacksHandler.FEATHER_VOLLEY_ID)) return false;
+                || instant.getId() == OWAttacksHandler.FEATHER_VOLLEY_ID
+                || instant.getId() == OWAttacksHandler.KOMODO_ACID_SPIT_ID)) return false;
         rightPressPending = true;
         rightPressPendingMs = System.currentTimeMillis();
         return true;
@@ -2085,6 +2143,23 @@ public class OWAttackLogic {
             if (link != null && link.getId() == OWAttacksHandler.FEATHER_VOLLEY_ID) {
                 handlePeacockFeather(link, peacock, mc.player, event.getAction());
                 if (event.getAction() == GLFW.GLFW_PRESS) event.setCanceled(true);
+                return;
+            }
+        }
+
+        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT
+                && owEntity instanceof net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity komodo) {
+            OWAttack acid = OWAttacksHandler.findInstantAttack(owEntity, event.getButton());
+            if (acid != null && acid.getId() == OWAttacksHandler.KOMODO_ACID_SPIT_ID) {
+                handleKomodoAcid(acid, komodo, mc.player, event.getAction());
+                if (event.getAction() == GLFW.GLFW_PRESS) event.setCanceled(true);
+                return;
+            }
+            if (acid != null) {
+                if (event.getAction() == GLFW.GLFW_PRESS) {
+                    recordAttackClick(acid.getId(), true);
+                    event.setCanceled(true);
+                }
                 return;
             }
         }

@@ -31,7 +31,7 @@ public class OWPlatformLayer<T extends OWEntity, M extends EntityModel<T>> exten
         if (scale > 1.0E-4f) poseStack.scale(1f / scale, 1f / scale, 1f / scale);
         poseStack.mulPose(Axis.XP.rotationDegrees(180f));
         poseStack.translate(-platform.profile().centerX(), 0, -platform.profile().centerZ());
-        OWPlatformClient.recordVisualPose(platform, poseStack.last().pose());
+        OWPlatformClient.recordVisualPose(platform, poseStack.last().pose(), partialTick);
         OWPlatformRenderer.renderGrid(platform, partialTick, poseStack, bufferSource);
         poseStack.popPose();
     }

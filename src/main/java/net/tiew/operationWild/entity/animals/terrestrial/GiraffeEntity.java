@@ -101,6 +101,8 @@ public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IO
     public static final OWPlatformProfile PLATFORM_PROFILE = new OWPlatformProfile(7, 5, 6, 2, 2, 3, 2,
             33.0 / 16.0, -3.0 / 16.0, 2.0 / 16.0, null, List.of(3), List.of(), null, 0.0);
     private static final double PLATFORM_DROP_LYING = 30.0 / 16.0;
+    private static final double PLATFORM_TILT_PIVOT_UP = 41.0 / 16.0;
+    private static final float PLATFORM_CAMERA_ROLL_SHARE = 0.5f;
     private static final double PLATFORM_DROP_SWIMMING = 0.93;
     private static final double PLATFORM_DROP_KNOCKED_OUT = 33.0 / 16.0 - 0.5;
     private static final double PLATFORM_SWIM_MIN_DEPTH = 0.5;
@@ -323,6 +325,31 @@ public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IO
     @Override
     public OWPlatformProfile platformProfile() {
         return PLATFORM_PROFILE;
+    }
+
+    @Override
+    public float platformRoll(float partialTick) {
+        return this.getBankRoll(partialTick);
+    }
+
+    @Override
+    public int platformBlockLimit() {
+        return 30;
+    }
+
+    @Override
+    public boolean platformDismountOnDeck() {
+        return false;
+    }
+
+    @Override
+    public double platformTiltPivotUp() {
+        return PLATFORM_TILT_PIVOT_UP;
+    }
+
+    @Override
+    public float platformCameraRoll(float partialTick) {
+        return this.getBankCameraRoll(partialTick) * PLATFORM_CAMERA_ROLL_SHARE;
     }
 
     private boolean isPlatformTippedOver() {

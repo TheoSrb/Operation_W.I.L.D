@@ -1290,4 +1290,40 @@ public class OWAttacksConstants {
         public static final float COMBO_KNOCKBACK = 1.6f;
         public static final float COMBO_FINISHER_KNOCKBACK = 2.6f;
     }
+
+    public static class KomodoDragon {
+        public static final int COMBO_TIME_MAX = 18;
+        public static final int COMBO_TIME_TO_HIT = 10;
+        public static final int SLAM_TIME_MAX = 30;
+        public static final int SLAM_TIME_TO_HIT = 16;
+        public static final int SLAM_RECOVERY = 10;
+        public static final double COMBO_WIDTH = 3.0;
+        public static final double COMBO_HEIGHT = 3.0;
+        public static final double COMBO_REACH = 1.8;
+        public static final float COMBO_KNOCKBACK = 0.6f;
+        public static final float SLAM_KNOCKBACK = 2.2f;
+        public static final int BITE_POISON_TICKS = 100;
+        public static final int BITE_POISON_AMPLIFIER = 0;
+
+        public static final int ACID_MAX_STOCK = 3;
+        public static final int ACID_REGEN_TICKS = 100;
+        public static final float ACID_ENERGY = 12f;
+        public static final int ACID_CADENCE_TICKS = 14;
+        public static final int ACID_CADENCE_SLACK_TICKS = 2;
+        public static final int ACID_RELEASE_TICKS = 6;
+        public static final int ACID_SPIT_ANIMATION_TICKS = 14;
+        public static final double ACID_SPEED = 0.85;
+        public static final double ACID_UPWARD_BOOST = 0.18;
+        public static final double ACID_GRAVITY = 0.07;
+        public static final int ACID_LIFETIME_TICKS = 60;
+        public static final float ACID_HIT_DAMAGE = 3f;
+        public static final int ACID_HIT_POISON_TICKS = 80;
+        public static final int ACID_HIT_POISON_AMPLIFIER = 1;
+
+        public static final float POOL_RADIUS = 1.8f;
+        public static final int POOL_DURATION_TICKS = 120;
+        public static final int POOL_TICK_INTERVAL = 10;
+        public static final int POOL_POISON_TICKS = 60;
+        public static final int POOL_POISON_AMPLIFIER = 0;
+    }
 }

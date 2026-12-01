@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_komodo_dragon": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:komodo_dragon"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.living_venom.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:komodo_dragon_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.living_venom.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_komodo_dragon"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

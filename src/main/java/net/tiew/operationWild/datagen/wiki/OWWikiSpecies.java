@@ -43,6 +43,7 @@ public record OWWikiSpecies(EntityType<?> type, Class<? extends OWEntity> implem
                 of(OWEntityRegistry.LION.get(), LionEntity.class),
                 of(OWEntityRegistry.PEACOCK.get(), PeacockEntity.class),
                 of(OWEntityRegistry.GIRAFFE.get(), net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity.class),
+                of(OWEntityRegistry.KOMODO_DRAGON.get(), net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.class),
                 of(OWEntityRegistry.CONDOR.get(), net.tiew.operationWild.entity.animals.flying.CondorEntity.class),
                 of(OWEntityRegistry.COLOSSAL_SQUID.get(), ColossalSquidEntity.class),
                 of(OWEntityRegistry.WHALE.get(), net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.class));

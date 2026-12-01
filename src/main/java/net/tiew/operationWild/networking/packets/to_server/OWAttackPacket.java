@@ -201,6 +201,14 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                         return;
                     }
 
+                    if (packet.attackId() == OWAttackIds.KOMODO_ACID_SPIT) {
+                        if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity komodoAcid)
+                            komodoAcid.spitAcid();
+                        return;
+                    }
+
+                    if (packet.attackId() == OWAttackIds.KOMODO_SECONDARY_2) return;
+
                     if (packet.attackId() == OWAttackIds.HIPPO_ROLL) {
                         if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.HippopotamusEntity hippo)
                             hippo.toggleRoll();
@@ -281,6 +289,7 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                         case OWAttackIds.ROYAL_SWEEP ->
                                 entity instanceof net.tiew.operationWild.entity.animals.terrestrial.PeacockEntity peacockSweep
                                         && peacockSweep.activateRoyalSweep();
+                        case OWAttackIds.KOMODO_ULTIMATE -> false;
                         default -> true;
                     };
 

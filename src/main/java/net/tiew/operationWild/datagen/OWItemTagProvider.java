@@ -252,6 +252,14 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(Items.GLOW_BERRIES)
                 .add(OWItems.SAVAGE_BERRIES.get());
 
+        tag(OWTags.Items.KOMODO_DRAGON_FOOD)
+                .add(Items.BEEF)
+                .add(Items.MUTTON)
+                .add(Items.PORKCHOP)
+                .add(Items.CHICKEN)
+                .add(Items.RABBIT)
+                .add(Items.ROTTEN_FLESH);
+
         tag(OWTags.Items.CONDOR_FOOD)
                 .add(Items.BEEF)
                 .add(Items.MUTTON)
