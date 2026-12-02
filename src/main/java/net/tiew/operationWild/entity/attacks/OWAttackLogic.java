@@ -23,7 +23,9 @@ import net.tiew.operationWild.entity.animals.terrestrial.BoaEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.KangarooEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.KodiakEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity;
+import net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.TigerEntity;
+import net.tiew.operationWild.entity.animals.aquatic.WalrusEntity;
 import net.tiew.operationWild.networking.packets.to_server.OWAttackPacket;
 import net.tiew.operationWild.networking.packets.to_server.OWSelectSecondaryAttackPacket;
 import org.lwjgl.glfw.GLFW;
@@ -441,6 +443,9 @@ public class OWAttackLogic {
 
         tickPeacockFeathers(mc);
         tickKomodoAcid(mc);
+        tickRhinoCharge(mc);
+        tickWalrusBlubber(mc);
+        tickWalrusWall(mc);
         tickDeferredRightPress(mc);
 
         if (peacockLinkAiming && (mc.player == null
@@ -516,6 +521,8 @@ public class OWAttackLogic {
         applyTelluricStompFov(event);
         applySprintRushFov(event);
         applySlideFov(event);
+        applyRhinoChargeFov(event);
+        applyWalrusFov(event);
 
         // Orca Tidal Rush — FOV increase (sensation de vitesse)
         if (orcaDashEffectStartMs >= 0) {
@@ -664,7 +671,10 @@ public class OWAttackLogic {
     private static final float SPRINT_RUSH_FOV_GAIN = 0.14f;
 
     private static void applySlideFov(ComputeFovModifierEvent event) {
-        if (!(event.getPlayer().getVehicle() instanceof net.tiew.operationWild.entity.OWEntity mount)) return;
+        net.tiew.operationWild.entity.OWEntity piloted = net.tiew.operationWild.entity.OWRemotePilots.pilotedBy(event.getPlayer());
+        net.tiew.operationWild.entity.OWEntity mount = piloted != null ? piloted
+                : event.getPlayer().getVehicle() instanceof net.tiew.operationWild.entity.OWEntity ridden ? ridden : null;
+        if (mount == null) return;
         float modifier = mount.slideFovModifier() * mount.glideFovModifier()
                 * (mount instanceof net.tiew.operationWild.entity.OWSemiFlyingEntity flyer ? flyer.flightFovModifier() : 1f);
         if (modifier <= 1.001f) return;
@@ -751,6 +761,8 @@ public class OWAttackLogic {
         applyDeathRollShake(event);
         applyTelluricStompShake(event);
         applyShoulderBashShake(event);
+        applyRhinoChargeShake(event);
+        applyWalrusShake(event);
 
         // Orca Tidal Rush — secousse frontale + légère bascule au déclenchement
         if (orcaDashEffectStartMs >= 0) {
@@ -1505,6 +1517,179 @@ public class OWAttackLogic {
         sendAcidSpit(OWAttacksHandler.KomodoDragonAttacks.ACID_SPIT);
     }
 
+    private static boolean rhinoChargeHeld = false;
+    private static boolean rhinoChargeSent = false;
+
+    private static void handleRhinoCharge(OWAttack attack, RhinocerosEntity rhinoceros, Player player, int action) {
+        if (action == GLFW.GLFW_RELEASE) {
+            releaseRhinoCharge(OWAttackPacket.ACTION_CHARGE_RELEASE);
+            return;
+        }
+        if (action != GLFW.GLFW_PRESS || rhinoChargeHeld) return;
+        if (rhinoceros.isChargeRunning()) {
+            rhinoceros.brakeLocally();
+            PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.RHINO_CHARGE_ID, OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
+            recordAttackClick(attack.getId(), false);
+            return;
+        }
+        if (System.currentTimeMillis() - peacockMountedAtMs < PEACOCK_MOUNT_GRACE_MS) return;
+
+        if (getSharedSecondaryProgress(rhinoceros) > 0f || !rhinoceros.canPrepareCharge() || isCharging
+                || playerHoldsUsableItem(player)) {
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        if (!rhinoceros.hasChargeEnergy()) {
+            rhinoceros.canShowVitalEnergyLack = true;
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        rhinoChargeHeld = true;
+        rhinoChargeSent = false;
+        tryStartRhinoCharge(rhinoceros);
+    }
+
+    private static void tryStartRhinoCharge(RhinocerosEntity rhinoceros) {
+        if (rhinoChargeSent || rhinoceros.isCombo() || !rhinoceros.canPrepareCharge()) return;
+        rhinoChargeSent = true;
+        PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.RHINO_CHARGE_ID, OWAttackPacket.ACTION_CHARGE_START, 0f));
+        recordAttackClick(OWAttacksHandler.RHINO_CHARGE_ID, false);
+    }
+
+    private static void releaseRhinoCharge(byte action) {
+        if (rhinoChargeHeld && rhinoChargeSent) {
+            PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.RHINO_CHARGE_ID, action, 0f));
+        }
+        rhinoChargeHeld = false;
+        rhinoChargeSent = false;
+    }
+
+    private static void tickRhinoCharge(Minecraft mc) {
+        if (!rhinoChargeHeld) return;
+        if (mc.player == null || !(mc.player.getVehicle() instanceof RhinocerosEntity rhinoceros)
+                || rhinoceros.getControllingPassenger() != mc.player) {
+            rhinoChargeHeld = false;
+            rhinoChargeSent = false;
+            return;
+        }
+        if (mc.screen != null) {
+            releaseRhinoCharge(OWAttackPacket.ACTION_CHARGE_CANCEL);
+            return;
+        }
+        if (GLFW.glfwGetMouseButton(mc.getWindow().getWindow(), GLFW.GLFW_MOUSE_BUTTON_RIGHT) != GLFW.GLFW_PRESS) {
+            releaseRhinoCharge(OWAttackPacket.ACTION_CHARGE_RELEASE);
+            return;
+        }
+        tryStartRhinoCharge(rhinoceros);
+    }
+
+    private static boolean walrusBlubberHeld = false;
+    private static boolean walrusBlubberSent = false;
+
+    private static void handleWalrusBlubber(OWAttack attack, WalrusEntity walrus, Player player, int action) {
+        if (action == GLFW.GLFW_RELEASE) {
+            releaseWalrusBlubber();
+            return;
+        }
+        if (action != GLFW.GLFW_PRESS || walrusBlubberHeld) return;
+        if (System.currentTimeMillis() - peacockMountedAtMs < PEACOCK_MOUNT_GRACE_MS) return;
+
+        if (getSharedSecondaryProgress(walrus) > 0f || !walrus.canBraceBlubber() || isCharging
+                || playerHoldsUsableItem(player)) {
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        if (!walrus.hasBlubberEnergy()) {
+            walrus.canShowVitalEnergyLack = true;
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        walrusBlubberHeld = true;
+        walrusBlubberSent = false;
+        tryStartWalrusBlubber(walrus);
+    }
+
+    private static void tryStartWalrusBlubber(WalrusEntity walrus) {
+        if (walrusBlubberSent || walrus.isCombo() || !walrus.canBraceBlubber()) return;
+        walrusBlubberSent = true;
+        PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.WALRUS_BLUBBER_ID, OWAttackPacket.ACTION_CHARGE_START, 0f));
+        recordAttackClick(OWAttacksHandler.WALRUS_BLUBBER_ID, false);
+    }
+
+    private static void releaseWalrusBlubber() {
+        if (walrusBlubberHeld && walrusBlubberSent) {
+            PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.WALRUS_BLUBBER_ID, OWAttackPacket.ACTION_CHARGE_RELEASE, 0f));
+        }
+        walrusBlubberHeld = false;
+        walrusBlubberSent = false;
+    }
+
+    private static void tickWalrusBlubber(Minecraft mc) {
+        if (!walrusBlubberHeld) return;
+        if (mc.player == null || !(mc.player.getVehicle() instanceof WalrusEntity walrus)
+                || walrus.getControllingPassenger() != mc.player) {
+            walrusBlubberHeld = false;
+            walrusBlubberSent = false;
+            return;
+        }
+        boolean pressed = GLFW.glfwGetMouseButton(mc.getWindow().getWindow(), GLFW.GLFW_MOUSE_BUTTON_RIGHT) == GLFW.GLFW_PRESS;
+        if (mc.screen != null || !pressed) {
+            releaseWalrusBlubber();
+            return;
+        }
+        tryStartWalrusBlubber(walrus);
+    }
+
+    private static void tickWalrusWall(Minecraft mc) {
+        if (mc.player == null || !(mc.player.getRootVehicle() instanceof WalrusEntity walrus)) return;
+        long startMs = getUltimateStart(walrus.getId(), OWAttacksHandler.WALRUS_WALL_ID);
+        if (startMs == -1L || walrus.isWallActive()) return;
+        if (System.currentTimeMillis() - startMs > WALRUS_WALL_GRACE_MS) removeUltimateStart(walrus.getId(), OWAttacksHandler.WALRUS_WALL_ID);
+    }
+
+    private static final long WALRUS_WALL_GRACE_MS = 1500L;
+
+    private static void applyWalrusShake(ViewportEvent.ComputeCameraAngles event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || !(mc.player.getRootVehicle() instanceof WalrusEntity walrus)) return;
+
+        float amplitude = walrus.getBlubberShake() * 4.5f;
+        amplitude *= net.tiew.operationWild.ClientConfig.CAMERA_SHAKE_INTENSITY.get().floatValue();
+        if (amplitude <= 0.01f) return;
+
+        long t = System.currentTimeMillis();
+        event.setRoll(event.getRoll() + amplitude * 0.6f * (float) Math.sin(t / 27.0));
+        event.setPitch(event.getPitch() + amplitude * 0.7f * (float) Math.cos(t / 35.0));
+        event.setYaw(event.getYaw() + amplitude * 0.35f * (float) Math.sin(t / 31.0));
+    }
+
+    private static void applyWalrusFov(ComputeFovModifierEvent event) {
+        if (!(event.getPlayer().getVehicle() instanceof WalrusEntity walrus)) return;
+        float hold = walrus.holdBlend(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true));
+        if (hold > 0f) event.setNewFovModifier(event.getNewFovModifier() * (1.0f - 0.07f * hold));
+    }
+
+    private static void applyRhinoChargeShake(ViewportEvent.ComputeCameraAngles event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || !(mc.player.getRootVehicle() instanceof RhinocerosEntity rhinoceros)) return;
+
+        float amplitude = rhinoceros.getChargeShake() * 6f + 0.7f * rhinoceros.getPawProgress() * rhinoceros.getPawProgress();
+        if (rhinoceros.isChargeRunning()) amplitude += 0.55f * rhinoceros.chargeSpeedRatio();
+        amplitude *= net.tiew.operationWild.ClientConfig.CAMERA_SHAKE_INTENSITY.get().floatValue();
+        if (amplitude <= 0.01f) return;
+
+        long t = System.currentTimeMillis();
+        event.setRoll(event.getRoll() + amplitude * 0.6f * (float) Math.sin(t / 29.0));
+        event.setPitch(event.getPitch() + amplitude * 0.7f * (float) Math.cos(t / 37.0));
+        event.setYaw(event.getYaw() + amplitude * 0.35f * (float) Math.sin(t / 33.0));
+    }
+
+    private static void applyRhinoChargeFov(ComputeFovModifierEvent event) {
+        if (!(event.getPlayer().getVehicle() instanceof RhinocerosEntity rhinoceros)) return;
+        float paw = rhinoceros.getPawProgress();
+        if (paw > 0f) event.setNewFovModifier(event.getNewFovModifier() * (1.0f - 0.12f * paw));
+    }
+
     private static void handleColossalSquidMaelstrom(OWAttack attack,
                                                      net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity squid,
                                                      Player player) {
@@ -1626,7 +1811,7 @@ public class OWAttackLogic {
         OWEntity owEntity = RedPandaEntity.resolveControlledEntity(mc.player);
         if (owEntity == null || owEntity instanceof net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity) return;
         if (isLocalPlayerGrabbed(owEntity, mc.player)) return;
-        if (!isCarriedOnShoulder(owEntity) && owEntity.getPassengers().indexOf(mc.player) != 0) return;
+        if (!net.tiew.operationWild.entity.OWCarriedCompanions.isDrivenBy(owEntity, mc.player)) return;
         if (!owEntity.canPilotAttacks(mc.player)) return;
 
         OWAttack attack = OWAttacksHandler.findInstantAttack(owEntity, event.getKey());
@@ -1644,6 +1829,18 @@ public class OWAttackLogic {
             removeUltimateStart(mimicking.getId(), attack.getId());
             setCooldownEnd(mimicking.getId(), attack.getId(),
                     System.currentTimeMillis() + (long) attack.getCooldownTicks() * 50L);
+            PacketDistributor.sendToServer(new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_EXECUTE, 0f));
+            recordAttackClick(attack.getId(), false);
+            return;
+        }
+
+        if (attack.getId() == OWAttacksHandler.WALRUS_WALL_ID
+                && owEntity instanceof WalrusEntity walledWalrus && walledWalrus.isWallActive()) {
+            if (!walledWalrus.isWallShatterable() || !walledWalrus.canUseUltimate()) {
+                recordAttackClick(attack.getId(), true);
+                return;
+            }
+            removeUltimateStart(walledWalrus.getId(), attack.getId());
             PacketDistributor.sendToServer(new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_EXECUTE, 0f));
             recordAttackClick(attack.getId(), false);
             return;
@@ -1786,6 +1983,64 @@ public class OWAttackLogic {
         return net.tiew.operationWild.entity.OWCarriedCompanions.isCarried(owEntity);
     }
 
+    private static void handlePerchedVulture(net.tiew.operationWild.entity.animals.flying.VultureEntity vulture, Minecraft mc, InputEvent.MouseButton.Pre event) {
+        if (event.getButton() != GLFW.GLFW_MOUSE_BUTTON_RIGHT || event.getAction() != GLFW.GLFW_PRESS) return;
+        if (net.tiew.operationWild.event.OWItemUseRestrictions.holdsRightClickItem(mc.player)) return;
+        if (mc.hitResult != null && mc.hitResult.getType() == net.minecraft.world.phys.HitResult.Type.ENTITY) return;
+        if (mc.player.isShiftKeyDown()) {
+            if (!mc.player.getMainHandItem().isEmpty()) return;
+            PacketDistributor.sendToServer(new net.tiew.operationWild.networking.packets.to_server.RedPandaDismountPacket());
+            event.setCanceled(true);
+            return;
+        }
+        if (mc.hitResult != null && mc.hitResult.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) return;
+
+        event.setCanceled(true);
+        if (vulture.isLaunching()) return;
+        OWAttack soar = OWAttacksHandler.VultureAttacks.SOAR;
+        if (vulture.getVitalEnergy() > vulture.getVitalEnergyCapacity() - vulture.takeoffEnergyCost()) {
+            vulture.canShowVitalEnergyLack = true;
+            recordAttackClick(soar.getId(), true);
+            return;
+        }
+        PacketDistributor.sendToServer(new OWAttackPacket(soar.getId(), OWAttackPacket.ACTION_EXECUTE, 0f));
+        recordAttackClick(soar.getId(), false);
+    }
+
+    private static void handlePilotedVulture(net.tiew.operationWild.entity.animals.flying.VultureEntity vulture, Player player, InputEvent.MouseButton.Pre event) {
+        if (event.getAction() != GLFW.GLFW_PRESS) return;
+        event.setCanceled(true);
+
+        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            long comboEnd = comboEndMsByEntity.getOrDefault(vulture.getId(), -1L);
+            boolean onCooldown = comboEnd > System.currentTimeMillis() || !vulture.canStartCombo();
+            recordComboClick(onCooldown);
+            if (!onCooldown) {
+                comboEndMsByEntity.put(vulture.getId(), System.currentTimeMillis() + OWAttacksHandler.getComboMaxTimer(vulture.getClass()) * 50L);
+            }
+            PacketDistributor.sendToServer(new net.tiew.operationWild.networking.packets.to_server.ClientPressedLeftClick(false));
+            return;
+        }
+        if (event.getButton() != GLFW.GLFW_MOUSE_BUTTON_RIGHT) return;
+        if (Minecraft.getInstance().options.keyShift.isDown()) {
+            PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.VultureAttacks.SOAR.getId(), OWAttackPacket.ACTION_COMPANION_DISMOUNT, 0f));
+            return;
+        }
+
+        OWAttack gust = OWAttacksHandler.VultureAttacks.GUST;
+        if (!vulture.canUseGust()) {
+            recordAttackClick(gust.getId(), true);
+            return;
+        }
+        if (vulture.getVitalEnergy() > vulture.getVitalEnergyCapacity() - gust.getEnergyRequired()) {
+            vulture.canShowVitalEnergyLack = true;
+            recordAttackClick(gust.getId(), true);
+            return;
+        }
+        PacketDistributor.sendToServer(new OWAttackPacket(gust.getId(), OWAttackPacket.ACTION_EXECUTE, 0f));
+        recordAttackClick(gust.getId(), false);
+    }
+
     private static long chameleonTonguePressMs = -1L;
 
     private static boolean handleChameleonTongue(net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity chameleon) {
@@ -1858,7 +2113,9 @@ public class OWAttackLogic {
         if (instant == null && charged == null) return false;
         if (instant != null && (instant.getId() == OWAttacksHandler.WHIRLWIND_FISTS_ID
                 || instant.getId() == OWAttacksHandler.FEATHER_VOLLEY_ID
-                || instant.getId() == OWAttacksHandler.KOMODO_ACID_SPIT_ID)) return false;
+                || instant.getId() == OWAttacksHandler.KOMODO_ACID_SPIT_ID
+                || instant.getId() == OWAttacksHandler.RHINO_CHARGE_ID
+                || instant.getId() == OWAttacksHandler.WALRUS_BLUBBER_ID)) return false;
         rightPressPending = true;
         rightPressPendingMs = System.currentTimeMillis();
         return true;
@@ -1903,7 +2160,7 @@ public class OWAttackLogic {
         if (owEntity == null || owEntity instanceof net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity) return;
         // Avant toute chose : la proie ne pilote pas. On laisse passer ses clics.
         if (isLocalPlayerGrabbed(owEntity, mc.player)) return;
-        if (!isCarriedOnShoulder(owEntity) && owEntity.getPassengers().indexOf(mc.player) != 0) return;
+        if (!net.tiew.operationWild.entity.OWCarriedCompanions.isDrivenBy(owEntity, mc.player)) return;
         if (!owEntity.canPilotAttacks(mc.player)) return;
 
         // Panda roux — Orbe de Soin : lancer instantané au clic droit, avant tout le reste. Porté
@@ -1941,6 +2198,12 @@ public class OWAttackLogic {
 
             handleRedPandaHealOrb(redPanda);
             event.setCanceled(true);
+            return;
+        }
+
+        if (owEntity instanceof net.tiew.operationWild.entity.animals.flying.VultureEntity vulture) {
+            if (vulture.isCarried()) handlePerchedVulture(vulture, mc, event);
+            else handlePilotedVulture(vulture, mc.player, event);
             return;
         }
 
@@ -2160,6 +2423,24 @@ public class OWAttackLogic {
                     recordAttackClick(acid.getId(), true);
                     event.setCanceled(true);
                 }
+                return;
+            }
+        }
+
+        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT && owEntity instanceof RhinocerosEntity rhinoceros) {
+            OWAttack charge = OWAttacksHandler.findInstantAttack(owEntity, event.getButton());
+            if (charge != null && charge.getId() == OWAttacksHandler.RHINO_CHARGE_ID) {
+                handleRhinoCharge(charge, rhinoceros, mc.player, event.getAction());
+                if (event.getAction() == GLFW.GLFW_PRESS) event.setCanceled(true);
+                return;
+            }
+        }
+
+        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT && owEntity instanceof WalrusEntity walrus) {
+            OWAttack blubber = OWAttacksHandler.findInstantAttack(owEntity, event.getButton());
+            if (blubber != null && blubber.getId() == OWAttacksHandler.WALRUS_BLUBBER_ID) {
+                handleWalrusBlubber(blubber, walrus, mc.player, event.getAction());
+                if (event.getAction() == GLFW.GLFW_PRESS) event.setCanceled(true);
                 return;
             }
         }

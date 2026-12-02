@@ -9,6 +9,7 @@ public final class OWPisteGraphs {
 
     private OWPisteGraphs() {}
 
+    private static final int NO_PASSIVE = -1;
     private static final Map<String, OWPisteGraph> BY_SPECIES = new HashMap<>();
 
     static {
@@ -18,6 +19,9 @@ public final class OWPisteGraphs {
         BY_SPECIES.put("ColossalSquidEntity", buildCrocodile());
         BY_SPECIES.put("WhaleEntity", buildCrocodile());
         BY_SPECIES.put("KomodoDragonEntity", buildCrocodile());
+        BY_SPECIES.put("RhinocerosEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
+        BY_SPECIES.put("WalrusEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
+        BY_SPECIES.put("VultureEntity", buildKodiak(net.tiew.operationWild.entity.attacks.OWPistePassives.FAR_LINK, net.tiew.operationWild.entity.attacks.OWPistePassives.VULTURE_PENDING, 47));
         BY_SPECIES.put("BoaEntity", buildBoa());
         BY_SPECIES.put("RedPandaEntity", buildRedPanda());
         BY_SPECIES.put("PeacockEntity", buildPeacock());
@@ -90,12 +94,13 @@ public final class OWPisteGraphs {
                 .coins('M', 12, 10, 34)
                 .step('Q', 20, 36)
                 .coins('D', 6, 15, 39)
-                .attack('B', firstPassive, secondPassive, 75, passiveLevel)
                 .xp('Y', 65, 10, 42)
                 .coins('W', 6, 15, 48)
                 .step('V', 25, 46)
                 .coins('J', 6, 15, 44)
                 .xp('Z', 250, 15, 50).requireAll('Z');
+        if (firstPassive >= 0) maze.attack('B', firstPassive, secondPassive, 75, passiveLevel);
+        else maze.coins('B', 12, 15, 41);
         return maze.build();
     }
 

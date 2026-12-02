@@ -68,6 +68,9 @@ public class OWHeadHitboxProvider implements DataProvider {
             Map.entry("peacock", Options.DEFAULT.baby(1.5f, 0.5f).exclude("crest")),
             Map.entry("giraffe", Options.DEFAULT.baby(1.5f, 0.5f).exclude("left_ear", "right_ear")),
             Map.entry("komodo_dragon", Options.DEFAULT.baby(1.6f, 0.6f).excludeCubes("head#0", "head#1", "head#2", "head#3", "head#4")),
+            Map.entry("rhinoceros", Options.DEFAULT.baby(1.5f, 0.5f).exclude("left_ear", "right_ear").excludeCubes("head#2", "head#3", "head#4", "head#5", "head#6", "head#7", "head#8", "head#9", "head#10", "head#11")),
+            Map.entry("walrus", Options.DEFAULT.baby(1.5f, 0.5f).exclude("left_tusk", "right_tusk").excludeCubes("head#1", "head#2", "head#5", "head#6", "head#7", "head#8", "head#9", "head#10", "head#11")),
+            Map.entry("vulture", Options.DEFAULT.baby(1.6f, 0.6f)),
             Map.entry("orca", Options.DEFAULT.baby(1.5f, 0.6f).excludeCubes("head#0")),
             Map.entry("boa", Options.DEFAULT.cover("body_0").exclude("body_1")));
 

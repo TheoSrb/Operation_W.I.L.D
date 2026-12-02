@@ -260,7 +260,7 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
 
     @Override
     public OWEntityConfig.Archetypes getArchetype() {
-        return OWEntityConfig.Archetypes.TANK;
+        return OWEntityConfig.Archetypes.SCOUT;
     }
 
     @Override

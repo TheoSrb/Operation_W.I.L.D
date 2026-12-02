@@ -38,6 +38,7 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
     public static final byte ACTION_LATCH_BITE           = 6;
     public static final byte ACTION_COMPANION_DISMOUNT   = 7;
     public static final byte ACTION_COMPANION_SELECT     = 8;
+    public static final byte ACTION_COMPANION_DROP       = 9;
 
     public static final CustomPacketPayload.Type<OWAttackPacket> TYPE =
             new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "ow_attack"));
@@ -101,10 +102,38 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                     .resolveControlledEntity(player);
             if (entity == null) return;
             boolean carriedOnShoulder = net.tiew.operationWild.entity.OWCarriedCompanions.isCarried(entity);
-            if (!carriedOnShoulder && entity.getPassengers().indexOf(player) != 0) return;
+            if (!net.tiew.operationWild.entity.OWCarriedCompanions.isDrivenBy(entity, player)) return;
             // Le propriétaire OU tout membre de sa tribu doté du Contrôle peut piloter les attaques
             // de l'entité (cf. OWEntity#canPilotAttacks, garde commune client/serveur).
             if (!entity.canPilotAttacks(player)) return;
+
+            if (packet.attackId() == OWAttackIds.VULTURE_SOAR || packet.attackId() == OWAttackIds.VULTURE_GUST) {
+                if (entity instanceof net.tiew.operationWild.entity.animals.flying.VultureEntity vulture) {
+                    if (packet.action() == ACTION_COMPANION_DISMOUNT) vulture.cutRemoteFlight(player);
+                    else if (packet.action() == ACTION_COMPANION_DROP) vulture.releaseHeldItem(player);
+                    else if (packet.action() != ACTION_EXECUTE) return;
+                    else if (packet.attackId() == OWAttackIds.VULTURE_SOAR) vulture.startRemoteLaunch(player);
+                    else vulture.useGust();
+                }
+                return;
+            }
+
+            if (packet.attackId() == OWAttackIds.RHINO_CHARGE) {
+                if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity rhinoceros) {
+                    if (packet.action() == ACTION_CHARGE_START) rhinoceros.startCharge();
+                    else if (packet.action() == ACTION_CHARGE_RELEASE) rhinoceros.releaseCharge();
+                    else if (packet.action() == ACTION_CHARGE_CANCEL) rhinoceros.stopCharge();
+                }
+                return;
+            }
+
+            if (packet.attackId() == OWAttackIds.WALRUS_BLUBBER) {
+                if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity walrus) {
+                    if (packet.action() == ACTION_CHARGE_START) walrus.startBlubber();
+                    else if (packet.action() == ACTION_CHARGE_RELEASE || packet.action() == ACTION_CHARGE_CANCEL) walrus.releaseBlubber();
+                }
+                return;
+            }
 
             // Geste exclusif en cours — panique, rugissement… : la bête n'accepte plus rien. Le refus
             // est net pour les ultimes — le client a déjà armé sa prédiction (recharge, son, jauge
@@ -289,7 +318,10 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                         case OWAttackIds.ROYAL_SWEEP ->
                                 entity instanceof net.tiew.operationWild.entity.animals.terrestrial.PeacockEntity peacockSweep
                                         && peacockSweep.activateRoyalSweep();
-                        case OWAttackIds.KOMODO_ULTIMATE -> false;
+                        case OWAttackIds.WALRUS_WALL ->
+                                entity instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity walrusWall
+                                        && walrusWall.activateTuskWall();
+                        case OWAttackIds.KOMODO_ULTIMATE, OWAttackIds.RHINO_ULTIMATE, OWAttackIds.VULTURE_ULTIMATE -> false;
                         default -> true;
                     };
 

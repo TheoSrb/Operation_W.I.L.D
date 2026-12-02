@@ -2,6 +2,7 @@ package net.tiew.operationWild.entity.piste;
 
 import net.minecraft.resources.ResourceLocation;
 import net.tiew.operationWild.OperationWild;
+import net.tiew.operationWild.entity.attacks.OWPistePassives;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -33,6 +34,8 @@ public final class OWPisteAttacks {
         register(11, "piste.attack.11.name", "piste.attack.11.desc", "textures/misc/attacks/tarantula_upgrading_skill_1.png");
         register(12, "piste.attack.12.name", "piste.attack.12.desc", "textures/misc/attacks/giraffe_upgrading_skill_0.png");
         register(13, "piste.attack.13.name", "piste.attack.13.desc", "textures/misc/attacks/giraffe_upgrading_skill_1.png");
+        register(14, "piste.attack.14.name", "piste.attack.14.desc", "textures/misc/attacks/vulture_upgrading_skill_0.png");
+        register(15, "piste.attack.15.name", "piste.attack.15.desc", "textures/misc/attacks/vulture_upgrading_skill_1.png");
     }
 
     private static void register(int id, String nameKey, String descKey, String iconPath) {
@@ -41,4 +44,8 @@ public final class OWPisteAttacks {
     }
 
     public static AttackDef get(int id) { return BY_ID.get(id); }
+
+    public static boolean isSelectable(int id) {
+        return id != OWPistePassives.VULTURE_PENDING;
+    }
 }

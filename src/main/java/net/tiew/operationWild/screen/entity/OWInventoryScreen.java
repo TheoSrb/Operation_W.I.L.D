@@ -175,6 +175,9 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             case "TigerEntity" -> entityScale = 22;
             case "CrocodileEntity" -> entityScale = 18;
             case "KomodoDragonEntity" -> entityScale = 18;
+            case "RhinocerosEntity" -> entityScale = 15;
+            case "WalrusEntity" -> entityScale = 16;
+            case "VultureEntity" -> entityScale = 26;
             case "PeacockEntity" -> entityScale = 20;
             case "CondorEntity" -> entityScale = 14;
             case "GiraffeEntity" -> entityScale = 8;
@@ -448,6 +451,8 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             case "ElephantEntity":
                 return 176;
             case "KodiakEntity":
+            case "RhinocerosEntity":
+            case "WalrusEntity":
                 return 160;
             case "CrocodileEntity":
             case "KomodoDragonEntity":

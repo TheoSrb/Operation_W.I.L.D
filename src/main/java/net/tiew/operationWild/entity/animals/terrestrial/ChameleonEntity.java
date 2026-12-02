@@ -107,9 +107,9 @@ public class ChameleonEntity extends OWEntity implements IOWEntity, IOWTamable, 
     private static final double SHOULDER_HEIGHT = 1.406;
     private static final double SHOULDER_HEIGHT_CROUCH = 1.094;
     private static final double NECK_HEIGHT_CROUCH = 1.035;
-    private static final double BACK_DROP = 0.30;
-    private static final double BACK_SURFACE = 0.133;
-    private static final double BACK_GAP = -0.07;
+    public static final double BACK_DROP = 0.30;
+    public static final double BACK_SURFACE = 0.133;
+    public static final double BACK_GAP = -0.07;
     private static final double HEAD_TOP = 0.49;
     private static final double HEAD_FORWARD = 0.0;
     private static final float CROUCH_LEAN = 0.5f;

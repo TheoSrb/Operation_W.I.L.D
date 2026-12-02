@@ -1060,6 +1060,7 @@ public class OWPisteScreen extends Screen {
         if (!review) {
             Button b = (i == 0) ? dlgChoisirA : dlgChoisirB;
             int bw = Math.min(cw - 8, 96);
+            b.active = OWPisteAttacks.isSelectable(pendingAttack.getAttackIds().get(i));
             b.setWidth(bw);
             b.setPosition(ccx - bw / 2, cy0 + ch - 22);
             b.render(g, mouseX, mouseY, 0f);

@@ -1,4 +1,4 @@
-// 1.21	2026-12-01T19:45:26.467883	Loot Tables
+// 1.21	2026-12-02T21:58:31.1253203	Loot Tables
 39411953e31428b0099044fec99043fae3ff3335 data/ow/loot_table/blocks/animal_carcass.json
 21b0793ae3d401beeb314311ffbd4936db7dfe6d data/ow/loot_table/blocks/bear_trap.json
 6f82ac1c1d6f229b28ecea4374dcfb2416e64f22 data/ow/loot_table/blocks/camellia.json
@@ -65,10 +65,13 @@ f57f3773458f05cce755ed7d40523663a1cc00a8 data/ow/loot_table/entities/orca.json
 79a3ff449e9938400446516f87d47bc0456fb6c3 data/ow/loot_table/entities/peacock.json
 39610dbed52045c08dad942c60325f4a89c2f127 data/ow/loot_table/entities/plant_empress.json
 30fde7be140d64f8241814b9454d47d2d566bd15 data/ow/loot_table/entities/red_panda.json
+33d4386fc6a5847aa10b2ee8ab7a764829f1102a data/ow/loot_table/entities/rhinoceros.json
 7e6d2422d023d722aecca73a3b3c8cdd37e4b894 data/ow/loot_table/entities/seabug.json
 d5c54b99a44c09e946b9fae89c9dd591b276777e data/ow/loot_table/entities/seabug_shard_0.json
 cabe4742023d54715447bac71ffbca3813bb261e data/ow/loot_table/entities/seabug_shard_1.json
 220dce711573da97d4a664fa414f85891940e5fb data/ow/loot_table/entities/seabug_shard_2.json
 c1edab15aa01dc7a224ed0fb45e8dc02066ab2e9 data/ow/loot_table/entities/tarantula.json
 4fbe76e7eacb8358a1ddbd2ba186ceff3a61bd7a data/ow/loot_table/entities/tiger.json
+d4e6a67a55e5c0a02a36f04ad8cfd831e1d65fcb data/ow/loot_table/entities/vulture.json
+5433a4c12545c8c771eb52152116818e4b0993ed data/ow/loot_table/entities/walrus.json
 c8c546c0eb092e16c4422832fa8639763c95ba26 data/ow/loot_table/entities/whale.json

@@ -42,12 +42,13 @@ public record ClientPressedLeftClick(boolean isScreenOpen) implements CustomPack
     public static void handle(ClientPressedLeftClick packet, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player) {
-                Entity entity = player.getRootVehicle();
+                net.tiew.operationWild.entity.animals.flying.VultureEntity piloted = net.tiew.operationWild.entity.OWRemotePilots.pilotedBy(player);
+                Entity entity = piloted != null ? piloted : player.getRootVehicle();
 
                 if (entity instanceof OWEntity owEntity && !owEntity.hasEffect(OWEffects.FEAR_EFFECT.getDelegate()) && !owEntity.hasEffect(OWEffects.FRACTURE.getDelegate())) {
                     float vitalEnergyPercent = (float) (owEntity.getVitalEnergy() / owEntity.getVitalEnergyCapacity());
 
-                    if (entity.getPassengers().indexOf(player) != 0 && !(entity instanceof CrocodileEntity)) return;
+                    if (piloted == null && entity.getPassengers().indexOf(player) != 0 && !(entity instanceof CrocodileEntity)) return;
                     if (!owEntity.canPilotAttacks(player)) return;
 
                     if (owEntity.hasReachedAttackEnergyLimit() && vitalEnergyPercent <= 0.8f) {

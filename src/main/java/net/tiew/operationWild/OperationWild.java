@@ -281,6 +281,10 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.PEACOCK.get(), net.tiew.operationWild.entity.client.render.PeacockRenderer::new);
             EntityRenderers.register(OWEntityRegistry.GIRAFFE.get(), net.tiew.operationWild.entity.client.render.GiraffeRenderer::new);
             EntityRenderers.register(OWEntityRegistry.KOMODO_DRAGON.get(), net.tiew.operationWild.entity.client.render.KomodoDragonRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.RHINOCEROS.get(), net.tiew.operationWild.entity.client.render.RhinocerosRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.WALRUS.get(), net.tiew.operationWild.entity.client.render.WalrusRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.VULTURE.get(), net.tiew.operationWild.entity.client.render.VultureRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.WALRUS_ICE_SPIKE.get(), net.tiew.operationWild.entity.client.render.WalrusIceSpikeRenderer::new);
             EntityRenderers.register(OWEntityRegistry.KOMODO_ACID_BALL.get(), net.tiew.operationWild.entity.client.render.KomodoAcidBallRenderer::new);
             EntityRenderers.register(OWEntityRegistry.KOMODO_ACID_POOL.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
             EntityRenderers.register(OWEntityRegistry.WHALE.get(), net.tiew.operationWild.entity.client.render.WhaleRenderer::new);
@@ -364,6 +368,8 @@ public class OperationWild {
                     net.tiew.operationWild.particle.DizzyStarParticle.Provider::new);
             event.registerSpriteSet(OWParticles.AIM_MARKER.get(),
                     net.tiew.operationWild.particle.AimMarkerParticle.Provider::new);
+            event.registerSpriteSet(OWParticles.FROST_PATCH.get(),
+                    net.tiew.operationWild.particle.FrostPatchParticle.Provider::new);
             event.registerSpriteSet(OWParticles.PLANT_EMPRESS_FX.get(),
                     net.tiew.operationWild.particle.EmpressFxParticle.Provider::new);
         }

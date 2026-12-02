@@ -298,7 +298,7 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
         return getFlightState() == FLIGHT_GLIDE;
     }
 
-    private void setFlightState(int state) {
+    protected void setFlightState(int state) {
         if (getSyncedFlightState() == state) return;
         boolean wasAirborne = getSyncedFlightState() != FLIGHT_GROUND;
         this.entityData.set(FLIGHT_STATE, state);
@@ -360,13 +360,23 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
         return super.isRunning() && getFlightState() != FLIGHT_GLIDE;
     }
 
+    /** Whether this player is the one flying the mount. Remote pilots are not passengers, so they override this. */
+    public boolean isFlownBy(Player player) {
+        return this.hasPassenger(player);
+    }
+
+    /** Adds a one-off push to the flight of the local pilot, on top of the velocity the controller keeps. */
+    public void addFlightImpulse(double x, double y, double z) {
+        flight.impulse(x, y, z);
+    }
+
     public float flightFovModifier() {
         return flight.fovModifier();
     }
 
     @Override
     public float windRushTarget(Player rider) {
-        if (getFlightState() != FLIGHT_GLIDE || !this.hasPassenger(rider)) return super.windRushTarget(rider);
+        if (getFlightState() != FLIGHT_GLIDE || !isFlownBy(rider)) return super.windRushTarget(rider);
         return Mth.clamp(0.45f + (flight.speedFactor() - 0.6f) * 0.55f, 0.45f, 1f);
     }
 
@@ -403,7 +413,7 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
         setFlightState(FLIGHT_GROUND);
     }
 
-    private void beginServerTakeoff(@Nullable Player rider) {
+    protected void beginServerTakeoff(@Nullable Player rider) {
         takeoffCooldown = Math.max(0, Flight.TAKEOFF_COOLDOWN_TICKS - 4);
         staleGroundTicks = 0;
         fellFromFlight = false;

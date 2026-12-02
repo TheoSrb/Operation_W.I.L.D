@@ -181,11 +181,16 @@ public class ServerEvents {
     @SubscribeEvent
     public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         net.tiew.operationWild.waypoint.OWWaypointManager.forget(event.getEntity().getUUID());
+        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+            net.tiew.operationWild.entity.animals.flying.VultureEntity vulture = net.tiew.operationWild.entity.OWRemotePilots.pilotedBy(player);
+            if (vulture != null) vulture.recallAfterLogout(player);
+        }
     }
 
     @SubscribeEvent
     public static void onServerStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
         net.tiew.operationWild.waypoint.OWWaypointManager.clear();
+        net.tiew.operationWild.entity.OWRemotePilots.clearServer();
     }
 
     @SubscribeEvent

@@ -1,4 +1,4 @@
-// 1.21	2026-12-01T19:46:00.3350239	Operation W.I.L.D head hitboxes
+// 1.21	2026-12-02T21:58:31.125822	Operation W.I.L.D head hitboxes
 43068e8644cd5b45ae1678b64399ac30d29253c6 data/ow/head_hitbox/boa.json
 56e6f2104498ddd3fd7ddde8ba0aa5c7f0996667 data/ow/head_hitbox/chameleon.json
 965c95f30a4cbb3cfda95295e50921e3779f4726 data/ow/head_hitbox/colossal_squid.json
@@ -16,6 +16,9 @@ c3be1bfb0cb53e8c0013333acc39171abdbed32b data/ow/head_hitbox/komodo_dragon.json
 c1ce3f699adf01c647fd53eb5c70738c68599a10 data/ow/head_hitbox/peacock.json
 144d5c2c2e34eab1e77480af53f143cb28c86630 data/ow/head_hitbox/plant_empress.json
 0399c1932cfa5ad3d433b312c3c7043bcdaa6a29 data/ow/head_hitbox/red_panda.json
+ea68fa80f50e75424761e964263fea791b1f9702 data/ow/head_hitbox/rhinoceros.json
 51ff88c4fb1e1d5a124bf660ee779a696f0d3950 data/ow/head_hitbox/tarantula.json
 0000a59cab18160d85aae6405b2c28fd679fc1ce data/ow/head_hitbox/tiger.json
+211cbd2d63475fffcfaa26e99f132c7a6449b540 data/ow/head_hitbox/vulture.json
+14697b338db501c9432a81d14841c6c1c64be52c data/ow/head_hitbox/walrus.json
 8346cfc9418ae9b459a90f8e0c98df6a56d62a5b data/ow/head_hitbox/whale.json

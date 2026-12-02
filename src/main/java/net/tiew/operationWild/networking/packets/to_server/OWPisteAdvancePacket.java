@@ -71,6 +71,7 @@ public record OWPisteAdvancePacket(int nodeId, int choice) implements CustomPack
             boolean isAttack = target.isAttackChoice();
             if (target.hasChoice() && (packet.choice() < 0 || packet.choice() >= target.getOptions().size())) return;
             if (isAttack && (packet.choice() < 0 || packet.choice() >= target.getAttackIds().size())) return;
+            if (isAttack && !net.tiew.operationWild.entity.piste.OWPisteAttacks.isSelectable(target.getAttackIds().get(packet.choice()))) return;
 
             // Coût en Expérience d'Apprivoisement (cagnotte par joueur, serveur-autoritaire — voir OWTamingXp).
             // Débite si assez, sinon refus. La resynchro vers le client est faite par spendTamingXp/syncTamingXp.

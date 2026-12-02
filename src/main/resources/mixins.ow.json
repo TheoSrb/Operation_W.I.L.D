@@ -19,7 +19,11 @@
     "MimicryInventoryPreviewMixin",
     "MimicryPlayerPoseMixin",
     "GameRendererPlatformPickMixin",
-    "LevelRendererPlatformLightMixin"
+    "LevelRendererPlatformLightMixin",
+    "RemotePilotCameraMixin",
+    "RemotePilotGameRendererMixin",
+    "RemotePilotMouseMixin",
+    "RemotePilotLevelRendererMixin"
   ],
   "mixins": [
     "VehicleMovedWronglyMixin",
@@ -36,6 +40,10 @@
     "BlockGetterPlatformClipMixin",
     "MobPlatformMixin",
     "MobControlInvoker",
-    "LivingEntityPlatformClimbMixin"
+    "LivingEntityPlatformClimbMixin",
+    "RemotePilotChunkMapMixin",
+    "RemotePilotTrackedEntityMixin",
+    "RemotePilotPlayerListMixin",
+    "RemotePilotServerLevelMixin"
   ]
 }

@@ -35,6 +35,8 @@ public final class OWPistePassives {
     public static final int STRONG_SILK = 11;
     public static final int GRAND_GUARDIAN = 12;
     public static final int SHARED_BLESSING = 13;
+    public static final int FAR_LINK = 14;
+    public static final int VULTURE_PENDING = 15;
 
     public static final float GRAND_GUARDIAN_RADIUS_FACTOR = 1.5f;
     public static final int GRAND_GUARDIAN_EXTRA_TICKS = 80;

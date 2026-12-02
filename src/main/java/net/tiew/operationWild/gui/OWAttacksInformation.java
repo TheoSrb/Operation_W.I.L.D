@@ -502,6 +502,93 @@ public class OWAttacksInformation {
 
         ));
 
+        PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity.class, new EntityProfile(
+
+                new AttackSlot(196, 220, "LMB",
+                        title("ow.attacks.rhinoceros.combo.title"),
+                        e -> desc("ow.attacks.rhinoceros.combo.desc",
+                                val("0.8"), val(e.getDamageToClient() / 3),
+                                val((int) (OWAttacksConstants.Rhinoceros.GORE_DAMAGE_BONUS * 100)))
+                ),
+
+                new AttackSlot(216, 220, "RMB",
+                        title("ow.attacks.rhinoceros.charge.title"),
+                        e -> desc("ow.attacks.rhinoceros.charge.desc",
+                                val(OWAttacksConstants.Rhinoceros.CHARGE_MIN_TICKS / 20),
+                                val(OWAttacksConstants.Rhinoceros.CHARGE_FULL_TICKS / 20),
+                                val((int) (OWAttacksConstants.Rhinoceros.CHARGE_DAMAGE_MAX * 100)),
+                                val((int) OWAttacksConstants.Rhinoceros.CHARGE_ENERGY),
+                                val(OWAttacksConstants.Rhinoceros.CHARGE_COOLDOWN_TICKS / 20))
+                ),
+
+                new AttackSlot(236, 220, "X",
+                        title("ow.attacks.rhinoceros.ultimate.title"),
+                        e -> desc("ow.attacks.rhinoceros.ultimate.desc")
+                ),
+
+                new AttackSlot(-1, -1, "",
+                        title("ow.attacks.rhinoceros.breaker.title"),
+                        e -> desc("ow.attacks.rhinoceros.breaker.desc"))
+
+        ));
+
+        PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.WalrusEntity.class, new EntityProfile(
+
+                new AttackSlot(196, 20, "LMB",
+                        title("ow.attacks.walrus.combo.title"),
+                        e -> desc("ow.attacks.walrus.combo.desc",
+                                val("0.8"), val(e.getDamageToClient() / 3))
+                ),
+
+                new AttackSlot(216, 20, "RMB",
+                        title("ow.attacks.walrus.blubber.title"),
+                        e -> desc("ow.attacks.walrus.blubber.desc",
+                                val(OWAttacksConstants.Walrus.BLUBBER_MAX_TICKS / 20),
+                                val(OWAttacksConstants.Walrus.BLUBBER_CAPACITY),
+                                val((int) OWAttacksConstants.Walrus.BLUBBER_ENERGY),
+                                val(OWAttacksConstants.Walrus.BLUBBER_COOLDOWN_TICKS / 20))
+                ),
+
+                new AttackSlot(236, 20, "X",
+                        title("ow.attacks.walrus.wall.title"),
+                        e -> desc("ow.attacks.walrus.wall.desc",
+                                val(OWAttacksConstants.Walrus.WALL_SPIKES),
+                                val((int) (OWAttacksConstants.Walrus.WALL_DAMAGE_SHARE * 100)),
+                                val(OWAttacksConstants.Walrus.WALL_DURATION_TICKS / 20),
+                                val(OWAttacksConstants.Walrus.WALL_COOLDOWN_TICKS / 20))
+                ),
+
+                new AttackSlot(-1, -1, "",
+                        title("ow.attacks.walrus.icebreaker.title"),
+                        e -> desc("ow.attacks.walrus.icebreaker.desc"))
+
+        ));
+
+        PROFILES.put(net.tiew.operationWild.entity.animals.flying.VultureEntity.class, new EntityProfile(
+
+                new AttackSlot(196, 180, "LMB",
+                        title("ow.attacks.vulture.combo.title"),
+                        e -> desc("ow.attacks.vulture.combo.desc",
+                                val(OWAttacksConstants.Vulture.COMBO_TIME_MAX / 20f), val(e.getDamageToClient() / 3))
+                ),
+
+                new AttackSlot(216, 180, "RMB",
+                        title("ow.attacks.vulture.gust.title"),
+                        e -> desc("ow.attacks.vulture.gust.desc",
+                                val((int) OWAttacksConstants.Vulture.GUST_RANGE),
+                                val((int) OWAttacksConstants.Vulture.GUST_ENERGY),
+                                val(OWAttacksConstants.Vulture.GUST_COOLDOWN_TICKS / 20f))
+                ),
+
+                new AttackSlot(236, 180, "X",
+                        title("ow.attacks.vulture.ultimate.title"),
+                        e -> desc("ow.attacks.vulture.ultimate.desc")
+                ),
+
+                null
+
+        ));
+
         PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.class, new EntityProfile(
 
                 new AttackSlot(196, 200, "LMB",
@@ -847,6 +934,21 @@ public class OWAttacksInformation {
 
     }
 
+    private static final EntityProfile PERCHED_VULTURE_PROFILE = new EntityProfile(
+
+            null,
+
+            new AttackSlot(216, 180, "RMB",
+                    title("ow.attacks.vulture.soar.title"),
+                    e -> desc("ow.attacks.vulture.soar.desc", val((int) (e instanceof net.tiew.operationWild.entity.animals.flying.VultureEntity vulture ? vulture.linkReach() : OWAttacksConstants.Vulture.LINK_RANGE)))
+            ),
+
+            null,
+
+            null
+
+    );
+
     // =========================================================================
     //  HELPERS DE FORMATAGE
     // =========================================================================
@@ -891,6 +993,7 @@ public class OWAttacksInformation {
         if (entity == null) return;
 
         EntityProfile profile = entity instanceof LionEntity lion && !lion.isMale() ? LIONESS_PROFILE : PROFILES.get(entity.getClass());
+        if (entity instanceof net.tiew.operationWild.entity.animals.flying.VultureEntity vulture && !vulture.isPiloted()) profile = PERCHED_VULTURE_PROFILE;
         if (profile == null) return;
 
         float scale = animScale();

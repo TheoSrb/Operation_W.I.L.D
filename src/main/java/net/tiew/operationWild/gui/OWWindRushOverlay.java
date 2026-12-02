@@ -41,6 +41,8 @@ public final class OWWindRushOverlay {
 
     private static float windRushTarget(Minecraft mc) {
         if (mc.player == null) return 0f;
+        OWEntity piloted = net.tiew.operationWild.entity.OWRemotePilots.pilotedBy(mc.player);
+        if (piloted != null) return Mth.clamp(piloted.windRushTarget(mc.player), 0f, 1f);
         if (!(mc.player.getRootVehicle() instanceof OWEntity mount)) return 0f;
         return Mth.clamp(mount.windRushTarget(mc.player), 0f, 1f);
     }

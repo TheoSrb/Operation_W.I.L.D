@@ -35,6 +35,14 @@ public final class OWClientHooks {
         return Minecraft.getInstance().options.keyJump.isDown();
     }
 
+    public static void handleRemotePilot(net.tiew.operationWild.networking.packets.to_client.RemotePilotPacket packet) {
+        OWRemotePilotClient.handle(packet);
+    }
+
+    public static void tickRemotePilot(net.tiew.operationWild.entity.animals.flying.VultureEntity vulture) {
+        OWRemotePilotClient.tickVulture(vulture);
+    }
+
     public static final int GLIDE_STOP = 0;
     public static final int GLIDE_START = 1;
     public static final int GLIDE_TAKEOFF = 2;

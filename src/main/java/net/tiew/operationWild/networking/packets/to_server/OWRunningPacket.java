@@ -37,10 +37,11 @@ public record OWRunningPacket(boolean isSprintKeyDown) implements CustomPacketPa
     public static void handle(OWRunningPacket packet, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player) {
-                Entity entity = player.getRootVehicle();
+                net.tiew.operationWild.entity.animals.flying.VultureEntity piloted = net.tiew.operationWild.entity.OWRemotePilots.pilotedBy(player);
+                Entity entity = piloted != null ? piloted : player.getRootVehicle();
 
                 if (entity instanceof OWEntity owEntity) {
-                    if (owEntity.getPassengers().indexOf(player) != 0) return;
+                    if (piloted == null && owEntity.getPassengers().indexOf(player) != 0) return;
 
                     float vitalEnergyRestant = (float) (owEntity.getVitalEnergy() / owEntity.getVitalEnergyCapacity());
 
@@ -69,7 +70,8 @@ public record OWRunningPacket(boolean isSprintKeyDown) implements CustomPacketPa
                     if (owEntity.isChargingAttack) canSprint = false;
 
                     if (canSprint && packet.isSprintKeyDown() && owEntity.getVitalEnergy() < owEntity.getVitalEnergyCapacity() && owEntity.isRideEquipped()
-                            && owEntity.getControllingPassenger() != null && owEntity.getControllingPassenger().zza > 0) {
+                            && owEntity.getControllingPassenger() != null
+                            && (piloted != null ? piloted.getPilotForward() > 0 : owEntity.getControllingPassenger().zza > 0)) {
                         owEntity.setRunning(true);
                         owEntity.setAcceleration(owEntity.getAcceleration() + owEntity.sprintAccelerationMultiplier());
                     } else {

@@ -1326,4 +1326,204 @@ public class OWAttacksConstants {
         public static final int POOL_POISON_TICKS = 60;
         public static final int POOL_POISON_AMPLIFIER = 0;
     }
+
+    public static class Rhinoceros {
+        public static final int COMBO_TIME_MAX = 22;
+        public static final int COMBO_TIME_TO_HIT = 14;
+        public static final int GORE_TIME_MAX = 26;
+        public static final int GORE_TIME_TO_HIT = 13;
+        public static final int GORE_RECOVERY = 10;
+        public static final double COMBO_WIDTH = 3.4;
+        public static final double COMBO_HEIGHT = 3.2;
+        public static final double COMBO_REACH = 2.2;
+        public static final float COMBO_KNOCKBACK = 0.9f;
+        public static final float GORE_KNOCKBACK = 1.3f;
+        public static final float GORE_DAMAGE_BONUS = 0.35f;
+        public static final double MELEE_REACH = 3.1;
+
+        public static final float CHARGE_ENERGY = 90f;
+        public static final float CHARGE_ENERGY_PER_TICK = 1.5f;
+        public static final int CHARGE_COOLDOWN_TICKS = 160;
+        public static final int CHARGE_MIN_TICKS = 20;
+        public static final int CHARGE_FULL_TICKS = 100;
+        public static final float CHARGE_PAW_GLIDE = 0.82f;
+        public static final float CHARGE_PAW_INTERVAL_SLOW = 18f;
+        public static final float CHARGE_PAW_INTERVAL_FAST = 11f;
+        public static final float CHARGE_PAW_RATE_SLOW = 0.8f;
+        public static final float CHARGE_PAW_RATE_FAST = 1.35f;
+        public static final float CHARGE_PAW_TURN_SPEED = 0.14f;
+
+        public static final float CHARGE_SPEED_RATIO_MIN = 0.55f;
+        public static final float CHARGE_SPEED_RATIO_FULL = 1.18f;
+        public static final float CHARGE_LAUNCH_RATIO = 0.42f;
+        public static final float CHARGE_FLOOR_RATIO = 0.25f;
+        public static final float CHARGE_ACCEL_TICKS = 28f;
+        public static final float CHARGE_BRAKE_GLIDE = 0.9f;
+        public static final float CHARGE_HIT_SLOWDOWN = 0.94f;
+        public static final float CHARGE_COLLISION_SLOWDOWN = 0.96f;
+        public static final float CHARGE_TURN_SPEED = 0.05f;
+        public static final float CHARGE_TURN_DEGREES_SLOW = 2.6f;
+        public static final float CHARGE_TURN_DEGREES_FULL = 1.2f;
+
+        public static final double CHARGE_SPEED_MEMORY = 0.8;
+        public static final double CHARGE_CRASH_MIN_SPEED = 0.12;
+        public static final int CHARGE_STUCK_GRACE_TICKS = 8;
+        public static final double CHARGE_STUCK_SPEED = 0.03;
+        public static final int CHARGE_STUCK_TICKS = 12;
+        public static final int CHARGE_FLOAT_TICKS = 4;
+
+        public static final double CHARGE_HIT_MIN_SPEED = 0.12;
+        public static final float CHARGE_DAMAGE_MIN = 1.0f;
+        public static final float CHARGE_DAMAGE_MAX = 2.2f;
+        public static final double CHARGE_TOSS_FORWARD = 0.95;
+        public static final double CHARGE_TOSS_LIFT = 0.72;
+        public static final double CHARGE_TOSS_SIDE = 0.55;
+        public static final double CHARGE_ALLY_NUDGE = 0.45;
+        public static final float CHARGE_HEAVY_SCALE = 13f;
+        public static final float CHARGE_HEAVY_VOLUME = 3.7f;
+        public static final double CHARGE_HEAVY_PUSH = 1.1;
+
+        public static final int IMPACT_TICKS = 22;
+        public static final int IMPACT_TOSS_TICK = 6;
+        public static final double IMPACT_LIFT = 0.45;
+        public static final int STUN_TICKS = 40;
+        public static final int CRASH_RECOIL_TICKS = 7;
+        public static final float CRASH_RECOIL_SPEED = 0.34f;
+    }
+
+    public static class Vulture {
+        public static final int COMBO_TIME_MAX = 13;
+        public static final int COMBO_TIME_TO_HIT = 7;
+        public static final int FINISHER_TIME_MAX = 16;
+        public static final int FINISHER_TIME_TO_HIT = 9;
+        public static final double COMBO_WIDTH = 2.0;
+        public static final double COMBO_HEIGHT = 1.8;
+        public static final double COMBO_REACH = 1.0;
+        public static final float COMBO_KNOCKBACK = 0.3f;
+        public static final float FINISHER_KNOCKBACK = 0.8f;
+        public static final double MELEE_REACH = 1.6;
+
+        public static final float GUST_ENERGY = 18f;
+        public static final int GUST_COOLDOWN_TICKS = 50;
+        public static final int GUST_IMPACT_TICK = 9;
+        public static final int GUST_TICKS = 20;
+        public static final double GUST_RANGE = 6.0;
+        public static final double GUST_CONE_COS = 0.45;
+        public static final double GUST_PUSH_FAR = 0.45;
+        public static final double GUST_PUSH_NEAR = 0.95;
+        public static final double GUST_LIFT = 0.24;
+        public static final double GUST_RECOIL = 0.14;
+        public static final double GUST_RECOIL_LIFT = 0.09;
+
+        public static final double LINK_RANGE = 128.0;
+        public static final double FAR_LINK_RANGE = 256.0;
+        public static final double LINK_FRAY_RATIO = 0.75;
+        public static final int LINK_VIEW_MARGIN = 4;
+        public static final int LINK_VIEW_ANCHOR = 2;
+        public static final int LINK_TICKET_MAX = 12;
+        public static final int LINK_TRACK_INTERVAL = 4;
+        public static final double RETURN_ARM_DISTANCE = 4.0;
+        public static final double RETURN_DISTANCE = 1.6;
+        public static final double LAUNCH_FORWARD = 0.26;
+        public static final double LAUNCH_LIFT = 0.36;
+        public static final double MOVE_MAX_STEP = 4.0;
+        public static final int INPUT_TIMEOUT_TICKS = 10;
+
+        public static final int LAUNCH_WINDUP_TICKS = 7;
+        public static final double RECALL_FLIGHT_RANGE = 24.0;
+
+        public static final double PICKUP_REACH = 0.7;
+        public static final double PICKUP_REACH_BELOW = 0.6;
+        public static final int DROP_PICKUP_DELAY = 40;
+        public static final double DROP_MOMENTUM = 0.6;
+
+        public static final int PERCH_FLIGHT_MIN_TICKS = 16;
+        public static final int PERCH_FLIGHT_MAX_TICKS = 30;
+        public static final double PERCH_FLIGHT_SPEED = 0.24;
+        public static final double PERCH_FLIGHT_LIFT = 0.85;
+        public static final double DISMOUNT_DISTANCE = 1.9;
+    }
+
+    public static class Walrus {
+        public static final int COMBO_TIME_MAX = 24;
+        public static final int COMBO_TIME_TO_HIT = 14;
+        public static final int BELLY_TIME_MAX = 24;
+        public static final int BELLY_TIME_TO_HIT = 12;
+        public static final int BELLY_RECOVERY = 12;
+        public static final double COMBO_WIDTH = 3.4;
+        public static final double COMBO_HEIGHT = 2.8;
+        public static final double COMBO_REACH = 1.9;
+        public static final float COMBO_KNOCKBACK = 0.6f;
+        public static final float BELLY_KNOCKBACK = 2.6f;
+        public static final float BELLY_DAMAGE_BONUS = 0.25f;
+        public static final double BELLY_LIFT = 0.32;
+        public static final double MELEE_REACH = 2.9;
+
+        public static final float BLUBBER_ENERGY = 40f;
+        public static final float BLUBBER_ENERGY_PER_TICK = 1.5f;
+        public static final int BLUBBER_MAX_TICKS = 100;
+        public static final int BLUBBER_COOLDOWN_TICKS = 120;
+        public static final int BLUBBER_EMPTY_COOLDOWN_TICKS = 50;
+        public static final int BLUBBER_CAPACITY = 24;
+        public static final int BLUBBER_FULL_FORCE_COUNT = 10;
+        public static final double BLUBBER_REACH = 0.4;
+        public static final float BLUBBER_SPEED_FACTOR = 0.4f;
+        public static final int RELEASE_IMPACT_TICK = 5;
+        public static final int RELEASE_TICKS = 16;
+        public static final long RELEASE_ANIMATION_MS = 1000L;
+        public static final float RETURN_SPEED_FACTOR = 1.6f;
+        public static final float RETURN_SPEED_MIN = 1.4f;
+        public static final float RETURN_SPEED_MAX = 3.7f;
+        public static final float RETURN_DAMAGE_FACTOR = 1.15f;
+        public static final float RETURN_INACCURACY = 0.6f;
+        public static final double RETURN_OFFSET = 0.45;
+        public static final double RETURN_GUIDE_RANGE = 64.0;
+        public static final double RETURN_GUIDE_ANGLE = 40.0;
+        public static final double BURST_REACH = 2.4;
+        public static final double BURST_PUSH_MIN = 0.5;
+        public static final double BURST_PUSH_MAX = 1.1;
+
+        public static final float WALL_ENERGY = 100f;
+        public static final int WALL_KILLS_REQUIRED = 5;
+        public static final int WALL_COOLDOWN_TICKS = 1200;
+        public static final int WALL_IMPACT_TICK = 17;
+        public static final int WALL_WINDUP_TICKS = 34;
+        public static final long WALL_ANIMATION_MS = 1750L;
+        public static final int WALL_DURATION_TICKS = 400;
+        public static final long WALL_DURATION_MS = 21700L;
+        public static final int WALL_SPIKES = 9;
+        public static final double WALL_RADIUS = 4.4;
+        public static final double WALL_STEP_DEGREES = 20.0;
+        public static final int WALL_FIRST_SPIKE_TICK = 6;
+        public static final int WALL_RING_DELAY = 2;
+        public static final int WALL_SPREAD_TICKS = 17;
+        public static final double FROST_START = 1.5;
+        public static final double FROST_SPACING = 0.3;
+        public static final double FROST_SWAY = 0.2;
+        public static final double FROST_SIZE_MIN = 0.2;
+        public static final double FROST_SIZE_MAX = 0.42;
+        public static final int FROST_TRAIL_TICKS = 150;
+        public static final int FROST_SPOT_PATCHES = 7;
+        public static final double FROST_SPOT_RADIUS = 0.75;
+        public static final float WALL_DAMAGE_SHARE = 0.7f;
+        public static final double WALL_SHARE_RANGE = 8.0;
+
+        public static final float SPIKE_HEALTH = 28f;
+        public static final float SPIKE_HEIGHT_CENTRE = 3.5f;
+        public static final float SPIKE_HEIGHT_EDGE = 2.3f;
+        public static final int SPIKE_SEARCH_UP = 3;
+        public static final int SPIKE_SEARCH_DOWN = 4;
+        public static final float SPIKE_RISE_DAMAGE = 0.9f;
+        public static final double SPIKE_LAUNCH = 0.75;
+        public static final int SPIKE_SLOW_AMPLIFIER = 1;
+        public static final double SPIKE_CHILL_REACH = 1.8;
+        public static final double BREAK_REACH = 1.6;
+        public static final float BREAK_DAMAGE = 0.4f;
+        public static final double SHATTER_REACH = 5.5;
+        public static final double SHATTER_CONE_COS = 0.7;
+        public static final float SHATTER_DAMAGE_MIN = 0.8f;
+        public static final float SHATTER_DAMAGE_MAX = 1.5f;
+        public static final int SHATTER_FIRST_TICK = 3;
+        public static final int SHATTER_RING_DELAY = 2;
+    }
 }

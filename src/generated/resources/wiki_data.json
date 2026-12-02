@@ -201,6 +201,26 @@
       "title": {
         "fr_fr": "Venin Vivant"
       }
+    },
+    {
+      "constant": "RHINOCEROS_TAMED_ADVANCEMENT",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé un Rhinocéros !"
+      },
+      "id": "ow:living_ram",
+      "title": {
+        "fr_fr": "Bélier Vivant"
+      }
+    },
+    {
+      "constant": "VULTURE_TAMED_ADVANCEMENT",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé un Vautour !"
+      },
+      "id": "ow:eyes_in_the_sky",
+      "title": {
+        "fr_fr": "Les Yeux du Ciel"
+      }
     }
   ],
   "blocks": [
@@ -11846,6 +11866,9 @@
         "renderer": "ChameleonRenderer"
       },
       "constants": {
+        "BACK_DROP": 0.3,
+        "BACK_GAP": -0.07,
+        "BACK_SURFACE": 0.133,
         "CLIMB_TICKS": 12,
         "CROUCH_BLEND": 0.35,
         "DEFAULT_SKIN_INDEX": 0,
@@ -11911,9 +11934,9 @@
         "created": "2026-11-26T18:09:24.4723793+01:00",
         "created_date": "2026-11-26",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/ChameleonEntity.java",
-        "last_modified": "2026-11-28T19:59:28.1901228+01:00",
-        "last_modified_date": "2026-11-28",
-        "size_bytes": 97615
+        "last_modified": "2026-12-02T21:39:38.0269988+01:00",
+        "last_modified_date": "2026-12-02",
+        "size_bytes": 97612
       },
       "id": "ow:chameleon",
       "loot": {
@@ -19677,6 +19700,3554 @@
         "cards": [
           {
             "desc": {
+              "key": "ow.attacks.rhinoceros.combo.desc",
+              "plain": "Votre rhinocéros frappe toutes les %s s : %s dégâts par coup. Ses coups de corne à droite puis à gauche envoient en l'air, et il se cabre pour un dernier plus haut et plus fort (+%s %% de dégâts).",
+              "translations": {
+                "fr_fr": "Votre rhinocéros frappe toutes les %s s : %s dégâts par coup. Ses coups de corne à droite puis à gauche envoient en l'air, et il se cabre pour un dernier plus haut et plus fort (+%s %% de dégâts)."
+              }
+            },
+            "slug": "combo",
+            "title": {
+              "key": "ow.attacks.rhinoceros.combo.title",
+              "plain": "Coups de Corne",
+              "translations": {
+                "fr_fr": "Coups de Corne"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.rhinoceros.charge.desc",
+              "plain": "Clic droit maintenu (%s à %s s) : il gratte le sol, plus c'est long plus il ira vite. Relâcher le lance, un clic le freine. Jusqu'à %s %% de ses dégâts, %s d'énergie, recharge %s s.",
+              "translations": {
+                "fr_fr": "Clic droit maintenu (%s à %s s) : il gratte le sol, plus c'est long plus il ira vite. Relâcher le lance, un clic le freine. Jusqu'à %s %% de ses dégâts, %s d'énergie, recharge %s s."
+              }
+            },
+            "slug": "charge",
+            "title": {
+              "key": "ow.attacks.rhinoceros.charge.title",
+              "plain": "Charge Dévastatrice",
+              "translations": {
+                "fr_fr": "Charge Dévastatrice"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.rhinoceros.ultimate.desc",
+              "plain": "Ultime à venir, encore verrouillé.",
+              "translations": {
+                "fr_fr": "Ultime à venir, encore verrouillé."
+              }
+            },
+            "slug": "ultimate",
+            "title": {
+              "key": "ow.attacks.rhinoceros.ultimate.title",
+              "plain": "Ultime à venir",
+              "translations": {
+                "fr_fr": "Ultime à venir"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.rhinoceros.breaker.desc",
+              "plain": "En pleine charge, il pulvérise tout jusqu'à la pierre. Un bloc trop dur l'arrête net et l'étourdit.",
+              "translations": {
+                "fr_fr": "En pleine charge, il pulvérise tout jusqu'à la pierre. Un bloc trop dur l'arrête net et l'étourdit."
+              }
+            },
+            "slug": "breaker",
+            "title": {
+              "key": "ow.attacks.rhinoceros.breaker.title",
+              "plain": "Force Brute",
+              "translations": {
+                "fr_fr": "Force Brute"
+              }
+            }
+          }
+        ]
+      },
+      "attack_constants": {
+        "CHARGE_ACCEL_TICKS": 28.0,
+        "CHARGE_ALLY_NUDGE": 0.45,
+        "CHARGE_BRAKE_GLIDE": 0.9,
+        "CHARGE_COLLISION_SLOWDOWN": 0.96,
+        "CHARGE_COOLDOWN_TICKS": 160,
+        "CHARGE_CRASH_MIN_SPEED": 0.12,
+        "CHARGE_DAMAGE_MAX": 2.2,
+        "CHARGE_DAMAGE_MIN": 1.0,
+        "CHARGE_ENERGY": 90.0,
+        "CHARGE_ENERGY_PER_TICK": 1.5,
+        "CHARGE_FLOAT_TICKS": 4,
+        "CHARGE_FLOOR_RATIO": 0.25,
+        "CHARGE_FULL_TICKS": 100,
+        "CHARGE_HEAVY_PUSH": 1.1,
+        "CHARGE_HEAVY_SCALE": 13.0,
+        "CHARGE_HEAVY_VOLUME": 3.7,
+        "CHARGE_HIT_MIN_SPEED": 0.12,
+        "CHARGE_HIT_SLOWDOWN": 0.94,
+        "CHARGE_LAUNCH_RATIO": 0.42,
+        "CHARGE_MIN_TICKS": 20,
+        "CHARGE_PAW_GLIDE": 0.82,
+        "CHARGE_PAW_INTERVAL_FAST": 11.0,
+        "CHARGE_PAW_INTERVAL_SLOW": 18.0,
+        "CHARGE_PAW_RATE_FAST": 1.35,
+        "CHARGE_PAW_RATE_SLOW": 0.8,
+        "CHARGE_PAW_TURN_SPEED": 0.14,
+        "CHARGE_SPEED_MEMORY": 0.8,
+        "CHARGE_SPEED_RATIO_FULL": 1.18,
+        "CHARGE_SPEED_RATIO_MIN": 0.55,
+        "CHARGE_STUCK_GRACE_TICKS": 8,
+        "CHARGE_STUCK_SPEED": 0.03,
+        "CHARGE_STUCK_TICKS": 12,
+        "CHARGE_TOSS_FORWARD": 0.95,
+        "CHARGE_TOSS_LIFT": 0.72,
+        "CHARGE_TOSS_SIDE": 0.55,
+        "CHARGE_TURN_DEGREES_FULL": 1.2,
+        "CHARGE_TURN_DEGREES_SLOW": 2.6,
+        "CHARGE_TURN_SPEED": 0.05,
+        "COMBO_HEIGHT": 3.2,
+        "COMBO_KNOCKBACK": 0.9,
+        "COMBO_REACH": 2.2,
+        "COMBO_TIME_MAX": 22,
+        "COMBO_TIME_TO_HIT": 14,
+        "COMBO_WIDTH": 3.4,
+        "CRASH_RECOIL_SPEED": 0.34,
+        "CRASH_RECOIL_TICKS": 7,
+        "GORE_DAMAGE_BONUS": 0.35,
+        "GORE_KNOCKBACK": 1.3,
+        "GORE_RECOVERY": 10,
+        "GORE_TIME_MAX": 26,
+        "GORE_TIME_TO_HIT": 13,
+        "IMPACT_LIFT": 0.45,
+        "IMPACT_TICKS": 22,
+        "IMPACT_TOSS_TICK": 6,
+        "MELEE_REACH": 3.1,
+        "STUN_TICKS": 40
+      },
+      "attributes": {
+        "minecraft:generic.armor": 2.5,
+        "minecraft:generic.armor_toughness": 0.0,
+        "minecraft:generic.attack_damage": 11.0,
+        "minecraft:generic.attack_knockback": 0.0,
+        "minecraft:generic.burning_time": 1.0,
+        "minecraft:generic.explosion_knockback_resistance": 0.0,
+        "minecraft:generic.fall_damage_multiplier": 1.0,
+        "minecraft:generic.follow_range": 26.0,
+        "minecraft:generic.gravity": 0.08,
+        "minecraft:generic.jump_strength": 0.41999998688697815,
+        "minecraft:generic.knockback_resistance": 0.9,
+        "minecraft:generic.max_absorption": 0.0,
+        "minecraft:generic.max_health": 55.0,
+        "minecraft:generic.movement_efficiency": 0.0,
+        "minecraft:generic.movement_speed": 0.17,
+        "minecraft:generic.oxygen_bonus": 0.0,
+        "minecraft:generic.safe_fall_distance": 3.0,
+        "minecraft:generic.scale": 1.0,
+        "minecraft:generic.step_height": 0.6,
+        "minecraft:generic.water_movement_efficiency": 0.0,
+        "neoforge:nametag_distance": 64.0,
+        "neoforge:swim_speed": 1.0
+      },
+      "class": "net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity",
+      "classification": {
+        "boss": false,
+        "family": "terrestrial",
+        "friendly": true,
+        "hierarchy": [
+          "RhinocerosEntity",
+          "OWEntity",
+          "TamableAnimal",
+          "Animal",
+          "AgeableMob",
+          "PathfinderMob",
+          "Mob",
+          "LivingEntity",
+          "Entity",
+          "AttachmentHolder"
+        ],
+        "interfaces": [
+          "IOWEntity",
+          "IOWTamable",
+          "IOWRideable"
+        ],
+        "max_instances_per_chunk": 10,
+        "mob_category": "creature",
+        "persistent": true
+      },
+      "client": {
+        "animations": [
+          {
+            "looping": true,
+            "name": "MISC_IDLE",
+            "seconds": 5.3333
+          },
+          {
+            "looping": false,
+            "name": "MISC_IDLE_2",
+            "seconds": 3.0
+          },
+          {
+            "looping": true,
+            "name": "MOVE_WALK",
+            "seconds": 1.6667
+          },
+          {
+            "looping": true,
+            "name": "MOVE_RUN",
+            "seconds": 0.6667
+          },
+          {
+            "looping": true,
+            "name": "SIT",
+            "seconds": 5.0
+          },
+          {
+            "looping": true,
+            "name": "NAP",
+            "seconds": 6.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_SIT",
+            "seconds": 1.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_SIT_IDLE",
+            "seconds": 1.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_NAP",
+            "seconds": 1.3333
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_NAP_IDLE",
+            "seconds": 1.3333
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_2",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_3",
+            "seconds": 1.3333
+          },
+          {
+            "looping": true,
+            "name": "CHARGE_RUN",
+            "seconds": 0.5833
+          },
+          {
+            "looping": false,
+            "name": "CHARGE_PAW",
+            "seconds": 3.0
+          },
+          {
+            "looping": false,
+            "name": "CHARGE_IMPACT",
+            "seconds": 1.25
+          },
+          {
+            "looping": true,
+            "name": "CHARGE_STUN",
+            "seconds": 2.0
+          },
+          {
+            "looping": true,
+            "name": "SWIM",
+            "seconds": 1.5
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_FALL",
+            "seconds": 2.0
+          },
+          {
+            "looping": true,
+            "name": "SEDATED_REST",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 3.0
+          }
+        ],
+        "layers": [
+          "RhinocerosLayer"
+        ],
+        "model": "RhinocerosModel",
+        "renderer": "RhinocerosRenderer",
+        "skin": "RhinocerosSkin"
+      },
+      "constants": {
+        "BASE_DAMAGE": 11.0,
+        "BASE_HEALTH": 55.0,
+        "BASE_SPEED": 0.17,
+        "CHARGE_IMPACT": 3,
+        "CHARGE_NONE": 0,
+        "CHARGE_PAW": 1,
+        "CHARGE_RUN": 2,
+        "CHARGE_STUN": 4,
+        "DEFAULT_SKIN_INDEX": 1,
+        "ENTITY_COLOR": 7304832,
+        "FOOD_WANTED_MAX": 16,
+        "FOOD_WANTED_MIN": 10,
+        "MAX_SOMNOLENCE": 3800,
+        "NAP_TRANSITION_TICKS": 27,
+        "SOMNOLENCE_LOSS_INTERVAL": 3,
+        "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 7,
+        "TAMING_EXPERIENCE": 240.0
+      },
+      "cosmetics": [],
+      "crafting_uses": [
+        {
+          "type": "minecraft:campfire_cooking",
+          "id": "ow:cooked_rhinoceros_from_campfire_cooking",
+          "ingredients": [
+            "ow:raw_rhinoceros"
+          ],
+          "result": "ow:cooked_rhinoceros",
+          "result_count": 1,
+          "result_names": {
+            "fr_fr": "Rhinocéros cuit"
+          }
+        },
+        {
+          "type": "minecraft:smelting",
+          "id": "ow:cooked_rhinoceros_from_smelting",
+          "ingredients": [
+            "ow:raw_rhinoceros"
+          ],
+          "result": "ow:cooked_rhinoceros",
+          "result_count": 1,
+          "result_names": {
+            "fr_fr": "Rhinocéros cuit"
+          }
+        },
+        {
+          "type": "minecraft:smoking",
+          "id": "ow:cooked_rhinoceros_from_smoking",
+          "ingredients": [
+            "ow:raw_rhinoceros"
+          ],
+          "result": "ow:cooked_rhinoceros",
+          "result_count": 1,
+          "result_names": {
+            "fr_fr": "Rhinocéros cuit"
+          }
+        }
+      ],
+      "gameplay": {
+        "allows_unowned_piloting": false,
+        "archetype": {
+          "damage_multiplier": 1.1,
+          "energy_multiplier": 0.8,
+          "health_multiplier": 1.2,
+          "name": "BERSERKER",
+          "speed_multiplier": 1.0
+        },
+        "arena_terrain_mask": 1,
+        "bank_max_angle": 25.0,
+        "can_lean": true,
+        "combo_pause_delay": 2,
+        "default_skin_index": 1,
+        "diet": {
+          "name": "VEGETARIAN",
+          "saturation_multiplier": 0.75
+        },
+        "entity_color": 7304832,
+        "entity_color_hex": "#6F7680",
+        "fights_in_arena": true,
+        "follow_owner_speed_factor": 20.0,
+        "initial_variant": 2,
+        "mounted_speed_blocks_per_second": 3.5699999054272977,
+        "nap_particle_forward": 1.25,
+        "nap_particle_height": 1.15,
+        "pitch_max_angle": 0.0,
+        "prefers_cooked_meat": false,
+        "prefers_raw_meat": false,
+        "prefers_vegetables": true,
+        "rider_camera_follows_body_tilt": true,
+        "rider_seat_frame_accurate": true,
+        "rolling_figure": false,
+        "secondary_attack_count": 1,
+        "secondary_cooldown_ticks": 160,
+        "taming_experience": 240.0,
+        "teleports_to_owner": false,
+        "temperament": "NEUTRAL",
+        "theoretical_scale": 14.0,
+        "unresolved": [
+          "getRotationSpeed",
+          "maxUpStep",
+          "getDefaultGravity"
+        ],
+        "walk_speed_blocks_per_second": 3.4000000000000004
+      },
+      "history": {
+        "created": "2026-12-02T16:59:02.6805027+01:00",
+        "created_date": "2026-12-02",
+        "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/RhinocerosEntity.java",
+        "last_modified": "2026-12-02T19:22:10.8880781+01:00",
+        "last_modified_date": "2026-12-02",
+        "size_bytes": 63344
+      },
+      "id": "ow:rhinoceros",
+      "loot": {
+        "drops": [
+          {
+            "item": "ow:raw_rhinoceros",
+            "looting_bonus": true,
+            "max": 3.0,
+            "min": 1.0,
+            "rolls": 1.0,
+            "smelts_when_burning": true
+          },
+          {
+            "item": "minecraft:leather",
+            "looting_bonus": true,
+            "max": 4.0,
+            "min": 2.0,
+            "rolls": 1.0
+          }
+        ],
+        "table": "ow:entities/rhinoceros",
+        "table_json": {
+          "type": "minecraft:entity",
+          "pools": [
+            {
+              "bonus_rolls": 0.0,
+              "entries": [
+                {
+                  "type": "minecraft:item",
+                  "functions": [
+                    {
+                      "add": false,
+                      "count": {
+                        "type": "minecraft:uniform",
+                        "max": 3.0,
+                        "min": 1.0
+                      },
+                      "function": "minecraft:set_count"
+                    },
+                    {
+                      "count": {
+                        "type": "minecraft:uniform",
+                        "max": 1.0,
+                        "min": 0.0
+                      },
+                      "enchantment": "minecraft:looting",
+                      "function": "minecraft:enchanted_count_increase"
+                    },
+                    {
+                      "conditions": [
+                        {
+                          "condition": "minecraft:entity_properties",
+                          "entity": "this",
+                          "predicate": {
+                            "flags": {
+                              "is_on_fire": true
+                            }
+                          }
+                        }
+                      ],
+                      "function": "minecraft:furnace_smelt"
+                    }
+                  ],
+                  "name": "ow:raw_rhinoceros"
+                }
+              ],
+              "rolls": 1.0
+            },
+            {
+              "bonus_rolls": 0.0,
+              "entries": [
+                {
+                  "type": "minecraft:item",
+                  "functions": [
+                    {
+                      "add": false,
+                      "count": {
+                        "type": "minecraft:uniform",
+                        "max": 4.0,
+                        "min": 2.0
+                      },
+                      "function": "minecraft:set_count"
+                    },
+                    {
+                      "count": {
+                        "type": "minecraft:uniform",
+                        "max": 1.0,
+                        "min": 0.0
+                      },
+                      "enchantment": "minecraft:looting",
+                      "function": "minecraft:enchanted_count_increase"
+                    }
+                  ],
+                  "name": "minecraft:leather"
+                }
+              ],
+              "rolls": 1.0
+            }
+          ]
+        }
+      },
+      "mount": {
+        "base_rider_y_offset": 1.69,
+        "changes_speed_during_combo": false,
+        "combo_speed_multiplier": 2.0,
+        "increases_speed_during_sprint": true,
+        "leaping_vehicle": false,
+        "max_vital_energy": 360.0,
+        "needs_saddle": true,
+        "rideable": true,
+        "rider_anim_y_offset": 0.0,
+        "run_speed_multiplier": 3.6,
+        "saddle_item": "ow:kodiak_saddle",
+        "sprint_acceleration_multiplier": 1.3,
+        "vital_energy_level_gain": 0.5,
+        "vital_energy_recuperation": 0.85,
+        "walk_speed_multiplier": 1.8,
+        "water_speed_divider": 3.0
+      },
+      "names": {
+        "fr_fr": "Rhinocéros"
+      },
+      "path": "rhinoceros",
+      "piste": {
+        "available": true,
+        "node_count": 42,
+        "nodes": [
+          {
+            "type": "START",
+            "children": [
+              1
+            ],
+            "cost": 0,
+            "exclusive_fork": false,
+            "id": 0,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 31,
+            "required_level": 41,
+            "requires_all": false,
+            "reward": 12,
+            "x": 175,
+            "y": 0
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 28,
+            "required_level": 4,
+            "requires_all": false,
+            "reward": 25,
+            "x": 214,
+            "y": 67
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 30,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 138,
+            "y": 87
+          },
+          {
+            "type": "COINS",
+            "children": [
+              30,
+              31
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 16,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 87
+          },
+          {
+            "type": "STEP",
+            "children": [
+              26
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 14,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [
+              14,
+              15,
+              16
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 8,
+            "required_level": 42,
+            "requires_all": false,
+            "reward": 65,
+            "x": 175,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [
+              27,
+              28,
+              29
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 15,
+            "required_level": 48,
+            "requires_all": false,
+            "reward": 6,
+            "x": 214,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 27,
+            "required_level": 50,
+            "requires_all": true,
+            "reward": 250,
+            "x": 280,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 23,
+            "required_level": 34,
+            "requires_all": false,
+            "reward": 12,
+            "x": 87,
+            "y": 173
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 29,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 214,
+            "y": 173
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 26,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 22,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 0,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              22,
+              23
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 12,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 199
+          },
+          {
+            "type": "XP",
+            "children": [
+              12,
+              13
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 7,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 120,
+            "y": 199
+          },
+          {
+            "type": "COINS",
+            "children": [
+              7,
+              8
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 5,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              3
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 2,
+            "required_level": 6,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [
+              2
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 1,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 24,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 249
+          },
+          {
+            "type": "XP",
+            "children": [
+              24,
+              25
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 13,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 120,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 25,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 152,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [
+              5,
+              6
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 4,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 175,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [
+              4
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 3,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 32,
+            "required_level": 13,
+            "requires_all": false,
+            "reward": 4,
+            "x": 65,
+            "y": 264
+          },
+          {
+            "type": "XP",
+            "children": [
+              32,
+              33
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 17,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 104,
+            "y": 264
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 33,
+            "required_level": 26,
+            "requires_all": false,
+            "reward": 5,
+            "x": 138,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 39,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 214,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              39,
+              40
+            ],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 20,
+            "required_level": 33,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 40,
+            "required_level": 36,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              17,
+              18
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 9,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              9,
+              10,
+              11
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 6,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              19,
+              20
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 10,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              37,
+              38
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 19,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 295,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 37,
+            "required_level": 39,
+            "requires_all": false,
+            "reward": 6,
+            "x": 320,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              21
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 11,
+            "required_level": 15,
+            "requires_all": false,
+            "reward": 4,
+            "x": 175,
+            "y": 338
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 34,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 24,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              34,
+              35,
+              36
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 18,
+            "required_level": 19,
+            "requires_all": false,
+            "reward": 45,
+            "x": 104,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 35,
+            "required_level": 24,
+            "requires_all": false,
+            "reward": 60,
+            "x": 138,
+            "y": 374
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 38,
+            "required_level": 44,
+            "requires_all": false,
+            "reward": 6,
+            "x": 295,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              41
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 21,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 175,
+            "y": 389
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 41,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 255,
+            "y": 389
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 25,
+            "exclusive_fork": false,
+            "id": 36,
+            "required_level": 46,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 456
+          }
+        ],
+        "start_node": 0,
+        "total_cost": 410
+      },
+      "probe_resolved": true,
+      "rarity": {
+        "spawns_naturally": false,
+        "tier": "none"
+      },
+      "simple_class": "RhinocerosEntity",
+      "size": {
+        "eye_height": 1.7,
+        "fixed": false,
+        "height": 2.0,
+        "theoretical_scale": 14.0,
+        "width": 1.9
+      },
+      "sounds": [],
+      "taming": {
+        "advancement": "ow:living_ram",
+        "breakout": {
+          "babies_break": false,
+          "below_percent": 80,
+          "level": 3,
+          "level_name": "stone",
+          "respects_mob_griefing": true
+        },
+        "experience": 240.0,
+        "feeding": {
+          "food_wanted_max": 16,
+          "food_wanted_min": 10,
+          "meal_interval_seconds_max": 90.0,
+          "meal_interval_seconds_min": 20.0,
+          "meal_interval_ticks_max": 1800,
+          "meal_interval_ticks_min": 400,
+          "somnolence_meal_interval_seconds_max": 45.0,
+          "somnolence_meal_interval_seconds_min": 10.0,
+          "somnolence_meal_interval_ticks_max": 900,
+          "somnolence_meal_interval_ticks_min": 200
+        },
+        "food_tags": [
+          {
+            "constant": "RHINOCEROS_FOOD",
+            "entries": [
+              "minecraft:short_grass",
+              "minecraft:tall_grass",
+              "minecraft:fern",
+              "minecraft:large_fern",
+              "minecraft:wheat",
+              "minecraft:hay_block",
+              "minecraft:sugar_cane",
+              "minecraft:carrot",
+              "minecraft:golden_carrot",
+              "minecraft:beetroot",
+              "minecraft:melon_slice"
+            ],
+            "id": "ow:rhinoceros_food"
+          }
+        ],
+        "food_tiers": [
+          {
+            "items_from": "food_tags",
+            "kind": "diet",
+            "portions": 1,
+            "tier": 1
+          },
+          {
+            "item": "minecraft:hay_block",
+            "kind": "preferred",
+            "portions": 2,
+            "tier": 2
+          },
+          {
+            "item": "minecraft:golden_carrot",
+            "kind": "adored",
+            "portions": 3,
+            "tier": 3
+          }
+        ],
+        "knockout": {
+          "bonus_lost_on_player_hit_only": false,
+          "flee_threshold_percent": 80,
+          "leash_drag_slack_blocks": 3.0,
+          "leash_drag_snap_blocks": 10.0,
+          "max_bonus_points": 5,
+          "meal_announce_seconds": 3.0,
+          "wake_warning_percent": 15
+        },
+        "somnolence": {
+          "decays": true,
+          "full_bar_asleep_seconds": 1330.0,
+          "full_bar_awake_seconds": 570.0,
+          "loss_interval_ticks_asleep": 7,
+          "loss_interval_ticks_awake": 3,
+          "loss_per_second_asleep": 2.857142857142857,
+          "loss_per_second_awake": 6.666666666666667,
+          "max": 3800,
+          "max_max": 4560,
+          "max_min": 3040,
+          "spread_percent": 20
+        },
+        "tameable": true,
+        "valid_projectiles": [
+          "ow:tranquilizer_arrow",
+          "ow:tranquilizer_wooden_stinger",
+          "ow:slingshot_projectile",
+          "ow:tranquilizer_dart"
+        ]
+      },
+      "textures": [
+        "textures/entity/rhinoceros/rhinoceros_default.png",
+        "textures/entity/rhinoceros/rhinoceros_light.png",
+        "textures/entity/rhinoceros/rhinoceros_red.png",
+        "textures/entity/rhinoceros/rhinoceros_saddle.png"
+      ],
+      "tracking": {
+        "client_tracking_range": 5,
+        "fire_immune": false,
+        "loot_table": "ow:entities/rhinoceros",
+        "serializable": true,
+        "spawns_far_from_player": true,
+        "summonable": true,
+        "update_interval": 3
+      },
+      "traits": {
+        "diver": false,
+        "grabber": false,
+        "neutral_mob": false,
+        "rideable": true,
+        "rideable_jumping": false,
+        "tameable": true,
+        "waypoint": true
+      },
+      "translation_key": "entity.ow.rhinoceros",
+      "variants": [
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 0,
+          "name": "DEFAULT",
+          "ordinal": 0
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 1,
+          "name": "LIGHT",
+          "ordinal": 1
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 2,
+          "name": "RED",
+          "ordinal": 2
+        }
+      ]
+    },
+    {
+      "abilities": {
+        "cards": [
+          {
+            "desc": {
+              "key": "ow.attacks.walrus.combo.desc",
+              "plain": "Faites frapper votre morse toutes les %s s : %s dégâts par coup.",
+              "translations": {
+                "fr_fr": "Faites frapper votre morse toutes les %s s : %s dégâts par coup."
+              }
+            },
+            "slug": "combo",
+            "title": {
+              "key": "ow.attacks.walrus.combo.title",
+              "plain": "Coups de Défenses",
+              "translations": {
+                "fr_fr": "Coups de Défenses"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.walrus.blubber.desc",
+              "plain": "Clic droit maintenu (%s s max) : les projectiles ennemis se plantent dans sa graisse (%s max). Relâcher les renvoie violemment vers leurs tireurs. %s d'énergie, recharge %s s.",
+              "translations": {
+                "fr_fr": "Clic droit maintenu (%s s max) : les projectiles ennemis se plantent dans sa graisse (%s max). Relâcher les renvoie violemment vers leurs tireurs. %s d'énergie, recharge %s s."
+              }
+            },
+            "slug": "blubber",
+            "title": {
+              "key": "ow.attacks.walrus.blubber.title",
+              "plain": "Rancune de Graisse",
+              "translations": {
+                "fr_fr": "Rancune de Graisse"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.walrus.wall.desc",
+              "plain": "Plantez ses défenses : %s pics de glace jaillissent, barrent la route et encaissent %s %% de ses dégâts pendant %s s. X à nouveau les fait éclater vers l'avant. Recharge de %s s. Hors de l'eau seulement.",
+              "translations": {
+                "fr_fr": "Plantez ses défenses : %s pics de glace jaillissent, barrent la route et encaissent %s %% de ses dégâts pendant %s s. X à nouveau les fait éclater vers l'avant. Recharge de %s s. Hors de l'eau seulement."
+              }
+            },
+            "slug": "wall",
+            "title": {
+              "key": "ow.attacks.walrus.wall.title",
+              "plain": "Muraille de Défenses",
+              "translations": {
+                "fr_fr": "Muraille de Défenses"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.walrus.icebreaker.desc",
+              "plain": "Insensible au gel, votre morse nage vite et fend la glace mince quand vous le montez.",
+              "translations": {
+                "fr_fr": "Insensible au gel, votre morse nage vite et fend la glace mince quand vous le montez."
+              }
+            },
+            "slug": "icebreaker",
+            "title": {
+              "key": "ow.attacks.walrus.icebreaker.title",
+              "plain": "Brise-glace",
+              "translations": {
+                "fr_fr": "Brise-glace"
+              }
+            }
+          }
+        ]
+      },
+      "attack_constants": {
+        "BELLY_DAMAGE_BONUS": 0.25,
+        "BELLY_KNOCKBACK": 2.6,
+        "BELLY_LIFT": 0.32,
+        "BELLY_RECOVERY": 12,
+        "BELLY_TIME_MAX": 24,
+        "BELLY_TIME_TO_HIT": 12,
+        "BLUBBER_CAPACITY": 24,
+        "BLUBBER_COOLDOWN_TICKS": 120,
+        "BLUBBER_EMPTY_COOLDOWN_TICKS": 50,
+        "BLUBBER_ENERGY": 40.0,
+        "BLUBBER_ENERGY_PER_TICK": 1.5,
+        "BLUBBER_FULL_FORCE_COUNT": 10,
+        "BLUBBER_MAX_TICKS": 100,
+        "BLUBBER_REACH": 0.4,
+        "BLUBBER_SPEED_FACTOR": 0.4,
+        "BREAK_DAMAGE": 0.4,
+        "BREAK_REACH": 1.6,
+        "BURST_PUSH_MAX": 1.1,
+        "BURST_PUSH_MIN": 0.5,
+        "BURST_REACH": 2.4,
+        "COMBO_HEIGHT": 2.8,
+        "COMBO_KNOCKBACK": 0.6,
+        "COMBO_REACH": 1.9,
+        "COMBO_TIME_MAX": 24,
+        "COMBO_TIME_TO_HIT": 14,
+        "COMBO_WIDTH": 3.4,
+        "FROST_SIZE_MAX": 0.42,
+        "FROST_SIZE_MIN": 0.2,
+        "FROST_SPACING": 0.3,
+        "FROST_SPOT_PATCHES": 7,
+        "FROST_SPOT_RADIUS": 0.75,
+        "FROST_START": 1.5,
+        "FROST_SWAY": 0.2,
+        "FROST_TRAIL_TICKS": 150,
+        "MELEE_REACH": 2.9,
+        "RELEASE_ANIMATION_MS": 1000,
+        "RELEASE_IMPACT_TICK": 5,
+        "RELEASE_TICKS": 16,
+        "RETURN_DAMAGE_FACTOR": 1.15,
+        "RETURN_GUIDE_ANGLE": 40.0,
+        "RETURN_GUIDE_RANGE": 64.0,
+        "RETURN_INACCURACY": 0.6,
+        "RETURN_OFFSET": 0.45,
+        "RETURN_SPEED_FACTOR": 1.6,
+        "RETURN_SPEED_MAX": 3.7,
+        "RETURN_SPEED_MIN": 1.4,
+        "SHATTER_CONE_COS": 0.7,
+        "SHATTER_DAMAGE_MAX": 1.5,
+        "SHATTER_DAMAGE_MIN": 0.8,
+        "SHATTER_FIRST_TICK": 3,
+        "SHATTER_REACH": 5.5,
+        "SHATTER_RING_DELAY": 2,
+        "SPIKE_CHILL_REACH": 1.8,
+        "SPIKE_HEALTH": 28.0,
+        "SPIKE_HEIGHT_CENTRE": 3.5,
+        "SPIKE_HEIGHT_EDGE": 2.3,
+        "SPIKE_LAUNCH": 0.75,
+        "SPIKE_RISE_DAMAGE": 0.9,
+        "SPIKE_SEARCH_DOWN": 4,
+        "SPIKE_SEARCH_UP": 3,
+        "SPIKE_SLOW_AMPLIFIER": 1,
+        "WALL_ANIMATION_MS": 1750,
+        "WALL_COOLDOWN_TICKS": 1200,
+        "WALL_DAMAGE_SHARE": 0.7,
+        "WALL_DURATION_MS": 21700,
+        "WALL_DURATION_TICKS": 400,
+        "WALL_ENERGY": 100.0,
+        "WALL_FIRST_SPIKE_TICK": 6,
+        "WALL_IMPACT_TICK": 17,
+        "WALL_KILLS_REQUIRED": 5,
+        "WALL_RADIUS": 4.4,
+        "WALL_RING_DELAY": 2,
+        "WALL_SHARE_RANGE": 8.0,
+        "WALL_SPIKES": 9,
+        "WALL_SPREAD_TICKS": 17,
+        "WALL_STEP_DEGREES": 20.0,
+        "WALL_WINDUP_TICKS": 34
+      },
+      "attributes": {
+        "minecraft:generic.armor": 2.0,
+        "minecraft:generic.armor_toughness": 0.0,
+        "minecraft:generic.attack_damage": 8.0,
+        "minecraft:generic.attack_knockback": 0.0,
+        "minecraft:generic.burning_time": 1.0,
+        "minecraft:generic.explosion_knockback_resistance": 0.0,
+        "minecraft:generic.fall_damage_multiplier": 1.0,
+        "minecraft:generic.follow_range": 24.0,
+        "minecraft:generic.gravity": 0.08,
+        "minecraft:generic.jump_strength": 0.41999998688697815,
+        "minecraft:generic.knockback_resistance": 0.8,
+        "minecraft:generic.max_absorption": 0.0,
+        "minecraft:generic.max_health": 45.0,
+        "minecraft:generic.movement_efficiency": 0.0,
+        "minecraft:generic.movement_speed": 0.155,
+        "minecraft:generic.oxygen_bonus": 0.0,
+        "minecraft:generic.safe_fall_distance": 3.0,
+        "minecraft:generic.scale": 1.0,
+        "minecraft:generic.step_height": 0.6,
+        "minecraft:generic.water_movement_efficiency": 0.0,
+        "neoforge:nametag_distance": 64.0,
+        "neoforge:swim_speed": 1.0
+      },
+      "chapter_names": {
+        "fr_fr": "Morse"
+      },
+      "class": "net.tiew.operationWild.entity.animals.aquatic.WalrusEntity",
+      "classification": {
+        "boss": false,
+        "family": "semi_aquatic",
+        "friendly": true,
+        "hierarchy": [
+          "WalrusEntity",
+          "OWSemiWaterEntity",
+          "OWEntity",
+          "TamableAnimal",
+          "Animal",
+          "AgeableMob",
+          "PathfinderMob",
+          "Mob",
+          "LivingEntity",
+          "Entity",
+          "AttachmentHolder"
+        ],
+        "interfaces": [
+          "IOWEntity",
+          "IOWTamable",
+          "IOWRideable"
+        ],
+        "max_instances_per_chunk": 10,
+        "mob_category": "creature",
+        "persistent": true
+      },
+      "client": {
+        "animations": [
+          {
+            "looping": true,
+            "name": "MISC_IDLE",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "MISC_BELLOW",
+            "seconds": 3.0
+          },
+          {
+            "looping": false,
+            "name": "MISC_SCRATCH",
+            "seconds": 3.0
+          },
+          {
+            "looping": false,
+            "name": "MISC_STRETCH",
+            "seconds": 3.5
+          },
+          {
+            "looping": false,
+            "name": "MISC_CLAP",
+            "seconds": 3.0
+          },
+          {
+            "looping": true,
+            "name": "MOVE_WALK",
+            "seconds": 1.3333
+          },
+          {
+            "looping": true,
+            "name": "MOVE_RUN",
+            "seconds": 0.8333
+          },
+          {
+            "looping": true,
+            "name": "SWIM",
+            "seconds": 2.0
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE",
+            "seconds": 1.5
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_2",
+            "seconds": 1.5
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_3",
+            "seconds": 1.25
+          },
+          {
+            "looping": true,
+            "name": "SIT",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_SIT",
+            "seconds": 0.75
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_SIT_IDLE",
+            "seconds": 0.75
+          },
+          {
+            "looping": true,
+            "name": "NAP",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_NAP",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_NAP_IDLE",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_FALL",
+            "seconds": 2.0
+          },
+          {
+            "looping": true,
+            "name": "SEDATED_REST",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_WAKE",
+            "seconds": 2.5
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 0.75
+          },
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 2.0
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 1.0
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 1.75
+          }
+        ],
+        "layers": [
+          "WalrusBlubberLayer",
+          "WalrusLayer"
+        ],
+        "model": "WalrusModel",
+        "renderer": "WalrusRenderer",
+        "skin": "WalrusSkin"
+      },
+      "constants": {
+        "BASE_DAMAGE": 8.0,
+        "BASE_HEALTH": 45.0,
+        "BASE_SPEED": 0.155,
+        "BLUBBER_HOLD": 1,
+        "BLUBBER_NONE": 0,
+        "BLUBBER_RELEASE": 2,
+        "DEFAULT_SKIN_INDEX": 1,
+        "ENTITY_COLOR": 9526344,
+        "FOOD_WANTED_MAX": 14,
+        "FOOD_WANTED_MIN": 8,
+        "MAX_SOMNOLENCE": 3400,
+        "NAP_TRANSITION_TICKS": 25,
+        "SOMNOLENCE_LOSS_INTERVAL": 3,
+        "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 6,
+        "TAMING_EXPERIENCE": 170.0
+      },
+      "cosmetics": [],
+      "gameplay": {
+        "allows_unowned_piloting": false,
+        "archetype": {
+          "damage_multiplier": 1.0,
+          "energy_multiplier": 1.3,
+          "health_multiplier": 1.2,
+          "name": "TANK",
+          "speed_multiplier": 0.8
+        },
+        "arena_terrain_mask": 3,
+        "can_lean": true,
+        "combo_pause_delay": 2,
+        "default_skin_index": 1,
+        "diet": {
+          "name": "CARNIVOROUS",
+          "saturation_multiplier": 1.0
+        },
+        "entity_color": 9526344,
+        "entity_color_hex": "#915C48",
+        "fights_in_arena": true,
+        "follow_owner_speed_factor": 20.0,
+        "initial_variant": 1,
+        "max_depth": 14,
+        "mounted_speed_blocks_per_second": 5.137143026079451,
+        "nap_particle_forward": 1.25,
+        "nap_particle_height": 1.15,
+        "pitch_max_angle": 0.0,
+        "prefers_cooked_meat": false,
+        "prefers_raw_meat": true,
+        "prefers_vegetables": false,
+        "rider_camera_follows_body_tilt": true,
+        "rider_seat_frame_accurate": true,
+        "rolling_figure": false,
+        "rotation_speed": 0.1,
+        "secondary_attack_count": 1,
+        "secondary_cooldown_ticks": 120,
+        "taming_experience": 170.0,
+        "teleports_to_owner": false,
+        "temperament": "NEUTRAL",
+        "theoretical_scale": 11.0,
+        "unresolved": [
+          "maxUpStep",
+          "getDefaultGravity",
+          "bankMaxAngle"
+        ],
+        "walk_speed_blocks_per_second": 3.1
+      },
+      "history": {
+        "created": "2026-12-02T18:01:54.7925193+01:00",
+        "created_date": "2026-12-02",
+        "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/WalrusEntity.java",
+        "last_modified": "2026-12-02T18:36:33.9083971+01:00",
+        "last_modified_date": "2026-12-02",
+        "size_bytes": 63596
+      },
+      "id": "ow:walrus",
+      "loot": {
+        "drops": [],
+        "table": "ow:entities/walrus",
+        "table_json": {
+          "type": "minecraft:entity"
+        }
+      },
+      "mount": {
+        "base_rider_y_offset": 1.4399999618530275,
+        "changes_speed_during_combo": false,
+        "combo_speed_multiplier": 1.5,
+        "increases_speed_during_sprint": false,
+        "leaping_vehicle": false,
+        "max_vital_energy": 380.0,
+        "needs_saddle": true,
+        "rideable": true,
+        "rider_anim_y_offset": 0.0,
+        "run_speed_multiplier": 2.9,
+        "saddle_item": "ow:kodiak_saddle",
+        "vital_energy_level_gain": 0.5,
+        "vital_energy_recuperation": 0.9,
+        "walk_speed_multiplier": 1.6,
+        "water_speed_divider": 0.6
+      },
+      "names": {
+        "fr_fr": "Morse"
+      },
+      "path": "walrus",
+      "piste": {
+        "available": true,
+        "node_count": 42,
+        "nodes": [
+          {
+            "type": "START",
+            "children": [
+              1
+            ],
+            "cost": 0,
+            "exclusive_fork": false,
+            "id": 0,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 31,
+            "required_level": 41,
+            "requires_all": false,
+            "reward": 12,
+            "x": 175,
+            "y": 0
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 28,
+            "required_level": 4,
+            "requires_all": false,
+            "reward": 25,
+            "x": 214,
+            "y": 67
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 30,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 138,
+            "y": 87
+          },
+          {
+            "type": "COINS",
+            "children": [
+              30,
+              31
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 16,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 87
+          },
+          {
+            "type": "STEP",
+            "children": [
+              26
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 14,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [
+              14,
+              15,
+              16
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 8,
+            "required_level": 42,
+            "requires_all": false,
+            "reward": 65,
+            "x": 175,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [
+              27,
+              28,
+              29
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 15,
+            "required_level": 48,
+            "requires_all": false,
+            "reward": 6,
+            "x": 214,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 27,
+            "required_level": 50,
+            "requires_all": true,
+            "reward": 250,
+            "x": 280,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 23,
+            "required_level": 34,
+            "requires_all": false,
+            "reward": 12,
+            "x": 87,
+            "y": 173
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 29,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 214,
+            "y": 173
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 26,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 22,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 0,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              22,
+              23
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 12,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 199
+          },
+          {
+            "type": "XP",
+            "children": [
+              12,
+              13
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 7,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 120,
+            "y": 199
+          },
+          {
+            "type": "COINS",
+            "children": [
+              7,
+              8
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 5,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              3
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 2,
+            "required_level": 6,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [
+              2
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 1,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 24,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 249
+          },
+          {
+            "type": "XP",
+            "children": [
+              24,
+              25
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 13,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 120,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 25,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 152,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [
+              5,
+              6
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 4,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 175,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [
+              4
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 3,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 32,
+            "required_level": 13,
+            "requires_all": false,
+            "reward": 4,
+            "x": 65,
+            "y": 264
+          },
+          {
+            "type": "XP",
+            "children": [
+              32,
+              33
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 17,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 104,
+            "y": 264
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 33,
+            "required_level": 26,
+            "requires_all": false,
+            "reward": 5,
+            "x": 138,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 39,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 214,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              39,
+              40
+            ],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 20,
+            "required_level": 33,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 40,
+            "required_level": 36,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              17,
+              18
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 9,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              9,
+              10,
+              11
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 6,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              19,
+              20
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 10,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              37,
+              38
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 19,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 295,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 37,
+            "required_level": 39,
+            "requires_all": false,
+            "reward": 6,
+            "x": 320,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              21
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 11,
+            "required_level": 15,
+            "requires_all": false,
+            "reward": 4,
+            "x": 175,
+            "y": 338
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 34,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 24,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              34,
+              35,
+              36
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 18,
+            "required_level": 19,
+            "requires_all": false,
+            "reward": 45,
+            "x": 104,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 35,
+            "required_level": 24,
+            "requires_all": false,
+            "reward": 60,
+            "x": 138,
+            "y": 374
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 38,
+            "required_level": 44,
+            "requires_all": false,
+            "reward": 6,
+            "x": 295,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              41
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 21,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 175,
+            "y": 389
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 41,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 255,
+            "y": 389
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 25,
+            "exclusive_fork": false,
+            "id": 36,
+            "required_level": 46,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 456
+          }
+        ],
+        "start_node": 0,
+        "total_cost": 410
+      },
+      "probe_resolved": true,
+      "rarity": {
+        "spawns_naturally": false,
+        "tier": "none"
+      },
+      "simple_class": "WalrusEntity",
+      "size": {
+        "eye_height": 1.53,
+        "fixed": false,
+        "height": 1.8,
+        "theoretical_scale": 11.0,
+        "width": 1.8
+      },
+      "sounds": [],
+      "taming": {
+        "advancement": "ow:large_teeth",
+        "breakout": {
+          "babies_break": false,
+          "below_percent": 80,
+          "level": 3,
+          "level_name": "stone",
+          "respects_mob_griefing": true
+        },
+        "experience": 170.0,
+        "feeding": {
+          "food_wanted_max": 14,
+          "food_wanted_min": 8,
+          "meal_interval_seconds_max": 90.0,
+          "meal_interval_seconds_min": 20.0,
+          "meal_interval_ticks_max": 1800,
+          "meal_interval_ticks_min": 400,
+          "somnolence_meal_interval_seconds_max": 45.0,
+          "somnolence_meal_interval_seconds_min": 10.0,
+          "somnolence_meal_interval_ticks_max": 900,
+          "somnolence_meal_interval_ticks_min": 200
+        },
+        "food_tags": [
+          {
+            "constant": "WALRUS_FOOD",
+            "entries": [
+              "minecraft:cod",
+              "minecraft:salmon",
+              "minecraft:tropical_fish",
+              "minecraft:pufferfish"
+            ],
+            "id": "ow:walrus_food"
+          }
+        ],
+        "food_tiers": [
+          {
+            "items_from": "food_tags",
+            "kind": "diet",
+            "portions": 1,
+            "tier": 1
+          }
+        ],
+        "knockout": {
+          "bonus_lost_on_player_hit_only": false,
+          "flee_threshold_percent": 80,
+          "leash_drag_slack_blocks": 3.0,
+          "leash_drag_snap_blocks": 10.0,
+          "max_bonus_points": 5,
+          "meal_announce_seconds": 3.0,
+          "wake_warning_percent": 15
+        },
+        "somnolence": {
+          "decays": true,
+          "full_bar_asleep_seconds": 1020.0,
+          "full_bar_awake_seconds": 510.0,
+          "loss_interval_ticks_asleep": 6,
+          "loss_interval_ticks_awake": 3,
+          "loss_per_second_asleep": 3.3333333333333335,
+          "loss_per_second_awake": 6.666666666666667,
+          "max": 3400,
+          "max_max": 4080,
+          "max_min": 2720,
+          "spread_percent": 20
+        },
+        "tameable": true,
+        "valid_projectiles": [
+          "ow:tranquilizer_arrow",
+          "ow:tranquilizer_wooden_stinger",
+          "ow:slingshot_projectile",
+          "ow:tranquilizer_dart"
+        ]
+      },
+      "textures": [
+        "textures/entity/walrus/skins/skin_gold.png",
+        "textures/entity/walrus/walrus_dark.png",
+        "textures/entity/walrus/walrus_default.png",
+        "textures/entity/walrus/walrus_ice_spike.png",
+        "textures/entity/walrus/walrus_ice_spike_crack_1.png",
+        "textures/entity/walrus/walrus_ice_spike_crack_2.png",
+        "textures/entity/walrus/walrus_ice_spike_crack_3.png",
+        "textures/entity/walrus/walrus_saddle.png"
+      ],
+      "tracking": {
+        "client_tracking_range": 5,
+        "fire_immune": false,
+        "loot_table": "ow:entities/walrus",
+        "serializable": true,
+        "spawns_far_from_player": true,
+        "summonable": true,
+        "update_interval": 3
+      },
+      "traits": {
+        "diver": true,
+        "grabber": false,
+        "neutral_mob": false,
+        "rideable": true,
+        "rideable_jumping": false,
+        "tameable": true,
+        "waypoint": true
+      },
+      "translation_key": "entity.ow.walrus",
+      "variants": [
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 0,
+          "name": "DEFAULT",
+          "ordinal": 0
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 1,
+          "name": "DARK",
+          "ordinal": 1
+        }
+      ]
+    },
+    {
+      "abilities": {
+        "cards": [
+          {
+            "desc": {
+              "key": "ow.attacks.vulture.combo.desc",
+              "plain": "Pendant le contrôle, votre vautour frappe toutes les %s s : %s dégâts par coup. Le troisième, porté ailes ouvertes, repousse davantage.",
+              "translations": {
+                "fr_fr": "Pendant le contrôle, votre vautour frappe toutes les %s s : %s dégâts par coup. Le troisième, porté ailes ouvertes, repousse davantage."
+              }
+            },
+            "slug": "combo",
+            "title": {
+              "key": "ow.attacks.vulture.combo.title",
+              "plain": "Coups de Bec",
+              "translations": {
+                "fr_fr": "Coups de Bec"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.vulture.gust.desc",
+              "plain": "En vol, clic droit : ses deux ailes soufflent une rafale qui repousse les ennemis sur %s blocs. %s d'énergie, recharge %s s.",
+              "translations": {
+                "fr_fr": "En vol, clic droit : ses deux ailes soufflent une rafale qui repousse les ennemis sur %s blocs. %s d'énergie, recharge %s s."
+              }
+            },
+            "slug": "gust",
+            "title": {
+              "key": "ow.attacks.vulture.gust.title",
+              "plain": "Bourrasque",
+              "translations": {
+                "fr_fr": "Bourrasque"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.vulture.ultimate.desc",
+              "plain": "Ultime à venir, encore verrouillé.",
+              "translations": {
+                "fr_fr": "Ultime à venir, encore verrouillé."
+              }
+            },
+            "slug": "ultimate",
+            "title": {
+              "key": "ow.attacks.vulture.ultimate.title",
+              "plain": "Ultime à venir",
+              "translations": {
+                "fr_fr": "Ultime à venir"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.vulture.soar.desc",
+              "plain": "Perché sur votre épaule, clic droit : vous voyez et volez à sa place, votre corps reste immobile et vulnérable. Le lien s'effiloche puis casse à %s blocs. Rejoignez votre corps pour rendre le contrôle.",
+              "translations": {
+                "fr_fr": "Perché sur votre épaule, clic droit : vous voyez et volez à sa place, votre corps reste immobile et vulnérable. Le lien s'effiloche puis casse à %s blocs. Rejoignez votre corps pour rendre le contrôle."
+              }
+            },
+            "slug": "soar",
+            "title": {
+              "key": "ow.attacks.vulture.soar.title",
+              "plain": "Vol du Vautour",
+              "translations": {
+                "fr_fr": "Vol du Vautour"
+              }
+            }
+          }
+        ]
+      },
+      "attack_constants": {
+        "COMBO_HEIGHT": 1.8,
+        "COMBO_KNOCKBACK": 0.3,
+        "COMBO_REACH": 1.0,
+        "COMBO_TIME_MAX": 13,
+        "COMBO_TIME_TO_HIT": 7,
+        "COMBO_WIDTH": 2.0,
+        "DISMOUNT_DISTANCE": 1.9,
+        "DROP_MOMENTUM": 0.6,
+        "DROP_PICKUP_DELAY": 40,
+        "FAR_LINK_RANGE": 256.0,
+        "FINISHER_KNOCKBACK": 0.8,
+        "FINISHER_TIME_MAX": 16,
+        "FINISHER_TIME_TO_HIT": 9,
+        "GUST_CONE_COS": 0.45,
+        "GUST_COOLDOWN_TICKS": 50,
+        "GUST_ENERGY": 18.0,
+        "GUST_IMPACT_TICK": 9,
+        "GUST_LIFT": 0.24,
+        "GUST_PUSH_FAR": 0.45,
+        "GUST_PUSH_NEAR": 0.95,
+        "GUST_RANGE": 6.0,
+        "GUST_RECOIL": 0.14,
+        "GUST_RECOIL_LIFT": 0.09,
+        "GUST_TICKS": 20,
+        "INPUT_TIMEOUT_TICKS": 10,
+        "LAUNCH_FORWARD": 0.26,
+        "LAUNCH_LIFT": 0.36,
+        "LAUNCH_WINDUP_TICKS": 7,
+        "LINK_FRAY_RATIO": 0.75,
+        "LINK_RANGE": 128.0,
+        "LINK_TICKET_MAX": 12,
+        "LINK_TRACK_INTERVAL": 4,
+        "LINK_VIEW_ANCHOR": 2,
+        "LINK_VIEW_MARGIN": 4,
+        "MELEE_REACH": 1.6,
+        "MOVE_MAX_STEP": 4.0,
+        "PERCH_FLIGHT_LIFT": 0.85,
+        "PERCH_FLIGHT_MAX_TICKS": 30,
+        "PERCH_FLIGHT_MIN_TICKS": 16,
+        "PERCH_FLIGHT_SPEED": 0.24,
+        "PICKUP_REACH": 0.7,
+        "PICKUP_REACH_BELOW": 0.6,
+        "RECALL_FLIGHT_RANGE": 24.0,
+        "RETURN_ARM_DISTANCE": 4.0,
+        "RETURN_DISTANCE": 1.6
+      },
+      "attributes": {
+        "minecraft:generic.armor": 0.0,
+        "minecraft:generic.armor_toughness": 0.0,
+        "minecraft:generic.attack_damage": 4.0,
+        "minecraft:generic.attack_knockback": 0.0,
+        "minecraft:generic.burning_time": 1.0,
+        "minecraft:generic.explosion_knockback_resistance": 0.0,
+        "minecraft:generic.fall_damage_multiplier": 1.0,
+        "minecraft:generic.follow_range": 32.0,
+        "minecraft:generic.gravity": 0.08,
+        "minecraft:generic.jump_strength": 0.41999998688697815,
+        "minecraft:generic.knockback_resistance": 0.1,
+        "minecraft:generic.max_absorption": 0.0,
+        "minecraft:generic.max_health": 20.0,
+        "minecraft:generic.movement_efficiency": 0.0,
+        "minecraft:generic.movement_speed": 0.17,
+        "minecraft:generic.oxygen_bonus": 0.0,
+        "minecraft:generic.safe_fall_distance": 3.0,
+        "minecraft:generic.scale": 1.0,
+        "minecraft:generic.step_height": 0.6,
+        "minecraft:generic.water_movement_efficiency": 0.0,
+        "neoforge:nametag_distance": 64.0,
+        "neoforge:swim_speed": 1.0
+      },
+      "class": "net.tiew.operationWild.entity.animals.flying.VultureEntity",
+      "classification": {
+        "boss": false,
+        "family": "terrestrial",
+        "friendly": true,
+        "hierarchy": [
+          "VultureEntity",
+          "OWSemiFlyingEntity",
+          "OWEntity",
+          "TamableAnimal",
+          "Animal",
+          "AgeableMob",
+          "PathfinderMob",
+          "Mob",
+          "LivingEntity",
+          "Entity",
+          "AttachmentHolder"
+        ],
+        "interfaces": [
+          "IOWEntity",
+          "IOWTamable",
+          "IOWCarriedCompanion"
+        ],
+        "max_instances_per_chunk": 10,
+        "mob_category": "creature",
+        "persistent": true
+      },
+      "client": {
+        "animations": [
+          {
+            "looping": true,
+            "name": "MISC_IDLE",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "MISC_EAT",
+            "seconds": 3.0
+          },
+          {
+            "looping": false,
+            "name": "MISC_THREAT",
+            "seconds": 3.0
+          },
+          {
+            "looping": true,
+            "name": "MOVE_WALK",
+            "seconds": 1.0
+          },
+          {
+            "looping": true,
+            "name": "MOVE_RUN",
+            "seconds": 0.5
+          },
+          {
+            "looping": false,
+            "name": "TAKEOFF",
+            "seconds": 1.25
+          },
+          {
+            "looping": true,
+            "name": "FLY",
+            "seconds": 0.75
+          },
+          {
+            "looping": true,
+            "name": "FLY_GLIDE",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "LANDING",
+            "seconds": 1.25
+          },
+          {
+            "looping": true,
+            "name": "SIT",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_SIT",
+            "seconds": 0.75
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_SIT_IDLE",
+            "seconds": 0.75
+          },
+          {
+            "looping": true,
+            "name": "NAP",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_NAP",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_NAP_IDLE",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_FALL",
+            "seconds": 2.0
+          },
+          {
+            "looping": true,
+            "name": "SEDATED_REST",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_WAKE",
+            "seconds": 2.5
+          },
+          {
+            "looping": true,
+            "name": "SWIM",
+            "seconds": 1.0
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE",
+            "seconds": 0.9167
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_2",
+            "seconds": 0.9167
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_3",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_GUST",
+            "seconds": 1.0
+          }
+        ],
+        "layers": [
+          "VultureLayer",
+          "VultureTalonItemLayer"
+        ],
+        "model": "VultureModel",
+        "renderer": "VultureRenderer",
+        "skin": "VultureSkin"
+      },
+      "constants": {
+        "BASE_DAMAGE": 4.0,
+        "BASE_HEALTH": 20.0,
+        "BASE_SPEED": 0.17,
+        "DEFAULT_SKIN_INDEX": 0,
+        "ENTITY_COLOR": 6898229,
+        "FOOD_WANTED_MAX": 7,
+        "FOOD_WANTED_MIN": 4,
+        "MAX_SOMNOLENCE": 400,
+        "PERCH_SCALE": 0.82,
+        "SOMNOLENCE_LOSS_INTERVAL": 1,
+        "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 6,
+        "TAMING_EXPERIENCE": 70.0
+      },
+      "cosmetics": [],
+      "gameplay": {
+        "allows_unowned_piloting": false,
+        "archetype": {
+          "damage_multiplier": 1.3,
+          "energy_multiplier": 0.9,
+          "health_multiplier": 0.8,
+          "name": "ASSASSIN",
+          "speed_multiplier": 1.0
+        },
+        "arena_terrain_mask": 1,
+        "bank_max_angle": 40.0,
+        "can_lean": false,
+        "combo_pause_delay": 2,
+        "default_skin_index": 0,
+        "diet": {
+          "name": "CARNIVOROUS",
+          "saturation_multiplier": 1.0
+        },
+        "entity_color": 6898229,
+        "entity_color_hex": "#694235",
+        "fights_in_arena": true,
+        "follow_owner_speed_factor": 6.0,
+        "initial_variant": 2,
+        "mounted_speed_blocks_per_second": 4.662857328142439,
+        "nap_particle_forward": 1.25,
+        "nap_particle_height": 1.15,
+        "pitch_max_angle": 45.0,
+        "prefers_cooked_meat": false,
+        "prefers_raw_meat": true,
+        "prefers_vegetables": false,
+        "rider_camera_follows_body_tilt": true,
+        "rider_seat_frame_accurate": true,
+        "rolling_figure": false,
+        "rotation_speed": 0.24,
+        "secondary_attack_count": 1,
+        "secondary_cooldown_ticks": 0,
+        "taming_experience": 70.0,
+        "teleports_to_owner": false,
+        "temperament": "NEUTRAL",
+        "theoretical_scale": 3.0,
+        "unresolved": [
+          "maxUpStep",
+          "getDefaultGravity"
+        ],
+        "walk_speed_blocks_per_second": 3.4000000000000004
+      },
+      "history": {
+        "created": "2026-12-02T21:43:15.0863401+01:00",
+        "created_date": "2026-12-02",
+        "file": "src/main/java/net/tiew/operationWild/entity/animals/flying/VultureEntity.java",
+        "last_modified": "2026-12-02T22:23:23.1357351+01:00",
+        "last_modified_date": "2026-12-02",
+        "size_bytes": 70637
+      },
+      "id": "ow:vulture",
+      "loot": {
+        "drops": [],
+        "table": "ow:entities/vulture",
+        "table_json": {
+          "type": "minecraft:entity"
+        }
+      },
+      "mount": {
+        "base_rider_y_offset": 0.6749999821186066,
+        "changes_speed_during_combo": false,
+        "combo_speed_multiplier": 2.0,
+        "increases_speed_during_sprint": false,
+        "leaping_vehicle": false,
+        "max_vital_energy": 260.0,
+        "needs_saddle": false,
+        "rideable": true,
+        "rider_anim_y_offset": 0.0,
+        "run_speed_multiplier": 2.4,
+        "vital_energy_level_gain": 0.5,
+        "vital_energy_recuperation": 1.0,
+        "walk_speed_multiplier": 3.4,
+        "water_speed_divider": 2.2
+      },
+      "names": {
+        "fr_fr": "Vautour"
+      },
+      "path": "vulture",
+      "piste": {
+        "available": true,
+        "node_count": 42,
+        "nodes": [
+          {
+            "type": "START",
+            "children": [
+              1
+            ],
+            "cost": 0,
+            "exclusive_fork": false,
+            "id": 0,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 185
+          },
+          {
+            "type": "ATTACK",
+            "children": [],
+            "cost": 75,
+            "exclusive_fork": false,
+            "id": 31,
+            "passives": [
+              {
+                "description": {
+                  "key": "piste.attack.14.desc",
+                  "plain": "Le lien avec votre vautour tient jusqu'à 256 blocs au lieu de 128.",
+                  "translations": {
+                    "fr_fr": "Le lien avec votre vautour tient jusqu'à 256 blocs au lieu de 128."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/vulture_upgrading_skill_0.png",
+                "id": 14,
+                "name": {
+                  "key": "piste.attack.14.name",
+                  "plain": "Lien Lointain",
+                  "translations": {
+                    "fr_fr": "Lien Lointain"
+                  }
+                }
+              },
+              {
+                "description": {
+                  "key": "piste.attack.15.desc",
+                  "plain": "Cette amélioration arrivera plus tard.",
+                  "translations": {
+                    "fr_fr": "Cette amélioration arrivera plus tard."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/vulture_upgrading_skill_1.png",
+                "id": 15,
+                "name": {
+                  "key": "piste.attack.15.name",
+                  "plain": "À venir",
+                  "translations": {
+                    "fr_fr": "À venir"
+                  }
+                }
+              }
+            ],
+            "required_level": 47,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 0
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 28,
+            "required_level": 4,
+            "requires_all": false,
+            "reward": 25,
+            "x": 214,
+            "y": 67
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 30,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 138,
+            "y": 87
+          },
+          {
+            "type": "COINS",
+            "children": [
+              30,
+              31
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 16,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 87
+          },
+          {
+            "type": "STEP",
+            "children": [
+              26
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 14,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [
+              14,
+              15,
+              16
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 8,
+            "required_level": 42,
+            "requires_all": false,
+            "reward": 65,
+            "x": 175,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [
+              27,
+              28,
+              29
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 15,
+            "required_level": 48,
+            "requires_all": false,
+            "reward": 6,
+            "x": 214,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 27,
+            "required_level": 50,
+            "requires_all": true,
+            "reward": 250,
+            "x": 280,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 23,
+            "required_level": 34,
+            "requires_all": false,
+            "reward": 12,
+            "x": 87,
+            "y": 173
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 29,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 214,
+            "y": 173
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 26,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 22,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 0,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              22,
+              23
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 12,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 199
+          },
+          {
+            "type": "XP",
+            "children": [
+              12,
+              13
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 7,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 120,
+            "y": 199
+          },
+          {
+            "type": "COINS",
+            "children": [
+              7,
+              8
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 5,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              3
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 2,
+            "required_level": 6,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [
+              2
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 1,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 24,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 249
+          },
+          {
+            "type": "XP",
+            "children": [
+              24,
+              25
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 13,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 120,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 25,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 152,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [
+              5,
+              6
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 4,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 175,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [
+              4
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 3,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 32,
+            "required_level": 13,
+            "requires_all": false,
+            "reward": 4,
+            "x": 65,
+            "y": 264
+          },
+          {
+            "type": "XP",
+            "children": [
+              32,
+              33
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 17,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 104,
+            "y": 264
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 33,
+            "required_level": 26,
+            "requires_all": false,
+            "reward": 5,
+            "x": 138,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 39,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 214,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              39,
+              40
+            ],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 20,
+            "required_level": 33,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 40,
+            "required_level": 36,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              17,
+              18
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 9,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              9,
+              10,
+              11
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 6,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              19,
+              20
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 10,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              37,
+              38
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 19,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 295,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 37,
+            "required_level": 39,
+            "requires_all": false,
+            "reward": 6,
+            "x": 320,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              21
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 11,
+            "required_level": 15,
+            "requires_all": false,
+            "reward": 4,
+            "x": 175,
+            "y": 338
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 34,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 24,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              34,
+              35,
+              36
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 18,
+            "required_level": 19,
+            "requires_all": false,
+            "reward": 45,
+            "x": 104,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 35,
+            "required_level": 24,
+            "requires_all": false,
+            "reward": 60,
+            "x": 138,
+            "y": 374
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 38,
+            "required_level": 44,
+            "requires_all": false,
+            "reward": 6,
+            "x": 295,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              41
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 21,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 175,
+            "y": 389
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 41,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 255,
+            "y": 389
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 25,
+            "exclusive_fork": false,
+            "id": 36,
+            "required_level": 46,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 456
+          }
+        ],
+        "start_node": 0,
+        "total_cost": 470
+      },
+      "probe_resolved": true,
+      "rarity": {
+        "spawns_naturally": false,
+        "tier": "none"
+      },
+      "simple_class": "VultureEntity",
+      "size": {
+        "eye_height": 0.765,
+        "fixed": false,
+        "height": 0.9,
+        "theoretical_scale": 3.0,
+        "width": 0.7
+      },
+      "sounds": [],
+      "taming": {
+        "advancement": "ow:eyes_in_the_sky",
+        "breakout": {
+          "babies_break": false,
+          "below_percent": 80,
+          "level": -1,
+          "level_name": "none",
+          "respects_mob_griefing": true
+        },
+        "experience": 70.0,
+        "feeding": {
+          "food_wanted_max": 7,
+          "food_wanted_min": 4,
+          "meal_interval_seconds_max": 90.0,
+          "meal_interval_seconds_min": 20.0,
+          "meal_interval_ticks_max": 1800,
+          "meal_interval_ticks_min": 400,
+          "somnolence_meal_interval_seconds_max": 45.0,
+          "somnolence_meal_interval_seconds_min": 10.0,
+          "somnolence_meal_interval_ticks_max": 900,
+          "somnolence_meal_interval_ticks_min": 200
+        },
+        "food_tags": [
+          {
+            "constant": "VULTURE_FOOD",
+            "entries": [
+              "minecraft:rotten_flesh",
+              "minecraft:bone",
+              "minecraft:beef",
+              "minecraft:porkchop",
+              "minecraft:mutton",
+              "minecraft:chicken",
+              "minecraft:rabbit"
+            ],
+            "id": "ow:vulture_food"
+          }
+        ],
+        "food_tiers": [
+          {
+            "items_from": "food_tags",
+            "kind": "diet",
+            "portions": 1,
+            "tier": 1
+          }
+        ],
+        "knockout": {
+          "bonus_lost_on_player_hit_only": false,
+          "flee_threshold_percent": 80,
+          "leash_drag_slack_blocks": 3.0,
+          "leash_drag_snap_blocks": 10.0,
+          "max_bonus_points": 5,
+          "meal_announce_seconds": 3.0,
+          "wake_warning_percent": 15
+        },
+        "somnolence": {
+          "decays": true,
+          "full_bar_asleep_seconds": 120.0,
+          "full_bar_awake_seconds": 20.0,
+          "loss_interval_ticks_asleep": 6,
+          "loss_interval_ticks_awake": 1,
+          "loss_per_second_asleep": 3.3333333333333335,
+          "loss_per_second_awake": 20.0,
+          "max": 400,
+          "max_max": 480,
+          "max_min": 320,
+          "spread_percent": 20
+        },
+        "tameable": true,
+        "valid_projectiles": [
+          "ow:tranquilizer_arrow",
+          "ow:tranquilizer_wooden_stinger",
+          "ow:slingshot_projectile"
+        ]
+      },
+      "textures": [
+        "textures/entity/vulture/vulture_cinereous.png",
+        "textures/entity/vulture/vulture_default.png",
+        "textures/entity/vulture/vulture_griffon.png"
+      ],
+      "tracking": {
+        "client_tracking_range": 10,
+        "fire_immune": false,
+        "loot_table": "ow:entities/vulture",
+        "serializable": true,
+        "spawns_far_from_player": true,
+        "summonable": true,
+        "update_interval": 1
+      },
+      "traits": {
+        "diver": false,
+        "grabber": false,
+        "neutral_mob": false,
+        "rideable": true,
+        "rideable_jumping": false,
+        "tameable": true,
+        "waypoint": true
+      },
+      "translation_key": "entity.ow.vulture",
+      "variants": [
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 0,
+          "name": "DEFAULT",
+          "ordinal": 0
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 1,
+          "name": "GRIFFON",
+          "ordinal": 1
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 2,
+          "name": "CINEREOUS",
+          "ordinal": 2
+        }
+      ]
+    },
+    {
+      "abilities": {
+        "cards": [
+          {
+            "desc": {
               "key": "ow.attacks.condor.combo.desc",
               "plain": "Faites frapper votre condor toutes les %s s : %s dégâts par coup. Le troisième coup est une rafale qui repousse.",
               "translations": {
@@ -19989,11 +23560,11 @@
       "gameplay": {
         "allows_unowned_piloting": false,
         "archetype": {
-          "damage_multiplier": 1.0,
-          "energy_multiplier": 1.3,
-          "health_multiplier": 1.2,
-          "name": "TANK",
-          "speed_multiplier": 0.8
+          "damage_multiplier": 0.8,
+          "energy_multiplier": 1.4,
+          "health_multiplier": 1.0,
+          "name": "SCOUT",
+          "speed_multiplier": 1.4
         },
         "arena_terrain_mask": 1,
         "bank_max_angle": 40.0,
@@ -20036,9 +23607,9 @@
         "created": "2026-11-27T18:56:06.9033661+01:00",
         "created_date": "2026-11-27",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/flying/CondorEntity.java",
-        "last_modified": "2026-11-27T19:02:29.5055682+01:00",
-        "last_modified_date": "2026-11-27",
-        "size_bytes": 51296
+        "last_modified": "2026-12-02T16:40:37.7873773+01:00",
+        "last_modified_date": "2026-12-02",
+        "size_bytes": 51297
       },
       "id": "ow:condor",
       "loot": {
@@ -23442,6 +27013,8 @@
       "PAW_SLAM": 5,
       "PRIMAL_DIVE": 4,
       "PRIMAL_ROAR": 16,
+      "RHINO_CHARGE": 47,
+      "RHINO_ULTIMATE": 48,
       "RIDER_LAUNCH": 20,
       "RIVER_FURY": 23,
       "ROCK_THROW": 19,
@@ -23452,6 +27025,11 @@
       "TIDAL_RUSH": 7,
       "TONGUE_VINE": 34,
       "VENOM_FANGS": 9,
+      "VULTURE_GUST": 52,
+      "VULTURE_SOAR": 51,
+      "VULTURE_ULTIMATE": 53,
+      "WALRUS_BLUBBER": 49,
+      "WALRUS_WALL": 50,
       "WATER_SPRAY": 15,
       "WEB_GRAPPLE": 39,
       "WHALE_SECONDARY": 42,
@@ -24159,6 +27737,42 @@
             "plain": "Bénédiction Partagée",
             "translations": {
               "fr_fr": "Bénédiction Partagée"
+            }
+          }
+        },
+        {
+          "description": {
+            "key": "piste.attack.14.desc",
+            "plain": "Le lien avec votre vautour tient jusqu'à 256 blocs au lieu de 128.",
+            "translations": {
+              "fr_fr": "Le lien avec votre vautour tient jusqu'à 256 blocs au lieu de 128."
+            }
+          },
+          "icon": "ow:textures/misc/attacks/vulture_upgrading_skill_0.png",
+          "id": 14,
+          "name": {
+            "key": "piste.attack.14.name",
+            "plain": "Lien Lointain",
+            "translations": {
+              "fr_fr": "Lien Lointain"
+            }
+          }
+        },
+        {
+          "description": {
+            "key": "piste.attack.15.desc",
+            "plain": "Cette amélioration arrivera plus tard.",
+            "translations": {
+              "fr_fr": "Cette amélioration arrivera plus tard."
+            }
+          },
+          "icon": "ow:textures/misc/attacks/vulture_upgrading_skill_1.png",
+          "id": 15,
+          "name": {
+            "key": "piste.attack.15.name",
+            "plain": "À venir",
+            "translations": {
+              "fr_fr": "À venir"
             }
           }
         }
@@ -25854,6 +29468,45 @@
       "translation_key": "item.ow.komodo_dragon_spawn_egg"
     },
     {
+      "class": "DeferredSpawnEggItem",
+      "fire_resistant": false,
+      "id": "ow:rhinoceros_spawn_egg",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Oeuf d'apparition de rhinocéros"
+      },
+      "path": "rhinoceros_spawn_egg",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.rhinoceros_spawn_egg"
+    },
+    {
+      "class": "DeferredSpawnEggItem",
+      "fire_resistant": false,
+      "id": "ow:walrus_spawn_egg",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Oeuf d'apparition de morse"
+      },
+      "path": "walrus_spawn_egg",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.walrus_spawn_egg"
+    },
+    {
+      "class": "DeferredSpawnEggItem",
+      "fire_resistant": false,
+      "id": "ow:vulture_spawn_egg",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Oeuf d'apparition de vautour"
+      },
+      "path": "vulture_spawn_egg",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.vulture_spawn_egg"
+    },
+    {
       "class": "BlockItem",
       "fire_resistant": false,
       "id": "ow:lavender",
@@ -26358,7 +30011,7 @@
   "meta": {
     "generator": "OW Wiki Data",
     "languages": {
-      "fr_fr": 1363
+      "fr_fr": 1413
     },
     "mod_id": "ow",
     "mod_version": "0.0.1",
@@ -30103,6 +33756,46 @@
           "minecraft:rotten_flesh"
         ],
         "id": "ow:komodo_dragon_food"
+      },
+      {
+        "constant": "RHINOCEROS_FOOD",
+        "entries": [
+          "minecraft:short_grass",
+          "minecraft:tall_grass",
+          "minecraft:fern",
+          "minecraft:large_fern",
+          "minecraft:wheat",
+          "minecraft:hay_block",
+          "minecraft:sugar_cane",
+          "minecraft:carrot",
+          "minecraft:golden_carrot",
+          "minecraft:beetroot",
+          "minecraft:melon_slice"
+        ],
+        "id": "ow:rhinoceros_food"
+      },
+      {
+        "constant": "WALRUS_FOOD",
+        "entries": [
+          "minecraft:cod",
+          "minecraft:salmon",
+          "minecraft:tropical_fish",
+          "minecraft:pufferfish"
+        ],
+        "id": "ow:walrus_food"
+      },
+      {
+        "constant": "VULTURE_FOOD",
+        "entries": [
+          "minecraft:rotten_flesh",
+          "minecraft:bone",
+          "minecraft:beef",
+          "minecraft:porkchop",
+          "minecraft:mutton",
+          "minecraft:chicken",
+          "minecraft:rabbit"
+        ],
+        "id": "ow:vulture_food"
       },
       {
         "constant": "SOMNOLENCE_FOOD",
@@ -35268,7 +38961,44 @@
           ]
         },
         {
+          "archetype": "BERSERKER",
+          "danger": 1.0,
+          "fights_in_arena": true,
+          "id": "ow:rhinoceros",
+          "path": "rhinoceros",
+          "probe_resolved": true,
+          "terrain_mask": 1,
+          "terrains": [
+            "TERRESTRIAL"
+          ]
+        },
+        {
           "archetype": "TANK",
+          "danger": 1.0,
+          "fights_in_arena": true,
+          "id": "ow:walrus",
+          "path": "walrus",
+          "probe_resolved": true,
+          "terrain_mask": 3,
+          "terrains": [
+            "TERRESTRIAL",
+            "AQUATIC"
+          ]
+        },
+        {
+          "archetype": "ASSASSIN",
+          "danger": 1.0,
+          "fights_in_arena": true,
+          "id": "ow:vulture",
+          "path": "vulture",
+          "probe_resolved": true,
+          "terrain_mask": 1,
+          "terrains": [
+            "TERRESTRIAL"
+          ]
+        },
+        {
+          "archetype": "SCOUT",
           "danger": 1.0,
           "fights_in_arena": true,
           "id": "ow:condor",
@@ -35961,6 +39691,21 @@
           "carries_flag": true,
           "id": "ow:komodo_dragon",
           "model": "KomodoDragonModel"
+        },
+        {
+          "carries_flag": true,
+          "id": "ow:rhinoceros",
+          "model": "RhinocerosModel"
+        },
+        {
+          "carries_flag": true,
+          "id": "ow:walrus",
+          "model": "WalrusModel"
+        },
+        {
+          "carries_flag": true,
+          "id": "ow:vulture",
+          "model": "VultureModel"
         },
         {
           "carries_flag": true,
@@ -40339,6 +44084,45 @@
           "danger": 1.0,
           "id": "ow:komodo_dragon",
           "path": "komodo_dragon",
+          "value_by_level": {
+            "1": 11.4,
+            "10": 24.0,
+            "25": 45.0,
+            "40": 66.0,
+            "49": 78.6,
+            "50": 255.0
+          }
+        },
+        {
+          "danger": 1.0,
+          "id": "ow:rhinoceros",
+          "path": "rhinoceros",
+          "value_by_level": {
+            "1": 11.4,
+            "10": 24.0,
+            "25": 45.0,
+            "40": 66.0,
+            "49": 78.6,
+            "50": 255.0
+          }
+        },
+        {
+          "danger": 1.0,
+          "id": "ow:walrus",
+          "path": "walrus",
+          "value_by_level": {
+            "1": 11.4,
+            "10": 24.0,
+            "25": 45.0,
+            "40": 66.0,
+            "49": 78.6,
+            "50": 255.0
+          }
+        },
+        {
+          "danger": 1.0,
+          "id": "ow:vulture",
+          "path": "vulture",
           "value_by_level": {
             "1": 11.4,
             "10": 24.0,

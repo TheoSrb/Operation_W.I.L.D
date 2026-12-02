@@ -76,7 +76,7 @@ public final class OWMountAlertOverlay {
         drawVignette(graphics, FATIGUE_COLOR, FATIGUE_ALPHA * level, FATIGUE_SPREAD - FATIGUE_GROW_SPREAD * level);
     }
 
-    private static void drawVignette(GuiGraphics graphics, int rgb, float alpha, float spread) {
+    static void drawVignette(GuiGraphics graphics, int rgb, float alpha, float spread) {
         if (alpha <= 0.002f) return;
         int screenWidth = graphics.guiWidth();
         int screenHeight = graphics.guiHeight();

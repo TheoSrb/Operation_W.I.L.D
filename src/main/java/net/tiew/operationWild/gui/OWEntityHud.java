@@ -31,6 +31,11 @@ public class OWEntityHud {
         if (Minecraft.getInstance().options.hideGui) return;
 
         if (rider != null) {
+            OWEntity piloted = net.tiew.operationWild.entity.OWRemotePilots.pilotedBy(rider);
+            if (piloted != null) {
+                createHUD(guiGraphics, piloted, screenWidth, screenHeight);
+                return;
+            }
             if (rider.getVehicle() == null && net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity.carriesAny(rider)) {
                 renderTarantulaHUDs(guiGraphics, rider, screenWidth, screenHeight);
                 return;
@@ -165,6 +170,8 @@ public class OWEntityHud {
             case "GiraffeEntity": return 18;
             case "WhaleEntity": return 29;
             case "KomodoDragonEntity": return 26;
+            case "RhinocerosEntity": return 19;
+            case "VultureEntity": return 24;
             default: return 0;
         }
     }
@@ -253,6 +260,12 @@ public class OWEntityHud {
             return new EntityIconData(161, 124, 26, 20, -(26 / 2), -11);
         } else if (type == OWEntityRegistry.CONDOR.get()) {
             return new EntityIconData(213, 146, 14, 18, -(14 / 2), -10);
+        } else if (type == OWEntityRegistry.RHINOCEROS.get()) {
+            return new EntityIconData(161, 146, 14, 22, -(14 / 2), -13);
+        } else if (type == OWEntityRegistry.VULTURE.get()) {
+            return new EntityIconData(219, 170, 12, 16, -(12 / 2), -8);
+        } else if (type == OWEntityRegistry.WALRUS.get()) {
+            return new EntityIconData(161, 170, 24, 31, -(24 / 2), -22);
         } else if (type == OWEntityRegistry.KOMODO_DRAGON.get()) {
             return new EntityIconData(208, 125, 18, 9, -(18 / 2), 0);
         } else if (type == OWEntityRegistry.WHALE.get()) {

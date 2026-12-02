@@ -131,6 +131,7 @@ public abstract class OWEntityRenderer<T extends OWEntity, M extends EntityModel
                 }
             }
         }
+        if (net.tiew.operationWild.client.OWRemotePilotClient.isActive()) return;
         OWRendererUtils.createInformationImage(entity, poseStack, bufferSource, packedLight, 0, 1.0f + infosUpOffset(), 0, 0, (int) (distanceToShowRealInfos() - 1));
     }
 

@@ -71,6 +71,10 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(PeacockModel.LAYER_LOCATION, PeacockModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.GiraffeModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.GiraffeModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.KomodoDragonModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.KomodoDragonModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.RhinocerosModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.RhinocerosModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.WalrusModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.WalrusModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.VultureModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.VultureModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.WalrusIceSpikeModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.WalrusIceSpikeModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.KomodoAcidBallModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.KomodoAcidBallModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.WhaleModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.WhaleModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.CondorModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.CondorModel::createBodyLayer);
@@ -116,5 +120,8 @@ public class ModClientEventBusEvents {
         SkinRegistry.HippopotamusSkins.registerAllLayerDefinitions(event);
         SkinRegistry.LionSkins.registerAllLayerDefinitions(event);
         SkinRegistry.KomodoDragonSkins.registerAllLayerDefinitions(event);
+        SkinRegistry.RhinocerosSkins.registerAllLayerDefinitions(event);
+        SkinRegistry.WalrusSkins.registerAllLayerDefinitions(event);
+        SkinRegistry.VultureSkins.registerAllLayerDefinitions(event);
     }
 }

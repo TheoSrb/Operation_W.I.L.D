@@ -47,7 +47,7 @@ public class OWBreakout {
     private static final double APPROACH_PROGRESS = 0.5;
     private static final int APPROACH_REPATH = 10;
     private static final float APPROACH_SPEED_FACTOR = 0.45f;
-    private static final float BLOCK_DROP_CHANCE = 0.5f;
+    static final float BLOCK_DROP_CHANCE = 0.5f;
     private static final int STRIKE_TIMEOUT = 40;
     private static final int STRIKE_PAUSE_MIN = 3;
     private static final int STRIKE_PAUSE_MAX = 9;

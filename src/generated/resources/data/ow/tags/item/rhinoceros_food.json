@@ -1,0 +1,15 @@
+{
+  "values": [
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "minecraft:wheat",
+    "minecraft:hay_block",
+    "minecraft:sugar_cane",
+    "minecraft:carrot",
+    "minecraft:golden_carrot",
+    "minecraft:beetroot",
+    "minecraft:melon_slice"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_rhinoceros": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:rhinoceros"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.living_ram.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:rhinoceros_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.living_ram.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_rhinoceros"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_vulture": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:vulture"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.eyes_in_the_sky.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:vulture_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.eyes_in_the_sky.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_vulture"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

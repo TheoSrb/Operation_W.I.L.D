@@ -1051,7 +1051,8 @@ public class ClientEvents {
             // jamais l'écran, la garde ci-dessous ne regardant que la monture.
             boolean ridingOwEntity = player.getVehicle() instanceof OWEntity && !(player.getVehicle() instanceof Submarine);
             boolean carryingRedPanda = player.getVehicle() == null
-                    && net.tiew.operationWild.entity.OWCarriedCompanions.getCarried(player) != null;
+                    && (net.tiew.operationWild.entity.OWCarriedCompanions.getCarried(player) != null
+                    || net.tiew.operationWild.entity.OWRemotePilots.pilotedBy(player) != null);
 
             if (ridingOwEntity || carryingRedPanda) {
                 if (player.getVehicle() instanceof TigerEntity tiger && tiger.getGrabbedTarget() == player) return;
@@ -1296,7 +1297,8 @@ public class ClientEvents {
 
         if (mc.player == null) return;
 
-        OWEntity ridden = mc.player.getVehicle() instanceof OWEntity ow && !(ow instanceof Submarine) ? ow : null;
+        OWEntity piloted = net.tiew.operationWild.entity.OWRemotePilots.pilotedBy(mc.player);
+        OWEntity ridden = piloted != null ? piloted : mc.player.getVehicle() instanceof OWEntity ow && !(ow instanceof Submarine) ? ow : null;
 
         // Le panda roux pilote ses attaques SANS etre monte : il est passager du joueur, pas sa
         // monture. La bordure ne testait que le vehicule, elle ne pouvait donc jamais le voir.
@@ -1823,6 +1825,12 @@ public class ClientEvents {
             } else if (rootVehicle instanceof net.tiew.operationWild.entity.animals.terrestrial.PeacockEntity peacock) {
                 event.setRoll((float) (event.getRoll() + (peacock.getBodyZRot() / 6) * intensity));
                 event.setPitch((float) (event.getPitch() + (peacock.getBodyXRot() / 6) * intensity));
+            } else if (rootVehicle instanceof net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity rhinoceros) {
+                event.setRoll((float) (event.getRoll() + (rhinoceros.getBodyZRot() / 4) * intensity));
+                event.setPitch((float) (event.getPitch() + (rhinoceros.getBodyXRot() / 4) * intensity));
+            } else if (rootVehicle instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity walrus) {
+                event.setRoll((float) (event.getRoll() + (walrus.getBodyZRot() / 5) * intensity));
+                event.setPitch((float) (event.getPitch() + (walrus.getBodyXRot() / 6) * intensity));
             } else if (rootVehicle instanceof net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity giraffe) {
                 event.setRoll((float) (event.getRoll() + (giraffe.getBodyZRot() / 6) * intensity));
                 event.setPitch((float) (event.getPitch() + (giraffe.getBodyXRot() / 6) * intensity));
@@ -1894,10 +1902,13 @@ public class ClientEvents {
     private static void refreshWaypointStates(Player player, Minecraft mc, float pt) {
         String currentDimension = mc.level.dimension().location().toString();
         Set<UUID> present = new HashSet<>();
+        Entity piloted = net.tiew.operationWild.entity.OWRemotePilots.pilotedBy(player);
+        UUID pilotedUuid = piloted == null ? null : piloted.getUUID();
 
         for (net.tiew.operationWild.waypoint.OWWaypointEntry entry
                 : net.tiew.operationWild.waypoint.OWClientWaypoints.all()) {
             if (!currentDimension.equals(entry.dimension())) continue;
+            if (entry.entityUuid().equals(pilotedUuid)) continue;
 
             UUID uuid = entry.entityUuid();
             WaypointState state = waypointStates.computeIfAbsent(uuid, k -> new WaypointState());
@@ -1924,6 +1935,7 @@ public class ClientEvents {
             if (!(loaded instanceof OWEntity candidate)) continue;
             if (!(candidate instanceof IOWWaypointEntity w)) continue;
             if (candidate instanceof net.tiew.operationWild.entity.misc.Submarine) continue;
+            if (candidate == piloted) continue;
             if (!player.getUUID().equals(candidate.getOwnerUUID())) continue;
 
             UUID uuid = candidate.getUUID();

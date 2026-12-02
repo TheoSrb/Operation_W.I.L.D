@@ -30,7 +30,7 @@ public class OWFlightWindSound extends AbstractTickableSoundInstance {
     @Override
     public void tick() {
         var player = Minecraft.getInstance().player;
-        if (this.flyer.isRemoved() || player == null || player.getVehicle() != this.flyer || !this.flyer.isAirborneFlight()) {
+        if (this.flyer.isRemoved() || player == null || !this.flyer.isFlownBy(player) || !this.flyer.isAirborneFlight()) {
             this.stop();
             return;
         }

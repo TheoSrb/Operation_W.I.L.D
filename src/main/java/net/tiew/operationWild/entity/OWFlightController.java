@@ -55,6 +55,13 @@ public final class OWFlightController {
         return localState;
     }
 
+    void impulse(double x, double y, double z) {
+        if (mode == Mode.GROUND) return;
+        vx += x;
+        vy += y;
+        vz += z;
+    }
+
     boolean ownsMotion() {
         return mode != Mode.GROUND;
     }

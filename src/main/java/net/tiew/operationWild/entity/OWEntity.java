@@ -997,6 +997,10 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         this.entityData.set(AUTO_HEAL, value);
     }
 
+    public boolean isDriven() {
+        return this.isVehicle();
+    }
+
     public boolean canAutoHealNow() {
         return this.isHealer()
                 && this.isAutoHeal()
@@ -4075,7 +4079,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             double dz = this.getZ() - prevTickZ;
             boolean isActuallyMoving = dx * dx + dz * dz > 0.00005;
 
-            if (this.isRunning() && this.isVehicle() && this.isTame() && isActuallyMoving) {
+            if (this.isRunning() && this.isDriven() && this.isTame() && isActuallyMoving) {
                 boolean isCrocodileInWater = this instanceof CrocodileEntity crocodile && crocodile.isInWater();
 
                 if (this instanceof KangarooEntity) return;

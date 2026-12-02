@@ -49,7 +49,7 @@ public class OWAttacksOverlay {
         if (entity == null) return;
 
         boolean carriedOnShoulder = net.tiew.operationWild.entity.attacks.OWAttackLogic.isCarriedOnShoulder(entity);
-        if (!carriedOnShoulder && entity.getPassengers().indexOf(player) != 0) return;
+        if (!net.tiew.operationWild.entity.OWCarriedCompanions.isDrivenBy(entity, player)) return;
 
         boolean isCrocodileReadyForTaming = entity instanceof CrocodileEntity croc
                 && croc.crocodileBehaviorHandler.isReadyForTaming() && !croc.isTame();
@@ -134,6 +134,12 @@ public class OWAttacksOverlay {
             net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity acidKomodo =
                     attack.getId() == OWAttacksHandler.KOMODO_ACID_SPIT_ID
                             && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity ak ? ak : null;
+            net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity chargingRhino =
+                    attack.getId() == OWAttacksHandler.RHINO_CHARGE_ID
+                            && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity cr && cr.isChargeActive() ? cr : null;
+            net.tiew.operationWild.entity.animals.aquatic.WalrusEntity bracedWalrus =
+                    attack.getId() == OWAttacksHandler.WALRUS_BLUBBER_ID
+                            && entity instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity bw && bw.isBlubberHolding() ? bw : null;
             boolean glideBlocked = entity.isGliding() && (featherPeacock != null || attack.isUltimate());
 
             boolean isCharging = attack instanceof OWChargedAttack
@@ -174,6 +180,12 @@ public class OWAttacksOverlay {
             } else if (acidKomodo != null) {
                 fillProgress = acidKomodo.getAcidStock() > 0 ? 1.0f : acidKomodo.acidRegenProgress();
                 isGlowing    = acidKomodo.isAcidSpitting();
+            } else if (chargingRhino != null) {
+                fillProgress = Math.min(1f, chargingRhino.getChargeDisplay() / 100f);
+                isGlowing    = chargingRhino.isChargeRunning() || chargingRhino.isChargeLaunchable();
+            } else if (bracedWalrus != null) {
+                fillProgress = bracedWalrus.getBlubberRemaining(0f);
+                isGlowing    = bracedWalrus.getBlubberCount() > 0;
             } else if (sharedCooldown > 0f) {
                 fillProgress = 1.0f - sharedCooldown;
             } else if (isVenomFangs && entity instanceof BoaEntity boa) {
@@ -247,6 +259,9 @@ public class OWAttacksOverlay {
 
             boolean isWhirlwindBlockedInWater = isWhirlwind && entity.isInWater();
 
+            boolean isTuskWallDrowned = attack.getId() == OWAttacksHandler.WALRUS_WALL_ID
+                    && entity instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity drownedWalrus && drownedWalrus.isWallDrowned();
+
             boolean isHealOrbBlocked = attack.getId() == OWAttacksHandler.HEAL_SNACK_ID
                     && carriedOnShoulder && OWAttackLogic.isHealOrbBlocked(player);
 
@@ -257,9 +272,17 @@ public class OWAttacksOverlay {
                     : 0;
             boolean isClanCallEmpty = isClanCall && callableLionesses <= 0 && !isCharging;
 
+            boolean isGustGrounded = false;
             boolean isTongueBlocked = attack.getId() == OWAttacksHandler.TONGUE_VINE_ID
                     && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity chameleon
                     && chameleon.isMimicryActive();
+
+            if (attack.getId() == OWAttacksHandler.VULTURE_GUST_ID
+                    && entity instanceof net.tiew.operationWild.entity.animals.flying.VultureEntity gustVulture) {
+                int gustCooldown = gustVulture.getGustCooldownTicks();
+                fillProgress = gustCooldown > 0 ? 1.0f - (float) gustCooldown / OWAttacksConstants.Vulture.GUST_COOLDOWN_TICKS : 1.0f;
+                isGustGrounded = !gustVulture.isAirborneFlight();
+            }
 
             boolean isTalonsGrounded = false;
             if (attack.getId() == OWAttacksHandler.CONDOR_TALONS_ID
@@ -293,7 +316,7 @@ public class OWAttacksOverlay {
                 }
             }
 
-            if (isGrabbing || isWhirlwindBlockedInWater || isHealOrbBlocked || isClanCallEmpty || isDistressBlocked || glideBlocked || isTongueBlocked || isTalonsGrounded) {
+            if (isGrabbing || isWhirlwindBlockedInWater || isHealOrbBlocked || isClanCallEmpty || isDistressBlocked || glideBlocked || isTongueBlocked || isGustGrounded || isTalonsGrounded || isTuskWallDrowned) {
                 fillProgress     = 0f;
                 isGlowing        = false;
                 isNapDrainActive = false;
@@ -359,6 +382,10 @@ public class OWAttacksOverlay {
 
             if (featherPeacock != null) {
                 drawClanCallBadge(g, cardX, baseY, featherPeacock.getFeatherStock());
+            }
+
+            if (bracedWalrus != null && bracedWalrus.getBlubberCount() > 0) {
+                drawClanCallBadge(g, cardX, baseY, bracedWalrus.getBlubberCount());
             }
 
             if (acidKomodo != null) {

@@ -3,6 +3,7 @@ package net.tiew.operationWild.client.pose;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -33,6 +34,7 @@ public final class OWPlayerPoses {
             OWGrabbedPoses.KANGAROO,
             OWAirbornePoses.FLIGHT,
             OWSpearThrowPose.INSTANCE,
+            OWVultureLaunchPose.INSTANCE,
             OWAssailedPoses.LATCH,
             OWRiderPoses.RODEO,
             OWRiderPoses.SURF,
@@ -43,6 +45,7 @@ public final class OWPlayerPoses {
             OWShoulderPetPose.INSTANCE);
 
     private static final int SPEAR_THROW = POSES.indexOf(OWSpearThrowPose.INSTANCE);
+    private static final int VULTURE_LAUNCH = POSES.indexOf(OWVultureLaunchPose.INSTANCE);
     private static final int FORGET_AFTER_TICKS = 40;
     private static final float MIN_WEIGHT = 0.001f;
 
@@ -120,12 +123,13 @@ public final class OWPlayerPoses {
 
     @SubscribeEvent
     public static void onRenderHand(RenderHandEvent event) {
-        Player player = Minecraft.getInstance().player;
+        LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) return;
         OWPlayerPoseState state = STATES.get(player.getId());
         if (state == null) return;
         OWSpearThrowPose.INSTANCE.firstPerson(event.getPoseStack(), (OWSpearThrowPose.ThrowData) state.data[SPEAR_THROW],
                 event.getHand(), event.getPartialTick());
+        OWVultureLaunchPose.INSTANCE.firstPerson(event, player, (OWVultureLaunchPose.LaunchData) state.data[VULTURE_LAUNCH]);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

@@ -47,8 +47,15 @@ public final class OWCarriedCompanions {
 
     public static @Nullable OWEntity resolveControlledEntity(@Nullable Player player) {
         if (player == null) return null;
+        OWEntity piloted = OWRemotePilots.pilotedBy(player);
+        if (piloted != null) return piloted;
         if (player.getRootVehicle() instanceof OWEntity mount) return mount;
         return getCarried(player);
+    }
+
+    public static boolean isDrivenBy(@Nullable Entity entity, @Nullable Player player) {
+        if (entity == null || player == null) return false;
+        return isCarried(entity) || OWRemotePilots.pilotedBy(player) == entity || entity.getPassengers().indexOf(player) == 0;
     }
 
     public static boolean isCarried(@Nullable Entity entity) {

@@ -85,6 +85,9 @@ public class RitualCommunionScreen extends Screen {
             case "peacock" -> 0x464BC1;
             case "giraffe" -> 0xE0AF7B;
             case "komodo_dragon" -> 0x706964;
+            case "rhinoceros" -> 0x6F7680;
+            case "walrus" -> 0x915C48;
+            case "vulture" -> 0x694235;
             case "kodiak" -> 0x7D4A05;
             case "crocodile" -> 0x5E7242;
             case "orca" -> 0x3A4A5A;

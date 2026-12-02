@@ -50,6 +50,13 @@ public final class OWAttackIds {
     public static final int KOMODO_ACID_SPIT = 44;
     public static final int KOMODO_SECONDARY_2 = 45;
     public static final int KOMODO_ULTIMATE = 46;
+    public static final int RHINO_CHARGE = 47;
+    public static final int RHINO_ULTIMATE = 48;
+    public static final int WALRUS_BLUBBER = 49;
+    public static final int WALRUS_WALL = 50;
+    public static final int VULTURE_SOAR = 51;
+    public static final int VULTURE_GUST = 52;
+    public static final int VULTURE_ULTIMATE = 53;
 
     private static final Set<Integer> ULTIMATES = Set.of(
             SHADOW_STRIKE,
@@ -70,7 +77,10 @@ public final class OWAttackIds {
             CONDOR_STORM,
             GIRAFFE_SENTINEL,
             WHALE_ULTIMATE,
-            KOMODO_ULTIMATE
+            KOMODO_ULTIMATE,
+            RHINO_ULTIMATE,
+            WALRUS_WALL,
+            VULTURE_ULTIMATE
     );
 
     public static boolean isUltimate(int id) {

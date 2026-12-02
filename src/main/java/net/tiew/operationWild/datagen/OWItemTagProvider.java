@@ -260,6 +260,34 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(Items.RABBIT)
                 .add(Items.ROTTEN_FLESH);
 
+        tag(OWTags.Items.WALRUS_FOOD)
+                .add(Items.COD)
+                .add(Items.SALMON)
+                .add(Items.TROPICAL_FISH)
+                .add(Items.PUFFERFISH);
+
+        tag(OWTags.Items.RHINOCEROS_FOOD)
+                .add(Items.SHORT_GRASS)
+                .add(Items.TALL_GRASS)
+                .add(Items.FERN)
+                .add(Items.LARGE_FERN)
+                .add(Items.WHEAT)
+                .add(Items.HAY_BLOCK)
+                .add(Items.SUGAR_CANE)
+                .add(Items.CARROT)
+                .add(Items.GOLDEN_CARROT)
+                .add(Items.BEETROOT)
+                .add(Items.MELON_SLICE);
+
+        tag(OWTags.Items.VULTURE_FOOD)
+                .add(Items.ROTTEN_FLESH)
+                .add(Items.BONE)
+                .add(Items.BEEF)
+                .add(Items.PORKCHOP)
+                .add(Items.MUTTON)
+                .add(Items.CHICKEN)
+                .add(Items.RABBIT);
+
         tag(OWTags.Items.CONDOR_FOOD)
                 .add(Items.BEEF)
                 .add(Items.MUTTON)

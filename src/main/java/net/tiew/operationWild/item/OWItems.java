@@ -220,6 +220,12 @@ public class OWItems {
             () -> new DeferredSpawnEggItem(OWEntityRegistry.WHALE, 0x495160, 0xd6d3c8, new Item.Properties()));
     public static final DeferredHolder<Item, Item> KOMODO_DRAGON_SPAWN_EGG = ITEMS.register("komodo_dragon_spawn_egg",
             () -> new DeferredSpawnEggItem(OWEntityRegistry.KOMODO_DRAGON, 0x817b74, 0x5e575b, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> RHINOCEROS_SPAWN_EGG = ITEMS.register("rhinoceros_spawn_egg",
+            () -> new DeferredSpawnEggItem(OWEntityRegistry.RHINOCEROS, 0x7a8087, 0x4b4e5d, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> WALRUS_SPAWN_EGG = ITEMS.register("walrus_spawn_egg",
+            () -> new DeferredSpawnEggItem(OWEntityRegistry.WALRUS, 0x855142, 0xa47558, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> VULTURE_SPAWN_EGG = ITEMS.register("vulture_spawn_egg",
+            () -> new DeferredSpawnEggItem(OWEntityRegistry.VULTURE, 0x694235, 0xd7c7a7, new Item.Properties()));
 
 
     public static void register(IEventBus eventBus) { ITEMS.register(eventBus);}

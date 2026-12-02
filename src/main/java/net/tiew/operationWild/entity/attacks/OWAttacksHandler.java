@@ -97,6 +97,13 @@ public class OWAttacksHandler {
     public static final int KOMODO_ACID_SPIT_ID = OWAttackIds.KOMODO_ACID_SPIT;
     public static final int KOMODO_SECONDARY_2_ID = OWAttackIds.KOMODO_SECONDARY_2;
     public static final int KOMODO_ULTIMATE_ID = OWAttackIds.KOMODO_ULTIMATE;
+    public static final int RHINO_CHARGE_ID = OWAttackIds.RHINO_CHARGE;
+    public static final int RHINO_ULTIMATE_ID = OWAttackIds.RHINO_ULTIMATE;
+    public static final int WALRUS_BLUBBER_ID = OWAttackIds.WALRUS_BLUBBER;
+    public static final int WALRUS_WALL_ID = OWAttackIds.WALRUS_WALL;
+    public static final int VULTURE_SOAR_ID = OWAttackIds.VULTURE_SOAR;
+    public static final int VULTURE_GUST_ID = OWAttackIds.VULTURE_GUST;
+    public static final int VULTURE_ULTIMATE_ID = OWAttackIds.VULTURE_ULTIMATE;
 
 
     public static void register(Class<? extends OWEntity> entityClass, OWAttack attack) {
@@ -231,6 +238,25 @@ public class OWAttacksHandler {
         register(net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.class, KomodoDragonAttacks.ACID_SPIT);
         register(net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.class, KomodoDragonAttacks.SECONDARY_2);
         register(net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.class, KomodoDragonAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity.class, 196, 220);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity.class,
+                OWAttacksConstants.Rhinoceros.COMBO_TIME_TO_HIT + 2);
+        register(net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity.class, RhinocerosAttacks.CHARGE);
+        register(net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity.class, RhinocerosAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.aquatic.WalrusEntity.class, 196, 20);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.aquatic.WalrusEntity.class,
+                OWAttacksConstants.Walrus.COMBO_TIME_TO_HIT + 2);
+        register(net.tiew.operationWild.entity.animals.aquatic.WalrusEntity.class, WalrusAttacks.BLUBBER);
+        register(net.tiew.operationWild.entity.animals.aquatic.WalrusEntity.class, WalrusAttacks.TUSK_WALL);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.flying.VultureEntity.class, 196, 180);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.flying.VultureEntity.class,
+                OWAttacksConstants.Vulture.COMBO_TIME_TO_HIT + 2);
+        register(net.tiew.operationWild.entity.animals.flying.VultureEntity.class, VultureAttacks.GUST);
+        register(net.tiew.operationWild.entity.animals.flying.VultureEntity.class, VultureAttacks.ULTIMATE);
+        register(net.tiew.operationWild.entity.animals.flying.VultureEntity.class, VultureAttacks.SOAR);
     }
 
     public static List<OWAttack> getAttacks(Class<?> entityClass) {
@@ -655,6 +681,86 @@ public class OWAttacksHandler {
                 0
         ).withUnlockCondition(entity -> false)
                 .withUnlockProgress(entity -> 0f);
+    }
+
+    public static class RhinocerosAttacks {
+
+        public static final OWAttack CHARGE = new OWAttack(
+                RHINO_CHARGE_ID,
+                OW_ATTACK_0,
+                OWAttacksConstants.Rhinoceros.CHARGE_ENERGY,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                RHINO_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
+    }
+
+    public static class WalrusAttacks {
+
+        public static final OWAttack BLUBBER = new OWAttack(
+                WALRUS_BLUBBER_ID,
+                OW_ATTACK_0,
+                OWAttacksConstants.Walrus.BLUBBER_ENERGY,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack TUSK_WALL = new OWAttack(
+                WALRUS_WALL_ID,
+                OW_ATTACK_1,
+                OWAttacksConstants.Walrus.WALL_ENERGY,
+                entity -> ((net.tiew.operationWild.entity.animals.aquatic.WalrusEntity) entity).activateTuskWall(),
+                OWAttacksConstants.Walrus.WALL_COOLDOWN_TICKS
+        ).withUnlockCondition(
+                entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity walrus
+                        && (walrus.isWallActive() || walrus.getUltimateKillCount() >= OWAttacksConstants.Walrus.WALL_KILLS_REQUIRED)
+        ).withUnlockProgress(
+                entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity walrus
+                        ? (float) walrus.getUltimateKillCount() / OWAttacksConstants.Walrus.WALL_KILLS_REQUIRED
+                        : 0f
+        ).withUltimateDuration(OWAttacksConstants.Walrus.WALL_DURATION_MS);
+    }
+
+    public static class VultureAttacks {
+
+        public static final OWAttack SOAR = new OWAttack(
+                VULTURE_SOAR_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        ).withCardTexture(216, 180)
+                .withAvailability(OWAttacksHandler::isPerchedVulture);
+
+        public static final OWAttack GUST = new OWAttack(
+                VULTURE_GUST_ID,
+                OW_ATTACK_0,
+                OWAttacksConstants.Vulture.GUST_ENERGY,
+                entity -> { },
+                0
+        ).withAvailability(entity -> !isPerchedVulture(entity));
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                VULTURE_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f)
+                .withAvailability(entity -> !isPerchedVulture(entity));
+    }
+
+    private static boolean isPerchedVulture(OWEntity entity) {
+        return entity instanceof net.tiew.operationWild.entity.animals.flying.VultureEntity vulture && vulture.isCarried();
     }
 
     public static class WhaleAttacks {

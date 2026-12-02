@@ -158,6 +158,10 @@ public final class OWTargetLists {
             Rabbit.class, Chicken.class
     );
 
+    public static final List<Class<?>> VULTURE = List.of(
+            Rabbit.class, Chicken.class
+    );
+
     public static final List<Class<?>> KOMODO_DRAGON = List.of(
             Pig.class, Sheep.class, Goat.class, Chicken.class
     );

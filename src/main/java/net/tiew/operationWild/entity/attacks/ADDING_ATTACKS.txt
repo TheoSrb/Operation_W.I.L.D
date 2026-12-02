@@ -48,6 +48,13 @@ IDs d'attaque déjà pris :
  44 → Komodo KOMODO_ACID_SPIT   (Crachat d'Acide — clic droit, 3 munitions : boule d'acide en cloche, flaque toxique à l'impact ; aiguillé dans ACTION_EXECUTE)
  45 → Komodo KOMODO_SECONDARY_2 (2e carte secondaire provisoire, inerte : attaque à concevoir)
  46 → Komodo KOMODO_ULTIMATE    (carte d'ultime provisoire, verrouillée : attaque à concevoir)
+ 47 → Rhino  RHINO_CHARGE       (Charge Dévastatrice — clic droit MAINTENU 1 à 5 s : vitesse selon le maintien, relâcher lance, un clic freine ; ACTION_CHARGE_START / _RELEASE / _CANCEL)
+ 48 → Rhino  RHINO_ULTIMATE     (carte d'ultime provisoire, verrouillée : attaque à concevoir)
+ 49 → Morse  WALRUS_BLUBBER     (Rancune de Graisse — clic droit MAINTENU 5 s max : les projectiles ennemis se plantent, relâcher les renvoie ; ACTION_CHARGE_START / _RELEASE / _CANCEL)
+ 50 → Morse  WALRUS_WALL        (Muraille de Défenses — ultime, 9 pics de glace ; second X = éclatement vers l'avant)
+ 51 → Vautour VULTURE_SOAR       (Vol du Vautour — perché sur l'épaule, clic droit : prise de contrôle à distance)
+ 52 → Vautour VULTURE_GUST       (Bourrasque — en vol pendant le contrôle, clic droit : souffle qui repousse)
+ 53 → Vautour VULTURE_ULTIMATE   (ultime à venir, carte inerte)
 
 ------------------------------------------------------------
 ARCHITECTURE — CLIENT vs SERVEUR

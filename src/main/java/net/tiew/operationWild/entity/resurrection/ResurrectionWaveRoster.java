@@ -56,6 +56,9 @@ public final class ResurrectionWaveRoster {
             Map.entry("orca", 4),
             Map.entry("whale", 5),
             Map.entry("hippopotamus", 4),
+            Map.entry("rhinoceros", 4),
+            Map.entry("walrus", 4),
+            Map.entry("vulture", 1),
             Map.entry("elephant", 5),
             Map.entry("colossal_squid", 5)
     ));

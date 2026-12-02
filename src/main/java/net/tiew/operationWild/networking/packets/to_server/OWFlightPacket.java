@@ -30,7 +30,10 @@ public record OWFlightPacket(int action, int state) implements CustomPacketPaylo
     public static void handle(OWFlightPacket packet, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
-            if (!(player.getVehicle() instanceof OWSemiFlyingEntity flyer)) return;
+            OWSemiFlyingEntity piloted = net.tiew.operationWild.entity.OWRemotePilots.pilotedBy(player);
+            OWSemiFlyingEntity flyer = piloted != null ? piloted
+                    : player.getVehicle() instanceof OWSemiFlyingEntity mount ? mount : null;
+            if (flyer == null) return;
             if (flyer.getControllingPassenger() != player) return;
 
             switch (packet.action()) {

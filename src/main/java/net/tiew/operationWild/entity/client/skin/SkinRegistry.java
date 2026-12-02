@@ -12,6 +12,9 @@ import net.tiew.operationWild.entity.variants.HippopotamusVariant;
 import net.tiew.operationWild.entity.variants.KangarooVariant;
 import net.tiew.operationWild.entity.variants.KodiakVariant;
 import net.tiew.operationWild.entity.variants.KomodoDragonVariant;
+import net.tiew.operationWild.entity.variants.RhinocerosVariant;
+import net.tiew.operationWild.entity.variants.WalrusVariant;
+import net.tiew.operationWild.entity.variants.VultureVariant;
 import net.tiew.operationWild.entity.variants.LionVariant;
 import net.tiew.operationWild.entity.variants.ColossalSquidVariant;
 import net.tiew.operationWild.entity.variants.OrcaVariant;
@@ -112,6 +115,104 @@ public final class SkinRegistry {
 
         public static KomodoDragonSkin get(KomodoDragonVariant variant) {
             return REGISTRY.getOrDefault(variant, REGISTRY.get(KomodoDragonVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class RhinocerosSkins {
+
+        private static final Map<RhinocerosVariant, RhinocerosSkin> REGISTRY = new EnumMap<>(RhinocerosVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/rhinoceros/" + path);
+        }
+
+        static {
+            register(RhinocerosVariant.DEFAULT, RhinocerosSkin.base(tex("rhinoceros_default.png")));
+            register(RhinocerosVariant.LIGHT, RhinocerosSkin.base(tex("rhinoceros_light.png")));
+            register(RhinocerosVariant.RED, RhinocerosSkin.base(tex("rhinoceros_red.png")));
+        }
+
+        public static void register(RhinocerosVariant variant, RhinocerosSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static RhinocerosSkin get(RhinocerosVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(RhinocerosVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class WalrusSkins {
+
+        private static final Map<WalrusVariant, WalrusSkin> REGISTRY = new EnumMap<>(WalrusVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/walrus/" + path);
+        }
+
+        static {
+            register(WalrusVariant.DEFAULT, WalrusSkin.base(tex("walrus_default.png")));
+            register(WalrusVariant.DARK, WalrusSkin.base(tex("walrus_dark.png")));
+        }
+
+        public static void register(WalrusVariant variant, WalrusSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static WalrusSkin get(WalrusVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(WalrusVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class VultureSkins {
+
+        private static final Map<VultureVariant, VultureSkin> REGISTRY = new EnumMap<>(VultureVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/vulture/" + path);
+        }
+
+        static {
+            register(VultureVariant.DEFAULT, VultureSkin.base(tex("vulture_default.png")));
+            register(VultureVariant.GRIFFON, VultureSkin.base(tex("vulture_griffon.png")));
+            register(VultureVariant.CINEREOUS, VultureSkin.base(tex("vulture_cinereous.png")));
+        }
+
+        public static void register(VultureVariant variant, VultureSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static VultureSkin get(VultureVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(VultureVariant.DEFAULT));
         }
 
         public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
