@@ -1077,6 +1077,11 @@ public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWT
     }
 
     @Override
+    protected boolean staysAboveWater() {
+        return isPiloted() && canFlyNow();
+    }
+
+    @Override
     public float maxUpStep() {
         return isPiloted() ? 1.0f : super.maxUpStep();
     }

@@ -1,4 +1,4 @@
-// 1.21	2026-12-02T21:58:31.127656	Tags for minecraft:item mod id ow
+// 1.21	2026-12-03T18:31:44.8308276	Tags for minecraft:item mod id ow
 b92abfac4c9de067fab29f9b4732a719cb806e4b data/c/tags/item/foods.json
 26a434c4a2555410c3c8b33b2779d316ee9507c0 data/c/tags/item/foods/cooked_meat.json
 d6a2720e7041cdea9ac61b45bccdf0538aa57b94 data/c/tags/item/foods/raw_meat.json
@@ -26,11 +26,13 @@ af1c0bbc470abac75606dc5f7c301f495d00ee2e data/ow/tags/item/condor_food.json
 976c3d06e89ace6bd56236675521381f556d2eba data/ow/tags/item/elephant_food.json
 bb8c1db3edd079a983b11a83189a660cfbd29510 data/ow/tags/item/giraffe_food.json
 a2a4afa51caee8037097bd69e8ec1e6236360cb5 data/ow/tags/item/gorilla_food.json
+9848e89ff245bbfdc2c682369771182a82878a8b data/ow/tags/item/hammerhead_shark_food.json
 dc69a30c9847f80cef10e0bb6c7fb8e5cdb6ac27 data/ow/tags/item/hippopotamus_food.json
 d47129685f4cff2843892f180a9d38430d2fb4c5 data/ow/tags/item/kodiak_dangerous_food.json
 3fe6df0882f02c83c296f5dfaed148dab475c556 data/ow/tags/item/kodiak_food.json
 e5f01d4a63f0bb2c10a48a7275c8a2ce1af44928 data/ow/tags/item/komodo_dragon_food.json
 15858fbe8785a1a688b003de897a6a381efd540e data/ow/tags/item/lion_food.json
+9848e89ff245bbfdc2c682369771182a82878a8b data/ow/tags/item/manta_food.json
 209ae96362162785a92a91118a6d3a66fde7d0da data/ow/tags/item/ow_eggs.json
 628a419906df992b887ab589f2ccf6a3a338087f data/ow/tags/item/peacock_food.json
 d66078fe03c4a07a0a12934d4bb5bbf3b63a223e data/ow/tags/item/red_panda_eggs_common.json

@@ -71,8 +71,39 @@ public abstract class OWWaterEntity extends OWEntity implements net.tiew.operati
     private static final double SIT_SINK_ACCEL = 0.006D;
     private static final double SIT_SINK_SPEED = 0.07D;
 
+    private static final double WILD_SWIM_EXPONENT = 0.6;
+    private static final double WILD_SWIM_DRAG = 0.92;
+    private static final double WILD_NEUTRAL_BUOYANCY = -0.003;
+    private static final double WILD_SURFACE_SINK = -0.008;
+
+    protected double wildCruiseSpeed() {
+        return 0.0;
+    }
+
+    protected double wildMaxSpeed() {
+        return wildCruiseSpeed();
+    }
+
+    private void wildSwim(Vec3 input) {
+        double attribute = this.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        double length = input.length();
+        if (length > 1.0E-4 && attribute > 1.0E-4) {
+            double cruise = Math.min(wildCruiseSpeed() * Math.pow(length / attribute, WILD_SWIM_EXPONENT), wildMaxSpeed());
+            this.moveRelative((float) (cruise * (1.0 - WILD_SWIM_DRAG)), input.scale(1.0 / length));
+        }
+        boolean covered = this.level().getFluidState(BlockPos.containing(this.getX(), this.getBoundingBox().maxY, this.getZ())).is(FluidTags.WATER);
+        this.setDeltaMovement(this.getDeltaMovement().add(0.0, covered ? WILD_NEUTRAL_BUOYANCY : WILD_SURFACE_SINK, 0.0));
+        this.move(MoverType.SELF, this.getDeltaMovement());
+        this.setDeltaMovement(this.getDeltaMovement().scale(WILD_SWIM_DRAG));
+        this.calculateEntityAnimation(false);
+    }
+
     @Override
     public void travel(Vec3 travelVector) {
+        if (wildCruiseSpeed() > 0.0 && this.isInWater() && this.isEffectiveAi() && this.getControllingPassenger() == null && !this.isSitting()) {
+            wildSwim(travelVector);
+            return;
+        }
         if (this.isInWater() && (this.isEffectiveAi() || this.isControlledByLocalInstance())) {
             if (this.isSitting() && !this.onGround()) {
                 // Assise : la bête se laisse couler jusqu'au fond, sans à-coup, au lieu de rester
@@ -331,6 +362,10 @@ public abstract class OWWaterEntity extends OWEntity implements net.tiew.operati
 
             if (this.entity.isInWater()) {
                 this.entity.setDeltaMovement(this.entity.getDeltaMovement().add(0.0D, 0.003D, 0.0D));
+            }
+
+            if (this.operation == Operation.MOVE_TO && this.entity.wildCruiseSpeed() > 0.0 && this.entity.isInWater() && this.entity.getNavigation().isDone()) {
+                this.operation = Operation.WAIT;
             }
 
             if (this.operation == Operation.MOVE_TO) {

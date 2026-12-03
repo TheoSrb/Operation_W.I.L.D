@@ -21,6 +21,8 @@ public final class OWPisteGraphs {
         BY_SPECIES.put("KomodoDragonEntity", buildCrocodile());
         BY_SPECIES.put("RhinocerosEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
         BY_SPECIES.put("WalrusEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
+        BY_SPECIES.put("MantaEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
+        BY_SPECIES.put("HammerheadSharkEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
         BY_SPECIES.put("VultureEntity", buildKodiak(net.tiew.operationWild.entity.attacks.OWPistePassives.FAR_LINK, net.tiew.operationWild.entity.attacks.OWPistePassives.VULTURE_PENDING, 47));
         BY_SPECIES.put("BoaEntity", buildBoa());
         BY_SPECIES.put("RedPandaEntity", buildRedPanda());

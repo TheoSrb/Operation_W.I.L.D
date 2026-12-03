@@ -502,6 +502,9 @@ public class OWRendererUtils {
             case "MantaEntity" -> {
                 return "entity.ow.manta";
             }
+            case "HammerheadSharkEntity" -> {
+                return "entity.ow.hammerhead_shark";
+            }
             case "RedPandaEntity" -> {
                 return "entity.ow.red_panda";
             }

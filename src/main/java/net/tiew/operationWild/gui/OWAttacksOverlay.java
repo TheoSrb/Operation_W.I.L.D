@@ -140,6 +140,15 @@ public class OWAttacksOverlay {
             net.tiew.operationWild.entity.animals.aquatic.WalrusEntity bracedWalrus =
                     attack.getId() == OWAttacksHandler.WALRUS_BLUBBER_ID
                             && entity instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity bw && bw.isBlubberHolding() ? bw : null;
+            net.tiew.operationWild.entity.animals.aquatic.MantaEntity spinManta =
+                    attack.getId() == OWAttacksHandler.MANTA_SPIN_ID && entity instanceof net.tiew.operationWild.entity.animals.aquatic.MantaEntity sm ? sm : null;
+            boolean isMantaStranded = (spinManta != null || attack.getId() == OWAttacksHandler.MANTA_VORTEX_ID)
+                    && entity instanceof net.tiew.operationWild.entity.animals.aquatic.MantaEntity stranded && stranded.isStranded();
+            net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity bountyShark =
+                    entity instanceof net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity hs ? hs : null;
+            boolean isContract = bountyShark != null && attack.getId() == OWAttacksHandler.HAMMERHEAD_CONTRACT_ID;
+            boolean isFrenzy = bountyShark != null && attack.getId() == OWAttacksHandler.HAMMERHEAD_FRENZY_ID;
+            boolean isSharkStranded = (isContract || isFrenzy) && bountyShark.isStranded();
             boolean glideBlocked = entity.isGliding() && (featherPeacock != null || attack.isUltimate());
 
             boolean isCharging = attack instanceof OWChargedAttack
@@ -186,6 +195,24 @@ public class OWAttacksOverlay {
             } else if (bracedWalrus != null) {
                 fillProgress = bracedWalrus.getBlubberRemaining(0f);
                 isGlowing    = bracedWalrus.getBlubberCount() > 0;
+            } else if (spinManta != null && spinManta.getSpinChain() > 0) {
+                fillProgress = spinManta.canChainSpin() ? 1.0f : spinManta.getSpinProgress();
+                isGlowing    = spinManta.canChainSpin();
+            } else if (spinManta != null) {
+                fillProgress = 1.0f - OWAttackLogic.getSharedSecondaryProgress(entity);
+            } else if (isContract && bountyShark.hasContract()) {
+                fillProgress = (float) bountyShark.getContractRemaining() / OWAttacksConstants.HammerheadShark.CONTRACT_TICKS;
+                isGlowing    = true;
+            } else if (isContract && net.tiew.operationWild.client.OWBountyClient.isHeld()) {
+                fillProgress = 1.0f;
+                isGlowing    = net.tiew.operationWild.client.OWBountyClient.aimedId() != -1;
+            } else if (isFrenzy && bountyShark.isFrenzied()) {
+                fillProgress = bountyShark.getFrenzyRatio();
+                isGlowing    = true;
+            } else if (isFrenzy && bountyShark.getBountyPoints() > 0
+                    && OWAttackLogic.getCooldownProgress(entity.getId(), attack.getId()) <= 0f) {
+                fillProgress = 1.0f;
+                isGlowing    = true;
             } else if (sharedCooldown > 0f) {
                 fillProgress = 1.0f - sharedCooldown;
             } else if (isVenomFangs && entity instanceof BoaEntity boa) {
@@ -316,7 +343,7 @@ public class OWAttacksOverlay {
                 }
             }
 
-            if (isGrabbing || isWhirlwindBlockedInWater || isHealOrbBlocked || isClanCallEmpty || isDistressBlocked || glideBlocked || isTongueBlocked || isGustGrounded || isTalonsGrounded || isTuskWallDrowned) {
+            if (isMantaStranded || isSharkStranded || isGrabbing || isWhirlwindBlockedInWater || isHealOrbBlocked || isClanCallEmpty || isDistressBlocked || glideBlocked || isTongueBlocked || isGustGrounded || isTalonsGrounded || isTuskWallDrowned) {
                 fillProgress     = 0f;
                 isGlowing        = false;
                 isNapDrainActive = false;
@@ -386,6 +413,14 @@ public class OWAttacksOverlay {
 
             if (bracedWalrus != null && bracedWalrus.getBlubberCount() > 0) {
                 drawClanCallBadge(g, cardX, baseY, bracedWalrus.getBlubberCount());
+            }
+
+            if (spinManta != null && spinManta.getSpinChain() > 0 && spinManta.canChainSpin()) {
+                drawClanCallBadge(g, cardX, baseY, OWAttacksConstants.Manta.SPIN_MAX_CHAIN - spinManta.getSpinChain());
+            }
+
+            if (isFrenzy) {
+                OWBountyOverlay.drawBloodNotches(g, bountyShark, cardX, baseY);
             }
 
             if (acidKomodo != null) {

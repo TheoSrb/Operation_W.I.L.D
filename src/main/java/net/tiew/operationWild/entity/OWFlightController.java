@@ -14,6 +14,7 @@ public final class OWFlightController {
     private static final int STALE_RESEND_TICKS = 10;
     private static final int TAKEOFF_GROUND_GRACE = 4;
     private static final float HEAD_FREEDOM = 70f;
+    private static final float WATER_PITCH_RESPONSE = 0.35f;
 
     private enum Mode { GROUND, TAKEOFF, AIR, GLIDE }
 
@@ -36,6 +37,7 @@ public final class OWFlightController {
     private int liftProbeTicks = 0;
     private double cachedLift = 0;
     private double k = 1.0;
+    private double waterGap = Double.POSITIVE_INFINITY;
 
     private float fastBlend, fastBlendO;
     private double visLastX, visLastY, visLastZ;
@@ -94,6 +96,17 @@ public final class OWFlightController {
             adoptAirborne(owner.getSyncedFlightState());
         }
 
+        boolean aboveWater = owner.staysAboveWater();
+        waterGap = aboveWater ? owner.heightAboveWater(owner.getDeltaMovement().x, owner.getDeltaMovement().z) - Flight.WATER_CLEARANCE
+                : Double.POSITIVE_INFINITY;
+
+        if (mode == Mode.GROUND && aboveWater && !owner.isInLava()
+                && (owner.isInWater() || (!owner.onGround() && waterGap + Flight.WATER_CLEARANCE < Flight.WATER_CATCH_HEIGHT))) {
+            adoptAirborne(OWSemiFlyingEntity.FLIGHT_HOVER);
+            vy = Math.max(vy, 0.1);
+            OWClientHooks.sendFlight(OWClientHooks.FLIGHT_STATE, OWSemiFlyingEntity.FLIGHT_HOVER);
+        }
+
         if (mode == Mode.GROUND) {
             if (jump && !jumpWasDown && cooldown == 0 && owner.canFlyNow() && !exhausted && owner.canTakeoffFromHere()
                     && owner.getVitalEnergy() <= capacity - owner.takeoffEnergy()) {
@@ -110,7 +123,7 @@ public final class OWFlightController {
             return;
         }
 
-        boolean grounded = owner.onGround() || owner.isInWater();
+        boolean grounded = owner.onGround() || (owner.isInWater() && !aboveWater);
         if (grounded && (mode != Mode.TAKEOFF || modeTicks > TAKEOFF_GROUND_GRACE) && vy <= 0.05) {
             land(true);
             jumpWasDown = jump;
@@ -126,13 +139,14 @@ public final class OWFlightController {
             default -> { }
         }
 
-        if (owner.horizontalCollision) {
+        if (owner.horizontalCollision || (aboveWater && owner.isStoppedByWater())) {
             speed *= 0.5;
             vx *= 0.5;
             vz *= 0.5;
         }
         if (owner.verticalCollision && vy > 0) vy = 0;
 
+        if (aboveWater) vy = Math.max(vy, owner.isInWater() ? Flight.WATER_RISE_SPEED : Math.min(-waterGap * Flight.WATER_LEVEL_OUT, Flight.WATER_RISE_SPEED));
         apply(player);
         owner.resetFallDistance();
         jumpWasDown = jump;
@@ -153,7 +167,20 @@ public final class OWFlightController {
         yaw += yawRate;
 
         float targetPitch = Mth.clamp(player.getXRot(), Flight.PITCH_MIN, Flight.PITCH_MAX);
-        pitch += (targetPitch - pitch) * (mode == Mode.GLIDE ? Flight.GLIDE_PITCH_RESPONSE : Flight.PITCH_RESPONSE);
+        float response = (float) (mode == Mode.GLIDE ? Flight.GLIDE_PITCH_RESPONSE : Flight.PITCH_RESPONSE);
+        float steepest = steepestPitch();
+        if (pitch > steepest) response = WATER_PITCH_RESPONSE;
+        pitch += (Math.min(targetPitch, steepest) - pitch) * response;
+    }
+
+    private float steepestPitch() {
+        if (waterGap == Double.POSITIVE_INFINITY) return Flight.PITCH_MAX;
+        double sink = Math.max(0.0, waterGap) * Flight.WATER_LEVEL_OUT;
+        return (float) (Math.asin(Math.min(1.0, sink / Math.max(speed, 0.1))) * Mth.RAD_TO_DEG);
+    }
+
+    private boolean isSkimming() {
+        return waterGap < Flight.WATER_SKIM_HEIGHT;
     }
 
     private double takeoffTimeScale() {
@@ -208,7 +235,7 @@ public final class OWFlightController {
     }
 
     private void driveAir(Player player, boolean jump) {
-        if (exhausted) {
+        if (exhausted && !isSkimming()) {
             if (owner.canGlideInFlight()) {
                 enterGlide();
                 return;
@@ -222,8 +249,8 @@ public final class OWFlightController {
 
         boolean forward = player.zza > 0;
         boolean back = player.zza < 0;
-        boolean climb = jump;
-        boolean fast = forward && owner.isRunning();
+        boolean climb = jump && !exhausted;
+        boolean fast = forward && owner.isRunning() && !exhausted;
         double sin = Mth.sin(pitch * Mth.DEG_TO_RAD);
         double cos = Mth.cos(pitch * Mth.DEG_TO_RAD);
         double vyTarget;
@@ -232,12 +259,12 @@ public final class OWFlightController {
         if (!forward) {
             speed += (0 - speed) * (back ? Flight.BRAKE_DECELERATION : owner.vehicleFlyDeceleration());
             if (speed < 1.0E-3) speed = 0;
-            double lookDown = Mth.clamp((pitch - Flight.HOVER_DESCEND_PITCH) / (Flight.PITCH_MAX - Flight.HOVER_DESCEND_PITCH), 0f, 1f);
-            vyTarget = climb ? (owner.vehicleClimbSpeed() * k) : -(owner.vehicleDescendSpeed() * k) * lookDown;
+            vyTarget = climb ? owner.vehicleClimbSpeed() * k : 0;
             setHorizontal(speed, back ? Flight.DRIFT_RESPONSE : Flight.HOVER_DRIFT_RESPONSE);
             state = climb ? OWSemiFlyingEntity.FLIGHT_CLIMB : OWSemiFlyingEntity.FLIGHT_HOVER;
         } else {
             double base = fast ? (owner.vehicleFlyRunSpeed() * k) : (owner.vehicleFlySpeed() * k);
+            if (exhausted) base *= Flight.EXHAUSTED_SKIM_SPEED;
             double target = climb ? base * 0.8 : base;
             double response = target > speed ? owner.vehicleFlyAcceleration() : owner.vehicleFlyDeceleration();
             speed += (target - speed) * response;
@@ -268,7 +295,7 @@ public final class OWFlightController {
     private void driveGlide(Player player, boolean jump) {
         boolean back = player.zza < 0;
 
-        if (!exhausted && (jump || (speed < (owner.vehicleGlideExitSpeed() * k) && pitch < owner.vehicleGlideEntryPitch()))) {
+        if ((!exhausted || isSkimming()) && ((jump && !exhausted) || (speed < (owner.vehicleGlideExitSpeed() * k) && pitch < owner.vehicleGlideEntryPitch()))) {
             mode = Mode.AIR;
             modeTicks = 0;
             driveAir(player, jump);

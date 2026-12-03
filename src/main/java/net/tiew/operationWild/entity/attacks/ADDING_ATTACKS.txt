@@ -55,6 +55,10 @@ IDs d'attaque déjà pris :
  51 → Vautour VULTURE_SOAR       (Vol du Vautour — perché sur l'épaule, clic droit : prise de contrôle à distance)
  52 → Vautour VULTURE_GUST       (Bourrasque — en vol pendant le contrôle, clic droit : souffle qui repousse)
  53 → Vautour VULTURE_ULTIMATE   (ultime à venir, carte inerte)
+ 54 → Raie manta MANTA_SPIN   (Vrille Soyeuse — clic droit instantané, jusqu'à 3 enchaînées, 5 s de recharge)
+ 55 → Raie manta MANTA_VORTEX (Grand Tourbillon — ultime visé, X maintenu puis relâché, 5 kills requis)
+ 56 → Requin-marteau HAMMERHEAD_CONTRACT (Contrat — clic droit MAINTENU pour traquer à 32 blocs, relâcher sur une proie signe ; clic double = rupture ; ACTION_CHARGE_START / _CANCEL, ACTION_EXECUTE_WITH_TARGET, ACTION_EXECUTE)
+ 57 → Requin-marteau HAMMERHEAD_FRENZY  (Frénésie de Sang — ultime, touche X, 1 à 10 contrats remplis consommés)
 
 ------------------------------------------------------------
 ARCHITECTURE — CLIENT vs SERVEUR

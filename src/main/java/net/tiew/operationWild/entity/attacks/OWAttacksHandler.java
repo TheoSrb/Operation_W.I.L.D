@@ -101,6 +101,10 @@ public class OWAttacksHandler {
     public static final int RHINO_ULTIMATE_ID = OWAttackIds.RHINO_ULTIMATE;
     public static final int WALRUS_BLUBBER_ID = OWAttackIds.WALRUS_BLUBBER;
     public static final int WALRUS_WALL_ID = OWAttackIds.WALRUS_WALL;
+    public static final int MANTA_SPIN_ID = OWAttackIds.MANTA_SPIN;
+    public static final int MANTA_VORTEX_ID = OWAttackIds.MANTA_VORTEX;
+    public static final int HAMMERHEAD_CONTRACT_ID = OWAttackIds.HAMMERHEAD_CONTRACT;
+    public static final int HAMMERHEAD_FRENZY_ID = OWAttackIds.HAMMERHEAD_FRENZY;
     public static final int VULTURE_SOAR_ID = OWAttackIds.VULTURE_SOAR;
     public static final int VULTURE_GUST_ID = OWAttackIds.VULTURE_GUST;
     public static final int VULTURE_ULTIMATE_ID = OWAttackIds.VULTURE_ULTIMATE;
@@ -251,6 +255,16 @@ public class OWAttacksHandler {
         register(net.tiew.operationWild.entity.animals.aquatic.WalrusEntity.class, WalrusAttacks.BLUBBER);
         register(net.tiew.operationWild.entity.animals.aquatic.WalrusEntity.class, WalrusAttacks.TUSK_WALL);
 
+        registerCardOrigin(net.tiew.operationWild.entity.animals.aquatic.MantaEntity.class, 196, 40);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.aquatic.MantaEntity.class,
+                OWAttacksConstants.Manta.COMBO_HIT_TICK_1 + 2);
+        register(net.tiew.operationWild.entity.animals.aquatic.MantaEntity.class, MantaAttacks.SPIN);
+        register(net.tiew.operationWild.entity.animals.aquatic.MantaEntity.class, MantaAttacks.VORTEX);
+        registerCardOrigin(net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.class, 196, 60);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.class,
+                OWAttacksConstants.HammerheadShark.COMBO_TIME_TO_HIT + 2);
+        register(net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.class, HammerheadSharkAttacks.CONTRACT);
+        register(net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.class, HammerheadSharkAttacks.FRENZY);
         registerCardOrigin(net.tiew.operationWild.entity.animals.flying.VultureEntity.class, 196, 180);
         registerComboMaxTimer(net.tiew.operationWild.entity.animals.flying.VultureEntity.class,
                 OWAttacksConstants.Vulture.COMBO_TIME_TO_HIT + 2);
@@ -727,6 +741,58 @@ public class OWAttacksHandler {
                         ? (float) walrus.getUltimateKillCount() / OWAttacksConstants.Walrus.WALL_KILLS_REQUIRED
                         : 0f
         ).withUltimateDuration(OWAttacksConstants.Walrus.WALL_DURATION_MS);
+    }
+
+    public static class HammerheadSharkAttacks {
+
+        public static final OWAttack CONTRACT = new OWAttack(
+                HAMMERHEAD_CONTRACT_ID,
+                OW_ATTACK_0,
+                OWAttacksConstants.HammerheadShark.CONTRACT_ENERGY,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack FRENZY = new OWAttack(
+                HAMMERHEAD_FRENZY_ID,
+                OW_ATTACK_1,
+                OWAttacksConstants.HammerheadShark.FRENZY_ENERGY,
+                entity -> ((net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity) entity).activateFrenzy(),
+                OWAttacksConstants.HammerheadShark.FRENZY_COOLDOWN_TICKS
+        ).withUnlockCondition(
+                entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity shark
+                        && (shark.isFrenzied() || shark.getBountyPoints() > 0)
+        ).withUnlockProgress(
+                entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity shark
+                        ? (float) shark.getBountyPoints() / OWAttacksConstants.HammerheadShark.FRENZY_MAX_POINTS
+                        : 0f
+        );
+    }
+
+    public static class MantaAttacks {
+
+        public static final OWAttack SPIN = new OWAttack(
+                MANTA_SPIN_ID,
+                OW_ATTACK_0,
+                OWAttacksConstants.Manta.SPIN_ENERGY,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack VORTEX = new OWAttack(
+                MANTA_VORTEX_ID,
+                OW_ATTACK_1,
+                OWAttacksConstants.Manta.VORTEX_ENERGY,
+                entity -> ((net.tiew.operationWild.entity.animals.aquatic.MantaEntity) entity).activateVortex(),
+                OWAttacksConstants.Manta.VORTEX_COOLDOWN_TICKS
+        ).withUnlockCondition(
+                entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.MantaEntity manta
+                        && (manta.isVortexActive() || manta.getUltimateKillCount() >= OWAttacksConstants.Manta.VORTEX_KILLS_REQUIRED)
+        ).withUnlockProgress(
+                entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.MantaEntity manta
+                        ? (float) manta.getUltimateKillCount() / OWAttacksConstants.Manta.VORTEX_KILLS_REQUIRED
+                        : 0f
+        ).withUltimateDuration(OWAttacksConstants.Manta.VORTEX_DURATION_MS);
     }
 
     public static class VultureAttacks {

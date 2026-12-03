@@ -191,6 +191,8 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             case "LionEntity" -> entityScale = 20;
             case "ColossalSquidEntity" -> entityScale = 5;
             case "WhaleEntity" -> entityScale = 3;
+            case "MantaEntity" -> entityScale = 14;
+            case "HammerheadSharkEntity" -> entityScale = 12;
         }
 
         tabsRenderer.init(this.width, this.height, this.imageWidth, this.imageHeight, entity, this::addRenderableWidget);
@@ -459,6 +461,8 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
                 return 144;
             case "OrcaEntity":
             case "WhaleEntity":
+            case "MantaEntity":
+            case "HammerheadSharkEntity":
                 return 128;
             default:
                 return 0;

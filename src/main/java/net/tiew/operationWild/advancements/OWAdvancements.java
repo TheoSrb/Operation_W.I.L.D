@@ -9,6 +9,8 @@ public class OWAdvancements {
     public static final ResourceLocation CROCODILE_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "predatory_smile");
     public static final ResourceLocation ORCA_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "deep_shadow");
     public static final ResourceLocation WALRUS_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "large_teeth");
+    public static final ResourceLocation MANTA_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "ocean_beauty");
+    public static final ResourceLocation HAMMERHEAD_SHARK_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "bounty_hunter");
     public static final ResourceLocation BOA_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "arms_what_for");
     public static final ResourceLocation ELEPHANT_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "trailer");
     public static final ResourceLocation TIGER_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "wild_meow");

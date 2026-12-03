@@ -93,6 +93,11 @@ public class OWEntityLootTableProvider extends EntityLootSubProvider {
                 .withPool(createBasicPool(OWItems.VENOMOUS_GLANDS.get(), 1.0F, 2.0F, true))
         );
         this.add(OWEntityRegistry.WALRUS.get(), LootTable.lootTable());
+        this.add(OWEntityRegistry.MANTA.get(), LootTable.lootTable());
+        this.add(OWEntityRegistry.HAMMERHEAD_SHARK.get(), LootTable.lootTable()
+                .withPool(createBasicPool(OWItems.SHARK_FIN.get(), 0.0F, 1.0F, true))
+                .withPool(createBasicPool(OWItems.PREDATOR_TOOTH.get(), 0.0F, 2.0F, true))
+        );
         this.add(OWEntityRegistry.VULTURE.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.RHINOCEROS.get(), LootTable.lootTable()
                 .withPool(createBasicPool(OWItems.RAW_RHINOCEROS.get(), 1.0F, 3.0F, true, true))

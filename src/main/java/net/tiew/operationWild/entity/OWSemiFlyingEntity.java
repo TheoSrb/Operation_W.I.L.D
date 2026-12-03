@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -26,6 +27,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.core.OWArena;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants.Flight;
@@ -62,6 +65,7 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
 
     private int fallGraceTicks = 0;
     private int koFallTicks = 0;
+    private boolean stoppedByWater = false;
     private boolean fellFromFlight = false;
     private int staleGroundTicks = 0;
     private int takeoffCooldown = 0;
@@ -163,11 +167,6 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
     /** Vertical speed while the rider holds Jump to climb; also caps how fast flying forward nose up can climb. */
     public double vehicleClimbSpeed() {
         return Flight.CLIMB_SPEED;
-    }
-
-    /** Maximum sink speed while hovering, reached by looking down. */
-    public double vehicleDescendSpeed() {
-        return Flight.DESCEND_SPEED;
     }
 
     /** Length of the takeoff rise in ticks. A longer takeoff reaches the same height, just more slowly. */
@@ -471,7 +470,7 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
                 fellFromFlight = true;
                 setFlightState(FLIGHT_GROUND);
             } else if (ridden) {
-                boolean grounded = this.onGround() || this.isInWater();
+                boolean grounded = this.onGround() || (this.isInWater() && !staysAboveWater());
                 staleGroundTicks = grounded ? staleGroundTicks + 1 : 0;
                 if (staleGroundTicks > Flight.STALE_GROUND_TICKS) setFlightState(FLIGHT_GROUND);
             } else if (this.isEffectiveAi()) {
@@ -533,6 +532,69 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
             }
         }
         super.travel(travelVector);
+    }
+
+    @Override
+    public void move(MoverType type, Vec3 motion) {
+        boolean guarded = type == MoverType.SELF && staysAboveWater() && flight != null && flight.isLocalPilot();
+        super.move(type, guarded ? keepOutOfWater(motion) : motion);
+    }
+
+    /** Whether the pilot of this flyer can never take it into water: it levels out above the surface and keeps flying. */
+    protected boolean staysAboveWater() {
+        return false;
+    }
+
+    boolean isStoppedByWater() {
+        return stoppedByWater;
+    }
+
+    private Vec3 keepOutOfWater(Vec3 motion) {
+        stoppedByWater = false;
+        AABB box = this.getBoundingBox().deflate(1.0E-3);
+        if (touchesWater(box)) return new Vec3(motion.x, Math.max(motion.y, Flight.WATER_RISE_SPEED), motion.z);
+
+        double x = motion.x;
+        double y = motion.y;
+        double z = motion.z;
+        if (touchesWater(box.expandTowards(x, 0, z))) {
+            boolean step = !touchesWater(box.move(0, Flight.WATER_STEP_HEIGHT, 0).expandTowards(x, 0, z));
+            if (step) y = Math.max(y, Flight.WATER_RISE_SPEED);
+            if (touchesWater(box.expandTowards(x, 0, 0))) x = 0;
+            if (touchesWater(box.move(x, 0, 0).expandTowards(0, 0, z))) z = 0;
+            stoppedByWater = !step;
+        }
+        if (y < 0 && touchesWater(box.move(x, 0, z).expandTowards(0, y, 0))) y = 0;
+        return new Vec3(x, y, z);
+    }
+
+    private boolean touchesWater(AABB box) {
+        for (BlockPos pos : BlockPos.betweenClosed(Mth.floor(box.minX), Mth.floor(box.minY), Mth.floor(box.minZ),
+                Mth.floor(box.maxX), Mth.floor(box.maxY), Mth.floor(box.maxZ))) {
+            FluidState fluid = this.level().getFluidState(pos);
+            if (fluid.is(FluidTags.WATER) && pos.getY() + fluid.getHeight(this.level(), pos) > box.minY) return true;
+        }
+        return false;
+    }
+
+    /** Height left above the water under the flyer or just ahead of it, or infinity when there is none close below. */
+    double heightAboveWater(double vx, double vz) {
+        double surface = Math.max(waterSurface(this.getX(), this.getZ()),
+                waterSurface(this.getX() + vx * Flight.WATER_LOOK_AHEAD, this.getZ() + vz * Flight.WATER_LOOK_AHEAD));
+        return surface == Double.NEGATIVE_INFINITY ? Double.POSITIVE_INFINITY : this.getY() - surface;
+    }
+
+    private double waterSurface(double x, double z) {
+        int top = Mth.floor(this.getY()) + 1;
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos(Mth.floor(x), top, Mth.floor(z));
+        for (int y = top; y >= top - Flight.WATER_SCAN_DEPTH; y--) {
+            cursor.setY(y);
+            BlockState state = this.level().getBlockState(cursor);
+            FluidState fluid = state.getFluidState();
+            if (!state.getCollisionShape(this.level(), cursor).isEmpty()) return Double.NEGATIVE_INFINITY;
+            if (fluid.is(FluidTags.WATER)) return y + fluid.getHeight(this.level(), cursor);
+        }
+        return Double.NEGATIVE_INFINITY;
     }
 
     // ==================================================

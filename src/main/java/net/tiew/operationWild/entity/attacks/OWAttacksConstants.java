@@ -925,11 +925,9 @@ public class OWAttacksConstants {
         public static final double GLIDE_MAX_CLIMB = 0.32;
         public static final double EXHAUSTED_SINK = 0.14;
         public static final double CLIMB_SPEED = 0.26;
-        public static final double DESCEND_SPEED = 0.22;
         public static final double FLY_ACCELERATION = 0.035;
         public static final double FLY_DECELERATION = 0.09;
         public static final double BRAKE_DECELERATION = 0.2;
-        public static final float HOVER_DESCEND_PITCH = 30f;
         public static final double VERTICAL_RESPONSE = 0.12;
         public static final double DRIFT_RESPONSE = 0.32;
         public static final double HOVER_DRIFT_RESPONSE = 0.22;
@@ -995,6 +993,15 @@ public class OWAttacksConstants {
         public static final double URGENT_SPEED_MODIFIER = 1.4;
         public static final double OWNER_TELEPORT_DISTANCE = 48.0;
         public static final double KO_FALL_SPEED_LIMIT = 0.7;
+        public static final int WATER_SCAN_DEPTH = 8;
+        public static final double WATER_CLEARANCE = 0.35;
+        public static final double WATER_LEVEL_OUT = 0.22;
+        public static final double WATER_RISE_SPEED = 0.3;
+        public static final double WATER_LOOK_AHEAD = 3.0;
+        public static final double WATER_SKIM_HEIGHT = 0.6;
+        public static final double WATER_CATCH_HEIGHT = 0.8;
+        public static final double WATER_STEP_HEIGHT = 1.05;
+        public static final double EXHAUSTED_SKIM_SPEED = 0.6;
     }
 
     public static class Condor {
@@ -1442,6 +1449,109 @@ public class OWAttacksConstants {
         public static final double PERCH_FLIGHT_SPEED = 0.24;
         public static final double PERCH_FLIGHT_LIFT = 0.85;
         public static final double DISMOUNT_DISTANCE = 1.9;
+    }
+
+    public static class Manta {
+        public static final int COMBO_TIME_MAX = 24;
+        public static final int COMBO_HIT_TICK_1 = 11;
+        public static final int COMBO_HIT_TICK_2 = 11;
+        public static final int COMBO_HIT_TICK_3 = 13;
+        public static final double COMBO_WIDTH = 4.2;
+        public static final double COMBO_HEIGHT = 2.2;
+        public static final double COMBO_REACH = 1.9;
+        public static final float COMBO_KNOCKBACK = 0.45f;
+        public static final float COMBO_FINISHER_KNOCKBACK = 0.9f;
+
+        public static final float SPIN_ENERGY = 25f;
+        public static final int SPIN_COOLDOWN_TICKS = 100;
+        public static final int SPIN_MAX_CHAIN = 3;
+        public static final int SPIN_TICKS = 25;
+        public static final int SPIN_LAUNCH_TICKS = 4;
+        public static final int SPIN_BUFFER_TICK = 5;
+        public static final int SPIN_CHAIN_TICK = 19;
+        public static final int SPIN_CHAIN_TOLERANCE = 5;
+        public static final int SPIN_CHAIN_WINDOW = 10;
+        public static final double SPIN_PEAK_SPEED = 0.98;
+        public static final double SPIN_EXIT_SPEED = 0.54;
+        public static final double SPIN_STEERING = 0.17;
+        public static final double SPIN_AIR_DRIVE = 1.07;
+        public static final double SPIN_LEAP_MAX_RISE = 0.78;
+        public static final double SPIN_LEAP_BOOST = 1.65;
+        public static final float SPIN_DAMAGE = 0.6f;
+        public static final double SPIN_REACH = 1.4;
+        public static final double SPIN_PUSH = 0.55;
+        public static final double SPIN_LIFT = 0.14;
+
+        public static final float VORTEX_ENERGY = 100f;
+        public static final int VORTEX_KILLS_REQUIRED = 5;
+        public static final int VORTEX_COOLDOWN_TICKS = 1200;
+        public static final int VORTEX_DURATION_TICKS = 240;
+        public static final long VORTEX_DURATION_MS = 12800L;
+        public static final int VORTEX_CAST_TICKS = 47;
+        public static final int VORTEX_BIRTH_TICK = 10;
+        public static final float VORTEX_CAST_SPEED_FACTOR = 0.06f;
+        public static final double VORTEX_MIN_HEIGHT = 4.0;
+        public static final double VORTEX_FULL_HEIGHT = 6.0;
+        public static final double VORTEX_MAX_HEIGHT = 18.0;
+        public static final double VORTEX_RADIUS = 9.0;
+        public static final double VORTEX_FOOT_RADIUS = 4.0;
+        public static final int VORTEX_IMPLODE_TICKS = 14;
+        public static final int VORTEX_FADE_TICKS = 10;
+        public static final float VORTEX_DAMAGE_PER_SECOND = 0.25f;
+        public static final int VORTEX_EXTRA_AIR_LOSS = 3;
+        public static final double VORTEX_SWIRL_SPEED = 0.46;
+        public static final double VORTEX_SINK_SPEED = 0.14;
+        public static final double VORTEX_PULL_SPEED = 0.2;
+        public static final double VORTEX_GRIP = 0.35;
+        public static final float VORTEX_BURST_DAMAGE = 0.6f;
+        public static final double VORTEX_BURST_LIFT = 1.15;
+        public static final double VORTEX_BURST_PUSH = 0.55;
+    }
+
+    public static class HammerheadShark {
+        public static final int COMBO_TIME_MAX = 24;
+        public static final int COMBO_TIME_TO_HIT = 12;
+        public static final double COMBO_WIDTH = 3.2;
+        public static final double COMBO_HEIGHT = 2.2;
+        public static final double COMBO_REACH = 2.3;
+        public static final float COMBO_KNOCKBACK = 0.35f;
+        public static final float COMBO_FINISHER_KNOCKBACK = 0.6f;
+        public static final double MELEE_REACH = 3.4;
+        public static final int BLEEDING_TICKS = 100;
+        public static final int BLEEDING_AMPLIFIER = 4;
+
+        public static final float CONTRACT_ENERGY = 40f;
+        public static final double CONTRACT_RANGE = 32.0;
+        public static final double CONTRACT_RANGE_TOLERANCE = 6.0;
+        public static final double CONTRACT_MAX_DISTANCE = 96.0;
+        public static final float CONTRACT_MIN_HEALTH = 10f;
+        public static final int CONTRACT_TICKS = 1800;
+        public static final int CONTRACT_COOLDOWN_TICKS = 160;
+        public static final int CONTRACT_FAILED_COOLDOWN_TICKS = 600;
+        public static final int CONTRACT_CREDIT_TICKS = 160;
+        public static final float CONTRACT_DAMAGE = 0.35f;
+        public static final float CONTRACT_RESISTANCE = 0.3f;
+        public static final float CONTRACT_SPEED = 0.25f;
+        public static final float CONTRACT_CADENCE = 0.25f;
+        public static final float CONTRACT_LIFESTEAL = 0.2f;
+        public static final double CONTRACT_CADENCE_RANGE = 8.0;
+        public static final double CONTRACT_CHASE_DOT = 0.55;
+        public static final long CONTRACT_BREAK_CONFIRM_MS = 2000L;
+
+        public static final float FRENZY_ENERGY = 80f;
+        public static final int FRENZY_MAX_POINTS = 10;
+        public static final int FRENZY_BASE_TICKS = 300;
+        public static final int FRENZY_TICKS_PER_POINT = 30;
+        public static final int FRENZY_KILL_TICKS = 40;
+        public static final int FRENZY_COOLDOWN_TICKS = 1200;
+        public static final float FRENZY_DAMAGE_BASE = 0.2f;
+        public static final float FRENZY_DAMAGE_PER_POINT = 0.06f;
+        public static final float FRENZY_CADENCE_BASE = 0.1f;
+        public static final float FRENZY_CADENCE_PER_POINT = 0.03f;
+        public static final float FRENZY_SPEED_BASE = 0.1f;
+        public static final float FRENZY_SPEED_PER_POINT = 0.02f;
+        public static final float FRENZY_RESISTANCE_BASE = 0.1f;
+        public static final float FRENZY_RESISTANCE_PER_POINT = 0.02f;
     }
 
     public static class Walrus {

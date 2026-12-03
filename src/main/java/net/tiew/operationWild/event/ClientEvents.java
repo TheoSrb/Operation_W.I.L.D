@@ -1831,6 +1831,14 @@ public class ClientEvents {
             } else if (rootVehicle instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity walrus) {
                 event.setRoll((float) (event.getRoll() + (walrus.getBodyZRot() / 5) * intensity));
                 event.setPitch((float) (event.getPitch() + (walrus.getBodyXRot() / 6) * intensity));
+            } else if (rootVehicle instanceof net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity shark) {
+                float bank = shark.getBankCameraRoll((float) event.getPartialTick());
+                event.setRoll((float) (event.getRoll() + (bank + shark.getBodyZRot() / 6) * intensity));
+                event.setPitch((float) (event.getPitch() + (shark.getBodyXRot() / 8) * intensity));
+            } else if (rootVehicle instanceof net.tiew.operationWild.entity.animals.aquatic.MantaEntity manta) {
+                float bank = manta.getBankCameraRoll((float) event.getPartialTick());
+                float body = manta.isRollingFigure() ? 0f : manta.getBodyZRot() / 6;
+                event.setRoll((float) (event.getRoll() + (bank + body) * intensity));
             } else if (rootVehicle instanceof net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity giraffe) {
                 event.setRoll((float) (event.getRoll() + (giraffe.getBodyZRot() / 6) * intensity));
                 event.setPitch((float) (event.getPitch() + (giraffe.getBodyXRot() / 6) * intensity));

@@ -13,6 +13,8 @@ import net.tiew.operationWild.entity.variants.KangarooVariant;
 import net.tiew.operationWild.entity.variants.KodiakVariant;
 import net.tiew.operationWild.entity.variants.KomodoDragonVariant;
 import net.tiew.operationWild.entity.variants.RhinocerosVariant;
+import net.tiew.operationWild.entity.variants.MantaVariant;
+import net.tiew.operationWild.entity.variants.HammerheadSharkVariant;
 import net.tiew.operationWild.entity.variants.WalrusVariant;
 import net.tiew.operationWild.entity.variants.VultureVariant;
 import net.tiew.operationWild.entity.variants.LionVariant;
@@ -180,6 +182,72 @@ public final class SkinRegistry {
 
         public static WalrusSkin get(WalrusVariant variant) {
             return REGISTRY.getOrDefault(variant, REGISTRY.get(WalrusVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class MantaSkins {
+
+        private static final Map<MantaVariant, MantaSkin> REGISTRY = new EnumMap<>(MantaVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/manta/" + path);
+        }
+
+        static {
+            register(MantaVariant.DEFAULT, MantaSkin.base(tex("manta_default.png")));
+            register(MantaVariant.AQUA, MantaSkin.base(tex("manta_aqua.png")));
+            register(MantaVariant.DARK, MantaSkin.base(tex("manta_dark.png")));
+        }
+
+        public static void register(MantaVariant variant, MantaSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static MantaSkin get(MantaVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(MantaVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class HammerheadSharkSkins {
+
+        private static final Map<HammerheadSharkVariant, HammerheadSharkSkin> REGISTRY = new EnumMap<>(HammerheadSharkVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/hammerhead_shark/" + path);
+        }
+
+        static {
+            register(HammerheadSharkVariant.DEFAULT, HammerheadSharkSkin.base(tex("hammerhead_shark_default.png")));
+            register(HammerheadSharkVariant.GREY, HammerheadSharkSkin.base(tex("hammerhead_shark_grey.png")));
+            register(HammerheadSharkVariant.BLUE, HammerheadSharkSkin.base(tex("hammerhead_shark_blue.png")));
+        }
+
+        public static void register(HammerheadSharkVariant variant, HammerheadSharkSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static HammerheadSharkSkin get(HammerheadSharkVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(HammerheadSharkVariant.DEFAULT));
         }
 
         public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {

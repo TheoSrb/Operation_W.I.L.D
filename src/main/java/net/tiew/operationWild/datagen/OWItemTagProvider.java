@@ -266,6 +266,18 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(Items.TROPICAL_FISH)
                 .add(Items.PUFFERFISH);
 
+        tag(OWTags.Items.MANTA_FOOD)
+                .add(Items.COD)
+                .add(Items.SALMON)
+                .add(Items.TROPICAL_FISH)
+                .add(Items.PUFFERFISH);
+
+        tag(OWTags.Items.HAMMERHEAD_SHARK_FOOD)
+                .add(Items.COD)
+                .add(Items.SALMON)
+                .add(Items.TROPICAL_FISH)
+                .add(Items.PUFFERFISH);
+
         tag(OWTags.Items.RHINOCEROS_FOOD)
                 .add(Items.SHORT_GRASS)
                 .add(Items.TALL_GRASS)

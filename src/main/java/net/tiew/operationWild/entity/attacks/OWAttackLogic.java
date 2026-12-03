@@ -26,6 +26,9 @@ import net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.TigerEntity;
 import net.tiew.operationWild.entity.animals.aquatic.WalrusEntity;
+import net.tiew.operationWild.entity.animals.aquatic.MantaEntity;
+import net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity;
+import net.tiew.operationWild.client.OWBountyClient;
 import net.tiew.operationWild.networking.packets.to_server.OWAttackPacket;
 import net.tiew.operationWild.networking.packets.to_server.OWSelectSecondaryAttackPacket;
 import org.lwjgl.glfw.GLFW;
@@ -169,6 +172,13 @@ public class OWAttackLogic {
         removeUltimateStart(entityId, attackId);
         ultimateWowEffectStartMs = -1L;
 
+        if (attackId == OWAttacksHandler.MANTA_SPIN_ID && Minecraft.getInstance().level != null
+                && Minecraft.getInstance().level.getEntity(entityId) instanceof MantaEntity manta) {
+            manta.cancelPredictedSpin();
+        }
+        if (attackId == OWAttacksHandler.HAMMERHEAD_CONTRACT_ID) {
+            OWBountyClient.onContractRejected();
+        }
         if (attackId == OWAttacksHandler.NAP_ULTIMATE_ID && kodiakNapEntityId == entityId) {
             isKodiakNapping = false;
             kodiakNapEntityId = -1;
@@ -446,6 +456,9 @@ public class OWAttackLogic {
         tickRhinoCharge(mc);
         tickWalrusBlubber(mc);
         tickWalrusWall(mc);
+        tickMantaSpin(mc);
+        tickMantaVortex(mc);
+        OWBountyClient.tick(mc);
         tickDeferredRightPress(mc);
 
         if (peacockLinkAiming && (mc.player == null
@@ -523,7 +536,8 @@ public class OWAttackLogic {
         applySlideFov(event);
         applyRhinoChargeFov(event);
         applyWalrusFov(event);
-
+        applyMantaFov(event);
+        applyHammerheadFov(event);
         // Orca Tidal Rush — FOV increase (sensation de vitesse)
         if (orcaDashEffectStartMs >= 0) {
             long elapsed = System.currentTimeMillis() - orcaDashEffectStartMs;
@@ -763,7 +777,7 @@ public class OWAttackLogic {
         applyShoulderBashShake(event);
         applyRhinoChargeShake(event);
         applyWalrusShake(event);
-
+        applyMantaRoll(event);
         // Orca Tidal Rush — secousse frontale + légère bascule au déclenchement
         if (orcaDashEffectStartMs >= 0) {
             long elapsed = System.currentTimeMillis() - orcaDashEffectStartMs;
@@ -1649,6 +1663,138 @@ public class OWAttackLogic {
 
     private static final long WALRUS_WALL_GRACE_MS = 1500L;
 
+    private static final long MANTA_VORTEX_GRACE_MS = 2500L;
+    private static void handleMantaSpin(OWAttack attack, MantaEntity manta, Player player) {
+        if (System.currentTimeMillis() - peacockMountedAtMs < PEACOCK_MOUNT_GRACE_MS) return;
+        boolean chained = manta.canChainSpin();
+        if (isCharging || playerHoldsUsableItem(player)
+                || (!chained && (manta.isSpinning() || getSharedSecondaryProgress(manta) > 0f))) {
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        if (chained && (!manta.isSpinReady() || !manta.canSpin())) {
+            recordAttackClick(attack.getId(), !manta.bufferSpin());
+            return;
+        }
+        if (!manta.canSpin()) {
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        launchMantaSpin(manta);
+    }
+
+    private static void launchMantaSpin(MantaEntity manta) {
+        if (!manta.hasSpinEnergy()) {
+            manta.canShowVitalEnergyLack = true;
+            recordAttackClick(OWAttacksHandler.MANTA_SPIN_ID, true);
+            return;
+        }
+        manta.predictSpin();
+        PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.MANTA_SPIN_ID, OWAttackPacket.ACTION_EXECUTE, 0f));
+        recordAttackClick(OWAttacksHandler.MANTA_SPIN_ID, false);
+    }
+
+    private static void handleHammerheadContract(OWAttack attack, HammerheadSharkEntity shark, Player player) {
+        if (OWBountyClient.isHeld() || System.currentTimeMillis() - peacockMountedAtMs < PEACOCK_MOUNT_GRACE_MS) return;
+        if (isCharging || playerHoldsUsableItem(player)) {
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        if (shark.hasContract()) {
+            OWBountyClient.pressWithContract();
+            return;
+        }
+        if (getSharedSecondaryProgress(shark) > 0f || !shark.canTrack()) {
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        if (!shark.hasContractEnergy()) {
+            shark.canShowVitalEnergyLack = true;
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        OWBountyClient.beginHold(shark);
+    }
+
+    private static void applyHammerheadFov(ComputeFovModifierEvent event) {
+        if (!(event.getPlayer().getVehicle() instanceof HammerheadSharkEntity shark)) return;
+        float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
+        float scan = shark.scanBlend(partialTick);
+        float frenzy = shark.frenzyBlend(partialTick);
+        if (scan <= 0f && frenzy <= 0f) return;
+        event.setNewFovModifier(event.getNewFovModifier() * (1f + 0.1f * frenzy) * (1f - 0.06f * scan));
+    }
+
+    private static void tickMantaSpin(Minecraft mc) {
+        if (mc.player == null || !(mc.player.getVehicle() instanceof MantaEntity manta)
+                || manta.getControllingPassenger() != mc.player) return;
+        if (manta.consumeBufferedSpin()) launchMantaSpin(manta);
+    }
+
+    private static void handleMantaVortexKey(OWAttack attack, MantaEntity manta) {
+        if (manta.isVortexActive()) {
+            if (!manta.isVortexCollapsible()) {
+                recordAttackClick(attack.getId(), true);
+                return;
+            }
+            removeUltimateStart(manta.getId(), attack.getId());
+            PacketDistributor.sendToServer(new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_EXECUTE, 0f));
+            recordAttackClick(attack.getId(), false);
+            return;
+        }
+        long endMs = getCooldownEnd(manta.getId(), attack.getId());
+        boolean recharging = endMs != -1L && System.currentTimeMillis() < endMs;
+        if (recharging || isCharging || !attack.isUnlocked(manta) || !manta.canUseUltimate() || !manta.canCastVortex() || manta.isAttackLocked()) {
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        if (manta.getVitalEnergy() > manta.getVitalEnergyCapacity() - attack.getEnergyRequired()) {
+            manta.canShowVitalEnergyLack = true;
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        launchMantaVortex(manta, attack);
+    }
+
+    private static void tickMantaVortex(Minecraft mc) {
+        MantaEntity manta = mc.player != null && mc.player.getVehicle() instanceof MantaEntity ridden
+                && ridden.getControllingPassenger() == mc.player ? ridden : null;
+        if (manta == null) return;
+        OWAttack vortex = OWAttacksHandler.MantaAttacks.VORTEX;
+        long startMs = getUltimateStart(manta.getId(), vortex.getId());
+        if (startMs != -1L && !manta.isVortexActive() && System.currentTimeMillis() - startMs > MANTA_VORTEX_GRACE_MS) {
+            removeUltimateStart(manta.getId(), vortex.getId());
+        }
+    }
+
+    private static void launchMantaVortex(MantaEntity manta, OWAttack vortex) {
+        if (!net.tiew.operationWild.entity.misc.MantaVortexEntity.column(manta.level(), manta.getX(), manta.getY(0.5), manta.getZ()).valid()) {
+            recordAttackClick(vortex.getId(), true);
+            return;
+        }
+        PacketDistributor.sendToServer(new OWAttackPacket(vortex.getId(), OWAttackPacket.ACTION_EXECUTE, 0f));
+        long now = System.currentTimeMillis();
+        setCooldownEnd(manta.getId(), vortex.getId(), now + (long) vortex.getCooldownTicks() * 50L);
+        setUltimateStart(manta.getId(), vortex.getId(), now);
+        recordAttackClick(vortex.getId(), false);
+        ultimateWowEffectStartMs = now;
+    }
+
+    private static void applyMantaFov(ComputeFovModifierEvent event) {
+        if (!(event.getPlayer().getVehicle() instanceof MantaEntity manta)) return;
+        float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
+        float spin = manta.spinFov(partialTick);
+        event.setNewFovModifier(event.getNewFovModifier() * (1.0f + 0.13f * spin));
+    }
+
+    private static void applyMantaRoll(ViewportEvent.ComputeCameraAngles event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || !(mc.player.getRootVehicle() instanceof MantaEntity manta)) return;
+        float roll = manta.spinCameraRoll((float) event.getPartialTick()) * 7f;
+        roll *= net.tiew.operationWild.ClientConfig.CAMERA_SHAKE_INTENSITY.get().floatValue();
+        if (Math.abs(roll) > 0.01f) event.setRoll(event.getRoll() + roll);
+    }
+
     private static void applyWalrusShake(ViewportEvent.ComputeCameraAngles event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || !(mc.player.getRootVehicle() instanceof WalrusEntity walrus)) return;
@@ -1816,6 +1962,11 @@ public class OWAttackLogic {
 
         OWAttack attack = OWAttacksHandler.findInstantAttack(owEntity, event.getKey());
         if (attack == null) return;
+
+        if (attack.getId() == OWAttacksHandler.MANTA_VORTEX_ID && owEntity instanceof MantaEntity vortexManta) {
+            handleMantaVortexKey(attack, vortexManta);
+            return;
+        }
 
         // Kodiak NAP : traité en priorité (peut annuler même si d'autres blocages sont actifs)
         if (attack.getId() == OWAttacksHandler.NAP_ULTIMATE_ID) {
@@ -2115,6 +2266,8 @@ public class OWAttackLogic {
                 || instant.getId() == OWAttacksHandler.FEATHER_VOLLEY_ID
                 || instant.getId() == OWAttacksHandler.KOMODO_ACID_SPIT_ID
                 || instant.getId() == OWAttacksHandler.RHINO_CHARGE_ID
+                || instant.getId() == OWAttacksHandler.MANTA_SPIN_ID
+                || instant.getId() == OWAttacksHandler.HAMMERHEAD_CONTRACT_ID
                 || instant.getId() == OWAttacksHandler.WALRUS_BLUBBER_ID)) return false;
         rightPressPending = true;
         rightPressPendingMs = System.currentTimeMillis();
@@ -2432,6 +2585,28 @@ public class OWAttackLogic {
             if (charge != null && charge.getId() == OWAttacksHandler.RHINO_CHARGE_ID) {
                 handleRhinoCharge(charge, rhinoceros, mc.player, event.getAction());
                 if (event.getAction() == GLFW.GLFW_PRESS) event.setCanceled(true);
+                return;
+            }
+        }
+
+        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT && owEntity instanceof MantaEntity manta) {
+            OWAttack spin = OWAttacksHandler.findInstantAttack(owEntity, event.getButton());
+            if (spin != null && spin.getId() == OWAttacksHandler.MANTA_SPIN_ID) {
+                if (event.getAction() == GLFW.GLFW_PRESS) {
+                    handleMantaSpin(spin, manta, mc.player);
+                    event.setCanceled(true);
+                }
+                return;
+            }
+        }
+
+        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT && owEntity instanceof HammerheadSharkEntity shark) {
+            OWAttack contract = OWAttacksHandler.findInstantAttack(owEntity, event.getButton());
+            if (contract != null && contract.getId() == OWAttacksHandler.HAMMERHEAD_CONTRACT_ID) {
+                if (event.getAction() == GLFW.GLFW_PRESS) {
+                    handleHammerheadContract(contract, shark, mc.player);
+                    event.setCanceled(true);
+                }
                 return;
             }
         }

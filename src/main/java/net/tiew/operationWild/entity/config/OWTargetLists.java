@@ -166,6 +166,14 @@ public final class OWTargetLists {
             Pig.class, Sheep.class, Goat.class, Chicken.class
     );
 
+    public static final List<Class<?>> HAMMERHEAD_SHARK = List.of(
+            Player.class,
+            Cod.class, Salmon.class, TropicalFish.class, Pufferfish.class,
+            Squid.class, GlowSquid.class,
+            Dolphin.class, Turtle.class, Drowned.class,
+            net.tiew.operationWild.entity.animals.aquatic.MantaEntity.class
+    );
+
     public static final List<Class<?>> TARANTULA = List.of(
             net.minecraft.world.entity.monster.Silverfish.class, net.minecraft.world.entity.monster.Endermite.class
     );

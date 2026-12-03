@@ -77,6 +77,9 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.WalrusIceSpikeModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.WalrusIceSpikeModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.KomodoAcidBallModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.KomodoAcidBallModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.WhaleModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.WhaleModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MantaModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MantaModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.HammerheadSharkModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.HammerheadSharkModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MantaVortexModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MantaVortexModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.CondorModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.CondorModel::createBodyLayer);
         event.registerLayerDefinition(ColossalSquidModel.LAYER_LOCATION, ColossalSquidModel::createBodyLayer);
         event.registerLayerDefinition(SeaBugModel.LAYER_LOCATION, SeaBugModel::createBodyLayer);
@@ -122,6 +125,8 @@ public class ModClientEventBusEvents {
         SkinRegistry.KomodoDragonSkins.registerAllLayerDefinitions(event);
         SkinRegistry.RhinocerosSkins.registerAllLayerDefinitions(event);
         SkinRegistry.WalrusSkins.registerAllLayerDefinitions(event);
+        SkinRegistry.MantaSkins.registerAllLayerDefinitions(event);
+        SkinRegistry.HammerheadSharkSkins.registerAllLayerDefinitions(event);
         SkinRegistry.VultureSkins.registerAllLayerDefinitions(event);
     }
 }

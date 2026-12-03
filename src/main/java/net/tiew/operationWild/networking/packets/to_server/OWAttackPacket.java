@@ -127,6 +127,27 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                 return;
             }
 
+            if (packet.attackId() == OWAttackIds.MANTA_SPIN) {
+                if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.MantaEntity manta && packet.action() == ACTION_EXECUTE) manta.startSpin();
+                return;
+            }
+
+            if (packet.attackId() == OWAttackIds.MANTA_VORTEX && entity instanceof net.tiew.operationWild.entity.animals.aquatic.MantaEntity vortexManta
+                    && vortexManta.isVortexActive()) {
+                if (packet.action() == ACTION_EXECUTE) vortexManta.activateVortex();
+                return;
+            }
+
+            if (packet.attackId() == OWAttackIds.HAMMERHEAD_CONTRACT) {
+                if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity shark) {
+                    if (packet.action() == ACTION_CHARGE_START) shark.startTracking();
+                    else if (packet.action() == ACTION_CHARGE_CANCEL) shark.stopTracking();
+                    else if (packet.action() == ACTION_EXECUTE_WITH_TARGET) shark.signContract(Float.floatToRawIntBits(packet.value()));
+                    else if (packet.action() == ACTION_EXECUTE) shark.breakContract();
+                }
+                return;
+            }
+
             if (packet.attackId() == OWAttackIds.WALRUS_BLUBBER) {
                 if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity walrus) {
                     if (packet.action() == ACTION_CHARGE_START) walrus.startBlubber();
@@ -321,6 +342,12 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                         case OWAttackIds.WALRUS_WALL ->
                                 entity instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity walrusWall
                                         && walrusWall.activateTuskWall();
+                        case OWAttackIds.MANTA_VORTEX ->
+                                entity instanceof net.tiew.operationWild.entity.animals.aquatic.MantaEntity mantaVortex
+                                        && mantaVortex.activateVortex();
+                        case OWAttackIds.HAMMERHEAD_FRENZY ->
+                                entity instanceof net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity frenziedShark
+                                        && frenziedShark.activateFrenzy();
                         case OWAttackIds.KOMODO_ULTIMATE, OWAttackIds.RHINO_ULTIMATE, OWAttackIds.VULTURE_ULTIMATE -> false;
                         default -> true;
                     };

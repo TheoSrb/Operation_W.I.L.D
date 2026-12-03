@@ -564,6 +564,68 @@ public class OWAttacksInformation {
 
         ));
 
+        PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.MantaEntity.class, new EntityProfile(
+
+                new AttackSlot(196, 40, "LMB",
+                        title("ow.attacks.manta.combo.title"),
+                        e -> desc("ow.attacks.manta.combo.desc",
+                                val("0.65"), val(e.getDamageToClient() / 3))
+                ),
+
+                new AttackSlot(216, 40, "RMB",
+                        title("ow.attacks.manta.spin.title"),
+                        e -> desc("ow.attacks.manta.spin.desc",
+                                val((int) (OWAttacksConstants.Manta.SPIN_DAMAGE * 100)),
+                                val(OWAttacksConstants.Manta.SPIN_MAX_CHAIN),
+                                val((int) OWAttacksConstants.Manta.SPIN_ENERGY),
+                                val(OWAttacksConstants.Manta.SPIN_COOLDOWN_TICKS / 20))
+                ),
+
+                new AttackSlot(236, 40, "X",
+                        title("ow.attacks.manta.vortex.title"),
+                        e -> desc("ow.attacks.manta.vortex.desc",
+                                val(OWAttacksConstants.Manta.VORTEX_KILLS_REQUIRED),
+                                val(OWAttacksConstants.Manta.VORTEX_DURATION_TICKS / 20),
+                                val((int) (OWAttacksConstants.Manta.VORTEX_DAMAGE_PER_SECOND * 100)),
+                                val(OWAttacksConstants.Manta.VORTEX_COOLDOWN_TICKS / 20))
+                ),
+
+                null
+
+        ));
+
+        PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.class, new EntityProfile(
+
+                new AttackSlot(196, 60, "LMB",
+                        title("ow.attacks.hammerhead_shark.combo.title"),
+                        e -> desc("ow.attacks.hammerhead_shark.combo.desc",
+                                val("0.7"), val(e.getDamageToClient() / 3))
+                ),
+
+                new AttackSlot(216, 60, "RMB",
+                        title("ow.attacks.hammerhead_shark.contract.title"),
+                        e -> desc("ow.attacks.hammerhead_shark.contract.desc",
+                                val((int) (OWAttacksConstants.HammerheadShark.CONTRACT_DAMAGE * 100)),
+                                val((int) (OWAttacksConstants.HammerheadShark.CONTRACT_RESISTANCE * 100)),
+                                val((int) (OWAttacksConstants.HammerheadShark.CONTRACT_LIFESTEAL * 100)),
+                                val(OWAttacksConstants.HammerheadShark.CONTRACT_TICKS / 20),
+                                val((int) OWAttacksConstants.HammerheadShark.CONTRACT_ENERGY))
+                ),
+
+                new AttackSlot(236, 60, "X",
+                        title("ow.attacks.hammerhead_shark.frenzy.title"),
+                        e -> desc("ow.attacks.hammerhead_shark.frenzy.desc",
+                                val(OWAttacksConstants.HammerheadShark.FRENZY_MAX_POINTS),
+                                val((int) (100 * (OWAttacksConstants.HammerheadShark.FRENZY_DAMAGE_BASE + OWAttacksConstants.HammerheadShark.FRENZY_DAMAGE_PER_POINT * OWAttacksConstants.HammerheadShark.FRENZY_MAX_POINTS))),
+                                val(OWAttacksConstants.HammerheadShark.FRENZY_BASE_TICKS / 20),
+                                val((OWAttacksConstants.HammerheadShark.FRENZY_BASE_TICKS + OWAttacksConstants.HammerheadShark.FRENZY_TICKS_PER_POINT * OWAttacksConstants.HammerheadShark.FRENZY_MAX_POINTS) / 20),
+                                val(OWAttacksConstants.HammerheadShark.FRENZY_COOLDOWN_TICKS / 20))
+                ),
+
+                null
+
+        ));
+
         PROFILES.put(net.tiew.operationWild.entity.animals.flying.VultureEntity.class, new EntityProfile(
 
                 new AttackSlot(196, 180, "LMB",
