@@ -405,27 +405,38 @@ public class OWAttacksHandler {
         public static final OWChargedAttack JUMP_ATTACK = new OWChargedAttack(
                 ATTACK_JUMP_ID,
                 OW_ATTACK_0,
-                100,
-                OWAttacksConstants.Tiger.SECONDARY_COOLDOWN_TICKS,
-                1000L,
-                2000L,
+                OWAttacksConstants.Tiger.JUMP_ENERGY,
+                OWAttacksConstants.Tiger.BOND_COOLDOWN_TICKS,
+                OWAttacksConstants.Tiger.BOND_MIN_CHARGE_MS,
+                OWAttacksConstants.Tiger.BOND_MAX_CHARGE_MS,
                 entity -> ((TigerEntity) entity).startJumpCharge(),
                 entity -> ((TigerEntity) entity).cancelJumpCharge(),
                 (entity, factor) -> ((TigerEntity) entity).performJumpAttack(factor),
                 (entity, factor, dir) -> {
+                    if (!(entity instanceof TigerEntity tiger)) return;
                     Vec3 horizontal = new Vec3(dir.x, 0, dir.z);
                     if (horizontal.lengthSqr() > 1.0E-7) horizontal = horizontal.normalize();
-                    float speed = ((0.55f + 0.75f * factor) * OWAttacksConstants.Tiger.JUMP_POWER) * 2;
-                    float vert = (float) (((0.30f + 0.12f * factor) * OWAttacksConstants.Tiger.JUMP_POWER) / 1.25);
+                    double range = TigerEntity.bondRange(factor);
+                    double distance = range;
+                    net.minecraft.world.entity.LivingEntity locked =
+                            net.tiew.operationWild.entity.client.render.TigerGhostRenderer.resolveLockedTarget(tiger, range);
+                    if (locked != null) {
+                        Vec3 toTarget = new Vec3(locked.getX() - tiger.getX(), 0, locked.getZ() - tiger.getZ());
+                        if (toTarget.lengthSqr() > 1.0E-4) {
+                            distance = Math.min(range, toTarget.length());
+                            horizontal = toTarget.normalize();
+                        }
+                    }
+                    double speed = TigerEntity.bondHorizontalSpeed(distance, factor);
+                    double vert = TigerEntity.bondVerticalSpeed(factor);
                     entity.setDeltaMovement(horizontal.x * speed, vert, horizontal.z * speed);
                     entity.hasImpulse = true;
-                    if (entity instanceof TigerEntity tiger) {
-                        tiger.isLeaping = true;
-                        tiger.isPreparing = false;
-                        tiger.setPlayerLeaping(true);
-                        tiger.playJumpSound();
-                        tiger.playJumpParticles();
-                    }
+                    tiger.isLeaping = true;
+                    tiger.isPreparing = false;
+                    tiger.setPlayerLeaping(true);
+                    tiger.playJumpSound();
+                    tiger.playJumpParticles();
+                    net.tiew.operationWild.entity.client.render.TigerGhostRenderer.clearLock();
                 },
                 true,
                 true
@@ -446,7 +457,7 @@ public class OWAttacksHandler {
                 PRIMAL_ROAR_ID,
                 OW_ATTACK_0,
                 OWAttacksConstants.Tiger.PRIMAL_ROAR_ENERGY,
-                OWAttacksConstants.Tiger.SECONDARY_COOLDOWN_TICKS,
+                OWAttacksConstants.Tiger.PRIMAL_ROAR_COOLDOWN_TICKS,
                 OWAttacksConstants.Tiger.PRIMAL_ROAR_CHARGE_MS,
                 OWAttacksConstants.Tiger.PRIMAL_ROAR_CHARGE_MS,
                 entity -> ((TigerEntity) entity).startRoarCharge(),
@@ -1071,8 +1082,8 @@ public class OWAttacksHandler {
                 OW_ATTACK_0,
                 100f,
                 OWAttacksConstants.Kodiak.PAW_SLAM_COOLDOWN_TICKS,
-                1000L,
-                3000L,
+                OWAttacksConstants.Kodiak.PAW_SLAM_MIN_CHARGE_MS,
+                OWAttacksConstants.Kodiak.PAW_SLAM_MAX_CHARGE_MS,
                 entity -> ((KodiakEntity) entity).startPawSlamCharge(),
                 entity -> ((KodiakEntity) entity).cancelPawSlamCharge(),
                 (entity, factor) -> ((KodiakEntity) entity).performPawSlam(factor),
@@ -1148,8 +1159,8 @@ public class OWAttacksHandler {
                 OW_ATTACK_0,
                 100f,
                 OWAttacksConstants.Crocodile.MOUTH_SLAM_COOLDOWN_TICKS,
-                1000L,
-                3000L,
+                OWAttacksConstants.Crocodile.MOUTH_SLAM_MIN_CHARGE_MS,
+                OWAttacksConstants.Crocodile.MOUTH_SLAM_MAX_CHARGE_MS,
                 entity -> ((CrocodileEntity) entity).startMouthSlamCharge(),
                 entity -> ((CrocodileEntity) entity).cancelMouthSlamCharge(),
                 (entity, factor) -> ((CrocodileEntity) entity).performMouthSlam(factor),
@@ -1388,15 +1399,17 @@ public class OWAttacksHandler {
         public static final OWPassive PREDATOR_SENSE = new OWPassive() {
             @Override
             public Set<Integer> getHighlightEntityIds(OWEntity entity, Level level) {
+                boolean scenting = entity instanceof TigerEntity tiger && tiger.isScenting();
+                double radius = scenting ? OWAttacksConstants.Tiger.SCENT_RADIUS : OWAttacksConstants.Tiger.PREDATOR_RADIUS;
+                float threshold = scenting ? OWAttacksConstants.Tiger.SCENT_THRESHOLD : OWAttacksConstants.Tiger.PREDATOR_THRESHOLD;
                 Vec3 pos = entity.position();
-                AABB range = new AABB(
-                        pos.x - OWAttacksConstants.Tiger.PREDATOR_RADIUS, pos.y - OWAttacksConstants.Tiger.PREDATOR_RADIUS, pos.z - OWAttacksConstants.Tiger.PREDATOR_RADIUS,
-                        pos.x + OWAttacksConstants.Tiger.PREDATOR_RADIUS, pos.y + OWAttacksConstants.Tiger.PREDATOR_RADIUS, pos.z + OWAttacksConstants.Tiger.PREDATOR_RADIUS);
+                AABB range = new AABB(pos.x - radius, pos.y - radius, pos.z - radius, pos.x + radius, pos.y + radius, pos.z + radius);
                 return level.getEntitiesOfClass(LivingEntity.class, range, e ->
                         e != entity
                                 && !e.isDeadOrDying()
                                 && e.getMaxHealth() > 0
-                                && e.getHealth() / e.getMaxHealth() <= OWAttacksConstants.Tiger.PREDATOR_THRESHOLD
+                                && !entity.hasPassenger(e)
+                                && e.getHealth() / e.getMaxHealth() <= threshold
                 ).stream().map(Entity::getId).collect(Collectors.toSet());
             }
 

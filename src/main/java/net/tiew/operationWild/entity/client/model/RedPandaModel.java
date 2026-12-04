@@ -147,6 +147,7 @@ public class RedPandaModel<T extends RedPandaEntity> extends OWComboModel<T> {
 
     @Override
     public void setupAnim(T redPanda, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.prevLimbSwing = OWStepTracker.begin(redPanda, limbSwing, ageInTicks);
         this.root().getAllParts().forEach(ModelPart::resetPose);
         this.currentEntity = redPanda;
 
@@ -179,7 +180,7 @@ public class RedPandaModel<T extends RedPandaEntity> extends OWComboModel<T> {
         this.head.xRot += redPanda.getSedatedHeadNod(ageInTicks) * sedation;
         if (treePosed && sedation > 0f) applyTreeRoll(redPanda, ageInTicks, sedation);
 
-        this.prevLimbSwing = limbSwing;
+        OWStepTracker.end(redPanda, limbSwing);
     }
 
     private void setupBaseAnim(T redPanda, float limbSwing, float limbSwingAmount, float ageInTicks, boolean treePosed) {

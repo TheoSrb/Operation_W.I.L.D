@@ -94,6 +94,9 @@ public abstract class CameraMixin {
                                    boolean thirdPersonReverse, float partialTick, CallbackInfo ci) {
         OWRiderSmoothing.beginFrame();
 
+        Vec3 shoulder = net.tiew.operationWild.client.OWShoulderCamera.offset((Camera) (Object) this, level, entity, detached, thirdPersonReverse, chooseFOVAnimal(entity.getVehicle()));
+        if (shoulder != Vec3.ZERO) this.setPosition(this.getPosition().add(shoulder));
+
         if (!(entity.getVehicle() instanceof OWEntity mount)) return;
 
         // Le calcul rejoue positionRider, qui écrit dans le lacet du corps du cavalier. Ce n'était

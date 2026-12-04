@@ -235,6 +235,7 @@ public class PeacockModel<T extends PeacockEntity> extends OWComboModel<T> imple
 
     @Override
     public void setupAnim(T peacock, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.prevLimbSwing = OWStepTracker.begin(peacock, limbSwing, ageInTicks);
         this.root().getAllParts().forEach(ModelPart::resetPose);
 
         float sedation = OWSedationAnimator.weight(peacock, SEDATION, ageInTicks);
@@ -255,7 +256,7 @@ public class PeacockModel<T extends PeacockEntity> extends OWComboModel<T> imple
             this.tail.visible = true;
         }
 
-        this.prevLimbSwing = limbSwing;
+        OWStepTracker.end(peacock, limbSwing);
 
         captureBodyState(peacock);
     }

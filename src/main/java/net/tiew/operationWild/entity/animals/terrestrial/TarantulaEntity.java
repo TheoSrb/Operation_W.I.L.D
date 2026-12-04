@@ -457,7 +457,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
         if (!this.onGround() || this.isInWater() || this.isPassenger()) return;
         if (this.getDeltaMovement().horizontalDistanceSqr() < 0.0001) return;
 
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 150L) return;
         lastStepSoundMs = now;
 

@@ -26,7 +26,7 @@ public class KangarooAngryAttackGoal extends OWAttackGoal {
     @Override
     public void start() {
         super.start();
-        if (kangaroo.getRemainingPersistentAngerTime() <= 0) kangaroo.startPersistentAngerTimer();
+        if (!kangaroo.isTame() && kangaroo.getRemainingPersistentAngerTime() <= 0) kangaroo.startPersistentAngerTimer();
         kangaroo.setMad(true);
         kangaroo.setRunning(true);
     }
@@ -39,14 +39,13 @@ public class KangarooAngryAttackGoal extends OWAttackGoal {
         kangaroo.setMad(false);
         kangaroo.setRunning(false);
 
-        if (kangaroo.isAngry() && previousTarget != null && previousTarget.isAlive()) {
+        if (!kangaroo.isTame() && kangaroo.isAngry() && previousTarget != null && previousTarget.isAlive()) {
             kangaroo.setTarget(previousTarget);
         }
     }
 
     private boolean isAngryAndFree() {
-        return !kangaroo.isTame()
-                && kangaroo.isAngry()
+        return (kangaroo.isTame() || kangaroo.isAngry())
                 && !kangaroo.isDrowningSomeone()
                 && !kangaroo.isSitting()
                 && !kangaroo.isNapping();

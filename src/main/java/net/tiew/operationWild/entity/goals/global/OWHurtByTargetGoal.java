@@ -48,6 +48,13 @@ public class OWHurtByTargetGoal extends HurtByTargetGoal {
             return false;
         }
 
+        if (this.owEntity.isTame()) {
+            int now = this.owEntity.tickCount;
+            boolean quiet = now - this.owEntity.getLastHurtByMobTimestamp() > 200
+                    && now - this.owEntity.getLastHurtMobTimestamp() > 200;
+            if (quiet) return false;
+        }
+
         return super.canContinueToUse();
     }
 }

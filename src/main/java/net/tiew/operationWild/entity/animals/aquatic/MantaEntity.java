@@ -245,6 +245,23 @@ public class MantaEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
 
         this.goalSelector.addGoal(0, new TryFindWaterGoal(this));
         this.goalSelector.addGoal(1, new MantaFleeGoal());
+        this.goalSelector.addGoal(2, new net.tiew.operationWild.entity.goals.global.OWAttackGoal(this, this.getSpeed() * 10f, 20, 4, false) {
+            @Override
+            public boolean canUse() {
+                return MantaEntity.this.isTame() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return MantaEntity.this.isTame() && super.canContinueToUse();
+            }
+        });
+        this.targetSelector.addGoal(1, new net.tiew.operationWild.entity.goals.global.OWHurtByTargetGoal(this) {
+            @Override
+            public boolean canUse() {
+                return MantaEntity.this.isTame() && super.canUse();
+            }
+        });
         this.goalSelector.addGoal(8, new OWRoamSwimGoal(this, 1.0D, 10, 14, 6));
     }
 
@@ -486,7 +503,7 @@ public class MantaEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
 
     @Override
     public int getMaxDepth() {
-        return this.isTame() ? 75 : 30;
+        return this.isTame() ? 40 : 15;
     }
 
     @Override
@@ -1023,12 +1040,6 @@ public class MantaEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
         MantaVortexEntity.Site site = MantaVortexEntity.column(level, this.getX(), this.getY(0.5), this.getZ());
         if (!site.valid()) return false;
 
-        float cost = OWAttacksConstants.Manta.VORTEX_ENERGY;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
-            canShowVitalEnergyLack = true;
-            return false;
-        }
-        setVitalEnergy(getVitalEnergy() + cost);
         setUltimateKillCount(0);
         resetCombo(0);
         actualAttackNumber = 0;
@@ -1535,5 +1546,18 @@ public class MantaEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
             }
             return null;
         }
+    }
+
+    public static final int SPAWN_CHUNK_ONE_IN = 10;
+    private static final int SPAWN_MIN_DEPTH = 4;
+    private static final long SPAWN_CHUNK_SALT = 518273649L;
+
+    public static boolean checkMantaSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.Animal> type, net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.entity.MobSpawnType spawnType, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource random) {
+        return isOpenWaterSpawn(level, pos, SPAWN_MIN_DEPTH, SPAWN_CHUNK_ONE_IN, SPAWN_CHUNK_SALT);
+    }
+
+    @Override
+    public boolean checkSpawnRules(net.minecraft.world.level.LevelAccessor level, net.minecraft.world.entity.MobSpawnType spawnType) {
+        return true;
     }
 }

@@ -502,7 +502,7 @@ public class PeacockEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         if (this.isInWater()) return;
         if (this.getDeltaMovement().horizontalDistanceSqr() < 0.0001) return;
 
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 150L) return;
         lastStepSoundMs = now;
 
@@ -512,10 +512,8 @@ public class PeacockEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         BlockPos pos = this.blockPosition();
         SoundType soundtype = blockState.getSoundType(this.level(), pos, this);
 
-        for (int i = 0; i < 3; i++) {
-            this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), soundtype.getStepSound(), this.getSoundSource(),
-                    soundtype.getVolume() * 0.12F, soundtype.getPitch() * pitchMod, false);
-        }
+        this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), soundtype.getStepSound(), this.getSoundSource(),
+                soundtype.getVolume() * 0.27F, soundtype.getPitch() * pitchMod, false);
     }
 
     public void onLeftFootDown() {
@@ -1389,12 +1387,6 @@ public class PeacockEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         if (isSweeping() || isGliding()) return false;
         if (getUltimateKillCount() < OWAttacksConstants.Peacock.SWEEP_KILLS_REQUIRED) return false;
 
-        float cost = OWAttacksConstants.Peacock.SWEEP_ENERGY;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
-            canShowVitalEnergyLack = true;
-            return false;
-        }
-        setVitalEnergy(0);
         breakLink(false);
         this.entityData.set(FEATHER_AIM_TICK, 0);
 

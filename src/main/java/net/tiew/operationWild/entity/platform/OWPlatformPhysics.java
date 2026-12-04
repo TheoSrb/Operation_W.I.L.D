@@ -46,6 +46,7 @@ public final class OWPlatformPhysics {
     public static boolean isExcluded(Entity entity, OWPlatform platform) {
         Entity carrier = platform.carrier();
         if (entity == carrier || entity.noPhysics || entity.isSpectator()) return true;
+        if (entity instanceof net.neoforged.neoforge.entity.PartEntity<?> part && part.getParent() == carrier) return true;
         if (entity.isPassenger()) return true;
         return entity.getRootVehicle() == carrier.getRootVehicle();
     }

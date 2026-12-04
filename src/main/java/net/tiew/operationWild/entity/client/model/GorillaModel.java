@@ -252,9 +252,10 @@ public class GorillaModel<T extends GorillaEntity> extends OWComboModel<T> {
 
     @Override
     public void setupAnim(T gorilla, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.prevLimbSwing = OWStepTracker.begin(gorilla, limbSwing, ageInTicks);
         this.currentEntity = gorilla;
         float prevSwing = this.prevLimbSwing;
-        this.prevLimbSwing = limbSwing;
+        OWStepTracker.end(gorilla, limbSwing);
         this.root().getAllParts().forEach(ModelPart::resetPose);
 
         float sedation = OWSedationAnimator.weight(gorilla, SEDATION, ageInTicks);

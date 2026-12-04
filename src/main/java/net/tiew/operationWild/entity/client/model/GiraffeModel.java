@@ -248,6 +248,7 @@ public class GiraffeModel<T extends GiraffeEntity> extends OWComboModel<T> imple
 
     @Override
     public void setupAnim(T giraffe, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.prevLimbSwing = OWStepTracker.begin(giraffe, limbSwing, ageInTicks);
         this.root().getAllParts().forEach(ModelPart::resetPose);
         this.mainFlag.visible = false;
 
@@ -265,7 +266,7 @@ public class GiraffeModel<T extends GiraffeEntity> extends OWComboModel<T> imple
             this.head.zScale *= headScale;
         }
 
-        this.prevLimbSwing = limbSwing;
+        OWStepTracker.end(giraffe, limbSwing);
 
         captureBodyState(giraffe);
     }

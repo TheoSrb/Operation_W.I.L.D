@@ -505,7 +505,7 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
 
         if (this.getDeltaMovement().horizontalDistanceSqr() < 0.0001) return;
 
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 200L) return;
         lastStepSoundMs = now;
 
@@ -515,18 +515,16 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
         BlockPos pos = this.blockPosition();
         SoundType soundtype = blockState.getSoundType(this.level(), pos, this);
 
-        for (int i = 0; i < 7; i++) {
-            this.level().playLocalSound(
-                    this.getX(),
-                    this.getY(),
-                    this.getZ(),
-                    soundtype.getStepSound(),
-                    this.getSoundSource(),
-                    soundtype.getVolume() * 0.15F,
-                    soundtype.getPitch() * pitchMod,
-                    false
-            );
-        }
+        this.level().playLocalSound(
+                this.getX(),
+                this.getY(),
+                this.getZ(),
+                soundtype.getStepSound(),
+                this.getSoundSource(),
+                soundtype.getVolume() * 0.64F,
+                soundtype.getPitch() * pitchMod,
+                false
+        );
     }
 
     public void onLeftFootDown() {
@@ -1457,14 +1455,6 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
             return true;
         }
         if (getNapKillCount() < OWAttacksConstants.Kodiak.NAP_KILLS_REQUIRED) return false;
-        float cost = OWAttacksConstants.Kodiak.NAP_ENERGY;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
-            canShowVitalEnergyLack = true;
-            setUltimateNapping(false);
-            setNap(false);
-            return false;
-        }
-        setVitalEnergy(0);
         setNapKillCount(0);
         setUltimateNapping(true);
         setNap(true);
@@ -1585,20 +1575,20 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
 
         @Override
         public boolean canUse() {
-            if (KodiakEntity.this.getRemainingPersistentAngerTime() <= 0) return false;
+            if (!KodiakEntity.this.isTame() && KodiakEntity.this.getRemainingPersistentAngerTime() <= 0) return false;
             return super.canUse();
         }
 
         @Override
         public boolean canContinueToUse() {
-            if (KodiakEntity.this.getRemainingPersistentAngerTime() <= 0) return false;
+            if (!KodiakEntity.this.isTame() && KodiakEntity.this.getRemainingPersistentAngerTime() <= 0) return false;
             return super.canContinueToUse();
         }
 
         @Override
         public void start() {
             super.start();
-            if (KodiakEntity.this.getRemainingPersistentAngerTime() <= 0) {
+            if (!KodiakEntity.this.isTame() && KodiakEntity.this.getRemainingPersistentAngerTime() <= 0) {
                 KodiakEntity.this.startPersistentAngerTimer();
             }
             KodiakEntity.this.setMad(true);

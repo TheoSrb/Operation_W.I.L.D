@@ -234,6 +234,7 @@ public class OrcaModel<T extends OrcaEntity> extends OWComboModel<T> implements 
 
     @Override
 	public void setupAnim(OrcaEntity orca, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+		this.prevLimbSwing = OWStepTracker.begin(orca, limbSwing, ageInTicks);
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		float sedation = OWSedationAnimator.weight(orca, SEDATION, ageInTicks);
 
@@ -264,7 +265,7 @@ public class OrcaModel<T extends OrcaEntity> extends OWComboModel<T> implements 
 			this.head.zScale *= headScale;
 		}
 
-		this.prevLimbSwing = limbSwing;
+		OWStepTracker.end(orca, limbSwing);
 
 		captureBodyState(orca, 7f, 1.0f, this.ALL2, this.ALL, this.body);
 	}

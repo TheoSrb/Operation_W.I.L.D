@@ -1070,7 +1070,7 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
 
         if (isSpinning()) {
             Player rider = (getFirstPassenger() instanceof Player p) ? p : null;
-            if (rider == null || (getOwnerUUID() != null && !getOwnerUUID().equals(rider.getUUID()))) {
+            if (rider == null || (getOwnerUUID() != null && !canPilotAttacks(rider))) {
                 stopWhirlwind();
                 return;
             }
@@ -1183,12 +1183,6 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
         if (this.level().isClientSide()) return false;
         if (isTelluricStomping()) return false;
         if (getUltimateKillCount() < OWAttacksConstants.Kangaroo.TELLURIC_STOMP_KILLS_REQUIRED) return false;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - OWAttacksConstants.Kangaroo.TELLURIC_STOMP_ENERGY) {
-            canShowVitalEnergyLack = true;
-            return false;
-        }
-
-        setVitalEnergy(getVitalEnergy() + OWAttacksConstants.Kangaroo.TELLURIC_STOMP_ENERGY);
         setUltimateKillCount(0);
 
         telluricLeapImpulseApplied = false;

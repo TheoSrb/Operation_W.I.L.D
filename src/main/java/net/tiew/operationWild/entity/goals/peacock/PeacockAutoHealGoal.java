@@ -118,7 +118,6 @@ public class PeacockAutoHealGoal extends Goal {
     private boolean shouldSweep(List<LivingEntity> allies) {
         if (peacock.level().getGameTime() < nextSweepTick) return false;
         if (peacock.getUltimateKillCount() < OWAttacksConstants.Peacock.SWEEP_KILLS_REQUIRED) return false;
-        if (peacock.getVitalEnergy() > peacock.getVitalEnergyCapacity() - OWAttacksConstants.Peacock.SWEEP_ENERGY) return false;
 
         boolean wounded = ratio(peacock) < SWEEP_WOUNDED_RATIO;
         for (LivingEntity ally : allies) {

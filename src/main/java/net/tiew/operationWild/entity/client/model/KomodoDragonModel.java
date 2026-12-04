@@ -206,6 +206,7 @@ public class KomodoDragonModel<T extends KomodoDragonEntity> extends OWComboMode
 
     @Override
     public void setupAnim(T komodo, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.prevLimbSwing = OWStepTracker.begin(komodo, limbSwing, ageInTicks);
         this.root().getAllParts().forEach(ModelPart::resetPose);
 
         float sedation = OWSedationAnimator.weight(komodo, SEDATION, ageInTicks);
@@ -223,7 +224,7 @@ public class KomodoDragonModel<T extends KomodoDragonEntity> extends OWComboMode
             this.head.zScale *= headScale;
         }
 
-        this.prevLimbSwing = limbSwing;
+        OWStepTracker.end(komodo, limbSwing);
 
         captureBodyState(komodo);
     }

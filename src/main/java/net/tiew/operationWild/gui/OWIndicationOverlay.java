@@ -179,7 +179,8 @@ public class OWIndicationOverlay {
             ty += lineH;
         }
 
-        drawSkipHint(g, font, boxCenterX, boxY + boxH + 4, screenW, screenH, alpha);
+        boolean hintAbove = !current.hasPos && !current.hasGlow && current.anchor != Anchor.CENTER && current.anchor != Anchor.BOTTOM;
+        drawSkipHint(g, font, boxCenterX, hintAbove ? boxY - font.lineHeight - 3 : boxY + boxH + 4, screenW, screenH, alpha);
 
         int[] elem;
         float glowStrength;
@@ -255,7 +256,7 @@ public class OWIndicationOverlay {
             above = true;
             switch (e.anchor) {
                 case HEALTH -> { anchorX = cx + 50; anchorY = sh - 39; }
-                case ENERGY -> { anchorX = cx + 100; anchorY = sh - 39; }
+                case ENERGY -> { anchorX = cx; anchorY = sh - 65; }
                 case ATTACKS -> { anchorX = cx + 130; anchorY = sh - 22; }
                 case CENTER -> { anchorX = cx; anchorY = (int) (sh * 0.40f) + 40; above = false; }
                 default -> { anchorX = cx; anchorY = sh - 64 - boxH; above = false; }
@@ -273,7 +274,7 @@ public class OWIndicationOverlay {
         int cx = sw / 2;
         switch (anchor) {
             case HEALTH -> { return new int[]{cx + 10, sh - 39, 81, 9}; }
-            case ENERGY -> { return new int[]{cx + 96, sh - 39, 8, 14}; }
+            case ENERGY -> { return new int[]{cx - 13, sh - 65, 26, 26}; }
             case ATTACKS -> { return new int[]{cx + 96, sh - 22, 20 + attackCardCount() * 25, 20}; }
             default -> { return null; }
         }

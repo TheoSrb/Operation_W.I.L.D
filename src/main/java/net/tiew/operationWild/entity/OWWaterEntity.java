@@ -277,12 +277,12 @@ public abstract class OWWaterEntity extends OWEntity implements net.tiew.operati
 
     public void applyWaterPressureDamage(int depth, Player player) {
         if (!this.isTame() || !this.isInWater()) return;
-        int waterPressure = (int) ClientEvents.getWaterPressure(depth);
+        int waterPressure = (int) net.tiew.operationWild.core.OWUtils.getWaterPressure(depth);
         float damageInterval = (Math.max((-1.25f * waterPressure + 65) / 30.0f, 0.1f));
         float normalizedPressure = waterPressure / 4.0f;
         float intensity = 0.05f * (float) Math.pow(normalizedPressure, 2f);
 
-        ClientEvents.shakeCamera(intensity, player);
+        if (this.level().isClientSide && player != null) ClientEvents.shakeCamera(intensity, player);
 
         if (this.level().isClientSide) return;
 
@@ -441,5 +441,21 @@ public abstract class OWWaterEntity extends OWEntity implements net.tiew.operati
                 }
             }
         }
+    }
+
+    @Override
+    public boolean checkSpawnObstruction(net.minecraft.world.level.LevelReader level) {
+        return level.isUnobstructed(this);
+    }
+
+    public static boolean isOpenWaterSpawn(net.minecraft.world.level.ServerLevelAccessor level, BlockPos pos, int minDepth, int chunkOneIn, long salt) {
+        net.minecraft.world.level.ChunkPos chunk = new net.minecraft.world.level.ChunkPos(pos);
+        if (chunkOneIn > 1 && net.minecraft.world.level.levelgen.WorldgenRandom.seedSlimeChunk(chunk.x, chunk.z, level.getLevel().getSeed(), salt).nextInt(chunkOneIn) != 0) {
+            return false;
+        }
+        for (int depth = 0; depth <= minDepth; depth++) {
+            if (!level.getFluidState(pos.above(depth)).is(FluidTags.WATER)) return false;
+        }
+        return true;
     }
 }

@@ -224,6 +224,7 @@ public class CondorModel<T extends CondorEntity> extends OWComboModel<T> impleme
 
     @Override
     public void setupAnim(T condor, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.prevLimbSwing = OWStepTracker.begin(condor, limbSwing, ageInTicks);
         this.root().getAllParts().forEach(ModelPart::resetPose);
 
         if (Math.abs(externalRiderPitch) > 0.01f) this.ALL2.xRot = externalRiderPitch * Mth.DEG_TO_RAD;
@@ -243,7 +244,7 @@ public class CondorModel<T extends CondorEntity> extends OWComboModel<T> impleme
             this.head.zScale *= headScale;
         }
 
-        this.prevLimbSwing = limbSwing;
+        OWStepTracker.end(condor, limbSwing);
 
         captureBodyState(condor);
     }

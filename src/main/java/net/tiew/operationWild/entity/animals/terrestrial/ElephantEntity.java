@@ -225,6 +225,8 @@ public class ElephantEntity extends OWEntity implements IOWEntity, IOWTamable, I
 
     private static final double COMBO_SWEEP_KNOCKBACK = 1.15;
     private static final double COMBO_SWEEP_LIFT = 0.32;
+    private static final double COMBO_SWEEP_KNOCKBACK_SOFT = 0.15;
+    private static final double COMBO_SWEEP_LIFT_SOFT = 0.05;
     private static final double COMBO_SLAM_LAUNCH = 0.85;
 
     private static final float RIDDEN_ACCEL_RESPONSE = 0.30f;
@@ -1380,7 +1382,9 @@ public class ElephantEntity extends OWEntity implements IOWEntity, IOWTamable, I
         }
 
         Vec3 sweep = getBashDirection(comboAttack == 1 ? -1 : 1);
-        OWUtils.pushResisted(this, entity, sweep.x * COMBO_SWEEP_KNOCKBACK, COMBO_SWEEP_LIFT, sweep.z * COMBO_SWEEP_KNOCKBACK);
+        double push = this.softComboKnockback ? COMBO_SWEEP_KNOCKBACK_SOFT : COMBO_SWEEP_KNOCKBACK;
+        double lift = this.softComboKnockback ? COMBO_SWEEP_LIFT_SOFT : COMBO_SWEEP_LIFT;
+        OWUtils.pushResisted(this, entity, sweep.x * push, lift, sweep.z * push);
         entity.hurtMarked = true;
     }
 
@@ -2526,12 +2530,6 @@ public class ElephantEntity extends OWEntity implements IOWEntity, IOWTamable, I
         if (isEarthquaking()) return false;
         if (getUltimateKillCount() < OWAttacksConstants.Elephant.EARTHQUAKE_KILLS_REQUIRED) return false;
 
-        float cost = OWAttacksConstants.Elephant.EARTHQUAKE_ENERGY;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
-            canShowVitalEnergyLack = true;
-            return false;
-        }
-        setVitalEnergy(0);
 
         setUltimateKillCount(0);
         beginEarthquake(false);

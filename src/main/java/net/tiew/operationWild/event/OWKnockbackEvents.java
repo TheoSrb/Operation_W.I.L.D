@@ -20,10 +20,11 @@ public class OWKnockbackEvents {
         if (!(target.getLastHurtByMob() instanceof OWEntity attacker)) return;
         if (target.getLastHurtByMobTimestamp() != target.tickCount) return;
 
+        double soft = attacker.softComboKnockback ? OWEntity.SOFT_COMBO_VANILLA_KNOCKBACK : 1.0;
         double resistance = Mth.clamp(target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
-        if (resistance <= 0.0 || resistance >= 1.0) return;
-
-        double boost = OWUtils.knockbackFactor(attacker, target) / (1.0 - resistance);
-        event.setStrength((float) (event.getStrength() * boost));
+        if (resistance >= 1.0) return;
+        double boost = resistance <= 0.0 ? 1.0 : OWUtils.knockbackFactor(attacker, target) / (1.0 - resistance);
+        if (boost * soft == 1.0) return;
+        event.setStrength((float) (event.getStrength() * boost * soft));
     }
 }

@@ -420,7 +420,7 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
         if (this.isInWater()) return;
         if (this.getDeltaMovement().horizontalDistanceSqr() < 0.0001) return;
 
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 150L) return;
         lastStepSoundMs = now;
 
@@ -429,10 +429,8 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
 
         BlockPos pos = this.blockPosition();
         SoundType soundtype = blockState.getSoundType(this.level(), pos, this);
-        for (int i = 0; i < 4; i++) {
-            this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), soundtype.getStepSound(), this.getSoundSource(),
-                    soundtype.getVolume() * 0.15F, soundtype.getPitch() * pitchMod, false);
-        }
+        this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), soundtype.getStepSound(), this.getSoundSource(),
+                soundtype.getVolume() * 0.42F, soundtype.getPitch() * pitchMod, false);
     }
 
     public void onLeftFootDown() {
@@ -1002,5 +1000,18 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
                 KomodoDragonEntity.this.playerContinueCombo = true;
             }
         }
+    }
+
+    public static boolean checkKomodoSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.Animal> type, net.minecraft.world.level.LevelAccessor level, net.minecraft.world.entity.MobSpawnType spawnType, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource random) {
+        net.minecraft.core.BlockPos below = pos.below();
+        net.minecraft.world.level.block.state.BlockState ground = level.getBlockState(below);
+        boolean valid = ground.is(net.minecraft.tags.BlockTags.ANIMALS_SPAWNABLE_ON) || ground.is(net.minecraft.tags.BlockTags.SAND)
+                || ground.is(net.minecraft.world.level.block.Blocks.COARSE_DIRT);
+        return valid && level.getFluidState(pos).isEmpty() && isBrightEnoughToSpawn(level, pos);
+    }
+
+    @Override
+    public boolean checkSpawnRules(net.minecraft.world.level.LevelAccessor level, net.minecraft.world.entity.MobSpawnType spawnType) {
+        return true;
     }
 }

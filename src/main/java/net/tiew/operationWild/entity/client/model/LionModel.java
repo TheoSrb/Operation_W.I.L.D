@@ -221,6 +221,7 @@ public class LionModel<T extends LionEntity> extends OWComboModel<T> implements 
 
     @Override
     public void setupAnim(T lion, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.prevLimbSwing = OWStepTracker.begin(lion, limbSwing, ageInTicks);
         this.root().getAllParts().forEach(ModelPart::resetPose);
         this.mane.visible = lion.isMale();
 
@@ -239,7 +240,7 @@ public class LionModel<T extends LionEntity> extends OWComboModel<T> implements 
             this.head.zScale *= headScale;
         }
 
-        this.prevLimbSwing = limbSwing;
+        OWStepTracker.end(lion, limbSwing);
 
         captureBodyState(lion);
     }

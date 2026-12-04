@@ -170,12 +170,12 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
         this.goalSelector.addGoal(1, new FollowBoatGoal(this) {
             @Override
             public boolean canUse() {
-                return OrcaEntity.this.isTame() && super.canUse();
+                return OrcaEntity.this.isTame() && !OrcaEntity.this.isInCombat() && super.canUse();
             }
 
             @Override
             public boolean canContinueToUse() {
-                return OrcaEntity.this.isTame() && super.canContinueToUse();
+                return OrcaEntity.this.isTame() && !OrcaEntity.this.isInCombat() && super.canContinueToUse();
             }
         });
         this.goalSelector.addGoal(2, new net.tiew.operationWild.entity.goals.orca.OWOrcaBoatStrikeGoal(this));
@@ -1048,7 +1048,7 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
         if (this.isInWater()) return;
         if (this.isFlopping()) return;
         if (this.getDeltaMovement().horizontalDistanceSqr() < 0.0001) return;
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 150L) return;
         lastStepSoundMs = now;
 

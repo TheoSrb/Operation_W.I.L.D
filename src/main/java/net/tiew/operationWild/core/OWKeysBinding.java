@@ -66,4 +66,7 @@ public class OWKeysBinding {
      */
     public static final String OW_SKIP_TUTORIAL_KEY = "key.ow.skip_tutorial";
     public static final KeyMapping OW_SKIP_TUTORIAL = new KeyMapping(OW_SKIP_TUTORIAL_KEY, KeyConflictContext.UNIVERSAL, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, OW_CATEGORY);
+
+    public static final String OW_SHOULDER_CAMERA_KEY = "key.ow.shoulder_camera";
+    public static final KeyMapping OW_SHOULDER_CAMERA = new KeyMapping(OW_SHOULDER_CAMERA_KEY, KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, OW_CATEGORY);
 }

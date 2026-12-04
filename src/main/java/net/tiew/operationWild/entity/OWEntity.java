@@ -185,9 +185,48 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     public int questsReUpdatingTimer = 10;
     private int sittingCooldown = 0;
     private int sitTransitionStartTick = -1;
-    private float customWidth = 1.0F;
-    private float customHeight = 1.0F;
+    public static final float BABY_HITBOX_MIN_FACTOR = 1f / 2.25f;
+    public static final float BABY_HITBOX_MIN_SIZE = 0.3f;
+    private float appliedHitboxFactor = 1f;
     public boolean canShowVitalEnergyLack = false;
+    public static final int SERVER_COOLDOWN_SLACK_TICKS = 10;
+    public static final int SERVER_CHARGE_SLACK_TICKS = 3;
+    private final Map<Integer, Long> serverChargeStartTick = new HashMap<>();
+    private final Map<Integer, Long> serverAttackReadyTick = new HashMap<>();
+
+    public void markServerChargeStart(int attackId) {
+        serverChargeStartTick.put(attackId, this.level().getGameTime());
+    }
+
+    public float consumeServerChargeFactor(int attackId, long minChargeMs, long maxChargeMs) {
+        Long start = serverChargeStartTick.remove(attackId);
+        if (start == null) return -1f;
+        long heldMs = (this.level().getGameTime() - start + SERVER_CHARGE_SLACK_TICKS) * 50L;
+        if (heldMs < minChargeMs) return -1f;
+        if (maxChargeMs <= minChargeMs) return 1f;
+        return (float) Math.min(1.0, (double) (heldMs - minChargeMs) / (maxChargeMs - minChargeMs));
+    }
+
+    public void clearServerChargeStart(int attackId) {
+        serverChargeStartTick.remove(attackId);
+    }
+
+    public boolean isServerAttackOnCooldown(int attackId) {
+        Long ready = serverAttackReadyTick.get(attackId);
+        return ready != null && this.level().getGameTime() + SERVER_COOLDOWN_SLACK_TICKS < ready;
+    }
+
+    public void startServerAttackCooldown(int attackId, int cooldownTicks) {
+        serverAttackReadyTick.put(attackId, this.level().getGameTime() + cooldownTicks);
+    }
+
+    public boolean lacksVitalEnergyFor(float energyRequired) {
+        return getVitalEnergy() > getVitalEnergyCapacity() - energyRequired;
+    }
+
+    public float getCurrentRiddenSpeed() {
+        return currentSpeed;
+    }
 
     private final OWSlideController slide = new OWSlideController(this);
     private final OWGlideController glide = new OWGlideController(this);
@@ -381,6 +420,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     private static final EntityDataAccessor<Boolean> AUTO_HEAL = SynchedEntityData.defineId(OWEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> SECONDARY_ATTACK = SynchedEntityData.defineId(OWEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SECONDARY_COOLDOWN = SynchedEntityData.defineId(OWEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> SECONDARY_COOLDOWN_TOTAL = SynchedEntityData.defineId(OWEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> QUESTS_ARE_UPDATED = SynchedEntityData.defineId(OWEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> TAMING_PERCENTAGE = SynchedEntityData.defineId(OWEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> MATURATION_PERCENTAGE = SynchedEntityData.defineId(OWEntity.class, EntityDataSerializers.FLOAT);
@@ -758,7 +798,8 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         this.goalSelector.addGoal(0, new OWBreakoutGoal(this));
         this.goalSelector.addGoal(0, new OWSedatedFleeGoal(this));
         this.goalSelector.addGoal(0, new OWSedationRetreatGoal(this));
-        this.goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
+        this.goalSelector.addGoal(1, new net.tiew.operationWild.entity.goals.global.OWSitWhenOrderedToGoal(this));
+        this.goalSelector.addGoal(1, new net.tiew.operationWild.entity.goals.global.OWReturnToSitSpotGoal(this));
         this.goalSelector.addGoal(2, new OWFollowOwnerGoal(this, this.getSpeed() * followOwnerSpeedFactor(), 15, 3));
         this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.25));
         this.goalSelector.addGoal(6, new OWLookAtPlayerGoal(this, Player.class, 6.0F));
@@ -1073,16 +1114,31 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         return getSecondaryCooldown() > 0;
     }
 
+    public int secondaryCooldownTicksFor(int attackId) {
+        return getSecondaryCooldownDuration();
+    }
+
+    public int getSecondaryCooldownTotal() {
+        int total = this.entityData.get(SECONDARY_COOLDOWN_TOTAL);
+        return total > 0 ? total : getSecondaryCooldownDuration();
+    }
+
     public void startSecondaryCooldown() {
+        startSecondaryCooldown(getSecondaryCooldownDuration());
+    }
+
+    public void startSecondaryCooldown(int duration) {
         if (this.level().isClientSide()) return;
-        int duration = getSecondaryCooldownDuration();
         if (duration <= 0) return;
+        this.entityData.set(SECONDARY_COOLDOWN_TOTAL, duration);
         this.entityData.set(SECONDARY_COOLDOWN, duration);
     }
 
     protected void setSecondaryCooldown(int ticks) {
         if (this.level().isClientSide()) return;
-        this.entityData.set(SECONDARY_COOLDOWN, Math.max(0, ticks));
+        int clamped = Math.max(0, ticks);
+        if (clamped > this.entityData.get(SECONDARY_COOLDOWN_TOTAL)) this.entityData.set(SECONDARY_COOLDOWN_TOTAL, clamped);
+        this.entityData.set(SECONDARY_COOLDOWN, clamped);
     }
 
     private void tickSecondaryCooldown() {
@@ -1244,7 +1300,11 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         }
     }
 
+    @Nullable
+    public BlockPos sitReturnPos;
+
     public void setSitting(boolean sitting) {
+        this.sitReturnPos = null;
         this.entityData.set(SITTING, sitting);
         this.setOrderedToSit(sitting);
         if (sitting) {
@@ -2043,12 +2103,35 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         if (voice != null) this.playSound(voice, 1.3f, pitch);
     }
 
-    public boolean ownerIsRiding() {
-        if (this.getOwner() != null) {
-            LivingEntity rider = this.getControllingPassenger();
-            if (rider != null) return true;
+    public static final int COMBAT_MEMORY_TICKS = 120;
+    public static final double COMBAT_RANGE = 20.0;
+    public static final double COMBAT_LEASH = 32.0;
+    private int combatTargetSince;
+    @Nullable
+    private LivingEntity combatTargetRef;
+
+    public boolean isInCombat() {
+        LivingEntity target = this.getTarget();
+        if (target == null || !target.isAlive() || this.distanceToSqr(target) > COMBAT_RANGE * COMBAT_RANGE) return false;
+        if (target != combatTargetRef) {
+            combatTargetRef = target;
+            combatTargetSince = this.tickCount;
         }
+        int now = this.tickCount;
+        return now - combatTargetSince <= COMBAT_MEMORY_TICKS
+                || now - this.getLastHurtByMobTimestamp() <= COMBAT_MEMORY_TICKS
+                || now - this.getLastHurtMobTimestamp() <= COMBAT_MEMORY_TICKS;
+    }
+
+    public boolean combatHoldsOwnerFollow(LivingEntity owner) {
+        if (!this.isInCombat()) return false;
+        if (this.distanceToSqr(owner) <= COMBAT_LEASH * COMBAT_LEASH) return true;
+        this.setTarget(null);
         return false;
+    }
+
+    public boolean isPilotRiding() {
+        return this.getControllingPassenger() != null;
     }
 
     public boolean canStartNap() {
@@ -3382,12 +3465,12 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             fightingTime = 200;
         }
         if (isQuestInProgress(DailyQuestRegistry.quest1) && !this.level().isClientSide()) {
-            if (!ownerIsRiding()) {
+            if (!isPilotRiding()) {
                 this.executeQuestProgression((byte) 0);
             }
         }
         if (isQuestInProgress(DailyQuestRegistry.quest10) && entity instanceof LivingEntity living && living.getMaxHealth() > this.getMaxHealth() && !this.level().isClientSide()) {
-            if (!ownerIsRiding()) {
+            if (!isPilotRiding()) {
                 this.executeQuestProgression((byte) 9);
             }
         }
@@ -3641,19 +3724,27 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         }
 
         if (!hasCamouflage && !isBaby()) {
-            if (!ownerIsRiding()) {
+            if (!isPilotRiding()) {
                 setFighting(target != null);
             }
         }
 
-        if (this.isTame() && this.getCurrentMode() == Mode.Passive) {
+        boolean retaliation = target != null && this.isTame() && !this.isPassenger() && target == this.getLastHurtByMob();
+
+        if (this.isTame() && this.getCurrentMode() == Mode.Passive && !retaliation) {
             super.setTarget(null);
             return;
         }
 
-        if (ownerIsRiding() || this.isSitting()) {
+        if (isPilotRiding() || (this.isSitting() && !retaliation)) {
             super.setTarget(null);
             return;
+        }
+
+        if (retaliation && this.isSitting() && !this.level().isClientSide()) {
+            BlockPos spot = this.blockPosition();
+            this.setSitting(false);
+            this.sitReturnPos = spot;
         }
 
         if (target == null) {
@@ -4118,11 +4209,8 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         }
 
         if (!this.level().isClientSide()) {
-            if (this.level() instanceof ServerLevel serverLevel) {
-                for (ServerPlayer player : serverLevel.players()) {
-                    OWNetworkHandler.sendToClient(new OWPacketSendToClient(this.getId(), this.actualMaturation, this.maxMaturation, this.delayBeforeBabyTask, this.choosenQuestStr, this.babyQuestIsInProgress, this.babyQuestProgressTimer, this.choosenFood, this.canShowVitalEnergyLack), player);
-                }
-            }
+            syncGrowthState(false);
+            syncEnergyLack();
         }
 
         if (this.isInResurrection() && tickCount % 10 == 0)
@@ -4146,11 +4234,10 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             this.setTamingPercentage(100, 100);
         }
 
-        if (isBaby()) {
-            float percent = this.getMaturationPercentage();
-            float width = (float) (getMaxWidth() + (getMaxWidth() - getMaxWidth()) * (percent / 100.0F));
-            float height = (float) (getMaxHeight() + (getMaxHeight() - getMaxHeight()) * (percent / 100.0F));
-            setHitboxSize(width, height);
+        float hitboxFactor = this.isBaby() ? babyHitboxFactor() : 1f;
+        if (Math.abs(hitboxFactor - appliedHitboxFactor) > 0.01f) {
+            appliedHitboxFactor = hitboxFactor;
+            this.refreshDimensions();
         }
 
         if (!this.level().isClientSide() && this.isBaby()) {
@@ -4161,7 +4248,6 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
                 this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(maxHealth * healthMultiplier);
             } else if (actualMaturation >= maxMaturation) {
                 this.setBaby(false);
-                setHitboxSize(getMaxWidth() * getScale(), getMaxHeight() * getScale());
                 this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(maxHealth);
                 this.setHealth(maxHealth);
                 actualMaturation = 0;
@@ -4251,20 +4337,24 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
                 }
             }
 
+            if (!(this.getControllingPassenger() instanceof ServerPlayer)) lastQuestSync = null;
             if (this.getControllingPassenger() instanceof ServerPlayer questRider) {
-                OWNetworkHandler.sendToClient(new OWQuestProgressToClient(this.getId(),
+                OWQuestProgressToClient questSync = new OWQuestProgressToClient(this.getId(),
                         this.activeQuest0, this.activeQuest1, this.activeQuest2,
                         this.questReward0, this.questReward1, this.questReward2,
                         this.dailyRerollAvailable,
                         this.quest0Progression, this.quest1Progression, this.quest2Progression,
                         this.quest3Progression, this.quest4Progression, this.quest5Progression, this.quest6Progression, this.quest7Progression,
                         this.quest8Progression, this.quest9Progression, this.quest10Progression, this.quest0isLocked, this.quest1isLocked, this.quest2isLocked, this.quest3isLocked,
-                        this.quest4isLocked, this.quest5isLocked, this.quest6isLocked, this.quest7isLocked, this.quest8isLocked, this.quest9isLocked, this.quest10isLocked), questRider);
+                        this.quest4isLocked, this.quest5isLocked, this.quest6isLocked, this.quest7isLocked, this.quest8isLocked, this.quest9isLocked, this.quest10isLocked);
+                if (!questSync.equals(lastQuestSync) || questRider.getId() != lastQuestRiderId) {
+                    lastQuestSync = questSync;
+                    lastQuestRiderId = questRider.getId();
+                    OWNetworkHandler.sendToClient(questSync, questRider);
+                }
             }
 
-            for (ServerPlayer player : serverLevel.players()) {
-                OWNetworkHandler.sendToClient(new OWEntityUtilsToClient(this.getId(), this.resurrectionTimer, this.attackTimer), player);
-            }
+            syncCombatTimers();
         }
 
         if (this.hasEffect(OWEffects.FEAR_EFFECT.getDelegate())) {
@@ -4272,20 +4362,15 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             this.setRunning(true);
         }
 
-        if (this.isTame() && this.getCurrentMode() == Mode.Aggressive) {
+        if (this.isTame() && this.getCurrentMode() == Mode.Aggressive && !this.level().isClientSide() && this.tickCount % 10 == 0) {
             LivingEntity owner = this.getOwner();
-            List<LivingEntity> livingEntities = this.level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(20));
-
-            for (LivingEntity targetWhoFocusOwner : livingEntities) {
-                if (targetWhoFocusOwner instanceof Mob mob) {
-                    if (mob.getTarget() == owner) {
-                        if (mob.isAlive()) {
-                            this.setTarget(mob);
-                        }
-                    }
+            if (owner != null && this.getTarget() == null) {
+                for (Mob mob : this.level().getEntitiesOfClass(Mob.class, getBoundingBox().inflate(20),
+                        m -> m != this && m.isAlive() && m.getTarget() == owner)) {
+                    this.setTarget(mob);
+                    if (this.getTarget() != null) break;
                 }
             }
-
         }
 
 
@@ -4313,7 +4398,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             }
         }
 
-        if (this.isTame() && ownerIsRiding()) {
+        if (this.isTame() && isPilotRiding()) {
             if (this.isInFight()) {
                 if (fightingTime > 0) {
                     fightingTime--;
@@ -4396,7 +4481,11 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             if (attackTimer == timeToHit) {
                 boolean blockStrike = this.breakout.landStrike(sound);
                 float d0 = (float) ((this.getCombatDamage() / MAX_ATTACKS_IN_COMBO) * (isTame() ? 1.0 : SAVAGE_ENTITY_DAMAGE_MULTIPLIER));
-                runStrike(blockStrike, () -> attackEntitiesInFront(d0, sound, width * (isRided ? 1 : 1.5f), height * (isRided ? 1 : 1.5f), reach * (isRided ? 1 : 1.5f), backMultiplier));
+                boolean soft = this.isTame() && this.getComboAttack() < MAX_ATTACKS_IN_COMBO;
+                float knockback = soft ? Math.min(backMultiplier, SOFT_COMBO_KNOCKBACK_CAP) : backMultiplier;
+                this.softComboKnockback = soft;
+                runStrike(blockStrike, () -> attackEntitiesInFront(d0, sound, width * (isRided ? 1 : 1.5f), height * (isRided ? 1 : 1.5f), reach * (isRided ? 1 : 1.5f), knockback));
+                this.softComboKnockback = false;
                 if (!blockStrike) this.breakout.comboImpact();
 
                 if (spawnBlurr && !blockStrike) {
@@ -4411,6 +4500,32 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             }
         }
     }
+
+    public float stepPrevLimbSwing = Float.NaN;
+    public long stepFrame = -1;
+    public boolean stepLive;
+    public long stepClockMs;
+
+    public static final int COMBO_CLICK_BUFFER_TICKS = 4;
+    public boolean showTiredMessage = true;
+    private int bufferedComboClickTick = -1000;
+
+    public void bufferComboClick() {
+        this.bufferedComboClickTick = this.tickCount;
+    }
+
+    private void consumeBufferedComboClick() {
+        if (this.tickCount - this.bufferedComboClickTick > COMBO_CLICK_BUFFER_TICKS) return;
+        this.bufferedComboClickTick = -1000;
+        if (this.playerContinueCombo || actualAttackNumber >= MAX_ATTACKS_IN_COMBO - 1 || !(this.getControllingPassenger() instanceof Player)) return;
+        if (this.getVitalEnergy() > this.getVitalEnergyCapacity() - 5) return;
+        this.playerContinueCombo = true;
+        this.setVitalEnergy(this.getVitalEnergy() + 5);
+    }
+
+    public static final float SOFT_COMBO_KNOCKBACK_CAP = 0.45f;
+    public static final float SOFT_COMBO_VANILLA_KNOCKBACK = 0.25f;
+    public boolean softComboKnockback;
 
     public void applyComboModification(int timeToHit) {
         if (this instanceof KodiakEntity kodiak) {
@@ -4513,6 +4628,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         }
         if (isPauseCombo()) {
             continueComboMaxTimer++;
+            if (!this.level().isClientSide()) consumeBufferedComboClick();
 
             if (this.playerContinueCombo && actualAttackNumber < (MAX_ATTACKS_IN_COMBO - 1)) {
                 continueComboMaxTimer = 0;
@@ -4829,9 +4945,60 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         }
     }
 
+    private static final int GROWTH_SYNC_INTERVAL = 10;
+    private static final int ENERGY_LACK_RESEND_TICKS = 10;
+    @Nullable private OWPacketSendToClient lastGrowthSync;
+    private int lastGrowthSyncTick;
+    @Nullable private OWQuestProgressToClient lastQuestSync;
+    private int lastQuestRiderId = -1;
+    private int lastSyncedResurrectionTimer = Integer.MIN_VALUE;
+    private int lastSyncedAttackTimer = Integer.MIN_VALUE;
+    private int lastEnergyLackSentTick = -1000;
+
+    private OWPacketSendToClient growthPacket() {
+        return new OWPacketSendToClient(this.getId(), this.actualMaturation, this.maxMaturation, this.delayBeforeBabyTask, this.choosenQuestStr, this.babyQuestIsInProgress, this.babyQuestProgressTimer, this.choosenFood);
+    }
+
+    private void syncGrowthState(boolean force) {
+        OWPacketSendToClient packet = growthPacket();
+        if (!force && packet.equals(lastGrowthSync)) return;
+        boolean discreteChange = lastGrowthSync == null
+                || !java.util.Objects.equals(packet.choosenQuestStr(), lastGrowthSync.choosenQuestStr())
+                || packet.babyQuestIsInProgress() != lastGrowthSync.babyQuestIsInProgress()
+                || packet.chooseFood() != lastGrowthSync.chooseFood()
+                || packet.maxMaturation() != lastGrowthSync.maxMaturation();
+        if (!force && !discreteChange && this.tickCount - lastGrowthSyncTick < GROWTH_SYNC_INTERVAL) return;
+        lastGrowthSync = packet;
+        lastGrowthSyncTick = this.tickCount;
+        PacketDistributor.sendToPlayersTrackingEntity(this, packet);
+    }
+
+    private void syncEnergyLack() {
+        if (!this.canShowVitalEnergyLack) return;
+        this.canShowVitalEnergyLack = false;
+        if (this.tickCount - lastEnergyLackSentTick < ENERGY_LACK_RESEND_TICKS) return;
+        if (this.getControllingPassenger() instanceof ServerPlayer rider) {
+            lastEnergyLackSentTick = this.tickCount;
+            OWNetworkHandler.sendToClient(new net.tiew.operationWild.networking.packets.to_client.OWEnergyLackToClient(this.getId()), rider);
+        }
+    }
+
+    private void syncCombatTimers() {
+        if (this.resurrectionTimer != lastSyncedResurrectionTimer) {
+            lastSyncedResurrectionTimer = this.resurrectionTimer;
+            lastSyncedAttackTimer = this.attackTimer;
+            PacketDistributor.sendToPlayersTrackingEntity(this, new OWEntityUtilsToClient(this.getId(), this.resurrectionTimer, this.attackTimer));
+        } else if (this.attackTimer != lastSyncedAttackTimer && this.getControllingPassenger() instanceof ServerPlayer rider) {
+            lastSyncedAttackTimer = this.attackTimer;
+            OWNetworkHandler.sendToClient(new OWEntityUtilsToClient(this.getId(), this.resurrectionTimer, this.attackTimer), rider);
+        }
+    }
+
     @Override
     public void startSeenByPlayer(ServerPlayer player) {
         super.startSeenByPlayer(player);
+        OWNetworkHandler.sendToClient(growthPacket(), player);
+        OWNetworkHandler.sendToClient(new OWEntityUtilsToClient(this.getId(), this.resurrectionTimer, this.attackTimer), player);
         OWNetworkHandler.sendToClient(new OWFoodPacketClient(this.getId(), this.foodGiven, this.foodWanted), player);
         if (this.currentTeam != null) {
             OWNetworkHandler.sendToClient(SyncOWTeamPacket.of(this.getId(), this.currentTeam), player);
@@ -5041,15 +5208,17 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         }
     }
 
-    public void setHitboxSize(float width, float height) {
-        this.customWidth = width;
-        this.customHeight = height;
-        this.refreshDimensions();
+    public float babyHitboxFactor() {
+        float progress = Mth.clamp(this.getMaturationPercentage() / 100f, 0f, 1f);
+        return BABY_HITBOX_MIN_FACTOR + (1f - BABY_HITBOX_MIN_FACTOR) * progress;
     }
 
     @Override
     protected EntityDimensions getDefaultDimensions(Pose pose) {
-        return isBaby() ? EntityDimensions.scalable(customWidth, customHeight) : EntityDimensions.scalable(this.getBbWidth(), this.getBbHeight());
+        EntityDimensions base = this.getType().getDimensions();
+        if (!this.isBaby()) return base;
+        float factor = babyHitboxFactor();
+        return EntityDimensions.scalable(Math.max(BABY_HITBOX_MIN_SIZE, base.width() * factor), Math.max(BABY_HITBOX_MIN_SIZE, base.height() * factor));
     }
 
     @Override
@@ -5979,7 +6148,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
                         OWUtils.addVelocityResisted(this, livingEntity, knockback.x, knockback.y * 0.3, knockback.z);
                     }
 
-                    if (this.isTame() && ownerIsRiding()) {
+                    if (this.isTame() && isPilotRiding()) {
                         this.setFighting(true);
                     }
                 }
@@ -6149,6 +6318,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         builder.define(AUTO_HEAL, true);
         builder.define(SECONDARY_ATTACK, 0);
         builder.define(SECONDARY_COOLDOWN, 0);
+        builder.define(SECONDARY_COOLDOWN_TOTAL, 0);
         builder.define(ULTIMATE, false);
         builder.define(QUESTS_ARE_UPDATED, false);
         builder.define(TAMING_PERCENTAGE, 0);
@@ -6176,6 +6346,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
 
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        if (this.sitReturnPos != null) tag.putLong("OWSitReturn", this.sitReturnPos.asLong());
 
         if (!this.getActiveEffects().isEmpty()) {
             ListTag effectsTag = new ListTag();
@@ -6213,6 +6384,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         tag.putBoolean("autoHeal", this.isAutoHeal());
         tag.putInt("secondaryAttack", this.entityData.get(SECONDARY_ATTACK));
         tag.putInt("secondaryCooldown", this.entityData.get(SECONDARY_COOLDOWN));
+        tag.putInt("secondaryCooldownTotal", this.entityData.get(SECONDARY_COOLDOWN_TOTAL));
         tag.putBoolean("isFemale", this.isFemale());
         tag.putBoolean("isPreparingNapping", this.isPreparingNapping());
         tag.putBoolean("isFed", this.isFed());
@@ -6356,8 +6528,10 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         this.entityData.set(FOLLOW_OWNER, !tag.contains("followOwner") || tag.getBoolean("followOwner"));
         this.entityData.set(AUTO_HEAL, !tag.contains("autoHeal") || tag.getBoolean("autoHeal"));
         this.entityData.set(SECONDARY_ATTACK, tag.getInt("secondaryAttack"));
+        int savedCooldownTotal = tag.getInt("secondaryCooldownTotal");
+        this.entityData.set(SECONDARY_COOLDOWN_TOTAL, Math.max(0, savedCooldownTotal));
         this.entityData.set(SECONDARY_COOLDOWN,
-                Math.min(tag.getInt("secondaryCooldown"), getSecondaryCooldownDuration()));
+                Math.min(tag.getInt("secondaryCooldown"), Math.max(savedCooldownTotal, getSecondaryCooldownDuration())));
         this.entityData.set(IS_FEMALE, tag.getBoolean("isFemale"));
         this.entityData.set(SADDLED, tag.getBoolean("isSaddled"));
         this.entityData.set(IS_FED, tag.getBoolean("isFed"));
@@ -6448,6 +6622,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
 
         this.setCachedOwnerName(tag.getString("cachedOwnerName"));
         this.aggressiveTaming.load(tag);
+        this.sitReturnPos = tag.contains("OWSitReturn") ? BlockPos.of(tag.getLong("OWSitReturn")) : null;
 
     }
 

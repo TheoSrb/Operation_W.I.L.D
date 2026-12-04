@@ -32,6 +32,12 @@ public class OWUtilsOverlay {
     private static Component title = Component.empty();
     private static Component subtitle = Component.empty();
     private static int accent = OWDailyQuestToast.GOLD;
+    private static boolean inEpisode;
+    private static boolean collapsed;
+
+    public static boolean isCollapsed() {
+        return inEpisode && collapsed && !visible;
+    }
 
     public static void render(GuiGraphics g, int screenWidth, int screenHeight, boolean active) {
         long now = Util.getMillis();
@@ -43,15 +49,25 @@ public class OWUtilsOverlay {
                 ? owEntity : null;
 
         if (active && entity != null) {
-            if (!visible || exitAt > 0 || entity.getId() != shownId) {
-                if (!visible || entity.getId() != shownId) enterAt = now;
+            if (!inEpisode || entity.getId() != shownId) {
+                inEpisode = true;
+                collapsed = false;
                 visible = true;
+                enterAt = now;
                 exitAt = 0;
                 shownId = entity.getId();
             }
-            capture(entity);
-        } else if (visible && exitAt == 0) {
-            exitAt = now;
+            if (!collapsed) {
+                capture(entity);
+                if (now - enterAt >= OWNoticeBadges.NOTICE_MS && exitAt == 0) {
+                    exitAt = now;
+                    collapsed = true;
+                }
+            }
+        } else {
+            inEpisode = false;
+            collapsed = false;
+            if (visible && exitAt == 0) exitAt = now;
         }
         if (!visible) return;
         if (exitAt > 0 && now - exitAt >= EXIT_MS) {

@@ -91,7 +91,6 @@ public class RedPandaCombatHealGoal extends Goal {
         if (panda.isAuraActive() || panda.getFeastCastTimer() > 0) return false;
         if (panda.level().getGameTime() < nextFeastTick) return false;
         if (panda.getFeastCharge() < OWAttacksConstants.RedPanda.FEAST_SNACKS_REQUIRED) return false;
-        if (panda.getVitalEnergy() > panda.getVitalEnergyCapacity() - OWAttacksConstants.RedPanda.FEAST_ENERGY) return false;
 
         double radius = OWAttacksConstants.RedPanda.FEAST_RADIUS;
         int patients = 0;

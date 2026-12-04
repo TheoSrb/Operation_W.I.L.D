@@ -519,7 +519,7 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
         if (this.isInWater()) return;
         if (this.getDeltaMovement().horizontalDistanceSqr() < 0.0001) return;
 
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 110L) return;
         lastStepSoundMs = now;
 
@@ -528,10 +528,8 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
 
         BlockPos pos = this.blockPosition();
         SoundType soundtype = blockState.getSoundType(this.level(), pos, this);
-        for (int i = 0; i < 4; i++) {
-            this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), soundtype.getStepSound(), this.getSoundSource(),
-                    soundtype.getVolume() * 0.2F, soundtype.getPitch() * pitchMod, false);
-        }
+        this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), soundtype.getStepSound(), this.getSoundSource(),
+                soundtype.getVolume() * 0.57F, soundtype.getPitch() * pitchMod, false);
         this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), SoundEvents.SLIME_BLOCK_STEP, this.getSoundSource(),
                 volume, pitchMod, false);
     }
@@ -978,12 +976,6 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
         if (getUltimateKillCount() < OWAttacksConstants.Walrus.WALL_KILLS_REQUIRED) return false;
         if (isWallDrowned() || isBlubberActive() || this.isSitting() || this.isKnockedOut()) return false;
 
-        float cost = OWAttacksConstants.Walrus.WALL_ENERGY;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
-            canShowVitalEnergyLack = true;
-            return false;
-        }
-        setVitalEnergy(getVitalEnergy() + cost);
         setUltimateKillCount(0);
         resetCombo(0);
         actualAttackNumber = 0;
@@ -1559,5 +1551,25 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
                 WalrusEntity.this.playerContinueCombo = true;
             }
         }
+    }
+
+    public static final int SPAWN_CHUNK_ONE_IN = 3;
+    private static final long SPAWN_CHUNK_SALT = 402918377L;
+
+    public static boolean checkWalrusSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.Animal> type, net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.entity.MobSpawnType spawnType, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource random) {
+        net.minecraft.world.level.ChunkPos chunk = new net.minecraft.world.level.ChunkPos(pos);
+        if (net.minecraft.world.level.levelgen.WorldgenRandom.seedSlimeChunk(chunk.x, chunk.z, level.getLevel().getSeed(), SPAWN_CHUNK_SALT).nextInt(SPAWN_CHUNK_ONE_IN) != 0) return false;
+        net.minecraft.core.BlockPos below = pos.below();
+        net.minecraft.world.level.block.state.BlockState ground = level.getBlockState(below);
+        boolean shore = ground.is(net.minecraft.tags.BlockTags.SAND) || ground.is(net.minecraft.tags.BlockTags.ICE)
+                || ground.is(net.minecraft.world.level.block.Blocks.SNOW_BLOCK) || ground.is(net.minecraft.world.level.block.Blocks.GRAVEL)
+                || ground.is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK) || ground.is(net.minecraft.world.level.block.Blocks.STONE);
+        if (!shore || !ground.isFaceSturdy(level, below, net.minecraft.core.Direction.UP)) return false;
+        return level.getFluidState(pos).isEmpty() && isBrightEnoughToSpawn(level, pos);
+    }
+
+    @Override
+    public boolean checkSpawnRules(net.minecraft.world.level.LevelAccessor level, net.minecraft.world.entity.MobSpawnType spawnType) {
+        return true;
     }
 }

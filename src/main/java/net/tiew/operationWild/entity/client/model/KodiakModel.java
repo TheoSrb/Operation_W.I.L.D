@@ -260,6 +260,7 @@ public class KodiakModel<T extends KodiakEntity> extends OWComboModel<T> impleme
 
     @Override
     public void setupAnim(KodiakEntity kodiak, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.prevLimbSwing = OWStepTracker.begin(kodiak, limbSwing, ageInTicks);
         this.root().getAllParts().forEach(ModelPart::resetPose);
 
         this.currentEntity = kodiak;
@@ -432,7 +433,7 @@ public class KodiakModel<T extends KodiakEntity> extends OWComboModel<T> impleme
 
         animateSwim(kodiak, KodiakAnimations.SWIM, ageInTicks, swim);
 
-        this.prevLimbSwing = limbSwing;
+        OWStepTracker.end(kodiak, limbSwing);
         captureBodyState(kodiak, 10f, false, this.ALL2, this.ALL, this.body, this.body_2, this.body_1);
         captureBodyState(kodiak, 12f, true, this.ALL2, this.ALL, this.body, this.body_2);
     }

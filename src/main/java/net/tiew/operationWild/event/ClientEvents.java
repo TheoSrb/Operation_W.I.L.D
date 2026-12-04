@@ -93,7 +93,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 public class ClientEvents {
 
     public static boolean isNotifiedOWBook = false;
-    private static final Map<UUID, Float> damageTimers = new HashMap<>();
 
     private static int questUpdateTick = 0;
     private static boolean pendingWarning = false;
@@ -140,15 +139,6 @@ public class ClientEvents {
             if (OWFearOverlay.panickingMount(player) != null) {
                 event.getInput().shiftKeyDown = false;
             }
-        }
-    }
-
-    @SubscribeEvent
-    public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        Player player = event.getEntity();
-
-        if (player.isPassenger()) {
-            player.stopRiding();
         }
     }
 
@@ -591,7 +581,8 @@ public class ClientEvents {
         if (event.getName().equals(net.neoforged.neoforge.client.gui.VanillaGuiLayers.FOOD_LEVEL)) {
             Player player = Minecraft.getInstance().player;
             if (player != null && (player.getVehicle() != null
-                    || net.tiew.operationWild.entity.OWCarriedCompanions.getCarried(player) != null)) {
+                    || net.tiew.operationWild.entity.OWCarriedCompanions.getCarried(player) != null
+                    || net.tiew.operationWild.entity.OWRemotePilots.pilotedBy(player) != null)) {
                 event.setCanceled(true);
             }
         }
@@ -818,7 +809,12 @@ public class ClientEvents {
 
         boolean firstEntity = !net.tiew.operationWild.core.OWTutorialData.hasSeenMountTutorial();
         boolean newSpecies = !net.tiew.operationWild.core.OWTutorialData.hasSeenAttacksTutorial(speciesId);
-        if (!firstEntity && !newSpecies) return;
+        boolean cameraTip = !net.tiew.operationWild.core.OWTutorialData.hasSeenCameraTutorial();
+        if (!firstEntity && !newSpecies && !cameraTip) return;
+        if (!firstEntity && !newSpecies) {
+            enqueueCameraTutorial();
+            return;
+        }
 
         if (firstEntity) {
             OWIndicationOverlay.enqueue(Component.translatable("indication.ow.tuto_health"), 200, OWIndicationOverlay.Anchor.HEALTH);
@@ -826,13 +822,23 @@ public class ClientEvents {
             // Message d'attaque : au centre en bas, et ne disparaît qu'après maintien de la touche 1 s.
             OWIndicationOverlay.enqueue(buildAttacksIndication(entity), 200, OWIndicationOverlay.Anchor.BOTTOM, true);
             OWIndicationOverlay.enqueue(Component.translatable("indication.ow.tuto_attack_cards"), 200, OWIndicationOverlay.Anchor.ATTACKS);
+            if (cameraTip) enqueueCameraTutorial();
             net.tiew.operationWild.core.OWTutorialData.markMountTutorialSeen();
             net.tiew.operationWild.core.OWTutorialData.markAttacksTutorialSeen(speciesId);
         } else {
             // Nouvelle espèce : même comportement que le tuto de base (maintien de la touche 1 s pour valider).
             OWIndicationOverlay.enqueue(buildAttacksIndication(entity), 200, OWIndicationOverlay.Anchor.BOTTOM, true);
+            if (cameraTip) enqueueCameraTutorial();
             net.tiew.operationWild.core.OWTutorialData.markAttacksTutorialSeen(speciesId);
         }
+    }
+
+    private static void enqueueCameraTutorial() {
+        Style bold = Style.EMPTY.withBold(true);
+        Component shoulderKey = OWKeysBinding.OW_SHOULDER_CAMERA.getTranslatedKeyMessage().copy().withStyle(bold);
+        Component viewKey = Minecraft.getInstance().options.keyTogglePerspective.getTranslatedKeyMessage().copy().withStyle(bold);
+        OWIndicationOverlay.enqueue(Component.translatable("indication.ow.tuto_camera", viewKey, shoulderKey), 200, OWIndicationOverlay.Anchor.CENTER);
+        net.tiew.operationWild.core.OWTutorialData.markCameraTutorialSeen();
     }
 
     /** Construit l'indication « afficher les attaques » : nom d'espèce coloré+gras et touche en gras. */
@@ -893,51 +899,13 @@ public class ClientEvents {
         int waterDepth = player.isInWater() ? (int) (player.level().getSeaLevel() - player.getY()) : -1;
         float waterPressure = getWaterPressure(waterDepth);
 
-        if (!player.level().isClientSide()) {
-            if (waterPressure >= 4 && !player.isCreative() && !isInSubmarine(player)) {
-                float damageInterval = Math.max((-1.25f * waterPressure + 65) / 30.0f, 0.1f);
-
-                float damageTimer = damageTimers.getOrDefault(player.getUUID(), 0.0f) + 0.05f;
-
-                if (damageTimer >= damageInterval) {
-                    player.invulnerableTime = 0;
-
-                    DamageSource waterPressureDamage = OWDamageSources.createWaterPressureDamage((ServerLevel) player.level());
-                    player.hurt(waterPressureDamage, 1);
-
-                    player.invulnerableTime = 0;
-                    damageTimer = 0.0f;
-                }
-                damageTimers.put(player.getUUID(), damageTimer);
-
-                if (player.tickCount % 100 == 0) {
-                    Component message = Component.translatable("tooHighPressure")
-                            .setStyle(Style.EMPTY
-                                    .withColor(ChatFormatting.YELLOW));
-                    player.displayClientMessage(message, true);
-                }
-
-                player.addEffect(new MobEffectInstance(OWEffects.WATER_PRESSURE_EFFECT.getDelegate(), 100, 0, false, true));
-
-            } else {
-                damageTimers.remove(player.getUUID());
-                player.removeEffect(OWEffects.WATER_PRESSURE_EFFECT.getDelegate());
-            }
-        }
-
         if (localPlayer && waterPressure >= 4 && !player.isCreative() && player.isAlive() && !isInSubmarine(player)) {
             float normalizedPressure = waterPressure / 4.0f;
             float intensity = 0.05f * (float) Math.pow(normalizedPressure, 2f);
             shakeCamera(intensity, player);
         }
 
-        if (player.getMainHandItem().is(OWItems.SEABUG.get()) || player.getOffhandItem().is(OWItems.SEABUG.get())) {
-            if (!player.isCreative()) {
-                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 1, false, false, false));
-            }
-        }
-
-        if (player.hasEffect(OWEffects.BLEEDING_EFFECT.getDelegate()) && !player.isCreative()) {
+        if (localPlayer && player.hasEffect(OWEffects.BLEEDING_EFFECT.getDelegate()) && !player.isCreative()) {
             player.setSprinting(false);
         }
 
@@ -946,12 +914,15 @@ public class ClientEvents {
             boolean isDriver = !passengers.isEmpty() && passengers.get(0) == player;
             boolean isOwner = player.getUUID().equals(owEntity.getOwnerUUID());
 
-            if (isDriver && isOwner && player == Minecraft.getInstance().player) {
+            if (isDriver && isOwner && player == Minecraft.getInstance().player
+                    && net.tiew.operationWild.gui.OWNoticeBadges.shouldAnnounceLevelPoints(owEntity, owEntity.getLevelPoints())) {
                 Component message = Component.translatable("tooltip.level_points", owEntity.getLevelPoints())
                         .withStyle(Style.EMPTY.withColor(0xb8e45a).withBold(true));
 
                 Minecraft.getInstance().gui.setOverlayMessage(message, true);
             }
+        } else if (localPlayer) {
+            net.tiew.operationWild.gui.OWNoticeBadges.clearLevelPoints();
         }
 
     }
@@ -994,8 +965,12 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void onRenderStage(RenderGuiLayerEvent.Post event) {
+        boolean hotbarPass = event.getName().equals(net.neoforged.neoforge.client.gui.VanillaGuiLayers.HOTBAR);
+        boolean hudPass = event.getName().equals(net.neoforged.neoforge.client.gui.VanillaGuiLayers.BOSS_OVERLAY);
+        if (!hotbarPass && !hudPass) return;
         Minecraft minecraft = Minecraft.getInstance();
         Player player = minecraft.player;
+        if (player == null) return;
         Entity targetedEntity = player.getVehicle();
         Entity vehicle = player.getVehicle();
         boolean screenOpen = minecraft.screen != null;
@@ -1028,10 +1003,11 @@ public class ClientEvents {
         boolean isGrabBySomething = isGrabByCrocodile || isGrabByTiger || isGrabByBoa || isGrabByKangaroo;
 
         // Jauge de sortie de combat, à l'emplacement de la barre écartée juste avant.
-        if (event.getName().equals(net.neoforged.neoforge.client.gui.VanillaGuiLayers.HOTBAR)) {
+        if (hotbarPass) {
             net.tiew.operationWild.gui.OWCombatBarOverlay.render(event.getGuiGraphics(),
                     event.getGuiGraphics().guiWidth(),
                     event.getGuiGraphics().guiHeight());
+            return;
         }
 
         if (player != null) {
@@ -1187,7 +1163,7 @@ public class ClientEvents {
     }
 
     public static float getWaterPressure(int waterDepth) {
-        return (1 + 0.1f * waterDepth + 0.005f * waterDepth * waterDepth + Math.max(0, waterDepth - 70) * 0.75f) / 2.125f;
+        return net.tiew.operationWild.core.OWUtils.getWaterPressure(waterDepth);
     }
 
     /**
@@ -1253,7 +1229,7 @@ public class ClientEvents {
     }
 
     public static void shakeCamera(float frequency, Player player) {
-        if (player != null) {
+        if (player != null && player == Minecraft.getInstance().player) {
             double pitchOffset = (Math.random() - 0.5) * frequency;
             double yawOffset = (Math.random() - 0.5) * frequency;
 
@@ -1325,7 +1301,7 @@ public class ClientEvents {
         }
 
         net.tiew.operationWild.gui.OWMountAlertOverlay.renderFatigue(event.getGuiGraphics(),
-                net.tiew.operationWild.gui.OWEntityHud.isEnergyLackFlashing(controlled.getId()));
+                net.tiew.operationWild.gui.OWMountHud.isEnergyLackFlashing(controlled.getId()));
     }
 
     @SubscribeEvent
@@ -2364,6 +2340,8 @@ public class ClientEvents {
         if (mc.player == null || mc.options.hideGui || (computedWaypoints.isEmpty() && computedClusters.isEmpty()))
             return;
 
+        event.getGuiGraphics().flush();
+        RenderSystem.disableDepthTest();
         for (ComputedWaypoint wp : computedWaypoints.values()) {
             drawWaypoint(event.getGuiGraphics(), mc,
                     wp.screenX(), wp.screenY(), wp.dist(),
@@ -2375,6 +2353,8 @@ public class ClientEvents {
         for (ComputedCluster cl : computedClusters.values()) {
             drawClusteredWaypoint(event.getGuiGraphics(), mc, cl);
         }
+        event.getGuiGraphics().flush();
+        RenderSystem.enableDepthTest();
     }
 
     private static final float WAYPOINT_HEAD_IDLE_SIZE = 9f;

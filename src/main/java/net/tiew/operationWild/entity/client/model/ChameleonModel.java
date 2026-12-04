@@ -111,6 +111,7 @@ public class ChameleonModel<T extends ChameleonEntity> extends OWComboModel<T> {
 
     @Override
     public void setupAnim(T chameleon, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.prevLimbSwing = OWStepTracker.begin(chameleon, limbSwing, ageInTicks);
         this.root().getAllParts().forEach(ModelPart::resetPose);
         this.currentEntity = chameleon;
 
@@ -136,7 +137,7 @@ public class ChameleonModel<T extends ChameleonEntity> extends OWComboModel<T> {
         OWSedationAnimator.apply(this, chameleon, SEDATION, ageInTicks);
         this.head.xRot += chameleon.getSedatedHeadNod(ageInTicks) * sedation;
 
-        this.prevLimbSwing = limbSwing;
+        OWStepTracker.end(chameleon, limbSwing);
     }
 
     private void setupCarriedAnim(T chameleon, float ageInTicks) {

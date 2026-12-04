@@ -227,6 +227,7 @@ public class VultureModel<T extends VultureEntity> extends OWComboModel<T> imple
 
     @Override
     public void setupAnim(T vulture, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.prevLimbSwing = OWStepTracker.begin(vulture, limbSwing, ageInTicks);
         this.root().getAllParts().forEach(ModelPart::resetPose);
 
         if (Math.abs(externalRiderPitch) > 0.01f) this.ALL2.xRot = externalRiderPitch * Mth.DEG_TO_RAD;
@@ -246,7 +247,7 @@ public class VultureModel<T extends VultureEntity> extends OWComboModel<T> imple
             this.head.zScale *= headScale;
         }
 
-        this.prevLimbSwing = limbSwing;
+        OWStepTracker.end(vulture, limbSwing);
 
         captureBodyState(vulture);
     }

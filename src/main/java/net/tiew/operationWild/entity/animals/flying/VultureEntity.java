@@ -122,6 +122,7 @@ public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWT
     private static final float VOICE_PITCH = 0.7f;
     private static final float FLAP_CYCLE_SECONDS = 0.75f;
     private static final float FAST_FLAP_CYCLE_SECONDS = 0.5f;
+    private static final float WING_FLAP_PITCH = 1.4f;
     private static final double WATER_EXIT_LIFT = 0.4;
     private static final double WATER_EXIT_CLEARANCE = 1.2;
     private static final double WATER_FLOAT_SPEED = 0.05;
@@ -523,7 +524,12 @@ public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWT
 
     @Override
     public @Nullable SoundEvent wingFlapSound() {
-        return SoundEvents.PHANTOM_FLAP;
+        return SoundEvents.ENDER_DRAGON_FLAP;
+    }
+
+    @Override
+    public float wingFlapPitch() {
+        return WING_FLAP_PITCH;
     }
 
     @Override
@@ -585,7 +591,7 @@ public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWT
         if (!this.level().isClientSide()) return;
         if (!this.onGround() || this.isInWater() || this.isAirborneFlight() || this.isCarried()) return;
 
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 120L) return;
         lastStepSoundMs = now;
 
@@ -837,8 +843,8 @@ public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWT
         this.entityData.set(PERCH_MOUNTING, mounting);
         this.entityData.set(PERCH_FLIGHT, perchFlightTotal);
         this.carryCooldown = CARRY_TOGGLE_COOLDOWN + perchFlightTotal;
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PHANTOM_FLAP, SoundSource.NEUTRAL, 0.9f,
-                0.95f + this.random.nextFloat() * 0.15f);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.NEUTRAL, 0.7f,
+                (0.95f + this.random.nextFloat() * 0.15f) * WING_FLAP_PITCH);
     }
 
     private void tickPerchFlight() {
@@ -1436,7 +1442,7 @@ public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWT
         this.entityData.set(GUST_COUNT, this.entityData.get(GUST_COUNT) + 1);
         this.entityData.set(GUST_COOLDOWN, Vulture.GUST_COOLDOWN_TICKS);
         gustTicks = 1;
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PHANTOM_FLAP, SoundSource.NEUTRAL, 1.0f, 0.75f);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.NEUTRAL, 0.8f, 0.75f * WING_FLAP_PITCH);
     }
 
     private void tickGust() {

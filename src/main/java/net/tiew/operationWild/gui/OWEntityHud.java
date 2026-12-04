@@ -90,8 +90,7 @@ public class OWEntityHud {
     }
 
     public static void createHUD(GuiGraphics guiGraphics, OWEntity entity, int x, int y) {
-        createHealthBar(guiGraphics, entity, x, y);
-        createVitalEnergyBar(guiGraphics, entity, x, y);
+        OWMountHud.render(guiGraphics, entity, x, y);
         createBar(guiGraphics, entity, x, y);
     }
 
@@ -197,34 +196,6 @@ public class OWEntityHud {
         }
     }
 
-    public static void createHealthBar(GuiGraphics guiGraphics, OWEntity entity, int x, int y) {
-        int xPlacement = x / 2 + 10;
-        int yPlacement = y - 39;
-
-        guiGraphics.blit(HUD, xPlacement, yPlacement, 0, 0, 81, 9);
-
-        int healthWidth = (int) (79 * ((float) (entity.getHealth() / entity.getMaxHealth())));
-        guiGraphics.blit(HUD, xPlacement + 1, yPlacement + 1, 81, 10 + (7 * getEntitySpace(entity)), 79, 7);
-
-        if ((entity.tickCount / 5) % 2 == 0 && ((float) (entity.getHealth() / entity.getMaxHealth())) <= 0.25f) {
-            RenderSystem.setShaderColor(1.0f, 0.0f, 0.0f, 0.75f);
-            guiGraphics.blit(HUD, xPlacement + 1 + (79 - healthWidth), yPlacement + 1 + entity.getRandom().nextInt(2), 80 - healthWidth, 10 + (7 * getEntitySpace(entity)), healthWidth, 7);
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
-        } else guiGraphics.blit(HUD, xPlacement + 1 + (79 - healthWidth), yPlacement + 1, 80 - healthWidth, 10 + (7 * getEntitySpace(entity)), healthWidth, 7);
-
-        EntityIconData iconData = getEntityIconData(entity);
-        if (iconData != null) {
-            guiGraphics.blit(HUD,
-                    xPlacement + 9 + 31 + iconData.offsetX,
-                    yPlacement + iconData.offsetY,
-                    iconData.textureX,
-                    iconData.textureY,
-                    iconData.width,
-                    iconData.height
-            );
-        }
-    }
-
     public static EntityIconData getEntityIconData(OWEntity entity) {
         return getEntityIconData(entity.getType());
     }
@@ -282,50 +253,6 @@ public class OWEntityHud {
         return null;
     }
 
-
-    private static final long ENERGY_LACK_FLASH_MS = 1200L;
-    private static long energyLackUntilMs = 0L;
-    private static int energyLackEntityId = -1;
-
-    public static void createVitalEnergyBar(GuiGraphics guiGraphics, OWEntity entity, int x, int y) {
-        int xPlacement = x / 2 + 10;
-        int yPlacement = y - 39;
-        int gaugeX = xPlacement + 81 + 5;
-
-        guiGraphics.blit(HUD, gaugeX, yPlacement, 0, 230, 8, 14);
-
-        if (entity.canShowVitalEnergyLack) {
-            entity.canShowVitalEnergyLack = false;
-            energyLackEntityId = entity.getId();
-            energyLackUntilMs = System.currentTimeMillis() + ENERGY_LACK_FLASH_MS;
-        }
-
-        if (isEnergyLackFlashing(entity.getId())) {
-            boolean beat = (System.currentTimeMillis() / 90L) % 2 == 0;
-            if (beat) RenderSystem.setShaderColor(1.35f, 0.45f, 1.9f, 1.0f);
-            guiGraphics.blit(HUD, gaugeX + 1, yPlacement + 1, 1, 244, 6, 12);
-            if (beat) RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
-            guiGraphics.blit(HUD, gaugeX + 1, yPlacement + 1, 7, 244, 6,
-                    (int) (12 * ((float) (entity.getVitalEnergy() / entity.getVitalEnergyCapacity()))));
-            return;
-        }
-
-        boolean isActuallySpendingEnergy = entity.isCombo()
-                || (entity.isRunning() && entity.isVehicle() && entity.isTame()
-                    && entity.getDeltaMovement().horizontalDistanceSqr() > 0.00005);
-
-        if ((entity.tickCount / 5) % 2 == 0 && isActuallySpendingEnergy && ((float) (entity.getVitalEnergy() / entity.getVitalEnergyCapacity())) < 0.75) {
-            RenderSystem.setShaderColor(0.81f, 0.85f, 0.91f, 0.75f);
-            guiGraphics.blit(HUD, gaugeX + 1, yPlacement + 1, 1, 244, 6, 12);
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
-        } else guiGraphics.blit(HUD, gaugeX + 1, yPlacement + 1, ((float) (entity.getVitalEnergy() / entity.getVitalEnergyCapacity())) >= 0.75 && (entity.tickCount / 5) % 2 == 0 ? 13 : 1, 244, 6, 12);
-
-        guiGraphics.blit(HUD, gaugeX + 1, yPlacement + 1, 7, 244, 6, (int) (12 * (((float) (entity.getVitalEnergy() / entity.getVitalEnergyCapacity())))));
-    }
-
-    public static boolean isEnergyLackFlashing(int entityId) {
-        return energyLackEntityId == entityId && System.currentTimeMillis() < energyLackUntilMs;
-    }
 
     private static void renderPressureWarning(GuiGraphics guiGraphics, int screenWidth, int tickCount) {
         Component warning = Component.translatable("tooHighPressure");

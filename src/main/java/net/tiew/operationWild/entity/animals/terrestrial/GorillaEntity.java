@@ -544,7 +544,7 @@ public class GorillaEntity extends OWEntity implements IOWEntity, IOWTamable, IO
 
         if (this.getDeltaMovement().horizontalDistanceSqr() < 0.0001) return;
 
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 120L) return;
         lastStepSoundMs = now;
 
@@ -554,18 +554,16 @@ public class GorillaEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         BlockPos pos = this.blockPosition();
         SoundType soundtype = blockState.getSoundType(this.level(), pos, this);
 
-        for (int i = 0; i < 5; i++) {
-            this.level().playLocalSound(
-                    this.getX(),
-                    this.getY(),
-                    this.getZ(),
-                    soundtype.getStepSound(),
-                    this.getSoundSource(),
-                    soundtype.getVolume() * 0.16F,
-                    soundtype.getPitch() * pitchMod,
-                    false
-            );
-        }
+        this.level().playLocalSound(
+                this.getX(),
+                this.getY(),
+                this.getZ(),
+                soundtype.getStepSound(),
+                this.getSoundSource(),
+                soundtype.getVolume() * 0.53F,
+                soundtype.getPitch() * pitchMod,
+                false
+        );
     }
 
     public void onLeftFootDown() {
@@ -1564,12 +1562,6 @@ public class GorillaEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         if (isChestBeating()) return false;
         if (getUltimateKillCount() < OWAttacksConstants.Gorilla.CHEST_BEAT_KILLS_REQUIRED) return false;
 
-        float cost = OWAttacksConstants.Gorilla.CHEST_BEAT_ENERGY;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
-            canShowVitalEnergyLack = true;
-            return false;
-        }
-        setVitalEnergy(0);
 
         setUltimateKillCount(0);
         cancelRockCharge();
@@ -1659,6 +1651,7 @@ public class GorillaEntity extends OWEntity implements IOWEntity, IOWTamable, IO
     }
 
     private boolean isChestBeatAlly(LivingEntity living) {
+        if (this.isTame() && this.isAlliedTo(living)) return true;
         if (living instanceof Player player) return this.isOwnedBy(player);
         if (this.getOwnerUUID() == null) return living instanceof GorillaEntity gorilla && !gorilla.isTame();
         return living instanceof TamableAnimal tamable

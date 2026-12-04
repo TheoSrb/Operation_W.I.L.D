@@ -11,6 +11,17 @@ public class ClientConfig {
     public static final ModConfigSpec.BooleanValue MOUNT_ALERTS;
     public static final ModConfigSpec.BooleanValue WIND_RUSH;
     public static final ModConfigSpec.BooleanValue FEAR_EFFECTS;
+    public static final ModConfigSpec.EnumValue<ShoulderCamera> MOUNTED_SHOULDER_CAMERA;
+    public static final ModConfigSpec.BooleanValue MOUNTED_RETICLE;
+
+    public enum ShoulderCamera implements net.neoforged.neoforge.common.TranslatableEnum {
+        NONE, LEFT, RIGHT;
+
+        @Override
+        public net.minecraft.network.chat.Component getTranslatedName() {
+            return net.minecraft.network.chat.Component.translatable("config.ow.shoulder_camera." + name().toLowerCase(java.util.Locale.ROOT));
+        }
+    }
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -40,11 +51,23 @@ public class ClientConfig {
                 .comment("Effets d'écran de la peur primitive de la monture")
                 .translation("config.ow.fear_effects")
                 .define("fearEffects", true);
+        MOUNTED_SHOULDER_CAMERA = builder
+                .comment("Caméra à la troisième personne décalée sur l'épaule quand le joueur est sur une monture (NONE, LEFT, RIGHT)")
+                .translation("config.ow.mounted_shoulder_camera")
+                .defineEnum("mountedShoulderCamera", ShoulderCamera.RIGHT);
+        MOUNTED_RETICLE = builder
+                .comment("Réticule de visée à la troisième personne sur une monture")
+                .translation("config.ow.mounted_reticle")
+                .define("mountedReticle", true);
 
         SPEC = builder.build();
     }
 
     public static boolean get(ModConfigSpec.BooleanValue value) {
+        return SPEC.isLoaded() ? value.get() : value.getDefault();
+    }
+
+    public static <T extends Enum<T>> T get(ModConfigSpec.EnumValue<T> value) {
         return SPEC.isLoaded() ? value.get() : value.getDefault();
     }
 }

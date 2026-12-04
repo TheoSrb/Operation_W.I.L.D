@@ -112,4 +112,26 @@ public final class OWTutorialData {
         DATA.setProperty("stats_tutorial", "true");
         save();
     }
+
+    public static boolean hasSeenCameraTutorial() {
+        ensureLoaded();
+        return hasSkippedAll() || "true".equals(DATA.getProperty("camera_tutorial"));
+    }
+
+    public static void markCameraTutorialSeen() {
+        ensureLoaded();
+        DATA.setProperty("camera_tutorial", "true");
+        save();
+    }
+
+    public static boolean hasSeenTigerGrabTutorial() {
+        ensureLoaded();
+        return hasSkippedAll() || "true".equals(DATA.getProperty("tiger_grab_tutorial_2"));
+    }
+
+    public static void markTigerGrabTutorialSeen() {
+        ensureLoaded();
+        DATA.setProperty("tiger_grab_tutorial_2", "true");
+        save();
+    }
 }

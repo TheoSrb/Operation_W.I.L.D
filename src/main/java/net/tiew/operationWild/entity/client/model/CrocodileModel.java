@@ -268,6 +268,7 @@ public class CrocodileModel<T extends CrocodileEntity> extends OWComboModel<T> i
 
     @Override
 	public void setupAnim(CrocodileEntity crocodile, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+		this.prevLimbSwing = OWStepTracker.begin(crocodile, limbSwing, ageInTicks);
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 
 		// En jeu, la queue du modèle n'est visible que dans l'eau (les entités CrocodileTailPart
@@ -297,7 +298,7 @@ public class CrocodileModel<T extends CrocodileEntity> extends OWComboModel<T> i
 			this.head.zScale *= headScale;
 			this.setupAwakeAnim(crocodile, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
 		} else {
-			this.prevLimbSwing = limbSwing;
+			OWStepTracker.end(crocodile, limbSwing);
 		}
 
 		this.storeAwakeTail();
@@ -408,7 +409,7 @@ public class CrocodileModel<T extends CrocodileEntity> extends OWComboModel<T> i
 
 			// La nage par-dessus la roulade brouillait la lecture du tonneau : on garde le tonneau seul.
 			crocodile.idleWaterMountedAnimState.stop();
-			this.prevLimbSwing = limbSwing;
+			OWStepTracker.end(crocodile, limbSwing);
 			return;
 		}
 
@@ -490,7 +491,7 @@ public class CrocodileModel<T extends CrocodileEntity> extends OWComboModel<T> i
 
 		handleChargingMouth(crocodile, ageInTicks);
 
-		this.prevLimbSwing = limbSwing;
+		OWStepTracker.end(crocodile, limbSwing);
 
 		/*if (crocodile.level().isClientSide() && crocodile.isGrabbing()) {
 			if (!crocodile.isInWater()) {

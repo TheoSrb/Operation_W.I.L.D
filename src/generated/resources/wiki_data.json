@@ -1812,9 +1812,9 @@
           {
             "desc": {
               "key": "ow.attacks.tiger.bond.desc",
-              "plain": "Chargez puis relâchez : le tigre bondit sur l'ennemi visé et le saisit. Mordez-le ensuite au clic gauche. Recharge de %s s, commune avec le Rugissement Primal.",
+              "plain": "Chargez puis relâchez : le tigre bondit de %s à %s blocs, ou droit sur l'ennemi visé, qu'il saisit et fait saigner. Recharge de %s s, commune avec le Rugissement Primal.",
               "translations": {
-                "fr_fr": "Chargez puis relâchez : le tigre bondit sur l'ennemi visé et le saisit. Mordez-le ensuite au clic gauche. Recharge de %s s, commune avec le Rugissement Primal."
+                "fr_fr": "Chargez puis relâchez : le tigre bondit de %s à %s blocs, ou droit sur l'ennemi visé, qu'il saisit et fait saigner. Recharge de %s s, commune avec le Rugissement Primal."
               }
             },
             "slug": "bond",
@@ -1846,9 +1846,9 @@
           {
             "desc": {
               "key": "ow.attacks.tiger.shadow_strike.desc",
-              "plain": "Le tigre se camoufle %s s : +%s%% de vitesse, +%s%% de dégâts, et un seul coup achève une proie blessée. Recharge de %s s.",
+              "plain": "Le tigre se camoufle %s s : +%s%% de vitesse, +%s%% de dégâts, et chaque coup sur une proie sous %s%% de vie lui retire %s%% de sa vie max. Boss épargnés. Recharge de %s s.",
               "translations": {
-                "fr_fr": "Le tigre se camoufle %s s : +%s%% de vitesse, +%s%% de dégâts, et un seul coup achève une proie blessée. Recharge de %s s."
+                "fr_fr": "Le tigre se camoufle %s s : +%s%% de vitesse, +%s%% de dégâts, et chaque coup sur une proie sous %s%% de vie lui retire %s%% de sa vie max. Boss épargnés. Recharge de %s s."
               }
             },
             "slug": "shadow_strike",
@@ -1863,9 +1863,9 @@
           {
             "desc": {
               "key": "ow.attacks.tiger.predator_sense.desc",
-              "plain": "Vous voyez à travers les murs les créatures sous %s%% de vie, jusqu'à %s blocs.",
+              "plain": "Vous voyez à travers les murs les proies sous %s%% de vie (%s blocs). Immobile 2 s, le tigre flaire : %s%%, %s blocs et leurs traces pendant %s s.",
               "translations": {
-                "fr_fr": "Vous voyez à travers les murs les créatures sous %s%% de vie, jusqu'à %s blocs."
+                "fr_fr": "Vous voyez à travers les murs les proies sous %s%% de vie (%s blocs). Immobile 2 s, le tigre flaire : %s%%, %s blocs et leurs traces pendant %s s."
               }
             },
             "slug": "predator_sense",
@@ -1933,6 +1933,24 @@
         ]
       },
       "attack_constants": {
+        "AI_GRAB_BITE_FACTOR": 0.2,
+        "AI_GRAB_BITE_INTERVAL": 10,
+        "AI_GRAB_MAX_TICKS": 60,
+        "BOND_BLEED_AMPLIFIER": 4,
+        "BOND_BLEED_TICKS": 80,
+        "BOND_COOLDOWN_TICKS": 320,
+        "BOND_LOCK_CONE_COS": 0.984807753012208,
+        "BOND_MAX_CHARGE_MS": 2000,
+        "BOND_MAX_RANGE": 22.0,
+        "BOND_MIN_CHARGE_MS": 1000,
+        "BOND_MIN_RANGE": 8.0,
+        "EXECUTION_DAMAGE_RATIO": 0.3,
+        "GRAB_CARRY_FORWARD_FACTOR": 1.2,
+        "GRAB_DRAG_SPEED_FACTOR": 0.3,
+        "GRAB_DRAG_TURN_DEGREES": 9.0,
+        "GRAB_THROW_COOLDOWN_TICKS": 40,
+        "GRAB_THROW_HORIZONTAL": 0.9,
+        "GRAB_THROW_VERTICAL": 0.5,
         "JUMP_ENERGY": 100.0,
         "JUMP_POWER": 1.75,
         "PREDATOR_RADIUS": 32.0,
@@ -1940,10 +1958,16 @@
         "PRIMAL_ROAR_ANIM_SKIP_TICKS": 8,
         "PRIMAL_ROAR_CHARGE_MS": 2000,
         "PRIMAL_ROAR_CHARGE_TICKS": 40,
+        "PRIMAL_ROAR_COOLDOWN_TICKS": 800,
         "PRIMAL_ROAR_ENERGY": 70.0,
         "PRIMAL_ROAR_FEAR_TICKS": 100,
         "PRIMAL_ROAR_RADIUS": 15.0,
         "PRIMAL_ROAR_SLOW_TICKS": 200,
+        "RIDING_JUMP_MOMENTUM_KEEP": 0.9,
+        "SCENT_DURATION_TICKS": 300,
+        "SCENT_RADIUS": 48.0,
+        "SCENT_STILL_TICKS": 40,
+        "SCENT_THRESHOLD": 0.5,
         "SECONDARY_COOLDOWN_TICKS": 800,
         "SHADOW_STRIKE_COOLDOWN_TICKS": 1200,
         "SHADOW_STRIKE_DAMAGE_BONUS": 0.25,
@@ -2119,6 +2143,16 @@
             "looping": true,
             "name": "DEFINITION",
             "seconds": 1.1667
+          },
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 1.6667
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 1.7083
           }
         ],
         "layers": [
@@ -2140,6 +2174,7 @@
         "MAX_HIDING_TIMER": 1000,
         "MAX_NO_HIDING_TIMER": 400,
         "MAX_SOMNOLENCE": 2000,
+        "SNIFF_ANIMATION_TICKS": 34,
         "SOMNOLENCE_LOSS_INTERVAL": 1,
         "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 2,
         "TAMING_EXPERIENCE": 185.0
@@ -2370,12 +2405,12 @@
         "walk_speed_blocks_per_second": 3.5999999999999996
       },
       "history": {
-        "created": "2026-10-17T16:56:05.2950614+02:00",
-        "created_date": "2026-10-17",
+        "created": "2026-12-04T19:47:29.659289+01:00",
+        "created_date": "2026-12-04",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/TigerEntity.java",
-        "last_modified": "2026-11-22T12:09:45.2341912+01:00",
-        "last_modified_date": "2026-11-22",
-        "size_bytes": 81207
+        "last_modified": "2026-12-04T20:21:57.5801664+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 92097
       },
       "id": "ow:tiger",
       "loot": {
@@ -3822,7 +3857,9 @@
         "NAP_ENERGY": 100.0,
         "NAP_KILLS_REQUIRED": 5,
         "PAW_SLAM_COOLDOWN_TICKS": 800,
-        "PAW_SLAM_ENERGY": 100.0
+        "PAW_SLAM_ENERGY": 100.0,
+        "PAW_SLAM_MAX_CHARGE_MS": 3000,
+        "PAW_SLAM_MIN_CHARGE_MS": 1000
       },
       "attributes": {
         "minecraft:generic.armor": 1.0,
@@ -4201,9 +4238,9 @@
         "created": "2026-10-18T15:06:31.0637823+02:00",
         "created_date": "2026-10-18",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/KodiakEntity.java",
-        "last_modified": "2026-11-22T12:09:44.931427+01:00",
-        "last_modified_date": "2026-11-22",
-        "size_bytes": 64575
+        "last_modified": "2026-12-04T18:09:45.1764911+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 64263
       },
       "id": "ow:kodiak",
       "loot": {
@@ -5411,6 +5448,8 @@
       "attack_constants": {
         "MOUTH_SLAM_COOLDOWN_TICKS": 600,
         "MOUTH_SLAM_ENERGY": 100.0,
+        "MOUTH_SLAM_MAX_CHARGE_MS": 3000,
+        "MOUTH_SLAM_MIN_CHARGE_MS": 1000,
         "PRIMAL_DIVE_COOLDOWN_TICKS": 1200,
         "PRIMAL_DIVE_ENERGY": 100.0,
         "PRIMAL_DIVE_KILLS_REQUIRED": 5,
@@ -5713,9 +5752,9 @@
         "created": "2026-10-30T17:28:11.4096468+01:00",
         "created_date": "2026-10-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/CrocodileEntity.java",
-        "last_modified": "2026-11-22T12:09:44.4352531+01:00",
-        "last_modified_date": "2026-11-22",
-        "size_bytes": 85655
+        "last_modified": "2026-12-04T18:09:45.1914432+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 85285
       },
       "id": "ow:crocodile",
       "loot": {
@@ -7233,12 +7272,12 @@
         "walk_speed_blocks_per_second": 3.4000000000000004
       },
       "history": {
-        "created": "2026-11-27T18:11:28.0836022+01:00",
-        "created_date": "2026-11-27",
+        "created": "2026-12-04T17:53:23.6712886+01:00",
+        "created_date": "2026-12-04",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/BoaEntity.java",
-        "last_modified": "2026-11-27T18:11:28.0836022+01:00",
-        "last_modified_date": "2026-11-27",
-        "size_bytes": 63282
+        "last_modified": "2026-12-04T18:09:45.2022078+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 62893
       },
       "id": "ow:boa",
       "loot": {
@@ -8683,9 +8722,9 @@
         "created": "2026-10-17T21:51:07.1258579+02:00",
         "created_date": "2026-10-17",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/OrcaEntity.java",
-        "last_modified": "2026-11-22T12:09:44.5845087+01:00",
-        "last_modified_date": "2026-11-22",
-        "size_bytes": 101709
+        "last_modified": "2026-12-04T17:57:55.8741729+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 101765
       },
       "id": "ow:orca",
       "loot": {
@@ -9379,12 +9418,12 @@
         "walk_speed_blocks_per_second": 2.8000000000000003
       },
       "history": {
-        "created": "2026-10-18T20:39:21.2420416+02:00",
-        "created_date": "2026-10-18",
+        "created": "2026-12-04T17:51:38.9223221+01:00",
+        "created_date": "2026-12-04",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/ElephantEntity.java",
-        "last_modified": "2026-11-22T12:09:44.7229558+01:00",
-        "last_modified_date": "2026-11-22",
-        "size_bytes": 142590
+        "last_modified": "2026-12-04T18:09:45.1668253+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 142621
       },
       "id": "ow:elephant",
       "loot": {
@@ -9427,27 +9466,27 @@
             "biome": "minecraft:savanna",
             "chunk_one_in": 1,
             "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.808,
-            "individuals_per_100_chunks": 2.828,
-            "pool_weight": 110,
+            "groups_per_100_chunks": 0.658,
+            "individuals_per_100_chunks": 2.305,
+            "pool_weight": 135,
             "species_weight": 8,
-            "tier": "rare"
+            "tier": "very_rare"
           },
           {
             "biome": "minecraft:savanna_plateau",
             "chunk_one_in": 1,
             "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.705,
-            "individuals_per_100_chunks": 2.469,
-            "pool_weight": 126,
+            "groups_per_100_chunks": 0.589,
+            "individuals_per_100_chunks": 2.06,
+            "pool_weight": 151,
             "species_weight": 8,
             "tier": "very_rare"
           }
         ],
-        "groups_per_100_chunks": 0.808,
-        "individuals_per_100_chunks": 2.828,
+        "groups_per_100_chunks": 0.658,
+        "individuals_per_100_chunks": 2.305,
         "spawns_naturally": true,
-        "tier": "rare"
+        "tier": "very_rare"
       },
       "simple_class": "ElephantEntity",
       "size": {
@@ -10168,9 +10207,9 @@
         "created": "2026-10-12T19:33:54.9600162+02:00",
         "created_date": "2026-10-12",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/KangarooEntity.java",
-        "last_modified": "2026-11-22T12:09:44.8691578+01:00",
-        "last_modified_date": "2026-11-22",
-        "size_bytes": 75334
+        "last_modified": "2026-12-04T18:10:18.9455008+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 75027
       },
       "id": "ow:kangaroo",
       "loot": {
@@ -10789,9 +10828,9 @@
         "created": "2026-11-26T17:48:59.0686017+01:00",
         "created_date": "2026-11-26",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/RedPandaEntity.java",
-        "last_modified": "2026-11-26T17:48:59.069109+01:00",
-        "last_modified_date": "2026-11-26",
-        "size_bytes": 80625
+        "last_modified": "2026-12-04T18:09:45.2150218+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 80262
       },
       "id": "ow:red_panda",
       "loot": {
@@ -11954,9 +11993,9 @@
         "created": "2026-11-26T18:09:24.4723793+01:00",
         "created_date": "2026-11-26",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/ChameleonEntity.java",
-        "last_modified": "2026-12-02T21:39:38.0269988+01:00",
-        "last_modified_date": "2026-12-02",
-        "size_bytes": 97612
+        "last_modified": "2026-12-04T18:09:45.2059455+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 97336
       },
       "id": "ow:chameleon",
       "loot": {
@@ -13094,9 +13133,9 @@
         "created": "2026-11-27T22:16:09.5863952+01:00",
         "created_date": "2026-11-27",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/TarantulaEntity.java",
-        "last_modified": "2026-12-01T19:09:35.9619837+01:00",
-        "last_modified_date": "2026-12-01",
-        "size_bytes": 76111
+        "last_modified": "2026-12-04T17:57:55.9324304+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 76101
       },
       "id": "ow:tarantula",
       "loot": {
@@ -14241,9 +14280,9 @@
         "created": "2026-10-29T20:21:47.2318351+01:00",
         "created_date": "2026-10-29",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/GorillaEntity.java",
-        "last_modified": "2026-11-22T12:09:44.8027524+01:00",
-        "last_modified_date": "2026-11-22",
-        "size_bytes": 88310
+        "last_modified": "2026-12-04T18:10:18.9465709+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 88033
       },
       "id": "ow:gorilla",
       "loot": {
@@ -14879,9 +14918,9 @@
         "created": "2026-11-22T12:22:13.5682115+01:00",
         "created_date": "2026-11-22",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/HippopotamusEntity.java",
-        "last_modified": "2026-11-22T14:51:10.2721163+01:00",
-        "last_modified_date": "2026-11-22",
-        "size_bytes": 76707
+        "last_modified": "2026-12-04T18:09:45.1617295+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 76371
       },
       "id": "ow:hippopotamus",
       "loot": {
@@ -14923,27 +14962,27 @@
             "biome": "minecraft:savanna",
             "chunk_one_in": 1,
             "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 3.03,
-            "individuals_per_100_chunks": 9.091,
-            "pool_weight": 110,
+            "groups_per_100_chunks": 2.469,
+            "individuals_per_100_chunks": 7.407,
+            "pool_weight": 135,
             "species_weight": 30,
-            "tier": "uncommon"
+            "tier": "rare"
           },
           {
             "biome": "minecraft:savanna_plateau",
             "chunk_one_in": 1,
             "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 2.646,
-            "individuals_per_100_chunks": 7.937,
-            "pool_weight": 126,
+            "groups_per_100_chunks": 2.208,
+            "individuals_per_100_chunks": 6.623,
+            "pool_weight": 151,
             "species_weight": 30,
             "tier": "rare"
           }
         ],
-        "groups_per_100_chunks": 3.03,
-        "individuals_per_100_chunks": 9.091,
+        "groups_per_100_chunks": 2.469,
+        "individuals_per_100_chunks": 7.407,
         "spawns_naturally": true,
-        "tier": "uncommon"
+        "tier": "rare"
       },
       "simple_class": "HippopotamusEntity",
       "size": {
@@ -15558,9 +15597,9 @@
         "created": "2026-11-03T17:14:57.0062291+01:00",
         "created_date": "2026-11-03",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/LionEntity.java",
-        "last_modified": "2026-11-24T17:38:39.8346713+01:00",
-        "last_modified_date": "2026-11-24",
-        "size_bytes": 132875
+        "last_modified": "2026-12-04T18:09:45.2135146+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 132277
       },
       "id": "ow:lion",
       "loot": {
@@ -15596,8 +15635,33 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "spawns_naturally": false,
-        "tier": "none"
+        "best_biome": "minecraft:savanna",
+        "biomes": [
+          {
+            "biome": "minecraft:savanna",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.658,
+            "individuals_per_100_chunks": 1.975,
+            "pool_weight": 135,
+            "species_weight": 8,
+            "tier": "very_rare"
+          },
+          {
+            "biome": "minecraft:savanna_plateau",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.589,
+            "individuals_per_100_chunks": 1.766,
+            "pool_weight": 151,
+            "species_weight": 8,
+            "tier": "very_rare"
+          }
+        ],
+        "groups_per_100_chunks": 0.658,
+        "individuals_per_100_chunks": 1.975,
+        "spawns_naturally": true,
+        "tier": "very_rare"
       },
       "simple_class": "LionEntity",
       "size": {
@@ -15608,6 +15672,30 @@
         "width": 1.3
       },
       "sounds": [],
+      "spawn": {
+        "biome_modifier": "ow:spawn_lion",
+        "biomes": [
+          "minecraft:savanna",
+          "minecraft:savanna_plateau"
+        ],
+        "chunk_one_in": 1,
+        "max_count": 4,
+        "min_count": 2,
+        "weight": 8
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_lion",
+          "biomes": [
+            "minecraft:savanna",
+            "minecraft:savanna_plateau"
+          ],
+          "chunk_one_in": 1,
+          "max_count": 4,
+          "min_count": 2,
+          "weight": 8
+        }
+      ],
       "taming": {
         "advancement": "ow:king_of_the_savanna",
         "breakout": {
@@ -16297,9 +16385,9 @@
         "created": "2026-11-23T17:27:28.8400206+01:00",
         "created_date": "2026-11-23",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/PeacockEntity.java",
-        "last_modified": "2026-11-23T17:27:28.8415878+01:00",
-        "last_modified_date": "2026-11-23",
-        "size_bytes": 84528
+        "last_modified": "2026-12-04T18:09:45.1837362+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 86224
       },
       "id": "ow:peacock",
       "loot": {
@@ -17626,9 +17714,9 @@
         "created": "2026-11-28T16:03:47.3658326+01:00",
         "created_date": "2026-11-28",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/GiraffeEntity.java",
-        "last_modified": "2026-12-01T17:45:50.3301053+01:00",
-        "last_modified_date": "2026-12-01",
-        "size_bytes": 55967
+        "last_modified": "2026-12-04T18:09:45.1703797+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 55714
       },
       "id": "ow:giraffe",
       "loot": {
@@ -18287,9 +18375,9 @@
             "biome": "minecraft:savanna",
             "chunk_one_in": 1,
             "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 2.02,
-            "individuals_per_100_chunks": 6.061,
-            "pool_weight": 110,
+            "groups_per_100_chunks": 1.646,
+            "individuals_per_100_chunks": 4.938,
+            "pool_weight": 135,
             "species_weight": 20,
             "tier": "rare"
           },
@@ -18297,15 +18385,15 @@
             "biome": "minecraft:savanna_plateau",
             "chunk_one_in": 1,
             "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.764,
-            "individuals_per_100_chunks": 5.291,
-            "pool_weight": 126,
+            "groups_per_100_chunks": 1.472,
+            "individuals_per_100_chunks": 4.415,
+            "pool_weight": 151,
             "species_weight": 20,
             "tier": "rare"
           }
         ],
-        "groups_per_100_chunks": 2.02,
-        "individuals_per_100_chunks": 6.061,
+        "groups_per_100_chunks": 1.646,
+        "individuals_per_100_chunks": 4.938,
         "spawns_naturally": true,
         "tier": "rare"
       },
@@ -18826,9 +18914,9 @@
         "created": "2026-12-01T19:42:31.9400478+01:00",
         "created_date": "2026-12-01",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/KomodoDragonEntity.java",
-        "last_modified": "2026-12-01T21:04:16.5780697+01:00",
-        "last_modified_date": "2026-12-01",
-        "size_bytes": 39612
+        "last_modified": "2026-12-04T18:14:04.8543034+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 41527
       },
       "id": "ow:komodo_dragon",
       "loot": {
@@ -19567,8 +19655,43 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "spawns_naturally": false,
-        "tier": "none"
+        "best_biome": "minecraft:beach",
+        "biomes": [
+          {
+            "biome": "minecraft:beach",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 3.175,
+            "individuals_per_100_chunks": 3.175,
+            "pool_weight": 7,
+            "species_weight": 2,
+            "tier": "uncommon"
+          },
+          {
+            "biome": "minecraft:savanna",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.412,
+            "individuals_per_100_chunks": 0.617,
+            "pool_weight": 135,
+            "species_weight": 5,
+            "tier": "very_rare"
+          },
+          {
+            "biome": "minecraft:savanna_plateau",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.368,
+            "individuals_per_100_chunks": 0.552,
+            "pool_weight": 151,
+            "species_weight": 5,
+            "tier": "very_rare"
+          }
+        ],
+        "groups_per_100_chunks": 3.175,
+        "individuals_per_100_chunks": 3.175,
+        "spawns_naturally": true,
+        "tier": "uncommon"
       },
       "simple_class": "KomodoDragonEntity",
       "size": {
@@ -19579,6 +19702,40 @@
         "width": 1.5
       },
       "sounds": [],
+      "spawn": {
+        "biome_modifier": "ow:spawn_komodo_dragon",
+        "biomes": [
+          "minecraft:savanna",
+          "minecraft:savanna_plateau"
+        ],
+        "chunk_one_in": 1,
+        "max_count": 2,
+        "min_count": 1,
+        "weight": 5
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_komodo_dragon",
+          "biomes": [
+            "minecraft:savanna",
+            "minecraft:savanna_plateau"
+          ],
+          "chunk_one_in": 1,
+          "max_count": 2,
+          "min_count": 1,
+          "weight": 5
+        },
+        {
+          "biome_modifier": "ow:spawn_komodo_dragon_beach",
+          "biomes": [
+            "minecraft:beach"
+          ],
+          "chunk_one_in": 1,
+          "max_count": 1,
+          "min_count": 1,
+          "weight": 2
+        }
+      ],
       "taming": {
         "advancement": "ow:living_venom",
         "breakout": {
@@ -20119,9 +20276,9 @@
         "created": "2026-12-02T16:59:02.6805027+01:00",
         "created_date": "2026-12-02",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/RhinocerosEntity.java",
-        "last_modified": "2026-12-02T19:22:10.8880781+01:00",
-        "last_modified_date": "2026-12-02",
-        "size_bytes": 63344
+        "last_modified": "2026-12-04T17:58:05.6708606+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 64882
       },
       "id": "ow:rhinoceros",
       "loot": {
@@ -20822,8 +20979,33 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "spawns_naturally": false,
-        "tier": "none"
+        "best_biome": "minecraft:savanna",
+        "biomes": [
+          {
+            "biome": "minecraft:savanna",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.494,
+            "individuals_per_100_chunks": 0.741,
+            "pool_weight": 135,
+            "species_weight": 6,
+            "tier": "very_rare"
+          },
+          {
+            "biome": "minecraft:savanna_plateau",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.442,
+            "individuals_per_100_chunks": 0.662,
+            "pool_weight": 151,
+            "species_weight": 6,
+            "tier": "very_rare"
+          }
+        ],
+        "groups_per_100_chunks": 0.494,
+        "individuals_per_100_chunks": 0.741,
+        "spawns_naturally": true,
+        "tier": "very_rare"
       },
       "simple_class": "RhinocerosEntity",
       "size": {
@@ -20834,6 +21016,30 @@
         "width": 1.9
       },
       "sounds": [],
+      "spawn": {
+        "biome_modifier": "ow:spawn_rhinoceros",
+        "biomes": [
+          "minecraft:savanna",
+          "minecraft:savanna_plateau"
+        ],
+        "chunk_one_in": 1,
+        "max_count": 2,
+        "min_count": 1,
+        "weight": 6
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_rhinoceros",
+          "biomes": [
+            "minecraft:savanna",
+            "minecraft:savanna_plateau"
+          ],
+          "chunk_one_in": 1,
+          "max_count": 2,
+          "min_count": 1,
+          "weight": 6
+        }
+      ],
       "taming": {
         "advancement": "ow:living_ram",
         "breakout": {
@@ -21326,6 +21532,7 @@
         "NAP_TRANSITION_TICKS": 25,
         "SOMNOLENCE_LOSS_INTERVAL": 3,
         "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 6,
+        "SPAWN_CHUNK_ONE_IN": 3,
         "TAMING_EXPERIENCE": 170.0
       },
       "cosmetics": [],
@@ -21380,9 +21587,9 @@
         "created": "2026-12-02T18:01:54.7925193+01:00",
         "created_date": "2026-12-02",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/WalrusEntity.java",
-        "last_modified": "2026-12-02T18:36:33.9083971+01:00",
-        "last_modified_date": "2026-12-02",
-        "size_bytes": 63596
+        "last_modified": "2026-12-04T18:14:04.8537981+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 66499
       },
       "id": "ow:walrus",
       "loot": {
@@ -21990,8 +22197,33 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "spawns_naturally": false,
-        "tier": "none"
+        "best_biome": "minecraft:snowy_beach",
+        "biomes": [
+          {
+            "biome": "minecraft:frozen_ocean",
+            "chunk_one_in": 3,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 2.778,
+            "individuals_per_100_chunks": 8.333,
+            "pool_weight": 4,
+            "species_weight": 3,
+            "tier": "rare"
+          },
+          {
+            "biome": "minecraft:snowy_beach",
+            "chunk_one_in": 3,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 3.704,
+            "individuals_per_100_chunks": 11.111,
+            "pool_weight": 3,
+            "species_weight": 3,
+            "tier": "uncommon"
+          }
+        ],
+        "groups_per_100_chunks": 3.704,
+        "individuals_per_100_chunks": 11.111,
+        "spawns_naturally": true,
+        "tier": "uncommon"
       },
       "simple_class": "WalrusEntity",
       "size": {
@@ -22002,6 +22234,30 @@
         "width": 1.8
       },
       "sounds": [],
+      "spawn": {
+        "biome_modifier": "ow:spawn_walrus",
+        "biomes": [
+          "minecraft:snowy_beach",
+          "minecraft:frozen_ocean"
+        ],
+        "chunk_one_in": 3,
+        "max_count": 4,
+        "min_count": 2,
+        "weight": 3
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_walrus",
+          "biomes": [
+            "minecraft:snowy_beach",
+            "minecraft:frozen_ocean"
+          ],
+          "chunk_one_in": 3,
+          "max_count": 4,
+          "min_count": 2,
+          "weight": 3
+        }
+      ],
       "taming": {
         "advancement": "ow:large_teeth",
         "breakout": {
@@ -22482,9 +22738,9 @@
         "created": "2026-12-02T21:43:15.0863401+01:00",
         "created_date": "2026-12-02",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/flying/VultureEntity.java",
-        "last_modified": "2026-12-03T16:57:11.7143284+01:00",
-        "last_modified_date": "2026-12-03",
-        "size_bytes": 71208
+        "last_modified": "2026-12-04T20:21:18.6573229+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 73225
       },
       "id": "ow:vulture",
       "loot": {
@@ -23129,8 +23385,63 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "spawns_naturally": false,
-        "tier": "none"
+        "best_biome": "minecraft:desert",
+        "biomes": [
+          {
+            "biome": "minecraft:badlands",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.03,
+            "groups_per_100_chunks": 1.546,
+            "individuals_per_100_chunks": 3.093,
+            "pool_weight": 12,
+            "species_weight": 6,
+            "tier": "rare"
+          },
+          {
+            "biome": "minecraft:desert",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 6.667,
+            "individuals_per_100_chunks": 13.333,
+            "pool_weight": 10,
+            "species_weight": 6,
+            "tier": "uncommon"
+          },
+          {
+            "biome": "minecraft:eroded_badlands",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.03,
+            "groups_per_100_chunks": 1.546,
+            "individuals_per_100_chunks": 3.093,
+            "pool_weight": 12,
+            "species_weight": 6,
+            "tier": "rare"
+          },
+          {
+            "biome": "minecraft:savanna",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.494,
+            "individuals_per_100_chunks": 0.988,
+            "pool_weight": 135,
+            "species_weight": 6,
+            "tier": "very_rare"
+          },
+          {
+            "biome": "minecraft:savanna_plateau",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.442,
+            "individuals_per_100_chunks": 0.883,
+            "pool_weight": 151,
+            "species_weight": 6,
+            "tier": "very_rare"
+          }
+        ],
+        "groups_per_100_chunks": 6.667,
+        "individuals_per_100_chunks": 13.333,
+        "spawns_naturally": true,
+        "tier": "uncommon"
       },
       "simple_class": "VultureEntity",
       "size": {
@@ -23141,6 +23452,36 @@
         "width": 0.7
       },
       "sounds": [],
+      "spawn": {
+        "biome_modifier": "ow:spawn_vulture",
+        "biomes": [
+          "minecraft:savanna",
+          "minecraft:savanna_plateau",
+          "minecraft:badlands",
+          "minecraft:eroded_badlands",
+          "minecraft:desert"
+        ],
+        "chunk_one_in": 1,
+        "max_count": 3,
+        "min_count": 1,
+        "weight": 6
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_vulture",
+          "biomes": [
+            "minecraft:savanna",
+            "minecraft:savanna_plateau",
+            "minecraft:badlands",
+            "minecraft:eroded_badlands",
+            "minecraft:desert"
+          ],
+          "chunk_one_in": 1,
+          "max_count": 3,
+          "min_count": 1,
+          "weight": 6
+        }
+      ],
       "taming": {
         "advancement": "ow:eyes_in_the_sky",
         "breakout": {
@@ -23627,9 +23968,9 @@
         "created": "2026-11-27T18:56:06.9033661+01:00",
         "created_date": "2026-11-27",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/flying/CondorEntity.java",
-        "last_modified": "2026-12-02T16:40:37.7873773+01:00",
-        "last_modified_date": "2026-12-02",
-        "size_bytes": 51297
+        "last_modified": "2026-12-04T17:58:05.5679305+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 51228
       },
       "id": "ow:condor",
       "loot": {
@@ -24891,6 +25232,7 @@
         "SEABUG_SHAKE": 3,
         "SOMNOLENCE_LOSS_INTERVAL": 3,
         "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 3,
+        "SPAWN_CHUNK_ONE_IN": 24,
         "TAMING_EXPERIENCE": 500.0,
         "TIP_COUNT": 10
       },
@@ -24947,9 +25289,9 @@
         "created": "2026-11-03T16:59:27.8853906+01:00",
         "created_date": "2026-11-03",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/ColossalSquidEntity.java",
-        "last_modified": "2026-11-22T12:09:44.3488681+01:00",
-        "last_modified_date": "2026-11-22",
-        "size_bytes": 115241
+        "last_modified": "2026-12-04T18:14:04.8517603+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 115770
       },
       "id": "ow:colossal_squid",
       "loot": {
@@ -25661,6 +26003,28 @@
         "width": 2.6
       },
       "sounds": [],
+      "spawn": {
+        "biome_modifier": "ow:spawn_colossal_squid",
+        "biomes": [
+          "minecraft:deep_cold_ocean"
+        ],
+        "chunk_one_in": 24,
+        "max_count": 1,
+        "min_count": 1,
+        "weight": 2
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_colossal_squid",
+          "biomes": [
+            "minecraft:deep_cold_ocean"
+          ],
+          "chunk_one_in": 24,
+          "max_count": 1,
+          "min_count": 1,
+          "weight": 2
+        }
+      ],
       "taming": {
         "advancement": "ow:abyssal_terror",
         "breakout": {
@@ -27219,6 +27583,7 @@
         "MAX_SOMNOLENCE": 3500,
         "SOMNOLENCE_LOSS_INTERVAL": 2,
         "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 4,
+        "SPAWN_CHUNK_ONE_IN": 10,
         "TAMING_EXPERIENCE": 90.0
       },
       "cosmetics": [],
@@ -27273,9 +27638,9 @@
         "created": "2026-12-03T21:11:08.4069139+01:00",
         "created_date": "2026-12-03",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/MantaEntity.java",
-        "last_modified": "2026-12-03T21:11:08.4074289+01:00",
-        "last_modified_date": "2026-12-03",
-        "size_bytes": 60524
+        "last_modified": "2026-12-04T18:14:04.8522654+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 63329
       },
       "id": "ow:manta",
       "loot": {
@@ -27895,6 +28260,32 @@
         "width": 2.0
       },
       "sounds": [],
+      "spawn": {
+        "biome_modifier": "ow:spawn_manta",
+        "biomes": [
+          "minecraft:lukewarm_ocean",
+          "minecraft:deep_lukewarm_ocean",
+          "minecraft:warm_ocean"
+        ],
+        "chunk_one_in": 10,
+        "max_count": 2,
+        "min_count": 1,
+        "weight": 3
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_manta",
+          "biomes": [
+            "minecraft:lukewarm_ocean",
+            "minecraft:deep_lukewarm_ocean",
+            "minecraft:warm_ocean"
+          ],
+          "chunk_one_in": 10,
+          "max_count": 2,
+          "min_count": 1,
+          "weight": 3
+        }
+      ],
       "taming": {
         "advancement": "ow:ocean_beauty",
         "breakout": {
@@ -28295,6 +28686,7 @@
         "RESULT_STOLEN": 5,
         "SOMNOLENCE_LOSS_INTERVAL": 2,
         "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 4,
+        "SPAWN_CHUNK_ONE_IN": 12,
         "TAMING_EXPERIENCE": 160.0
       },
       "cosmetics": [],
@@ -28402,9 +28794,9 @@
         "created": "2026-12-03T21:17:51.740195+01:00",
         "created_date": "2026-12-03",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/HammerheadSharkEntity.java",
-        "last_modified": "2026-12-03T21:17:51.7407005+01:00",
-        "last_modified_date": "2026-12-03",
-        "size_bytes": 56064
+        "last_modified": "2026-12-04T19:44:51.621122+01:00",
+        "last_modified_date": "2026-12-04",
+        "size_bytes": 57912
       },
       "id": "ow:hammerhead_shark",
       "loot": {
@@ -28494,7 +28886,7 @@
       "mount": {
         "base_rider_y_offset": 0.4634999999999999,
         "changes_speed_during_combo": false,
-        "combo_speed_multiplier": 2.8,
+        "combo_speed_multiplier": -1.0,
         "increases_speed_during_sprint": false,
         "leaping_vehicle": false,
         "max_vital_energy": 330.0,
@@ -29101,6 +29493,32 @@
         "width": 1.9
       },
       "sounds": [],
+      "spawn": {
+        "biome_modifier": "ow:spawn_hammerhead_shark",
+        "biomes": [
+          "minecraft:lukewarm_ocean",
+          "minecraft:deep_lukewarm_ocean",
+          "minecraft:warm_ocean"
+        ],
+        "chunk_one_in": 12,
+        "max_count": 2,
+        "min_count": 1,
+        "weight": 3
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_hammerhead_shark",
+          "biomes": [
+            "minecraft:lukewarm_ocean",
+            "minecraft:deep_lukewarm_ocean",
+            "minecraft:warm_ocean"
+          ],
+          "chunk_one_in": 12,
+          "max_count": 2,
+          "min_count": 1,
+          "weight": 3
+        }
+      ],
       "taming": {
         "advancement": "ow:bounty_hunter",
         "breakout": {
@@ -29508,6 +29926,12 @@
     ],
     "entity_constants": {
       "AUTO_FEED_HEAL_MULTIPLIER": 0.4,
+      "BABY_HITBOX_MIN_FACTOR": 0.44444445,
+      "BABY_HITBOX_MIN_SIZE": 0.3,
+      "COMBAT_LEASH": 32.0,
+      "COMBAT_MEMORY_TICKS": 120,
+      "COMBAT_RANGE": 20.0,
+      "COMBO_CLICK_BUFFER_TICKS": 4,
       "DEBUG_RESET_PISTE": false,
       "DELAY_BEFORE_BABY_TASK_MAX": 18000,
       "FEED_INTERVAL_TICKS": 60,
@@ -29526,7 +29950,11 @@
       "SECONDARY_SWITCH_COOLDOWN_TICKS": 10,
       "SEDATIVE_DAMAGE_DIVISOR": 2.0,
       "SEDATIVE_MIN_DAMAGE": 0.5,
+      "SERVER_CHARGE_SLACK_TICKS": 3,
+      "SERVER_COOLDOWN_SLACK_TICKS": 10,
       "SLEEPING_SOMNOLENCE_LOSS_FACTOR": 2,
+      "SOFT_COMBO_KNOCKBACK_CAP": 0.45,
+      "SOFT_COMBO_VANILLA_KNOCKBACK": 0.25,
       "SOMNOLENCE_SPREAD_PERCENT": 20,
       "TAMING_DAMAGE_FACTOR": 1.2,
       "TAMING_SPEED_FACTOR": 1.15,
@@ -32348,7 +32776,7 @@
   "meta": {
     "generator": "OW Wiki Data",
     "languages": {
-      "fr_fr": 1451
+      "fr_fr": 1462
     },
     "mod_id": "ow",
     "mod_version": "0.0.1",
@@ -46940,6 +47368,117 @@
         "chunk_one_in": 32,
         "entity": "ow:whale",
         "max_count": 1,
+        "min_count": 1,
+        "weight": 3
+      },
+      {
+        "biome_modifier": "ow:spawn_lion",
+        "biomes": [
+          "minecraft:savanna",
+          "minecraft:savanna_plateau"
+        ],
+        "chunk_one_in": 1,
+        "entity": "ow:lion",
+        "max_count": 4,
+        "min_count": 2,
+        "weight": 8
+      },
+      {
+        "biome_modifier": "ow:spawn_rhinoceros",
+        "biomes": [
+          "minecraft:savanna",
+          "minecraft:savanna_plateau"
+        ],
+        "chunk_one_in": 1,
+        "entity": "ow:rhinoceros",
+        "max_count": 2,
+        "min_count": 1,
+        "weight": 6
+      },
+      {
+        "biome_modifier": "ow:spawn_komodo_dragon",
+        "biomes": [
+          "minecraft:savanna",
+          "minecraft:savanna_plateau"
+        ],
+        "chunk_one_in": 1,
+        "entity": "ow:komodo_dragon",
+        "max_count": 2,
+        "min_count": 1,
+        "weight": 5
+      },
+      {
+        "biome_modifier": "ow:spawn_komodo_dragon_beach",
+        "biomes": [
+          "minecraft:beach"
+        ],
+        "chunk_one_in": 1,
+        "entity": "ow:komodo_dragon",
+        "max_count": 1,
+        "min_count": 1,
+        "weight": 2
+      },
+      {
+        "biome_modifier": "ow:spawn_walrus",
+        "biomes": [
+          "minecraft:snowy_beach",
+          "minecraft:frozen_ocean"
+        ],
+        "chunk_one_in": 3,
+        "entity": "ow:walrus",
+        "max_count": 4,
+        "min_count": 2,
+        "weight": 3
+      },
+      {
+        "biome_modifier": "ow:spawn_vulture",
+        "biomes": [
+          "minecraft:savanna",
+          "minecraft:savanna_plateau",
+          "minecraft:badlands",
+          "minecraft:eroded_badlands",
+          "minecraft:desert"
+        ],
+        "chunk_one_in": 1,
+        "entity": "ow:vulture",
+        "max_count": 3,
+        "min_count": 1,
+        "weight": 6
+      },
+      {
+        "biome_modifier": "ow:spawn_colossal_squid",
+        "biomes": [
+          "minecraft:deep_cold_ocean"
+        ],
+        "chunk_one_in": 24,
+        "entity": "ow:colossal_squid",
+        "max_count": 1,
+        "min_count": 1,
+        "weight": 2
+      },
+      {
+        "biome_modifier": "ow:spawn_manta",
+        "biomes": [
+          "minecraft:lukewarm_ocean",
+          "minecraft:deep_lukewarm_ocean",
+          "minecraft:warm_ocean"
+        ],
+        "chunk_one_in": 10,
+        "entity": "ow:manta",
+        "max_count": 2,
+        "min_count": 1,
+        "weight": 3
+      },
+      {
+        "biome_modifier": "ow:spawn_hammerhead_shark",
+        "biomes": [
+          "minecraft:lukewarm_ocean",
+          "minecraft:deep_lukewarm_ocean",
+          "minecraft:warm_ocean"
+        ],
+        "chunk_one_in": 12,
+        "entity": "ow:hammerhead_shark",
+        "max_count": 2,
         "min_count": 1,
         "weight": 3
       }

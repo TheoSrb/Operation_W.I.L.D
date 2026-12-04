@@ -37,7 +37,6 @@ public record ClientPressedLeftClick(boolean isScreenOpen) implements CustomPack
 
     public static boolean $$0 = true;
 
-    public static boolean showTiredMessage = true;
 
     public static void handle(ClientPressedLeftClick packet, IPayloadContext context) {
         context.enqueueWork(() -> {
@@ -57,17 +56,17 @@ public record ClientPressedLeftClick(boolean isScreenOpen) implements CustomPack
 
                     if (vitalEnergyPercent >= 1.0f) {
                         owEntity.setHasReachedAttackEnergyLimit(true);
-                        if (showTiredMessage) {
+                        if (owEntity.showTiredMessage) {
                             OWUtils.showMessage(player, Component.translatable("tooltip.entityIsTired",
                                             entity.getType().getDescription()),
                                     0xd2c7e8, false);
-                            showTiredMessage = false;
+                            owEntity.showTiredMessage = false;
                         }
                         return;
                     }
 
                     if (entity.getRandom().nextInt(3) == 0) {
-                        showTiredMessage = true;
+                        owEntity.showTiredMessage = true;
                     }
 
                     if (owEntity instanceof TigerEntity tiger && tiger.isPlayerGrab) {
@@ -92,6 +91,8 @@ public record ClientPressedLeftClick(boolean isScreenOpen) implements CustomPack
                     } else if (owEntity.isPauseCombo() && owEntity.getVitalEnergy() <= (owEntity.getVitalEnergyCapacity() - 5)) {
                         owEntity.playerContinueCombo = true;
                         owEntity.setVitalEnergy(owEntity.getVitalEnergy() + 5);
+                    } else if (owEntity.isCombo() && !owEntity.isPauseCombo()) {
+                        owEntity.bufferComboClick();
                     }
                 }
             }

@@ -2,6 +2,7 @@ package net.tiew.operationWild.entity.attacks;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
@@ -130,16 +131,25 @@ public class OWAttackLogic {
      * encore prête.</p>
      */
     public static float getSharedSecondaryProgress(OWEntity entity) {
-        int duration = entity.getSecondaryCooldownDuration();
-        if (duration <= 0) return 0f;
+        if (entity.getSecondaryCooldownDuration() <= 0) return 0f;
 
-        long remaining = (long) entity.getSecondaryCooldown() * 50L;
+        long serverRemaining = (long) entity.getSecondaryCooldown() * 50L;
+        long totalMs = (long) entity.getSecondaryCooldownTotal() * 50L;
+        long remaining = serverRemaining;
         long localEnd = getCooldownEnd(entity.getId(), SHARED_SECONDARY_KEY);
-        if (localEnd != -1L) remaining = Math.max(remaining, localEnd - System.currentTimeMillis());
+        if (localEnd != -1L) {
+            long localRemaining = localEnd - System.currentTimeMillis();
+            if (localRemaining > serverRemaining) {
+                remaining = localRemaining;
+                totalMs = sharedLocalDurationMs.getOrDefault(entity.getId(), totalMs);
+            }
+        }
 
-        if (remaining <= 0L) return 0f;
-        return Math.min(1f, (float) remaining / ((long) duration * 50L));
+        if (remaining <= 0L || totalMs <= 0L) return 0f;
+        return Math.min(1f, (float) remaining / totalMs);
     }
+
+    private static final Map<Integer, Long> sharedLocalDurationMs = new HashMap<>();
 
     /** Cette carte est-elle indisponible pour cause de recharge, commune ou propre ? */
     private static boolean isAttackOnCooldown(OWEntity entity, OWAttack attack) {
@@ -151,8 +161,9 @@ public class OWAttackLogic {
     /** Arme la prédiction locale, sur le compteur commun quand la carte en relève. */
     private static void armCooldown(OWEntity entity, OWAttack attack) {
         if (isSharedSecondary(entity, attack)) {
-            setCooldownEnd(entity.getId(), SHARED_SECONDARY_KEY,
-                    System.currentTimeMillis() + (long) entity.getSecondaryCooldownDuration() * 50L);
+            long durationMs = (long) entity.secondaryCooldownTicksFor(attack.getId()) * 50L;
+            sharedLocalDurationMs.put(entity.getId(), durationMs);
+            setCooldownEnd(entity.getId(), SHARED_SECONDARY_KEY, System.currentTimeMillis() + durationMs);
             return;
         }
         setCooldownEnd(entity.getId(), attack.getId(),
@@ -171,6 +182,22 @@ public class OWAttackLogic {
         cooldownEndMs.remove(packKey(entityId, attackId));
         removeUltimateStart(entityId, attackId);
         ultimateWowEffectStartMs = -1L;
+
+        Entity rejectedEntity = Minecraft.getInstance().level != null ? Minecraft.getInstance().level.getEntity(entityId) : null;
+        if (rejectedEntity instanceof OWEntity rejectedOw && hasSharedSecondaryCooldown(rejectedOw)
+                && OWAttacksHandler.getSecondaryAttacks(rejectedOw).stream().anyMatch(a -> a.getId() == attackId)) {
+            cooldownEndMs.remove(packKey(entityId, SHARED_SECONDARY_KEY));
+            sharedLocalDurationMs.remove(entityId);
+        }
+        if (rejectedEntity instanceof TigerEntity rejectedTiger) {
+            if (attackId == OWAttacksHandler.ATTACK_JUMP_ID) rejectedTiger.cancelPredictedLeap();
+            if (attackId == OWAttacksHandler.PRIMAL_ROAR_ID && isCharging && currentAttack != null
+                    && currentAttack.getId() == attackId) {
+                isCharging = false;
+                currentAttack = null;
+            }
+            if (attackId == OWAttacksHandler.PRIMAL_ROAR_ID) rejectedTiger.setRoarCharging(false);
+        }
 
         if (attackId == OWAttacksHandler.MANTA_SPIN_ID && Minecraft.getInstance().level != null
                 && Minecraft.getInstance().level.getEntity(entityId) instanceof MantaEntity manta) {
@@ -289,8 +316,18 @@ public class OWAttackLogic {
 
     /** Enregistre un clic sur une carte d'attaque (ID ≥ 1). */
     public static void recordAttackClick(int attackId, boolean invalid) {
-        clickAnimTimeByAttackId.put(attackId, System.currentTimeMillis());
+        long now = System.currentTimeMillis();
+        clickAnimTimeByAttackId.put(attackId, now);
         clickAnimInvalidByAttackId.put(attackId, invalid);
+        if (invalid && attackId != OWAttacksHandler.MANTA_SPIN_ID) refusalLockUntilMs.put(attackId, now + REFUSAL_LOCK_MS);
+    }
+
+    public static final long REFUSAL_LOCK_MS = 300L;
+    private static final Map<Integer, Long> refusalLockUntilMs = new HashMap<>();
+
+    private static boolean isRefusalLocked(int attackId) {
+        Long until = refusalLockUntilMs.get(attackId);
+        return until != null && System.currentTimeMillis() < until;
     }
 
     /** Enregistre un clic sur la carte combo (carte 0). */
@@ -1097,10 +1134,13 @@ public class OWAttackLogic {
         recordAttackClick(attack.getId(), false);
     }
 
+    private static long hippoRollStartedMs = 0L;
+
     private static void handleHippoRollToggle(OWAttack attack,
                                               net.tiew.operationWild.entity.animals.aquatic.HippopotamusEntity hippo,
                                               Player player) {
         if (hippo.isRolling()) {
+            if (System.currentTimeMillis() - hippoRollStartedMs < REFUSAL_LOCK_MS) return;
             PacketDistributor.sendToServer(
                     new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_EXECUTE, 0f));
             recordAttackClick(attack.getId(), false);
@@ -1121,6 +1161,7 @@ public class OWAttackLogic {
 
         PacketDistributor.sendToServer(
                 new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_EXECUTE, 0f));
+        hippoRollStartedMs = System.currentTimeMillis();
         recordAttackClick(attack.getId(), false);
     }
 
@@ -2179,6 +2220,7 @@ public class OWAttackLogic {
         }
 
         OWAttack gust = OWAttacksHandler.VultureAttacks.GUST;
+        if (isRefusalLocked(gust.getId())) return;
         if (!vulture.canUseGust()) {
             recordAttackClick(gust.getId(), true);
             return;
@@ -2256,22 +2298,42 @@ public class OWAttackLogic {
     private static long rightPressPendingMs = 0L;
     private static final long RIGHT_CLICK_HOLD_TO_START_MS = OWAttacksConstants.Kangaroo.WHIRLWIND_HOLD_TO_START_MS;
 
+    private static boolean rightPressHoldGated = false;
+    private static int rightPressAttackId = -1;
+
     private static boolean deferRightPress(OWEntity owEntity, Player player) {
         if (rightPressPending) return true;
         if (playerHoldsUsableItem(player)) return false;
         OWAttack instant = OWAttacksHandler.findInstantAttack(owEntity, GLFW.GLFW_MOUSE_BUTTON_RIGHT);
         OWChargedAttack charged = OWAttacksHandler.findChargedAttack(owEntity, GLFW.GLFW_MOUSE_BUTTON_RIGHT);
         if (instant == null && charged == null) return false;
-        if (instant != null && (instant.getId() == OWAttacksHandler.WHIRLWIND_FISTS_ID
-                || instant.getId() == OWAttacksHandler.FEATHER_VOLLEY_ID
-                || instant.getId() == OWAttacksHandler.KOMODO_ACID_SPIT_ID
-                || instant.getId() == OWAttacksHandler.RHINO_CHARGE_ID
-                || instant.getId() == OWAttacksHandler.MANTA_SPIN_ID
-                || instant.getId() == OWAttacksHandler.HAMMERHEAD_CONTRACT_ID
-                || instant.getId() == OWAttacksHandler.WALRUS_BLUBBER_ID)) return false;
+        int attackId = instant != null ? instant.getId() : charged.getId();
+        if (isRefusalLocked(attackId)) return true;
+        boolean holdGated = instant != null ? isHoldGated(attackId, owEntity) : charged.getMinChargeMs() > 120L;
+        if (instant != null && !holdGated) return false;
         rightPressPending = true;
+        rightPressHoldGated = holdGated;
+        rightPressAttackId = attackId;
         rightPressPendingMs = System.currentTimeMillis();
         return true;
+    }
+
+    private static boolean isHoldGated(int attackId, OWEntity owEntity) {
+        if (attackId == OWAttacksHandler.WATER_SPRAY_ID) return !elephantSprayHeld;
+        if (attackId == OWAttacksHandler.VENOM_FANGS_ID) return owEntity instanceof BoaEntity boa && !boa.isVenomArmed();
+        if (attackId == OWAttacksHandler.HIPPO_ROLL_ID)
+            return owEntity instanceof net.tiew.operationWild.entity.animals.aquatic.HippopotamusEntity hippo && !hippo.isRolling();
+        if (attackId == OWAttacksHandler.LIFE_LINK_ID)
+            return owEntity instanceof net.tiew.operationWild.entity.animals.terrestrial.PeacockEntity peacock && !peacock.isLinking();
+        if (attackId == OWAttacksHandler.FEATHER_VOLLEY_ID)
+            return owEntity instanceof net.tiew.operationWild.entity.animals.terrestrial.PeacockEntity peacock && !peacock.isFeatherAiming();
+        if (attackId == OWAttacksHandler.GIRAFFE_BLESSING_ID) return true;
+        if (attackId == OWAttacksHandler.ABYSSAL_GRAB_ID)
+            return owEntity instanceof net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity squid
+                    && squid.getGrabPhase() == net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity.GRAB_NONE;
+        if (attackId == OWAttacksHandler.RHINO_CHARGE_ID) return owEntity instanceof RhinocerosEntity rhino && !rhino.isChargeRunning();
+        if (attackId == OWAttacksHandler.HAMMERHEAD_CONTRACT_ID) return owEntity instanceof HammerheadSharkEntity shark && !shark.hasContract();
+        return false;
     }
 
     private static void replayRightPress(boolean backdate) {
@@ -2349,7 +2411,7 @@ public class OWAttackLogic {
             // Curseur sur un bloc à portée : coffre, porte, établi, pose de bloc.
             if (mc.hitResult != null && mc.hitResult.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) return;
 
-            handleRedPandaHealOrb(redPanda);
+            if (!isRefusalLocked(OWAttacksHandler.HEAL_SNACK_ID)) handleRedPandaHealOrb(redPanda);
             event.setCanceled(true);
             return;
         }
@@ -2393,8 +2455,18 @@ public class OWAttackLogic {
             }
             if (mc.hitResult != null && mc.hitResult.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) return;
 
-            chameleonTonguePressMs = handleChameleonTongue(chameleon) ? System.currentTimeMillis() : -1L;
+            chameleonTonguePressMs = !isRefusalLocked(OWAttacksHandler.TONGUE_VINE_ID) && handleChameleonTongue(chameleon) ? System.currentTimeMillis() : -1L;
             event.setCanceled(true);
+            return;
+        }
+
+        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT && owEntity instanceof TigerEntity grabTiger
+                && grabTiger.isRiddenGrab()) {
+            if (event.getAction() == GLFW.GLFW_PRESS) {
+                PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.ATTACK_JUMP_ID, OWAttackPacket.ACTION_EXECUTE, 0f));
+                recordAttackClick(OWAttacksHandler.ATTACK_JUMP_ID, false);
+                event.setCanceled(true);
+            }
             return;
         }
 
@@ -2405,6 +2477,10 @@ public class OWAttackLogic {
             }
             if (event.getAction() == GLFW.GLFW_RELEASE && rightPressPending) {
                 rightPressPending = false;
+                if (rightPressHoldGated) {
+                    recordAttackClick(rightPressAttackId, true);
+                    return;
+                }
                 replayRightPress(false);
             }
         }
@@ -2716,6 +2792,7 @@ public class OWAttackLogic {
                 }
             }  else {
                 shortChargeCooldownEndMs = System.currentTimeMillis() + 300L;
+                recordAttackClick(attack.getId(), true);
                 PacketDistributor.sendToServer(
                         new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
                 if (owEntity instanceof TigerEntity tiger) {

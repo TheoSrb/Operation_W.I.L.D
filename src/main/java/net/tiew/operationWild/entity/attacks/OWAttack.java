@@ -179,7 +179,7 @@ public class OWAttack {
     }
 
     public float getEnergyRequired() {
-        return energyRequired;
+        return isUltimate() ? 0f : energyRequired;
     }
 
     public void setEnergyRequired(float energyRequired) {

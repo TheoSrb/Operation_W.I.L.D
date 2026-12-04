@@ -591,7 +591,7 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
 
         if (this.getDeltaMovement().horizontalDistanceSqr() < 0.0001) return;
 
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 200L) return;
         lastStepSoundMs = now;
 
@@ -601,18 +601,16 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
         BlockPos pos = this.blockPosition();
         SoundType soundtype = blockState.getSoundType(this.level(), pos, this);
 
-        for (int i = 0; i < 7; i++) {
-            this.level().playLocalSound(
-                    this.getX(),
-                    this.getY(),
-                    this.getZ(),
-                    soundtype.getStepSound(),
-                    this.getSoundSource(),
-                    soundtype.getVolume() * 0.15F,
-                    soundtype.getPitch() * pitchMod,
-                    false
-            );
-        }
+        this.level().playLocalSound(
+                this.getX(),
+                this.getY(),
+                this.getZ(),
+                soundtype.getStepSound(),
+                this.getSoundSource(),
+                soundtype.getVolume() * 0.64F,
+                soundtype.getPitch() * pitchMod,
+                false
+        );
     }
 
     public void onLeftFootDown() {
@@ -1245,12 +1243,6 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
         if (isRoaring() || isCalling()) return false;
         if (getUltimateKillCount() < OWAttacksConstants.Lion.ROAR_KILLS_REQUIRED) return false;
 
-        float cost = OWAttacksConstants.Lion.ROAR_ENERGY;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
-            canShowVitalEnergyLack = true;
-            return false;
-        }
-        setVitalEnergy(0);
 
         setUltimateKillCount(0);
         resetCombo(0);
@@ -2150,12 +2142,6 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
         if (getUltimateKillCount() < OWAttacksConstants.Lion.DISTRESS_KILLS_REQUIRED) return false;
         if (!isWoundedEnoughForDistress() || distressResponders().isEmpty()) return false;
 
-        float cost = OWAttacksConstants.Lion.DISTRESS_ENERGY;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
-            canShowVitalEnergyLack = true;
-            return false;
-        }
-        setVitalEnergy(getVitalEnergy() + cost);
 
         setUltimateKillCount(0);
         resetCombo(0);

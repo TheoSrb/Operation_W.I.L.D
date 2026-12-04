@@ -147,13 +147,15 @@ public class OWAttacksInformation {
             new AttackSlot(0, 0, "LMB",
                 title("ow.attacks.tiger.combo.title"),
                 e -> desc("ow.attacks.tiger.combo.desc",
-                    val("0.5"), val(e.getDamageToClient() / 3))
+                    val("0.6"), val(e.getDamageToClient() / 3))
             ),
 
             new AttackSlot(20, 0, "RMB",
                 title("ow.attacks.tiger.bond.title"),
                 e -> desc("ow.attacks.tiger.bond.desc",
-                    val(OWAttacksConstants.Tiger.SECONDARY_COOLDOWN_TICKS / 20))
+                    val((int) OWAttacksConstants.Tiger.BOND_MIN_RANGE),
+                    val((int) OWAttacksConstants.Tiger.BOND_MAX_RANGE),
+                    val(OWAttacksConstants.Tiger.BOND_COOLDOWN_TICKS / 20))
             ),
 
             new AttackSlot(40, 0, "RMB",
@@ -162,7 +164,7 @@ public class OWAttacksInformation {
                     val(OWAttacksConstants.Tiger.PRIMAL_ROAR_CHARGE_MS / 1000),
                     val((int) OWAttacksConstants.Tiger.PRIMAL_ROAR_RADIUS),
                     val(OWAttacksConstants.Tiger.PRIMAL_ROAR_FEAR_TICKS / 20),
-                    val(OWAttacksConstants.Tiger.SECONDARY_COOLDOWN_TICKS / 20))
+                    val(OWAttacksConstants.Tiger.PRIMAL_ROAR_COOLDOWN_TICKS / 20))
             ),
 
             new AttackSlot(60, 0, "X",
@@ -171,14 +173,19 @@ public class OWAttacksInformation {
                     val(OWAttacksConstants.Tiger.SHADOW_STRIKE_DURATION_TICKS / 20),
                     val("15"),
                     val("25"),
+                    val(Math.round(OWAttacksConstants.Tiger.PREDATOR_THRESHOLD * 100)),
+                    val(Math.round(OWAttacksConstants.Tiger.EXECUTION_DAMAGE_RATIO * 100)),
                     val(String.valueOf(OWAttacksConstants.Tiger.SHADOW_STRIKE_COOLDOWN_TICKS / 20)))
             ),
 
             new AttackSlot(-1, -1, "",
                 title("ow.attacks.tiger.predator_sense.title"),
                 e -> desc("ow.attacks.tiger.predator_sense.desc",
-                        val("30"),
-                        val("32"))
+                        val(Math.round(OWAttacksConstants.Tiger.PREDATOR_THRESHOLD * 100)),
+                        val((int) OWAttacksConstants.Tiger.PREDATOR_RADIUS),
+                        val(Math.round(OWAttacksConstants.Tiger.SCENT_THRESHOLD * 100)),
+                        val((int) OWAttacksConstants.Tiger.SCENT_RADIUS),
+                        val(OWAttacksConstants.Tiger.SCENT_DURATION_TICKS / 20))
             )
 
         ));

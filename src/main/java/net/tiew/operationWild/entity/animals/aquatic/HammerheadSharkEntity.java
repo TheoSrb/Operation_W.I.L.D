@@ -333,7 +333,7 @@ public class HammerheadSharkEntity extends OWWaterEntity implements IOWEntity, I
 
     @Override
     public float vehicleComboSpeedMultiplier() {
-        return 2.8f;
+        return -1f;
     }
 
     @Override
@@ -889,11 +889,6 @@ public class HammerheadSharkEntity extends OWWaterEntity implements IOWEntity, I
         if (this.level().isClientSide() || isFrenzied()) return false;
         int points = getBountyPoints();
         if (points <= 0 || this.isSitting() || this.isKnockedOut() || isStranded()) return false;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - OWAttacksConstants.HammerheadShark.FRENZY_ENERGY) {
-            canShowVitalEnergyLack = true;
-            return false;
-        }
-        setVitalEnergy(getVitalEnergy() + OWAttacksConstants.HammerheadShark.FRENZY_ENERGY);
         if (this.isCombo()) {
             resetCombo(0);
             actualAttackNumber = 0;
@@ -1343,5 +1338,18 @@ public class HammerheadSharkEntity extends OWWaterEntity implements IOWEntity, I
         private boolean canHunt() {
             return isInWater() && !isVehicle() && !isSitting() && !isKnockedOut() && !isSedatedFleeing();
         }
+    }
+
+    public static final int SPAWN_CHUNK_ONE_IN = 12;
+    private static final int SPAWN_MIN_DEPTH = 5;
+    private static final long SPAWN_CHUNK_SALT = 264019837L;
+
+    public static boolean checkHammerheadSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.Animal> type, net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.entity.MobSpawnType spawnType, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource random) {
+        return isOpenWaterSpawn(level, pos, SPAWN_MIN_DEPTH, SPAWN_CHUNK_ONE_IN, SPAWN_CHUNK_SALT);
+    }
+
+    @Override
+    public boolean checkSpawnRules(net.minecraft.world.level.LevelAccessor level, net.minecraft.world.entity.MobSpawnType spawnType) {
+        return true;
     }
 }

@@ -199,6 +199,7 @@ public class WalrusModel<T extends WalrusEntity> extends OWComboModel<T> impleme
 
     @Override
     public void setupAnim(T walrus, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.prevLimbSwing = OWStepTracker.begin(walrus, limbSwing, ageInTicks);
         this.root().getAllParts().forEach(ModelPart::resetPose);
 
         float sedation = OWSedationAnimator.weight(walrus, SEDATION, ageInTicks);
@@ -220,7 +221,7 @@ public class WalrusModel<T extends WalrusEntity> extends OWComboModel<T> impleme
             this.head.zScale *= headScale;
         }
 
-        this.prevLimbSwing = limbSwing;
+        OWStepTracker.end(walrus, limbSwing);
 
         captureBodyState(walrus);
     }

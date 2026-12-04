@@ -64,7 +64,6 @@ public class GiraffeAutoHealGoal extends Goal {
     private boolean shouldRaiseSentinel(List<LivingEntity> allies) {
         if (giraffe.isSentinelActive() || giraffe.level().getGameTime() < nextSentinelTick) return false;
         if (giraffe.getSentinelCharge() < OWAttacksConstants.Giraffe.SENTINEL_BLESSINGS_REQUIRED) return false;
-        if (giraffe.getVitalEnergy() > giraffe.getVitalEnergyCapacity() - OWAttacksConstants.Giraffe.SENTINEL_ENERGY) return false;
 
         int wounded = 0;
         for (LivingEntity ally : allies) {

@@ -621,7 +621,7 @@ public class HippopotamusEntity extends OWSemiWaterEntity implements IOWEntity, 
 
         if (this.getDeltaMovement().horizontalDistanceSqr() < 0.0001) return;
 
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 160L) return;
         lastStepSoundMs = now;
 
@@ -631,18 +631,16 @@ public class HippopotamusEntity extends OWSemiWaterEntity implements IOWEntity, 
         BlockPos pos = this.blockPosition();
         SoundType soundtype = blockState.getSoundType(this.level(), pos, this);
 
-        for (int i = 0; i < 6; i++) {
-            this.level().playLocalSound(
-                    this.getX(),
-                    this.getY(),
-                    this.getZ(),
-                    soundtype.getStepSound(),
-                    this.getSoundSource(),
-                    soundtype.getVolume() * (riverBed ? 0.1F : 0.18F),
-                    soundtype.getPitch() * pitchMod * (riverBed ? 0.6F : 1.0F),
-                    false
-            );
-        }
+        this.level().playLocalSound(
+                this.getX(),
+                this.getY(),
+                this.getZ(),
+                soundtype.getStepSound(),
+                this.getSoundSource(),
+                soundtype.getVolume() * (riverBed ? 0.1F : 0.18F) * 3.83F,
+                soundtype.getPitch() * pitchMod * (riverBed ? 0.6F : 1.0F),
+                false
+        );
 
         if (riverBed) stirRiverBed(blockState);
     }
@@ -1201,12 +1199,6 @@ public class HippopotamusEntity extends OWSemiWaterEntity implements IOWEntity, 
         if (getUltimateKillCount() < OWAttacksConstants.Hippopotamus.FURY_KILLS_REQUIRED) return false;
         if (isRolling() || isRollStaggered()) return false;
 
-        float cost = OWAttacksConstants.Hippopotamus.FURY_ENERGY;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
-            canShowVitalEnergyLack = true;
-            return false;
-        }
-        setVitalEnergy(0);
 
         setUltimateKillCount(0);
         resetCombo(0);

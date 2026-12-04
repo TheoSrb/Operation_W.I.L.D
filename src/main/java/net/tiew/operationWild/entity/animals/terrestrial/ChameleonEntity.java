@@ -496,7 +496,7 @@ public class ChameleonEntity extends OWEntity implements IOWEntity, IOWTamable, 
         if (this.isPassenger()) return;
         if (this.getDeltaMovement().horizontalDistanceSqr() < 0.0001) return;
 
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 200L) return;
         lastStepSoundMs = now;
 
@@ -1522,12 +1522,6 @@ public class ChameleonEntity extends OWEntity implements IOWEntity, IOWTamable, 
         Player carrier = getCarrier();
         if (carrier == null || carrier.getVehicle() != null) return false;
 
-        float cost = OWAttacksConstants.Chameleon.MIMICRY_ENERGY;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
-            canShowVitalEnergyLack = true;
-            return false;
-        }
-        setVitalEnergy(getVitalEnergy() + cost);
 
         releaseTongue(true);
         clearPendingShot();

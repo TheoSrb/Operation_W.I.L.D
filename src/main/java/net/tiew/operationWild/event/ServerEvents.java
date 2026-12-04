@@ -49,6 +49,52 @@ import java.util.List;
 @EventBusSubscriber(modid = OperationWild.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
 public class ServerEvents {
 
+    private static final java.util.Map<java.util.UUID, Float> WATER_PRESSURE_TIMERS = new java.util.HashMap<>();
+
+    @SubscribeEvent
+    public static void onServerPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player)) return;
+
+        int waterDepth = player.isInWater() ? (int) (player.level().getSeaLevel() - player.getY()) : -1;
+        float waterPressure = net.tiew.operationWild.core.OWUtils.getWaterPressure(waterDepth);
+        boolean inSubmarine = player.getRootVehicle() instanceof net.tiew.operationWild.entity.misc.Submarine;
+
+        if (waterPressure >= 4 && !player.isCreative() && !player.isSpectator() && !inSubmarine) {
+            float damageInterval = Math.max((-1.25f * waterPressure + 65) / 30.0f, 0.1f);
+            float damageTimer = WATER_PRESSURE_TIMERS.getOrDefault(player.getUUID(), 0.0f) + 0.05f;
+            if (damageTimer >= damageInterval) {
+                player.invulnerableTime = 0;
+                player.hurt(net.tiew.operationWild.core.OWDamageSources.createWaterPressureDamage(player.serverLevel()), 1);
+                player.invulnerableTime = 0;
+                damageTimer = 0.0f;
+            }
+            WATER_PRESSURE_TIMERS.put(player.getUUID(), damageTimer);
+
+            if (player.tickCount % 100 == 0) {
+                player.displayClientMessage(net.minecraft.network.chat.Component.translatable("tooHighPressure")
+                        .withStyle(net.minecraft.ChatFormatting.YELLOW), true);
+            }
+            player.addEffect(new net.minecraft.world.effect.MobEffectInstance(OWEffects.WATER_PRESSURE_EFFECT.getDelegate(), 100, 0, false, true));
+        } else {
+            WATER_PRESSURE_TIMERS.remove(player.getUUID());
+            if (player.hasEffect(OWEffects.WATER_PRESSURE_EFFECT.getDelegate())) player.removeEffect(OWEffects.WATER_PRESSURE_EFFECT.getDelegate());
+        }
+
+        if (!player.isCreative() && (player.getMainHandItem().is(OWItems.SEABUG.get()) || player.getOffhandItem().is(OWItems.SEABUG.get()))) {
+            player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 5, 1, false, false, false));
+        }
+
+        if (player.hasEffect(OWEffects.BLEEDING_EFFECT.getDelegate()) && !player.isCreative()) {
+            player.setSprinting(false);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLoggedOutDismount(PlayerEvent.PlayerLoggedOutEvent event) {
+        WATER_PRESSURE_TIMERS.remove(event.getEntity().getUUID());
+        if (event.getEntity().isPassenger()) event.getEntity().stopRiding();
+    }
+
     @SubscribeEvent
     public static void onSwallowedPlayerAttack(net.neoforged.neoforge.event.entity.player.AttackEntityEvent event) {
         if (net.tiew.operationWild.entity.animals.aquatic.OrcaEntity.isSwallowed(event.getEntity())) {

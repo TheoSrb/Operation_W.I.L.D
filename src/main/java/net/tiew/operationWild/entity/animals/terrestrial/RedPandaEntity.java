@@ -839,7 +839,7 @@ public class RedPandaEntity extends OWEntity implements IOWEntity, IOWTamable, n
 
         if (this.getDeltaMovement().horizontalDistanceSqr() < 0.0001) return;
 
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 200L) return;
         lastStepSoundMs = now;
 
@@ -849,18 +849,16 @@ public class RedPandaEntity extends OWEntity implements IOWEntity, IOWTamable, n
         BlockPos pos = this.blockPosition();
         SoundType soundtype = blockState.getSoundType(this.level(), pos, this);
 
-        for (int i = 0; i < 3; i++) {
-            this.level().playLocalSound(
-                    this.getX(),
-                    this.getY(),
-                    this.getZ(),
-                    soundtype.getStepSound(),
-                    this.getSoundSource(),
-                    soundtype.getVolume() * 0.08F,
-                    soundtype.getPitch() * pitchMod,
-                    false
-            );
-        }
+        this.level().playLocalSound(
+                this.getX(),
+                this.getY(),
+                this.getZ(),
+                soundtype.getStepSound(),
+                this.getSoundSource(),
+                soundtype.getVolume() * 0.18F,
+                soundtype.getPitch() * pitchMod,
+                false
+        );
     }
 
     public void onLeftFootDown() {
@@ -1586,12 +1584,6 @@ public class RedPandaEntity extends OWEntity implements IOWEntity, IOWTamable, n
         Player carrier = getCarrier();
         if (carrier != null && carrier.getVehicle() != null) return false;
 
-        float cost = OWAttacksConstants.RedPanda.FEAST_ENERGY;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
-            canShowVitalEnergyLack = true;
-            return false;
-        }
-        setVitalEnergy(getVitalEnergy() + cost);
 
         int duration = feastDurationTicks();
         this.entityData.set(FEAST_CHARGE, 0);

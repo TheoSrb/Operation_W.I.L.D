@@ -208,6 +208,7 @@ public class RhinocerosModel<T extends RhinocerosEntity> extends OWComboModel<T>
 
     @Override
     public void setupAnim(T rhinoceros, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.prevLimbSwing = OWStepTracker.begin(rhinoceros, limbSwing, ageInTicks);
         this.root().getAllParts().forEach(ModelPart::resetPose);
 
         float sedation = OWSedationAnimator.weight(rhinoceros, SEDATION, ageInTicks);
@@ -228,7 +229,7 @@ public class RhinocerosModel<T extends RhinocerosEntity> extends OWComboModel<T>
             this.head.zScale *= headScale;
         }
 
-        this.prevLimbSwing = limbSwing;
+        OWStepTracker.end(rhinoceros, limbSwing);
 
         captureBodyState(rhinoceros);
     }

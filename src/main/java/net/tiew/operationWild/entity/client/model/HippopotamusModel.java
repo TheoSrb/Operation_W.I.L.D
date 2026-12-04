@@ -229,8 +229,9 @@ public class HippopotamusModel<T extends HippopotamusEntity> extends OWComboMode
 
     @Override
     public void setupAnim(T hippo, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.prevLimbSwing = OWStepTracker.begin(hippo, limbSwing, ageInTicks);
         float prevSwing = this.prevLimbSwing;
-        this.prevLimbSwing = limbSwing;
+        OWStepTracker.end(hippo, limbSwing);
         this.root().getAllParts().forEach(ModelPart::resetPose);
 
         float sedation = OWSedationAnimator.weight(hippo, SEDATION, ageInTicks);

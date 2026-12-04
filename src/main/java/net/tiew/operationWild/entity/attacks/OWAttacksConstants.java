@@ -14,6 +14,30 @@ public class OWAttacksConstants {
         public static final int SECONDARY_COOLDOWN_TICKS = 800;
         public static final float JUMP_POWER = 1.75f;
         public static final float JUMP_ENERGY = 100f;
+        public static final int BOND_COOLDOWN_TICKS = 320;
+        public static final int PRIMAL_ROAR_COOLDOWN_TICKS = 800;
+        public static final long BOND_MIN_CHARGE_MS = 1000L;
+        public static final long BOND_MAX_CHARGE_MS = 2000L;
+        public static final float BOND_MIN_RANGE = 8f;
+        public static final float BOND_MAX_RANGE = 22f;
+        public static final double BOND_LOCK_CONE_COS = Math.cos(Math.toRadians(10.0));
+        public static final int BOND_BLEED_TICKS = 80;
+        public static final int BOND_BLEED_AMPLIFIER = 4;
+        public static final float GRAB_DRAG_SPEED_FACTOR = 0.30f;
+        public static final float GRAB_CARRY_FORWARD_FACTOR = 1.2f;
+        public static final float GRAB_DRAG_TURN_DEGREES = 9f;
+        public static final double GRAB_THROW_HORIZONTAL = 0.9;
+        public static final double GRAB_THROW_VERTICAL = 0.5;
+        public static final int GRAB_THROW_COOLDOWN_TICKS = 40;
+        public static final float AI_GRAB_BITE_FACTOR = 0.2f;
+        public static final int AI_GRAB_BITE_INTERVAL = 10;
+        public static final int AI_GRAB_MAX_TICKS = 60;
+        public static final float RIDING_JUMP_MOMENTUM_KEEP = 0.9f;
+        public static final float EXECUTION_DAMAGE_RATIO = 0.30f;
+        public static final int SCENT_STILL_TICKS = 40;
+        public static final int SCENT_DURATION_TICKS = 300;
+        public static final float SCENT_RADIUS = 48f;
+        public static final float SCENT_THRESHOLD = 0.50f;
 
         public static final int SHADOW_STRIKE_KILLS_REQUIRED = 5;
         public static final int SHADOW_STRIKE_DURATION_TICKS = 200;
@@ -283,6 +307,8 @@ public class OWAttacksConstants {
     public static class Kodiak {
         public static final int PAW_SLAM_COOLDOWN_TICKS = 800;
         public static final float PAW_SLAM_ENERGY = 100f;
+        public static final long PAW_SLAM_MIN_CHARGE_MS = 1000L;
+        public static final long PAW_SLAM_MAX_CHARGE_MS = 3000L;
 
         public static final int NAP_KILLS_REQUIRED = 5;
         public static final int NAP_DURATION_TICKS = 500;
@@ -295,6 +321,8 @@ public class OWAttacksConstants {
     public static class Crocodile {
         public static final int MOUTH_SLAM_COOLDOWN_TICKS = 600;
         public static final float MOUTH_SLAM_ENERGY = 100f;
+        public static final long MOUTH_SLAM_MIN_CHARGE_MS = 1000L;
+        public static final long MOUTH_SLAM_MAX_CHARGE_MS = 3000L;
 
         public static final int PRIMAL_DIVE_KILLS_REQUIRED = 5;
         public static final int PRIMAL_DIVE_COOLDOWN_TICKS = 1200;

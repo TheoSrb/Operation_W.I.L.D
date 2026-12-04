@@ -29,6 +29,10 @@ import org.joml.Vector3f;
 
 public class OWUtils {
 
+    public static float getWaterPressure(int waterDepth) {
+        return (1 + 0.1f * waterDepth + 0.005f * waterDepth * waterDepth + Math.max(0, waterDepth - 70) * 0.75f) / 2.125f;
+    }
+
     private static final double HEFT_PENETRATION = 0.8;
 
     /**

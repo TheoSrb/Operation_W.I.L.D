@@ -56,6 +56,8 @@ public class OWFollowOwnerGoal extends Goal {
             return false;
         } else if (this.tamable.distanceToSqr($$0) < (double)(this.startDistance * this.startDistance)) {
             return false;
+        } else if (this.tamable.combatHoldsOwnerFollow($$0)) {
+            return false;
         } else {
             this.owner = $$0;
             return true;
@@ -72,6 +74,8 @@ public class OWFollowOwnerGoal extends Goal {
         } else if (this.tamable.unableToMoveToOwner()) {
             return false;
         } else if (!this.tamable.canFollowOwner(this.owner)) {
+            return false;
+        } else if (this.tamable.combatHoldsOwnerFollow(this.owner)) {
             return false;
         } else {
             return !(this.tamable.distanceToSqr(this.owner) <= (double)(this.stopDistance * this.stopDistance));

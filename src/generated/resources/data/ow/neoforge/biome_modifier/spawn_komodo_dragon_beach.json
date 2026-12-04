@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "minecraft:beach",
+  "spawners": {
+    "type": "ow:komodo_dragon",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 2
+  }
+}

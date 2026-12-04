@@ -519,7 +519,7 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
         if (this.isInWater()) return;
         if (this.getDeltaMovement().horizontalDistanceSqr() < 0.0001) return;
 
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 110L) return;
         lastStepSoundMs = now;
 
@@ -528,10 +528,8 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
 
         BlockPos pos = this.blockPosition();
         SoundType soundtype = blockState.getSoundType(this.level(), pos, this);
-        for (int i = 0; i < 4; i++) {
-            this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), soundtype.getStepSound(), this.getSoundSource(),
-                    soundtype.getVolume() * 0.2F, soundtype.getPitch() * pitchMod, false);
-        }
+        this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), soundtype.getStepSound(), this.getSoundSource(),
+                soundtype.getVolume() * 0.57F, soundtype.getPitch() * pitchMod, false);
         this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_STEP, this.getSoundSource(),
                 volume, pitchMod, false);
     }

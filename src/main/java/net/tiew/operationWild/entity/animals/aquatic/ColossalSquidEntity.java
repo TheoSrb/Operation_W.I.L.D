@@ -1967,12 +1967,6 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         if (!canUseUltimate()) return false;
         if (this.isSitting() || this.isNapping() || this.isSleeping() || this.isBeached()) return false;
 
-        float cost = OWAttacksConstants.ColossalSquid.INK_ENERGY;
-        if (this.getVitalEnergy() > this.getVitalEnergyCapacity() - cost) {
-            this.canShowVitalEnergyLack = true;
-            return false;
-        }
-        this.setVitalEnergy(0);
         this.setUltimateKillCount(0);
 
         this.pendingInk = true;
@@ -2479,5 +2473,18 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
     @Override
     protected int experienceRewardMax() {
         return 20;
+    }
+
+    public static final int SPAWN_CHUNK_ONE_IN = 24;
+    private static final int SPAWN_MIN_DEPTH = 16;
+    private static final long SPAWN_CHUNK_SALT = 731946205L;
+
+    public static boolean checkColossalSquidSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.Animal> type, net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.entity.MobSpawnType spawnType, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource random) {
+        return isOpenWaterSpawn(level, pos, SPAWN_MIN_DEPTH, SPAWN_CHUNK_ONE_IN, SPAWN_CHUNK_SALT);
+    }
+
+    @Override
+    public boolean checkSpawnRules(net.minecraft.world.level.LevelAccessor level, net.minecraft.world.entity.MobSpawnType spawnType) {
+        return true;
     }
 }

@@ -261,6 +261,10 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
     }
 
     /** Length in seconds of one wing beat for the given flight state; match it to the flight animations so sound and wings stay in sync. */
+    public float wingFlapPitch() {
+        return 1f;
+    }
+
     public float flapCycleSeconds(int state) {
         return state == FLIGHT_FAST ? 0.5f : 1.0f;
     }
@@ -422,14 +426,14 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
         if (this.level() instanceof ServerLevel server) spawnTakeoffDust(server);
         SoundEvent flap = wingFlapSound();
         if (flap != null) {
-            this.level().playSound(rider, this.getX(), this.getY(), this.getZ(), flap, SoundSource.NEUTRAL, 1.2f, 0.75f + this.random.nextFloat() * 0.15f);
+            this.level().playSound(rider, this.getX(), this.getY(), this.getZ(), flap, SoundSource.NEUTRAL, 1.2f, (0.75f + this.random.nextFloat() * 0.15f) * wingFlapPitch());
         }
     }
 
     void playTakeoffEffectsLocal() {
         SoundEvent flap = wingFlapSound();
         if (flap != null) {
-            this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), flap, this.getSoundSource(), 1.2f, 0.75f + this.random.nextFloat() * 0.15f, false);
+            this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), flap, this.getSoundSource(), 1.2f, (0.75f + this.random.nextFloat() * 0.15f) * wingFlapPitch(), false);
         }
     }
 
@@ -1019,6 +1023,7 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
         if (flap == null) return;
         float volume = state == FLIGHT_CLIMB ? 0.7f : 0.45f;
         float pitch = (state == FLIGHT_FAST ? 1.1f : 0.85f) + this.random.nextFloat() * 0.1f;
+        pitch *= wingFlapPitch();
         this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), flap, this.getSoundSource(), volume, pitch, false);
     }
 

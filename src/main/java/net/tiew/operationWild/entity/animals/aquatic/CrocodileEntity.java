@@ -551,7 +551,7 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
 
         if (this.getDeltaMovement().horizontalDistanceSqr() < 0.0001) return;
 
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 200L) return;
         lastStepSoundMs = now;
 
@@ -561,18 +561,16 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         BlockPos pos = this.blockPosition();
         SoundType soundtype = blockState.getSoundType(this.level(), pos, this);
 
-        for (int i = 0; i < 7; i++) {
-            this.level().playLocalSound(
-                    this.getX(),
-                    this.getY(),
-                    this.getZ(),
-                    soundtype.getStepSound(),
-                    this.getSoundSource(),
-                    soundtype.getVolume() * 0.15F,
-                    soundtype.getPitch() * pitchMod,
-                    false
-            );
-        }
+        this.level().playLocalSound(
+                this.getX(),
+                this.getY(),
+                this.getZ(),
+                soundtype.getStepSound(),
+                this.getSoundSource(),
+                soundtype.getVolume() * 0.64F,
+                soundtype.getPitch() * pitchMod,
+                false
+        );
     }
 
     public void onLeftFootDown() {
@@ -1914,12 +1912,6 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         if (getUltimateKillCount() < OWAttacksConstants.Crocodile.PRIMAL_DIVE_KILLS_REQUIRED) return false;
         if (!this.isInWater()) return false;
         if (this.isGrabbing() || primalDivePhase != 0) return false;
-        float cost = OWAttacksConstants.Crocodile.PRIMAL_DIVE_ENERGY;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
-            canShowVitalEnergyLack = true;
-            return false;
-        }
-        setVitalEnergy(getVitalEnergy() + cost);
         this.isChargingAttack = true;
         primalDivePhase = 1;
         primalDiveTimer = 200;

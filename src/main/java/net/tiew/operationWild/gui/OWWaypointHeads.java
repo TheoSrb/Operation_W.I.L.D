@@ -1,5 +1,6 @@
 package net.tiew.operationWild.gui;
 
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
@@ -96,7 +97,8 @@ public final class OWWaypointHeads {
         pose.translate(-icon.width / 2f, -icon.height / 2f, 0);
 
         RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
+        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
+                GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
 
         float colorAlpha = alpha * colorAmount;
         if (gray != null && colorAlpha < alpha - 0.004f) {
@@ -111,6 +113,7 @@ public final class OWWaypointHeads {
         }
 
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        RenderSystem.defaultBlendFunc();
         pose.popPose();
     }
 }

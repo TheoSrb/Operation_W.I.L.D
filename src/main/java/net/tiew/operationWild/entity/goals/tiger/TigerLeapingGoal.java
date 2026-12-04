@@ -2,7 +2,6 @@ package net.tiew.operationWild.entity.goals.tiger;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
@@ -67,6 +66,8 @@ public class TigerLeapingGoal extends Goal {
         return isLeaping || isPreparing;
     }
 
+    private int sentLeapState = -1;
+
     @Override
     public void start() {
         LivingEntity target = tiger.getTarget();
@@ -89,10 +90,10 @@ public class TigerLeapingGoal extends Goal {
         tiger.isLeaping = isLeaping;
         tiger.isPreparing = isPreparing;
 
-        if (tiger.level() instanceof ServerLevel serverLevel) {
-            for (ServerPlayer player : serverLevel.players()) {
-                OWNetworkHandler.sendToClient(new TigerLeapStatePacket(tiger.getId(), isLeaping, isPreparing), player);
-            }
+        int state = (isLeaping ? 1 : 0) | (isPreparing ? 2 : 0);
+        if (!tiger.level().isClientSide() && state != sentLeapState) {
+            sentLeapState = state;
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntity(tiger, new TigerLeapStatePacket(tiger.getId(), isLeaping, isPreparing));
         }
 
         if (target == null) {
@@ -127,6 +128,7 @@ public class TigerLeapingGoal extends Goal {
                 tiger.isLeaping = false;
                 if (tiger.canGrabEntity(target)) {
                     tiger.setGrabbing(true, target);
+                    tiger.onAiLeapCatch(target);
                 }
             }
 
@@ -147,10 +149,9 @@ public class TigerLeapingGoal extends Goal {
         tiger.isLeaping = false;
         tiger.isPreparing = false;
 
-        if (tiger.level() instanceof ServerLevel serverLevel) {
-            for (ServerPlayer player : serverLevel.players()) {
-                OWNetworkHandler.sendToClient(new TigerLeapStatePacket(tiger.getId(), false, false), player);
-            }
+        sentLeapState = -1;
+        if (!tiger.level().isClientSide()) {
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntity(tiger, new TigerLeapStatePacket(tiger.getId(), false, false));
         }
     }
 

@@ -518,7 +518,7 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         if (!this.onGround() || this.isInWater() || this.isAirborneFlight()) return;
         if (this.getDeltaMovement().horizontalDistanceSqr() < 0.0001) return;
 
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 150L) return;
         lastStepSoundMs = now;
 
@@ -526,10 +526,8 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         if (blockState.isAir()) return;
 
         SoundType soundtype = blockState.getSoundType(this.level(), this.blockPosition(), this);
-        for (int i = 0; i < 2; i++) {
-            this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), soundtype.getStepSound(), this.getSoundSource(),
-                    soundtype.getVolume() * 0.18F, soundtype.getPitch() * pitchMod, false);
-        }
+        this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), soundtype.getStepSound(), this.getSoundSource(),
+                soundtype.getVolume() * 0.3F, soundtype.getPitch() * pitchMod, false);
     }
 
     public void onLeftFootDown() {

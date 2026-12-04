@@ -239,8 +239,13 @@ public class TigerModel<T extends TigerEntity> extends OWComboModel<T> implement
         };
     }
 
+
+	private static final float GRAB_DRAG_WEIGHT_FACTOR = 4.0f;
+	private static final float GRAB_DRAG_ANIM_SPEED = 2.2f;
+
     @Override
 	public void setupAnim(TigerEntity tiger, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+		this.prevLimbSwing = OWStepTracker.begin(tiger, limbSwing, ageInTicks);
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 
 		float sedation = OWSedationAnimator.weight(tiger, SEDATION, ageInTicks);
@@ -347,8 +352,18 @@ public class TigerModel<T extends TigerEntity> extends OWComboModel<T> implement
 		}
 
 		if (tiger.isGrabbing()) {
-			this.animate(tiger.preparingLeapAnimationState, TigerAnimations.PREPARING_LEAP, ageInTicks, 1.0f);
-			this.animate(tiger.idleAnimationState, TigerAnimations.MISC_IDLE, ageInTicks, 1.0f);
+			float grabDrag = Mth.clamp(limbSwingAmount * GRAB_DRAG_WEIGHT_FACTOR, 0f, 1f);
+			this.animateWeighted(tiger.preparingLeapAnimationState, TigerAnimations.PREPARING_LEAP, ageInTicks, 1.0f, 1f - grabDrag);
+			this.animateWeighted(tiger.idleAnimationState, TigerAnimations.MISC_IDLE, ageInTicks, 1.0f, 1f - grabDrag);
+			if (grabDrag > 0.001f && tiger.grabCarryForward) {
+				this.animateWalkWeighted(TigerAnimations.MOVE_WALK, limbSwing, limbSwingAmount, 4.5f, 4.5f, grabDrag);
+				if (walkAnimCrossed(TigerAnimations.MOVE_WALK, limbSwing, 4.5f, 300L)) tiger.onRightFootDown();
+				if (walkAnimCrossed(TigerAnimations.MOVE_WALK, limbSwing, 4.5f, 1000L)) tiger.onLeftFootDown();
+			} else if (grabDrag > 0.001f) {
+				this.animateWalkWeighted(TigerAnimations.GRAB_DRAG, limbSwing, limbSwingAmount, GRAB_DRAG_ANIM_SPEED, 2.0f, grabDrag);
+				if (walkAnimCrossed(TigerAnimations.GRAB_DRAG, limbSwing, GRAB_DRAG_ANIM_SPEED, 20L)) tiger.onLeftFootDown();
+				if (walkAnimCrossed(TigerAnimations.GRAB_DRAG, limbSwing, GRAB_DRAG_ANIM_SPEED, 853L)) tiger.onRightFootDown();
+			}
 		}
 
 		if (tiger.isGrabbing() || tiger.isEating()) {
@@ -385,6 +400,12 @@ public class TigerModel<T extends TigerEntity> extends OWComboModel<T> implement
 		}
 
 
+		if (tiger.isGrabbing()) {
+			OWStepTracker.end(tiger, limbSwing);
+			captureBodyState(tiger, 9f, this.ALL2, this.ALL, this.body);
+			return;
+		}
+
 		float swim = swimWeight(tiger, ageInTicks);
 		float land = 1f - swim;
 		this.animateWeighted(tiger.idleAnimationState, TigerAnimations.MISC_IDLE, ageInTicks, 1.0f, land);
@@ -404,8 +425,12 @@ public class TigerModel<T extends TigerEntity> extends OWComboModel<T> implement
 
 		animateSwim(tiger, TigerAnimations.SWIM, ageInTicks, swim);
 
+		if (tiger.sniffAnimationState.isStarted()) {
+			this.animate(tiger.sniffAnimationState, TigerAnimations.SNIFF, ageInTicks, 1.0f);
+		}
+
 		// Must be updated AFTER the event checks above, so they see the previous frame's value.
-		this.prevLimbSwing = limbSwing;
+		OWStepTracker.end(tiger, limbSwing);
 
 		captureBodyState(tiger, 9f, this.ALL2, this.ALL, this.body);
 	}

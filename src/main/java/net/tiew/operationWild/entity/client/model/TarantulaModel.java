@@ -100,6 +100,7 @@ public class TarantulaModel<T extends TarantulaEntity> extends OWComboModel<T> {
 
     @Override
     public void setupAnim(T tarantula, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        this.prevLimbSwing = OWStepTracker.begin(tarantula, limbSwing, ageInTicks);
         this.root().getAllParts().forEach(ModelPart::resetPose);
         this.currentEntity = tarantula;
 
@@ -121,7 +122,7 @@ public class TarantulaModel<T extends TarantulaEntity> extends OWComboModel<T> {
         OWSedationAnimator.apply(this, tarantula, SEDATION, ageInTicks);
         this.head.xRot += tarantula.getSedatedHeadNod(ageInTicks) * sedation;
 
-        this.prevLimbSwing = limbSwing;
+        OWStepTracker.end(tarantula, limbSwing);
     }
 
     private void setupArmAnim(T tarantula, float ageInTicks) {

@@ -67,6 +67,23 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
         return TYPE;
     }
 
+    private static float reject(ServerPlayer player, OWEntity entity, OWAttackPacket packet) {
+        PacketDistributor.sendToPlayer(player, new OWAttackRejectedPacket(entity.getId(), packet.attackId()));
+        return -1f;
+    }
+
+    private static float guardChargedRelease(ServerPlayer player, OWEntity entity, OWAttackPacket packet,
+                                             float energyRequired, long minChargeMs, long maxChargeMs, boolean charged) {
+        float serverFactor = charged ? entity.consumeServerChargeFactor(packet.attackId(), minChargeMs, maxChargeMs) : 1f;
+        if (serverFactor < 0f || entity.isServerAttackOnCooldown(packet.attackId())) return reject(player, entity, packet);
+        if (entity.lacksVitalEnergyFor(energyRequired)) {
+            entity.canShowVitalEnergyLack = true;
+            return reject(player, entity, packet);
+        }
+        float clientFactor = Float.isNaN(packet.value()) ? 0f : packet.value();
+        return Math.max(0f, Math.min(clientFactor, serverFactor));
+    }
+
     private static void handleTarantula(OWAttackPacket packet, ServerPlayer player) {
         int slot = packet.value() >= 0.5f ? net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity.SLOT_LEFT
                 : net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity.SLOT_RIGHT;
@@ -226,6 +243,11 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
 
             switch (packet.action()) {
                 case ACTION_EXECUTE -> {
+                    if (packet.attackId() == OWAttackIds.ATTACK_JUMP && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.TigerEntity grabbingTiger
+                            && grabbingTiger.isRiddenGrab()) {
+                        grabbingTiger.throwGrabbedPrey(player);
+                        return;
+                    }
                     // Panda roux — Orbe de Soin : lancer instantané, sans combo à interrompre.
                     if (packet.attackId() == OWAttackIds.HEAL_SNACK) {
                         if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity redPandaOrb)
@@ -419,12 +441,17 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                         else gorilla.startRiderLaunchCharge();
                         return;
                     }
+                    if (packet.attackId() == OWAttackIds.PAW_SLAM || packet.attackId() == OWAttackIds.MOUTH_SLAM
+                            || packet.attackId() == OWAttackIds.ATTACK_JUMP)
+                        entity.markServerChargeStart(packet.attackId());
                     if (entity.isCombo()) return;
                     entity.isChargingAttack = true;
                     switch (packet.attackId()) {
                         case OWAttackIds.PRIMAL_ROAR -> {
-                            if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.TigerEntity tiger)
-                                tiger.startRoarCharge();
+                            if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.TigerEntity tiger && !tiger.startRoarCharge()) {
+                                entity.isChargingAttack = false;
+                                reject(player, entity, packet);
+                            }
                         }
                         case OWAttackIds.ATTACK_JUMP -> {
                             if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.TigerEntity tiger)
@@ -464,6 +491,7 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                         return;
                     }
                     entity.isChargingAttack = false;
+                    entity.clearServerChargeStart(packet.attackId());
                     switch (packet.attackId()) {
                         case OWAttackIds.PRIMAL_ROAR -> {
                             if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.TigerEntity tiger)
@@ -505,22 +533,59 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                                 tiger.performPrimalRoar();
                         }
                         case OWAttackIds.ATTACK_JUMP -> {
-                            if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.TigerEntity tiger)
-                                tiger.performJumpAttack(packet.value());
+                            if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.TigerEntity tiger) {
+                                float factor = guardChargedRelease(player, entity, packet, net.tiew.operationWild.entity.attacks.OWAttacksConstants.Tiger.JUMP_ENERGY,
+                                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Tiger.BOND_MIN_CHARGE_MS, net.tiew.operationWild.entity.attacks.OWAttacksConstants.Tiger.BOND_MAX_CHARGE_MS, true);
+                                if (factor < 0f) {
+                                    tiger.cancelJumpCharge();
+                                    return;
+                                }
+                                if (!tiger.performJumpAttack(factor)) reject(player, entity, packet);
+                            }
                         }
                         case OWAttackIds.PAW_SLAM -> {
-                            if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.KodiakEntity kodiak)
-                                kodiak.performPawSlam(packet.value());
+                            if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.KodiakEntity kodiak) {
+                                float factor = guardChargedRelease(player, entity, packet,
+                                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Kodiak.PAW_SLAM_ENERGY,
+                                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Kodiak.PAW_SLAM_MIN_CHARGE_MS,
+                                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Kodiak.PAW_SLAM_MAX_CHARGE_MS, true);
+                                if (factor < 0f) {
+                                    kodiak.cancelPawSlamCharge();
+                                    return;
+                                }
+                                kodiak.performPawSlam(factor);
+                                entity.startServerAttackCooldown(packet.attackId(),
+                                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Kodiak.PAW_SLAM_COOLDOWN_TICKS);
+                            }
                         }
                         case OWAttackIds.MOUTH_SLAM -> {
                             if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.CrocodileEntity croc) {
-                                croc.performMouthSlam(packet.value());
+                                boolean ready = croc.isPlayerMouthCharging() && !croc.isGrabbing();
+                                float factor = ready ? guardChargedRelease(player, entity, packet,
+                                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Crocodile.MOUTH_SLAM_ENERGY,
+                                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Crocodile.MOUTH_SLAM_MIN_CHARGE_MS,
+                                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Crocodile.MOUTH_SLAM_MAX_CHARGE_MS, true)
+                                        : reject(player, entity, packet);
+                                if (factor < 0f) {
+                                    croc.cancelMouthSlamCharge();
+                                    return;
+                                }
+                                croc.performMouthSlam(factor);
                                 croc.setPlayerMouthCharging(false);
+                                entity.startServerAttackCooldown(packet.attackId(),
+                                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Crocodile.MOUTH_SLAM_COOLDOWN_TICKS);
                             }
                         }
                         case OWAttackIds.TIDAL_RUSH -> {
-                            if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.OrcaEntity orca)
+                            if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.OrcaEntity orca) {
+                                float factor = guardChargedRelease(player, entity, packet,
+                                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Orca.TIDAL_RUSH_ENERGY,
+                                        0L, 0L, false);
+                                if (factor < 0f) return;
                                 orca.performOrcaDash();
+                                entity.startServerAttackCooldown(packet.attackId(),
+                                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Orca.TIDAL_RUSH_COOLDOWN_TICKS);
+                            }
                         }
                         case OWAttackIds.CLAN_CALL -> {
                             if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.LionEntity lion)

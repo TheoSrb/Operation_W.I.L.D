@@ -490,7 +490,7 @@ public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         if (this.isInWater()) return;
         if (this.getDeltaMovement().horizontalDistanceSqr() < 0.0001) return;
 
-        long now = System.currentTimeMillis();
+        long now = this.stepClockMs;
         if (now - lastStepSoundMs < 120L) return;
         lastStepSoundMs = now;
 
@@ -836,12 +836,6 @@ public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         if (isSentinelCasting() || isSentinelActive() || isKnockedOut()) return false;
         if (getSentinelCharge() < OWAttacksConstants.Giraffe.SENTINEL_BLESSINGS_REQUIRED) return false;
 
-        float cost = OWAttacksConstants.Giraffe.SENTINEL_ENERGY;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
-            canShowVitalEnergyLack = true;
-            return false;
-        }
-        setVitalEnergy(0);
         cancelBlessing();
         resetCombo(0);
         actualAttackNumber = 0;
