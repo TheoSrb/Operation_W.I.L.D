@@ -10,6 +10,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
+import net.tiew.operationWild.effect.OWStun;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.taming.OWAggressiveTaming;
 import org.jetbrains.annotations.Nullable;
@@ -90,10 +91,17 @@ public class DizzyStarParticle extends TextureSheetParticle {
 
     private boolean follow(boolean snap) {
         Entity entity = this.level.getEntity(this.entityId);
-        if (!(entity instanceof OWEntity owEntity) || !owEntity.isAlive() || !owEntity.isKnockedOut()) return false;
+        if (entity == null || !entity.isAlive()) return false;
 
-        Vec3 head = owEntity.getSedationHeadPosition();
-        float radius = 0.28f + owEntity.getBbWidth() * 0.12f;
+        Vec3 head;
+        if (entity instanceof OWEntity owEntity && (owEntity.isKnockedOut() || OWStun.isStunned(owEntity))) {
+            head = owEntity.getSedationHeadPosition();
+        } else if (OWStun.isStunned(entity)) {
+            head = OWStun.headTop(entity);
+        } else {
+            return false;
+        }
+        float radius = 0.28f + entity.getBbWidth() * 0.12f;
         float angle = (this.level.getGameTime() % 72000L) * ORBIT_SPEED + this.phase;
         double px = head.x + Mth.cos(angle) * radius;
         double py = head.y + 0.3 + Mth.sin(angle) * radius * 0.28;

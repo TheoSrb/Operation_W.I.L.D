@@ -123,6 +123,11 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
             // Le propriétaire OU tout membre de sa tribu doté du Contrôle peut piloter les attaques
             // de l'entité (cf. OWEntity#canPilotAttacks, garde commune client/serveur).
             if (!entity.canPilotAttacks(player)) return;
+            if (net.tiew.operationWild.effect.OWStun.isStunned(entity) && packet.action() != ACTION_CHARGE_CANCEL
+                    && packet.action() != ACTION_COMPANION_DISMOUNT) {
+                reject(player, entity, packet);
+                return;
+            }
 
             if (packet.attackId() == OWAttackIds.VULTURE_SOAR || packet.attackId() == OWAttackIds.VULTURE_GUST) {
                 if (entity instanceof net.tiew.operationWild.entity.animals.flying.VultureEntity vulture) {
@@ -388,7 +393,10 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                         case OWAttackIds.PRIMAL_DIVE -> {
                             if (entity instanceof CrocodileEntity croc) {
                                 int targetId = Float.floatToRawIntBits(packet.value());
-                                croc.executePrimalDive(targetId);
+                                if (!croc.executePrimalDive(targetId)) {
+                                    PacketDistributor.sendToPlayer(player,
+                                            new OWAttackRejectedPacket(entity.getId(), packet.attackId()));
+                                }
                             }
                         }
                         case OWAttackIds.CONSTRICT_ULTIMATE -> {

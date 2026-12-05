@@ -313,7 +313,7 @@ public class ElephantModel<T extends ElephantEntity> extends OWComboModel<T> imp
     }
 
     private void setupAwakeAnim(ElephantEntity elephant, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (elephant.isNapping()) {
+        if (elephant.isRestPosed()) {
             this.animate(elephant.restAnimationState, ElephantAnimations.SIT, ageInTicks, 1.0f);
             return;
         }

@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.world.phys.Vec3;
+import net.tiew.operationWild.effect.OWStun;
 import net.tiew.operationWild.entity.OWEntity;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -31,7 +32,7 @@ public class OWHeadTrackerLayer<T extends OWEntity, M extends EntityModel<T>> ex
     @Override
     public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T entity, float limbSwing, float limbSwingAmount,
                        float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (!entity.isSleeping() || !(this.getParentModel() instanceof HierarchicalModel<?> model)) return;
+        if (!(entity.isSleeping() || OWStun.isStunned(entity)) || !(this.getParentModel() instanceof HierarchicalModel<?> model)) return;
 
         BOUNDS[0] = BOUNDS[1] = BOUNDS[2] = Float.POSITIVE_INFINITY;
         BOUNDS[3] = BOUNDS[4] = BOUNDS[5] = Float.NEGATIVE_INFINITY;

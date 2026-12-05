@@ -30,6 +30,7 @@ public class OWAttacksOverlay {
 
     private static final int GLOW_BORDER_ULTIMATE = 0x40E0FF;
     private static final int GLOW_BORDER_CHARGED  = 0xFFD700;
+    private static final int GLOW_BORDER_FURY     = 0xFF3B2F;
     private static final int ERROR_CARD_COLOR = 0xFF0000;
 
     public static void render(GuiGraphics g, int screenWidth, int screenHeight) {
@@ -111,7 +112,7 @@ public class OWAttacksOverlay {
 
             boolean isPrimalDive = attack.getId() == OWAttacksHandler.PRIMAL_DIVE_ID;
             boolean isTargeting  = isPrimalDive && OWAttackLogic.isCrocTargeting;
-            float   grabProgress = isPrimalDive ? OWAttackLogic.getCrocGrabActiveProgress() : 0f;
+            float   grabProgress = isPrimalDive ? OWAttackLogic.getCrocGrabActiveProgress(entity) : 0f;
 
             boolean isNapUltimate    = attack.getId() == OWAttacksHandler.NAP_ULTIMATE_ID;
             boolean isNapDrainActive = false;
@@ -286,6 +287,9 @@ public class OWAttacksOverlay {
 
             boolean isWhirlwindBlockedInWater = isWhirlwind && entity.isInWater();
 
+            net.tiew.operationWild.gui.cardhint.OWCardHint cardHint = net.tiew.operationWild.gui.cardhint.OWCardHints.find(entity, attack, player);
+            boolean isHintBlocked = cardHint != null && cardHint.greysCard();
+
             boolean isTuskWallDrowned = attack.getId() == OWAttacksHandler.WALRUS_WALL_ID
                     && entity instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity drownedWalrus && drownedWalrus.isWallDrowned();
 
@@ -343,7 +347,7 @@ public class OWAttacksOverlay {
                 }
             }
 
-            if (isMantaStranded || isSharkStranded || isGrabbing || isWhirlwindBlockedInWater || isHealOrbBlocked || isClanCallEmpty || isDistressBlocked || glideBlocked || isTongueBlocked || isGustGrounded || isTalonsGrounded || isTuskWallDrowned) {
+            if (isHintBlocked || isMantaStranded || isSharkStranded || isGrabbing || isWhirlwindBlockedInWater || isHealOrbBlocked || isClanCallEmpty || isDistressBlocked || glideBlocked || isTongueBlocked || isGustGrounded || isTalonsGrounded || isTuskWallDrowned) {
                 fillProgress     = 0f;
                 isGlowing        = false;
                 isNapDrainActive = false;
@@ -352,10 +356,12 @@ public class OWAttacksOverlay {
             final int     fColoredH = (int)(CARD_SIZE * fillProgress);
             final int     fGrayH    = CARD_SIZE - fColoredH;
             final boolean fGlowing  = isGlowing;
-            final boolean fShowBorder = fGlowing || isTargeting;
+            final boolean isKodiakFury = attack.getId() == OWAttacksHandler.PAW_SLAM_ID
+                    && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.KodiakEntity furyKodiak && furyKodiak.isInFury();
+            final boolean fShowBorder = fGlowing || isTargeting || isKodiakFury;
             final int fBorderRgb = isTargeting
                     ? 0x00FF55
-                    : (attack.isUltimate() ? GLOW_BORDER_ULTIMATE : GLOW_BORDER_CHARGED);
+                    : (isKodiakFury && !fGlowing ? GLOW_BORDER_FURY : (attack.isUltimate() ? GLOW_BORDER_ULTIMATE : GLOW_BORDER_CHARGED));
 
             float clickScale = OWAttackLogic.getAttackClickScale(attack.getId());
             float cardScale  = (fGlowing || isTargeting) && clickScale == 1f
@@ -397,6 +403,10 @@ public class OWAttacksOverlay {
             if (attack.isUltimate() && attack.hasUnlockCounter()) {
                 noteUnlockCounter(entity.getId(), counter);
                 drawUnlockPop(g, cardX, baseY, entity.getId());
+            }
+
+            if (cardHint != null) {
+                cardHint.draw(g, cardX, baseY, CARD_SIZE);
             }
 
             if (isClanCall) {

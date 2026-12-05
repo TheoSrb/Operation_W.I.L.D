@@ -1619,7 +1619,7 @@ public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWT
         sitBlend = approach(sitBlend, this.isSitting() && !this.isAirborneFlight() ? 1f : 0f, SIT_BLEND_RATE);
 
         restBlendO = restBlend;
-        restBlend = approach(restBlend, this.isNapping() ? 1f : 0f, REST_BLEND_RATE);
+        restBlend = approach(restBlend, this.isRestPosed() ? 1f : 0f, REST_BLEND_RATE);
 
         perchBlendO = perchBlend;
         perchBlend = approach(perchBlend, this.isCarried() ? 1f : 0f, PERCH_BLEND_RATE);

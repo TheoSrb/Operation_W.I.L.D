@@ -19,6 +19,10 @@ public class OWKnockbackEvents {
         if (target.level().isClientSide()) return;
         if (!(target.getLastHurtByMob() instanceof OWEntity attacker)) return;
         if (target.getLastHurtByMobTimestamp() != target.tickCount) return;
+        if (attacker.suppressVanillaKnockback) {
+            event.setCanceled(true);
+            return;
+        }
 
         double soft = attacker.softComboKnockback ? OWEntity.SOFT_COMBO_VANILLA_KNOCKBACK : 1.0;
         double resistance = Mth.clamp(target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);

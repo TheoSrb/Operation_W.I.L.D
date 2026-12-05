@@ -1442,7 +1442,7 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
         sitBlend = approach(sitBlend, this.isSitting() ? 1f : 0f, SIT_BLEND_RATE);
 
         restBlendO = restBlend;
-        restBlend = approach(restBlend, this.isNapping() ? 1f : 0f, REST_BLEND_RATE);
+        restBlend = approach(restBlend, this.isRestPosed() ? 1f : 0f, REST_BLEND_RATE);
 
         roarBlendO = roarBlend;
         roarBlend = approach(roarBlend, isRoaring() ? 1f : 0f, isRoaring() ? ROAR_BLEND_IN_RATE : ROAR_BLEND_OUT_RATE);

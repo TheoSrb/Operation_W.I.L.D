@@ -2155,7 +2155,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         createSitAnimation(true);
         this.combatIdleAnimationState.startIfStopped(this.tickCount);
 
-        if (this.isNapping()) this.napAnimationState.startIfStopped(this.tickCount);
+        if (this.isRestPosed()) this.napAnimationState.startIfStopped(this.tickCount);
         else this.napAnimationState.stop();
 
         tickBeachedBlend();

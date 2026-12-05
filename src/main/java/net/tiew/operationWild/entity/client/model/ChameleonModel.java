@@ -178,7 +178,7 @@ public class ChameleonModel<T extends ChameleonEntity> extends OWComboModel<T> {
             return;
         }
 
-        if (chameleon.isNapping() && !RENDER_AS_GROUNDED) {
+        if (chameleon.isRestPosed() && !RENDER_AS_GROUNDED) {
             this.animate(chameleon.restAnimationState, ChameleonAnimations.NAP, ageInTicks, 1.0f);
             return;
         }

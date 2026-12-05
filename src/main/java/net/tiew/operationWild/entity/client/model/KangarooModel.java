@@ -200,7 +200,7 @@ public class KangarooModel<T extends KangarooEntity> extends OWComboModel<T> {
             return;
         }
 
-        if (kangaroo.isNapping()) {
+        if (kangaroo.isRestPosed()) {
             this.animate(kangaroo.restAnimationState, KangarooAnimations.NAP, ageInTicks, 1.0f);
             return;
         }

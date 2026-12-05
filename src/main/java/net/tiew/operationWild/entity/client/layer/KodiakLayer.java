@@ -56,7 +56,7 @@ public class KodiakLayer extends RenderLayer<KodiakEntity, KodiakModel<KodiakEnt
             renderOverlay(poseStack, multiBufferSource, RESURRECTION_GLOWING_TEXTURE, true, packedLight);
         }
 
-        if (kodiak.isMad()) {
+        if (kodiak.isMad() || kodiak.isInFury()) {
             renderOverlay(poseStack, multiBufferSource, ANGRY_EYES_TEXTURE, false, packedLight);
         }
 

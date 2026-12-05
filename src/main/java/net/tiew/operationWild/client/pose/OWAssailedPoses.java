@@ -7,6 +7,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import net.tiew.operationWild.effect.OWStun;
 import net.tiew.operationWild.entity.animals.terrestrial.BoaEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.LionEntity;
 
@@ -22,6 +23,7 @@ public final class OWAssailedPoses {
     public static final OWPlayerPose<LatchData> LATCH = new Latch();
     public static final OWPlayerPose<HypnosisData> HYPNOSIS = new Hypnosis();
     public static final OWPlayerPose<DizzyData> DIZZY = new Dizzy();
+    public static final OWPlayerPose<DizzyData> STUNNED = new Stunned();
 
     private OWAssailedPoses() {}
 
@@ -217,24 +219,63 @@ public final class OWAssailedPoses {
 
         @Override
         protected void pose(PlayerModel<?> model, Player player, DizzyData data, float weight, float partialTick) {
-            float t = player.tickCount + partialTick;
-            float a = data.amplitude(partialTick);
-            float circle = t * 0.35f + data.seed;
-
-            add(model.head, weight, (0.22f + Mth.cos(circle) * 0.2f) * a, Mth.sin(t * 0.17f) * 0.15f * a, Mth.sin(circle) * 0.3f * a);
-            blend(model.rightArm, weight * a, -0.3f + Mth.sin(t * 0.3f) * 0.15f, 0f, 1.15f + Mth.sin(t * 0.3f + data.seed) * 0.25f);
-            blend(model.leftArm, weight * a, -2.5f, 0.85f, 0.05f);
-            add(model.rightLeg, weight, Mth.sin(t * 0.27f) * 0.18f * a, 0f, 0.12f * a);
-            add(model.leftLeg, weight, -Mth.sin(t * 0.27f) * 0.18f * a, 0f, -0.12f * a);
+            sway(model, player, data, weight, partialTick, data.amplitude(partialTick));
         }
 
         @Override
         protected void body(PoseStack poseStack, Player player, DizzyData data, float weight, float partialTick, float bodyYaw) {
-            float t = player.tickCount + partialTick;
-            float a = data.amplitude(partialTick) * weight;
-            float roll = Mth.sin(t * 0.3f + data.seed) * 8f * a;
-            float pitch = Mth.cos(t * 0.21f + data.seed) * 5f * a;
-            inBodyFrame(poseStack, bodyYaw, 0f, 0f, 0f, euler(pitch, 0f, roll), 0f, 0f, 0f);
+            wobble(poseStack, player, data, weight * data.amplitude(partialTick), partialTick, bodyYaw);
         }
+    }
+
+    private static final class Stunned extends OWPlayerPose<DizzyData> {
+
+        @Override
+        protected DizzyData createData(Player player) {
+            return new DizzyData(OWPoseMath.seed(player));
+        }
+
+        @Override
+        protected boolean tick(Player player, DizzyData data, OWPlayerPoseState state) {
+            return OWStun.isStunned(player) && !player.isPassenger();
+        }
+
+        @Override
+        protected float blendIn() {
+            return 0.3f;
+        }
+
+        @Override
+        protected float blendOut() {
+            return 0.12f;
+        }
+
+        @Override
+        protected void pose(PlayerModel<?> model, Player player, DizzyData data, float weight, float partialTick) {
+            sway(model, player, data, weight, partialTick, 1f);
+        }
+
+        @Override
+        protected void body(PoseStack poseStack, Player player, DizzyData data, float weight, float partialTick, float bodyYaw) {
+            wobble(poseStack, player, data, weight, partialTick, bodyYaw);
+        }
+    }
+
+    private static void sway(PlayerModel<?> model, Player player, DizzyData data, float weight, float partialTick, float a) {
+        float t = player.tickCount + partialTick;
+        float circle = t * 0.35f + data.seed;
+
+        add(model.head, weight, (0.22f + Mth.cos(circle) * 0.2f) * a, Mth.sin(t * 0.17f) * 0.15f * a, Mth.sin(circle) * 0.3f * a);
+        blend(model.rightArm, weight * a, -0.3f + Mth.sin(t * 0.3f) * 0.15f, 0f, 1.15f + Mth.sin(t * 0.3f + data.seed) * 0.25f);
+        blend(model.leftArm, weight * a, -2.5f, 0.85f, 0.05f);
+        add(model.rightLeg, weight, Mth.sin(t * 0.27f) * 0.18f * a, 0f, 0.12f * a);
+        add(model.leftLeg, weight, -Mth.sin(t * 0.27f) * 0.18f * a, 0f, -0.12f * a);
+    }
+
+    private static void wobble(PoseStack poseStack, Player player, DizzyData data, float a, float partialTick, float bodyYaw) {
+        float t = player.tickCount + partialTick;
+        float roll = Mth.sin(t * 0.3f + data.seed) * 8f * a;
+        float pitch = Mth.cos(t * 0.21f + data.seed) * 5f * a;
+        inBodyFrame(poseStack, bodyYaw, 0f, 0f, 0f, euler(pitch, 0f, roll), 0f, 0f, 0f);
     }
 }

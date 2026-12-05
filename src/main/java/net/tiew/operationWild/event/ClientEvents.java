@@ -584,6 +584,10 @@ public class ClientEvents {
                     || net.tiew.operationWild.entity.OWCarriedCompanions.getCarried(player) != null
                     || net.tiew.operationWild.entity.OWRemotePilots.pilotedBy(player) != null)) {
                 event.setCanceled(true);
+                Entity foodVehicle = player.getVehicle();
+                if (!(foodVehicle instanceof LivingEntity) || foodVehicle instanceof OWEntity) {
+                    Minecraft.getInstance().gui.rightHeight += 10;
+                }
             }
         }
     }
@@ -1228,6 +1232,15 @@ public class ClientEvents {
         footstepShake = Math.max(footstepShake, FOOTSTEP_SHAKE_PEAK * falloff * falloff);
     }
 
+    public static void addImpactShake(Entity source, float peak, double radius) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || source == null) return;
+        double distance = mc.player.getRootVehicle() == source ? 0.0 : source.distanceTo(mc.player);
+        if (distance > radius) return;
+        float falloff = (float) (1.0 - distance / radius);
+        footstepShake = Math.max(footstepShake, peak * falloff);
+    }
+
     public static void shakeCamera(float frequency, Player player) {
         if (player != null && player == Minecraft.getInstance().player) {
             double pitchOffset = (Math.random() - 0.5) * frequency;
@@ -1290,6 +1303,11 @@ public class ClientEvents {
         if (controlled.getOwner() != mc.player && !isCrocodileReadyForTaming
                 && !controlled.hasTribePermission(mc.player, net.tiew.operationWild.team.OWTribePermission.CONTROL)) {
             return;
+        }
+
+        if (mc.screen == null && !mc.options.hideGui) {
+            net.tiew.operationWild.gui.OWMountAlertOverlay.renderAmbush(event.getGuiGraphics(),
+                    ridden instanceof CrocodileEntity lurkingCroc ? lurkingCroc.getAmbushVignetteTarget() : 0f);
         }
 
         if (mc.screen != null || mc.options.hideGui || !net.tiew.operationWild.ClientConfig.get(net.tiew.operationWild.ClientConfig.MOUNT_ALERTS)) return;

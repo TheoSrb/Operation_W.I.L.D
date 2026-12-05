@@ -269,7 +269,7 @@ public class HippopotamusModel<T extends HippopotamusEntity> extends OWComboMode
             return;
         }
 
-        if (hippo.isNapping()) {
+        if (hippo.isRestPosed()) {
             this.animate(hippo.restAnimationState, HippopotamusAnimations.NAP, ageInTicks, 1.0f);
             captureBodyState(hippo);
             return;

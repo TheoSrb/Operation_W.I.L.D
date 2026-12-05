@@ -19,6 +19,7 @@ import java.util.Map;
 
 public class ColossalSquidLayer extends RenderLayer<ColossalSquidEntity, ColossalSquidModel<ColossalSquidEntity>> {
 
+    private static final ResourceLocation SADDLE_TEXTURE = tex("colossal_squid_saddle.png");
     private static final ResourceLocation BLOODY_STAGE_0_TEXTURE = tex("colossal_squid_bloody_stage_0.png");
     private static final ResourceLocation BLOODY_STAGE_1_TEXTURE = tex("colossal_squid_bloody_stage_1.png");
     private static final ResourceLocation BLOODY_STAGE_2_TEXTURE = tex("colossal_squid_bloody_stage_2.png");
@@ -41,6 +42,8 @@ public class ColossalSquidLayer extends RenderLayer<ColossalSquidEntity, Colossa
             ResourceLocation texture = SkinRegistry.ColossalSquidSkins.get(squid.getVariant()).getTexture();
             renderOverlayWithOpacity(poseStack, multiBufferSource, texture, packedLight, opacity);
         }
+
+        if (squid.isSaddled()) renderOverlay(poseStack, multiBufferSource, SADDLE_TEXTURE, false, packedLight);
 
         double healthTier = squid.getMaxHealth() / 4;
         if (squid.getHealth() < healthTier) renderOverlay(poseStack, multiBufferSource, BLOODY_STAGE_2_TEXTURE, false, packedLight);

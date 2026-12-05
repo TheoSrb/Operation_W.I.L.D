@@ -240,7 +240,7 @@ public class KomodoDragonModel<T extends KomodoDragonEntity> extends OWComboMode
             return;
         }
 
-        if (komodo.isNapping()) {
+        if (komodo.isRestPosed()) {
             this.animate(komodo.restAnimationState, KomodoDragonAnimations.NAP, ageInTicks, 1.0f);
             return;
         }

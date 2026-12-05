@@ -361,7 +361,7 @@ public class CrocodileModel<T extends CrocodileEntity> extends OWComboModel<T> i
 			return;
 		}
 
-		if (crocodile.isNapping()) {
+		if (crocodile.isRestPosed()) {
 			this.animate(crocodile.restAnimationState, CrocodileAnimations.NAP, ageInTicks, 1.0f);
 			return;
 		}
@@ -433,6 +433,8 @@ public class CrocodileModel<T extends CrocodileEntity> extends OWComboModel<T> i
 
 		if (crocodile.isSitting()) {
 			this.animate(crocodile.sittingAnimationState, CrocodileAnimations.SIT, ageInTicks, 1.0f);
+			float bask = crocodile.baskBlend(Mth.clamp(ageInTicks - crocodile.tickCount, 0f, 1f));
+			this.animateWeighted(crocodile.baskAnimState, CrocodileAnimations.BASK, ageInTicks, 1.0f, bask);
 			return;
 		}
 
@@ -473,6 +475,9 @@ public class CrocodileModel<T extends CrocodileEntity> extends OWComboModel<T> i
 		} else {
 			crocodile.idleWaterMountedAnimState.stop();
 		}
+
+		float ambush = crocodile.ambushBlend(Mth.clamp(ageInTicks - crocodile.tickCount, 0f, 1f));
+		this.animateWeighted(crocodile.ambushAnimState, CrocodileAnimations.AMBUSH, ageInTicks, 1.0f, ambush);
 
 		if (crocodile.isPlayerMouthCharging()) {
 			Minecraft mc = Minecraft.getInstance();

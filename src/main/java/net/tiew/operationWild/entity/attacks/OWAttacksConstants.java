@@ -21,10 +21,14 @@ public class OWAttacksConstants {
         public static final float BOND_MIN_RANGE = 8f;
         public static final float BOND_MAX_RANGE = 22f;
         public static final double BOND_LOCK_CONE_COS = Math.cos(Math.toRadians(10.0));
-        public static final int BOND_BLEED_TICKS = 80;
-        public static final int BOND_BLEED_AMPLIFIER = 4;
+        public static final int BOND_BLEED_TICKS = 100;
+        public static final int BOND_BLEED_AMPLIFIER = 3;
+        public static final float BOND_IMPACT_DAMAGE_FACTOR = 0.5f;
+        public static final double BOND_IMPACT_PUSH = 0.9;
+        public static final byte BOND_IMPACT_EVENT = 71;
         public static final float GRAB_DRAG_SPEED_FACTOR = 0.30f;
         public static final float GRAB_CARRY_FORWARD_FACTOR = 1.2f;
+        public static final int RIDDEN_GRAB_MAX_TICKS = 200;
         public static final float GRAB_DRAG_TURN_DEGREES = 9f;
         public static final double GRAB_THROW_HORIZONTAL = 0.9;
         public static final double GRAB_THROW_VERTICAL = 0.5;
@@ -309,6 +313,22 @@ public class OWAttacksConstants {
         public static final float PAW_SLAM_ENERGY = 100f;
         public static final long PAW_SLAM_MIN_CHARGE_MS = 1000L;
         public static final long PAW_SLAM_MAX_CHARGE_MS = 3000L;
+        public static final double PAW_SLAM_LIFT_MIN = 0.62;
+        public static final double PAW_SLAM_LIFT_MAX = 0.70;
+        public static final int PAW_SLAM_STUN_TICKS = 20;
+
+        public static final float FURY_HEALTH_THRESHOLD = 0.40f;
+        public static final int FURY_COOLDOWN_REDUCTION_TICKS = 40;
+
+        public static final int FISH_DURATION_TICKS = 30;
+        public static final int FISH_STRIKE_TICK = 13;
+        public static final int FISH_COOLDOWN_TICKS = 80;
+        public static final float FISH_SUCCESS_CHANCE = 0.35f;
+        public static final int HONEY_DURATION_TICKS = 40;
+        public static final int HONEY_HARVEST_TICK = 27;
+        public static final int HONEY_MIN_COMBS = 1;
+        public static final int HONEY_MAX_COMBS = 5;
+        public static final double HONEY_REACH = 3.0;
 
         public static final int NAP_KILLS_REQUIRED = 5;
         public static final int NAP_DURATION_TICKS = 500;

@@ -344,7 +344,7 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
 
     @Override
     public int platformBlockLimit() {
-        return 50;
+        return 70;
     }
 
     @Override

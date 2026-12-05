@@ -245,7 +245,7 @@ public class RhinocerosModel<T extends RhinocerosEntity> extends OWComboModel<T>
             return;
         }
 
-        if (rhinoceros.isNapping()) {
+        if (rhinoceros.isRestPosed()) {
             this.animate(rhinoceros.restAnimationState, RhinocerosAnimations.NAP, ageInTicks, 1.0f);
             return;
         }

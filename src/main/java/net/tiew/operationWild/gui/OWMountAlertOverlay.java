@@ -39,6 +39,18 @@ public final class OWMountAlertOverlay {
     private static final float FATIGUE_FALL_MS = 520f;
     private static final long MAX_FRAME_GAP_MS = 1000L;
 
+    private static final int AMBUSH_COLOR = 0x0e2c1c;
+    private static final float AMBUSH_ALPHA = 0.62f;
+    private static final float AMBUSH_LIGHT_SPREAD = 1.5f;
+    private static final float AMBUSH_DEEP_SPREAD = 1.14f;
+    private static final float AMBUSH_RISE_MS = 180f;
+    private static final float AMBUSH_FALL_MS = 420f;
+    private static final float AMBUSH_BREATH_MS = 3600f;
+    private static final float AMBUSH_BREATH_ALPHA = 0.08f;
+
+    private static float ambushLevel;
+    private static long lastAmbushMs = -1L;
+
     private static float woundPhase;
     private static long lastWoundMs = -1L;
     private static float fatigueLevel;
@@ -74,6 +86,22 @@ public final class OWMountAlertOverlay {
 
         float level = smoothStep(fatigueLevel);
         drawVignette(graphics, FATIGUE_COLOR, FATIGUE_ALPHA * level, FATIGUE_SPREAD - FATIGUE_GROW_SPREAD * level);
+    }
+
+    public static void renderAmbush(GuiGraphics graphics, float target) {
+        long now = Util.getMillis();
+        float elapsed = lastAmbushMs < 0L ? 0f : Math.min(now - lastAmbushMs, MAX_FRAME_GAP_MS);
+        lastAmbushMs = now;
+        float goal = Mth.clamp(target, 0f, 1f);
+        if (ambushLevel < goal) ambushLevel = Math.min(goal, ambushLevel + elapsed / AMBUSH_RISE_MS);
+        else ambushLevel = Math.max(goal, ambushLevel - elapsed / AMBUSH_FALL_MS);
+        if (ambushLevel <= 0.001f) return;
+
+        float level = smoothStep(ambushLevel);
+        float breath = level >= 0.999f ? (float) (0.5 - 0.5 * Math.cos(now / AMBUSH_BREATH_MS * Math.PI * 2.0)) : 0f;
+        float alpha = AMBUSH_ALPHA * level * (1f - AMBUSH_BREATH_ALPHA * breath);
+        float spread = Mth.lerp(level, AMBUSH_LIGHT_SPREAD, AMBUSH_DEEP_SPREAD) + 0.03f * breath;
+        drawVignette(graphics, AMBUSH_COLOR, alpha, spread);
     }
 
     static void drawVignette(GuiGraphics graphics, int rgb, float alpha, float spread) {

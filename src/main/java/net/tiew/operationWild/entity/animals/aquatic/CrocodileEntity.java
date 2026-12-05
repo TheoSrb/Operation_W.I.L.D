@@ -112,6 +112,33 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
     private static final EntityDataAccessor<Boolean> IS_CHARGING_MOUTH = SynchedEntityData.defineId(CrocodileEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Float> CHARGING_MOUTH_TIMER = SynchedEntityData.defineId(CrocodileEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Boolean> IS_PLAYER_MOUTH_CHARGING = SynchedEntityData.defineId(CrocodileEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> AMBUSH_STATE = SynchedEntityData.defineId(CrocodileEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> IS_BASKING = SynchedEntityData.defineId(CrocodileEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> IS_WARM = SynchedEntityData.defineId(CrocodileEntity.class, EntityDataSerializers.BOOLEAN);
+
+    public static final int AMBUSH_ARM_TICKS = 60;
+    public static final int AMBUSH_ARMED = AMBUSH_ARM_TICKS + 1;
+    public static final int AMBUSH_STRIKE = AMBUSH_ARM_TICKS + 2;
+    public static final int AMBUSH_STRIKE_TICKS = 40;
+    public static final double AMBUSH_STEALTH_RANGE = 4.0;
+    private static final double AMBUSH_STILL_DISTANCE = 0.02;
+    private static final double AMBUSH_SHAKE_RADIUS = 40.0;
+    private static final float AMBUSH_ARMING_VIGNETTE = 0.55f;
+    private static final float AMBUSH_SINK_PER_TICK = 1f / 18f;
+    private static final float AMBUSH_RISE_PER_TICK = 1f / 7f;
+
+    public static final int BASK_SETTLE_TICKS = 20;
+    public static final int BASK_WARM_TICKS = 200;
+    public static final int WARM_DURATION_TICKS = 2400;
+    public static final float WARM_RECOVERY_FACTOR = 2f;
+    private static final float BASK_BLEND_PER_TICK = 1f / 25f;
+
+    private int ambushStrikeTicks = 0;
+    private Vec3 ambushLastPos = null;
+    private float ambushBlend = 0f, ambushBlendO = 0f;
+    private int baskTicks = 0;
+    private int warmTicks = 0;
+    private float baskBlend = 0f, baskBlendO = 0f;
 
     public CrocodileBehaviorHandler crocodileBehaviorHandler;
     public TamingCrocodile crocodileTaming;
@@ -142,6 +169,8 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
     public final AnimationState deathRollWindupAnimState = new AnimationState();
     public final AnimationState deathRollAnimationState = new AnimationState();
     public final AnimationState mouthSlamAnimState = new AnimationState();
+    public final AnimationState ambushAnimState = new AnimationState();
+    public final AnimationState baskAnimState = new AnimationState();
 
     public int idleWaterAnimationTimeout = 0;
     private int growlsAnimationStartTime = 0;
@@ -289,6 +318,9 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         builder.define(IS_CHARGING_MOUTH, false);
         builder.define(CHARGING_MOUTH_TIMER, 0.0f);
         builder.define(IS_PLAYER_MOUTH_CHARGING, false);
+        builder.define(AMBUSH_STATE, 0);
+        builder.define(IS_BASKING, false);
+        builder.define(IS_WARM, false);
     }
 
     public static final int ENTITY_COLOR = 0x727957;
@@ -425,7 +457,13 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
 
     @Override
     public float getVitalEnergyRecuperation() {
-        return 1f * (1 + ((float) this.getLevel() / 50));
+        float base = 1f * (1 + ((float) this.getLevel() / 50));
+        return this.isWarm() ? base * WARM_RECOVERY_FACTOR : base;
+    }
+
+    @Override
+    public boolean isEnergyRecoveryBoosted() {
+        return this.isWarm();
     }
 
     @Override
@@ -712,12 +750,12 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
 
             Entity lungeRaw = this.level().getEntity(this.entityData.get(LUNGE_TARGET_ID));
             if (!(lungeRaw instanceof LivingEntity lungeTarget) || !lungeTarget.isAlive()) {
-                cancelPrimalDive();
+                missPrimalDive();
             } else {
                 double distSq = this.distanceToSqr(lungeTarget);
 
                 if (primalDiveLungeTimer <= 0 && distSq > 9.0) {
-                    cancelPrimalDive();
+                    missPrimalDive();
                 } else if (distSq <= 6.0 || primalDiveLungeTimer <= 0) {
                     closePrimalDiveGrab(lungeTarget);
                 }
@@ -725,6 +763,11 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         }
 
         if (!this.level().isClientSide() && !this.isBaby()) tickGrab();
+
+        if (!this.level().isClientSide()) {
+            tickAmbush();
+            tickBask();
+        }
 
         markMudWithFootprints();
         handleGoldVariantEffects();
@@ -883,8 +926,15 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         this.crocodileTaming.hurtAfterCombo(entity, comboAttack);
 
         if (this.level().isClientSide() || entity == null) return;
+        boolean ambushBite = this.isTame() && this.isAmbushStealthed();
+        if (ambushBite) endAmbush(false);
         if (crocodileBehaviorHandler.isReadyForTaming()) return;
         if (!canStartGrab()) return;
+
+        if (ambushBite) {
+            if (grabEntityPassive(entity)) playAmbushBiteFeedback();
+            return;
+        }
 
         if (!this.isTame()) {
             if (canGrabOnLand) {
@@ -907,6 +957,10 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
 
     @Override
     public boolean hurt(DamageSource damageSource, float v) {
+        if (!this.level().isClientSide() && v > 0f && this.getAmbushState() > 0 && !this.isInvulnerableTo(damageSource)) {
+            endAmbush(this.isAmbushStealthed());
+        }
+
         if (!this.isTame()) {
             if (this.isSitting()) this.setSitting(false);
 
@@ -1135,9 +1189,7 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         if (grabbed != null) {
             grabbed.noPhysics = false;
             if (grabbed.getVehicle() == this) grabbed.stopRiding();
-            if (isPrimalDiveGrab && grabbed instanceof Mob grabbedMob) {
-                grabbedMob.setNoAi(false);
-            }
+            if (isPrimalDiveGrab) thawPrey(grabbed);
         }
         isPrimalDiveGrab = false;
         this.setGrabbing(false, null);
@@ -1149,6 +1201,25 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         deathRollQueued = 0;
         deathRollDryTicks = 0;
         if (notifyNeighbours) clearNearbyCrocodileTargets();
+    }
+
+    private static final int PREY_FREEZE_MARGIN_TICKS = 5;
+
+    private void freezePrey(LivingEntity prey, int ticks) {
+        if (!(prey instanceof Mob) || this.level().isClientSide()) return;
+        int duration = ticks + PREY_FREEZE_MARGIN_TICKS;
+        net.minecraft.world.effect.MobEffectInstance current = prey.getEffect(OWEffects.STUNNED);
+        if (current != null && current.getDuration() >= duration) return;
+        prey.addEffect(new net.minecraft.world.effect.MobEffectInstance(OWEffects.STUNNED, duration, 0, false, false, true));
+        net.tiew.operationWild.effect.OWStun.sync(prey, duration);
+    }
+
+    private void thawPrey(LivingEntity prey) {
+        if (!(prey instanceof Mob) || this.level().isClientSide()) return;
+        net.minecraft.world.effect.MobEffectInstance current = prey.getEffect(OWEffects.STUNNED);
+        if (current != null && current.getDuration() <= PRIMAL_DIVE_GRAB_TICKS + PREY_FREEZE_MARGIN_TICKS) {
+            prey.removeEffect(OWEffects.STUNNED);
+        }
     }
 
     public boolean isGrabHoldLocked() {
@@ -1457,18 +1528,19 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         playGrabFeedback();
     }
 
-    private void grabEntityPassive(LivingEntity rawTarget) {
+    private boolean grabEntityPassive(LivingEntity rawTarget) {
         LivingEntity entity = resolveGrabTarget(rawTarget);
-        if (entity == null || !canStartGrab()) return;
+        if (entity == null || !canStartGrab()) return false;
 
         this.setGrabbing(true, entity);
-        if (!this.isGrabbing()) return;
+        if (!this.isGrabbing()) return false;
 
         this.setGrabTimeout(GRAB_START_TIMEOUT);
         grabHoldTimer = PASSIVE_GRAB_TICKS;
         grabCooldown = MAX_GRAB_COOLDOWN;
         deathRollCooldown = DEATH_ROLL_WINDUP_TICKS;
         playGrabFeedback();
+        return true;
     }
 
     private void playGrabFeedback() {
@@ -1593,6 +1665,7 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         }
 
         setupGrabAnimationStates();
+        tickClientBlends();
 
         if (this.isMouthSlamming()) {
             if (this.mouthSlamAnimTimer <= 0) {
@@ -1858,6 +1931,7 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         tag.putInt("ultimateKillCount", getUltimateKillCount());
         tag.putInt("grabCooldown", this.grabCooldown);
         tag.putInt("deathRollCooldown", this.deathRollCooldown);
+        tag.putInt("warmTicks", this.warmTicks);
         crocodileTaming.addAdditionalSaveData(tag);
     }
 
@@ -1876,6 +1950,10 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         this.entityData.set(ULTIMATE_KILL_COUNT, tag.getInt("ultimateKillCount"));
         this.grabCooldown = tag.getInt("grabCooldown");
         this.deathRollCooldown = tag.getInt("deathRollCooldown");
+        this.warmTicks = Math.max(0, tag.getInt("warmTicks"));
+        this.entityData.set(IS_WARM, this.warmTicks > 0);
+        this.entityData.set(AMBUSH_STATE, 0);
+        this.entityData.set(IS_BASKING, false);
 
         this.entityData.set(IS_GRABBING, false);
         this.entityData.set(GRABBED_TARGET_ID, -1);
@@ -1910,7 +1988,10 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
 
     public boolean activatePrimalDive() {
         if (getUltimateKillCount() < OWAttacksConstants.Crocodile.PRIMAL_DIVE_KILLS_REQUIRED) return false;
-        if (!this.isInWater()) return false;
+        if (!this.isInWaterForPrimalDive()) {
+            notifyRider("message.ow.crocodile.dive_need_water");
+            return false;
+        }
         if (this.isGrabbing() || primalDivePhase != 0) return false;
         this.isChargingAttack = true;
         primalDivePhase = 1;
@@ -1923,13 +2004,33 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         return true;
     }
 
-    public void executePrimalDive(int targetEntityId) {
-        if (primalDivePhase != 1) return;
+    public boolean isInWaterForPrimalDive() {
+        return this.isInWater();
+    }
+
+    public boolean isPrimalDiveLunging() {
+        return this.entityData.get(IS_LUNGING);
+    }
+
+    private void notifyRider(String key) {
+        if (this.getControllingPassenger() instanceof Player rider) {
+            rider.displayClientMessage(Component.translatable(key), true);
+        }
+    }
+
+    private void missPrimalDive() {
+        if (primalDivePhase == 2) notifyRider("message.ow.crocodile.dive_missed");
+        cancelPrimalDive();
+    }
+
+    public boolean executePrimalDive(int targetEntityId) {
+        if (primalDivePhase != 1) return false;
         Entity raw = this.level().getEntity(targetEntityId);
         if (!(raw instanceof LivingEntity target) || !canPrimalDiveTarget(target)
                 || this.distanceToSqr(target) > 32.0 * 32.0) {
+            notifyRider("message.ow.crocodile.dive_out_of_reach");
             cancelPrimalDive();
-            return;
+            return false;
         }
 
         this.entityData.set(LUNGE_TARGET_ID, targetEntityId);
@@ -1945,6 +2046,7 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         this.level().playSound(null, getX(), getY(), getZ(),
                 OWSounds.CROCODILE_IDLE_1.get(), SoundSource.AMBIENT, 2.0f,
                 (float) OWUtils.generateRandomInterval(0.7, 0.9));
+        return true;
     }
 
     private void tickPrimalDiveLunge() {
@@ -1979,12 +2081,12 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         setGrabbing(true, target);
 
         if (!this.isGrabbing() || this.getGrabbedTarget() != target) {
-            cancelPrimalDive();
+            missPrimalDive();
             return;
         }
 
         isPrimalDiveGrab = true;
-        if (target instanceof Mob grabbedMob) grabbedMob.setNoAi(true);
+        freezePrey(target, PRIMAL_DIVE_GRAB_TICKS);
         setGrabTimeout(GRAB_START_TIMEOUT);
         grabCooldown = MAX_GRAB_COOLDOWN;
         grabHoldTimer = PRIMAL_DIVE_GRAB_TICKS;
@@ -2081,6 +2183,226 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
 
         setMouthSlamming(true);
         this.mouthSlamServerTimer = 50;
+    }
+
+    public int getAmbushState() {
+        return this.entityData.get(AMBUSH_STATE);
+    }
+
+    private void setAmbushState(int state) {
+        if (this.entityData.get(AMBUSH_STATE) != state) this.entityData.set(AMBUSH_STATE, state);
+    }
+
+    public boolean isAmbushStealthed() {
+        return this.getAmbushState() >= AMBUSH_ARMED;
+    }
+
+    public boolean isAmbushLurking() {
+        return this.getAmbushState() == AMBUSH_ARMED;
+    }
+
+    public float getAmbushVignetteTarget() {
+        int state = this.getAmbushState();
+        if (state >= AMBUSH_ARMED) return 1f;
+        if (state <= 0) return 0f;
+        return AMBUSH_ARMING_VIGNETTE * state / (float) AMBUSH_ARM_TICKS;
+    }
+
+    private boolean canHoldAmbush(@Nullable Player rider) {
+        return rider != null
+                && this.isTame()
+                && !this.isBaby()
+                && this.isInWater()
+                && !this.isGrabbing()
+                && !this.isSitting()
+                && !this.isDeathRolling()
+                && !this.isKnockedOut()
+                && primalDivePhase == 0;
+    }
+
+    private void tickAmbush() {
+        int state = this.getAmbushState();
+        Player rider = this.getControllingPassenger() instanceof Player player ? player : null;
+        Vec3 pos = this.position();
+        double moved = ambushLastPos == null ? 0.0 : Math.sqrt(Math.pow(pos.x - ambushLastPos.x, 2) + Math.pow(pos.z - ambushLastPos.z, 2));
+        ambushLastPos = pos;
+
+        if (!canHoldAmbush(rider)) {
+            if (state != 0) endAmbush(false);
+            return;
+        }
+
+        boolean still = moved < AMBUSH_STILL_DISTANCE && Math.abs(rider.zza) < 0.01f && Math.abs(rider.xxa) < 0.01f;
+        boolean busy = this.isCombo() || this.isPlayerMouthCharging() || this.isChargingMouth();
+
+        if (state == AMBUSH_STRIKE) {
+            if (--ambushStrikeTicks <= 0) endAmbush(false);
+            else if (this.tickCount % 10 == 0) shakeOffPursuers();
+            return;
+        }
+
+        if (state == AMBUSH_ARMED) {
+            if (!still || busy) {
+                setAmbushState(AMBUSH_STRIKE);
+                ambushStrikeTicks = AMBUSH_STRIKE_TICKS;
+            } else if (this.tickCount % 10 == 0) {
+                shakeOffPursuers();
+            }
+            return;
+        }
+
+        if (still && !busy) {
+            int next = state + 1;
+            if (next >= AMBUSH_ARM_TICKS) armAmbush();
+            else setAmbushState(next);
+        } else if (state != 0) {
+            setAmbushState(0);
+        }
+    }
+
+    private void armAmbush() {
+        setAmbushState(AMBUSH_ARMED);
+        ambushStrikeTicks = 0;
+        this.level().playSound(null, getX(), getY(), getZ(), net.minecraft.sounds.SoundEvents.BUBBLE_COLUMN_BUBBLE_POP,
+                SoundSource.NEUTRAL, 1.0f, 0.55f);
+        this.level().playSound(null, getX(), getY(), getZ(), OWSounds.CROCODILE_IDLE_3.get(),
+                SoundSource.NEUTRAL, 0.35f, 0.7f);
+        if (this.level() instanceof ServerLevel serverLevel) {
+            Vec3 look = Vec3.directionFromRotation(0f, this.yBodyRot).scale(1.4 * this.getScale());
+            serverLevel.sendParticles(ParticleTypes.BUBBLE, getX() + look.x, getY() + 0.6, getZ() + look.z, 14, 0.5, 0.2, 0.5, 0.02);
+            serverLevel.sendParticles(ParticleTypes.SPLASH, getX(), getY() + 1.0, getZ(), 10, 0.9, 0.05, 0.9, 0.02);
+        }
+        shakeOffPursuers();
+    }
+
+    public void endAmbush(boolean broken) {
+        if (this.getAmbushState() == 0) return;
+        setAmbushState(0);
+        ambushStrikeTicks = 0;
+        if (broken && this.level() instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(ParticleTypes.SPLASH, getX(), getY() + 1.0, getZ(), 24, 0.9, 0.2, 0.9, 0.1);
+        }
+    }
+
+    private void shakeOffPursuers() {
+        LivingEntity rider = this.getControllingPassenger();
+        double near = AMBUSH_STEALTH_RANGE * AMBUSH_STEALTH_RANGE;
+        for (Mob mob : this.level().getEntitiesOfClass(Mob.class, this.getBoundingBox().inflate(AMBUSH_SHAKE_RADIUS))) {
+            LivingEntity target = mob.getTarget();
+            if (target == null || (target != this && target != rider)) continue;
+            if (mob == this || mob.distanceToSqr(this) <= near) continue;
+            mob.setTarget(null);
+            if (mob.getTarget() != null) ((net.tiew.operationWild.mixin.MobTargetAccessor) mob).ow$setTarget(null);
+            mob.getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET);
+            mob.getNavigation().stop();
+        }
+    }
+
+    public double ambushVisibilityFactor(@Nullable Entity looker) {
+        double range = looker instanceof Mob mob && mob.getAttribute(Attributes.FOLLOW_RANGE) != null
+                ? mob.getAttributeValue(Attributes.FOLLOW_RANGE) : 16.0;
+        return Mth.clamp(AMBUSH_STEALTH_RANGE / Math.max(range, AMBUSH_STEALTH_RANGE), 0.0, 1.0);
+    }
+
+    @Override
+    public double getVisibilityPercent(@Nullable Entity looker) {
+        double base = super.getVisibilityPercent(looker);
+        if (!this.isAmbushStealthed() || looker == null) return base;
+        return Math.min(base, ambushVisibilityFactor(looker));
+    }
+
+    private void playAmbushBiteFeedback() {
+        this.level().playSound(null, getX(), getY(), getZ(), OWSounds.CROCODILE_MOUTH_CRUSH.get(),
+                SoundSource.NEUTRAL, 2.2f, 0.62f);
+        this.level().playSound(null, getX(), getY(), getZ(), net.minecraft.sounds.SoundEvents.PLAYER_SPLASH_HIGH_SPEED,
+                SoundSource.NEUTRAL, 1.2f, 0.8f);
+        if (this.level() instanceof ServerLevel serverLevel) {
+            Vec3 look = Vec3.directionFromRotation(0f, this.yBodyRot).scale(1.6 * this.getScale());
+            double x = getX() + look.x, z = getZ() + look.z;
+            serverLevel.sendParticles(ParticleTypes.SPLASH, x, getY() + 1.0, z, 60, 1.1, 0.4, 1.1, 0.25);
+            serverLevel.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, x, getY() + 0.5, z, 30, 0.8, 0.3, 0.8, 0.2);
+            serverLevel.sendParticles(ParticleTypes.CRIT, x, getY() + 1.0, z, 12, 0.5, 0.3, 0.5, 0.3);
+        }
+    }
+
+    public boolean isBasking() {
+        return this.entityData.get(IS_BASKING);
+    }
+
+    public boolean isWarm() {
+        return this.entityData.get(IS_WARM);
+    }
+
+    private boolean canBask() {
+        if (!this.isTame() || !this.isSitting() || this.isInWater() || this.isKnockedOut()) return false;
+        Level level = this.level();
+        BlockPos ground = BlockPos.containing(this.getX(), this.getY() - 0.2, this.getZ());
+        if (level.getBlockState(ground).getCollisionShape(level, ground).isEmpty()) return false;
+        BlockPos sky = BlockPos.containing(this.getX(), this.getEyeY(), this.getZ());
+        return level.isDay() && !level.isRainingAt(sky) && level.canSeeSky(sky);
+    }
+
+    private void tickBask() {
+        if (warmTicks > 0) {
+            warmTicks--;
+            if (warmTicks == 0) this.entityData.set(IS_WARM, false);
+        }
+
+        if (!canBask()) {
+            baskTicks = 0;
+            if (this.isBasking()) this.entityData.set(IS_BASKING, false);
+            return;
+        }
+
+        baskTicks++;
+        if (baskTicks >= BASK_SETTLE_TICKS && !this.isBasking()) this.entityData.set(IS_BASKING, true);
+
+        if (this.isBasking() && this.tickCount % 12 == 0 && this.level() instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(ParticleTypes.WAX_ON, getX(), getY() + 0.75 * this.getScale(), getZ(),
+                    2, 0.6 * this.getScale(), 0.15, 0.6 * this.getScale(), 0.0);
+        }
+
+        if (baskTicks >= BASK_WARM_TICKS) {
+            boolean wasWarm = warmTicks > 0;
+            warmTicks = WARM_DURATION_TICKS;
+            if (!this.isWarm()) this.entityData.set(IS_WARM, true);
+            if (!wasWarm) onWarmedUp();
+        }
+    }
+
+    private void onWarmedUp() {
+        this.level().playSound(null, getX(), getY(), getZ(), OWSounds.CROCODILE_IDLE_1.get(),
+                SoundSource.NEUTRAL, 0.8f, 1.15f);
+        if (this.level() instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(ParticleTypes.WAX_ON, getX(), getY() + 0.9 * this.getScale(), getZ(),
+                    16, 0.8 * this.getScale(), 0.3, 0.8 * this.getScale(), 0.05);
+        }
+    }
+
+    private void tickClientBlends() {
+        ambushBlendO = ambushBlend;
+        ambushBlend = this.isAmbushLurking()
+                ? Math.min(1f, ambushBlend + AMBUSH_SINK_PER_TICK)
+                : Math.max(0f, ambushBlend - AMBUSH_RISE_PER_TICK);
+        if (ambushBlend > 0f) this.ambushAnimState.startIfStopped(this.tickCount);
+        else this.ambushAnimState.stop();
+
+        baskBlendO = baskBlend;
+        baskBlend = this.isBasking() && this.isSitting()
+                ? Math.min(1f, baskBlend + BASK_BLEND_PER_TICK)
+                : Math.max(0f, baskBlend - BASK_BLEND_PER_TICK * 2f);
+        if (baskBlend > 0f) this.baskAnimState.startIfStopped(this.tickCount);
+        else this.baskAnimState.stop();
+    }
+
+    public float ambushBlend(float partialTick) {
+        float t = Mth.lerp(partialTick, ambushBlendO, ambushBlend);
+        return t * t * (3f - 2f * t);
+    }
+
+    public float baskBlend(float partialTick) {
+        float t = Mth.lerp(partialTick, baskBlendO, baskBlend);
+        return t * t * (3f - 2f * t);
     }
 
     public static class CrocodileNearestAttackableTargetGoal extends NearestAttackableTargetGoal {

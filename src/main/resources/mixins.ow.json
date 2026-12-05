@@ -40,6 +40,7 @@
     "BlockGetterPlatformClipMixin",
     "MobPlatformMixin",
     "MobControlInvoker",
+    "MobTargetAccessor",
     "LivingEntityPlatformClimbMixin",
     "RemotePilotChunkMapMixin",
     "RemotePilotTrackedEntityMixin",

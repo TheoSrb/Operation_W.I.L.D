@@ -896,7 +896,7 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
 
     @Override
     public float vehicleComboSpeedMultiplier() {
-        return 1f;
+        return -1f;
     }
 
     @Override

@@ -151,7 +151,7 @@ public final class OWPlatformBuilding {
     public static boolean useItem(Player player, OWPlatform platform, BlockPos clicked, Direction face, Vec3 gridHit) {
         ItemStack held = player.getMainHandItem();
         if (held.isEmpty() || held.getItem() instanceof BlockItem) return false;
-        if (clicked.getY() < -1 || clicked.getY() >= platform.profile().height()) return false;
+        if (clicked.getY() < OWPlatformSpace.GRID_MIN_Y - 1 || clicked.getY() > OWPlatformSpace.GRID_MAX_Y) return false;
         float yaw = player.getYRot();
         player.setYRot(Mth.wrapDegrees(yaw - platform.current().yaw));
         int count = held.getCount();
@@ -241,7 +241,7 @@ public final class OWPlatformBuilding {
                                               InteractionHand hand, BlockPos clicked, Direction face, Vec3 gridHit) {
         ItemStack stack = player.getItemInHand(hand);
         if (!(stack.getItem() instanceof BlockItem blockItem)) return null;
-        if (clicked.getY() < -1 || clicked.getY() >= platform.profile().height()) return null;
+        if (clicked.getY() < OWPlatformSpace.GRID_MIN_Y - 1 || clicked.getY() > OWPlatformSpace.GRID_MAX_Y) return null;
 
         BlockHitResult hit = voidHit(platform, clicked, face, gridHit);
         float yaw = player.getYRot();

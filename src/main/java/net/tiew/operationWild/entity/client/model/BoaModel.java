@@ -309,7 +309,7 @@ public class BoaModel<T extends BoaEntity> extends OWComboModel<T> implements OW
     }
 
     private void animateAwake(T boa, float ageInTicks) {
-        if (boa.isNapping()) {
+        if (boa.isRestPosed()) {
             this.animate(boa.restAnimationState, BoaAnimations.SIT, ageInTicks, 1.0f);
             return;
         }

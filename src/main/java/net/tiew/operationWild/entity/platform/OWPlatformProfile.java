@@ -17,10 +17,11 @@ public record OWPlatformProfile(int width, int height, int length,
         return width * height * length;
     }
 
-    public static final int BUILD_REACH = 100;
+    public static final int BUILD_REACH = OWPlatformSpace.GRID_REACH;
 
     public boolean contains(int x, int y, int z) {
-        if (y < 0 || y >= height) return false;
+        if (y < OWPlatformSpace.GRID_MIN_Y || y >= OWPlatformSpace.GRID_MAX_Y) return false;
+        if (y < 0 && x >= deckX && x < deckX + deckWidth && z >= deckZ && z < deckZ + deckLength) return false;
         return Math.abs(x + 0.5 - centerX()) <= BUILD_REACH && Math.abs(z + 0.5 - centerZ()) <= BUILD_REACH;
     }
 

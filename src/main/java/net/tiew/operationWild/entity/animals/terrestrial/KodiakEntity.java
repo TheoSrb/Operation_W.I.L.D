@@ -1,5 +1,26 @@
 package net.tiew.operationWild.entity.animals.terrestrial;
 
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.block.BeehiveBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.util.Mth;
+import net.minecraft.core.particles.DustParticleOptions;
+import org.joml.Vector3f;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.tiew.operationWild.networking.packets.to_client.KodiakFuryPacket;
+import net.tiew.operationWild.entity.attacks.OWAttackIds;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
@@ -13,6 +34,7 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.level.block.SoundType;
 import net.tiew.operationWild.entity.breakout.OWBreakLevel;
 import net.tiew.operationWild.effect.OWEffects;
+import net.tiew.operationWild.effect.OWStun;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
 import net.tiew.operationWild.particle.OWParticles;
 import net.minecraft.nbt.CompoundTag;
@@ -110,6 +132,10 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
     private static final EntityDataAccessor<Boolean> IS_PAW_SLAM_STRIKING = SynchedEntityData.defineId(KodiakEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> ULTIMATE_NAP_KILL_COUNT = SynchedEntityData.defineId(KodiakEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> IS_ULTIMATE_NAPPING = SynchedEntityData.defineId(KodiakEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> FORAGE_ACTION = SynchedEntityData.defineId(KodiakEntity.class, EntityDataSerializers.INT);
+    public static final int FORAGE_NONE = 0;
+    public static final int FORAGE_FISH = 1;
+    public static final int FORAGE_HONEY = 2;
 
     public KodiakBehaviorHandler kodiakBehaviorHandler;
     public TamingKodiak kodiakTaming;
@@ -124,6 +150,11 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
     public final AnimationState pawSlamChargeAnimState = new AnimationState();
     public final AnimationState pawSlamChargeFullAnimState = new AnimationState();
     public final AnimationState pawSlamStrikeAnimState = new AnimationState();
+    public final AnimationState fishSwipeAnimState = new AnimationState();
+    public final AnimationState honeyScoopAnimState = new AnimationState();
+    private int forageTimer = 0;
+    private long fishReadyTick = 0L;
+    private BlockPos forageHive;
 
     public int napAnimationTimeout = 0;
     public int rejectingAnimationTimeout = 0;
@@ -133,6 +164,21 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
     private int pawSlamStrikeServerTimer = 0;
     private int pawSlamHitTimer = -1;
     private float pawSlamPendingFactor = 0f;
+    private static final int PAW_SLAM_LIFT_GRACE_TICKS = 4;
+    private static final int FURY_GROWL_INTERVAL_TICKS = 10;
+    private int lastFuryGrowlTick = -FURY_GROWL_INTERVAL_TICKS;
+    private static final int PAW_SLAM_STUN_TIMEOUT_TICKS = 40;
+    private final List<PendingStun> pendingStuns = new ArrayList<>();
+
+    private static final class PendingStun {
+        final LivingEntity target;
+        int waited;
+        boolean airborne;
+
+        PendingStun(LivingEntity target) {
+            this.target = target;
+        }
+    }
     private int ultimateNapDurationTimer = 0;
 
     private float rubYaw = 0f;
@@ -278,6 +324,7 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
         builder.define(IS_PAW_SLAM_STRIKING, false);
         builder.define(ULTIMATE_NAP_KILL_COUNT, 0);
         builder.define(IS_ULTIMATE_NAPPING, false);
+        builder.define(FORAGE_ACTION, FORAGE_NONE);
     }
 
     public static final int ENTITY_COLOR = 8215109;
@@ -438,18 +485,23 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
 
     @Override
     public float getRotationSpeed() {
-        return isUltimateNapping() ? 0 : isPawSlamCharging() ? 1f : 0.115f;
+        return isUltimateNapping() || isForaging() ? 0 : isPawSlamCharging() ? 1f : 0.115f;
     }
 
     @Override
     protected boolean isImmobile() {
-        return this.isRubs() || this.isPawSlamCharging() || this.isPawSlamStriking();
+        return this.isRubs() || this.isPawSlamCharging() || this.isPawSlamStriking() || this.isForaging();
     }
 
     @Override
     public float getRiddenSpeedVehicle(Player player) {
-        if (isUltimateNapping()) return 0f;
-        return this.isImmobile() ? 0 : super.getRiddenSpeedVehicle(player);
+        if (isUltimateNapping() || this.isRubs() || this.isForaging()) return this.stopRidden();
+        return super.getRiddenSpeedVehicle(player);
+    }
+
+    @Override
+    protected boolean brakesRidden() {
+        return this.isPawSlamCharging() || this.isPawSlamStriking();
     }
 
     @Override
@@ -561,6 +613,9 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
                 executePawSlamHit(pawSlamPendingFactor);
             }
         }
+
+        if (!pendingStuns.isEmpty() && !this.level().isClientSide()) tickPendingStuns();
+        if (this.isForaging() && !this.level().isClientSide()) tickForage();
 
         setTamingPercentage(this.foodGiven, this.foodWanted);
 
@@ -1042,6 +1097,7 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
         if (isUltimateNapping() && !isNapping()) {
             setNap(true);
         }
+        if (result) feedFury(damageSource);
 
         if (result && !this.isTame() && damageSource.getEntity() instanceof LivingEntity attacker
                 && !(attacker instanceof Player player && (player.isCreative() || player.isSpectator()))) {
@@ -1254,6 +1310,11 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
 
         if (this.isRubs()) this.rubsAnimationState.startIfStopped(this.tickCount);
         else this.rubsAnimationState.stop();
+
+        if (this.getForageAction() == FORAGE_FISH) this.fishSwipeAnimState.startIfStopped(this.tickCount);
+        else this.fishSwipeAnimState.stop();
+        if (this.getForageAction() == FORAGE_HONEY) this.honeyScoopAnimState.startIfStopped(this.tickCount);
+        else this.honeyScoopAnimState.stop();
 
         if (this.isPawSlamCharging()) {
             if (this.pawSlamChargeAnimTimer <= 0) {
@@ -1543,20 +1604,236 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
         });
 
         float percent = Math.max(0.50f - (targets.size() - 1) * 0.10f, 0.10f);
+        float floor = this.getCombatDamage() / 3f * (1f + factor);
+        double lift = OWAttacksConstants.Kodiak.PAW_SLAM_LIFT_MIN + (OWAttacksConstants.Kodiak.PAW_SLAM_LIFT_MAX - OWAttacksConstants.Kodiak.PAW_SLAM_LIFT_MIN) * factor;
 
         for (LivingEntity target : targets) {
-            float damage = target.getHealth() * percent;
+            float damage = Math.max(target.getHealth() * percent, floor);
             if (target.getMaxHealth() > 100f) {
                 float cap = 5f + factor * 15f;
                 damage = Math.min(damage, cap);
             }
-            target.hurt(this.damageSources().mobAttack(this), damage);
-            Vec3 diff = target.position().subtract(this.position()).normalize();
-            OWUtils.addVelocityResisted(this, target, diff.x * 1.8, 0.6, diff.z * 1.8);
+            this.suppressVanillaKnockback = true;
+            try {
+                target.hurt(this.damageSources().mobAttack(this), damage);
+            } finally {
+                this.suppressVanillaKnockback = false;
+            }
+            if (!target.isAlive() || target.isPassenger() || target instanceof net.tiew.operationWild.entity.bosses.OWBossEntity) continue;
+            Vec3 carried = target.getDeltaMovement();
+            OWUtils.launchResisted(this, target, carried.x, Math.max(carried.y, 0.0) + lift, carried.z);
             target.hasImpulse = true;
+            target.hurtMarked = true;
+            pendingStuns.removeIf(pending -> pending.target == target);
+            pendingStuns.add(new PendingStun(target));
         }
 
         createMiniShockwave();
+    }
+
+    public int getForageAction() {
+        return this.entityData.get(FORAGE_ACTION);
+    }
+
+    public boolean isForaging() {
+        return this.getForageAction() != FORAGE_NONE;
+    }
+
+    private void setForageAction(int action) {
+        this.entityData.set(FORAGE_ACTION, action);
+    }
+
+    public void tryForage(ServerPlayer rider) {
+        if (this.isForaging() || OWStun.isStunned(this) || this.isPawSlamCharging() || this.isPawSlamStriking()
+                || this.isCombo() || this.isUltimateNapping() || this.isNapping() || this.isSitting()) return;
+
+        BlockPos hive = this.findHiveInFront(true);
+        if (hive != null) {
+            this.forageHive = hive;
+            this.startForage(FORAGE_HONEY, OWAttacksConstants.Kodiak.HONEY_DURATION_TICKS);
+            this.playSound(OWSounds.KODIAK_SNIFF_2.get(), 1.0f, 1.0f);
+            return;
+        }
+
+        if (this.isInWater()) {
+            if (!this.onGround() || this.isUnderWater()) {
+                rider.displayClientMessage(Component.translatable("message.ow.kodiak.fish_need_footing"), true);
+                return;
+            }
+            if (this.level().getGameTime() < this.fishReadyTick) {
+                rider.displayClientMessage(Component.translatable("message.ow.kodiak.fish_dispersed"), true);
+                return;
+            }
+            this.fishReadyTick = this.level().getGameTime() + OWAttacksConstants.Kodiak.FISH_COOLDOWN_TICKS;
+            this.startForage(FORAGE_FISH, OWAttacksConstants.Kodiak.FISH_DURATION_TICKS);
+            return;
+        }
+
+        if (this.findHiveInFront(false) != null) {
+            rider.displayClientMessage(Component.translatable("message.ow.kodiak.hive_not_full"), true);
+        }
+    }
+
+    private void startForage(int action, int duration) {
+        this.forageTimer = duration;
+        this.setForageAction(action);
+        this.setDeltaMovement(0, this.getDeltaMovement().y, 0);
+    }
+
+    private void tickForage() {
+        int action = this.getForageAction();
+        int duration = action == FORAGE_FISH ? OWAttacksConstants.Kodiak.FISH_DURATION_TICKS : OWAttacksConstants.Kodiak.HONEY_DURATION_TICKS;
+        int elapsed = duration - this.forageTimer;
+        if (action == FORAGE_FISH) {
+            if (elapsed == OWAttacksConstants.Kodiak.FISH_STRIKE_TICK) this.strikeWater();
+        } else if (action == FORAGE_HONEY) {
+            if (elapsed == 10 || elapsed == 18) this.scoopHiveFeedback();
+            if (elapsed == OWAttacksConstants.Kodiak.HONEY_HARVEST_TICK) this.harvestHive();
+        }
+        if (--this.forageTimer <= 0 || OWStun.isStunned(this) || !this.isAlive()) {
+            this.forageTimer = 0;
+            this.forageHive = null;
+            this.setForageAction(FORAGE_NONE);
+        }
+    }
+
+    private Vec3 pawReach() {
+        float yaw = this.yBodyRot * Mth.DEG_TO_RAD;
+        double reach = this.getBbWidth() * 0.5 + 1.0;
+        return new Vec3(this.getX() - Mth.sin(yaw) * reach, this.getY(), this.getZ() + Mth.cos(yaw) * reach);
+    }
+
+    @Nullable
+    public BlockPos findHiveInFront(boolean full) {
+        float yaw = this.yBodyRot * Mth.DEG_TO_RAD;
+        double fx = -Mth.sin(yaw), fz = Mth.cos(yaw);
+        double start = this.getBbWidth() * 0.5;
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (double d = start; d <= start + OWAttacksConstants.Kodiak.HONEY_REACH; d += 0.5) {
+            for (int side = -1; side <= 1; side++) {
+                for (int dy = -1; dy <= 3; dy++) {
+                    cursor.set(this.getX() + fx * d - fz * side, this.getY() + dy, this.getZ() + fz * d + fx * side);
+                    BlockState state = this.level().getBlockState(cursor);
+                    if (!state.is(BlockTags.BEEHIVES) || !state.hasProperty(BeehiveBlock.HONEY_LEVEL)) continue;
+                    if (!full || state.getValue(BeehiveBlock.HONEY_LEVEL) >= BeehiveBlock.MAX_HONEY_LEVELS) return cursor.immutable();
+                }
+            }
+        }
+        return null;
+    }
+
+    private void scoopHiveFeedback() {
+        if (this.forageHive == null || !(this.level() instanceof ServerLevel serverLevel)) return;
+        Vec3 c = Vec3.atCenterOf(this.forageHive);
+        serverLevel.sendParticles(ParticleTypes.DRIPPING_HONEY, c.x, c.y - 0.3, c.z, 6, 0.35, 0.2, 0.35, 0.0);
+        serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.HONEYCOMB)), c.x, c.y, c.z, 8, 0.3, 0.3, 0.3, 0.08);
+        serverLevel.playSound(null, this.forageHive, SoundEvents.BEEHIVE_WORK, SoundSource.NEUTRAL, 1.0f, 0.9f);
+    }
+
+    private void harvestHive() {
+        BlockPos pos = this.forageHive;
+        if (pos == null || !(this.level() instanceof ServerLevel serverLevel)) return;
+        BlockState state = serverLevel.getBlockState(pos);
+        if (!state.is(BlockTags.BEEHIVES) || !state.hasProperty(BeehiveBlock.HONEY_LEVEL)
+                || state.getValue(BeehiveBlock.HONEY_LEVEL) < BeehiveBlock.MAX_HONEY_LEVELS) return;
+
+        serverLevel.setBlock(pos, state.setValue(BeehiveBlock.HONEY_LEVEL, 0), Block.UPDATE_ALL);
+        serverLevel.gameEvent(this, GameEvent.SHEAR, pos);
+        serverLevel.playSound(null, pos, SoundEvents.BEEHIVE_SHEAR, SoundSource.NEUTRAL, 1.0f, 1.0f);
+        int combs = Mth.nextInt(this.random, OWAttacksConstants.Kodiak.HONEY_MIN_COMBS, OWAttacksConstants.Kodiak.HONEY_MAX_COMBS);
+        Vec3 from = Vec3.atCenterOf(pos);
+        for (int i = 0; i < combs; i++) this.tossToRider(new ItemStack(Items.HONEYCOMB), from);
+        this.setDirty(true);
+    }
+
+    private void strikeWater() {
+        if (!(this.level() instanceof ServerLevel serverLevel)) return;
+        Vec3 paw = this.pawReach();
+        double surface = paw.y + Math.max(0.2, this.getFluidHeight(FluidTags.WATER));
+        serverLevel.sendParticles(ParticleTypes.SPLASH, paw.x, surface, paw.z, 40, 0.6, 0.1, 0.6, 0.2);
+        serverLevel.sendParticles(ParticleTypes.BUBBLE, paw.x, surface - 0.3, paw.z, 14, 0.4, 0.2, 0.4, 0.05);
+        serverLevel.playSound(null, paw.x, surface, paw.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 0.8f, 0.9f + this.random.nextFloat() * 0.2f);
+
+        if (this.random.nextFloat() >= OWAttacksConstants.Kodiak.FISH_SUCCESS_CHANCE) return;
+        LootTable table = serverLevel.getServer().reloadableRegistries().getLootTable(BuiltInLootTables.FISHING_FISH);
+        LootParams params = new LootParams.Builder(serverLevel)
+                .withParameter(LootContextParams.ORIGIN, paw)
+                .withParameter(LootContextParams.TOOL, ItemStack.EMPTY)
+                .withOptionalParameter(LootContextParams.THIS_ENTITY, this)
+                .create(LootContextParamSets.FISHING);
+        Vec3 from = new Vec3(paw.x, surface + 0.2, paw.z);
+        for (ItemStack fish : table.getRandomItems(params)) this.tossToRider(fish, from);
+        serverLevel.playSound(null, paw.x, surface, paw.z, SoundEvents.FISH_SWIM, SoundSource.NEUTRAL, 1.0f, 1.2f);
+    }
+
+    private void tossToRider(ItemStack stack, Vec3 from) {
+        Entity receiver = this.getControllingPassenger() != null ? this.getControllingPassenger() : this;
+        ItemEntity item = new ItemEntity(this.level(), from.x, from.y, from.z, stack);
+        double dx = receiver.getX() - from.x;
+        double dy = receiver.getY() - from.y;
+        double dz = receiver.getZ() - from.z;
+        item.setDeltaMovement(dx * 0.1 + (this.random.nextDouble() - 0.5) * 0.06,
+                dy * 0.1 + Math.sqrt(Math.sqrt(dx * dx + dy * dy + dz * dz)) * 0.08,
+                dz * 0.1 + (this.random.nextDouble() - 0.5) * 0.06);
+        item.setPickUpDelay(4);
+        this.level().addFreshEntity(item);
+    }
+
+    public boolean isInFury() {
+        return this.isAlive() && this.isTame() && this.getControllingPassenger() instanceof Player
+                && this.getHealth() < this.getMaxHealth() * OWAttacksConstants.Kodiak.FURY_HEALTH_THRESHOLD;
+    }
+
+    private void feedFury(DamageSource source) {
+        if (this.level().isClientSide() || !this.isInFury()) return;
+        if (!(this.getControllingPassenger() instanceof ServerPlayer rider)) return;
+        if (!(source.getEntity() instanceof LivingEntity attacker) || attacker == this || attacker == rider) return;
+        if (this.isAlliedTo(attacker) || attacker.isAlliedTo(rider)) return;
+        if (attacker instanceof TamableAnimal tamable && tamable.getOwnerUUID() != null && tamable.getOwnerUUID().equals(this.getOwnerUUID())) return;
+        if (!this.shortenServerAttackCooldown(OWAttackIds.PAW_SLAM, OWAttacksConstants.Kodiak.FURY_COOLDOWN_REDUCTION_TICKS)) return;
+
+        PacketDistributor.sendToPlayer(rider, new KodiakFuryPacket(this.getId(), OWAttackIds.PAW_SLAM,
+                OWAttacksConstants.Kodiak.FURY_COOLDOWN_REDUCTION_TICKS * 50));
+        if (this.level() instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(new DustParticleOptions(new Vector3f(0.85f, 0.08f, 0.05f), 1.4f),
+                    this.getX(), this.getY() + this.getBbHeight() * 0.6, this.getZ(), 12,
+                    this.getBbWidth() * 0.4, this.getBbHeight() * 0.3, this.getBbWidth() * 0.4, 0.02);
+        }
+        if (this.tickCount - lastFuryGrowlTick >= FURY_GROWL_INTERVAL_TICKS) {
+            lastFuryGrowlTick = this.tickCount;
+            this.playSound(OWSounds.KODIAK_HURTING_2.get(), 1.2f, 0.75f + this.random.nextFloat() * 0.1f);
+        }
+    }
+
+    private void tickPendingStuns() {
+        Iterator<PendingStun> it = pendingStuns.iterator();
+        while (it.hasNext()) {
+            PendingStun pending = it.next();
+            LivingEntity target = pending.target;
+            if (!target.isAlive() || target.isRemoved() || target.level() != this.level()) {
+                it.remove();
+                continue;
+            }
+            pending.waited++;
+            boolean grounded = target.onGround() || target.isInWater() || target.onClimbable();
+            if (!grounded) pending.airborne = true;
+            boolean landed = pending.airborne && grounded;
+            boolean neverLifted = !pending.airborne && pending.waited >= PAW_SLAM_LIFT_GRACE_TICKS;
+            if (!landed && !neverLifted && pending.waited < PAW_SLAM_STUN_TIMEOUT_TICKS) continue;
+            it.remove();
+            landStun(target);
+        }
+    }
+
+    private void landStun(LivingEntity target) {
+        if (this.level() instanceof ServerLevel serverLevel) {
+            BlockState below = serverLevel.getBlockState(target.getBlockPosBelowThatAffectsMyMovement());
+            if (below.isAir()) below = Blocks.DIRT.defaultBlockState();
+            serverLevel.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, below), target.getX(), target.getY() + 0.1, target.getZ(),
+                    18, target.getBbWidth() * 0.5, 0.05, target.getBbWidth() * 0.5, 0.15);
+            serverLevel.playSound(null, target.getX(), target.getY(), target.getZ(), below.getSoundType().getFallSound(), SoundSource.HOSTILE, 1.0f, 0.8f);
+        }
+        OWStun.stun(target, OWAttacksConstants.Kodiak.PAW_SLAM_STUN_TICKS);
     }
 
     public void setPawSlamCharging(boolean value) { this.entityData.set(IS_PAW_SLAM_CHARGING, value); }

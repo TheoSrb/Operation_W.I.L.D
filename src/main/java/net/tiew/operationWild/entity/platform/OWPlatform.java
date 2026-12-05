@@ -38,10 +38,10 @@ public final class OWPlatform {
 
     private final Entity carrier;
     private final OWPlatformProfile profile;
-    private final Map<Integer, BlockState> cells = new HashMap<>();
+    private final Map<Long, BlockState> cells = new HashMap<>();
     private final OWPlatformLevel level;
-    private final Map<Integer, BlockEntity> blockEntities = new HashMap<>();
-    private final Map<Integer, BlockEntityTicker<BlockEntity>> tickers = new HashMap<>();
+    private final Map<Long, BlockEntity> blockEntities = new HashMap<>();
+    private final Map<Long, BlockEntityTicker<BlockEntity>> tickers = new HashMap<>();
     private final Set<BlockPos> pendingSettle = new LinkedHashSet<>();
     private final List<ScheduledBlockTick> scheduledTicks = new ArrayList<>();
 
@@ -178,7 +178,7 @@ public final class OWPlatform {
     private void tickBlockEntities() {
         if (tickers.isEmpty()) return;
         Level world = carrier.level();
-        for (Map.Entry<Integer, BlockEntityTicker<BlockEntity>> entry : new ArrayList<>(tickers.entrySet())) {
+        for (Map.Entry<Long, BlockEntityTicker<BlockEntity>> entry : new ArrayList<>(tickers.entrySet())) {
             BlockEntity blockEntity = blockEntities.get(entry.getKey());
             if (blockEntity == null || blockEntity.isRemoved()) continue;
             entry.getValue().tick(world, blockEntity.getBlockPos(), blockEntity.getBlockState(), blockEntity);
@@ -229,20 +229,20 @@ public final class OWPlatform {
         this.lighting = transform;
     }
 
-    private static int key(int x, int y, int z) {
-        return ((x + 128) & 0xFF) << 16 | ((z + 128) & 0xFF) << 8 | (y & 0xFF);
+    private static long key(int x, int y, int z) {
+        return (long) x << 40 | ((long) z & 0xFFFFFL) << 20 | ((long) y & 0xFFFFFL);
     }
 
-    private static int keyX(int key) {
-        return (key >> 16 & 0xFF) - 128;
+    private static int keyX(long key) {
+        return (int) (key >> 40);
     }
 
-    private static int keyZ(int key) {
-        return (key >> 8 & 0xFF) - 128;
+    private static int keyZ(long key) {
+        return (int) (key << 24 >> 44);
     }
 
-    private static int keyY(int key) {
-        return key & 0xFF;
+    private static int keyY(long key) {
+        return (int) (key << 44 >> 44);
     }
 
     public BlockState get(int x, int y, int z) {
@@ -284,7 +284,7 @@ public final class OWPlatform {
 
     public void set(int x, int y, int z, BlockState state) {
         if (!profile.contains(x, y, z)) return;
-        int index = key(x, y, z);
+        long index = key(x, y, z);
         BlockState old = cells.getOrDefault(index, AIR);
         if (old == state) return;
         if (!old.isAir()) blockCount--;
@@ -315,7 +315,7 @@ public final class OWPlatform {
 
     public void installBlockEntity(BlockPos pos, BlockEntity blockEntity) {
         if (!contains(pos)) return;
-        int index = key(pos.getX(), pos.getY(), pos.getZ());
+        long index = key(pos.getX(), pos.getY(), pos.getZ());
         BlockEntity existing = blockEntities.remove(index);
         if (existing != null && existing != blockEntity) existing.setRemoved();
         blockEntity.setLevel(carrier.level());
@@ -325,7 +325,7 @@ public final class OWPlatform {
     }
 
     @Nullable
-    private BlockEntity createBlockEntity(int index, int x, int y, int z, BlockState state) {
+    private BlockEntity createBlockEntity(long index, int x, int y, int z, BlockState state) {
         if (!(state.getBlock() instanceof EntityBlock entityBlock)) return null;
         BlockEntity created = entityBlock.newBlockEntity(OWPlatformSpace.toVoid(this, x, y, z), state);
         if (created == null) return null;
@@ -336,7 +336,7 @@ public final class OWPlatform {
     }
 
     @SuppressWarnings("unchecked")
-    private void refreshTicker(int index, BlockEntity blockEntity) {
+    private void refreshTicker(long index, BlockEntity blockEntity) {
         BlockState state = blockEntity.getBlockState();
         BlockEntityTicker<BlockEntity> ticker = state.getBlock() instanceof EntityBlock entityBlock
                 ? (BlockEntityTicker<BlockEntity>) entityBlock.getTicker(carrier.level(), state, (net.minecraft.world.level.block.entity.BlockEntityType<BlockEntity>) blockEntity.getType())
@@ -361,7 +361,7 @@ public final class OWPlatform {
 
     public void replaceVanilla(Level world, BlockPos grid, BlockState state) {
         if (!contains(grid)) return;
-        int index = key(grid.getX(), grid.getY(), grid.getZ());
+        long index = key(grid.getX(), grid.getY(), grid.getZ());
         BlockState old = cells.getOrDefault(index, AIR);
         if (old == state) return;
         if (!old.isAir()) blockCount--;
@@ -393,14 +393,14 @@ public final class OWPlatform {
 
     public void load(OWPlatformBlocks blocks) {
         HolderLookup.Provider registries = carrier.level().registryAccess();
-        Map<Integer, BlockEntity> previousEntities = new HashMap<>(blockEntities);
+        Map<Long, BlockEntity> previousEntities = new HashMap<>(blockEntities);
         blockEntities.clear();
         tickers.clear();
         cells.clear();
         blockCount = 0;
         for (OWPlatformBlocks.Entry entry : blocks.entries()) {
             if (!profile.contains(entry.x(), entry.y(), entry.z()) || entry.state().isAir()) continue;
-            int index = key(entry.x(), entry.y(), entry.z());
+            long index = key(entry.x(), entry.y(), entry.z());
             cells.put(index, entry.state());
             blockCount++;
             if (!entry.state().hasBlockEntity()) continue;
@@ -445,8 +445,8 @@ public final class OWPlatform {
     public void forEachBlock(BlockVisitor visitor) {
         if (cells.isEmpty()) return;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (Map.Entry<Integer, BlockState> entry : new ArrayList<>(cells.entrySet())) {
-            int index = entry.getKey();
+        for (Map.Entry<Long, BlockState> entry : new ArrayList<>(cells.entrySet())) {
+            long index = entry.getKey();
             visitor.visit(pos.set(keyX(index), keyY(index), keyZ(index)), entry.getValue());
         }
     }
@@ -472,7 +472,8 @@ public final class OWPlatform {
             }
         }
         if (bestX == Integer.MIN_VALUE) return null;
-        for (int y = 0; y < profile.height(); y++) {
+        int top = (int) Math.ceil(gridBounds().maxY) + 1;
+        for (int y = 0; y <= top; y++) {
             BlockPos feet = new BlockPos(bestX, y, bestZ);
             if (!get(feet).getCollisionShape(level, feet).isEmpty()) continue;
             BlockPos head = feet.above();
@@ -510,13 +511,17 @@ public final class OWPlatform {
     public AABB gridBounds() {
         if (boundsRevision == revision && bounds != null) return bounds;
         double minX = 0, minZ = 0, maxX = profile.width(), maxZ = profile.length();
-        for (int index : cells.keySet()) {
+        double minY = -profile.deckThickness();
+        double maxY = profile.height();
+        for (long index : cells.keySet()) {
+            minY = Math.min(minY, keyY(index));
+            maxY = Math.max(maxY, keyY(index) + 1);
             minX = Math.min(minX, keyX(index));
             minZ = Math.min(minZ, keyZ(index));
             maxX = Math.max(maxX, keyX(index) + 1);
             maxZ = Math.max(maxZ, keyZ(index) + 1);
         }
-        bounds = new AABB(minX, -profile.deckThickness(), minZ, maxX, profile.height(), maxZ);
+        bounds = new AABB(minX, minY, minZ, maxX, maxY, maxZ);
         boundsRevision = revision;
         return bounds;
     }
@@ -538,7 +543,7 @@ public final class OWPlatform {
         AABB grid = gridBounds();
         double dx = Math.max(profile.centerX() - grid.minX, grid.maxX - profile.centerX());
         double dz = Math.max(profile.centerZ() - grid.minZ, grid.maxZ - profile.centerZ());
-        return current().worldBounds(Math.sqrt(dx * dx + dz * dz) + 0.5, profile.deckThickness() + 0.5, profile.height() + 0.5);
+        return current().worldBounds(Math.sqrt(dx * dx + dz * dz) + 0.5, -grid.minY + 0.5, grid.maxY + 2.5);
     }
 
     @Nullable

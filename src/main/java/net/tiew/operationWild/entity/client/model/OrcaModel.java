@@ -288,7 +288,7 @@ public class OrcaModel<T extends OrcaEntity> extends OWComboModel<T> implements 
 	}
 
 	private void animateAwake(OrcaEntity orca, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		if (orca.isNapping()) {
+		if (orca.isRestPosed()) {
 			this.animate(orca.restAnimationState, OrcaAnimations.MISC_IDLE, ageInTicks, 0.35f);
 			return;
 		}

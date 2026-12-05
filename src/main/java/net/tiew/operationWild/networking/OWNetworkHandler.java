@@ -28,6 +28,7 @@ public class OWNetworkHandler {
 
         // To Server packets
         registrar.playToServer(OpenOWInventoryPacket.TYPE, OpenOWInventoryPacket.STREAM_CODEC, OpenOWInventoryPacket::handle);
+        registrar.playToServer(net.tiew.operationWild.networking.packets.to_server.KodiakForagePacket.TYPE, net.tiew.operationWild.networking.packets.to_server.KodiakForagePacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_server.KodiakForagePacket::handle);
         registrar.playToServer(RedPandaDismountPacket.TYPE, RedPandaDismountPacket.STREAM_CODEC, RedPandaDismountPacket::handle);
         registrar.playToServer(ClientPressedLeftClick.TYPE, ClientPressedLeftClick.STREAM_CODEC, ClientPressedLeftClick::handle);
         registrar.playToServer(ClientPressedRightClick.TYPE, ClientPressedRightClick.STREAM_CODEC, ClientPressedRightClick::handle);
@@ -96,6 +97,8 @@ public class OWNetworkHandler {
         registrar.playToClient(OWPacketSendToClient.TYPE, OWPacketSendToClient.STREAM_CODEC, OWPacketSendToClient::handle);
         registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.OWEnergyLackToClient.TYPE, net.tiew.operationWild.networking.packets.to_client.OWEnergyLackToClient.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.OWEnergyLackToClient::handle);
         registrar.playToClient(BookNotificationPacket.TYPE, BookNotificationPacket.STREAM_CODEC, BookNotificationPacket::handle);
+        registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.StunSyncPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.StunSyncPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.StunSyncPacket::handle);
+        registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.KodiakFuryPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.KodiakFuryPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.KodiakFuryPacket::handle);
         registrar.playToClient(SyncKillDataPacket.TYPE, SyncKillDataPacket.STREAM_CODEC, SyncKillDataPacket::handle);
         registrar.playToClient(OWFoodPacketClient.TYPE, OWFoodPacketClient.STREAM_CODEC, OWFoodPacketClient::handle);
         registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.TarantulaCocoonPacket.TYPE,

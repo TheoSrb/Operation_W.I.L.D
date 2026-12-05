@@ -301,7 +301,7 @@ public class KodiakModel<T extends KodiakEntity> extends OWComboModel<T> impleme
             return;
         }
 
-        if (kodiak.isNapping()) {
+        if (kodiak.isRestPosed()) {
             this.animate(kodiak.restAnimationState, KodiakAnimations.SLEEP, ageInTicks, 1.0f);
             this.head.xRot += kodiak.getSedatedHeadNod(ageInTicks);
             captureBodyState(kodiak, 10f, false, this.ALL2, this.ALL, this.body, this.body_2, this.body_1);
@@ -313,7 +313,7 @@ public class KodiakModel<T extends KodiakEntity> extends OWComboModel<T> impleme
 
         animateCombos(kodiak, ageInTicks, COMBO_ANIMATION_SPEED);
 
-        if (kodiak.isMad()) {
+        if (kodiak.isMad() || kodiak.isInFury()) {
             this.left_eyeBall.xScale = 0;
             this.left_eyeBall.yScale = 0;
             this.left_eyeBall.zScale = 0;
@@ -407,6 +407,14 @@ public class KodiakModel<T extends KodiakEntity> extends OWComboModel<T> impleme
 
         if (kodiak.isRejectingItem()) {
             this.animate(kodiak.rejectingAnimationState, KodiakAnimations.REJECTION, ageInTicks, 1.0f);
+        }
+
+        if (kodiak.fishSwipeAnimState.isStarted()) {
+            this.animate(kodiak.fishSwipeAnimState, KodiakAnimations.FISH_SWIPE, ageInTicks, 1.0f);
+        }
+
+        if (kodiak.honeyScoopAnimState.isStarted()) {
+            this.animate(kodiak.honeyScoopAnimState, KodiakAnimations.HONEY_SCOOP, ageInTicks, 1.0f);
         }
 
 

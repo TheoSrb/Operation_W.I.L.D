@@ -89,17 +89,7 @@ public abstract class SubmarineMixin {
             Entity vehicle = Minecraft.getInstance().player.getVehicle();
             if (vehicle instanceof Submarine) {
                 ci.cancel();
-            } else if (vehicle instanceof OWEntity) {
-                guiGraphics.pose().pushPose();
-                guiGraphics.pose().translate(0, -20, 0);
             }
-        }
-    }
-
-    @Inject(method = "renderAirLevel", at = @At("RETURN"))
-    private void restoreAirLevelPosition(GuiGraphics guiGraphics, CallbackInfo ci) {
-        if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.getVehicle() instanceof OWEntity) {
-            guiGraphics.pose().popPose();
         }
     }
 

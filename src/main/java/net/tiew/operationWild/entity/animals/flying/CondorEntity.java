@@ -133,6 +133,8 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
     public final AnimationState preenAnimationState = new AnimationState();
     public final AnimationState shakeAnimationState = new AnimationState();
     public final AnimationState displayAnimationState = new AnimationState();
+    private final boolean[] flyCombo = new boolean[4];
+    private final boolean[] comboActiveSeen = new boolean[4];
 
     private int idleGestureCooldown = IDLE_GESTURE_MIN_DELAY;
     private int idleGestureTicks = 0;
@@ -585,7 +587,7 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         double y = this.getY() + this.getBbHeight() * 0.5;
         double z = this.getZ() + forward.z * reach;
 
-        boolean gust = this.getComboAttack() == 3;
+        boolean gust = this.getComboAttack() == 3 && !this.isAirborneFlight();
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, x, y, z, gust ? 3 : 1, gust ? 0.6 : 0, 0.1, gust ? 0.6 : 0, 0);
         level.sendParticles(gust ? ParticleTypes.CLOUD : ParticleTypes.CRIT, x, y, z, gust ? 5 : 4, 0.5, 0.3, 0.5, gust ? 0.06 : 0.2);
 
@@ -1170,13 +1172,20 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
     }
 
     private void setupComboAnimation(int comboNumber, AnimationState animationState, int timer, int maxTimer) {
-        timer = tickComboAnimation(comboNumber, animationState, timer, maxTimer, this.isCombo(comboNumber));
+        boolean active = this.isCombo(comboNumber);
+        if (active && !comboActiveSeen[comboNumber]) flyCombo[comboNumber] = this.isAirborneFlight();
+        comboActiveSeen[comboNumber] = active;
+        timer = tickComboAnimation(comboNumber, animationState, timer, maxTimer, active);
 
         switch (comboNumber) {
             case 1: attack1ComboTimer = timer; break;
             case 2: attack2ComboTimer = timer; break;
             case 3: attack3ComboTimer = timer; break;
         }
+    }
+
+    public boolean isFlyCombo(int comboNumber) {
+        return comboNumber > 0 && comboNumber < flyCombo.length && flyCombo[comboNumber];
     }
 
     private void tickAnimationBlends() {
@@ -1187,7 +1196,7 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         sitBlend = approach(sitBlend, this.isSitting() && !this.isAirborneFlight() ? 1f : 0f, SIT_BLEND_RATE);
 
         restBlendO = restBlend;
-        restBlend = approach(restBlend, this.isNapping() ? 1f : 0f, REST_BLEND_RATE);
+        restBlend = approach(restBlend, this.isRestPosed() ? 1f : 0f, REST_BLEND_RATE);
     }
 
     private static float approach(float value, float target, float step) {

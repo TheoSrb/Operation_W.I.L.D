@@ -207,7 +207,7 @@ public class RedPandaModel<T extends RedPandaEntity> extends OWComboModel<T> {
             return;
         }
 
-        if (redPanda.isNapping()) {
+        if (redPanda.isRestPosed()) {
             this.animate(redPanda.restAnimationState, RedPandaAnimations.NAP, ageInTicks, 1.0f);
             return;
         }

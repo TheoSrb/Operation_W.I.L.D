@@ -423,7 +423,11 @@ public class OWAttacksHandler {
                     if (locked != null) {
                         Vec3 toTarget = new Vec3(locked.getX() - tiger.getX(), 0, locked.getZ() - tiger.getZ());
                         if (toTarget.lengthSqr() > 1.0E-4) {
-                            distance = Math.min(range, toTarget.length());
+                            double reach = toTarget.length();
+                            if (!tiger.canGrabEntity(locked)) {
+                                reach = Math.max(1.0, reach - (locked.getBbWidth() + tiger.getBbWidth()) * 0.5);
+                            }
+                            distance = Math.min(range, reach);
                             horizontal = toTarget.normalize();
                         }
                     }
@@ -431,6 +435,7 @@ public class OWAttacksHandler {
                     double vert = TigerEntity.bondVerticalSpeed(factor);
                     entity.setDeltaMovement(horizontal.x * speed, vert, horizontal.z * speed);
                     entity.hasImpulse = true;
+                    tiger.startBondFlight(new Vec3(horizontal.x * speed, 0, horizontal.z * speed), distance);
                     tiger.isLeaping = true;
                     tiger.isPreparing = false;
                     tiger.setPlayerLeaping(true);

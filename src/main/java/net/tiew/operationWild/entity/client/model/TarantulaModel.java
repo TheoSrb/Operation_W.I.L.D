@@ -168,7 +168,7 @@ public class TarantulaModel<T extends TarantulaEntity> extends OWComboModel<T> {
             return;
         }
 
-        if (tarantula.isNapping() && !RENDER_AS_GROUNDED) {
+        if (tarantula.isRestPosed() && !RENDER_AS_GROUNDED) {
             this.animate(tarantula.restAnimationState, TarantulaAnimations.NAP, ageInTicks, 1.0f);
             return;
         }

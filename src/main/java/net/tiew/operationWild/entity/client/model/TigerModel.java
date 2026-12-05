@@ -278,7 +278,7 @@ public class TigerModel<T extends TigerEntity> extends OWComboModel<T> implement
 			return;
 		}
 
-		if (tiger.isNapping()) {
+		if (tiger.isRestPosed()) {
 			this.animate(tiger.restAnimationState, TigerAnimations.NAP, ageInTicks, 1.0f);
 			captureBodyState(tiger, 9f, this.ALL2, this.ALL, this.body);
 			return;
@@ -318,6 +318,10 @@ public class TigerModel<T extends TigerEntity> extends OWComboModel<T> implement
 
 		if (tiger.scratchesAnimationState.isStarted()) {
 			this.animate(tiger.scratchesAnimationState, TigerAnimations.MISC_IDLE_2, ageInTicks, 1.0f);
+		}
+
+		if (tiger.stretchAnimationState.isStarted()) {
+			this.animate(tiger.stretchAnimationState, TigerAnimations.MISC_IDLE_3, ageInTicks, 1.0f);
 		}
 
 		if (tiger.transitionSitIdle.isStarted()) {
@@ -408,13 +412,15 @@ public class TigerModel<T extends TigerEntity> extends OWComboModel<T> implement
 
 		float swim = swimWeight(tiger, ageInTicks);
 		float land = 1f - swim;
-		this.animateWeighted(tiger.idleAnimationState, TigerAnimations.MISC_IDLE, ageInTicks, 1.0f, land);
+		boolean running = tiger.isRunning() || tiger.getState() == 2;
+		float runAmount = running ? Math.min(limbSwingAmount * 1.25f, 1f) : 0f;
+		this.animateWeighted(tiger.idleAnimationState, TigerAnimations.MISC_IDLE, ageInTicks, 1.0f, land * (1f - runAmount));
 
-		if (tiger.isRunning() || tiger.getState() == 2) {
+		if (running) {
 			this.animateWalkWeighted(TigerAnimations.MOVE_RUN, limbSwing, limbSwingAmount, 1.1f, 1.25f, land);
 
-			if (land > 0.5f && walkAnimCrossed(TigerAnimations.MOVE_RUN, limbSwing, 1.1f, 150L)) tiger.onRightFootDown();
-			if (land > 0.5f && walkAnimCrossed(TigerAnimations.MOVE_RUN, limbSwing, 1.1f, 340L)) tiger.onLeftFootDown();
+			if (land > 0.5f && walkAnimCrossed(TigerAnimations.MOVE_RUN, limbSwing, 1.1f, 475L)) tiger.onRightFootDown();
+			if (land > 0.5f && walkAnimCrossed(TigerAnimations.MOVE_RUN, limbSwing, 1.1f, 10L)) tiger.onLeftFootDown();
 
 		} else {
 			this.animateWalkWeighted(TigerAnimations.MOVE_WALK, limbSwing, limbSwingAmount, 4.5f, 4.5f, land);

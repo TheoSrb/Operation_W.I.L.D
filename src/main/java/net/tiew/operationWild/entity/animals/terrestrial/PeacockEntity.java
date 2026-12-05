@@ -1559,7 +1559,7 @@ public class PeacockEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         sitBlend = approach(sitBlend, this.isSitting() ? 1f : 0f, SIT_BLEND_RATE);
 
         restBlendO = restBlend;
-        restBlend = approach(restBlend, this.isNapping() ? 1f : 0f, REST_BLEND_RATE);
+        restBlend = approach(restBlend, this.isRestPosed() ? 1f : 0f, REST_BLEND_RATE);
 
         aimBlendO = aimBlend;
         aimBlend = approach(aimBlend, isFeatherAiming() ? 1f : 0f, isFeatherAiming() ? 0.25f : 0.12f);

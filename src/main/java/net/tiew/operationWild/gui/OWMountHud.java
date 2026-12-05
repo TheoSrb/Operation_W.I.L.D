@@ -50,6 +50,11 @@ public final class OWMountHud {
     private static final int ENERGY_LACK_DARK = 0xFFB2413F;
     private static final int ENERGY_SPEND_LIGHT = 0xFFDCE2F0;
     private static final int ENERGY_SPEND_DARK = 0xFFB0B8CC;
+    private static final int ENERGY_WARM_LIGHT = 0xFFF4C766;
+    private static final int ENERGY_WARM_DARK = 0xFFC88A2E;
+    private static final int ENERGY_WARM_GLINT = 0xFFFFEDB0;
+    private static final long ENERGY_WARM_SWEEP_MS = 2600L;
+    private static final float ENERGY_WARM_GLINT_WIDTH = 0.05f;
 
     private static final String[] PAW_SHAPE = {
             ".........",
@@ -211,6 +216,8 @@ public final class OWMountHud {
                 || (entity.isRunning() && entity.isVehicle() && entity.isTame()
                 && entity.getDeltaMovement().horizontalDistanceSqr() > 0.00005);
         boolean spendBlink = spending && used < 0.75f && (entity.tickCount / 5) % 2 == 0;
+        boolean warm = entity.isEnergyRecoveryBoosted();
+        float glint = (now % ENERGY_WARM_SWEEP_MS) / (float) ENERGY_WARM_SWEEP_MS;
 
         int backTop = shade(ramp[2], 0.52f);
         int backBottom = shade(ramp[3], 0.48f);
@@ -229,6 +236,8 @@ public final class OWMountHud {
                     if (lack) color = inner ? ENERGY_LACK_LIGHT : ENERGY_LACK_DARK;
                     else if (!lit) color = inner ? ENERGY_EMPTY_LIGHT : ENERGY_EMPTY_DARK;
                     else if (spendBlink) color = inner ? ENERGY_SPEND_LIGHT : ENERGY_SPEND_DARK;
+                    else if (warm) color = Math.abs(p[3] / 1000f - glint) < ENERGY_WARM_GLINT_WIDTH
+                            ? ENERGY_WARM_GLINT : (inner ? ENERGY_WARM_LIGHT : ENERGY_WARM_DARK);
                     else color = inner ? ENERGY_LIGHT : ENERGY_DARK;
                 }
                 default -> color = OUTLINE;

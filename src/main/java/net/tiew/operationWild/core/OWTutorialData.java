@@ -134,4 +134,15 @@ public final class OWTutorialData {
         DATA.setProperty("tiger_grab_tutorial_2", "true");
         save();
     }
+
+    public static boolean hasSeen(String key) {
+        ensureLoaded();
+        return hasSkippedAll() || "true".equals(DATA.getProperty(key));
+    }
+
+    public static void markSeen(String key) {
+        ensureLoaded();
+        DATA.setProperty(key, "true");
+        save();
+    }
 }

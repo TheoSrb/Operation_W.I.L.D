@@ -281,7 +281,7 @@ public class GorillaModel<T extends GorillaEntity> extends OWComboModel<T> {
 
     private void animateAwake(T gorilla, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw,
                               float headPitch, float prevSwing) {
-        if (gorilla.isNapping()) {
+        if (gorilla.isRestPosed()) {
             this.animate(gorilla.restAnimationState, GorillaAnimations.SIT, ageInTicks, 1.0f);
             captureBodyState(gorilla);
             return;

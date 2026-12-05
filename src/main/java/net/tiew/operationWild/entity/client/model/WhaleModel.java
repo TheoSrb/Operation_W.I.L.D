@@ -278,7 +278,7 @@ public class WhaleModel<T extends WhaleEntity> extends OWComboModel<T> implement
             this.animate(whale.napInState, WhaleAnimations.TRANSITION_IDLE_NAP, ageInTicks, 1.0f);
             return;
         }
-        if (whale.isNapping() || (whale.isSleeping() && !whale.hasSedationAnimations())) {
+        if (whale.isRestPosed() || (whale.isSleeping() && !whale.hasSedationAnimations())) {
             KeyframeAnimations.animate(this, WhaleAnimations.NAP, time, 1.0f, ANIM_VECTOR);
             return;
         }

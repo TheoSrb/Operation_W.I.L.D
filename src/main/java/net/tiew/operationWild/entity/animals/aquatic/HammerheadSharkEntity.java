@@ -85,7 +85,7 @@ public class HammerheadSharkEntity extends OWWaterEntity implements IOWEntity, I
     public static final int DEFAULT_SKIN_INDEX = 1;
 
     public static final double BASE_HEALTH = 38.0;
-    public static final double BASE_DAMAGE = 9.0;
+    public static final double BASE_DAMAGE = 8.0;
     public static final double BASE_SPEED = 0.2;
 
     public static final int DRIFT_LEVELS = 3;

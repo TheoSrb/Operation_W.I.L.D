@@ -237,7 +237,7 @@ public class WalrusModel<T extends WalrusEntity> extends OWComboModel<T> impleme
             return;
         }
 
-        if (walrus.isNapping()) {
+        if (walrus.isRestPosed()) {
             this.animate(walrus.restAnimationState, WalrusAnimations.NAP, ageInTicks, 1.0f);
             return;
         }

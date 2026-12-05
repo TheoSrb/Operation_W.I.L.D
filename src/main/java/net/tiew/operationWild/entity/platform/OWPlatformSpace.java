@@ -17,12 +17,15 @@ import java.util.Map;
 
 public final class OWPlatformSpace {
 
-    public static final int VOID_Y = -2000;
-    private static final int MIN_Y = VOID_Y - 16;
-    private static final int MAX_Y = VOID_Y + 256;
-    private static final int STRIDE = 256;
-    private static final int MARGIN = 128;
-    private static final int IDS_PER_ROW = 40000;
+    private static final int MIN_Y = -2048;
+    private static final int MAX_Y = -128;
+    public static final int VOID_Y = (MIN_Y + MAX_Y) / 2;
+    private static final int STRIDE = 2048;
+    private static final int MARGIN = STRIDE / 2;
+    private static final int IDS_PER_ROW = 14000;
+    public static final int GRID_MIN_Y = MIN_Y - VOID_Y + 2;
+    public static final int GRID_MAX_Y = MAX_Y - VOID_Y - 2;
+    public static final int GRID_REACH = MARGIN - 8;
 
     private static Level transactionLevel;
     private static OWPlatform transactionPlatform;

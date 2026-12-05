@@ -40,6 +40,7 @@ public final class OWPlayerPoses {
             OWRiderPoses.SURF,
             OWRiderPoses.PRONE,
             OWAssailedPoses.HYPNOSIS,
+            OWAssailedPoses.STUNNED,
             OWAssailedPoses.DIZZY,
             OWTarantulaArmPose.INSTANCE,
             OWShoulderPetPose.INSTANCE);

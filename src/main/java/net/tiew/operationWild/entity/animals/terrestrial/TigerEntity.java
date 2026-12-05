@@ -112,6 +112,7 @@ public class TigerEntity extends OWEntity implements IOWEntity, IOWTamable, IOWR
     private static final float MAX_VITAL_ENERGY_NIGHT = 400f;
 
     private static final int SCRATCHES_DURATION = 60;
+    private static final int STRETCH_DURATION = 80;
 
     private static final EntityDataAccessor<Integer> DATA_INITIAL_VARIANT = SynchedEntityData.defineId(TigerEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> IS_MAD = SynchedEntityData.defineId(TigerEntity.class, EntityDataSerializers.BOOLEAN);
@@ -137,6 +138,7 @@ public class TigerEntity extends OWEntity implements IOWEntity, IOWTamable, IOWR
     public final AnimationState preparingLeapAnimationState = new AnimationState();
     public final AnimationState leapAnimationState = new AnimationState();
     public final AnimationState scratchesAnimationState = new AnimationState();
+    public final AnimationState stretchAnimationState = new AnimationState();
     public final AnimationState roaringAnimationState = new AnimationState();
     public final AnimationState roarChargeAnimationState = new AnimationState();
     public final AnimationState scarifyAnimationState = new AnimationState();
@@ -146,6 +148,7 @@ public class TigerEntity extends OWEntity implements IOWEntity, IOWTamable, IOWR
     public int leapAnimationTimeout = 0;
     public int roaringAnimationTimeout = 0;
     public int scratchesAnimationStartTime = 0;
+    public int stretchAnimationStartTime = 0;
 
     // ==================================================
     //                VARIABLES PROPRES
@@ -184,10 +187,17 @@ public class TigerEntity extends OWEntity implements IOWEntity, IOWTamable, IOWR
     public static final int SNIFF_ANIMATION_TICKS = 34;
     private int sniffStartTick = -1;
     public boolean grabCarryForward = false;
+    private Vec3 bondFlightVelocity = Vec3.ZERO;
+    private double bondFlightRemaining = 0.0;
+    private Vec3 bondFlightStart = Vec3.ZERO;
     private int scentUntilTick = -1;
 
     public boolean isScenting() {
         return this.scentUntilTick > this.tickCount;
+    }
+
+    public int scentTicksLeft() {
+        return Math.max(0, this.scentUntilTick - this.tickCount);
     }
 
     public void startScent() {
@@ -742,19 +752,31 @@ public class TigerEntity extends OWEntity implements IOWEntity, IOWTamable, IOWR
     }
 
     private void tryPlayerGrab() {
-        if (isGrabbing() || grabCooldown > 0) return;
+        if (isGrabbing()) return;
+        boolean canGrab = grabCooldown <= 0;
+        if (!canGrab && !bondImpactPending) return;
         float radius = this.getBbWidth() + 1.5f;
         List<LivingEntity> candidates = new java.util.ArrayList<>(this.level().getEntitiesOfClass(
                 LivingEntity.class, this.getBoundingBox().inflate(radius)));
         candidates.sort(java.util.Comparator.comparingDouble(this::distanceToSqr));
+        LivingEntity struck = null;
         for (LivingEntity rawTarget : candidates) {
+            if (rawTarget == this) continue;
             LivingEntity target = rawTarget instanceof BoaTailPart tailPart
                     && tailPart.getParent() instanceof BoaEntity boaHead ? boaHead : rawTarget;
-            if (!isEnemyForOwner(target)) continue;
-            if (!canGrabEntity(target)) continue;
-            if (target.getVehicle() != null) target.stopRiding();
-            setGrabbing(true, target);
-            if (!isGrabbing()) continue;
+            if (target == this || !isEnemyForOwner(target)) continue;
+            if (canGrab && target.getFirstPassenger() instanceof LivingEntity mountedRider && mountedRider != this
+                    && mountedRider != this.getFirstPassenger() && isEnemyForOwner(mountedRider) && canGrabEntity(mountedRider)) {
+                target = mountedRider;
+            }
+            if (canGrab && canGrabEntity(target)) {
+                if (target.getVehicle() != null) target.stopRiding();
+                setGrabbing(true, target);
+            }
+            if (!isGrabbing()) {
+                if (struck == null) struck = target;
+                continue;
+            }
 
             boolean targetIsPlayer = target instanceof Player;
             boolean forcePlayerGrab = this.isTame() && this.isVehicle();
@@ -767,25 +789,70 @@ public class TigerEntity extends OWEntity implements IOWEntity, IOWTamable, IOWR
             }
             return;
         }
+        if (struck != null && bondImpactPending) {
+            bondImpactPending = false;
+            applyCatchImpact(struck);
+        }
     }
 
     public void applyCatchImpact(LivingEntity target) {
         if (this.level().isClientSide() || target == null || !target.isAlive()) return;
+        boolean held = this.isGrabbing() && this.getGrabbedTarget() == target;
+        float damage = this.getCombatDamage() * OWAttacksConstants.Tiger.BOND_IMPACT_DAMAGE_FACTOR;
+        if (held) damage = Math.min(damage, Math.max(0f, target.getHealth() - 1f));
         target.invulnerableTime = 0;
-        target.hurt(this.damageSource, this.getCombatDamage());
+        if (damage > 0f) target.hurt(this.damageSource, damage);
         target.addEffect(new MobEffectInstance(OWEffects.BLEEDING_EFFECT.getDelegate(),
                 OWAttacksConstants.Tiger.BOND_BLEED_TICKS, OWAttacksConstants.Tiger.BOND_BLEED_AMPLIFIER), this);
+        if (!held && target.isAlive()) {
+            Vec3 push = target.position().subtract(this.position()).multiply(1, 0, 1);
+            if (push.lengthSqr() < 1.0E-6) push = this.getLookAngle().multiply(1, 0, 1);
+            if (push.lengthSqr() > 1.0E-6) {
+                push = push.normalize().scale(OWAttacksConstants.Tiger.BOND_IMPACT_PUSH);
+                OWUtils.launchResisted(this, target, push.x, 0.35, push.z);
+                target.hurtMarked = true;
+            }
+        }
         if (this.level() instanceof ServerLevel serverLevel) {
+            double x = target.getX();
+            double z = target.getZ();
             double y = target.getY() + target.getBbHeight() * 0.6;
-            serverLevel.sendParticles(ParticleTypes.CRIT, target.getX(), y, target.getZ(), 22, 0.35, 0.35, 0.35, 0.35);
-            serverLevel.sendParticles(ParticleTypes.DAMAGE_INDICATOR, target.getX(), y, target.getZ(), 6, 0.3, 0.2, 0.3, 0.1);
+            serverLevel.sendParticles(ParticleTypes.SWEEP_ATTACK, x, y, z, 2, 0.35, 0.1, 0.35, 0.0);
+            serverLevel.sendParticles(ParticleTypes.CRIT, x, y, z, 30, 0.4, 0.4, 0.4, 0.5);
+            serverLevel.sendParticles(ParticleTypes.DAMAGE_INDICATOR, x, y, z, 3, 0.3, 0.2, 0.3, 0.1);
+            BlockState ground = this.level().getBlockState(target.blockPosition().below());
+            if (!ground.isAir()) {
+                BlockParticleOption debris = new BlockParticleOption(ParticleTypes.BLOCK, ground);
+                double radius = target.getBbWidth() * 0.5 + 0.7;
+                for (int i = 0; i < 24; i++) {
+                    double angle = i * Math.PI * 2.0 / 24.0;
+                    serverLevel.sendParticles(debris, x + Math.cos(angle) * radius, target.getY() + 0.1,
+                            z + Math.sin(angle) * radius, 3, 0.12, 0.05, 0.12, 0.18);
+                }
+                SoundType soundType = ground.getSoundType(this.level(), target.blockPosition().below(), target);
+                this.level().playSound(null, x, target.getY(), z, soundType.getBreakSound(), SoundSource.HOSTILE,
+                        soundType.getVolume() * 1.2f, soundType.getPitch() * 0.6f);
+            }
+            serverLevel.sendParticles(ParticleTypes.POOF, x, target.getY() + 0.2, z, 14, 0.6, 0.1, 0.6, 0.06);
         }
         this.level().playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.HOSTILE, 1.2f, 0.75f);
+        this.level().playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.RAVAGER_ATTACK, SoundSource.HOSTILE, 1.1f, 0.85f);
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
                 getVariant() != TigerVariant.Cosmetics.VIRUS.variant
                         ? OWSounds.TIGER_HURTING.get() : OWSounds.TIGER_HURTING_VIRUS.get(),
                 SoundSource.HOSTILE, 1.4f, 0.85f);
+        this.level().broadcastEntityEvent(this, OWAttacksConstants.Tiger.BOND_IMPACT_EVENT);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == OWAttacksConstants.Tiger.BOND_IMPACT_EVENT) {
+            if (this.level().isClientSide()) net.tiew.operationWild.event.ClientEvents.addImpactShake(this, 3.0f, 14.0);
+            return;
+        }
+        super.handleEntityEvent(id);
     }
 
     public void onAiLeapCatch(LivingEntity target) {
@@ -1102,7 +1169,7 @@ public class TigerEntity extends OWEntity implements IOWEntity, IOWTamable, IOWR
             if (playerGrabPunchCooldown > 0) playerGrabPunchCooldown--;
 
             playerGrabDuration++;
-            if (playerGrabDuration >= 100) {
+            if (playerGrabDuration >= (isRiddenGrab() ? OWAttacksConstants.Tiger.RIDDEN_GRAB_MAX_TICKS : 100)) {
                 releaseGrab();
                 return;
             }
@@ -1474,7 +1541,30 @@ public class TigerEntity extends OWEntity implements IOWEntity, IOWTamable, IOWR
             }
             this.playerJumpPendingScale = 0.0F;
         }
-        if (this.isControlledByLocalInstance()) keepRidingJumpMomentum();
+        if (this.isControlledByLocalInstance()) {
+            keepRidingJumpMomentum();
+            keepBondFlight();
+        }
+    }
+
+    public void startBondFlight(Vec3 horizontalVelocity, double distance) {
+        this.bondFlightVelocity = new Vec3(horizontalVelocity.x, 0, horizontalVelocity.z);
+        this.bondFlightRemaining = distance;
+        this.bondFlightStart = this.position();
+    }
+
+    private void keepBondFlight() {
+        if (bondFlightRemaining <= 0.0) return;
+        if (!this.isLeaping || this.isGrabbing() || this.isInWater() || (this.onGround() && leapJumpTimer > 1)) {
+            bondFlightRemaining = 0.0;
+            return;
+        }
+        double travelled = Math.sqrt(Mth.square(this.getX() - bondFlightStart.x) + Mth.square(this.getZ() - bondFlightStart.z));
+        double left = bondFlightRemaining - travelled;
+        double step = Math.max(0.0, Math.min(bondFlightVelocity.horizontalDistance(), left));
+        Vec3 dir = bondFlightVelocity.lengthSqr() > 1.0E-8 ? bondFlightVelocity.normalize() : Vec3.ZERO;
+        this.setDeltaMovement(dir.x * step, this.getDeltaMovement().y, dir.z * step);
+        if (left <= 1.0E-3) bondFlightRemaining = 0.0;
     }
 
     private void keepRidingJumpMomentum() {
@@ -1698,7 +1788,7 @@ public class TigerEntity extends OWEntity implements IOWEntity, IOWTamable, IOWR
 
     public static double bondHorizontalSpeed(double distance, float chargeFactor) {
         int ticks = bondAirTicks(bondVerticalSpeed(chargeFactor));
-        return distance * 0.09 / (1.0 - Math.pow(0.91, ticks));
+        return distance / Math.max(1, ticks - 1);
     }
 
     @Nullable
@@ -1711,7 +1801,7 @@ public class TigerEntity extends OWEntity implements IOWEntity, IOWTamable, IOWR
                 this.getBoundingBox().inflate(range + 2.0))) {
             if (candidate == this || candidate == rider || !candidate.isAlive() || candidate.isSpectator()) continue;
             if (candidate.isInvisible() || candidate instanceof BoaTailPart) continue;
-            if (!isEnemyForOwner(candidate) || !canGrabEntity(candidate)) continue;
+            if (!isEnemyForOwner(candidate)) continue;
             double flat = Math.sqrt(Mth.square(candidate.getX() - this.getX()) + Mth.square(candidate.getZ() - this.getZ()));
             if (flat > range + 1.0) continue;
             Vec3 to = candidate.position().add(0, candidate.getBbHeight() * 0.5, 0).subtract(eye);
@@ -1729,6 +1819,7 @@ public class TigerEntity extends OWEntity implements IOWEntity, IOWTamable, IOWR
         if (!this.level().isClientSide()) return;
         Vec3 motion = this.getDeltaMovement();
         this.setDeltaMovement(0, Math.min(motion.y, 0), 0);
+        this.bondFlightRemaining = 0.0;
         this.isLeaping = false;
         this.isPreparing = false;
         this.setPlayerLeaping(false);
@@ -1954,13 +2045,17 @@ public class TigerEntity extends OWEntity implements IOWEntity, IOWTamable, IOWR
     }
 
     public boolean isAnyIdleAnimationPlaying() {
-        return this.scratchesAnimationState.isStarted();
+        return this.scratchesAnimationState.isStarted() || this.stretchAnimationState.isStarted();
     }
 
     protected void handleMiscIdleAnimations() {
         if (this.scratchesAnimationState.isStarted() &&
                 this.tickCount - scratchesAnimationStartTime > SCRATCHES_DURATION) {
             this.scratchesAnimationState.stop();
+        }
+        if (this.stretchAnimationState.isStarted() &&
+                this.tickCount - stretchAnimationStartTime > STRETCH_DURATION) {
+            this.stretchAnimationState.stop();
         }
 
         if (scratchesCooldown > 0) {
@@ -1975,8 +2070,13 @@ public class TigerEntity extends OWEntity implements IOWEntity, IOWTamable, IOWR
         }
 
         if (this.canGrowl() && this.canPlayIdleAnimation() && !this.isAnyIdleAnimationPlaying()) {
-            this.scratchesAnimationState.start(this.tickCount);
-            scratchesAnimationStartTime = this.tickCount;
+            if (this.random.nextBoolean()) {
+                this.stretchAnimationState.start(this.tickCount);
+                stretchAnimationStartTime = this.tickCount;
+            } else {
+                this.scratchesAnimationState.start(this.tickCount);
+                scratchesAnimationStartTime = this.tickCount;
+            }
         }
 
         scratchesCooldown = (int) OWUtils.generateRandomInterval(400, 800);

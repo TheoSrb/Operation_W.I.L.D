@@ -83,6 +83,7 @@ import net.tiew.operationWild.item.OWItems;
 import net.tiew.operationWild.enchantment.OWEnchantments;
 import net.tiew.operationWild.entity.animals.aquatic.*;
 import net.tiew.operationWild.entity.animals.terrestrial.*;
+import net.tiew.operationWild.effect.OWStun;
 import net.tiew.operationWild.entity.config.IOWEntity;
 import net.tiew.operationWild.entity.config.IOWRideable;
 import net.tiew.operationWild.entity.config.IOWTamable;
@@ -218,6 +219,15 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
 
     public void startServerAttackCooldown(int attackId, int cooldownTicks) {
         serverAttackReadyTick.put(attackId, this.level().getGameTime() + cooldownTicks);
+    }
+
+    public boolean shortenServerAttackCooldown(int attackId, int ticks) {
+        Long ready = serverAttackReadyTick.get(attackId);
+        long now = this.level().getGameTime();
+        if (ready == null || ready <= now) return false;
+        long shortened = ready - ticks;
+        serverAttackReadyTick.put(attackId, shortened < now ? now : shortened);
+        return true;
     }
 
     public boolean lacksVitalEnergyFor(float energyRequired) {
@@ -2158,6 +2168,10 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         return this.entityData.get(NAPPING);
     }
 
+    public boolean isRestPosed() {
+        return this.isNapping() || OWStun.isStunned(this);
+    }
+
     public boolean usesAggressiveTaming() {
         return true;
     }
@@ -2479,7 +2493,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         }
         if (!knockedOut) this.sedatedCollapseAnimationState.stop();
         this.knockedOutOnClient = knockedOut;
-        this.restAnimationState.animateWhen(this.isNapping() || this.isSleeping(), this.tickCount);
+        this.restAnimationState.animateWhen(this.isRestPosed() || this.isSleeping(), this.tickCount);
         this.sedationAnim.update(this.isSleeping(), this.tickCount);
 
         boolean eating = knockedOut && !this.getTamingMeal().isEmpty();
@@ -3042,12 +3056,40 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     private static final double RIDDEN_SWIM_ASCEND_SPEED = 0.04D;
     private static final float RIDDEN_SWIM_SURFACE_FRACTION = 0.25f;
 
+    protected static final float RIDDEN_BRAKE_RESPONSE = 0.16f;
+
+    protected boolean brakesRidden() {
+        return false;
+    }
+
     protected float riddenSpeedResponse(boolean accelerating) {
         return RIDDEN_SPEED_RESPONSE;
     }
 
+    private float lastRiddenSpeed = 0f;
+
     public float getRiddenSpeedVehicle(Player player) {
-        if (this.isSitting() || this.jumping) return 0.0f;
+        float speed = this.computeRiddenSpeed(player);
+        this.lastRiddenSpeed = speed;
+        return speed;
+    }
+
+    protected float stopRidden() {
+        currentSpeed = 0f;
+        targetSpeed = 0f;
+        lastRiddenSpeed = 0f;
+        return 0f;
+    }
+
+    private float computeRiddenSpeed(Player player) {
+        if (this.isSitting() || this.jumping || OWStun.isStunned(this)) return 0.0f;
+        if (this.brakesRidden()) {
+            float glide = lastRiddenSpeed * (1f - RIDDEN_BRAKE_RESPONSE);
+            if (Math.abs(glide) < 1.0e-3f) glide = 0f;
+            targetSpeed = 0f;
+            currentSpeed = glide;
+            return glide;
+        }
 
         final boolean reversing = player.zza < 0 && !isRunning();
         final boolean idle = player.zza == 0 && !this.isCombo();
@@ -4526,6 +4568,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     public static final float SOFT_COMBO_KNOCKBACK_CAP = 0.45f;
     public static final float SOFT_COMBO_VANILLA_KNOCKBACK = 0.25f;
     public boolean softComboKnockback;
+    public boolean suppressVanillaKnockback;
 
     public void applyComboModification(int timeToHit) {
         if (this instanceof KodiakEntity kodiak) {
@@ -5875,6 +5918,10 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     @Override
     public float getVitalEnergyRecuperation() {
         return 0;
+    }
+
+    public boolean isEnergyRecoveryBoosted() {
+        return false;
     }
 
     @Override

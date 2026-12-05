@@ -88,6 +88,13 @@ public class OWAttackLogic {
     private static void setCooldownEnd(int entityId, int attackId, long endMs) {
         cooldownEndMs.put(packKey(entityId, attackId), endMs);
     }
+    public static void shortenCooldown(int entityId, int attackId, long ms) {
+        long end = getCooldownEnd(entityId, attackId);
+        if (end == -1L) return;
+        long now = System.currentTimeMillis();
+        if (end <= now) return;
+        setCooldownEnd(entityId, attackId, Math.max(now, end - ms));
+    }
     private static long getUltimateStart(int entityId, int attackId) {
         return ultimateActiveMs.getOrDefault(packKey(entityId, attackId), -1L);
     }
@@ -210,8 +217,9 @@ public class OWAttackLogic {
             isKodiakNapping = false;
             kodiakNapEntityId = -1;
         }
-        if (attackId == OWAttacksHandler.PRIMAL_DIVE_ID && crocRidingEntityId == entityId) {
-            cancelCrocTargeting(attackId);
+        if (attackId == OWAttacksHandler.PRIMAL_DIVE_ID) {
+            if (crocRidingEntityId == entityId) cancelCrocTargeting(attackId);
+            crocGrabActiveStartMs = -1L;
         }
         if (attackId == OWAttacksHandler.CONSTRICT_ULTIMATE_ID && boaRidingEntityId == entityId) {
             cancelBoaTargeting(attackId);
@@ -892,9 +900,14 @@ public class OWAttackLogic {
      * 1.0 = grab just started, 0.0 = finished / not active.
      * Drives the 10-s drain on the Primal Dive card after the second click.
      */
-    public static float getCrocGrabActiveProgress() {
+    public static float getCrocGrabActiveProgress(OWEntity entity) {
         if (crocGrabActiveStartMs < 0) return 0f;
         long elapsed = System.currentTimeMillis() - crocGrabActiveStartMs;
+        if (elapsed > 500L && entity instanceof CrocodileEntity croc
+                && !croc.isPrimalDiveLunging() && !croc.isGrabbing()) {
+            crocGrabActiveStartMs = -1L;
+            return 0f;
+        }
         if (elapsed >= OWAttacksConstants.Crocodile.PRIMAL_DIVE_TARGETING_MS) {
             crocGrabActiveStartMs = -1L;
             return 0f;
@@ -1043,8 +1056,12 @@ public class OWAttackLogic {
                 recordAttackClick(attack.getId(), true);
                 return;
             }
-            if (!owEntity.isInWater()) {
+            if (!(owEntity instanceof CrocodileEntity diveCroc) || !diveCroc.isInWaterForPrimalDive()) {
                 recordAttackClick(attack.getId(), true);
+                if (Minecraft.getInstance().player != null) {
+                    Minecraft.getInstance().player.displayClientMessage(
+                            net.minecraft.network.chat.Component.translatable("message.ow.crocodile.dive_need_water"), true);
+                }
                 return;
             }
 
@@ -2318,6 +2335,15 @@ public class OWAttackLogic {
         return true;
     }
 
+    private static final long KODIAK_FORAGE_TAP_MS = 450L;
+
+    private static boolean tryKodiakForageTap(OWEntity owEntity, int attackId) {
+        if (attackId != OWAttacksHandler.PAW_SLAM_ID || !(owEntity instanceof KodiakEntity)) return false;
+        if (System.currentTimeMillis() - rightPressPendingMs > KODIAK_FORAGE_TAP_MS) return false;
+        PacketDistributor.sendToServer(net.tiew.operationWild.networking.packets.to_server.KodiakForagePacket.INSTANCE);
+        return true;
+    }
+
     private static boolean isHoldGated(int attackId, OWEntity owEntity) {
         if (attackId == OWAttacksHandler.WATER_SPRAY_ID) return !elephantSprayHeld;
         if (attackId == OWAttacksHandler.VENOM_FANGS_ID) return owEntity instanceof BoaEntity boa && !boa.isVenomArmed();
@@ -2478,6 +2504,7 @@ public class OWAttackLogic {
             if (event.getAction() == GLFW.GLFW_RELEASE && rightPressPending) {
                 rightPressPending = false;
                 if (rightPressHoldGated) {
+                    if (tryKodiakForageTap(owEntity, rightPressAttackId)) return;
                     recordAttackClick(rightPressAttackId, true);
                     return;
                 }
@@ -2761,7 +2788,10 @@ public class OWAttackLogic {
             }
 
         } else if (event.getAction() == GLFW.GLFW_RELEASE) {
-            if (!isCharging || currentAttack != attack) return;
+            if (!isCharging || currentAttack != attack) {
+                tryKodiakForageTap(owEntity, attack.getId());
+                return;
+            }
 
             long elapsed = System.currentTimeMillis() - chargeStartMs;
             isCharging = false;
@@ -2790,6 +2820,11 @@ public class OWAttackLogic {
                         orcaDashEffectStartMs = System.currentTimeMillis();
                     }
                 }
+            }  else if (owEntity instanceof KodiakEntity && attack.getId() == OWAttacksHandler.PAW_SLAM_ID
+                    && System.currentTimeMillis() - rightPressPendingMs <= KODIAK_FORAGE_TAP_MS) {
+                PacketDistributor.sendToServer(
+                        new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
+                tryKodiakForageTap(owEntity, attack.getId());
             }  else {
                 shortChargeCooldownEndMs = System.currentTimeMillis() + 300L;
                 recordAttackClick(attack.getId(), true);

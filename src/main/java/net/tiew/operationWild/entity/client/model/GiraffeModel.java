@@ -295,7 +295,7 @@ public class GiraffeModel<T extends GiraffeEntity> extends OWComboModel<T> imple
             this.animate(giraffe.napInState, GiraffeAnimations.TRANSITION_IDLE_NAP, ageInTicks, 1.0f);
             return;
         }
-        if (giraffe.isNapping() || (giraffe.isSleeping() && !giraffe.hasSedationAnimations())) {
+        if (giraffe.isRestPosed() || (giraffe.isSleeping() && !giraffe.hasSedationAnimations())) {
             KeyframeAnimations.animate(this, GiraffeAnimations.NAP, time, 1.0f, ANIM_VECTOR);
             return;
         }

@@ -49,6 +49,7 @@ public class CondorModel<T extends CondorEntity> extends OWComboModel<T> impleme
     public float externalBankRoll = 0f;
 
     private float prevLimbSwing = 0f;
+    private final boolean[] flyCombo = new boolean[4];
 
     private final ModelPart ALL2;
     private final ModelPart ALL;
@@ -205,20 +206,12 @@ public class CondorModel<T extends CondorEntity> extends OWComboModel<T> impleme
 
     @Override
     protected AnimationDefinition comboAnimation(int index) {
+        boolean fly = index > 0 && index < this.flyCombo.length && this.flyCombo[index];
         return switch (index) {
-            case 1 -> CondorAnimations.ATTACK_STRIKE;
-            case 2 -> CondorAnimations.ATTACK_STRIKE_2;
-            case 3 -> CondorAnimations.ATTACK_STRIKE_3;
+            case 1 -> fly ? CondorAnimations.FLY_ATTACK_STRIKE : CondorAnimations.ATTACK_STRIKE;
+            case 2 -> fly ? CondorAnimations.FLY_ATTACK_STRIKE_2 : CondorAnimations.ATTACK_STRIKE_2;
+            case 3 -> fly ? CondorAnimations.FLY_ATTACK_STRIKE_3 : CondorAnimations.ATTACK_STRIKE_3;
             default -> null;
-        };
-    }
-
-    @Override
-    protected float comboSpeed(int index) {
-        return switch (index) {
-            case 2 -> 1.05f;
-            case 3 -> 1.1f;
-            default -> 1.0f;
         };
     }
 
@@ -298,6 +291,7 @@ public class CondorModel<T extends CondorEntity> extends OWComboModel<T> impleme
         animateOneShot(CondorAnimations.TAKEOFF, condor.takeoffSeconds(pt), 1f);
         animateOneShot(CondorAnimations.LANDING, condor.landingSeconds(pt), 1f);
 
+        for (int i = 1; i < this.flyCombo.length; i++) this.flyCombo[i] = condor.isFlyCombo(i);
         animateCombos(condor, ageInTicks, 1.0f);
     }
 

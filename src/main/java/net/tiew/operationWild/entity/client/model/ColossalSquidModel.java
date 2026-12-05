@@ -655,7 +655,7 @@ public class ColossalSquidModel<T extends ColossalSquidEntity> extends OWComboMo
 			this.animateWeighted(squid.sittingAnimationState, ColossalSquidAnimations.SIT, ageInTicks, 1.0f, weight);
 			return;
 		}
-		if (squid.isNapping()) {
+		if (squid.isRestPosed()) {
 			this.animateWeighted(squid.napAnimationState, ColossalSquidAnimations.NAP, ageInTicks, 1.0f, weight);
 			return;
 		}
