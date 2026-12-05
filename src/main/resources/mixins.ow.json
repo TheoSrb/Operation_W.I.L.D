@@ -2,6 +2,7 @@
   "required": true,
   "compatibilityLevel": "JAVA_17",
   "package": "net.tiew.operationWild.mixin",
+  "plugin": "net.tiew.operationWild.mixinplugin.OWMixinPlugin",
   "refmap": "mixins.ow.refmap.json",
   "minVersion": "0.8",
   "injectors": {
