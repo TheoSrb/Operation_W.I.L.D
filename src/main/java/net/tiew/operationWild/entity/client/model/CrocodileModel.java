@@ -448,12 +448,12 @@ public class CrocodileModel<T extends CrocodileEntity> extends OWComboModel<T> i
 			// voyait pas tant que cette méthode renvoyait toujours faux côté client ; maintenant
 			// qu'elle dit vrai, il collait l'animation de marche sur toute la traînée.
 			if ((crocodile.isRunning() || crocodile.getState() == 2) && !crocodile.isChargingMouth()) {
-				float speed = crocodile.getControllingPassenger() != null ? 1.2f : 1.5f;
+				float speed = crocodile.getControllingPassenger() != null ? 1.5f : 1.8f;
 
 				this.animateWalkWeighted(CrocodileAnimations.MOVE_RUN, limbSwing, limbSwingAmount, speed, 1.25f, land);
 
-				if (land > 0.5f && walkAnimCrossed(CrocodileAnimations.MOVE_RUN, limbSwing, speed, 200L)) crocodile.onRightFootDown();
-				if (land > 0.5f && walkAnimCrossed(CrocodileAnimations.MOVE_RUN, limbSwing, speed, 480L)) crocodile.onLeftFootDown();
+				if (land > 0.5f && walkAnimCrossed(CrocodileAnimations.MOVE_RUN, limbSwing, speed, 10L)) crocodile.onRightFootDown();
+				if (land > 0.5f && walkAnimCrossed(CrocodileAnimations.MOVE_RUN, limbSwing, speed, 427L)) crocodile.onLeftFootDown();
 
 			} else {
 				float speed = crocodile.getControllingPassenger() != null ? 8.5f : 6.5f;
