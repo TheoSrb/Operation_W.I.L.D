@@ -28,6 +28,8 @@ public class OWAdvancements {
     public static final ResourceLocation COLOSSAL_SQUID_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "abyssal_terror");
     public static final ResourceLocation CONDOR_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "lord_of_the_peaks");
     public static final ResourceLocation WHALE_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "ocean_giant");
+    public static final ResourceLocation OARFISH_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "ribbon_of_the_abyss");
+    public static final ResourceLocation SLOTH_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "slow_and_steady");
     public static final ResourceLocation KOMODO_DRAGON_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "living_venom");
     public static final ResourceLocation RHINOCEROS_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "living_ram");
     public static final ResourceLocation VULTURE_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "eyes_in_the_sky");

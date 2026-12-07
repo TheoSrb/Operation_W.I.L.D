@@ -178,6 +178,7 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
     private int napAnimationStartTime = 0;
     public int mouthSlamAnimTimer = 0;
     private int grabThrashAnimStartTime = 0;
+    private static final int MOUTH_SLAM_DURATION_TICKS = 30;
     private int mouthSlamServerTimer = 0;
     private int mouthSlamHitTimer = -1;
     private float mouthSlamPendingDamage = 0f;
@@ -1806,6 +1807,26 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         return this.entityData.get(IS_MOUTH_SLAMMING);
     }
 
+    private void beginMouthSlam() {
+        if (this.isCombo()) {
+            resetCombo(0);
+            actualAttackNumber = 0;
+        }
+        setMouthSlamming(true);
+        this.mouthSlamServerTimer = MOUTH_SLAM_DURATION_TICKS;
+    }
+
+    @Override
+    public boolean canStartCombo() {
+        return super.canStartCombo() && !isMouthSlamming() && !isPlayerMouthCharging();
+    }
+
+    @Override
+    public void setCombo(boolean isCombo, int numberOfAttacks) {
+        if (isCombo && !canStartCombo()) return;
+        super.setCombo(isCombo, numberOfAttacks);
+    }
+
     public void setMad(boolean isMad) {
         if (isMad) if (this.getCurrentMode() == Mode.Passive) return;
         this.entityData.set(IS_MAD, isMad);
@@ -2171,8 +2192,7 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         mouthSlamPendingBleed = factor >= 1.0f;
         mouthSlamHitTimer = 8;
 
-        setMouthSlamming(true);
-        this.mouthSlamServerTimer = 50;
+        beginMouthSlam();
     }
 
     public void performWildMouthSlam(float chargeRatio) {
@@ -2181,8 +2201,7 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         mouthSlamPendingBleed = chargeRatio >= 1.0f;
         mouthSlamHitTimer = 8;
 
-        setMouthSlamming(true);
-        this.mouthSlamServerTimer = 50;
+        beginMouthSlam();
     }
 
     public int getAmbushState() {

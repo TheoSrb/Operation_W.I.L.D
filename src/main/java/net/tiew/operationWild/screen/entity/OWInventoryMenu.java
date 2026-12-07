@@ -27,6 +27,7 @@ public class OWInventoryMenu extends AbstractContainerMenu {
     private OWEntity entity;
 
     private boolean itemIsMeat(ItemStack item) {
+        if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity) return item.is(net.tiew.operationWild.core.OWTags.Items.SLOTH_FOOD);
         if (entity.isOmnivorous()) {
             return item.is(ItemTags.MEAT) || item.is(ItemTags.FISHES) || item.is(Tags.Items.FOODS_VEGETABLE) || item.is(Tags.Items.FOODS_FRUIT);
         }
@@ -97,6 +98,17 @@ public class OWInventoryMenu extends AbstractContainerMenu {
                     super.setChanged();
                     kangaroo.setWearingBoxingGloves(this.getItem().is(OWItems.BOXING_GLOVES.get()));
                     entity.playSound(SoundEvents.HORSE_ARMOR, 0.5F, 1.0F);
+                }
+            });
+        }
+
+        if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity) {
+            this.addSlot(new SlotItemHandler(dataInventory, net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.AMMO_SLOT, 6, 36) {
+                public boolean mayPlace(ItemStack itemStack) {
+                    return net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.isMossAmmo(itemStack);
+                }
+                public boolean isActive() {
+                    return true;
                 }
             });
         }

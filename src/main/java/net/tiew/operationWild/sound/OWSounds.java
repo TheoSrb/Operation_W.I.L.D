@@ -99,6 +99,22 @@ public class OWSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> TARANTULA_REFUSE = registerSoundEvent("tarantula_refuse");
     public static final DeferredHolder<SoundEvent, SoundEvent> TARANTULA_EAT = registerSoundEvent("tarantula_eat");
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_AMBIENT = registerSoundEvent("sloth_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_HURT = registerSoundEvent("sloth_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_DEATH = registerSoundEvent("sloth_death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_EAT = registerSoundEvent("sloth_eat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_CLIMB = registerSoundEvent("sloth_climb");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_HOP = registerSoundEvent("sloth_hop");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_MOSS_GRAB = registerSoundEvent("sloth_moss_grab");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_MOSS_THROW = registerSoundEvent("sloth_moss_throw");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_MOSS_SPLAT = registerSoundEvent("sloth_moss_splat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_MOSS_RELOAD = registerSoundEvent("sloth_moss_reload");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_REFUSE = registerSoundEvent("sloth_refuse");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_REWIND_DRAW = registerSoundEvent("sloth_rewind_draw");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_REWIND_PUSH = registerSoundEvent("sloth_rewind_push");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_REWIND_VICTIM = registerSoundEvent("sloth_rewind_victim");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_REWIND_END = registerSoundEvent("sloth_rewind_end");
+
     public static final DeferredHolder<SoundEvent, SoundEvent> PEACOCK_IDLE = registerSoundEvent("peacock_idle");
     public static final DeferredHolder<SoundEvent, SoundEvent> PEACOCK_HURT = registerSoundEvent("peacock_hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> PEACOCK_DEATH = registerSoundEvent("peacock_death");

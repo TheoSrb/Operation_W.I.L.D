@@ -482,6 +482,11 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
     }
 
     @Override
+    protected boolean canStrafeRidden() {
+        return true;
+    }
+
+    @Override
     protected int calculateFallDamage(float fallDistance, float multiplier) {
         return 0;
     }

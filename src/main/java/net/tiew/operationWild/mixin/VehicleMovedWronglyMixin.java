@@ -35,7 +35,8 @@ public abstract class VehicleMovedWronglyMixin {
             constant = @Constant(doubleValue = 0.0625, ordinal = 1)
     )
     private double ow$relaxVehicleMovedWrongly(double original) {
-        if (this.player != null && this.player.getRootVehicle() instanceof OWEntity) {
+        if (this.player != null && (this.player.getRootVehicle() instanceof OWEntity
+                || net.tiew.operationWild.entity.platform.OWPlatformPhysics.relaxesVehicleChecks(this.player.getRootVehicle()))) {
             // Seuil enorme => "d10 > seuil" toujours faux => pas de "moved wrongly"/revert.
             return Double.MAX_VALUE;
         }

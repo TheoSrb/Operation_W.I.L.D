@@ -51,6 +51,8 @@ public record OWWikiSpecies(EntityType<?> type, Class<? extends OWEntity> implem
                 of(OWEntityRegistry.COLOSSAL_SQUID.get(), ColossalSquidEntity.class),
                 of(OWEntityRegistry.WHALE.get(), net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.class),
                 of(OWEntityRegistry.MANTA.get(), net.tiew.operationWild.entity.animals.aquatic.MantaEntity.class),
+                of(OWEntityRegistry.OARFISH.get(), net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.class),
+                of(OWEntityRegistry.SLOTH.get(), net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.class),
                 of(OWEntityRegistry.HAMMERHEAD_SHARK.get(), net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.class));
     }
 

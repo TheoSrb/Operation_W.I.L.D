@@ -1184,6 +1184,53 @@ public class OWAttacksConstants {
         public static final long INK_DURATION_MS = (INK_ANIMATION_TICKS + INK_SPEED_TICKS) * 50L;
     }
 
+    public static class Sloth {
+        public static final int COMBO_TIME_MAX = 16;
+        public static final int COMBO_TIME_TO_HIT = 8;
+        public static final int FINISHER_TIME_MAX = 15;
+        public static final int FINISHER_TIME_TO_HIT = 7;
+        public static final double COMBO_WIDTH = 1.6;
+        public static final double COMBO_HEIGHT = 1.4;
+        public static final double COMBO_REACH = 0.9;
+        public static final float COMBO_KNOCKBACK = 0.25f;
+        public static final float FINISHER_KNOCKBACK = 0.6f;
+        public static final double MELEE_REACH = 1.1;
+
+        public static final float MOSS_ENERGY = 25f;
+        public static final int MOSS_COOLDOWN_TICKS = 400;
+        public static final int MOSS_THROW_TICKS = 28;
+        public static final int MOSS_GRAB_TICK = 9;
+        public static final int MOSS_RELEASE_TICK = 18;
+        public static final double MOSS_AIM_RANGE = 24.0;
+        public static final double MOSS_GRAVITY = 0.05;
+        public static final double MOSS_LOB_HEIGHT = 2.2;
+        public static final int MOSS_FLIGHT_MIN_TICKS = 9;
+        public static final int MOSS_FLIGHT_MAX_TICKS = 30;
+        public static final double MOSS_BURST_RADIUS = 2.6;
+        public static final int MOSS_ENTANGLE_TICKS = 80;
+        public static final int MOSS_SLOW_AMPLIFIER = 5;
+        public static final int MOSS_BOSS_SLOW_AMPLIFIER = 1;
+        public static final int MOSS_MAX_LIFE_TICKS = 120;
+        public static final int MOSS_RELOAD_TICKS = 30;
+        public static final int MOSS_RELOAD_SOUND_INTERVAL = 9;
+        public static final int MOSS_REFUSE_TICKS = 24;
+
+        public static final int REWIND_HITS_REQUIRED = 5;
+        public static final float REWIND_ENERGY = 0f;
+        public static final int REWIND_COOLDOWN_TICKS = 40;
+        public static final int REWIND_TRACE_TICKS = 18;
+        public static final int REWIND_DRAW_TICKS = 34;
+        public static final int REWIND_STRIKE_TICKS = 20;
+        public static final long REWIND_DURATION_MS = (REWIND_DRAW_TICKS + REWIND_STRIKE_TICKS) * 50L;
+        public static final double REWIND_DIAL_RADIUS = 5.0;
+        public static final double REWIND_DIAL_REACH_DOWN = 3.0;
+        public static final double REWIND_DIAL_REACH_UP = 6.0;
+        public static final int REWIND_HISTORY_TICKS = 200;
+        public static final int REWIND_REPLAY_TICKS = 60;
+        public static final int REWIND_SELF_REPLAY_TICKS = 110;
+        public static final double REWIND_TRACK_RADIUS = 40.0;
+    }
+
     public static class Chameleon {
         public static final double WATCH_RADIUS = 7.0;
         public static final double WATCH_RADIUS_LONG_TONGUE = 10.0;

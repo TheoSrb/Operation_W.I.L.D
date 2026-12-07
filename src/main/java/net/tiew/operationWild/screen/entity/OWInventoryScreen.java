@@ -186,12 +186,14 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             case "RedPandaEntity" -> entityScale = 32;
             case "ChameleonEntity" -> entityScale = 40;
             case "TarantulaEntity" -> entityScale = 42;
+            case "SlothEntity" -> entityScale = 30;
             case "GorillaEntity" -> entityScale = 20;
             case "HippopotamusEntity" -> entityScale = 16;
             case "LionEntity" -> entityScale = 20;
             case "ColossalSquidEntity" -> entityScale = 5;
             case "WhaleEntity" -> entityScale = 3;
             case "MantaEntity" -> entityScale = 14;
+            case "OarfishEntity" -> entityScale = 12;
             case "HammerheadSharkEntity" -> entityScale = 12;
         }
 
@@ -310,6 +312,8 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
 
         if (entity.requiresSaddleToRide()) {
             guiGraphics.blit(OW_INVENTORY_LOCATION, i + 6, j + 18, 240, entitySaddleCoords(), 16, 16);
+        } else if (this.entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity) {
+            guiGraphics.blit(OW_INVENTORY_LOCATION, i + 5, j + 35, 5, 17, 18, 18);
         } else {
             guiGraphics.blit(OW_INVENTORY_LOCATION, i + 5, j + 35, 80, 18, 18, 18);
         }
@@ -339,6 +343,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
         net.tiew.operationWild.entity.client.model.RedPandaModel.RENDER_AS_GROUNDED = true;
         net.tiew.operationWild.entity.client.model.ChameleonModel.RENDER_AS_GROUNDED = true;
         net.tiew.operationWild.entity.client.model.TarantulaModel.RENDER_AS_GROUNDED = true;
+        net.tiew.operationWild.entity.client.model.SlothModel.RENDER_AS_GROUNDED = true;
         try {
             InventoryScreen.renderEntityInInventoryFollowsMouse(guiGraphics, i + 26, j + 18 - boaUp, i + 78, j + 70 - boaUp, previewScale, 0.25F, this.xMouse, this.yMouse, this.entity);
         } finally {
@@ -347,6 +352,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             net.tiew.operationWild.entity.client.model.RedPandaModel.RENDER_AS_GROUNDED = false;
             net.tiew.operationWild.entity.client.model.ChameleonModel.RENDER_AS_GROUNDED = false;
             net.tiew.operationWild.entity.client.model.TarantulaModel.RENDER_AS_GROUNDED = false;
+            net.tiew.operationWild.entity.client.model.SlothModel.RENDER_AS_GROUNDED = false;
         }
 
         renderTexts(guiGraphics, i, j);
@@ -462,6 +468,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             case "OrcaEntity":
             case "WhaleEntity":
             case "MantaEntity":
+            case "OarfishEntity":
             case "HammerheadSharkEntity":
                 return 128;
             default:

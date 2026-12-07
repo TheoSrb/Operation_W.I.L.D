@@ -49,6 +49,7 @@ public record ClientPressedLeftClick(boolean isScreenOpen) implements CustomPack
 
                     if (piloted == null && entity.getPassengers().indexOf(player) != 0 && !(entity instanceof CrocodileEntity)) return;
                     if (!owEntity.canPilotAttacks(player)) return;
+                    if (net.tiew.operationWild.entity.misc.SlothStatus.isOutOfTime(owEntity) || net.tiew.operationWild.entity.misc.SlothStatus.isOutOfTime(player)) return;
 
                     if (owEntity.hasReachedAttackEnergyLimit() && vitalEnergyPercent <= 0.8f) {
                         owEntity.setHasReachedAttackEnergyLimit(false);

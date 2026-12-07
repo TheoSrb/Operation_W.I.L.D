@@ -98,6 +98,8 @@ public class OWNetworkHandler {
         registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.OWEnergyLackToClient.TYPE, net.tiew.operationWild.networking.packets.to_client.OWEnergyLackToClient.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.OWEnergyLackToClient::handle);
         registrar.playToClient(BookNotificationPacket.TYPE, BookNotificationPacket.STREAM_CODEC, BookNotificationPacket::handle);
         registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.StunSyncPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.StunSyncPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.StunSyncPacket::handle);
+        registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.SlothStatusPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.SlothStatusPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.SlothStatusPacket::handle);
+        registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.SlothRewindPathPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.SlothRewindPathPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.SlothRewindPathPacket::handle);
         registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.KodiakFuryPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.KodiakFuryPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.KodiakFuryPacket::handle);
         registrar.playToClient(SyncKillDataPacket.TYPE, SyncKillDataPacket.STREAM_CODEC, SyncKillDataPacket::handle);
         registrar.playToClient(OWFoodPacketClient.TYPE, OWFoodPacketClient.STREAM_CODEC, OWFoodPacketClient::handle);

@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_oarfish": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:oarfish"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.ribbon_of_the_abyss.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:oarfish_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.ribbon_of_the_abyss.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_oarfish"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -377,6 +377,7 @@ public class OWUtils {
 
     public static double knockbackFactor(Entity attacker, Entity target) {
         if (!(target instanceof LivingEntity living)) return 1.0;
+        if (net.tiew.operationWild.entity.misc.SlothStatus.isOutOfTime(living)) return 0.0;
         double resistance = Mth.clamp(living.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0, 1.0);
         if (resistance >= 1.0) return 0.0;
         return 1.0 - resistance * (1.0 - heft(attacker) * HEFT_PENETRATION);

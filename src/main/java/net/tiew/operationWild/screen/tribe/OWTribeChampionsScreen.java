@@ -327,7 +327,7 @@ public class OWTribeChampionsScreen extends OWTribeScreen {
         g.pose().pushPose();
         g.pose().translate(x + HEAD_W - dw, y + (HEAD_H - dh) / 2f, 0f);
         g.pose().scale(sc, sc, 1f);
-        g.blit(OWEntityHud.HUD, 0, 0, icon.textureX, icon.textureY, icon.width, icon.height);
+        g.blit(OWEntityHud.HEADS, 0, 0, icon.textureX, icon.textureY, icon.width, icon.height);
         g.pose().popPose();
     }
 

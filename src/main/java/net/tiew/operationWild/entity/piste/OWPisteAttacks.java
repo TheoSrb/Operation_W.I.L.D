@@ -26,7 +26,7 @@ public final class OWPisteAttacks {
         register(3, "piste.attack.3.name", "piste.attack.3.desc", "textures/misc/attacks/red_panda_upgrading_skill_1.png");
         register(4, "piste.attack.4.name", "piste.attack.4.desc", "textures/misc/attacks/peacock_upgrading_skill_0.png");
         register(5, "piste.attack.5.name", "piste.attack.5.desc", "textures/misc/attacks/peacock_upgrading_skill_1.png");
-        register(6, "piste.attack.6.name", "piste.attack.6.desc", "textures/misc/attacks/chameleon_upgrading_skill_0.png");
+        register(6, "piste.attack.6.name", "piste.attack.6.desc", "textures/misc/attacks/peacock_upgrading_skill_1.png");
         register(7, "piste.attack.7.name", "piste.attack.7.desc", "textures/misc/attacks/chameleon_upgrading_skill_1.png");
         register(8, "piste.attack.8.name", "piste.attack.8.desc", "textures/misc/attacks/condor_upgrading_skill_0.png");
         register(9, "piste.attack.9.name", "piste.attack.9.desc", "textures/misc/attacks/condor_upgrading_skill_1.png");
@@ -36,6 +36,8 @@ public final class OWPisteAttacks {
         register(13, "piste.attack.13.name", "piste.attack.13.desc", "textures/misc/attacks/giraffe_upgrading_skill_1.png");
         register(14, "piste.attack.14.name", "piste.attack.14.desc", "textures/misc/attacks/vulture_upgrading_skill_0.png");
         register(15, "piste.attack.15.name", "piste.attack.15.desc", "textures/misc/attacks/vulture_upgrading_skill_1.png");
+        register(16, "piste.attack.16.name", "piste.attack.16.desc", "textures/misc/attacks/peacock_upgrading_skill_1.png");
+        register(17, "piste.attack.17.name", "piste.attack.17.desc", "textures/misc/attacks/condor_upgrading_skill_1.png");
     }
 
     private static void register(int id, String nameKey, String descKey, String iconPath) {

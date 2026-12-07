@@ -401,6 +401,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     public static final EntityDataAccessor<Float> SCALE = SynchedEntityData.defineId(OWEntity.class, EntityDataSerializers.FLOAT);
     public static final EntityDataAccessor<Float> VITAL_ENERGY = SynchedEntityData.defineId(OWEntity.class, EntityDataSerializers.FLOAT);
     public static final EntityDataAccessor<Float> VITAL_ENERGY_BONUS = SynchedEntityData.defineId(OWEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Boolean> COMBAT_RUSH = SynchedEntityData.defineId(OWEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> PREPARE_NAP = SynchedEntityData.defineId(OWEntity.class, EntityDataSerializers.BOOLEAN);
     public static final EntityDataAccessor<Boolean> NAPPING = SynchedEntityData.defineId(OWEntity.class, EntityDataSerializers.BOOLEAN);
     public static final EntityDataAccessor<Boolean> IS_COMBO = SynchedEntityData.defineId(OWEntity.class, EntityDataSerializers.BOOLEAN);
@@ -830,7 +831,6 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
 
     public static final List<Class<?>> TANK_ENTITIES = new ArrayList<>();
     public static final List<Class<?>> ASSASSIN_ENTITIES = new ArrayList<>();
-    public static final List<Class<?>> MARAUDER_ENTITIES = new ArrayList<>();
 
     public static final List<Object> CARNIVOROUS_ENTITIES = List.of(
             OWEntityRegistry.KODIAK.get(),
@@ -2116,9 +2116,36 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     public static final int COMBAT_MEMORY_TICKS = 120;
     public static final double COMBAT_RANGE = 20.0;
     public static final double COMBAT_LEASH = 32.0;
+    public static final float MARAUDER_COMBAT_SPEED_FACTOR = 1.2f;
+    public static final float BERSERKER_RAGE_HEALTH_RATIO = 0.25f;
+    public static final float BERSERKER_RAGE_COMBO_SPEED = 1.3f;
+    public static final float BERSERKER_RAGE_DAMAGE_FACTOR = 1.25f;
     private int combatTargetSince;
     @Nullable
     private LivingEntity combatTargetRef;
+    private int lastCombatTick = -COMBAT_MEMORY_TICKS - 1;
+
+    public void markCombat() {
+        this.lastCombatTick = this.tickCount;
+    }
+
+    public boolean isCombatRushing() {
+        return this.entityData.get(COMBAT_RUSH);
+    }
+
+    public float combatRushSpeedFactor() {
+        return this.isCombatRushing() ? MARAUDER_COMBAT_SPEED_FACTOR : 1f;
+    }
+
+    public boolean isBerserkerEnraged() {
+        return this.isBerserker() && this.getHealth() <= this.getMaxHealth() * BERSERKER_RAGE_HEALTH_RATIO;
+    }
+
+    private void refreshCombatRush() {
+        boolean rushing = this.isMarauder() && this.isAlive()
+                && (this.tickCount - this.lastCombatTick <= COMBAT_MEMORY_TICKS || this.isInCombat());
+        if (rushing != this.isCombatRushing()) this.entityData.set(COMBAT_RUSH, rushing);
+    }
 
     public boolean isInCombat() {
         LivingEntity target = this.getTarget();
@@ -2547,7 +2574,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     }
 
     public float getSpeed() {
-        float base = (float) this.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) * this.platformLoadFactor();
+        float base = (float) this.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) * this.platformLoadFactor() * this.combatRushSpeedFactor();
         return this.sedationResponse == null ? base : base * this.sedationResponse.chaseSpeedFactor() * this.tamingSpeedFactor() * this.fleeSpeedFactor();
     }
 
@@ -2576,7 +2603,8 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     }
 
     public float getCombatDamage() {
-        return (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE) * this.tamingDamageFactor();
+        return (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE) * this.tamingDamageFactor()
+                * (this.isBerserkerEnraged() ? BERSERKER_RAGE_DAMAGE_FACTOR : 1f);
     }
 
     public float fleeSpeedFactor() {
@@ -3068,6 +3096,28 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
 
     private float lastRiddenSpeed = 0f;
 
+    private static final float RIDDEN_REVERSE_SPEED_RATIO = 0.2f;
+
+    private float currentStrafeSpeed = 0f;
+
+    protected boolean canStrafeRidden() {
+        return false;
+    }
+
+    private Vec3 riddenStrafeMovement(Player player, double speedDivider) {
+        float target = 0f;
+        if (this.canStrafeRidden() && player.xxa != 0 && !this.isSitting() && !this.jumping
+                && !OWStun.isStunned(this) && !net.tiew.operationWild.entity.misc.SlothStatus.isOutOfTime(this) && !this.isImmobile() && !this.brakesRidden()) {
+            target = Math.signum(player.xxa) * this.getSpeed() * RIDDEN_REVERSE_SPEED_RATIO;
+        }
+        currentStrafeSpeed += (target - currentStrafeSpeed) * RIDDEN_SPEED_RESPONSE;
+        if (Math.abs(currentStrafeSpeed) < 1.0e-4f) currentStrafeSpeed = 0f;
+        if (currentStrafeSpeed == 0f) return Vec3.ZERO;
+        float yaw = this.getYRot() * Mth.DEG_TO_RAD;
+        double strafe = currentStrafeSpeed / speedDivider;
+        return new Vec3(Mth.cos(yaw) * strafe, 0.0D, Mth.sin(yaw) * strafe);
+    }
+
     public float getRiddenSpeedVehicle(Player player) {
         float speed = this.computeRiddenSpeed(player);
         this.lastRiddenSpeed = speed;
@@ -3078,11 +3128,12 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         currentSpeed = 0f;
         targetSpeed = 0f;
         lastRiddenSpeed = 0f;
+        currentStrafeSpeed = 0f;
         return 0f;
     }
 
     private float computeRiddenSpeed(Player player) {
-        if (this.isSitting() || this.jumping || OWStun.isStunned(this)) return 0.0f;
+        if (this.isSitting() || this.jumping || OWStun.isStunned(this) || net.tiew.operationWild.entity.misc.SlothStatus.isOutOfTime(this)) return 0.0f;
         if (this.brakesRidden()) {
             float glide = lastRiddenSpeed * (1f - RIDDEN_BRAKE_RESPONSE);
             if (Math.abs(glide) < 1.0e-3f) glide = 0f;
@@ -3114,7 +3165,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
 
         float target;
         if (reversing) {
-            target = -this.getSpeed() * 0.2f;
+            target = -this.getSpeed() * RIDDEN_REVERSE_SPEED_RATIO;
         } else if (idle) {
             target = 0f;
         } else if (isRunning()) {
@@ -3173,7 +3224,9 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
                     this.wasInWaterWhileRidden = false;
                 } else if (!ownsMotion) {
                     Vec3 lookDirection = Vec3.directionFromRotation(inWater ? this.getXRot() : 0, this.getYRot()).normalize();
-                    double speedPerTick = getRiddenSpeedVehicle(player) / (inWater ? vehicleWaterSpeedDivider() : 1);
+                    double speedDivider = inWater ? vehicleWaterSpeedDivider() : 1;
+                    double speedPerTick = getRiddenSpeedVehicle(player) / speedDivider;
+                    Vec3 strafe = this.riddenStrafeMovement(player, speedDivider);
                     double yMovement;
                     if (inWater) {
                         yMovement = lookDirection.y * speedPerTick + riddenBuoyancy();
@@ -3184,7 +3237,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
                     } else {
                         yMovement = currentMovement.y;
                     }
-                    this.setDeltaMovement(new Vec3(lookDirection.x * speedPerTick, yMovement, lookDirection.z * speedPerTick));
+                    this.setDeltaMovement(new Vec3(lookDirection.x * speedPerTick + strafe.x, yMovement, lookDirection.z * speedPerTick + strafe.z));
                     this.wasInWaterWhileRidden = inWater;
                 }
                 this.travel(ownsMotion ? Vec3.ZERO : vec3);
@@ -4201,11 +4254,8 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             PacketDistributor.sendToPlayersTrackingEntity(this, new OWFoodPacketClient(this.getId(), this.foodGiven, this.foodWanted));
         }
 
-        if (this.getArchetype() == OWEntityConfig.Archetypes.BERSERKER) {
-            if (this.getHealth() <= (this.getMaxHealth() * 0.25)) {
-                comboSpeedMultiplier = 1.3f;
-            } else comboSpeedMultiplier = 1.0f;
-        } else comboSpeedMultiplier = 1.0f;
+        comboSpeedMultiplier = this.isBerserkerEnraged() ? BERSERKER_RAGE_COMBO_SPEED : 1.0f;
+        if (!this.level().isClientSide()) this.refreshCombatRush();
 
         if (!this.level().isClientSide()) {
             double dx = this.getX() - prevTickX;
@@ -5085,6 +5135,13 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         float bodyBefore = this.yBodyRot;
 
         super.tickRidden(player, vec3);
+        if (net.tiew.operationWild.entity.misc.SlothStatus.isOutOfTime(this)) {
+            this.yRotO = yawOBefore;
+            this.setYRot(yawBefore);
+            this.yBodyRot = bodyBefore;
+            player.resetFallDistance();
+            return;
+        }
         Vec2 vec2 = this.getRiddenRotation(player);
         smoothRotation(vec2, player);
         player.resetFallDistance();
@@ -6331,6 +6388,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         builder.define(SCALE, 1.0f);
         builder.define(VITAL_ENERGY, 0.0f);
         builder.define(VITAL_ENERGY_BONUS, 0.0f);
+        builder.define(COMBAT_RUSH, false);
         builder.define(BASE_HEALTH, 0.0f);
         builder.define(BASE_DAMAGE, 0.0f);
         builder.define(BASE_SPEED, 0.0f);

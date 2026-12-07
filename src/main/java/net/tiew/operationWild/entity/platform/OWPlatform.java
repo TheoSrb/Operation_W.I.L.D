@@ -32,7 +32,7 @@ public final class OWPlatform {
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
     private static final int FLUSH_INTERVAL_TICKS = 100;
     private static final double POSE_DROP_SPEED = 0.07;
-    private static final double DISMOUNT_LIFT = 0.3;
+    private static final double DISMOUNT_LIFT = 0.4;
     private static final long ANIMATED_POSE_MAX_AGE_MS = 3000L;
     private static final boolean ANIMATED_PHYSICS = true;
 
@@ -52,6 +52,8 @@ public final class OWPlatform {
     private boolean dirty;
     private int age;
     private long lastTickTime = Long.MIN_VALUE;
+    private long lastJumpTime = Long.MIN_VALUE;
+    private static final double JUMP_DISTANCE_SQR = 16.0;
     private double poseDrop;
     private double poseDropO;
     private OWPlatformTransform previous;
@@ -67,6 +69,7 @@ public final class OWPlatform {
         this.carrier = carrier;
         this.profile = profile;
         this.level = new OWPlatformLevel(this);
+        OWPlatformRegistry.track(this);
     }
 
     public Entity carrier() {
@@ -100,6 +103,7 @@ public final class OWPlatform {
 
     public void activate() {
         active = true;
+        OWPlatformRegistry.track(this);
     }
 
     public void scheduleBlockTick(BlockPos grid, net.minecraft.world.level.block.Block block, long dueTick) {
@@ -150,12 +154,18 @@ public final class OWPlatform {
         return lastTickTime;
     }
 
+    public boolean jumpedWithin(int ticks) {
+        return lastJumpTime != Long.MIN_VALUE && OWPlatformClock.now(carrier.level()) - lastJumpTime <= ticks;
+    }
+
     public void tick() {
         lastTickTime = OWPlatformClock.now(carrier.level());
         tickPose();
         OWPlatformTransform next = OWPlatformTransform.of(carrier, profile, scale(), poseDrop, animatedPose());
         previous = current == null ? next : current;
         current = next;
+        Vec3 deckCenter = new Vec3(profile.centerX(), 0.0, profile.centerZ());
+        if (current.toWorld(deckCenter).distanceToSqr(previous.toWorld(deckCenter)) > JUMP_DISTANCE_SQR) lastJumpTime = lastTickTime;
         if (!active) return;
         OWPlatformRegistry.track(this);
         age++;
@@ -453,14 +463,18 @@ public final class OWPlatform {
 
     @Nullable
     public Vec3 dismountPoint(Entity passenger) {
-        OWPlatformTransform transform = current();
-        Vec3 grid = transform.toGrid(passenger.position());
+        Vec3 grid = dismountGrid(passenger);
+        return grid == null ? null : current().toWorld(grid);
+    }
+
+    @Nullable
+    public Vec3 dismountGrid(Entity passenger) {
+        Vec3 grid = current().toGrid(passenger.position());
         int bestX = Integer.MIN_VALUE;
         int bestZ = 0;
         double bestDistance = Double.MAX_VALUE;
         for (int x = profile.deckX(); x < profile.deckX() + profile.deckWidth(); x++) {
             for (int z = profile.deckZ(); z < profile.deckZ() + profile.deckLength(); z++) {
-                if (!profile.onDeck(x, z)) continue;
                 double dx = x + 0.5 - grid.x;
                 double dz = z + 0.5 - grid.z;
                 double distance = dx * dx + dz * dz;
@@ -472,6 +486,7 @@ public final class OWPlatform {
             }
         }
         if (bestX == Integer.MIN_VALUE) return null;
+        if (profile.gapColumns().contains(bestX)) return new Vec3(bestX + 0.5, backHeight() + DISMOUNT_LIFT, bestZ + 0.5);
         int top = (int) Math.ceil(gridBounds().maxY) + 1;
         for (int y = 0; y <= top; y++) {
             BlockPos feet = new BlockPos(bestX, y, bestZ);
@@ -479,7 +494,7 @@ public final class OWPlatform {
             BlockPos head = feet.above();
             if (!get(head).getCollisionShape(level, head).isEmpty()) continue;
             double floor = y == 0 ? 0.0 : Math.max(0.0, get(feet.below()).getCollisionShape(level, feet.below()).max(net.minecraft.core.Direction.Axis.Y) - 1.0);
-            return transform.toWorld(bestX + 0.5, y + floor + DISMOUNT_LIFT, bestZ + 0.5);
+            return new Vec3(bestX + 0.5, y + floor + DISMOUNT_LIFT, bestZ + 0.5);
         }
         return null;
     }
@@ -502,6 +517,28 @@ public final class OWPlatform {
                 start = -1;
             }
         }
+        return boxes;
+    }
+
+    public double backHeight() {
+        return carrier instanceof IOWPlatformCarrier platformCarrier ? Math.max(0.0, platformCarrier.platformBackHeight()) : 0.0;
+    }
+
+    public List<AABB> backBoxes() {
+        List<AABB> boxes = new ArrayList<>(1);
+        double top = backHeight();
+        for (int x : profile.gapColumns()) {
+            if (x < profile.deckX() || x >= profile.deckX() + profile.deckWidth()) continue;
+            boxes.add(new AABB(x, -profile.deckThickness(), profile.deckZ(), x + 1, top, profile.deckZ() + profile.deckLength()));
+        }
+        return boxes;
+    }
+
+    public List<AABB> floorBoxes() {
+        List<AABB> backs = backBoxes();
+        if (backs.isEmpty()) return deckBoxes();
+        List<AABB> boxes = new ArrayList<>(deckBoxes());
+        boxes.addAll(backs);
         return boxes;
     }
 
@@ -529,7 +566,7 @@ public final class OWPlatform {
     public List<VoxelShape> collisionShapes() {
         if (shapesRevision == revision) return shapes;
         List<VoxelShape> list = new ArrayList<>();
-        for (AABB deck : deckBoxes()) list.add(Shapes.create(deck));
+        for (AABB floor : floorBoxes()) list.add(Shapes.create(floor));
         forEachBlock((pos, state) -> {
             VoxelShape shape = state.getCollisionShape(level, pos);
             if (!shape.isEmpty()) list.add(shape.move(pos.getX(), pos.getY(), pos.getZ()));

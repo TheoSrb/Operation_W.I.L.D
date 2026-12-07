@@ -163,7 +163,7 @@ public class OWChooseNameScreen extends Screen {
             graphics.pose().pushPose();
             graphics.pose().translate(i + this.imageWidth / 2f - iconData.width * scale / 2f, bottom - iconData.height * scale, 0f);
             graphics.pose().scale(scale, scale, 1f);
-            graphics.blit(OWEntityHud.HUD, 0, 0, iconData.textureX, iconData.textureY, iconData.width, iconData.height);
+            graphics.blit(OWEntityHud.HEADS, 0, 0, iconData.textureX, iconData.textureY, iconData.width, iconData.height);
             graphics.pose().popPose();
         }
 

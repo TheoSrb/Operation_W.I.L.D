@@ -100,6 +100,7 @@ public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IO
     private static final Vector3f REST_RIDER_FEET_MODEL = new Vector3f(0f, -20.4f / 16f, 7.5f / 16f);
     public static final OWPlatformProfile PLATFORM_PROFILE = new OWPlatformProfile(7, 5, 6, 2, 2, 3, 2,
             33.0 / 16.0, -3.0 / 16.0, 2.0 / 16.0, null, List.of(3), List.of(), null, 0.0);
+    private static final double PLATFORM_BACK_HEIGHT = 18.5 / 16.0;
     private static final double PLATFORM_DROP_LYING = 30.0 / 16.0;
     private static final double PLATFORM_TILT_PIVOT_UP = 41.0 / 16.0;
     private static final float PLATFORM_CAMERA_ROLL_SHARE = 0.5f;
@@ -338,8 +339,8 @@ public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IO
     }
 
     @Override
-    public boolean platformDismountOnDeck() {
-        return false;
+    public double platformBackHeight() {
+        return PLATFORM_BACK_HEIGHT;
     }
 
     @Override

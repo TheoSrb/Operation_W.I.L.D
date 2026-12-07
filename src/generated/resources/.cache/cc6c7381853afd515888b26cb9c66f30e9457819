@@ -1,4 +1,4 @@
-// 1.21	2026-12-03T18:31:44.8308276	Tags for minecraft:item mod id ow
+// 1.21	2026-12-07T21:57:32.8285533	Tags for minecraft:item mod id ow
 b92abfac4c9de067fab29f9b4732a719cb806e4b data/c/tags/item/foods.json
 26a434c4a2555410c3c8b33b2779d316ee9507c0 data/c/tags/item/foods/cooked_meat.json
 d6a2720e7041cdea9ac61b45bccdf0538aa57b94 data/c/tags/item/foods/raw_meat.json
@@ -33,6 +33,7 @@ d47129685f4cff2843892f180a9d38430d2fb4c5 data/ow/tags/item/kodiak_dangerous_food
 e5f01d4a63f0bb2c10a48a7275c8a2ce1af44928 data/ow/tags/item/komodo_dragon_food.json
 15858fbe8785a1a688b003de897a6a381efd540e data/ow/tags/item/lion_food.json
 9848e89ff245bbfdc2c682369771182a82878a8b data/ow/tags/item/manta_food.json
+4fa4ef3fee986b3a9f5d145b9430d8c911716691 data/ow/tags/item/oarfish_food.json
 209ae96362162785a92a91118a6d3a66fde7d0da data/ow/tags/item/ow_eggs.json
 628a419906df992b887ab589f2ccf6a3a338087f data/ow/tags/item/peacock_food.json
 d66078fe03c4a07a0a12934d4bb5bbf3b63a223e data/ow/tags/item/red_panda_eggs_common.json
@@ -41,6 +42,8 @@ d66078fe03c4a07a0a12934d4bb5bbf3b63a223e data/ow/tags/item/red_panda_eggs_common
 e9a44b131906e9875f506987f15d2b93b4d4a7d5 data/ow/tags/item/red_panda_food.json
 cd4d98ca0f65d7c792582aaa7c1461f178d7cc7a data/ow/tags/item/red_panda_stealable_eggs.json
 ece4636c0f24c6dc99851e965f3e96d67c12e831 data/ow/tags/item/rhinoceros_food.json
+26af2d755d32539a6c3425f29b26d50ad71cdf41 data/ow/tags/item/sloth_food.json
+cb1ee7321c766e72aa1152bf22b69f057a6617ad data/ow/tags/item/sloth_moss_ammo.json
 4f6abfc05546087dae7b3792b756777d40eb3b1d data/ow/tags/item/somnolence_food.json
 9905d16ae1165b830039f1ce5f07177230ffc6cb data/ow/tags/item/tarantula_food.json
 af74db7c26d6996937716831062ceb36f174264a data/ow/tags/item/tiger_food.json

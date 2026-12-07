@@ -2,8 +2,10 @@ package net.tiew.operationWild.entity.platform;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -20,6 +22,15 @@ public final class OWPlatformEvents {
     public static void onEntityTickPre(EntityTickEvent.Pre event) {
         OWPlatformPhysics.rescueFromVoid(event.getEntity());
         OWPlatformPhysics.carry(event.getEntity());
+    }
+
+    @SubscribeEvent
+    public static void onDismount(EntityMountEvent event) {
+        if (!event.isDismounting() || !(event.getEntityBeingMounted() instanceof IOWPlatformCarrier carrier)) return;
+        OWPlatform platform = carrier.getPlatform();
+        if (platform == null || !platform.isCollidable() || !carrier.platformDismountOnDeck()) return;
+        Vec3 grid = platform.dismountGrid(event.getEntityMounting());
+        if (grid != null) OWPlatformPhysics.seedDismount(event.getEntityMounting(), platform, grid);
     }
 
     @SubscribeEvent

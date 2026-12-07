@@ -123,7 +123,8 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
             // Le propriétaire OU tout membre de sa tribu doté du Contrôle peut piloter les attaques
             // de l'entité (cf. OWEntity#canPilotAttacks, garde commune client/serveur).
             if (!entity.canPilotAttacks(player)) return;
-            if (net.tiew.operationWild.effect.OWStun.isStunned(entity) && packet.action() != ACTION_CHARGE_CANCEL
+            if ((net.tiew.operationWild.effect.OWStun.isStunned(entity) || net.tiew.operationWild.entity.misc.SlothStatus.isOutOfTime(entity)
+                    || net.tiew.operationWild.entity.misc.SlothStatus.isOutOfTime(player)) && packet.action() != ACTION_CHARGE_CANCEL
                     && packet.action() != ACTION_COMPANION_DISMOUNT) {
                 reject(player, entity, packet);
                 return;
@@ -226,6 +227,11 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                     && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity chameleonTongue) {
                 if (packet.action() == ACTION_EXECUTE) chameleonTongue.useTongue();
                 else if (packet.action() == ACTION_CHARGE_RELEASE) chameleonTongue.releaseHeldTongue();
+                return;
+            }
+
+            if (packet.attackId() == OWAttackIds.SLOTH_MOSS_BALL && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity slothMoss) {
+                if (packet.action() == ACTION_EXECUTE) slothMoss.useMossBall();
                 return;
             }
 
@@ -375,6 +381,9 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                         case OWAttackIds.HAMMERHEAD_FRENZY ->
                                 entity instanceof net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity frenziedShark
                                         && frenziedShark.activateFrenzy();
+                        case OWAttackIds.SLOTH_REWIND ->
+                                entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity slothRewind
+                                        && slothRewind.activateRewind();
                         case OWAttackIds.KOMODO_ULTIMATE, OWAttackIds.RHINO_ULTIMATE, OWAttackIds.VULTURE_ULTIMATE -> false;
                         default -> true;
                     };

@@ -28,6 +28,9 @@ public final class OWCardHints {
                         && !OWAttackLogic.isCrocTargeting
                         && OWAttackLogic.getCrocGrabActiveProgress(croc) <= 0f
                         && isReady(entity, attack));
+        register(OWAttacksHandler.SLOTH_MOSS_BALL_ID, OWCardHint.blocking(OWCardHintIcon.MOSS_TUFT),
+                (entity, attack, player) -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity sloth
+                        && sloth.isCarried() && !sloth.hasMossAmmo() && sloth.getMossThrowTimer() <= 0);
     }
 
     private OWCardHints() {}

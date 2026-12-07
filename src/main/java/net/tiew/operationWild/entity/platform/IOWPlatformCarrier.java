@@ -29,6 +29,10 @@ public interface IOWPlatformCarrier {
         return true;
     }
 
+    default double platformBackHeight() {
+        return 0.0;
+    }
+
     default float platformRoll(float partialTick) {
         return 0f;
     }

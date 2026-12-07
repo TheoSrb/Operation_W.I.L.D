@@ -104,7 +104,7 @@ public final class OWMountAlertOverlay {
         drawVignette(graphics, AMBUSH_COLOR, alpha, spread);
     }
 
-    static void drawVignette(GuiGraphics graphics, int rgb, float alpha, float spread) {
+    public static void drawVignette(GuiGraphics graphics, int rgb, float alpha, float spread) {
         if (alpha <= 0.002f) return;
         int screenWidth = graphics.guiWidth();
         int screenHeight = graphics.guiHeight();

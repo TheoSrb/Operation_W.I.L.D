@@ -62,7 +62,7 @@ public final class OWWaypointHeads {
     private static ResourceLocation grayHud() {
         if (grayHud != null || grayFailed) return grayHud;
         Minecraft mc = Minecraft.getInstance();
-        try (InputStream in = mc.getResourceManager().open(OWEntityHud.HUD)) {
+        try (InputStream in = mc.getResourceManager().open(OWEntityHud.HEADS)) {
             NativeImage img = NativeImage.read(in);
             for (int y = 0; y < img.getHeight(); y++) {
                 for (int x = 0; x < img.getWidth(); x++) {
@@ -109,7 +109,7 @@ public final class OWWaypointHeads {
         }
         if (colorAlpha > 0.004f) {
             RenderSystem.setShaderColor(1f, 1f, 1f, colorAlpha);
-            gui.blit(OWEntityHud.HUD, 0, 0, icon.textureX, icon.textureY, icon.width, icon.height);
+            gui.blit(OWEntityHud.HEADS, 0, 0, icon.textureX, icon.textureY, icon.width, icon.height);
         }
 
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f);

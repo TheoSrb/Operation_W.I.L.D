@@ -513,7 +513,7 @@ public class OWPisteScreen extends Screen {
 
         OWEntityHud.EntityIconData icon = OWEntityHud.getEntityIconData(entity);
         if (icon != null) {
-            graphics.blit(OWEntityHud.HUD, cx - icon.width / 2, cy - icon.height / 2,
+            graphics.blit(OWEntityHud.HEADS, cx - icon.width / 2, cy - icon.height / 2,
                     icon.textureX, icon.textureY, icon.width, icon.height);
         } else {
             graphics.fill(cx - 4, cy - 4, cx + 4, cy + 4, 0xFFFFFFFF);

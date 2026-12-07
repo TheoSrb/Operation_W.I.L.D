@@ -354,7 +354,7 @@ public final class OWPlatformClient {
             return;
         }
         net.tiew.operationWild.entity.platform.OWPlatformPhysics.StandInfo stand =
-                net.tiew.operationWild.entity.platform.OWPlatformPhysics.localStand(player);
+                net.tiew.operationWild.entity.platform.OWPlatformPhysics.localMoverStand(player);
         if (stand == null) {
             frameYawPlatform = null;
             return;

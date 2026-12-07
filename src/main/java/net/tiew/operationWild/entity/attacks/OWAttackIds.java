@@ -61,6 +61,10 @@ public final class OWAttackIds {
     public static final int MANTA_VORTEX = 55;
     public static final int HAMMERHEAD_CONTRACT = 56;
     public static final int HAMMERHEAD_FRENZY = 57;
+    public static final int OARFISH_SECONDARY = 58;
+    public static final int OARFISH_ULTIMATE = 59;
+    public static final int SLOTH_MOSS_BALL = 60;
+    public static final int SLOTH_REWIND = 61;
 
     private static final Set<Integer> ULTIMATES = Set.of(
             SHADOW_STRIKE,
@@ -86,7 +90,9 @@ public final class OWAttackIds {
             WALRUS_WALL,
             VULTURE_ULTIMATE,
             MANTA_VORTEX,
-            HAMMERHEAD_FRENZY
+            HAMMERHEAD_FRENZY,
+            OARFISH_ULTIMATE,
+            SLOTH_REWIND
     );
 
     public static boolean isUltimate(int id) {

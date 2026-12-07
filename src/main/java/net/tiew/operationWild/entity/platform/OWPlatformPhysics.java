@@ -22,8 +22,6 @@ public final class OWPlatformPhysics {
     private static final double MAX_CARRY_STEP_SQR = 16.0;
 
     private static final Map<Entity, Contact> CLIENT_CONTACTS = new WeakHashMap<>();
-    private static final Map<Entity, Long> CLIENT_SIDE_TOUCH = new WeakHashMap<>();
-    private static final Map<Entity, Long> SERVER_SIDE_TOUCH = new WeakHashMap<>();
     private static final Map<Entity, Contact> SERVER_CONTACTS = new WeakHashMap<>();
 
     private OWPlatformPhysics() {
@@ -32,7 +30,11 @@ public final class OWPlatformPhysics {
     private static final class Contact {
         OWPlatform platform;
         Vec3 grid;
+        Vec3 gridO;
         float yaw;
+        Vec3 wanderTarget;
+        int wanderUntil;
+        int nextWander;
         int lastGround;
         int since;
         long tickedAt = Long.MIN_VALUE;
@@ -41,6 +43,18 @@ public final class OWPlatformPhysics {
 
     private static Map<Entity, Contact> contacts(Entity entity) {
         return entity.level().isClientSide() ? CLIENT_CONTACTS : SERVER_CONTACTS;
+    }
+
+    public static void seedDismount(Entity entity, OWPlatform platform, Vec3 grid) {
+        Contact contact = new Contact();
+        contact.platform = platform;
+        contact.yaw = platform.current().yaw;
+        contact.grid = grid;
+        contact.gridO = grid;
+        contact.since = entity.tickCount;
+        contact.lastGround = entity.tickCount;
+        contact.nextWander = entity.tickCount + SETTLE_TICKS + entity.getRandom().nextInt(WANDER_PAUSE_MAX);
+        contacts(entity).put(entity, contact);
     }
 
     public static boolean isExcluded(Entity entity, OWPlatform platform) {
@@ -78,8 +92,11 @@ public final class OWPlatformPhysics {
         Vec3 gridMove = transform.vectorToGrid(movement);
         if (!platform.gridBounds().inflate(0.5).intersects(gridBox.expandTowards(gridMove))) return movement;
 
-        List<VoxelShape> shapes = solidShapes(entity, platform, gridBox);
-        double lift = penetration(gridBox, shapes);
+        boolean fresh = entity.tickCount < LOAD_GRACE_TICKS && gridBox.minY > -ANCHORED_RECOVERY;
+        boolean anchored = gridMove.y <= 0.0 && (fresh || isAnchoredTo(entity, platform));
+        List<VoxelShape> shapes = anchored ? platform.collisionShapes() : solidShapes(entity, platform, gridBox);
+        double lift = penetration(gridBox, shapes, anchored ? ANCHORED_RECOVERY : PENETRATION_TOLERANCE);
+        if (gridMove.y > 0.0) lift = Math.max(0.0, lift - gridMove.y);
         if (lift > 0.0) gridBox = gridBox.move(0.0, lift, 0.0);
         Vec3 result = collideWithShapes(gridMove, gridBox, shapes);
         boolean horizontalBlocked = result.x != gridMove.x || result.z != gridMove.z;
@@ -102,28 +119,51 @@ public final class OWPlatformPhysics {
         if (downBlocked || isRestingOn(gridBox.move(result), shapes)) {
             recordContact(entity, platform, transform);
         }
-        if (lift > 0.0) result = result.add(0.0, lift, 0.0);
-        if (entity instanceof Player && (result.x != gridMove.x || result.z != gridMove.z) && !isStandingOnPlatform(entity, platform)) {
-            (entity.level().isClientSide() ? CLIENT_SIDE_TOUCH : SERVER_SIDE_TOUCH).put(entity, OWPlatformClock.now(entity.level()));
+        if (entity instanceof net.minecraft.world.entity.Mob && !entity.level().isClientSide() && hasRecentContact(entity)
+                && !(entity.getControllingPassenger() instanceof Player)
+                && (result.x != 0.0 || result.z != 0.0)) {
+            int needed = Math.min(SUPPORT_PROBES, support(gridBox, shapes));
+            if (!keepsFooting(entity, transform, gridBox, result, shapes, needed)) {
+                Vec3 onlyX = collideWithShapes(new Vec3(gridMove.x, gridMove.y, 0.0), gridBox, shapes);
+                Vec3 onlyZ = collideWithShapes(new Vec3(0.0, gridMove.y, gridMove.z), gridBox, shapes);
+                if (keepsFooting(entity, transform, gridBox, onlyX, shapes, needed)) result = onlyX;
+                else if (keepsFooting(entity, transform, gridBox, onlyZ, shapes, needed)) result = onlyZ;
+                else result = collideWithShapes(new Vec3(0.0, gridMove.y, 0.0), gridBox, shapes);
+            }
         }
+        if (lift > 0.0) result = result.add(0.0, lift, 0.0);
 
         if (result.equals(gridMove)) return movement;
-        boolean horizontalKept = result.x == gridMove.x && result.z == gridMove.z;
-        if (horizontalKept && downBlocked) {
-            Vec3 intended = transform.vectorToGrid(new Vec3(movement.x, 0.0, movement.z));
-            return transform.vectorToWorld(new Vec3(intended.x, result.y, intended.z));
+        if (result.x == gridMove.x && result.z == gridMove.z) {
+            double slope = transform.vectorToGrid(new Vec3(0.0, 1.0, 0.0)).y;
+            double base = transform.vectorToGrid(new Vec3(movement.x, 0.0, movement.z)).y;
+            if (Math.abs(slope) > 1.0E-3) return new Vec3(movement.x, (result.y - base) / slope, movement.z);
         }
         return transform.vectorToWorld(result);
     }
 
     private static final double PENETRATION_TOLERANCE = 0.01;
+    private static final double ANCHORED_RECOVERY = 0.6;
+    private static final int LOAD_GRACE_TICKS = 40;
+    private static final double DRY_DECK_DEPTH = 0.5;
     private static final int SETTLE_TICKS = 20;
+    private static final int WANDER_PAUSE_MIN = 60;
+    private static final int WANDER_PAUSE_MAX = 200;
+    private static final int WANDER_TIMEOUT_TICKS = 140;
+    private static final int WANDER_TRIES = 10;
+    private static final double WANDER_SPEED = 0.8;
+    private static final double WANDER_ARRIVED_SQR = 0.09;
+    private static final double EDGE_FLOOR_DEPTH = 1.1;
+    private static final double EDGE_PROBE_HALF = 0.01;
+    private static final double EDGE_PROBE_INSET = 0.06;
+    private static final int SUPPORT_PROBES = 5;
+    private static final double WORLD_GROUND_DEPTH = 1.2;
 
     private static List<VoxelShape> solidShapes(Entity entity, OWPlatform platform, AABB gridBox) {
         List<VoxelShape> shapes = platform.collisionShapes();
         double deckBottom = -platform.profile().deckThickness();
         if (gridBox.minY >= deckBottom - 1.0E-3) return shapes;
-        List<AABB> decks = platform.deckBoxes();
+        List<AABB> decks = platform.floorBoxes();
         boolean player = entity instanceof Player;
         List<VoxelShape> kept = null;
         for (int i = 0; i < decks.size(); i++) {
@@ -137,21 +177,50 @@ public final class OWPlatformPhysics {
         return kept == null ? shapes : kept;
     }
 
-    private static boolean isStandingOnPlatform(Entity entity, OWPlatform platform) {
-        Contact contact = contacts(entity).get(entity);
-        return contact != null && contact.platform == platform && entity.tickCount - contact.lastGround <= 2;
-    }
-
     public static boolean isSettledOnPlatform(Entity entity) {
         Contact contact = contacts(entity).get(entity);
         return contact != null && contact.platform.isActive() && entity.tickCount - contact.lastGround <= AIR_GRACE_TICKS
                 && entity.tickCount - contact.since >= SETTLE_TICKS;
     }
 
-    private static double penetration(AABB gridBox, List<VoxelShape> shapes) {
-        double down = Shapes.collide(Direction.Axis.Y, gridBox.move(0.0, PENETRATION_TOLERANCE, 0.0), shapes, -PENETRATION_TOLERANCE);
-        double lift = PENETRATION_TOLERANCE + down;
+    private static double penetration(AABB gridBox, List<VoxelShape> shapes, double tolerance) {
+        double down = Shapes.collide(Direction.Axis.Y, gridBox.move(0.0, tolerance, 0.0), shapes, -tolerance);
+        double lift = tolerance + down;
         return lift > 1.0E-9 ? lift : 0.0;
+    }
+
+    private static boolean isAnchoredTo(Entity entity, OWPlatform platform) {
+        Contact contact = contacts(entity).get(entity);
+        return contact != null && contact.platform == platform && entity.tickCount - contact.lastGround <= AIR_GRACE_TICKS;
+    }
+
+    private static boolean keepsFooting(Entity entity, OWPlatformTransform transform, AABB gridBox, Vec3 move, List<VoxelShape> shapes, int needed) {
+        if (support(gridBox.move(move), shapes) >= needed) return true;
+        AABB destination = entity.getBoundingBox().move(transform.vectorToWorld(move));
+        AABB below = new AABB(destination.minX, destination.minY - WORLD_GROUND_DEPTH, destination.minZ, destination.maxX, destination.minY,
+                destination.maxZ).deflate(1.0E-3, 0.0, 1.0E-3);
+        for (VoxelShape ignored : entity.level().getBlockCollisions(entity, below)) return true;
+        return false;
+    }
+
+    private static int support(AABB gridBox, List<VoxelShape> shapes) {
+        double depth = EDGE_FLOOR_DEPTH + Math.max(0.0, gridBox.minY);
+        double cx = (gridBox.minX + gridBox.maxX) / 2.0;
+        double cz = (gridBox.minZ + gridBox.maxZ) / 2.0;
+        double ix = Math.max(0.0, gridBox.getXsize() / 2.0 - EDGE_PROBE_INSET);
+        double iz = Math.max(0.0, gridBox.getZsize() / 2.0 - EDGE_PROBE_INSET);
+        int count = 0;
+        if (floorAt(cx, cz, gridBox, depth, shapes)) count++;
+        if (floorAt(cx - ix, cz - iz, gridBox, depth, shapes)) count++;
+        if (floorAt(cx + ix, cz - iz, gridBox, depth, shapes)) count++;
+        if (floorAt(cx - ix, cz + iz, gridBox, depth, shapes)) count++;
+        if (floorAt(cx + ix, cz + iz, gridBox, depth, shapes)) count++;
+        return count;
+    }
+
+    private static boolean floorAt(double x, double z, AABB box, double depth, List<VoxelShape> shapes) {
+        AABB probe = new AABB(x - EDGE_PROBE_HALF, box.minY, z - EDGE_PROBE_HALF, x + EDGE_PROBE_HALF, box.maxY, z + EDGE_PROBE_HALF);
+        return Shapes.collide(Direction.Axis.Y, probe, shapes, -depth) > -depth + 1.0E-7;
     }
 
     private static boolean isRestingOn(AABB gridBox, List<VoxelShape> shapes) {
@@ -189,18 +258,89 @@ public final class OWPlatformPhysics {
             contact.platform = platform;
             contact.yaw = transform.yaw;
             contact.grid = transform.toGrid(entity.position());
+            contact.gridO = contact.grid;
             contact.since = entity.tickCount;
+            contact.nextWander = entity.tickCount + SETTLE_TICKS + entity.getRandom().nextInt(WANDER_PAUSE_MAX);
             map.put(entity, contact);
         }
         contact.lastGround = entity.tickCount;
     }
 
     private static boolean simulatesHere(Entity entity) {
-        if (entity.level().isClientSide()) return entity instanceof Player player && player.isLocalPlayer();
-        return !(entity instanceof Player);
+        if (entity.level().isClientSide()) return entity instanceof Player player ? player.isLocalPlayer() : entity.isControlledByLocalInstance();
+        return !(entity instanceof Player) && !(entity.getControllingPassenger() instanceof Player);
+    }
+
+    @Nullable
+    public static Entity localMover(Player player) {
+        if (!player.isPassenger()) return player;
+        Entity root = player.getRootVehicle();
+        return root.isControlledByLocalInstance() ? root : null;
+    }
+
+    @Nullable
+    public static StandInfo localMoverStand(Player player) {
+        Entity mover = localMover(player);
+        if (mover == null) return null;
+        Contact contact = CLIENT_CONTACTS.get(mover);
+        if (contact == null || contact.grid == null || !contact.platform.isActive()
+                || mover.tickCount - contact.lastGround > AIR_GRACE_TICKS) return null;
+        return new StandInfo(contact.platform, contact.grid);
+    }
+
+    public static boolean standsOnDryDeck(Entity entity) {
+        if (entity.isPassenger() || OWPlatformRegistry.isEmpty(entity.level())) return false;
+        OWPlatform platform = deckUnder(entity);
+        if (platform == null || !platform.isActive() || !platform.isCollidable()) return false;
+        Vec3 grid = platform.current().toGrid(entity.position());
+        if (grid.y < -DRY_DECK_DEPTH) return false;
+        double half = entity.getBbWidth() / 2.0;
+        boolean over = false;
+        for (AABB floor : platform.floorBoxes()) {
+            if (grid.x + half > floor.minX && grid.x - half < floor.maxX && grid.z + half > floor.minZ && grid.z - half < floor.maxZ) {
+                over = true;
+                break;
+            }
+        }
+        if (!over) return false;
+        Vec3 eye = entity.getEyePosition();
+        net.minecraft.core.BlockPos pos = net.minecraft.core.BlockPos.containing(eye);
+        net.minecraft.world.level.material.FluidState fluid = entity.level().getFluidState(pos);
+        return fluid.isEmpty() || eye.y >= pos.getY() + fluid.getHeight(entity.level(), pos);
+    }
+
+    @Nullable
+    private static OWPlatform deckUnder(Entity entity) {
+        Contact contact = contacts(entity).get(entity);
+        if (contact != null && entity.tickCount - contact.lastGround <= AIR_GRACE_TICKS) return contact.platform;
+        int carrierId = entity instanceof net.minecraft.server.level.ServerPlayer player ? OWPlatformOccupants.reportedCarrierId(player)
+                : entity.level().isClientSide() ? OWPlatformOccupants.trackedCarrierId(entity) : -1;
+        if (carrierId < 0) return null;
+        Entity carrier = entity.level().getEntity(carrierId);
+        return carrier instanceof IOWPlatformCarrier platformCarrier ? platformCarrier.getPlatform() : null;
+    }
+
+    public static boolean relaxesVehicleChecks(Entity vehicle) {
+        return hasRecentContact(vehicle) || isNearPlatform(vehicle);
+    }
+
+    public static boolean vehicleRidesOutCarrierJump(Entity vehicle) {
+        Contact contact = SERVER_CONTACTS.get(vehicle);
+        return contact != null && contact.platform.isActive() && vehicle.tickCount - contact.lastGround <= AIR_GRACE_TICKS
+                && contact.platform.jumpedWithin(40);
     }
 
     public record StandInfo(OWPlatform platform, Vec3 grid) {}
+
+    public record AnchorInfo(OWPlatform platform, Vec3 gridO, Vec3 grid) {}
+
+    @Nullable
+    public static AnchorInfo localAnchor(Entity player) {
+        Contact contact = CLIENT_CONTACTS.get(player);
+        if (contact == null || contact.grid == null || contact.gridO == null || !contact.platform.isActive() || !contact.platform.isCollidable()
+                || player.isPassenger() || player.tickCount - contact.lastGround > AIR_GRACE_TICKS) return null;
+        return new AnchorInfo(contact.platform, contact.gridO, contact.grid);
+    }
 
     @Nullable
     public static StandInfo localStand(Player player) {
@@ -226,6 +366,7 @@ public final class OWPlatformPhysics {
         if (map.isEmpty()) return;
         Contact contact = map.get(entity);
         if (contact == null) return;
+        contact.gridO = contact.grid;
         OWPlatform platform = contact.platform;
         if (!platform.isActive() || !platform.isCollidable() || platform.carrier().level() != entity.level() || entity.isPassenger()
                 || entity.tickCount - contact.lastGround > AIR_GRACE_TICKS || isExcluded(entity, platform)) {
@@ -234,7 +375,7 @@ public final class OWPlatformPhysics {
         }
         long now = OWPlatformClock.now(entity.level());
         contact.tickedAt = now;
-        if (entity.tickCount - contact.since >= SETTLE_TICKS) holdStill(entity);
+        if (entity.tickCount - contact.since >= SETTLE_TICKS) steerOnDeck(entity, contact, platform);
         if (!simulatesHere(entity) || contact.grid == null || contact.carriedAt == now) return;
         if (platform.lastTickTime() != now) return;
         if (!apply(entity, contact, platform.current())) map.remove(entity);
@@ -263,9 +404,11 @@ public final class OWPlatformPhysics {
     private static boolean apply(Entity entity, Contact contact, OWPlatformTransform transform) {
         Vec3 target = transform.toWorld(contact.grid);
         Vec3 delta = target.subtract(entity.position());
-        if (delta.lengthSqr() > MAX_CARRY_STEP_SQR) return false;
+        boolean jump = delta.lengthSqr() > MAX_CARRY_STEP_SQR;
+        if (jump && contact.platform.previous().toWorld(contact.grid).distanceToSqr(entity.position()) > MAX_CARRY_STEP_SQR) return false;
         float yawDelta = Mth.wrapDegrees(transform.yaw - contact.yaw);
         contact.yaw = transform.yaw;
+        if (jump) entity.fallDistance = 0f;
         if (delta.lengthSqr() > 1.0E-10) entity.setPos(target);
         boolean rotatedPerFrame = entity instanceof Player player && player.isLocalPlayer();
         if (yawDelta != 0f && !rotatedPerFrame) {
@@ -320,24 +463,115 @@ public final class OWPlatformPhysics {
                 && grid.z > -margin && grid.z < platform.profile().length() + margin;
     }
 
-    public static boolean isClimbingPlatform(Entity entity) {
-        Map<Entity, Long> map = entity.level().isClientSide() ? CLIENT_SIDE_TOUCH : SERVER_SIDE_TOUCH;
-        if (map.isEmpty()) return false;
-        Long touched = map.get(entity);
-        return touched != null && OWPlatformClock.now(entity.level()) - touched <= 2L;
+    public static boolean relaxesServerMovementChecks(net.minecraft.server.level.ServerPlayer player) {
+        return hasRecentContact(player) || OWPlatformOccupants.isReportedStanding(player) || isNearPlatform(player);
+    }
+
+    public static boolean isStandingOnPlatformServer(net.minecraft.server.level.ServerPlayer player) {
+        return hasRecentContact(player) || OWPlatformOccupants.isReportedStanding(player);
+    }
+
+    public static boolean ignoresPush(Entity pushed, Entity pusher) {
+        if (OWPlatformRegistry.isEmpty(pushed.level())) return false;
+        OWPlatform pushedOn = standingPlatform(pushed);
+        OWPlatform pusherOn = standingPlatform(pusher);
+        if (pushedOn != null && (pushedOn == pusherOn || ridingPlatform(pusher) == pushedOn)) return true;
+        return pusherOn != null && ridingPlatform(pushed) == pusherOn;
+    }
+
+    @Nullable
+    private static OWPlatform standingPlatform(Entity entity) {
+        Contact contact = contacts(entity).get(entity);
+        if (contact != null && contact.platform.isActive() && entity.tickCount - contact.lastGround <= AIR_GRACE_TICKS) return contact.platform;
+        if (!entity.level().isClientSide()) return null;
+        int carrierId = OWPlatformOccupants.trackedCarrierId(entity);
+        if (carrierId < 0) return null;
+        Entity carrier = entity.level().getEntity(carrierId);
+        return carrier instanceof IOWPlatformCarrier platformCarrier ? platformCarrier.getPlatform() : null;
+    }
+
+    @Nullable
+    private static OWPlatform ridingPlatform(Entity entity) {
+        if (!entity.isPassenger()) return null;
+        Entity root = entity.getRootVehicle();
+        if (root instanceof IOWPlatformCarrier platformCarrier) return platformCarrier.getPlatform();
+        Entity vehicle = entity.getVehicle();
+        return vehicle instanceof IOWPlatformCarrier platformCarrier ? platformCarrier.getPlatform() : null;
     }
 
     public static boolean carriesPlatform(Entity entity) {
         return entity instanceof IOWPlatformCarrier carrier && carrier.getPlatform() != null;
     }
 
-    private static void holdStill(Entity entity) {
-        if (entity.level().isClientSide() || !(entity instanceof net.minecraft.world.entity.Mob mob)) return;
+    private static void steerOnDeck(Entity entity, Contact contact, OWPlatform platform) {
+        if (entity.level().isClientSide() || !(entity instanceof net.minecraft.world.entity.Mob mob) || mob.isVehicle()) return;
         mob.getNavigation().stop();
-        mob.setZza(0f);
-        mob.setXxa(0f);
         mob.setJumping(false);
         ((net.tiew.operationWild.mixin.MobControlInvoker) mob).ow$updateControlFlags();
+        if (contact.grid == null) return;
+        boolean resting = mob instanceof net.minecraft.world.entity.TamableAnimal tamable && tamable.isOrderedToSit();
+        if (resting || mob.isLeashed() || mob.isNoAi()) {
+            contact.wanderTarget = null;
+            return;
+        }
+        if (contact.wanderTarget != null) {
+            double dx = contact.wanderTarget.x - contact.grid.x;
+            double dz = contact.wanderTarget.z - contact.grid.z;
+            if (dx * dx + dz * dz < WANDER_ARRIVED_SQR || mob.tickCount > contact.wanderUntil) {
+                contact.wanderTarget = null;
+                contact.nextWander = mob.tickCount + WANDER_PAUSE_MIN + mob.getRandom().nextInt(WANDER_PAUSE_MAX);
+                return;
+            }
+            Vec3 world = platform.current().toWorld(contact.wanderTarget);
+            mob.getMoveControl().setWantedPosition(world.x, world.y, world.z, WANDER_SPEED);
+            return;
+        }
+        if (mob.tickCount < contact.nextWander) return;
+        contact.wanderTarget = pickWanderTarget(mob, platform, contact.grid);
+        if (contact.wanderTarget != null) contact.wanderUntil = mob.tickCount + WANDER_TIMEOUT_TICKS;
+        else contact.nextWander = mob.tickCount + WANDER_PAUSE_MIN;
+    }
+
+    @Nullable
+    private static Vec3 pickWanderTarget(net.minecraft.world.entity.Mob mob, OWPlatform platform, Vec3 grid) {
+        List<VoxelShape> shapes = platform.collisionShapes();
+        AABB bounds = platform.gridBounds();
+        double half = mob.getBbWidth() / 2.0;
+        double height = mob.getBbHeight();
+        if (bounds.getXsize() <= half * 2.0 || bounds.getZsize() <= half * 2.0) return null;
+        net.minecraft.util.RandomSource random = mob.getRandom();
+        AABB here = new AABB(grid.x - half, grid.y, grid.z - half, grid.x + half, grid.y + height, grid.z + half);
+        boolean onBack = overBack(here, platform);
+        double maxStep = onBack ? platform.backHeight() + 0.2 : 1.0;
+        for (int i = 0; i < WANDER_TRIES; i++) {
+            double x = bounds.minX + half + random.nextDouble() * (bounds.getXsize() - half * 2.0);
+            double z = bounds.minZ + half + random.nextDouble() * (bounds.getZsize() - half * 2.0);
+            AABB probe = new AABB(x - half, grid.y + 1.0, z - half, x + half, grid.y + 1.0 + height, z + half);
+            double drop = Shapes.collide(Direction.Axis.Y, probe, shapes, -3.0);
+            if (drop <= -3.0 + 1.0E-7) continue;
+            double floor = grid.y + 1.0 + drop;
+            if (Math.abs(floor - grid.y) > maxStep) continue;
+            AABB standing = new AABB(x - half, floor, z - half, x + half, floor + height, z + half);
+            if (collidesAny(standing.deflate(1.0E-3), shapes) || support(standing, shapes) < SUPPORT_PROBES
+                    || overBack(onBack ? standing : standing.minmax(here), platform)) continue;
+            return new Vec3(x, floor, z);
+        }
+        return null;
+    }
+
+    private static boolean overBack(AABB box, OWPlatform platform) {
+        for (AABB back : platform.backBoxes()) {
+            if (box.maxX > back.minX && box.minX < back.maxX && box.maxZ > back.minZ && box.minZ < back.maxZ) return true;
+        }
+        return false;
+    }
+
+    private static boolean collidesAny(AABB box, List<VoxelShape> shapes) {
+        VoxelShape probe = Shapes.create(box);
+        for (VoxelShape shape : shapes) {
+            if (Shapes.joinIsNotEmpty(shape, probe, net.minecraft.world.phys.shapes.BooleanOp.AND)) return true;
+        }
+        return false;
     }
 
     public static boolean isNearPlatform(Entity entity) {

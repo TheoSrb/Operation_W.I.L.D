@@ -322,6 +322,11 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(Items.SALMON)
                 .add(Items.TROPICAL_FISH);
 
+        tag(OWTags.Items.OARFISH_FOOD)
+                .add(Items.COD)
+                .add(Items.SALMON)
+                .add(Items.TROPICAL_FISH);
+
         tag(OWTags.Items.RED_PANDA_FOOD)
                 .add(Items.BAMBOO)
                 .add(Items.SWEET_BERRIES)
@@ -340,6 +345,27 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(Items.FERMENTED_SPIDER_EYE)
                 .add(Items.CHICKEN)
                 .add(Items.RABBIT);
+
+        tag(OWTags.Items.SLOTH_FOOD)
+                .addTag(ItemTags.LEAVES)
+                .add(Items.MOSS_BLOCK)
+                .add(Items.MOSS_CARPET)
+                .add(Items.AZALEA)
+                .add(Items.FLOWERING_AZALEA)
+                .add(Items.VINE)
+                .add(Items.GLOW_LICHEN);
+
+        tag(OWTags.Items.SLOTH_MOSS_AMMO)
+                .addTag(ItemTags.LEAVES)
+                .add(Items.MOSS_BLOCK)
+                .add(Items.MOSS_CARPET)
+                .add(Items.AZALEA)
+                .add(Items.FLOWERING_AZALEA)
+                .add(Items.VINE)
+                .add(Items.GLOW_LICHEN)
+                .add(Items.HANGING_ROOTS)
+                .add(Items.SHORT_GRASS)
+                .add(Items.FERN);
 
         tag(OWTags.Items.ELEPHANT_FOOD)
                 .add(Items.APPLE)

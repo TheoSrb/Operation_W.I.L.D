@@ -2253,6 +2253,58 @@ public class OWAttackLogic {
 
     private static long chameleonTonguePressMs = -1L;
 
+    private static boolean targetsInteractiveBlock(Minecraft mc) {
+        if (!(mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult blockHit)
+                || blockHit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK || mc.level == null) return false;
+        if (mc.player.getMainHandItem().getItem() instanceof net.minecraft.world.item.BlockItem
+                || mc.player.getOffhandItem().getItem() instanceof net.minecraft.world.item.BlockItem) return true;
+        net.minecraft.core.BlockPos pos = blockHit.getBlockPos();
+        net.minecraft.world.level.block.state.BlockState state = mc.level.getBlockState(pos);
+        net.minecraft.world.level.block.Block block = state.getBlock();
+        return state.getMenuProvider(mc.level, pos) != null
+                || mc.level.getBlockEntity(pos) != null
+                || block instanceof net.minecraft.world.level.block.DoorBlock
+                || block instanceof net.minecraft.world.level.block.TrapDoorBlock
+                || block instanceof net.minecraft.world.level.block.FenceGateBlock
+                || block instanceof net.minecraft.world.level.block.ButtonBlock
+                || block instanceof net.minecraft.world.level.block.LeverBlock
+                || block instanceof net.minecraft.world.level.block.BedBlock
+                || block instanceof net.minecraft.world.level.block.BellBlock
+                || block instanceof net.minecraft.world.level.block.NoteBlock
+                || block instanceof net.minecraft.world.level.block.RepeaterBlock
+                || block instanceof net.minecraft.world.level.block.ComparatorBlock
+                || block instanceof net.minecraft.world.level.block.CraftingTableBlock;
+    }
+
+    private static void handleSlothMossBall(net.tiew.operationWild.entity.animals.terrestrial.SlothEntity sloth) {
+        OWAttack moss = OWAttacksHandler.SlothAttacks.MOSS_BALL;
+
+        long endMs = getCooldownEnd(sloth.getId(), moss.getId());
+        boolean busy = sloth.getMossThrowTimer() > 0 || sloth.getMossCooldown() > 0 || sloth.getMossRefuseTimer() > 0 || sloth.isRewinding()
+                || (endMs != -1L && System.currentTimeMillis() < endMs);
+        if (busy || sloth.getMossReloadTimer() > 0) {
+            recordAttackClick(moss.getId(), true);
+            return;
+        }
+
+        if (!sloth.isMossLoaded()) {
+            PacketDistributor.sendToServer(new OWAttackPacket(moss.getId(), OWAttackPacket.ACTION_EXECUTE, 0f));
+            recordAttackClick(moss.getId(), true);
+            return;
+        }
+
+        if (sloth.getVitalEnergy() > sloth.getVitalEnergyCapacity() - moss.getEnergyRequired()) {
+            sloth.canShowVitalEnergyLack = true;
+            recordAttackClick(moss.getId(), true);
+            return;
+        }
+
+        PacketDistributor.sendToServer(new OWAttackPacket(moss.getId(), OWAttackPacket.ACTION_EXECUTE, 0f));
+        recordAttackClick(moss.getId(), false);
+        setCooldownEnd(sloth.getId(), moss.getId(),
+                System.currentTimeMillis() + (long) (OWAttacksConstants.Sloth.MOSS_THROW_TICKS + moss.getCooldownTicks()) * 50L);
+    }
+
     private static boolean handleChameleonTongue(net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity chameleon) {
         OWAttack tongue = OWAttacksHandler.ChameleonAttacks.TONGUE_VINE;
 
@@ -2482,6 +2534,23 @@ public class OWAttackLogic {
             if (mc.hitResult != null && mc.hitResult.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) return;
 
             chameleonTonguePressMs = !isRefusalLocked(OWAttacksHandler.TONGUE_VINE_ID) && handleChameleonTongue(chameleon) ? System.currentTimeMillis() : -1L;
+            event.setCanceled(true);
+            return;
+        }
+
+        if (owEntity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity sloth && sloth.isCarried()) {
+            if (event.getButton() != GLFW.GLFW_MOUSE_BUTTON_RIGHT || event.getAction() != GLFW.GLFW_PRESS) return;
+            if (net.tiew.operationWild.event.OWItemUseRestrictions.holdsRightClickItem(mc.player)) return;
+            if (mc.hitResult != null && mc.hitResult.getType() == net.minecraft.world.phys.HitResult.Type.ENTITY) return;
+            if (mc.player.isShiftKeyDown()) {
+                if (!mc.player.getMainHandItem().isEmpty()) return;
+                PacketDistributor.sendToServer(new net.tiew.operationWild.networking.packets.to_server.RedPandaDismountPacket());
+                event.setCanceled(true);
+                return;
+            }
+            if (targetsInteractiveBlock(mc)) return;
+
+            if (!isRefusalLocked(OWAttacksHandler.SLOTH_MOSS_BALL_ID)) handleSlothMossBall(sloth);
             event.setCanceled(true);
             return;
         }

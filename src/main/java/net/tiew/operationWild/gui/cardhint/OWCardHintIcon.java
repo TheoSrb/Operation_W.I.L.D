@@ -19,6 +19,18 @@ public final class OWCardHintIcon {
             "..###.."
     }, '#', 0xFF0C1C33, 'o', 0xFF3F8CF0, 'h', 0xFFD6ECFF, 'b', 0xFF2357A8);
 
+    public static final OWCardHintIcon MOSS_TUFT = OWCardHintIcon.of(new String[]{
+            "....###.",
+            "...#ggl#",
+            "..#gglg#",
+            ".#gglgg#",
+            ".#glggd#",
+            "#lggdd#.",
+            "#gddd#..",
+            ".###....",
+            "#......."
+    }, '#', 0xFF14200C, 'g', 0xFF5E8C2E, 'l', 0xFFB4E06A, 'd', 0xFF3A5A1C);
+
     private final String[] rows;
     private final Map<Character, Integer> palette;
     private final int width;

@@ -658,6 +658,47 @@ public class OWAttacksInformation {
 
         ));
 
+        PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.class, new EntityProfile(
+
+                null,
+
+                new AttackSlot(100, 80, "RMB",
+                        title("ow.attacks.oarfish.secondary.title"),
+                        e -> desc("ow.attacks.oarfish.secondary.desc")
+                ),
+
+                new AttackSlot(120, 80, "X",
+                        title("ow.attacks.oarfish.ultimate.title"),
+                        e -> desc("ow.attacks.oarfish.ultimate.desc",
+                                val(net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.ULTIMATE_KILLS_REQUIRED))
+                ),
+
+                null
+
+        ));
+
+        PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.class, new EntityProfile(
+
+                null,
+
+                new AttackSlot(80, 100, "RMB",
+                        title("ow.attacks.sloth.moss_ball.title"),
+                        e -> desc("ow.attacks.sloth.moss_ball.desc",
+                                val(OWAttacksConstants.Sloth.MOSS_ENTANGLE_TICKS / 20),
+                                val(OWAttacksConstants.Sloth.MOSS_RELOAD_TICKS / 20f))
+                ),
+
+                new AttackSlot(100, 100, "X",
+                        title("ow.attacks.sloth.rewind.title"),
+                        e -> desc("ow.attacks.sloth.rewind.desc",
+                                val(OWAttacksConstants.Sloth.REWIND_HISTORY_TICKS / 20),
+                                val(OWAttacksConstants.Sloth.REWIND_HITS_REQUIRED))
+                ),
+
+                null
+
+        ));
+
         PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.class, new EntityProfile(
 
                 new AttackSlot(196, 200, "LMB",

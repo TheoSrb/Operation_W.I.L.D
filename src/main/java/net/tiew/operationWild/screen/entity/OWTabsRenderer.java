@@ -199,6 +199,8 @@ public class OWTabsRenderer {
             case "RhinocerosEntity" -> Minecraft.getInstance().setScreen(new RhinocerosSkinsScreen());
             case "WalrusEntity" -> Minecraft.getInstance().setScreen(new WalrusSkinsScreen());
             case "MantaEntity" -> Minecraft.getInstance().setScreen(new MantaSkinsScreen());
+            case "OarfishEntity" -> Minecraft.getInstance().setScreen(new net.tiew.operationWild.screen.entity.skins.OarfishSkinsScreen());
+            case "SlothEntity" -> Minecraft.getInstance().setScreen(new net.tiew.operationWild.screen.entity.skins.SlothSkinsScreen());
             case "HammerheadSharkEntity" -> Minecraft.getInstance().setScreen(new HammerheadSharkSkinsScreen());
             case "VultureEntity" -> Minecraft.getInstance().setScreen(new VultureSkinsScreen());
             case "KomodoDragonEntity" -> Minecraft.getInstance().setScreen(new KomodoDragonSkinsScreen());

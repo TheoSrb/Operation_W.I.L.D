@@ -21,10 +21,13 @@
     "MimicryPlayerPoseMixin",
     "GameRendererPlatformPickMixin",
     "LevelRendererPlatformLightMixin",
+    "LevelRendererPlatformAnchorMixin",
+    "CameraPlatformAnchorMixin",
     "RemotePilotCameraMixin",
     "RemotePilotGameRendererMixin",
     "RemotePilotMouseMixin",
-    "RemotePilotLevelRendererMixin"
+    "RemotePilotLevelRendererMixin",
+    "SlothMossFreezeRendererMixin"
   ],
   "mixins": [
     "VehicleMovedWronglyMixin",
@@ -33,6 +36,7 @@
     "MimicrySprintParticleMixin",
     "LevelPlatformScopeMixin",
     "EntityPlatformCollideMixin",
+    "EntityPlatformDryDeckMixin",
     "PlatformPlayerMovementMixin",
     "ServerLevelPlatformMixin",
     "PlayerPlatformReachMixin",
@@ -42,10 +46,15 @@
     "MobPlatformMixin",
     "MobControlInvoker",
     "MobTargetAccessor",
-    "LivingEntityPlatformClimbMixin",
+    "EntityPlatformPushMixin",
     "RemotePilotChunkMapMixin",
     "RemotePilotTrackedEntityMixin",
     "RemotePilotPlayerListMixin",
-    "RemotePilotServerLevelMixin"
+    "RemotePilotServerLevelMixin",
+    "SlothRewindAnimationMixin",
+    "WalkAnimationStateAccessor",
+    "SlothRewindWalkStateMixin",
+    "SlothRewindWalkMixin",
+    "SlothMossFreezeMobMixin"
   ]
 }

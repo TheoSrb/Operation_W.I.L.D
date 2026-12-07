@@ -14,6 +14,8 @@ import net.tiew.operationWild.entity.variants.KodiakVariant;
 import net.tiew.operationWild.entity.variants.KomodoDragonVariant;
 import net.tiew.operationWild.entity.variants.RhinocerosVariant;
 import net.tiew.operationWild.entity.variants.MantaVariant;
+import net.tiew.operationWild.entity.variants.OarfishVariant;
+import net.tiew.operationWild.entity.variants.SlothVariant;
 import net.tiew.operationWild.entity.variants.HammerheadSharkVariant;
 import net.tiew.operationWild.entity.variants.WalrusVariant;
 import net.tiew.operationWild.entity.variants.VultureVariant;
@@ -215,6 +217,70 @@ public final class SkinRegistry {
 
         public static MantaSkin get(MantaVariant variant) {
             return REGISTRY.getOrDefault(variant, REGISTRY.get(MantaVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class OarfishSkins {
+
+        private static final Map<OarfishVariant, OarfishSkin> REGISTRY = new EnumMap<>(OarfishVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/oarfish/" + path);
+        }
+
+        static {
+            register(OarfishVariant.DEFAULT, OarfishSkin.base(tex("oarfish_default.png")));
+            register(OarfishVariant.PEARL, OarfishSkin.base(tex("oarfish_pearl.png")));
+        }
+
+        public static void register(OarfishVariant variant, OarfishSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static OarfishSkin get(OarfishVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(OarfishVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class SlothSkins {
+
+        private static final Map<SlothVariant, SlothSkin> REGISTRY = new EnumMap<>(SlothVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/sloth/" + path);
+        }
+
+        static {
+            register(SlothVariant.DEFAULT, SlothSkin.base(tex("sloth_default.png")));
+            register(SlothVariant.GREY, SlothSkin.base(tex("sloth_grey.png")));
+        }
+
+        public static void register(SlothVariant variant, SlothSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static SlothSkin get(SlothVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(SlothVariant.DEFAULT));
         }
 
         public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {

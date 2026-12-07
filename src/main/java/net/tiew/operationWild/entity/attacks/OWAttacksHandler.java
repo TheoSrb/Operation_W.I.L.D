@@ -105,6 +105,10 @@ public class OWAttacksHandler {
     public static final int MANTA_VORTEX_ID = OWAttackIds.MANTA_VORTEX;
     public static final int HAMMERHEAD_CONTRACT_ID = OWAttackIds.HAMMERHEAD_CONTRACT;
     public static final int HAMMERHEAD_FRENZY_ID = OWAttackIds.HAMMERHEAD_FRENZY;
+    public static final int OARFISH_SECONDARY_ID = OWAttackIds.OARFISH_SECONDARY;
+    public static final int OARFISH_ULTIMATE_ID = OWAttackIds.OARFISH_ULTIMATE;
+    public static final int SLOTH_MOSS_BALL_ID = OWAttackIds.SLOTH_MOSS_BALL;
+    public static final int SLOTH_REWIND_ID = OWAttackIds.SLOTH_REWIND;
     public static final int VULTURE_SOAR_ID = OWAttackIds.VULTURE_SOAR;
     public static final int VULTURE_GUST_ID = OWAttackIds.VULTURE_GUST;
     public static final int VULTURE_ULTIMATE_ID = OWAttackIds.VULTURE_ULTIMATE;
@@ -271,6 +275,15 @@ public class OWAttacksHandler {
         register(net.tiew.operationWild.entity.animals.flying.VultureEntity.class, VultureAttacks.GUST);
         register(net.tiew.operationWild.entity.animals.flying.VultureEntity.class, VultureAttacks.ULTIMATE);
         register(net.tiew.operationWild.entity.animals.flying.VultureEntity.class, VultureAttacks.SOAR);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.class, 80, 80);
+        register(net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.class, OarfishAttacks.SECONDARY);
+        register(net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.class, OarfishAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.class, 60, 100);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.class, OWAttacksConstants.Sloth.COMBO_TIME_TO_HIT + 2);
+        register(net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.class, SlothAttacks.MOSS_BALL);
+        register(net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.class, SlothAttacks.REWIND);
     }
 
     public static List<OWAttack> getAttacks(Class<?> entityClass) {
@@ -843,6 +856,57 @@ public class OWAttacksHandler {
 
     private static boolean isPerchedVulture(OWEntity entity) {
         return entity instanceof net.tiew.operationWild.entity.animals.flying.VultureEntity vulture && vulture.isCarried();
+    }
+
+    public static class SlothAttacks {
+
+        public static final OWAttack MOSS_BALL = new OWAttack(
+                SLOTH_MOSS_BALL_ID,
+                OW_ATTACK_0,
+                OWAttacksConstants.Sloth.MOSS_ENERGY,
+                entity -> { },
+                OWAttacksConstants.Sloth.MOSS_COOLDOWN_TICKS
+        );
+
+        public static final OWAttack REWIND = new OWAttack(
+                SLOTH_REWIND_ID,
+                OW_ATTACK_1,
+                OWAttacksConstants.Sloth.REWIND_ENERGY,
+                entity -> { },
+                OWAttacksConstants.Sloth.REWIND_COOLDOWN_TICKS
+        ).withUnlockCondition(
+                entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity sloth
+                        && sloth.isCarried() && sloth.getMossHits() >= OWAttacksConstants.Sloth.REWIND_HITS_REQUIRED
+        ).withUnlockProgress(
+                entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity sloth
+                        ? Math.min(1f, (float) sloth.getMossHits() / OWAttacksConstants.Sloth.REWIND_HITS_REQUIRED)
+                        : 0f
+        ).withUnlockCounter(
+                entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity sloth ? sloth.getMossHits() : 0,
+                OWAttacksConstants.Sloth.REWIND_HITS_REQUIRED
+        ).withUltimateDuration(OWAttacksConstants.Sloth.REWIND_DURATION_MS);
+    }
+
+    public static class OarfishAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                OARFISH_SECONDARY_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                OARFISH_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.OarfishEntity oarfish
+                        && oarfish.getUltimateKillCount() >= net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.ULTIMATE_KILLS_REQUIRED)
+                .withUnlockProgress(entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.OarfishEntity oarfish
+                        ? Math.min(1f, (float) oarfish.getUltimateKillCount() / net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.ULTIMATE_KILLS_REQUIRED) : 0f);
     }
 
     public static class WhaleAttacks {

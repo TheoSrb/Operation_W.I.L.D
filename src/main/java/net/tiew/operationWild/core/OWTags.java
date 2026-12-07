@@ -75,6 +75,8 @@ public class OWTags {
         public static final TagKey<Item> RED_PANDA_FOOD = tag("red_panda_food");
         public static final TagKey<Item> CHAMELEON_FOOD = tag("chameleon_food");
         public static final TagKey<Item> TARANTULA_FOOD = tag("tarantula_food");
+        public static final TagKey<Item> SLOTH_FOOD = tag("sloth_food");
+        public static final TagKey<Item> SLOTH_MOSS_AMMO = tag("sloth_moss_ammo");
 
         public static final TagKey<Item> GORILLA_FOOD = tag("gorilla_food");
 
@@ -99,6 +101,7 @@ public class OWTags {
 
         public static final TagKey<Item> MANTA_FOOD = tag("manta_food");
         public static final TagKey<Item> HAMMERHEAD_SHARK_FOOD = tag("hammerhead_shark_food");
+        public static final TagKey<Item> OARFISH_FOOD = tag("oarfish_food");
 
         public static final TagKey<Item> VULTURE_FOOD = tag("vulture_food");
 

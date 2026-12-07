@@ -46,6 +46,7 @@ public class OWEntityRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<ColossalSquidEntity>> COLOSSAL_SQUID = ENTITY_TYPES.register("colossal_squid", () -> EntityType.Builder.<ColossalSquidEntity>of((type, world) -> new ColossalSquidEntity(type, world, 1.1f, ColossalSquidEntity.MAX_SOMNOLENCE, ColossalSquidEntity.SOMNOLENCE_LOSS_INTERVAL), MobCategory.WATER_CREATURE).sized(2.6f, 1.4f).build("colossal_squid"));
     public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.animals.aquatic.WhaleEntity>> WHALE = ENTITY_TYPES.register("whale", () -> EntityType.Builder.<net.tiew.operationWild.entity.animals.aquatic.WhaleEntity>of((type, world) -> new net.tiew.operationWild.entity.animals.aquatic.WhaleEntity(type, world, 1.3f, net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.MAX_SOMNOLENCE, net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.SOMNOLENCE_LOSS_INTERVAL), MobCategory.WATER_CREATURE).sized(2.6f, 2.4f).clientTrackingRange(16).build("whale"));
     public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.animals.aquatic.MantaEntity>> MANTA = ENTITY_TYPES.register("manta", () -> EntityType.Builder.<net.tiew.operationWild.entity.animals.aquatic.MantaEntity>of((type, world) -> new net.tiew.operationWild.entity.animals.aquatic.MantaEntity(type, world, 1.0f, net.tiew.operationWild.entity.animals.aquatic.MantaEntity.MAX_SOMNOLENCE, net.tiew.operationWild.entity.animals.aquatic.MantaEntity.SOMNOLENCE_LOSS_INTERVAL), MobCategory.WATER_CREATURE).sized(2.0f, 0.8f).clientTrackingRange(12).updateInterval(1).build("manta"));
+    public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.animals.aquatic.OarfishEntity>> OARFISH = ENTITY_TYPES.register("oarfish", () -> EntityType.Builder.<net.tiew.operationWild.entity.animals.aquatic.OarfishEntity>of((type, world) -> new net.tiew.operationWild.entity.animals.aquatic.OarfishEntity(type, world, 1.0f, net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.MAX_SOMNOLENCE, net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.SOMNOLENCE_LOSS_INTERVAL), MobCategory.WATER_CREATURE).sized(1.2f, 1.3f).clientTrackingRange(12).updateInterval(1).build("oarfish"));
     public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity>> HAMMERHEAD_SHARK = ENTITY_TYPES.register("hammerhead_shark", () -> EntityType.Builder.<net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity>of((type, world) -> new net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity(type, world, 1.0f, net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.MAX_SOMNOLENCE, net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.SOMNOLENCE_LOSS_INTERVAL), MobCategory.WATER_CREATURE).sized(1.9f, 1.3f).clientTrackingRange(12).updateInterval(1).build("hammerhead_shark"));
     public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.misc.MantaVortexEntity>> MANTA_VORTEX = ENTITY_TYPES.register("manta_vortex", () -> EntityType.Builder.<net.tiew.operationWild.entity.misc.MantaVortexEntity>of(net.tiew.operationWild.entity.misc.MantaVortexEntity::new, MobCategory.MISC).sized(2.0f, 2.0f).fireImmune().clientTrackingRange(12).updateInterval(1).build("manta_vortex"));
 
@@ -124,6 +125,28 @@ public class OWEntityRegistry {
                     .updateInterval(1)
                     .sized(0.4f, 0.4f)
                     .build("komodo_acid_ball"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.animals.terrestrial.SlothEntity>> SLOTH = ENTITY_TYPES.register("sloth", () -> EntityType.Builder.<net.tiew.operationWild.entity.animals.terrestrial.SlothEntity>of((type, world) -> new net.tiew.operationWild.entity.animals.terrestrial.SlothEntity(type, world, 1.0f, net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.MAX_SOMNOLENCE, net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.SOMNOLENCE_LOSS_INTERVAL), MobCategory.CREATURE).sized(0.9f, 0.9f).build("sloth"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.misc.SlothMossBallEntity>> SLOTH_MOSS_BALL =
+            ENTITY_TYPES.register("sloth_moss_ball", () -> EntityType.Builder
+                    .<net.tiew.operationWild.entity.misc.SlothMossBallEntity>of(net.tiew.operationWild.entity.misc.SlothMossBallEntity::new, MobCategory.MISC)
+                    .noSave()
+                    .noSummon()
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .sized(0.4f, 0.4f)
+                    .build("sloth_moss_ball"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.misc.SlothRewindDialEntity>> SLOTH_REWIND_DIAL =
+            ENTITY_TYPES.register("sloth_rewind_dial", () -> EntityType.Builder
+                    .<net.tiew.operationWild.entity.misc.SlothRewindDialEntity>of(net.tiew.operationWild.entity.misc.SlothRewindDialEntity::new, MobCategory.MISC)
+                    .noSave()
+                    .noSummon()
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .sized(0.5f, 0.5f)
+                    .build("sloth_rewind_dial"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.misc.KomodoAcidPoolEntity>> KOMODO_ACID_POOL =
             ENTITY_TYPES.register("komodo_acid_pool", () -> EntityType.Builder

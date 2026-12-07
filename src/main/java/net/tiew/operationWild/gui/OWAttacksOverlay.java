@@ -347,6 +347,23 @@ public class OWAttacksOverlay {
                 }
             }
 
+            if (attack.getId() == OWAttacksHandler.SLOTH_MOSS_BALL_ID
+                    && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity mossSloth) {
+                if (mossSloth.getMossCooldown() > 0 && mossSloth.getMossThrowTimer() <= 0) {
+                    fillProgress = 1.0f - (float) mossSloth.getMossCooldown() / OWAttacksConstants.Sloth.MOSS_COOLDOWN_TICKS;
+                    isGlowing = false;
+                } else if (mossSloth.getMossReloadTimer() > 0) {
+                    fillProgress = 1.0f - (float) mossSloth.getMossReloadTimer() / OWAttacksConstants.Sloth.MOSS_RELOAD_TICKS;
+                    isGlowing = false;
+                } else if (mossSloth.getMossThrowTimer() > 0) {
+                    fillProgress = 1.0f;
+                    isGlowing = true;
+                } else if (!mossSloth.isMossLoaded()) {
+                    fillProgress = 0f;
+                    isGlowing = false;
+                }
+            }
+
             if (isHintBlocked || isMantaStranded || isSharkStranded || isGrabbing || isWhirlwindBlockedInWater || isHealOrbBlocked || isClanCallEmpty || isDistressBlocked || glideBlocked || isTongueBlocked || isGustGrounded || isTalonsGrounded || isTuskWallDrowned) {
                 fillProgress     = 0f;
                 isGlowing        = false;
@@ -410,23 +427,42 @@ public class OWAttacksOverlay {
             }
 
             if (isClanCall) {
-                drawClanCallBadge(g, cardX, baseY, callableLionesses);
+                net.tiew.operationWild.entity.animals.terrestrial.LionEntity clanLion = (net.tiew.operationWild.entity.animals.terrestrial.LionEntity) entity;
+                OWStockBarOverlay.draw(g, entity, attack.getId(), cardX, baseY, callableLionesses,
+                        OWAttacksConstants.Lion.CLAN_CALL_MAX_LIONESSES, OWStockBarOverlay.CLAN,
+                        () -> farthestOrSelf(clanLion, clanLion.callableClanmates()));
             }
 
             if (isDistressCall) {
-                drawClanCallBadge(g, cardX, baseY, lioness.getDistressResponderCount());
+                OWStockBarOverlay.draw(g, entity, attack.getId(), cardX, baseY, lioness.getDistressResponderCount(),
+                        DISTRESS_BAR_MAX, OWStockBarOverlay.DISTRESS,
+                        () -> farthestOrSelf(lioness, lioness.distressResponders()));
             }
 
             if (featherPeacock != null) {
-                drawClanCallBadge(g, cardX, baseY, featherPeacock.getFeatherStock());
+                OWStockBarOverlay.draw(g, entity, attack.getId(), cardX, baseY, featherPeacock.getFeatherStock(),
+                        featherPeacock.getFeatherMaxStock(), OWStockBarOverlay.FEATHERS,
+                        () -> bodyTop(featherPeacock, 0.85f));
             }
 
-            if (bracedWalrus != null && bracedWalrus.getBlubberCount() > 0) {
-                drawClanCallBadge(g, cardX, baseY, bracedWalrus.getBlubberCount());
+            if (attack.getId() == OWAttacksHandler.SLOTH_MOSS_BALL_ID
+                    && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity readySloth) {
+                boolean mossReady = readySloth.isMossLoaded() && readySloth.getMossReloadTimer() <= 0;
+                OWStockBarOverlay.draw(g, entity, attack.getId(), cardX, baseY, mossReady ? 1 : 0, 1,
+                        OWStockBarOverlay.MOSS, () -> bodyTop(readySloth, 0.6f));
             }
 
-            if (spinManta != null && spinManta.getSpinChain() > 0 && spinManta.canChainSpin()) {
-                drawClanCallBadge(g, cardX, baseY, OWAttacksConstants.Manta.SPIN_MAX_CHAIN - spinManta.getSpinChain());
+            if (attack.getId() == OWAttacksHandler.WALRUS_BLUBBER_ID
+                    && entity instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity blubberWalrus) {
+                OWStockBarOverlay.draw(g, entity, attack.getId(), cardX, baseY, blubberWalrus.getBlubberCount(),
+                        OWAttacksConstants.Walrus.BLUBBER_CAPACITY, OWStockBarOverlay.BLUBBER,
+                        () -> bodyTop(blubberWalrus, 0.6f));
+            }
+
+            if (spinManta != null && spinManta.getSpinChain() > 0) {
+                OWStockBarOverlay.draw(g, entity, attack.getId(), cardX, baseY,
+                        OWAttacksConstants.Manta.SPIN_MAX_CHAIN - spinManta.getSpinChain(),
+                        OWAttacksConstants.Manta.SPIN_MAX_CHAIN, OWStockBarOverlay.SPIN, null);
             }
 
             if (isFrenzy) {
@@ -434,7 +470,9 @@ public class OWAttacksOverlay {
             }
 
             if (acidKomodo != null) {
-                drawClanCallBadge(g, cardX, baseY, acidKomodo.getAcidStock());
+                OWStockBarOverlay.draw(g, entity, attack.getId(), cardX, baseY, acidKomodo.getAcidStock(),
+                        OWAttacksConstants.KomodoDragon.ACID_MAX_STOCK, OWStockBarOverlay.ACID,
+                        () -> acidKomodo.getEyePosition());
             }
         }
 
@@ -485,20 +523,30 @@ public class OWAttacksOverlay {
                 }
             });
 
+            boolean webReady = tarantula.isWebLoaded() && !tarantula.isEating();
+            OWStockBarOverlay.draw(g, tarantula, web.getId(), cardX, baseY, webReady ? 1 : 0, 1,
+                    OWStockBarOverlay.SILK, () -> bodyTop(tarantula, 0.5f));
         }
     }
 
-    private static void drawClanCallBadge(GuiGraphics g, int cardX, int baseY, int count) {
-        net.minecraft.client.gui.Font font = Minecraft.getInstance().font;
-        String text = String.valueOf(count);
-        int color = count > 0 ? 0xFFE8B04A : 0xFFFF5555;
-        float scale = 0.75f;
+    private static final int DISTRESS_BAR_MAX = 6;
 
-        g.pose().pushPose();
-        g.pose().translate(cardX + CARD_SIZE - font.width(text) * scale - 1, baseY + CARD_SIZE - font.lineHeight * scale + 1, 300);
-        g.pose().scale(scale, scale, 1f);
-        g.drawString(font, text, 0, 0, color, true);
-        g.pose().popPose();
+    private static net.minecraft.world.phys.Vec3 bodyTop(net.minecraft.world.entity.Entity entity, float heightRatio) {
+        return entity.position().add(0, entity.getBbHeight() * heightRatio, 0);
+    }
+
+    private static net.minecraft.world.phys.Vec3 farthestOrSelf(net.minecraft.world.entity.Entity self,
+                                                                List<? extends net.minecraft.world.entity.Entity> others) {
+        net.minecraft.world.entity.Entity farthest = null;
+        double best = -1;
+        for (net.minecraft.world.entity.Entity other : others) {
+            double distance = other.distanceToSqr(self);
+            if (distance > best) {
+                best = distance;
+                farthest = other;
+            }
+        }
+        return bodyTop(farthest == null ? self : farthest, 0.6f);
     }
 
     private static final int SWITCH_ICON_U = 0;

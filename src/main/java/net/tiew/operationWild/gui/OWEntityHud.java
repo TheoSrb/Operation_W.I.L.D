@@ -22,7 +22,8 @@ import net.tiew.operationWild.entity.taming.TamingCrocodile;
 
 public class OWEntityHud {
 
-    public static final ResourceLocation HUD = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/gui/hud/owentity_hud.png");
+    public static final ResourceLocation HEALTH_BARS = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/gui/hud/owentity_health_bars.png");
+    public static final ResourceLocation HEADS = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/gui/hud/owentity_heads.png");
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/gui/seabug_gui.png");
 
     public static void render(GuiGraphics guiGraphics, int screenWidth, int screenHeight) {
@@ -169,6 +170,8 @@ public class OWEntityHud {
             case "GiraffeEntity": return 18;
             case "WhaleEntity": return 29;
             case "MantaEntity": return 30;
+            case "OarfishEntity": return 31;
+            case "SlothEntity": return 33;
             case "HammerheadSharkEntity": return 28;
             case "KomodoDragonEntity": return 26;
             case "RhinocerosEntity": return 19;
@@ -182,7 +185,7 @@ public class OWEntityHud {
         int yPlacement = y - 113;
 
         if (entity instanceof OWEntity owEntity && owEntity.showsChargeBar()) {
-            guiGraphics.blit(HUD, xPlacement, yPlacement, 173, 0, 10, 103);
+            guiGraphics.blit(HEALTH_BARS, xPlacement, yPlacement, 173, 0, 10, 103);
 
             float filled = Math.min(100f, owEntity.getChargeDisplay()) / 100f;
 
@@ -190,9 +193,9 @@ public class OWEntityHud {
             int startY = yPlacement + (103 - barHeight);
             int textureY = 103 - barHeight;
 
-            guiGraphics.blit(HUD, xPlacement, startY, 183, textureY, 10, barHeight);
+            guiGraphics.blit(HEALTH_BARS, xPlacement, startY, 183, textureY, 10, barHeight);
 
-            guiGraphics.blit(HUD, xPlacement - (19 / 2) + 2, yPlacement - 22, 193, owEntity.isChargeBarFull() ? 0 : 17, 19, 17);
+            guiGraphics.blit(HEALTH_BARS, xPlacement - (19 / 2) + 2, yPlacement - 22, 193, owEntity.isChargeBarFull() ? 0 : 17, 19, 17);
         }
     }
 
@@ -247,6 +250,10 @@ public class OWEntityHud {
             return new EntityIconData(161, 104, 34, 11, -(34 / 2), -5);
         } else if (type == OWEntityRegistry.MANTA.get()) {
             return new EntityIconData(196, 104, 30, 18, -(30 / 2), -9);
+        } else if (type == OWEntityRegistry.OARFISH.get()) {
+            return new EntityIconData(0, 0, 23, 30, -(23 / 2), -21);
+        } else if (type == OWEntityRegistry.SLOTH.get()) {
+            return new EntityIconData(45, 0, 18, 16, -(18 / 2), -9);
         } else if (type == OWEntityRegistry.COLOSSAL_SQUID.get()) {
             return new EntityIconData(166, 215, 22, 41, -(22 / 2), -32);
         }

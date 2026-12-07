@@ -48,8 +48,19 @@ public class ModClientEventBusEvents {
             if (event.getSkin(skin) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer playerRenderer) {
                 playerRenderer.addLayer(new net.tiew.operationWild.entity.client.layer.ChameleonCamouflageLayer<>(playerRenderer));
                 playerRenderer.addLayer(new net.tiew.operationWild.entity.client.layer.TarantulaWristLayer(playerRenderer, event.getEntityModels()));
+                net.tiew.operationWild.entity.client.layer.SlothStatusLayer.attach(playerRenderer);
             }
         }
+        for (net.minecraft.world.entity.EntityType<?> type : event.getEntityTypes()) {
+            if (event.getRenderer(type) instanceof net.minecraft.client.renderer.entity.LivingEntityRenderer<?, ?> living) {
+                attachSlothStatus(living);
+            }
+        }
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static void attachSlothStatus(net.minecraft.client.renderer.entity.LivingEntityRenderer living) {
+        net.tiew.operationWild.entity.client.layer.SlothStatusLayer.attach(living);
     }
 
     @SubscribeEvent
@@ -79,6 +90,8 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.KomodoAcidBallModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.KomodoAcidBallModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.WhaleModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.WhaleModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MantaModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MantaModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.OarfishModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.OarfishModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.SlothModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.SlothModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.HammerheadSharkModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.HammerheadSharkModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MantaVortexModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MantaVortexModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.CondorModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.CondorModel::createBodyLayer);
@@ -127,6 +140,8 @@ public class ModClientEventBusEvents {
         SkinRegistry.RhinocerosSkins.registerAllLayerDefinitions(event);
         SkinRegistry.WalrusSkins.registerAllLayerDefinitions(event);
         SkinRegistry.MantaSkins.registerAllLayerDefinitions(event);
+        SkinRegistry.OarfishSkins.registerAllLayerDefinitions(event);
+        SkinRegistry.SlothSkins.registerAllLayerDefinitions(event);
         SkinRegistry.HammerheadSharkSkins.registerAllLayerDefinitions(event);
         SkinRegistry.VultureSkins.registerAllLayerDefinitions(event);
     }

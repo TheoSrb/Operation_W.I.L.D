@@ -93,6 +93,8 @@ public class RitualCommunionScreen extends Screen {
             case "orca" -> 0x3A4A5A;
             case "whale" -> 0x495160;
             case "manta" -> 0x3D4C60;
+            case "oarfish" -> 0x7F869F;
+            case "sloth" -> 0x756657;
             case "hammerhead_shark" -> 0x767265;
             default -> ACCENT;
         };

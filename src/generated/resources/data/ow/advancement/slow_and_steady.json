@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_sloth": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:sloth"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.slow_and_steady.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:sloth_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.slow_and_steady.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_sloth"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

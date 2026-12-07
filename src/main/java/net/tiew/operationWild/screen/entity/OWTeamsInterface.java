@@ -521,7 +521,7 @@ public class OWTeamsInterface extends Screen {
             OWEntityHud.EntityIconData icon = OWEntityHud.getEntityIconData(owE);
             if (icon != null) {
                 int drawY = rowY + (ROW_H - ICON_SIZE) / 2;
-                g.blit(OWEntityHud.HUD, x, drawY, ICON_SIZE, ICON_SIZE,
+                g.blit(OWEntityHud.HEADS, x, drawY, ICON_SIZE, ICON_SIZE,
                         (float) icon.textureX, (float) icon.textureY,
                         icon.width, icon.height, 256, 256);
             }
@@ -580,7 +580,7 @@ public class OWTeamsInterface extends Screen {
         if (icon != null) {
             int iconX = startX + typeW + 3;
             int iconY = lineY + (this.font.lineHeight - ICON_TT_SIZE) / 2;
-            g.blit(OWEntityHud.HUD, iconX, iconY, ICON_TT_SIZE, ICON_TT_SIZE,
+            g.blit(OWEntityHud.HEADS, iconX, iconY, ICON_TT_SIZE, ICON_TT_SIZE,
                     (float) icon.textureX, (float) icon.textureY,
                     icon.width, icon.height, 256, 256);
         }

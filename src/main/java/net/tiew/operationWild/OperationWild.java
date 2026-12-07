@@ -289,6 +289,10 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.KOMODO_ACID_POOL.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
             EntityRenderers.register(OWEntityRegistry.WHALE.get(), net.tiew.operationWild.entity.client.render.WhaleRenderer::new);
             EntityRenderers.register(OWEntityRegistry.MANTA.get(), net.tiew.operationWild.entity.client.render.MantaRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.OARFISH.get(), net.tiew.operationWild.entity.client.render.OarfishRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.SLOTH.get(), net.tiew.operationWild.entity.client.render.SlothRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.SLOTH_MOSS_BALL.get(), net.tiew.operationWild.entity.client.render.SlothMossBallRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.SLOTH_REWIND_DIAL.get(), net.tiew.operationWild.entity.client.render.SlothRewindDialRenderer::new);
             EntityRenderers.register(OWEntityRegistry.HAMMERHEAD_SHARK.get(), net.tiew.operationWild.entity.client.render.HammerheadSharkRenderer::new);
             EntityRenderers.register(OWEntityRegistry.MANTA_VORTEX.get(), net.tiew.operationWild.entity.client.render.MantaVortexRenderer::new);
             EntityRenderers.register(OWEntityRegistry.CONDOR.get(), net.tiew.operationWild.entity.client.render.CondorRenderer::new);

@@ -370,7 +370,8 @@ public class ClientEvents {
         Player player = Minecraft.getInstance().player;
 
         // Ouverture et verdict d'un duel : les commandes sont rendues à la fin de l'animation.
-        if (OWArenaClashOverlay.isPlaying() || OWArenaVictoryOverlay.isPlaying()) {
+        if (OWArenaClashOverlay.isPlaying() || OWArenaVictoryOverlay.isPlaying()
+                || (player != null && net.tiew.operationWild.entity.misc.SlothStatus.isActive(player, net.tiew.operationWild.entity.misc.SlothStatus.REWIND))) {
             var input = event.getInput();
             input.forwardImpulse = 0f;
             input.leftImpulse = 0f;

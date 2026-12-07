@@ -292,7 +292,7 @@ public class OWAddEntityScanScreen extends Screen {
             OWEntityHud.EntityIconData icon = OWEntityHud.getEntityIconData(owE);
             if (icon != null) {
                 int iconY = rowY + (ROW_H - ICON_SIZE) / 2;
-                g.blit(OWEntityHud.HUD, cx, iconY, ICON_SIZE, ICON_SIZE,
+                g.blit(OWEntityHud.HEADS, cx, iconY, ICON_SIZE, ICON_SIZE,
                         (float) icon.textureX, (float) icon.textureY,
                         icon.width, icon.height, 256, 256);
             }

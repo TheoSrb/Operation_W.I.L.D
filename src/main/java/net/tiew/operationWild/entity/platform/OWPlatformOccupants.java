@@ -31,9 +31,14 @@ public final class OWPlatformOccupants {
         int carrierId;
         Vec3 target;
         Vec3 current;
+        Vec3 previous;
         float walkSpeed;
         float yaw;
         float headYaw;
+        float currentYaw;
+        float currentHeadYaw;
+        float previousYaw;
+        float previousHeadYaw;
         long lastUpdate;
     }
 
@@ -41,6 +46,8 @@ public final class OWPlatformOccupants {
     private static final int CLIENT_TIMEOUT_TICKS = 10;
     private static final double SMOOTHING = 0.5;
     private static final double SNAP_DISTANCE_SQR = 4.0;
+    private static final int STANDING_RELAX_TICKS = 40;
+    private static final int CARRIER_JUMP_RELAX_TICKS = 40;
 
     private static final Map<UUID, Reported> REPORTED = new HashMap<>();
     private static final Set<Integer> NON_EMPTY = new HashSet<>();
@@ -60,6 +67,30 @@ public final class OWPlatformOccupants {
     public static void reportStand(ServerPlayer player, PlatformStandPacket packet) {
         REPORTED.put(player.getUUID(), new Reported(packet.carrierId(), new Vec3(packet.x(), packet.y(), packet.z()),
                 packet.yaw(), packet.headYaw(), player.serverLevel().getGameTime()));
+    }
+
+    public static boolean isReportedStanding(ServerPlayer player) {
+        Reported reported = REPORTED.get(player.getUUID());
+        return reported != null && player.serverLevel().getGameTime() - reported.time() <= STANDING_RELAX_TICKS;
+    }
+
+    public static int reportedCarrierId(ServerPlayer player) {
+        Reported reported = REPORTED.get(player.getUUID());
+        return reported == null || player.serverLevel().getGameTime() - reported.time() > STANDING_RELAX_TICKS ? -1 : reported.carrierId();
+    }
+
+    public static boolean rideOutCarrierJump(ServerPlayer player) {
+        Reported reported = REPORTED.get(player.getUUID());
+        if (reported == null || player.serverLevel().getGameTime() - reported.time() > STANDING_RELAX_TICKS) return false;
+        Entity carrier = player.serverLevel().getEntity(reported.carrierId());
+        if (!(carrier instanceof net.tiew.operationWild.entity.platform.IOWPlatformCarrier platformCarrier)) return false;
+        OWPlatform platform = platformCarrier.getPlatform();
+        return platform != null && platform.jumpedWithin(CARRIER_JUMP_RELAX_TICKS);
+    }
+
+    public static int trackedCarrierId(Entity entity) {
+        Tracked tracked = TRACKED.get(entity.getId());
+        return tracked == null ? -1 : tracked.carrierId;
     }
 
     public static void broadcast(OWPlatform platform) {
@@ -106,6 +137,11 @@ public final class OWPlatformOccupants {
             if (tracked == null || tracked.carrierId != carrierId) {
                 tracked = new Tracked();
                 tracked.current = target;
+                tracked.previous = target;
+                tracked.currentYaw = occupant.yaw();
+                tracked.currentHeadYaw = occupant.headYaw();
+                tracked.previousYaw = occupant.yaw();
+                tracked.previousHeadYaw = occupant.headYaw();
                 TRACKED.put(occupant.entityId(), tracked);
             }
             tracked.carrierId = carrierId;
@@ -128,27 +164,57 @@ public final class OWPlatformOccupants {
             Entity carrier = level.getEntity(tracked.carrierId);
             OWPlatform platform = carrier instanceof IOWPlatformCarrier platformCarrier ? platformCarrier.getPlatform() : null;
             if (entity == null || entity.isRemoved() || platform == null || !platform.isCollidable()
-                    || now - tracked.lastUpdate > CLIENT_TIMEOUT_TICKS || entity.isPassenger()
+                    || now - tracked.lastUpdate > CLIENT_TIMEOUT_TICKS || entity.isPassenger() || entity.isControlledByLocalInstance()
                     || (entity instanceof Player player && player.isLocalPlayer())) {
                 iterator.remove();
                 continue;
             }
-            Vec3 previous = tracked.current;
-            tracked.current = tracked.current.distanceToSqr(tracked.target) > SNAP_DISTANCE_SQR
-                    ? tracked.target : tracked.current.lerp(tracked.target, SMOOTHING);
-            double stride = Math.sqrt((tracked.current.x - previous.x) * (tracked.current.x - previous.x)
-                    + (tracked.current.z - previous.z) * (tracked.current.z - previous.z));
+            boolean snap = tracked.current.distanceToSqr(tracked.target) > SNAP_DISTANCE_SQR;
+            tracked.previous = snap ? tracked.target : tracked.current;
+            tracked.current = snap ? tracked.target : tracked.current.lerp(tracked.target, SMOOTHING);
+            tracked.previousYaw = tracked.currentYaw;
+            tracked.previousHeadYaw = tracked.currentHeadYaw;
+            tracked.currentYaw = tracked.previousYaw + Mth.wrapDegrees(tracked.yaw - tracked.previousYaw) * (float) SMOOTHING;
+            tracked.currentHeadYaw = tracked.previousHeadYaw + Mth.wrapDegrees(tracked.headYaw - tracked.previousHeadYaw) * (float) SMOOTHING;
+            if (snap) {
+                tracked.previousYaw = tracked.currentYaw = tracked.yaw;
+                tracked.previousHeadYaw = tracked.currentHeadYaw = tracked.headYaw;
+            }
+            double stride = Math.sqrt((tracked.current.x - tracked.previous.x) * (tracked.current.x - tracked.previous.x)
+                    + (tracked.current.z - tracked.previous.z) * (tracked.current.z - tracked.previous.z));
             tracked.walkSpeed += (Math.min((float) stride * 4.0f, 1.0f) - tracked.walkSpeed) * 0.4f;
             OWPlatformTransform transform = platform.current();
+            OWPlatformTransform before = platform.previous();
+            Vec3 old = before.toWorld(tracked.previous);
             entity.setPos(transform.toWorld(tracked.current));
-            float yaw = transform.yaw + tracked.yaw;
+            entity.xo = entity.xOld = old.x;
+            entity.yo = entity.yOld = old.y;
+            entity.zo = entity.zOld = old.z;
+            float yaw = transform.yaw + tracked.currentYaw;
+            float yawO = before.yaw + tracked.previousYaw;
             entity.setYRot(yaw);
+            entity.yRotO = yawO;
             if (entity instanceof LivingEntity living) {
                 living.yBodyRot = yaw;
-                living.setYHeadRot(transform.yaw + tracked.headYaw);
+                living.yBodyRotO = yawO;
+                living.setYHeadRot(transform.yaw + tracked.currentHeadYaw);
+                living.yHeadRotO = before.yaw + tracked.previousHeadYaw;
                 living.walkAnimation.setSpeed(tracked.walkSpeed);
             }
         }
+    }
+
+    public record RenderAnchor(OWPlatform platform, Vec3 previous, Vec3 current) {}
+
+    @javax.annotation.Nullable
+    public static RenderAnchor renderAnchor(Entity entity) {
+        if (TRACKED.isEmpty()) return null;
+        Tracked tracked = TRACKED.get(entity.getId());
+        if (tracked == null || tracked.previous == null || entity.isPassenger() || entity.isControlledByLocalInstance()) return null;
+        Entity carrier = entity.level().getEntity(tracked.carrierId);
+        OWPlatform platform = carrier instanceof IOWPlatformCarrier platformCarrier ? platformCarrier.getPlatform() : null;
+        if (platform == null || !platform.isCollidable()) return null;
+        return new RenderAnchor(platform, tracked.previous, tracked.current);
     }
 
     public static void sendLocalStand(Player player) {

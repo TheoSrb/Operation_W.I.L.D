@@ -1054,7 +1054,7 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
         return this.level().isClientSide() ? clientCallableClanmates : callableClanmates().size();
     }
 
-    private List<LionEntity> callableClanmates() {
+    public List<LionEntity> callableClanmates() {
         List<LionEntity> lionesses = clanLionessesWithin(OWAttacksConstants.Lion.CLAN_CALL_RADIUS).stream()
                 .filter(lion -> lion.isTame() && !lion.isKnockedOut() && !lion.isVehicle() && !lion.isPassenger())
                 .sorted(Comparator.comparingDouble(this::distanceToSqr))
@@ -2174,7 +2174,7 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
         return getDistressTick() > 0;
     }
 
-    private List<LionEntity> distressResponders() {
+    public List<LionEntity> distressResponders() {
         UUID clanId = getClanId();
         if (clanId == null || !this.isTame()) return List.of();
         double radius = OWAttacksConstants.Lion.DISTRESS_CALL_RADIUS;

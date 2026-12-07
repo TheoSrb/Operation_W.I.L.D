@@ -251,7 +251,7 @@ public final class OWMountHud {
         if (icon == null) return;
         int x = mx - icon.width / 2;
         int y = my - icon.height / 2;
-        g.blit(OWEntityHud.HUD, x, y, icon.textureX, icon.textureY, icon.width, icon.height);
+        g.blit(OWEntityHud.HEADS, x, y, icon.textureX, icon.textureY, icon.width, icon.height);
     }
 
     private static int[][] buildPaw() {
@@ -333,7 +333,7 @@ public final class OWMountHud {
     private static void loadRamps() {
         rampsLoaded = true;
         Minecraft mc = Minecraft.getInstance();
-        try (InputStream in = mc.getResourceManager().open(OWEntityHud.HUD)) {
+        try (InputStream in = mc.getResourceManager().open(OWEntityHud.HEALTH_BARS)) {
             NativeImage img = NativeImage.read(in);
             int rows = (img.getHeight() - 10) / 7;
             for (int space = 0; space < rows; space++) {

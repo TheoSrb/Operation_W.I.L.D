@@ -59,6 +59,10 @@ IDs d'attaque déjà pris :
  55 → Raie manta MANTA_VORTEX (Grand Tourbillon — ultime visé, X maintenu puis relâché, 5 kills requis)
  56 → Requin-marteau HAMMERHEAD_CONTRACT (Contrat — clic droit MAINTENU pour traquer à 32 blocs, relâcher sur une proie signe ; clic double = rupture ; ACTION_CHARGE_START / _CANCEL, ACTION_EXECUTE_WITH_TARGET, ACTION_EXECUTE)
  57 → Requin-marteau HAMMERHEAD_FRENZY  (Frénésie de Sang — ultime, touche X, 1 à 10 contrats remplis consommés)
+ 58 → Poisson ruban OARFISH_SECONDARY (carte de secondaire provisoire, sans effet : attaque à concevoir)
+ 59 → Poisson ruban OARFISH_ULTIMATE  (carte d'ultime provisoire, sans effet, armée par 5 kills : attaque à concevoir)
+ 60 → Paresseux SLOTH_MOSS_BALL  (Boule de Mousse — clic droit depuis le dos : boule lancée en cloche vers le viseur, fige presque 4 s ; 1 feuille/mousse de son inventaire par recharge)
+ 61 → Paresseux SLOTH_REWIND     (Rembobinage — ultime, touche X, armé par 5 boules qui touchent : mur qui renvoie chaque créature traversée 5 s en arrière)
 
 ------------------------------------------------------------
 ARCHITECTURE — CLIENT vs SERVEUR
