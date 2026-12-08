@@ -1184,6 +1184,61 @@ public class OWAttacksConstants {
         public static final long INK_DURATION_MS = (INK_ANIMATION_TICKS + INK_SPEED_TICKS) * 50L;
     }
 
+    public static class Mole {
+        public static final int COMBO_TIME_MAX = 16;
+        public static final int COMBO_TIME_TO_HIT = 10;
+        public static final int FINISHER_TIME_MAX = 20;
+        public static final int FINISHER_TIME_TO_HIT = 14;
+        public static final double COMBO_WIDTH = 1.3;
+        public static final double COMBO_HEIGHT = 1.0;
+        public static final double COMBO_REACH = 0.8;
+        public static final float COMBO_KNOCKBACK = 0.2f;
+        public static final float FINISHER_KNOCKBACK = 0.55f;
+        public static final double MELEE_REACH = 0.9;
+
+        public static final float TOSS_ENERGY = 18f;
+        public static final int TOSS_COOLDOWN_TICKS = 80;
+        public static final long TOSS_CHARGE_MIN_MS = 250L;
+        public static final long TOSS_CHARGE_MAX_MS = 1200L;
+        public static final int TOSS_CHARGE_MIN_TICKS = 4;
+        public static final double TOSS_SPEED_MIN = 0.7;
+        public static final double TOSS_SPEED_MAX = 1.55;
+        public static final double TOSS_GRAVITY = 0.06;
+        public static final double TOSS_DRAG = 0.99;
+        public static final int TOSS_MAX_FLIGHT_TICKS = 60;
+        public static final int TOSS_BLOCKS_MIN = 3;
+        public static final int TOSS_BLOCKS_MAX = 8;
+        public static final float TOSS_MAX_HARDNESS = 5.0f;
+        public static final float TOSS_DRILL_BASE_TICKS = 3f;
+        public static final float TOSS_DRILL_TICKS_PER_HARDNESS = 5.5f;
+        public static final int TOSS_SOFT_TICKS = 8;
+        public static final int TOSS_MEDIUM_TICKS = 16;
+        public static final int TOSS_DRILL_MAX_TICKS = 220;
+        public static final int TOSS_LATCH_TICKS = 40;
+        public static final int TOSS_SCRATCH_INTERVAL = 8;
+        public static final float TOSS_IMPACT_DAMAGE_MIN = 0.35f;
+        public static final float TOSS_IMPACT_DAMAGE_MAX = 0.7f;
+        public static final float TOSS_SCRATCH_DAMAGE = 0.1f;
+        public static final int TOSS_RETURN_MIN_TICKS = 10;
+        public static final int TOSS_RETURN_MAX_TICKS = 28;
+        public static final double TOSS_RETURN_LEASH = 64.0;
+        public static final int TOSS_BONK_TICKS = 14;
+
+        public static final int MOUNDS_DURATION_TICKS = 160;
+        public static final long MOUNDS_DURATION_MS = MOUNDS_DURATION_TICKS * 50L;
+        public static final double MOUNDS_RADIUS = 10.0;
+        public static final int MOUNDS_DIVE_TICKS = 9;
+        public static final double MOUNDS_DIVE_DISTANCE = 1.8;
+        public static final double MOUNDS_TUNNEL_SPEED = 0.8;
+        public static final int MOUNDS_MAX_CHASE_TICKS = 40;
+        public static final int MOUNDS_SURFACE_TICKS = 10;
+        public static final int MOUNDS_IDLE_END_TICKS = 30;
+        public static final float MOUNDS_DAMAGE = 0.55f;
+        public static final double MOUNDS_LAUNCH = 0.48;
+        public static final int MOUNDS_SLOW_TICKS = 40;
+        public static final int MOUND_LIFETIME_TICKS = 60;
+    }
+
     public static class Sloth {
         public static final int COMBO_TIME_MAX = 16;
         public static final int COMBO_TIME_TO_HIT = 8;

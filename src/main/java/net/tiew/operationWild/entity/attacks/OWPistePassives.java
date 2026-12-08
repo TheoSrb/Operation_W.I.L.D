@@ -39,6 +39,12 @@ public final class OWPistePassives {
     public static final int VULTURE_PENDING = 15;
     public static final int WIDE_MOSS = 16;
     public static final int SELF_REWIND = 17;
+    public static final int WIDE_GALLERY = 18;
+    public static final int ORE_SENSE = 19;
+
+    public static final int ORE_SENSE_RADIUS = 5;
+    public static final int ORE_SENSE_TICKS = 40;
+    public static final int ORE_SENSE_MAX = 96;
 
     public static final double WIDE_MOSS_RADIUS_FACTOR = 1.5;
     public static final int WIDE_MOSS_TICKS = 140;

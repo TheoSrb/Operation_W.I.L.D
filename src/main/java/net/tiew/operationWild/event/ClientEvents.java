@@ -2298,6 +2298,9 @@ public class ClientEvents {
             renderHealTargetOutline(event);
             net.tiew.operationWild.entity.client.render.misc.PeacockLifeLinkRenderer.render(event);
             net.tiew.operationWild.entity.client.render.misc.GiraffeSentinelRenderer.render(event);
+            net.tiew.operationWild.entity.client.render.misc.MoleTossAimPreview.render(event);
+            net.tiew.operationWild.entity.client.render.misc.MoleOreSenseRenderer.render(event);
+            net.tiew.operationWild.entity.client.render.misc.MoleMoundRenderer.render(event);
             computeWaypointScreenPositions(event);
         }
 

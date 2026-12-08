@@ -1546,6 +1546,7 @@ public final class OWArenaManager {
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.MANTA.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.OARFISH.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.SLOTH.get(),
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.MOLE.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.HAMMERHEAD_SHARK.get(),
             };
 

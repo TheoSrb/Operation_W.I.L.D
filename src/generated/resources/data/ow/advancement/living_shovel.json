@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_mole": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:mole"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.living_shovel.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:mole_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.living_shovel.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_mole"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

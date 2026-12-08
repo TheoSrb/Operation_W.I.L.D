@@ -9,4 +9,8 @@ public interface IOWCarriedCompanion {
     default int carrySlot() {
         return 0;
     }
+
+    default int awayCarrierId() {
+        return -1;
+    }
 }

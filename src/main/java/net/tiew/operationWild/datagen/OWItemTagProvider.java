@@ -355,6 +355,28 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(Items.VINE)
                 .add(Items.GLOW_LICHEN);
 
+        tag(OWTags.Items.MOLE_FOOD)
+                .add(Items.SPIDER_EYE)
+                .add(Items.ROTTEN_FLESH)
+                .add(Items.CHICKEN);
+
+        tag(OWTags.Items.MOLE_COMMON_FINDS)
+                .add(Items.COAL)
+                .add(Items.RAW_COPPER)
+                .add(Items.RAW_IRON)
+                .add(Items.REDSTONE)
+                .add(Items.LAPIS_LAZULI)
+                .add(Items.FLINT);
+
+        tag(OWTags.Items.MOLE_RARE_FINDS)
+                .add(Items.RAW_GOLD)
+                .add(Items.AMETHYST_SHARD)
+                .add(Items.QUARTZ);
+
+        tag(OWTags.Items.MOLE_PRECIOUS_FINDS)
+                .add(Items.DIAMOND)
+                .add(Items.EMERALD);
+
         tag(OWTags.Items.SLOTH_MOSS_AMMO)
                 .addTag(ItemTags.LEAVES)
                 .add(Items.MOSS_BLOCK)

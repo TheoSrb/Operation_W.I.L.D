@@ -27,6 +27,19 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(Blocks.CAKE)
                 .add(Blocks.HONEY_BLOCK);
 
+        tag(OWTags.Blocks.MOLE_DIGGABLE)
+                .addTag(BlockTags.DIRT)
+                .addTag(BlockTags.SAND)
+                .add(Blocks.GRAVEL)
+                .add(Blocks.SUSPICIOUS_GRAVEL)
+                .add(Blocks.CLAY)
+                .add(Blocks.FARMLAND)
+                .add(Blocks.DIRT_PATH)
+                .add(Blocks.SNOW_BLOCK)
+                .add(Blocks.POWDER_SNOW)
+                .add(Blocks.SOUL_SAND)
+                .add(Blocks.SOUL_SOIL);
+
         tag(BlockTags.LOGS_THAT_BURN)
                 .add(OWBlocks.REDWOOD_LOG.get())
                 .add(OWBlocks.REDWOOD_WOOD.get())

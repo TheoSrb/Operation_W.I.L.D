@@ -34,6 +34,8 @@ public class OWTags {
 
         public static final TagKey<Block> RED_PANDA_SWEETS = tag("red_panda_sweets");
 
+        public static final TagKey<Block> MOLE_DIGGABLE = tag("mole_diggable");
+
         public static final TagKey<Block> BEAST_PROOF = tag("beast_proof");
         public static final TagKey<Block> BEAST_TOUGHNESS_SOFT = tag("beast_toughness/soft");
         public static final TagKey<Block> BEAST_TOUGHNESS_WOOD = tag("beast_toughness/wood");
@@ -77,6 +79,10 @@ public class OWTags {
         public static final TagKey<Item> TARANTULA_FOOD = tag("tarantula_food");
         public static final TagKey<Item> SLOTH_FOOD = tag("sloth_food");
         public static final TagKey<Item> SLOTH_MOSS_AMMO = tag("sloth_moss_ammo");
+        public static final TagKey<Item> MOLE_FOOD = tag("mole_food");
+        public static final TagKey<Item> MOLE_COMMON_FINDS = tag("mole_common_finds");
+        public static final TagKey<Item> MOLE_RARE_FINDS = tag("mole_rare_finds");
+        public static final TagKey<Item> MOLE_PRECIOUS_FINDS = tag("mole_precious_finds");
 
         public static final TagKey<Item> GORILLA_FOOD = tag("gorilla_food");
 

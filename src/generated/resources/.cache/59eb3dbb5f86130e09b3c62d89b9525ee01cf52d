@@ -1,4 +1,4 @@
-// 1.21	2026-12-07T18:28:34.0102615	Loot Tables
+// 1.21	2026-12-08T17:14:39.8103429	Loot Tables
 39411953e31428b0099044fec99043fae3ff3335 data/ow/loot_table/blocks/animal_carcass.json
 21b0793ae3d401beeb314311ffbd4936db7dfe6d data/ow/loot_table/blocks/bear_trap.json
 6f82ac1c1d6f229b28ecea4374dcfb2416e64f22 data/ow/loot_table/blocks/camellia.json
@@ -63,6 +63,7 @@ be73d7ecf6c368985dbc35b3fd75a80fb1a78266 data/ow/loot_table/entities/kodiak.json
 93cd493a082e1045f25dd184a0bfcff496476b7c data/ow/loot_table/entities/komodo_dragon.json
 428c9a37f643b48c28307809958cad10288a419b data/ow/loot_table/entities/lion.json
 6669415b326872e475ccf0f0243f7a38cc916c5e data/ow/loot_table/entities/manta.json
+5c4c717fcfede7bb1ed4b7a7a76a6da9e09aa90c data/ow/loot_table/entities/mole.json
 3655273de489922ffd7d80f3f37a074633fd9a81 data/ow/loot_table/entities/oarfish.json
 f57f3773458f05cce755ed7d40523663a1cc00a8 data/ow/loot_table/entities/orca.json
 79a3ff449e9938400446516f87d47bc0456fb6c3 data/ow/loot_table/entities/peacock.json

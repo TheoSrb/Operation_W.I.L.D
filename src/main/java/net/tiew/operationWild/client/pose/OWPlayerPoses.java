@@ -35,6 +35,7 @@ public final class OWPlayerPoses {
             OWAirbornePoses.FLIGHT,
             OWSpearThrowPose.INSTANCE,
             OWVultureLaunchPose.INSTANCE,
+            OWMoleTossPose.INSTANCE,
             OWAssailedPoses.LATCH,
             OWRiderPoses.RODEO,
             OWRiderPoses.SURF,
@@ -47,6 +48,7 @@ public final class OWPlayerPoses {
 
     private static final int SPEAR_THROW = POSES.indexOf(OWSpearThrowPose.INSTANCE);
     private static final int VULTURE_LAUNCH = POSES.indexOf(OWVultureLaunchPose.INSTANCE);
+    private static final int MOLE_TOSS = POSES.indexOf(OWMoleTossPose.INSTANCE);
     private static final int FORGET_AFTER_TICKS = 40;
     private static final float MIN_WEIGHT = 0.001f;
 
@@ -131,6 +133,8 @@ public final class OWPlayerPoses {
         OWSpearThrowPose.INSTANCE.firstPerson(event.getPoseStack(), (OWSpearThrowPose.ThrowData) state.data[SPEAR_THROW],
                 event.getHand(), event.getPartialTick());
         OWVultureLaunchPose.INSTANCE.firstPerson(event, player, (OWVultureLaunchPose.LaunchData) state.data[VULTURE_LAUNCH]);
+        OWMoleTossPose.INSTANCE.firstPerson(event.getPoseStack(), player, (OWMoleTossPose.TossData) state.data[MOLE_TOSS],
+                event.getHand(), event.getPartialTick());
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

@@ -347,6 +347,20 @@ public class OWAttacksOverlay {
                 }
             }
 
+            if (attack.getId() == OWAttacksHandler.MOLE_SECONDARY_ID
+                    && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity tossMole) {
+                if (OWAttackLogic.isMoleTossCharging() && OWAttackLogic.moleTossEntityId() == tossMole.getId()) {
+                    fillProgress = OWAttackLogic.moleTossHoldProgress();
+                    isGlowing = fillProgress >= 1.0f;
+                } else if (tossMole.isTossing()) {
+                    fillProgress = 1.0f;
+                    isGlowing = tossMole.getTossPhase() != net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.TOSS_RETURN;
+                } else if (tossMole.getTossCooldown() > 0) {
+                    fillProgress = 1.0f - (float) tossMole.getTossCooldown() / OWAttacksConstants.Mole.TOSS_COOLDOWN_TICKS;
+                    isGlowing = false;
+                }
+            }
+
             if (attack.getId() == OWAttacksHandler.SLOTH_MOSS_BALL_ID
                     && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity mossSloth) {
                 if (mossSloth.getMossCooldown() > 0 && mossSloth.getMossThrowTimer() <= 0) {

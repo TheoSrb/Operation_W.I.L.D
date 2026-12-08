@@ -1,4 +1,4 @@
-// 1.21	2026-10-11T19:34:37.2748733	Tags for minecraft:block mod id ow
+// 1.21	2026-12-08T17:14:39.8121361	Tags for minecraft:block mod id ow
 cf3608bd187922aeb48c566c19e8482b0dca34c7 data/minecraft/tags/block/animals_spawnable_on.json
 51755a85e43ca3778bdd32a88c1b481b5d0de2e5 data/minecraft/tags/block/fences.json
 4bf1f566b16f66d008e99e45dc77b4c9f00740e3 data/minecraft/tags/block/fence_gates.json
@@ -18,4 +18,5 @@ f8949e9844bac3cffa52fe7785cedd41805bac4c data/ow/tags/block/beast_toughness/obsi
 f82a6993e52a23e69c38404972ef5dd50093677d data/ow/tags/block/beast_toughness/soft.json
 8e25fbd3da668e48a4b4bb54790e70c71c65ca24 data/ow/tags/block/beast_toughness/stone.json
 859b57949c7d27467d7983f88c60328dd60142cd data/ow/tags/block/beast_toughness/wood.json
+de72eb75bb584c166a6a4c766679a529289578bf data/ow/tags/block/mole_diggable.json
 82ecab05c9730ef6647bcd4a25029db00372bcda data/ow/tags/block/red_panda_sweets.json

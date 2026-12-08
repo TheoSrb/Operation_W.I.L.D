@@ -128,6 +128,18 @@ public class OWEntityRegistry {
 
     public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.animals.terrestrial.SlothEntity>> SLOTH = ENTITY_TYPES.register("sloth", () -> EntityType.Builder.<net.tiew.operationWild.entity.animals.terrestrial.SlothEntity>of((type, world) -> new net.tiew.operationWild.entity.animals.terrestrial.SlothEntity(type, world, 1.0f, net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.MAX_SOMNOLENCE, net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.SOMNOLENCE_LOSS_INTERVAL), MobCategory.CREATURE).sized(0.9f, 0.9f).build("sloth"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.animals.terrestrial.MoleEntity>> MOLE = ENTITY_TYPES.register("mole", () -> EntityType.Builder.<net.tiew.operationWild.entity.animals.terrestrial.MoleEntity>of((type, world) -> new net.tiew.operationWild.entity.animals.terrestrial.MoleEntity(type, world, 1.0f, net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.MAX_SOMNOLENCE, net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.SOMNOLENCE_LOSS_INTERVAL), MobCategory.CREATURE).sized(0.6f, 0.45f).build("mole"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.misc.MoleHillEntity>> MOLE_HILL =
+            ENTITY_TYPES.register("mole_hill", () -> EntityType.Builder
+                    .<net.tiew.operationWild.entity.misc.MoleHillEntity>of(net.tiew.operationWild.entity.misc.MoleHillEntity::new, MobCategory.MISC)
+                    .noSave()
+                    .noSummon()
+                    .clientTrackingRange(6)
+                    .updateInterval(20)
+                    .sized(0.8f, 0.25f)
+                    .build("mole_hill"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.misc.SlothMossBallEntity>> SLOTH_MOSS_BALL =
             ENTITY_TYPES.register("sloth_moss_ball", () -> EntityType.Builder
                     .<net.tiew.operationWild.entity.misc.SlothMossBallEntity>of(net.tiew.operationWild.entity.misc.SlothMossBallEntity::new, MobCategory.MISC)

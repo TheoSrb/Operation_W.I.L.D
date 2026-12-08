@@ -92,6 +92,7 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MantaModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MantaModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.OarfishModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.OarfishModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.SlothModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.SlothModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MoleModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MoleModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.HammerheadSharkModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.HammerheadSharkModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MantaVortexModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MantaVortexModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.CondorModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.CondorModel::createBodyLayer);
@@ -142,6 +143,7 @@ public class ModClientEventBusEvents {
         SkinRegistry.MantaSkins.registerAllLayerDefinitions(event);
         SkinRegistry.OarfishSkins.registerAllLayerDefinitions(event);
         SkinRegistry.SlothSkins.registerAllLayerDefinitions(event);
+        SkinRegistry.MoleSkins.registerAllLayerDefinitions(event);
         SkinRegistry.HammerheadSharkSkins.registerAllLayerDefinitions(event);
         SkinRegistry.VultureSkins.registerAllLayerDefinitions(event);
     }

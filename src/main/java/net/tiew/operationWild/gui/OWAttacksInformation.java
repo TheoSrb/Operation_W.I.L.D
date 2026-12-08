@@ -699,6 +699,27 @@ public class OWAttacksInformation {
 
         ));
 
+        PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.class, new EntityProfile(
+
+                null,
+
+                new AttackSlot(100, 120, "RMB",
+                        title("ow.attacks.mole.secondary.title"),
+                        e -> desc("ow.attacks.mole.secondary.desc",
+                                val(OWAttacksConstants.Mole.TOSS_BLOCKS_MIN),
+                                val(OWAttacksConstants.Mole.TOSS_BLOCKS_MAX))
+                ),
+
+                new AttackSlot(120, 120, "X",
+                        title("ow.attacks.mole.ultimate.title"),
+                        e -> desc("ow.attacks.mole.ultimate.desc",
+                                val(net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.ULTIMATE_KILLS_REQUIRED))
+                ),
+
+                null
+
+        ));
+
         PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.class, new EntityProfile(
 
                 new AttackSlot(196, 200, "LMB",

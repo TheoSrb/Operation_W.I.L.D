@@ -291,6 +291,8 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.MANTA.get(), net.tiew.operationWild.entity.client.render.MantaRenderer::new);
             EntityRenderers.register(OWEntityRegistry.OARFISH.get(), net.tiew.operationWild.entity.client.render.OarfishRenderer::new);
             EntityRenderers.register(OWEntityRegistry.SLOTH.get(), net.tiew.operationWild.entity.client.render.SlothRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.MOLE.get(), net.tiew.operationWild.entity.client.render.MoleRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.MOLE_HILL.get(), net.tiew.operationWild.entity.client.render.MoleHillRenderer::new);
             EntityRenderers.register(OWEntityRegistry.SLOTH_MOSS_BALL.get(), net.tiew.operationWild.entity.client.render.SlothMossBallRenderer::new);
             EntityRenderers.register(OWEntityRegistry.SLOTH_REWIND_DIAL.get(), net.tiew.operationWild.entity.client.render.SlothRewindDialRenderer::new);
             EntityRenderers.register(OWEntityRegistry.HAMMERHEAD_SHARK.get(), net.tiew.operationWild.entity.client.render.HammerheadSharkRenderer::new);

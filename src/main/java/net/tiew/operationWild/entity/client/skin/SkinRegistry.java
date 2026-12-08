@@ -16,6 +16,7 @@ import net.tiew.operationWild.entity.variants.RhinocerosVariant;
 import net.tiew.operationWild.entity.variants.MantaVariant;
 import net.tiew.operationWild.entity.variants.OarfishVariant;
 import net.tiew.operationWild.entity.variants.SlothVariant;
+import net.tiew.operationWild.entity.variants.MoleVariant;
 import net.tiew.operationWild.entity.variants.HammerheadSharkVariant;
 import net.tiew.operationWild.entity.variants.WalrusVariant;
 import net.tiew.operationWild.entity.variants.VultureVariant;
@@ -281,6 +282,40 @@ public final class SkinRegistry {
 
         public static SlothSkin get(SlothVariant variant) {
             return REGISTRY.getOrDefault(variant, REGISTRY.get(SlothVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class MoleSkins {
+
+        private static final Map<MoleVariant, MoleSkin> REGISTRY = new EnumMap<>(MoleVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/mole/" + path);
+        }
+
+        static {
+            register(MoleVariant.DEFAULT, MoleSkin.base(tex("mole_default.png")));
+            register(MoleVariant.BROWN, MoleSkin.base(tex("mole_brown.png")));
+            register(MoleVariant.FADED, MoleSkin.base(tex("mole_faded.png")));
+            register(MoleVariant.DARK, MoleSkin.base(tex("mole_dark.png")));
+        }
+
+        public static void register(MoleVariant variant, MoleSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static MoleSkin get(MoleVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(MoleVariant.DEFAULT));
         }
 
         public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {

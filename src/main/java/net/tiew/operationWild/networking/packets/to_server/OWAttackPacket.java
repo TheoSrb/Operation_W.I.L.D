@@ -230,6 +230,17 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                 return;
             }
 
+            if (packet.attackId() == OWAttackIds.MOLE_SECONDARY && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity tossMole) {
+                switch (packet.action()) {
+                    case ACTION_CHARGE_START -> tossMole.startTossCharge(player);
+                    case ACTION_CHARGE_CANCEL -> tossMole.cancelTossCharge();
+                    case ACTION_CHARGE_RELEASE -> tossMole.releaseToss(player, packet.value());
+                    case ACTION_EXECUTE -> tossMole.recallToss();
+                    default -> { }
+                }
+                return;
+            }
+
             if (packet.attackId() == OWAttackIds.SLOTH_MOSS_BALL && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity slothMoss) {
                 if (packet.action() == ACTION_EXECUTE) slothMoss.useMossBall();
                 return;
@@ -384,6 +395,9 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                         case OWAttackIds.SLOTH_REWIND ->
                                 entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity slothRewind
                                         && slothRewind.activateRewind();
+                        case OWAttackIds.MOLE_ULTIMATE ->
+                                entity instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity moleMounds
+                                        && moleMounds.activateMolehills();
                         case OWAttackIds.KOMODO_ULTIMATE, OWAttackIds.RHINO_ULTIMATE, OWAttackIds.VULTURE_ULTIMATE -> false;
                         default -> true;
                     };

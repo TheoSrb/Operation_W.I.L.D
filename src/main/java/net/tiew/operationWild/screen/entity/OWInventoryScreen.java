@@ -187,6 +187,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             case "ChameleonEntity" -> entityScale = 40;
             case "TarantulaEntity" -> entityScale = 42;
             case "SlothEntity" -> entityScale = 30;
+            case "MoleEntity" -> entityScale = 48;
             case "GorillaEntity" -> entityScale = 20;
             case "HippopotamusEntity" -> entityScale = 16;
             case "LionEntity" -> entityScale = 20;
@@ -344,6 +345,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
         net.tiew.operationWild.entity.client.model.ChameleonModel.RENDER_AS_GROUNDED = true;
         net.tiew.operationWild.entity.client.model.TarantulaModel.RENDER_AS_GROUNDED = true;
         net.tiew.operationWild.entity.client.model.SlothModel.RENDER_AS_GROUNDED = true;
+        net.tiew.operationWild.entity.client.model.MoleModel.RENDER_AS_GROUNDED = true;
         try {
             InventoryScreen.renderEntityInInventoryFollowsMouse(guiGraphics, i + 26, j + 18 - boaUp, i + 78, j + 70 - boaUp, previewScale, 0.25F, this.xMouse, this.yMouse, this.entity);
         } finally {
@@ -353,6 +355,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             net.tiew.operationWild.entity.client.model.ChameleonModel.RENDER_AS_GROUNDED = false;
             net.tiew.operationWild.entity.client.model.TarantulaModel.RENDER_AS_GROUNDED = false;
             net.tiew.operationWild.entity.client.model.SlothModel.RENDER_AS_GROUNDED = false;
+            net.tiew.operationWild.entity.client.model.MoleModel.RENDER_AS_GROUNDED = false;
         }
 
         renderTexts(guiGraphics, i, j);

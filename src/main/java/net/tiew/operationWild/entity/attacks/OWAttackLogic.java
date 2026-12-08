@@ -505,6 +505,7 @@ public class OWAttackLogic {
         tickMantaVortex(mc);
         OWBountyClient.tick(mc);
         tickDeferredRightPress(mc);
+        tickMoleToss(mc);
 
         if (peacockLinkAiming && (mc.player == null
                 || !(mc.player.getRootVehicle() instanceof net.tiew.operationWild.entity.animals.terrestrial.PeacockEntity linkPeacock)
@@ -2189,7 +2190,8 @@ public class OWAttackLogic {
      * sur l'épaule. Le contrôle de rang de passager ne le concerne pas — il n'a pas de cavalier.
      */
     public static boolean isCarriedOnShoulder(OWEntity owEntity) {
-        return net.tiew.operationWild.entity.OWCarriedCompanions.isCarried(owEntity);
+        return net.tiew.operationWild.entity.OWCarriedCompanions.isCarried(owEntity)
+                || net.tiew.operationWild.entity.OWCarriedCompanions.isAway(owEntity);
     }
 
     private static void handlePerchedVulture(net.tiew.operationWild.entity.animals.flying.VultureEntity vulture, Minecraft mc, InputEvent.MouseButton.Pre event) {
@@ -2274,6 +2276,83 @@ public class OWAttackLogic {
                 || block instanceof net.minecraft.world.level.block.RepeaterBlock
                 || block instanceof net.minecraft.world.level.block.ComparatorBlock
                 || block instanceof net.minecraft.world.level.block.CraftingTableBlock;
+    }
+
+    private static long moleTossChargeStartMs = -1L;
+    private static int moleTossEntityId = -1;
+    private static long moleTossReleaseMs = -1L;
+
+    public static boolean isMoleTossCharging() {
+        return moleTossChargeStartMs >= 0L;
+    }
+
+    public static int moleTossEntityId() {
+        return moleTossEntityId;
+    }
+
+    public static long moleTossChargeStartMs() {
+        return moleTossChargeStartMs;
+    }
+
+    public static long moleTossReleaseMs() {
+        return moleTossReleaseMs;
+    }
+
+    public static boolean isMoleTossArmed() {
+        return isMoleTossCharging() && System.currentTimeMillis() - moleTossChargeStartMs >= OWAttacksConstants.Mole.TOSS_CHARGE_MIN_MS;
+    }
+
+    public static float moleTossFactor() {
+        if (!isMoleTossCharging()) return 0f;
+        long held = System.currentTimeMillis() - moleTossChargeStartMs;
+        return net.minecraft.util.Mth.clamp((held - OWAttacksConstants.Mole.TOSS_CHARGE_MIN_MS)
+                / (float) (OWAttacksConstants.Mole.TOSS_CHARGE_MAX_MS - OWAttacksConstants.Mole.TOSS_CHARGE_MIN_MS), 0f, 1f);
+    }
+
+    public static float moleTossHoldProgress() {
+        if (!isMoleTossCharging()) return 0f;
+        return net.minecraft.util.Mth.clamp((System.currentTimeMillis() - moleTossChargeStartMs)
+                / (float) OWAttacksConstants.Mole.TOSS_CHARGE_MAX_MS, 0f, 1f);
+    }
+
+    private static void beginMoleToss(net.tiew.operationWild.entity.animals.terrestrial.MoleEntity mole) {
+        int id = OWAttacksHandler.MOLE_SECONDARY_ID;
+        if (!mole.canStartToss()) {
+            recordAttackClick(id, true);
+            return;
+        }
+        if (mole.lacksVitalEnergyFor(OWAttacksConstants.Mole.TOSS_ENERGY)) {
+            mole.canShowVitalEnergyLack = true;
+            recordAttackClick(id, true);
+            return;
+        }
+        moleTossChargeStartMs = System.currentTimeMillis();
+        moleTossEntityId = mole.getId();
+        PacketDistributor.sendToServer(new OWAttackPacket(id, OWAttackPacket.ACTION_CHARGE_START, 0f));
+        recordAttackClick(id, false);
+    }
+
+    private static void releaseMoleToss(net.tiew.operationWild.entity.animals.terrestrial.MoleEntity mole) {
+        boolean armed = isMoleTossArmed();
+        float factor = moleTossFactor();
+        moleTossChargeStartMs = -1L;
+        if (!armed || !mole.isCarried()) {
+            PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.MOLE_SECONDARY_ID, OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
+            return;
+        }
+        moleTossReleaseMs = System.currentTimeMillis();
+        PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.MOLE_SECONDARY_ID, OWAttackPacket.ACTION_CHARGE_RELEASE, factor));
+    }
+
+    private static void tickMoleToss(Minecraft mc) {
+        if (!isMoleTossCharging()) return;
+        boolean valid = mc.player != null && mc.level != null && mc.screen == null
+                && mc.level.getEntity(moleTossEntityId) instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity mole
+                && mole.getVehicle() == mc.player
+                && System.currentTimeMillis() - moleTossChargeStartMs < 30_000L;
+        if (valid) return;
+        moleTossChargeStartMs = -1L;
+        PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.MOLE_SECONDARY_ID, OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
     }
 
     private static void handleSlothMossBall(net.tiew.operationWild.entity.animals.terrestrial.SlothEntity sloth) {
@@ -2551,6 +2630,39 @@ public class OWAttackLogic {
             if (targetsInteractiveBlock(mc)) return;
 
             if (!isRefusalLocked(OWAttacksHandler.SLOTH_MOSS_BALL_ID)) handleSlothMossBall(sloth);
+            event.setCanceled(true);
+            return;
+        }
+
+        if (owEntity instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity mole && (mole.isCarried() || mole.isTossing())) {
+            if (event.getButton() != GLFW.GLFW_MOUSE_BUTTON_RIGHT) return;
+            if (event.getAction() == GLFW.GLFW_RELEASE) {
+                if (moleTossChargeStartMs >= 0L) releaseMoleToss(mole);
+                return;
+            }
+            if (event.getAction() != GLFW.GLFW_PRESS) return;
+
+            if (mole.isTossing()) {
+                int tossPhase = mole.getTossPhase();
+                boolean recallable = tossPhase != net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.TOSS_RETURN
+                        && tossPhase != net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.TOSS_DIVE;
+                if (recallable) PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.MOLE_SECONDARY_ID, OWAttackPacket.ACTION_EXECUTE, 0f));
+                recordAttackClick(OWAttacksHandler.MOLE_SECONDARY_ID, !recallable);
+                event.setCanceled(true);
+                return;
+            }
+
+            if (net.tiew.operationWild.event.OWItemUseRestrictions.holdsRightClickItem(mc.player)) return;
+            if (mc.hitResult != null && mc.hitResult.getType() == net.minecraft.world.phys.HitResult.Type.ENTITY) return;
+            if (mc.player.isShiftKeyDown()) {
+                if (!mc.player.getMainHandItem().isEmpty()) return;
+                PacketDistributor.sendToServer(new net.tiew.operationWild.networking.packets.to_server.RedPandaDismountPacket());
+                event.setCanceled(true);
+                return;
+            }
+            if (targetsInteractiveBlock(mc)) return;
+
+            if (!isRefusalLocked(OWAttacksHandler.MOLE_SECONDARY_ID)) beginMoleToss(mole);
             event.setCanceled(true);
             return;
         }

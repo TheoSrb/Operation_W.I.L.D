@@ -63,6 +63,8 @@ IDs d'attaque déjà pris :
  59 → Poisson ruban OARFISH_ULTIMATE  (carte d'ultime provisoire, sans effet, armée par 5 kills : attaque à concevoir)
  60 → Paresseux SLOTH_MOSS_BALL  (Boule de Mousse — clic droit depuis le dos : boule lancée en cloche vers le viseur, fige presque 4 s ; 1 feuille/mousse de son inventaire par recharge)
  61 → Paresseux SLOTH_REWIND     (Rembobinage — ultime, touche X, armé par 5 boules qui touchent : mur qui renvoie chaque créature traversée 5 s en arrière)
+ 62 → Taupe  MOLE_SECONDARY        (Torpille Fouisseuse — clic droit maintenu depuis l'épaule : trajectoire prévisualisée, la taupe fore 3 à 8 blocs selon la charge ou s'agrippe à un ennemi, puis revient seule ; re-clic = rappel)
+ 63 → Taupe  MOLE_ULTIMATE         Champ de Taupinières (5 kills) : plongeon, 8 s sous terre, taupinières sous les ennemis à 10 blocs, clic droit = rappel
 
 ------------------------------------------------------------
 ARCHITECTURE — CLIENT vs SERVEUR

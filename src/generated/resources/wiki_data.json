@@ -261,6 +261,16 @@
       "title": {
         "fr_fr": "Les Yeux du Ciel"
       }
+    },
+    {
+      "constant": "MOLE_TAMED_ADVANCEMENT",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé une Taupe !"
+      },
+      "id": "ow:living_shovel",
+      "title": {
+        "fr_fr": "Pelle vivante"
+      }
     }
   ],
   "blocks": [
@@ -5824,12 +5834,12 @@
         "walk_speed_blocks_per_second": 3.2
       },
       "history": {
-        "created": "2026-12-05T15:09:16.42036+01:00",
-        "created_date": "2026-12-05",
+        "created": "2026-12-07T22:09:09.865017+01:00",
+        "created_date": "2026-12-07",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/CrocodileEntity.java",
-        "last_modified": "2026-12-05T15:09:16.42036+01:00",
-        "last_modified_date": "2026-12-05",
-        "size_bytes": 99494
+        "last_modified": "2026-12-07T22:09:10.0957964+01:00",
+        "last_modified_date": "2026-12-07",
+        "size_bytes": 97516
       },
       "id": "ow:crocodile",
       "loot": {
@@ -12467,7 +12477,7 @@
                     "fr_fr": "La Langue-Liane porte à 22 blocs et la Langue Vigilante surveille jusqu'à 10 blocs."
                   }
                 },
-                "icon": "ow:textures/misc/attacks/chameleon_upgrading_skill_0.png",
+                "icon": "ow:textures/misc/attacks/peacock_upgrading_skill_1.png",
                 "id": 6,
                 "name": {
                   "key": "piste.attack.6.name",
@@ -29552,7 +29562,7 @@
         "MOSS_AIM_RANGE": 24.0,
         "MOSS_BOSS_SLOW_AMPLIFIER": 1,
         "MOSS_BURST_RADIUS": 2.6,
-        "MOSS_COOLDOWN_TICKS": 12,
+        "MOSS_COOLDOWN_TICKS": 400,
         "MOSS_ENERGY": 25.0,
         "MOSS_ENTANGLE_TICKS": 80,
         "MOSS_FLIGHT_MAX_TICKS": 30,
@@ -29568,7 +29578,7 @@
         "MOSS_SLOW_AMPLIFIER": 5,
         "MOSS_THROW_TICKS": 28,
         "REWIND_COOLDOWN_TICKS": 40,
-        "REWIND_DIAL_RADIUS": 8.0,
+        "REWIND_DIAL_RADIUS": 5.0,
         "REWIND_DIAL_REACH_DOWN": 3.0,
         "REWIND_DIAL_REACH_UP": 6.0,
         "REWIND_DRAW_TICKS": 34,
@@ -29577,6 +29587,7 @@
         "REWIND_HISTORY_TICKS": 200,
         "REWIND_HITS_REQUIRED": 5,
         "REWIND_REPLAY_TICKS": 60,
+        "REWIND_SELF_REPLAY_TICKS": 110,
         "REWIND_STRIKE_TICKS": 20,
         "REWIND_TRACE_TICKS": 18,
         "REWIND_TRACK_RADIUS": 40.0
@@ -29739,6 +29750,11 @@
             "seconds": 6.0
           },
           {
+            "looping": true,
+            "name": "BACK_GRIP",
+            "seconds": 6.0
+          },
+          {
             "looping": false,
             "name": "MOSS_THROW",
             "seconds": 1.4
@@ -29836,12 +29852,12 @@
         "walk_speed_blocks_per_second": 2.2
       },
       "history": {
-        "created": "2026-12-07T18:31:54.8057001+01:00",
+        "created": "2026-12-07T22:40:43.9588178+01:00",
         "created_date": "2026-12-07",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/SlothEntity.java",
-        "last_modified": "2026-12-07T21:56:33.6801713+01:00",
+        "last_modified": "2026-12-07T22:44:44.8292422+01:00",
         "last_modified_date": "2026-12-07",
-        "size_bytes": 58011
+        "size_bytes": 58742
       },
       "id": "ow:sloth",
       "loot": {
@@ -29871,6 +29887,1168 @@
         "fr_fr": "Paresseux"
       },
       "path": "sloth",
+      "piste": {
+        "available": true,
+        "node_count": 42,
+        "nodes": [
+          {
+            "type": "START",
+            "children": [
+              1
+            ],
+            "cost": 0,
+            "exclusive_fork": false,
+            "id": 0,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 185
+          },
+          {
+            "type": "ATTACK",
+            "children": [],
+            "cost": 75,
+            "exclusive_fork": false,
+            "id": 31,
+            "passives": [
+              {
+                "description": {
+                  "key": "piste.attack.16.desc",
+                  "plain": "La Boule de Mousse éclate 50 % plus large et fige ses cibles 7 s au lieu de 4.",
+                  "translations": {
+                    "fr_fr": "La Boule de Mousse éclate 50 % plus large et fige ses cibles 7 s au lieu de 4."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/peacock_upgrading_skill_1.png",
+                "id": 16,
+                "name": {
+                  "key": "piste.attack.16.name",
+                  "plain": "Mousse Étendue",
+                  "translations": {
+                    "fr_fr": "Mousse Étendue"
+                  }
+                }
+              },
+              {
+                "description": {
+                  "key": "piste.attack.17.desc",
+                  "plain": "L'ultime vous renvoie, vous et votre épaule, 10 s en arrière, sans attente ni cadran.",
+                  "translations": {
+                    "fr_fr": "L'ultime vous renvoie, vous et votre épaule, 10 s en arrière, sans attente ni cadran."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/condor_upgrading_skill_1.png",
+                "id": 17,
+                "name": {
+                  "key": "piste.attack.17.name",
+                  "plain": "Rembobinage Personnel",
+                  "translations": {
+                    "fr_fr": "Rembobinage Personnel"
+                  }
+                }
+              }
+            ],
+            "required_level": 40,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 0
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 28,
+            "required_level": 4,
+            "requires_all": false,
+            "reward": 25,
+            "x": 214,
+            "y": 67
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 30,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 138,
+            "y": 87
+          },
+          {
+            "type": "COINS",
+            "children": [
+              30,
+              31
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 16,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 87
+          },
+          {
+            "type": "STEP",
+            "children": [
+              26
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 14,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [
+              14,
+              15,
+              16
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 8,
+            "required_level": 42,
+            "requires_all": false,
+            "reward": 65,
+            "x": 175,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [
+              27,
+              28,
+              29
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 15,
+            "required_level": 48,
+            "requires_all": false,
+            "reward": 6,
+            "x": 214,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 27,
+            "required_level": 50,
+            "requires_all": true,
+            "reward": 250,
+            "x": 280,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 23,
+            "required_level": 34,
+            "requires_all": false,
+            "reward": 12,
+            "x": 87,
+            "y": 173
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 29,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 214,
+            "y": 173
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 26,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 22,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 0,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              22,
+              23
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 12,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 199
+          },
+          {
+            "type": "XP",
+            "children": [
+              12,
+              13
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 7,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 120,
+            "y": 199
+          },
+          {
+            "type": "COINS",
+            "children": [
+              7,
+              8
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 5,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              3
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 2,
+            "required_level": 6,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [
+              2
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 1,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 24,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 249
+          },
+          {
+            "type": "XP",
+            "children": [
+              24,
+              25
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 13,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 120,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 25,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 152,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [
+              5,
+              6
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 4,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 175,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [
+              4
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 3,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 32,
+            "required_level": 13,
+            "requires_all": false,
+            "reward": 4,
+            "x": 65,
+            "y": 264
+          },
+          {
+            "type": "XP",
+            "children": [
+              32,
+              33
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 17,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 104,
+            "y": 264
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 33,
+            "required_level": 26,
+            "requires_all": false,
+            "reward": 5,
+            "x": 138,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 39,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 214,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              39,
+              40
+            ],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 20,
+            "required_level": 33,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 40,
+            "required_level": 36,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              17,
+              18
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 9,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              9,
+              10,
+              11
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 6,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              19,
+              20
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 10,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              37,
+              38
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 19,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 295,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 37,
+            "required_level": 39,
+            "requires_all": false,
+            "reward": 6,
+            "x": 320,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              21
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 11,
+            "required_level": 15,
+            "requires_all": false,
+            "reward": 4,
+            "x": 175,
+            "y": 338
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 34,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 24,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              34,
+              35,
+              36
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 18,
+            "required_level": 19,
+            "requires_all": false,
+            "reward": 45,
+            "x": 104,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 35,
+            "required_level": 24,
+            "requires_all": false,
+            "reward": 60,
+            "x": 138,
+            "y": 374
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 38,
+            "required_level": 44,
+            "requires_all": false,
+            "reward": 6,
+            "x": 295,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              41
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 21,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 175,
+            "y": 389
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 41,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 255,
+            "y": 389
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 25,
+            "exclusive_fork": false,
+            "id": 36,
+            "required_level": 46,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 456
+          }
+        ],
+        "start_node": 0,
+        "total_cost": 470
+      },
+      "probe_resolved": true,
+      "rarity": {
+        "spawns_naturally": false,
+        "tier": "none"
+      },
+      "simple_class": "SlothEntity",
+      "size": {
+        "eye_height": 0.765,
+        "fixed": false,
+        "height": 0.9,
+        "theoretical_scale": 1.6,
+        "width": 0.9
+      },
+      "sounds": [
+        {
+          "constant": "SLOTH_AMBIENT",
+          "id": "ow:sloth_ambient",
+          "path": "sloth_ambient"
+        },
+        {
+          "constant": "SLOTH_HURT",
+          "id": "ow:sloth_hurt",
+          "path": "sloth_hurt"
+        },
+        {
+          "constant": "SLOTH_DEATH",
+          "id": "ow:sloth_death",
+          "path": "sloth_death"
+        },
+        {
+          "constant": "SLOTH_EAT",
+          "id": "ow:sloth_eat",
+          "path": "sloth_eat"
+        },
+        {
+          "constant": "SLOTH_CLIMB",
+          "id": "ow:sloth_climb",
+          "path": "sloth_climb"
+        },
+        {
+          "constant": "SLOTH_HOP",
+          "id": "ow:sloth_hop",
+          "path": "sloth_hop"
+        },
+        {
+          "constant": "SLOTH_MOSS_GRAB",
+          "id": "ow:sloth_moss_grab",
+          "path": "sloth_moss_grab"
+        },
+        {
+          "constant": "SLOTH_MOSS_THROW",
+          "id": "ow:sloth_moss_throw",
+          "path": "sloth_moss_throw"
+        },
+        {
+          "constant": "SLOTH_MOSS_SPLAT",
+          "id": "ow:sloth_moss_splat",
+          "path": "sloth_moss_splat"
+        },
+        {
+          "constant": "SLOTH_MOSS_RELOAD",
+          "id": "ow:sloth_moss_reload",
+          "path": "sloth_moss_reload"
+        },
+        {
+          "constant": "SLOTH_REFUSE",
+          "id": "ow:sloth_refuse",
+          "path": "sloth_refuse"
+        },
+        {
+          "constant": "SLOTH_REWIND_DRAW",
+          "id": "ow:sloth_rewind_draw",
+          "path": "sloth_rewind_draw"
+        },
+        {
+          "constant": "SLOTH_REWIND_PUSH",
+          "id": "ow:sloth_rewind_push",
+          "path": "sloth_rewind_push"
+        },
+        {
+          "constant": "SLOTH_REWIND_VICTIM",
+          "id": "ow:sloth_rewind_victim",
+          "path": "sloth_rewind_victim"
+        },
+        {
+          "constant": "SLOTH_REWIND_END",
+          "id": "ow:sloth_rewind_end",
+          "path": "sloth_rewind_end"
+        }
+      ],
+      "taming": {
+        "advancement": "ow:slow_and_steady",
+        "breakout": {
+          "babies_break": false,
+          "below_percent": 80,
+          "level": -1,
+          "level_name": "none",
+          "respects_mob_griefing": true
+        },
+        "experience": 60.0,
+        "food_tags": [
+          {
+            "constant": "SLOTH_FOOD",
+            "entries": [
+              "#minecraft:leaves",
+              "minecraft:moss_block",
+              "minecraft:moss_carpet",
+              "minecraft:azalea",
+              "minecraft:flowering_azalea",
+              "minecraft:vine",
+              "minecraft:glow_lichen"
+            ],
+            "id": "ow:sloth_food"
+          },
+          {
+            "constant": "SLOTH_MOSS_AMMO",
+            "entries": [
+              "#minecraft:leaves",
+              "minecraft:moss_block",
+              "minecraft:moss_carpet",
+              "minecraft:azalea",
+              "minecraft:flowering_azalea",
+              "minecraft:vine",
+              "minecraft:glow_lichen",
+              "minecraft:hanging_roots",
+              "minecraft:short_grass",
+              "minecraft:fern"
+            ],
+            "id": "ow:sloth_moss_ammo"
+          }
+        ],
+        "food_tiers": [
+          {
+            "items_from": "food_tags",
+            "kind": "diet",
+            "portions": 1,
+            "tier": 1
+          },
+          {
+            "item": "minecraft:azalea_leaves",
+            "kind": "preferred",
+            "portions": 2,
+            "tier": 2
+          },
+          {
+            "item": "minecraft:flowering_azalea_leaves",
+            "kind": "adored",
+            "portions": 3,
+            "tier": 3
+          }
+        ],
+        "knockout": {
+          "bonus_lost_on_player_hit_only": false,
+          "flee_threshold_percent": 80,
+          "leash_drag_slack_blocks": 3.0,
+          "leash_drag_snap_blocks": 10.0,
+          "max_bonus_points": 5,
+          "meal_announce_seconds": 3.0,
+          "wake_warning_percent": 15
+        },
+        "somnolence": {
+          "decays": true,
+          "full_bar_asleep_seconds": 33.0,
+          "full_bar_awake_seconds": 16.5,
+          "loss_interval_ticks_asleep": 6,
+          "loss_interval_ticks_awake": 3,
+          "loss_per_second_asleep": 3.3333333333333335,
+          "loss_per_second_awake": 6.666666666666667,
+          "max": 110,
+          "max_max": 132,
+          "max_min": 88,
+          "spread_percent": 20
+        },
+        "tameable": true,
+        "valid_projectiles": [
+          "ow:tranquilizer_arrow",
+          "ow:tranquilizer_wooden_stinger",
+          "ow:slingshot_projectile",
+          "ow:tranquilizer_dart"
+        ]
+      },
+      "textures": [
+        "textures/entity/sloth/moss_entangle_overlay.png",
+        "textures/entity/sloth/rewind_dial.png",
+        "textures/entity/sloth/rewind_dial_hands.png",
+        "textures/entity/sloth/rewind_overlay.png",
+        "textures/entity/sloth/sloth_default.png",
+        "textures/entity/sloth/sloth_grey.png",
+        "textures/entity/sloth/sloth_moss.png",
+        "textures/entity/sloth/sloth_moss_picked.png"
+      ],
+      "tracking": {
+        "client_tracking_range": 5,
+        "fire_immune": false,
+        "loot_table": "ow:entities/sloth",
+        "serializable": true,
+        "spawns_far_from_player": true,
+        "summonable": true,
+        "update_interval": 3
+      },
+      "traits": {
+        "diver": false,
+        "grabber": false,
+        "neutral_mob": false,
+        "rideable": true,
+        "rideable_jumping": false,
+        "tameable": true,
+        "waypoint": true
+      },
+      "translation_key": "entity.ow.sloth",
+      "variants": [
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 0,
+          "name": "DEFAULT",
+          "ordinal": 0
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 1,
+          "name": "GREY",
+          "ordinal": 1
+        }
+      ]
+    },
+    {
+      "abilities": {
+        "cards": [
+          {
+            "desc": {
+              "key": "ow.attacks.mole.secondary.desc",
+              "plain": "La taupe garde encore ce talent sous terre. Il arrivera bientôt.",
+              "translations": {
+                "fr_fr": "La taupe garde encore ce talent sous terre. Il arrivera bientôt."
+              }
+            },
+            "slug": "secondary",
+            "title": {
+              "key": "ow.attacks.mole.secondary.title",
+              "plain": "Talent enfoui",
+              "translations": {
+                "fr_fr": "Talent enfoui"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.mole.ultimate.desc",
+              "plain": "La taupe garde encore son ultime sous terre. Elle se débloquera après %s éliminations.",
+              "translations": {
+                "fr_fr": "La taupe garde encore son ultime sous terre. Elle se débloquera après %s éliminations."
+              }
+            },
+            "slug": "ultimate",
+            "title": {
+              "key": "ow.attacks.mole.ultimate.title",
+              "plain": "Ultime enfouie",
+              "translations": {
+                "fr_fr": "Ultime enfouie"
+              }
+            }
+          }
+        ]
+      },
+      "attack_constants": {
+        "COMBO_HEIGHT": 1.0,
+        "COMBO_KNOCKBACK": 0.2,
+        "COMBO_REACH": 0.8,
+        "COMBO_TIME_MAX": 16,
+        "COMBO_TIME_TO_HIT": 10,
+        "COMBO_WIDTH": 1.3,
+        "FINISHER_KNOCKBACK": 0.55,
+        "FINISHER_TIME_MAX": 20,
+        "FINISHER_TIME_TO_HIT": 14,
+        "MELEE_REACH": 0.9
+      },
+      "attributes": {
+        "minecraft:generic.armor": 0.0,
+        "minecraft:generic.armor_toughness": 0.0,
+        "minecraft:generic.attack_damage": 4.0,
+        "minecraft:generic.attack_knockback": 0.0,
+        "minecraft:generic.burning_time": 1.0,
+        "minecraft:generic.explosion_knockback_resistance": 0.0,
+        "minecraft:generic.fall_damage_multiplier": 1.0,
+        "minecraft:generic.follow_range": 16.0,
+        "minecraft:generic.gravity": 0.08,
+        "minecraft:generic.jump_strength": 0.41999998688697815,
+        "minecraft:generic.knockback_resistance": 0.0,
+        "minecraft:generic.max_absorption": 0.0,
+        "minecraft:generic.max_health": 12.0,
+        "minecraft:generic.movement_efficiency": 0.0,
+        "minecraft:generic.movement_speed": 0.2,
+        "minecraft:generic.oxygen_bonus": 0.0,
+        "minecraft:generic.safe_fall_distance": 3.0,
+        "minecraft:generic.scale": 1.0,
+        "minecraft:generic.step_height": 0.6,
+        "minecraft:generic.water_movement_efficiency": 0.0,
+        "neoforge:nametag_distance": 64.0,
+        "neoforge:swim_speed": 1.0
+      },
+      "class": "net.tiew.operationWild.entity.animals.terrestrial.MoleEntity",
+      "classification": {
+        "boss": false,
+        "family": "terrestrial",
+        "friendly": true,
+        "hierarchy": [
+          "MoleEntity",
+          "OWEntity",
+          "TamableAnimal",
+          "Animal",
+          "AgeableMob",
+          "PathfinderMob",
+          "Mob",
+          "LivingEntity",
+          "Entity",
+          "AttachmentHolder"
+        ],
+        "interfaces": [
+          "IOWEntity",
+          "IOWTamable",
+          "IOWCarriedCompanion"
+        ],
+        "max_instances_per_chunk": 10,
+        "mob_category": "creature",
+        "persistent": true
+      },
+      "client": {
+        "animations": [
+          {
+            "looping": true,
+            "name": "MISC_IDLE",
+            "seconds": 6.0
+          },
+          {
+            "looping": false,
+            "name": "MISC_IDLE_2",
+            "seconds": 4.0
+          },
+          {
+            "looping": true,
+            "name": "WALK",
+            "seconds": 0.6667
+          },
+          {
+            "looping": true,
+            "name": "RUN",
+            "seconds": 0.4167
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE",
+            "seconds": 1.0
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_2",
+            "seconds": 1.0
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_3",
+            "seconds": 1.3333
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_FALL",
+            "seconds": 1.6667
+          },
+          {
+            "looping": true,
+            "name": "SEDATED_REST",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_WAKE",
+            "seconds": 2.3333
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_BURROW",
+            "seconds": 2.5
+          },
+          {
+            "looping": true,
+            "name": "MISC_BURROWED",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_BURROW_IDLE",
+            "seconds": 2.0
+          },
+          {
+            "looping": true,
+            "name": "SWIM",
+            "seconds": 1.3333
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_NAP",
+            "seconds": 1.5
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_NAP_IDLE",
+            "seconds": 1.5
+          },
+          {
+            "looping": true,
+            "name": "NAP",
+            "seconds": 6.0
+          },
+          {
+            "looping": true,
+            "name": "SHOULDER_IDLE",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "CLIMB_ON",
+            "seconds": 1.2917
+          },
+          {
+            "looping": false,
+            "name": "JUMP_OFF",
+            "seconds": 0.7917
+          },
+          {
+            "looping": false,
+            "name": "SHOULDER_SNIFF",
+            "seconds": 2.375
+          }
+        ],
+        "layers": [
+          "MoleLayer"
+        ],
+        "model": "MoleModel",
+        "renderer": "MoleRenderer",
+        "skin": "MoleSkin"
+      },
+      "constants": {
+        "BURROW_DIGGING": 1,
+        "BURROW_EMERGING": 3,
+        "BURROW_HIDDEN": 2,
+        "BURROW_NONE": 0,
+        "CARRIED_SCALE": 0.72,
+        "CLIMB_TICKS": 26,
+        "CROUCH_PITCH_DEGREES": 10.0,
+        "DEFAULT_SKIN_INDEX": 0,
+        "DIG_ANIM_SPEED": 1.25,
+        "DIG_ANIM_SPEED_FAST": 2.7777777,
+        "DIG_TICKS": 40,
+        "DIG_TICKS_FAST": 18,
+        "EMERGE_TICKS": 40,
+        "ENTITY_COLOR": 6251117,
+        "HELD_FIND_TICKS": 26,
+        "HOP_TICKS": 16,
+        "MAX_SOMNOLENCE": 90,
+        "SNIFF_TICKS": 48,
+        "SOMNOLENCE_LOSS_INTERVAL": 3,
+        "TAMING_EXPERIENCE": 20.0,
+        "ULTIMATE_KILLS_REQUIRED": 5
+      },
+      "cosmetics": [],
+      "gameplay": {
+        "allows_unowned_piloting": false,
+        "archetype": {
+          "damage_multiplier": 1.1,
+          "energy_multiplier": 1.0,
+          "health_multiplier": 0.9,
+          "name": "MARAUDER",
+          "speed_multiplier": 1.25
+        },
+        "arena_terrain_mask": 1,
+        "bank_max_angle": 34.0,
+        "can_lean": false,
+        "combo_pause_delay": 2,
+        "default_skin_index": 0,
+        "diet": {
+          "name": "CARNIVOROUS",
+          "saturation_multiplier": 1.0
+        },
+        "entity_color": 6251117,
+        "entity_color_hex": "#5F626D",
+        "fights_in_arena": true,
+        "follow_owner_speed_factor": 11.0,
+        "initial_variant": 0,
+        "mounted_speed_blocks_per_second": 4.0,
+        "nap_particle_forward": 0.45,
+        "nap_particle_height": 0.25,
+        "pitch_max_angle": 45.0,
+        "prefers_cooked_meat": false,
+        "prefers_raw_meat": true,
+        "prefers_vegetables": false,
+        "rider_camera_follows_body_tilt": false,
+        "rider_seat_frame_accurate": true,
+        "rolling_figure": false,
+        "rotation_speed": 0.3,
+        "secondary_attack_count": 1,
+        "secondary_cooldown_ticks": 0,
+        "taming_experience": 20.0,
+        "teleports_to_owner": false,
+        "temperament": "NEUTRAL",
+        "theoretical_scale": 2.0,
+        "unresolved": [
+          "maxUpStep",
+          "getDefaultGravity"
+        ],
+        "walk_speed_blocks_per_second": 4.0
+      },
+      "history": {
+        "created": "2026-12-08T17:01:53.7713275+01:00",
+        "created_date": "2026-12-08",
+        "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/MoleEntity.java",
+        "last_modified": "2026-12-08T17:12:40.253067+01:00",
+        "last_modified_date": "2026-12-08",
+        "size_bytes": 61098
+      },
+      "id": "ow:mole",
+      "loot": {
+        "drops": [],
+        "table": "ow:entities/mole",
+        "table_json": {
+          "type": "minecraft:entity"
+        }
+      },
+      "mount": {
+        "base_rider_y_offset": 0.3374999910593033,
+        "changes_speed_during_combo": false,
+        "combo_speed_multiplier": 0.0,
+        "increases_speed_during_sprint": false,
+        "leaping_vehicle": false,
+        "max_vital_energy": 200.0,
+        "needs_saddle": false,
+        "rideable": true,
+        "rider_anim_y_offset": 0.0,
+        "run_speed_multiplier": 0.0,
+        "vital_energy_level_gain": 0.5,
+        "vital_energy_recuperation": 0.3,
+        "walk_speed_multiplier": 0.0,
+        "water_speed_divider": 0.0
+      },
+      "names": {
+        "fr_fr": "Taupe"
+      },
+      "path": "mole",
       "piste": {
         "available": true,
         "node_count": 42,
@@ -30451,93 +31629,63 @@
         "spawns_naturally": false,
         "tier": "none"
       },
-      "simple_class": "SlothEntity",
+      "simple_class": "MoleEntity",
       "size": {
-        "eye_height": 0.765,
+        "eye_height": 0.3825,
         "fixed": false,
-        "height": 0.9,
-        "theoretical_scale": 1.6,
-        "width": 0.9
+        "height": 0.45,
+        "theoretical_scale": 2.0,
+        "width": 0.6
       },
       "sounds": [
         {
-          "constant": "SLOTH_AMBIENT",
-          "id": "ow:sloth_ambient",
-          "path": "sloth_ambient"
+          "constant": "MOLE_AMBIENT",
+          "id": "ow:mole_ambient",
+          "path": "mole_ambient"
         },
         {
-          "constant": "SLOTH_HURT",
-          "id": "ow:sloth_hurt",
-          "path": "sloth_hurt"
+          "constant": "MOLE_HURT",
+          "id": "ow:mole_hurt",
+          "path": "mole_hurt"
         },
         {
-          "constant": "SLOTH_DEATH",
-          "id": "ow:sloth_death",
-          "path": "sloth_death"
+          "constant": "MOLE_DEATH",
+          "id": "ow:mole_death",
+          "path": "mole_death"
         },
         {
-          "constant": "SLOTH_EAT",
-          "id": "ow:sloth_eat",
-          "path": "sloth_eat"
+          "constant": "MOLE_DIG",
+          "id": "ow:mole_dig",
+          "path": "mole_dig"
         },
         {
-          "constant": "SLOTH_CLIMB",
-          "id": "ow:sloth_climb",
-          "path": "sloth_climb"
+          "constant": "MOLE_EMERGE",
+          "id": "ow:mole_emerge",
+          "path": "mole_emerge"
         },
         {
-          "constant": "SLOTH_HOP",
-          "id": "ow:sloth_hop",
-          "path": "sloth_hop"
+          "constant": "MOLE_SNIFF",
+          "id": "ow:mole_sniff",
+          "path": "mole_sniff"
         },
         {
-          "constant": "SLOTH_MOSS_GRAB",
-          "id": "ow:sloth_moss_grab",
-          "path": "sloth_moss_grab"
+          "constant": "MOLE_CLIMB",
+          "id": "ow:mole_climb",
+          "path": "mole_climb"
         },
         {
-          "constant": "SLOTH_MOSS_THROW",
-          "id": "ow:sloth_moss_throw",
-          "path": "sloth_moss_throw"
+          "constant": "MOLE_HOP",
+          "id": "ow:mole_hop",
+          "path": "mole_hop"
         },
         {
-          "constant": "SLOTH_MOSS_SPLAT",
-          "id": "ow:sloth_moss_splat",
-          "path": "sloth_moss_splat"
-        },
-        {
-          "constant": "SLOTH_MOSS_RELOAD",
-          "id": "ow:sloth_moss_reload",
-          "path": "sloth_moss_reload"
-        },
-        {
-          "constant": "SLOTH_REFUSE",
-          "id": "ow:sloth_refuse",
-          "path": "sloth_refuse"
-        },
-        {
-          "constant": "SLOTH_REWIND_DRAW",
-          "id": "ow:sloth_rewind_draw",
-          "path": "sloth_rewind_draw"
-        },
-        {
-          "constant": "SLOTH_REWIND_PUSH",
-          "id": "ow:sloth_rewind_push",
-          "path": "sloth_rewind_push"
-        },
-        {
-          "constant": "SLOTH_REWIND_VICTIM",
-          "id": "ow:sloth_rewind_victim",
-          "path": "sloth_rewind_victim"
-        },
-        {
-          "constant": "SLOTH_REWIND_END",
-          "id": "ow:sloth_rewind_end",
-          "path": "sloth_rewind_end"
+          "constant": "MOLE_FIND",
+          "id": "ow:mole_find",
+          "path": "mole_find"
         }
       ],
       "taming": {
-        "advancement": "ow:slow_and_steady",
+        "advancement": "ow:living_shovel",
         "breakout": {
           "babies_break": false,
           "below_percent": 80,
@@ -30545,36 +31693,27 @@
           "level_name": "none",
           "respects_mob_griefing": true
         },
-        "experience": 60.0,
+        "experience": 20.0,
         "food_tags": [
           {
-            "constant": "SLOTH_FOOD",
-            "entries": [
-              "#minecraft:leaves",
-              "minecraft:moss_block",
-              "minecraft:moss_carpet",
-              "minecraft:azalea",
-              "minecraft:flowering_azalea",
-              "minecraft:vine",
-              "minecraft:glow_lichen"
-            ],
-            "id": "ow:sloth_food"
+            "constant": "MOLE_FOOD",
+            "id": "ow:mole_food"
           },
           {
-            "constant": "SLOTH_MOSS_AMMO",
-            "entries": [
-              "#minecraft:leaves",
-              "minecraft:moss_block",
-              "minecraft:moss_carpet",
-              "minecraft:azalea",
-              "minecraft:flowering_azalea",
-              "minecraft:vine",
-              "minecraft:glow_lichen",
-              "minecraft:hanging_roots",
-              "minecraft:short_grass",
-              "minecraft:fern"
-            ],
-            "id": "ow:sloth_moss_ammo"
+            "constant": "MOLE_COMMON_FINDS",
+            "id": "ow:mole_common_finds"
+          },
+          {
+            "constant": "MOLE_RARE_FINDS",
+            "id": "ow:mole_rare_finds"
+          },
+          {
+            "constant": "MOLE_PRECIOUS_FINDS",
+            "id": "ow:mole_precious_finds"
+          },
+          {
+            "constant": "MOLE_DIGGABLE",
+            "id": "ow:mole_diggable"
           }
         ],
         "food_tiers": [
@@ -30585,13 +31724,13 @@
             "tier": 1
           },
           {
-            "item": "minecraft:azalea_leaves",
+            "item": "minecraft:rotten_flesh",
             "kind": "preferred",
             "portions": 2,
             "tier": 2
           },
           {
-            "item": "minecraft:flowering_azalea_leaves",
+            "item": "minecraft:spider_eye",
             "kind": "adored",
             "portions": 3,
             "tier": 3
@@ -30608,15 +31747,15 @@
         },
         "somnolence": {
           "decays": true,
-          "full_bar_asleep_seconds": 33.0,
-          "full_bar_awake_seconds": 16.5,
+          "full_bar_asleep_seconds": 27.0,
+          "full_bar_awake_seconds": 13.5,
           "loss_interval_ticks_asleep": 6,
           "loss_interval_ticks_awake": 3,
           "loss_per_second_asleep": 3.3333333333333335,
           "loss_per_second_awake": 6.666666666666667,
-          "max": 110,
-          "max_max": 132,
-          "max_min": 88,
+          "max": 90,
+          "max_max": 108,
+          "max_min": 72,
           "spread_percent": 20
         },
         "tameable": true,
@@ -30628,19 +31767,15 @@
         ]
       },
       "textures": [
-        "textures/entity/sloth/moss_entangle_overlay.png",
-        "textures/entity/sloth/rewind_dial.png",
-        "textures/entity/sloth/rewind_dial_hands.png",
-        "textures/entity/sloth/rewind_overlay.png",
-        "textures/entity/sloth/sloth_default.png",
-        "textures/entity/sloth/sloth_grey.png",
-        "textures/entity/sloth/sloth_moss.png",
-        "textures/entity/sloth/sloth_moss_picked.png"
+        "textures/entity/mole/mole_brown.png",
+        "textures/entity/mole/mole_dark.png",
+        "textures/entity/mole/mole_default.png",
+        "textures/entity/mole/mole_faded.png"
       ],
       "tracking": {
         "client_tracking_range": 5,
         "fire_immune": false,
-        "loot_table": "ow:entities/sloth",
+        "loot_table": "ow:entities/mole",
         "serializable": true,
         "spawns_far_from_player": true,
         "summonable": true,
@@ -30655,7 +31790,7 @@
         "tameable": true,
         "waypoint": true
       },
-      "translation_key": "entity.ow.sloth",
+      "translation_key": "entity.ow.mole",
       "variants": [
         {
           "cosmetic": false,
@@ -30668,9 +31803,28 @@
           "cosmetic": false,
           "deprecated": false,
           "id": 1,
-          "name": "GREY",
+          "name": "BROWN",
           "ordinal": 1
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 2,
+          "name": "FADED",
+          "ordinal": 2
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 3,
+          "name": "DARK",
+          "ordinal": 3
         }
+      ],
+      "wild_behaviors": [
+        "MoleBurrowTravelGoal",
+        "MoleEscapeBurrowGoal",
+        "MoleProspectGoal"
       ]
     },
     {
@@ -31990,6 +33144,8 @@
       "MANTA_SPIN": 54,
       "MANTA_VORTEX": 55,
       "MIMICRY": 35,
+      "MOLE_SECONDARY": 62,
+      "MOLE_ULTIMATE": 63,
       "MOUTH_SLAM": 3,
       "NAP_ULTIMATE": 6,
       "OARFISH_SECONDARY": 58,
@@ -32604,7 +33760,7 @@
               "fr_fr": "La Langue-Liane porte à 22 blocs et la Langue Vigilante surveille jusqu'à 10 blocs."
             }
           },
-          "icon": "ow:textures/misc/attacks/chameleon_upgrading_skill_0.png",
+          "icon": "ow:textures/misc/attacks/peacock_upgrading_skill_1.png",
           "id": 6,
           "name": {
             "key": "piste.attack.6.name",
@@ -32773,6 +33929,42 @@
             "plain": "À venir",
             "translations": {
               "fr_fr": "À venir"
+            }
+          }
+        },
+        {
+          "description": {
+            "key": "piste.attack.16.desc",
+            "plain": "La Boule de Mousse éclate 50 % plus large et fige ses cibles 7 s au lieu de 4.",
+            "translations": {
+              "fr_fr": "La Boule de Mousse éclate 50 % plus large et fige ses cibles 7 s au lieu de 4."
+            }
+          },
+          "icon": "ow:textures/misc/attacks/peacock_upgrading_skill_1.png",
+          "id": 16,
+          "name": {
+            "key": "piste.attack.16.name",
+            "plain": "Mousse Étendue",
+            "translations": {
+              "fr_fr": "Mousse Étendue"
+            }
+          }
+        },
+        {
+          "description": {
+            "key": "piste.attack.17.desc",
+            "plain": "L'ultime vous renvoie, vous et votre épaule, 10 s en arrière, sans attente ni cadran.",
+            "translations": {
+              "fr_fr": "L'ultime vous renvoie, vous et votre épaule, 10 s en arrière, sans attente ni cadran."
+            }
+          },
+          "icon": "ow:textures/misc/attacks/condor_upgrading_skill_1.png",
+          "id": 17,
+          "name": {
+            "key": "piste.attack.17.name",
+            "plain": "Rembobinage Personnel",
+            "translations": {
+              "fr_fr": "Rembobinage Personnel"
             }
           }
         }
@@ -34496,6 +35688,19 @@
     {
       "class": "DeferredSpawnEggItem",
       "fire_resistant": false,
+      "id": "ow:mole_spawn_egg",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Œuf d'apparition de taupe"
+      },
+      "path": "mole_spawn_egg",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.mole_spawn_egg"
+    },
+    {
+      "class": "DeferredSpawnEggItem",
+      "fire_resistant": false,
       "id": "ow:hammerhead_shark_spawn_egg",
       "max_damage": 0,
       "max_stack_size": 64,
@@ -35063,7 +36268,7 @@
   "meta": {
     "generator": "OW Wiki Data",
     "languages": {
-      "fr_fr": 1503
+      "fr_fr": 1524
     },
     "mod_id": "ow",
     "mod_version": "0.0.1",
@@ -38094,6 +39299,51 @@
       "path": "sloth_rewind_end"
     },
     {
+      "constant": "MOLE_AMBIENT",
+      "id": "ow:mole_ambient",
+      "path": "mole_ambient"
+    },
+    {
+      "constant": "MOLE_HURT",
+      "id": "ow:mole_hurt",
+      "path": "mole_hurt"
+    },
+    {
+      "constant": "MOLE_DEATH",
+      "id": "ow:mole_death",
+      "path": "mole_death"
+    },
+    {
+      "constant": "MOLE_DIG",
+      "id": "ow:mole_dig",
+      "path": "mole_dig"
+    },
+    {
+      "constant": "MOLE_EMERGE",
+      "id": "ow:mole_emerge",
+      "path": "mole_emerge"
+    },
+    {
+      "constant": "MOLE_SNIFF",
+      "id": "ow:mole_sniff",
+      "path": "mole_sniff"
+    },
+    {
+      "constant": "MOLE_CLIMB",
+      "id": "ow:mole_climb",
+      "path": "mole_climb"
+    },
+    {
+      "constant": "MOLE_HOP",
+      "id": "ow:mole_hop",
+      "path": "mole_hop"
+    },
+    {
+      "constant": "MOLE_FIND",
+      "id": "ow:mole_find",
+      "path": "mole_find"
+    },
+    {
       "constant": "PEACOCK_IDLE",
       "id": "ow:peacock_idle",
       "path": "peacock_idle"
@@ -38509,6 +39759,10 @@
         "id": "ow:red_panda_sweets"
       },
       {
+        "constant": "MOLE_DIGGABLE",
+        "id": "ow:mole_diggable"
+      },
+      {
         "constant": "BEAST_PROOF",
         "entries": [
           "minecraft:reinforced_deepslate"
@@ -38793,6 +40047,22 @@
           "minecraft:fern"
         ],
         "id": "ow:sloth_moss_ammo"
+      },
+      {
+        "constant": "MOLE_FOOD",
+        "id": "ow:mole_food"
+      },
+      {
+        "constant": "MOLE_COMMON_FINDS",
+        "id": "ow:mole_common_finds"
+      },
+      {
+        "constant": "MOLE_RARE_FINDS",
+        "id": "ow:mole_rare_finds"
+      },
+      {
+        "constant": "MOLE_PRECIOUS_FINDS",
+        "id": "ow:mole_precious_finds"
       },
       {
         "constant": "GORILLA_FOOD",
@@ -44255,6 +45525,18 @@
           ]
         },
         {
+          "archetype": "MARAUDER",
+          "danger": 1.0,
+          "fights_in_arena": true,
+          "id": "ow:mole",
+          "path": "mole",
+          "probe_resolved": true,
+          "terrain_mask": 1,
+          "terrains": [
+            "TERRESTRIAL"
+          ]
+        },
+        {
           "archetype": "ASSASSIN",
           "danger": 1.0,
           "fights_in_arena": true,
@@ -44969,6 +46251,11 @@
           "carries_flag": false,
           "id": "ow:sloth",
           "model": "SlothModel"
+        },
+        {
+          "carries_flag": false,
+          "id": "ow:mole",
+          "model": "MoleModel"
         },
         {
           "carries_flag": false,
@@ -49454,6 +50741,19 @@
           "danger": 1.0,
           "id": "ow:sloth",
           "path": "sloth",
+          "value_by_level": {
+            "1": 11.4,
+            "10": 24.0,
+            "25": 45.0,
+            "40": 66.0,
+            "49": 78.6,
+            "50": 255.0
+          }
+        },
+        {
+          "danger": 1.0,
+          "id": "ow:mole",
+          "path": "mole",
           "value_by_level": {
             "1": 11.4,
             "10": 24.0,

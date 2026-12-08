@@ -114,6 +114,16 @@ public class OWSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_REWIND_PUSH = registerSoundEvent("sloth_rewind_push");
     public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_REWIND_VICTIM = registerSoundEvent("sloth_rewind_victim");
     public static final DeferredHolder<SoundEvent, SoundEvent> SLOTH_REWIND_END = registerSoundEvent("sloth_rewind_end");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOLE_AMBIENT = registerSoundEvent("mole_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOLE_HURT = registerSoundEvent("mole_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOLE_DEATH = registerSoundEvent("mole_death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOLE_DIG = registerSoundEvent("mole_dig");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOLE_EMERGE = registerSoundEvent("mole_emerge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOLE_SNIFF = registerSoundEvent("mole_sniff");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOLE_CLIMB = registerSoundEvent("mole_climb");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOLE_HOP = registerSoundEvent("mole_hop");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOLE_FIND = registerSoundEvent("mole_find");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOLE_TOSS = registerSoundEvent("mole_toss");
 
     public static final DeferredHolder<SoundEvent, SoundEvent> PEACOCK_IDLE = registerSoundEvent("peacock_idle");
     public static final DeferredHolder<SoundEvent, SoundEvent> PEACOCK_HURT = registerSoundEvent("peacock_hurt");

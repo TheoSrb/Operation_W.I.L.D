@@ -109,6 +109,8 @@ public class OWAttacksHandler {
     public static final int OARFISH_ULTIMATE_ID = OWAttackIds.OARFISH_ULTIMATE;
     public static final int SLOTH_MOSS_BALL_ID = OWAttackIds.SLOTH_MOSS_BALL;
     public static final int SLOTH_REWIND_ID = OWAttackIds.SLOTH_REWIND;
+    public static final int MOLE_SECONDARY_ID = OWAttackIds.MOLE_SECONDARY;
+    public static final int MOLE_ULTIMATE_ID = OWAttackIds.MOLE_ULTIMATE;
     public static final int VULTURE_SOAR_ID = OWAttackIds.VULTURE_SOAR;
     public static final int VULTURE_GUST_ID = OWAttackIds.VULTURE_GUST;
     public static final int VULTURE_ULTIMATE_ID = OWAttackIds.VULTURE_ULTIMATE;
@@ -284,6 +286,11 @@ public class OWAttacksHandler {
         registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.class, OWAttacksConstants.Sloth.COMBO_TIME_TO_HIT + 2);
         register(net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.class, SlothAttacks.MOSS_BALL);
         register(net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.class, SlothAttacks.REWIND);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.class, 80, 120);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.class, OWAttacksConstants.Mole.COMBO_TIME_TO_HIT + 2);
+        register(net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.class, MoleAttacks.SECONDARY);
+        register(net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.class, MoleAttacks.ULTIMATE);
     }
 
     public static List<OWAttack> getAttacks(Class<?> entityClass) {
@@ -885,6 +892,29 @@ public class OWAttacksHandler {
                 entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity sloth ? sloth.getMossHits() : 0,
                 OWAttacksConstants.Sloth.REWIND_HITS_REQUIRED
         ).withUltimateDuration(OWAttacksConstants.Sloth.REWIND_DURATION_MS);
+    }
+
+    public static class MoleAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                MOLE_SECONDARY_ID,
+                OW_ATTACK_0,
+                OWAttacksConstants.Mole.TOSS_ENERGY,
+                entity -> { },
+                OWAttacksConstants.Mole.TOSS_COOLDOWN_TICKS
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                MOLE_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity mole
+                        && mole.getUltimateKillCount() >= net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.ULTIMATE_KILLS_REQUIRED)
+                .withUnlockProgress(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity mole
+                        ? Math.min(1f, (float) mole.getUltimateKillCount() / net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.ULTIMATE_KILLS_REQUIRED) : 0f)
+                .withUltimateDuration(OWAttacksConstants.Mole.MOUNDS_DURATION_MS);
     }
 
     public static class OarfishAttacks {

@@ -76,6 +76,7 @@ public class OWHeadHitboxProvider implements DataProvider {
             Map.entry("oarfish", Options.DEFAULT.baby(1.4f, 0.5f).exclude("body_0").excludeCubes("head#2", "head#3", "head#4", "head#8", "head#9")),
             Map.entry("orca", Options.DEFAULT.baby(1.5f, 0.6f).excludeCubes("head#0")),
             Map.entry("sloth", Options.DEFAULT.baby(1.5f, 0.5f)),
+            Map.entry("mole", Options.DEFAULT.baby(1.5f, 0.5f)),
             Map.entry("boa", Options.DEFAULT.cover("body_0").exclude("body_1")));
 
     private record Bone(String name, ModelPart part) {}
