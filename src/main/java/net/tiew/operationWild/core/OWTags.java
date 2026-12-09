@@ -102,6 +102,7 @@ public class OWTags {
         public static final TagKey<Item> KOMODO_DRAGON_FOOD = tag("komodo_dragon_food");
 
         public static final TagKey<Item> RHINOCEROS_FOOD = tag("rhinoceros_food");
+        public static final TagKey<Item> ORANGUTAN_FOOD = tag("orangutan_food");
 
         public static final TagKey<Item> WALRUS_FOOD = tag("walrus_food");
 

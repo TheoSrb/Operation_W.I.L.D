@@ -20,6 +20,7 @@ public final class OWPisteGraphs {
         BY_SPECIES.put("WhaleEntity", buildCrocodile());
         BY_SPECIES.put("KomodoDragonEntity", buildCrocodile());
         BY_SPECIES.put("RhinocerosEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
+        BY_SPECIES.put("OrangutanEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
         BY_SPECIES.put("WalrusEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
         BY_SPECIES.put("MantaEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
         BY_SPECIES.put("OarfishEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));

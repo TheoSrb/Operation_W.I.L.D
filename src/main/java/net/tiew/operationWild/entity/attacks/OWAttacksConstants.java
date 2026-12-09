@@ -1786,4 +1786,76 @@ public class OWAttacksConstants {
         public static final int SHATTER_FIRST_TICK = 3;
         public static final int SHATTER_RING_DELAY = 2;
     }
+
+    public static class Orangutan {
+        public static final int COMBO_TIME_MAX = 24;
+        public static final int COMBO_TIME_TO_HIT = 13;
+        public static final int KICK_TIME_MAX = 30;
+        public static final int KICK_TIME_TO_HIT = 17;
+        public static final int KICK_RECOVERY = 12;
+        public static final double COMBO_WIDTH = 3.0;
+        public static final double COMBO_HEIGHT = 2.6;
+        public static final double COMBO_REACH = 1.9;
+        public static final double KICK_REACH = 2.3;
+        public static final float COMBO_KNOCKBACK = 0.7f;
+        public static final float KICK_KNOCKBACK = 1.4f;
+        public static final float KICK_DAMAGE_BONUS = 0.3f;
+        public static final double MELEE_REACH = 2.7;
+
+        public static final float GRAB_ENERGY = 45f;
+        public static final int GRAB_COOLDOWN_TICKS = 200;
+        public static final int GRAB_REACH_TICKS = 10;
+        public static final int GRAB_CATCH_FROM_TICK = 4;
+        public static final int GRAB_CATCH_UNTIL_TICK = 8;
+        public static final int GRAB_MISS_TICKS = 9;
+        public static final double GRAB_REACH = 2.9;
+        public static final double GRAB_REACH_RADIUS = 0.75;
+        public static final float GRAB_MAX_THEORETICAL_SCALE = 9f;
+        public static final double GRAB_MAX_WIDTH = 1.45;
+        public static final double GRAB_MAX_HEIGHT = 2.4;
+        public static final int GRAB_MAX_HOLD_TICKS = 160;
+        public static final int GRAB_START_TIMEOUT = 70;
+        public static final int GRAB_MAX_TIMEOUT = 160;
+        public static final int GRAB_STRUGGLE_REDUCTION = 11;
+        public static final int SLAM_TICKS = 10;
+        public static final int SLAM_IMPACT_TICK = 5;
+        public static final float SLAM_DAMAGE = 0.42f;
+        public static final int THROW_TICKS = 9;
+        public static final int THROW_RELEASE_TICK = 4;
+        public static final double THROW_FORWARD = 1.45;
+        public static final double THROW_LIFT = 0.55;
+        public static final float THROW_DAMAGE = 0.35f;
+
+        public static final float LEAP_ENERGY = 50f;
+        public static final int LEAP_COOLDOWN_TICKS = 160;
+        public static final long LEAP_CHARGE_MIN_MS = 250L;
+        public static final long LEAP_CHARGE_MAX_MS = 1500L;
+        public static final double LEAP_MIN_VELOCITY = 0.92;
+        public static final double LEAP_MAX_VELOCITY = 1.62;
+        public static final int LEAP_DIVE_LOCK_TICKS = 4;
+        public static final double HEEL_DIVE_VELOCITY = -1.75;
+        public static final double HEEL_RADIUS_BASE = 2.6;
+        public static final double HEEL_RADIUS_PER_BLOCK = 0.22;
+        public static final double HEEL_RADIUS_MAX = 6.0;
+        public static final float HEEL_DAMAGE_BASE = 0.8f;
+        public static final float HEEL_DAMAGE_PER_BLOCK = 0.07f;
+        public static final float HEEL_DAMAGE_MAX = 2.0f;
+        public static final double HEEL_LIFT = 0.62;
+        public static final double HEEL_PUSH = 0.7;
+        public static final int HEEL_IMPACT_TICKS = 18;
+
+        public static final int FRACAS_KILLS_REQUIRED = 5;
+        public static final int FRACAS_COOLDOWN_TICKS = 1200;
+        public static final int FRACAS_TICKS = 52;
+        public static final int FRACAS_IMPACT_TICK = 22;
+        public static final long FRACAS_DURATION_MS = 2600L;
+        public static final int FRACAS_ROWS = 15;
+        public static final int FRACAS_ROW_DELAY = 2;
+        public static final double FRACAS_START = 1.8;
+        public static final double FRACAS_HALF_WIDTH_START = 1.0;
+        public static final double FRACAS_HALF_WIDTH_END = 3.6;
+        public static final float FRACAS_DAMAGE = 1.5f;
+        public static final double FRACAS_LIFT = 0.95;
+        public static final double FRACAS_PUSH = 0.45;
+    }
 }

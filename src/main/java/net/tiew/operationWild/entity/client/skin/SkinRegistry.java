@@ -13,6 +13,7 @@ import net.tiew.operationWild.entity.variants.KangarooVariant;
 import net.tiew.operationWild.entity.variants.KodiakVariant;
 import net.tiew.operationWild.entity.variants.KomodoDragonVariant;
 import net.tiew.operationWild.entity.variants.RhinocerosVariant;
+import net.tiew.operationWild.entity.variants.OrangutanVariant;
 import net.tiew.operationWild.entity.variants.MantaVariant;
 import net.tiew.operationWild.entity.variants.OarfishVariant;
 import net.tiew.operationWild.entity.variants.SlothVariant;
@@ -153,6 +154,39 @@ public final class SkinRegistry {
 
         public static RhinocerosSkin get(RhinocerosVariant variant) {
             return REGISTRY.getOrDefault(variant, REGISTRY.get(RhinocerosVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class OrangutanSkins {
+
+        private static final Map<OrangutanVariant, OrangutanSkin> REGISTRY = new EnumMap<>(OrangutanVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/orangutan/" + path);
+        }
+
+        static {
+            register(OrangutanVariant.DEFAULT, OrangutanSkin.base(tex("orangutan_default.png")));
+            register(OrangutanVariant.SUMATRA, OrangutanSkin.base(tex("orangutan_sumatra.png")));
+            register(OrangutanVariant.DARK, OrangutanSkin.base(tex("orangutan_dark.png")));
+        }
+
+        public static void register(OrangutanVariant variant, OrangutanSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static OrangutanSkin get(OrangutanVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(OrangutanVariant.DEFAULT));
         }
 
         public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {

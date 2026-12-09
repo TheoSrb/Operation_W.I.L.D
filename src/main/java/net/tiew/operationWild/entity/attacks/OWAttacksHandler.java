@@ -111,6 +111,9 @@ public class OWAttacksHandler {
     public static final int SLOTH_REWIND_ID = OWAttackIds.SLOTH_REWIND;
     public static final int MOLE_SECONDARY_ID = OWAttackIds.MOLE_SECONDARY;
     public static final int MOLE_ULTIMATE_ID = OWAttackIds.MOLE_ULTIMATE;
+    public static final int ORANGUTAN_GRAB_ID = OWAttackIds.ORANGUTAN_GRAB;
+    public static final int ORANGUTAN_LEAP_ID = OWAttackIds.ORANGUTAN_LEAP;
+    public static final int ORANGUTAN_ULTIMATE_ID = OWAttackIds.ORANGUTAN_ULTIMATE;
     public static final int VULTURE_SOAR_ID = OWAttackIds.VULTURE_SOAR;
     public static final int VULTURE_GUST_ID = OWAttackIds.VULTURE_GUST;
     public static final int VULTURE_ULTIMATE_ID = OWAttackIds.VULTURE_ULTIMATE;
@@ -254,6 +257,13 @@ public class OWAttacksHandler {
                 OWAttacksConstants.Rhinoceros.COMBO_TIME_TO_HIT + 2);
         register(net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity.class, RhinocerosAttacks.CHARGE);
         register(net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity.class, RhinocerosAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.class, 176, 160);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.class,
+                OWAttacksConstants.Orangutan.COMBO_TIME_TO_HIT + 2);
+        register(net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.class, OrangutanAttacks.GRAB);
+        register(net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.class, OrangutanAttacks.LEAP);
+        register(net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.class, OrangutanAttacks.ULTIMATE);
 
         registerCardOrigin(net.tiew.operationWild.entity.animals.aquatic.WalrusEntity.class, 196, 20);
         registerComboMaxTimer(net.tiew.operationWild.entity.animals.aquatic.WalrusEntity.class,
@@ -915,6 +925,39 @@ public class OWAttacksHandler {
                 .withUnlockProgress(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity mole
                         ? Math.min(1f, (float) mole.getUltimateKillCount() / net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.ULTIMATE_KILLS_REQUIRED) : 0f)
                 .withUltimateDuration(OWAttacksConstants.Mole.MOUNDS_DURATION_MS);
+    }
+
+    public static class OrangutanAttacks {
+
+        public static final OWAttack GRAB = new OWAttack(
+                ORANGUTAN_GRAB_ID,
+                OW_ATTACK_0,
+                OWAttacksConstants.Orangutan.GRAB_ENERGY,
+                entity -> { },
+                OWAttacksConstants.Orangutan.GRAB_COOLDOWN_TICKS
+        );
+
+        public static final OWAttack LEAP = new OWAttack(
+                ORANGUTAN_LEAP_ID,
+                OW_ATTACK_0,
+                OWAttacksConstants.Orangutan.LEAP_ENERGY,
+                entity -> { },
+                OWAttacksConstants.Orangutan.LEAP_COOLDOWN_TICKS
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                ORANGUTAN_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                OWAttacksConstants.Orangutan.FRACAS_COOLDOWN_TICKS
+        ).withUnlockCondition(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity orangutan
+                        && orangutan.getUltimateKillCount() >= OWAttacksConstants.Orangutan.FRACAS_KILLS_REQUIRED)
+                .withUnlockProgress(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity orangutan
+                        ? Math.min(1f, (float) orangutan.getUltimateKillCount() / OWAttacksConstants.Orangutan.FRACAS_KILLS_REQUIRED) : 0f)
+                .withUnlockCounter(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity orangutan
+                        ? orangutan.getUltimateKillCount() : 0, OWAttacksConstants.Orangutan.FRACAS_KILLS_REQUIRED)
+                .withUltimateDuration(OWAttacksConstants.Orangutan.FRACAS_DURATION_MS);
     }
 
     public static class OarfishAttacks {

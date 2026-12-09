@@ -82,6 +82,16 @@ public record OWEntityGrabManagerPacket(boolean isRightClickDown) implements Cus
                 return;
             }
 
+            net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity orangutan = captor(player, net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.class,
+                o -> o.holdsPrey(player));
+            if (orangutan != null) {
+                struggle(orangutan, orangutan.getGrabTimeout(), orangutan.getGrabMaxTimeout(),
+                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Orangutan.GRAB_STRUGGLE_REDUCTION,
+                        orangutan::setGrabTimeout, orangutan.getGrabPhase() == net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.GRAB_HOLD,
+                        orangutan::breakFreeFromGrab);
+                return;
+            }
+
             KangarooEntity kangaroo = captor(player, KangarooEntity.class,
                     k -> k.getDrownVictim() == player);
             if (kangaroo != null) {

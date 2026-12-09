@@ -80,6 +80,7 @@ public class OWEntityLootTableProvider extends EntityLootSubProvider {
         this.add(OWEntityRegistry.CHAMELEON.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.TARANTULA.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.GORILLA.get(), LootTable.lootTable());
+        this.add(OWEntityRegistry.ORANGUTAN.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.HIPPOPOTAMUS.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.LION.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.PEACOCK.get(), LootTable.lootTable()

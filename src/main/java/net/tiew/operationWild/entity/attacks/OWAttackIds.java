@@ -67,6 +67,9 @@ public final class OWAttackIds {
     public static final int SLOTH_REWIND = 61;
     public static final int MOLE_SECONDARY = 62;
     public static final int MOLE_ULTIMATE = 63;
+    public static final int ORANGUTAN_GRAB = 64;
+    public static final int ORANGUTAN_LEAP = 65;
+    public static final int ORANGUTAN_ULTIMATE = 66;
 
     private static final Set<Integer> ULTIMATES = Set.of(
             SHADOW_STRIKE,
@@ -95,7 +98,8 @@ public final class OWAttackIds {
             HAMMERHEAD_FRENZY,
             OARFISH_ULTIMATE,
             SLOTH_REWIND,
-            MOLE_ULTIMATE
+            MOLE_ULTIMATE,
+            ORANGUTAN_ULTIMATE
     );
 
     public static boolean isUltimate(int id) {

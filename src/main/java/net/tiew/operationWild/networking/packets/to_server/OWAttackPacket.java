@@ -241,6 +241,45 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                 return;
             }
 
+            if (packet.attackId() == OWAttackIds.ORANGUTAN_GRAB
+                    && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity grabber) {
+                if (packet.action() != ACTION_EXECUTE) return;
+                int grabAction = Math.round(packet.value());
+                if (!grabber.handleGrabAction(grabAction)
+                        && grabAction == net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.GRAB_ACTION_START) {
+                    reject(player, entity, packet);
+                }
+                return;
+            }
+
+            if (packet.attackId() == OWAttackIds.ORANGUTAN_LEAP
+                    && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity leaper) {
+                switch (packet.action()) {
+                    case ACTION_CHARGE_START -> {
+                        entity.markServerChargeStart(packet.attackId());
+                        leaper.startLeapCharge();
+                    }
+                    case ACTION_CHARGE_CANCEL -> {
+                        entity.clearServerChargeStart(packet.attackId());
+                        leaper.cancelLeapCharge();
+                    }
+                    case ACTION_CHARGE_RELEASE -> {
+                        float factor = guardChargedRelease(player, entity, packet,
+                                net.tiew.operationWild.entity.attacks.OWAttacksConstants.Orangutan.LEAP_ENERGY,
+                                net.tiew.operationWild.entity.attacks.OWAttacksConstants.Orangutan.LEAP_CHARGE_MIN_MS,
+                                net.tiew.operationWild.entity.attacks.OWAttacksConstants.Orangutan.LEAP_CHARGE_MAX_MS, true);
+                        if (factor < 0f) {
+                            leaper.cancelLeapCharge();
+                            return;
+                        }
+                        if (!leaper.performLeap(factor)) reject(player, entity, packet);
+                    }
+                    case ACTION_EXECUTE -> leaper.startHeelDive();
+                    default -> { }
+                }
+                return;
+            }
+
             if (packet.attackId() == OWAttackIds.SLOTH_MOSS_BALL && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity slothMoss) {
                 if (packet.action() == ACTION_EXECUTE) slothMoss.useMossBall();
                 return;
@@ -398,6 +437,9 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                         case OWAttackIds.MOLE_ULTIMATE ->
                                 entity instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity moleMounds
                                         && moleMounds.activateMolehills();
+                        case OWAttackIds.ORANGUTAN_ULTIMATE ->
+                                entity instanceof net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity orangutanFracas
+                                        && orangutanFracas.activateFracas();
                         case OWAttackIds.KOMODO_ULTIMATE, OWAttackIds.RHINO_ULTIMATE, OWAttackIds.VULTURE_ULTIMATE -> false;
                         default -> true;
                     };

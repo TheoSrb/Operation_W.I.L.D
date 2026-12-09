@@ -23,6 +23,7 @@ import net.tiew.operationWild.entity.animals.aquatic.OrcaEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.BoaEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.KangarooEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.KodiakEntity;
+import net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.TigerEntity;
@@ -499,6 +500,7 @@ public class OWAttackLogic {
         tickPeacockFeathers(mc);
         tickKomodoAcid(mc);
         tickRhinoCharge(mc);
+        tickOrangutanLeap(mc);
         tickWalrusBlubber(mc);
         tickWalrusWall(mc);
         tickMantaSpin(mc);
@@ -1656,6 +1658,127 @@ public class OWAttackLogic {
         tryStartRhinoCharge(rhinoceros);
     }
 
+    private static long orangutanLeapStartMs = -1L;
+    private static int orangutanLeapEntityId = -1;
+    private static long orangutanSlamSentMs = 0L;
+
+    public static boolean isOrangutanLeapCharging() {
+        return orangutanLeapStartMs >= 0L;
+    }
+
+    public static float orangutanLeapFactor() {
+        if (!isOrangutanLeapCharging()) return 0f;
+        long held = System.currentTimeMillis() - orangutanLeapStartMs;
+        return net.minecraft.util.Mth.clamp((held - OWAttacksConstants.Orangutan.LEAP_CHARGE_MIN_MS)
+                / (float) (OWAttacksConstants.Orangutan.LEAP_CHARGE_MAX_MS - OWAttacksConstants.Orangutan.LEAP_CHARGE_MIN_MS), 0f, 1f);
+    }
+
+    private static void handleOrangutanRight(OrangutanEntity orangutan, Player player, int action, OWAttack card) {
+        if (action == GLFW.GLFW_RELEASE) {
+            if (isOrangutanLeapCharging()) releaseOrangutanLeap(orangutan, player);
+            return;
+        }
+        if (action != GLFW.GLFW_PRESS) return;
+
+        int phase = orangutan.getGrabPhase();
+        if (phase != OrangutanEntity.GRAB_NONE) {
+            boolean canThrow = orangutan.isGrabbing() && phase != OrangutanEntity.GRAB_THROW;
+            if (canThrow) {
+                PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.ORANGUTAN_GRAB_ID, OWAttackPacket.ACTION_EXECUTE,
+                        OrangutanEntity.GRAB_ACTION_THROW));
+            }
+            recordAttackClick(OWAttacksHandler.ORANGUTAN_GRAB_ID, !canThrow);
+            return;
+        }
+        if (card == null || isOrangutanLeapCharging()) return;
+
+        boolean busy = isAttackOnCooldown(orangutan, card) || isCharging || playerHoldsUsableItem(player)
+                || orangutan.isFracasActive() || orangutan.getLeapState() != OrangutanEntity.LEAP_NONE
+                || orangutan.getCanopyMode() != net.tiew.operationWild.entity.misc.OrangutanCanopy.NONE;
+        if (busy) {
+            recordAttackClick(card.getId(), true);
+            return;
+        }
+        if (orangutan.lacksVitalEnergyFor(card.getEnergyRequired())) {
+            orangutan.canShowVitalEnergyLack = true;
+            recordAttackClick(card.getId(), true);
+            return;
+        }
+
+        if (card.getId() == OWAttacksHandler.ORANGUTAN_GRAB_ID) {
+            PacketDistributor.sendToServer(new OWAttackPacket(card.getId(), OWAttackPacket.ACTION_EXECUTE, OrangutanEntity.GRAB_ACTION_START));
+            armCooldown(orangutan, card);
+            recordAttackClick(card.getId(), false);
+            return;
+        }
+
+        if (!orangutan.onGround() || orangutan.isCombo()) {
+            recordAttackClick(card.getId(), true);
+            return;
+        }
+        orangutanLeapStartMs = System.currentTimeMillis();
+        orangutanLeapEntityId = orangutan.getId();
+        PacketDistributor.sendToServer(new OWAttackPacket(card.getId(), OWAttackPacket.ACTION_CHARGE_START, 0f));
+        recordAttackClick(card.getId(), false);
+    }
+
+    private static void releaseOrangutanLeap(OrangutanEntity orangutan, Player player) {
+        long elapsed = System.currentTimeMillis() - orangutanLeapStartMs;
+        float factor = orangutanLeapFactor();
+        orangutanLeapStartMs = -1L;
+        OWAttack leap = OWAttacksHandler.OrangutanAttacks.LEAP;
+        boolean ready = elapsed >= OWAttacksConstants.Orangutan.LEAP_CHARGE_MIN_MS && orangutan.getId() == orangutanLeapEntityId
+                && orangutan.onGround() && !orangutan.lacksVitalEnergyFor(leap.getEnergyRequired());
+        if (!ready) {
+            PacketDistributor.sendToServer(new OWAttackPacket(leap.getId(), OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
+            recordAttackClick(leap.getId(), true);
+            return;
+        }
+        PacketDistributor.sendToServer(new OWAttackPacket(leap.getId(), OWAttackPacket.ACTION_CHARGE_RELEASE, factor));
+        armCooldown(orangutan, leap);
+        orangutan.applyLeapLaunch(factor, player.getLookAngle());
+    }
+
+    private static void tickOrangutanLeap(Minecraft mc) {
+        if (!isOrangutanLeapCharging()) return;
+        boolean riding = mc.player != null && mc.level != null
+                && mc.level.getEntity(orangutanLeapEntityId) instanceof OrangutanEntity orangutan
+                && orangutan.getControllingPassenger() == mc.player;
+        if (!riding || mc.screen != null || System.currentTimeMillis() - orangutanLeapStartMs > 30_000L) {
+            orangutanLeapStartMs = -1L;
+            PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.ORANGUTAN_LEAP_ID, OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
+            return;
+        }
+        if (GLFW.glfwGetMouseButton(mc.getWindow().getWindow(), GLFW.GLFW_MOUSE_BUTTON_RIGHT) != GLFW.GLFW_PRESS
+                && mc.level.getEntity(orangutanLeapEntityId) instanceof OrangutanEntity orangutan) {
+            releaseOrangutanLeap(orangutan, mc.player);
+        }
+    }
+
+    private static boolean handleOrangutanLeft(OrangutanEntity orangutan, InputEvent.MouseButton.Pre event) {
+        if (event.getButton() != GLFW.GLFW_MOUSE_BUTTON_LEFT) return false;
+        boolean press = event.getAction() == GLFW.GLFW_PRESS;
+        if (orangutan.getGrabPhase() != OrangutanEntity.GRAB_NONE) {
+            long now = System.currentTimeMillis();
+            if (press && orangutan.getGrabPhase() == OrangutanEntity.GRAB_HOLD && now - orangutanSlamSentMs >= 150L) {
+                orangutanSlamSentMs = now;
+                PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.ORANGUTAN_GRAB_ID, OWAttackPacket.ACTION_EXECUTE,
+                        OrangutanEntity.GRAB_ACTION_SLAM));
+                recordAttackClick(OWAttacksHandler.ORANGUTAN_GRAB_ID, false);
+            }
+            return true;
+        }
+        if (orangutan.isLeaping()) {
+            if (press && orangutan.canHeelDiveLocal()) {
+                orangutan.applyHeelDiveLocal();
+                PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.ORANGUTAN_LEAP_ID, OWAttackPacket.ACTION_EXECUTE, 1f));
+                recordAttackClick(OWAttacksHandler.ORANGUTAN_LEAP_ID, false);
+            }
+            return true;
+        }
+        return orangutan.isFracasActive() || orangutan.getLeapState() != OrangutanEntity.LEAP_NONE || isOrangutanLeapCharging();
+    }
+
     private static boolean walrusBlubberHeld = false;
     private static boolean walrusBlubberSent = false;
 
@@ -2181,6 +2304,7 @@ public class OWAttackLogic {
     private static boolean isLocalPlayerGrabbed(OWEntity owEntity, Player player) {
         if (owEntity instanceof CrocodileEntity croc) return croc.isGrabbing() && croc.getGrabbedTarget() == player;
         if (owEntity instanceof TigerEntity tiger) return tiger.isGrabbing() && tiger.getGrabbedTarget() == player;
+        if (owEntity instanceof OrangutanEntity orangutan) return orangutan.holdsPrey(player);
         if (owEntity instanceof net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity squid) return squid.getGrabbedTarget() == player;
         return false;
     }
@@ -2489,6 +2613,8 @@ public class OWAttackLogic {
             return owEntity instanceof net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity squid
                     && squid.getGrabPhase() == net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity.GRAB_NONE;
         if (attackId == OWAttacksHandler.RHINO_CHARGE_ID) return owEntity instanceof RhinocerosEntity rhino && !rhino.isChargeRunning();
+        if (attackId == OWAttacksHandler.ORANGUTAN_LEAP_ID)
+            return owEntity instanceof OrangutanEntity orangutan && orangutan.getGrabPhase() == OrangutanEntity.GRAB_NONE;
         if (attackId == OWAttacksHandler.HAMMERHEAD_CONTRACT_ID) return owEntity instanceof HammerheadSharkEntity shark && !shark.hasContract();
         return false;
     }
@@ -2691,6 +2817,11 @@ public class OWAttackLogic {
                 }
                 replayRightPress(false);
             }
+        }
+
+        if (owEntity instanceof OrangutanEntity leftOrangutan && handleOrangutanLeft(leftOrangutan, event)) {
+            if (event.getAction() == GLFW.GLFW_PRESS) event.setCanceled(true);
+            return;
         }
 
         boolean isCrocGrabbing = owEntity instanceof CrocodileEntity && owEntity.isGrabbing();
@@ -2899,6 +3030,16 @@ public class OWAttackLogic {
             OWAttack blubber = OWAttacksHandler.findInstantAttack(owEntity, event.getButton());
             if (blubber != null && blubber.getId() == OWAttacksHandler.WALRUS_BLUBBER_ID) {
                 handleWalrusBlubber(blubber, walrus, mc.player, event.getAction());
+                if (event.getAction() == GLFW.GLFW_PRESS) event.setCanceled(true);
+                return;
+            }
+        }
+
+        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT && owEntity instanceof OrangutanEntity orangutan) {
+            OWAttack card = OWAttacksHandler.findInstantAttack(owEntity, event.getButton());
+            boolean ownCard = card != null && (card.getId() == OWAttacksHandler.ORANGUTAN_GRAB_ID || card.getId() == OWAttacksHandler.ORANGUTAN_LEAP_ID);
+            if (ownCard || orangutan.getGrabPhase() != OrangutanEntity.GRAB_NONE || isOrangutanLeapCharging()) {
+                handleOrangutanRight(orangutan, mc.player, event.getAction(), ownCard ? card : null);
                 if (event.getAction() == GLFW.GLFW_PRESS) event.setCanceled(true);
                 return;
             }

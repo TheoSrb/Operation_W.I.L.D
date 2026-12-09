@@ -346,6 +346,15 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(Items.CHICKEN)
                 .add(Items.RABBIT);
 
+        tag(OWTags.Items.ORANGUTAN_FOOD)
+                .add(Items.APPLE)
+                .add(Items.SWEET_BERRIES)
+                .add(Items.MELON_SLICE)
+                .add(Items.GLOW_BERRIES)
+                .add(Items.COCOA_BEANS)
+                .add(Items.CARROT)
+                .add(Items.EGG);
+
         tag(OWTags.Items.SLOTH_FOOD)
                 .addTag(ItemTags.LEAVES)
                 .add(Items.MOSS_BLOCK)

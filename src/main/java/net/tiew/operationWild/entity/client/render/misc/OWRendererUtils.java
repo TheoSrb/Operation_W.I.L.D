@@ -508,6 +508,9 @@ public class OWRendererUtils {
             case "SlothEntity" -> {
                 return "entity.ow.sloth";
             }
+            case "OrangutanEntity" -> {
+                return "entity.ow.orangutan";
+            }
             case "MoleEntity" -> {
                 return "entity.ow.mole";
             }

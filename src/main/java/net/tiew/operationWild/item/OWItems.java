@@ -225,6 +225,8 @@ public class OWItems {
 
     public static final DeferredHolder<Item, Item> SLOTH_SPAWN_EGG = ITEMS.register("sloth_spawn_egg",
             () -> new DeferredSpawnEggItem(OWEntityRegistry.SLOTH, 0x756657, 0x958e75, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> ORANGUTAN_SPAWN_EGG = ITEMS.register("orangutan_spawn_egg",
+            () -> new DeferredSpawnEggItem(OWEntityRegistry.ORANGUTAN, 0xa1563a, 0x9f9993, new Item.Properties()));
     public static final DeferredHolder<Item, Item> MOLE_SPAWN_EGG = ITEMS.register("mole_spawn_egg",
             () -> new DeferredSpawnEggItem(OWEntityRegistry.MOLE, 0x5f626d, 0xca868c, new Item.Properties()));
     public static final DeferredHolder<Item, Item> HAMMERHEAD_SHARK_SPAWN_EGG = ITEMS.register("hammerhead_shark_spawn_egg",

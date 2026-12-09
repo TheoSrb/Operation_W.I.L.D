@@ -130,7 +130,8 @@ public class ClientEvents {
         if (entity != null && entity instanceof Player player) {
             if (player.getVehicle() instanceof CrocodileEntity crocodile && crocodile.getGrabbedTarget() == player ||
                     player.getVehicle() instanceof TigerEntity tiger && tiger.getGrabbedTarget() == player ||
-                    player.getVehicle() instanceof BoaEntity boa && boa.getGrabbedTarget() == player) {
+                    player.getVehicle() instanceof BoaEntity boa && boa.getGrabbedTarget() == player ||
+                    player.getVehicle() instanceof net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity orangutan && orangutan.holdsPrey(player)) {
                 event.getInput().shiftKeyDown = false;
             }
 
@@ -1820,6 +1821,9 @@ public class ClientEvents {
             } else if (rootVehicle instanceof net.tiew.operationWild.entity.animals.terrestrial.PeacockEntity peacock) {
                 event.setRoll((float) (event.getRoll() + (peacock.getBodyZRot() / 6) * intensity));
                 event.setPitch((float) (event.getPitch() + (peacock.getBodyXRot() / 6) * intensity));
+            } else if (rootVehicle instanceof net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity orangutan) {
+                event.setRoll((float) (event.getRoll() + (orangutan.getBodyZRot() / 6) * intensity));
+                event.setPitch((float) (event.getPitch() + (orangutan.getBodyXRot() / 8) * intensity));
             } else if (rootVehicle instanceof net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity rhinoceros) {
                 event.setRoll((float) (event.getRoll() + (rhinoceros.getBodyZRot() / 4) * intensity));
                 event.setPitch((float) (event.getPitch() + (rhinoceros.getBodyXRot() / 4) * intensity));
@@ -2301,6 +2305,7 @@ public class ClientEvents {
             net.tiew.operationWild.entity.client.render.misc.MoleTossAimPreview.render(event);
             net.tiew.operationWild.entity.client.render.misc.MoleOreSenseRenderer.render(event);
             net.tiew.operationWild.entity.client.render.misc.MoleMoundRenderer.render(event);
+            net.tiew.operationWild.entity.client.render.misc.OrangutanQuakeRenderer.render(event);
             computeWaypointScreenPositions(event);
         }
 

@@ -51,6 +51,11 @@ public final class OWClientHooks {
         return Minecraft.getInstance().screen != null;
     }
 
+    public static void sendCanopy(int mode, float face, int event) {
+        net.tiew.operationWild.networking.OWNetworkHandler.sendToServer(
+                new net.tiew.operationWild.networking.packets.to_server.OrangutanCanopyPacket(mode, face, event));
+    }
+
     public static void sendGlide(int action) {
         net.tiew.operationWild.networking.OWNetworkHandler.sendToServer(
                 new net.tiew.operationWild.networking.packets.to_server.OWGlidePacket(action));
