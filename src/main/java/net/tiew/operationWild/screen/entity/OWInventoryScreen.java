@@ -278,6 +278,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
         guiGraphics.blit(OW_INVENTORY_LOCATION, i, j, 0, 0, 176, 166);
         guiGraphics.blit(MISC_LOCATION, mobTypePlacementX, j + 4, j1, j2, 12, 12);
         guiGraphics.blit(MISC_LOCATION, i + titleLength + 10, j + 4, 0, genderImagePosition, 12, 12);
+        renderCategoryBadge(guiGraphics, i + CATEGORY_BADGE_X, j + 4);
 
         if (!entity.getItemFood().isEmpty()) {
             guiGraphics.blit(OW_INVENTORY_LOCATION, i + 5, j + foodSlotFrameY(), 0, 224, 16, 16);
@@ -361,6 +362,56 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
 
         renderTexts(guiGraphics, i, j);
         renderLevelBadge(guiGraphics, i, j, p_282998_);
+    }
+
+    private static final int CATEGORY_BADGE_X = 124;
+    private static final String[][] CATEGORY_GLYPHS = {
+            {"....#...", "...###..", "....#...", "..#.#.#.", "...###..", "....#...", "....#...", "...###.."},
+            {"...##...", "..#.##..", ".#..###.", "#...####", "#...####", ".#..###.", "..#.##..", "...##..."},
+            {"#......#", ".#....#.", "..#..#..", "...##...", "...##...", "..#..#..", ".##..##.", "##....##"}
+    };
+
+    private void renderCategoryBadge(GuiGraphics graphics, int x, int y) {
+        net.tiew.operationWild.entity.config.OWEntityConfig.Category category = entity.getCategory();
+        int color = 0xFF000000 | category.color();
+        int dark = 0xFF000000 | darken(category.color(), 0.55f);
+        int light = 0xFF000000 | lighten(category.color(), 0.35f);
+        graphics.fill(x + 1, y, x + 11, y + 12, 0xFF373737);
+        graphics.fill(x, y + 1, x + 12, y + 11, 0xFF373737);
+        graphics.fill(x + 1, y + 1, x + 11, y + 11, color);
+        graphics.fill(x + 1, y + 1, x + 11, y + 2, light);
+        graphics.fill(x + 1, y + 10, x + 11, y + 11, dark);
+        String[] glyph = CATEGORY_GLYPHS[category.ordinal()];
+        for (int row = 0; row < glyph.length; row++) {
+            for (int col = 0; col < glyph[row].length(); col++) {
+                if (glyph[row].charAt(col) != '#') continue;
+                graphics.fill(x + 2 + col, y + 2 + row, x + 3 + col, y + 3 + row, 0xFFF6EEDA);
+            }
+        }
+    }
+
+    private static int darken(int rgb, float factor) {
+        int r = Math.round(((rgb >> 16) & 0xFF) * factor);
+        int g = Math.round(((rgb >> 8) & 0xFF) * factor);
+        int b = Math.round((rgb & 0xFF) * factor);
+        return (r << 16) | (g << 8) | b;
+    }
+
+    private static int lighten(int rgb, float amount) {
+        int r = (rgb >> 16) & 0xFF, g = (rgb >> 8) & 0xFF, b = rgb & 0xFF;
+        r += Math.round((255 - r) * amount);
+        g += Math.round((255 - g) * amount);
+        b += Math.round((255 - b) * amount);
+        return (r << 16) | (g << 8) | b;
+    }
+
+    private void renderCategoryTooltip(GuiGraphics graphics, int mouseX, int mouseY, int left, int top) {
+        int x = left + CATEGORY_BADGE_X;
+        int y = top + 4;
+        if (mouseX < x || mouseX > x + 12 || mouseY < y || mouseY > y + 12) return;
+        net.tiew.operationWild.entity.config.OWEntityConfig.Category category = entity.getCategory();
+        graphics.renderTooltip(this.font, Component.translatable(category.translationKey())
+                .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(category.color())).withBold(true)), mouseX, mouseY);
     }
 
     private int levelRank() {
@@ -541,6 +592,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
         Component genderText = Component.translatable(entity.isFemale() ? "tooltip.genderFemale" : entity.isMale() ? "tooltip.genderMale" : "")
                 .withStyle(Style.EMPTY).withColor(TextColor.fromRgb(entity.isFemale() ? 0xcb3eb3 : entity.isMale() ? 0x4647ce : 0x000000).getValue());
 
+        renderCategoryTooltip(graphics, mouseX, mouseY, i, j);
         if (mouseX >= mobTypePlacementX && mouseX <= mobTypePlacementX + 12 && mouseY >= iconY && mouseY <= iconY + 12)
             graphics.renderComponentTooltip(this.font, List.of(Component.translatable(tooltipKey)), mouseX, mouseY);
         if (this.entity.getLevel() < 50 && mouseX >= i + 89 && mouseX <= i + 89 + 71 && mouseY >= j + 75 && mouseY <= j + 75 + 5)

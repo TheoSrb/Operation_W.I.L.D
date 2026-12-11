@@ -17,6 +17,10 @@ public interface IOWEntity {
     OWEntityConfig.Diet getDiet();
     OWEntityConfig.Temperament getTemperament();
 
+    default OWEntityConfig.Category getCategory() {
+        return OWEntityConfig.Category.of(getClass());
+    }
+
     default List<Class<?>> getFavoriteTargets() {
         return null;
     }

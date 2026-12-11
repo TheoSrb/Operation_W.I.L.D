@@ -21,7 +21,7 @@ import java.util.UUID;
 
 public abstract class OWBossEntity extends Monster {
 
-    public static final float TAMED_BEAST_DAMAGE_FACTOR = 0.5f;
+    public static final float TAMED_BEAST_DAMAGE_FACTOR = 0.6f;
 
     private final Map<UUID, Long> engagement = new HashMap<>();
     private final Map<UUID, Float> threat = new HashMap<>();
@@ -50,6 +50,8 @@ public abstract class OWBossEntity extends Monster {
     public static boolean isBossDamage(DamageSource source) {
         if (source == null) return false;
         if (source.getEntity() instanceof OWBossEntity || source.getDirectEntity() instanceof OWBossEntity) return true;
+        if (source.getEntity() instanceof net.neoforged.neoforge.entity.PartEntity<?> part && part.getParent() instanceof OWBossEntity) return true;
+        if (source.getDirectEntity() instanceof net.neoforged.neoforge.entity.PartEntity<?> part && part.getParent() instanceof OWBossEntity) return true;
         return source.is(net.tiew.operationWild.entity.bosses.plantempress.EmpressDamage.BITE)
                 || source.is(net.tiew.operationWild.entity.bosses.plantempress.EmpressDamage.ROOTS);
     }

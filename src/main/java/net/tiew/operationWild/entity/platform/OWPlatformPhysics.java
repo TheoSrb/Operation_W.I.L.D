@@ -409,7 +409,7 @@ public final class OWPlatformPhysics {
         float yawDelta = Mth.wrapDegrees(transform.yaw - contact.yaw);
         contact.yaw = transform.yaw;
         if (jump) entity.fallDistance = 0f;
-        if (delta.lengthSqr() > 1.0E-10) entity.setPos(target);
+        if (delta.lengthSqr() > 1.0E-10) entity.setPos(clearOfWorld(entity, target));
         boolean rotatedPerFrame = entity instanceof Player player && player.isLocalPlayer();
         if (yawDelta != 0f && !rotatedPerFrame) {
             entity.setYRot(entity.getYRot() + yawDelta);
@@ -417,6 +417,20 @@ public final class OWPlatformPhysics {
             if (entity instanceof LivingEntity living) living.yBodyRot += yawDelta;
         }
         return true;
+    }
+
+    private static final double WORLD_ESCAPE_STEP = 0.0625;
+    private static final double WORLD_ESCAPE_MAX = 1.25;
+
+    private static Vec3 clearOfWorld(Entity entity, Vec3 target) {
+        if (entity.noPhysics || entity.isSpectator()) return target;
+        net.minecraft.world.phys.AABB box = entity.getDimensions(entity.getPose()).makeBoundingBox(target).deflate(1.0E-4);
+        if (entity.level().noBlockCollision(entity, box)) return target;
+        for (double up = WORLD_ESCAPE_STEP; up <= WORLD_ESCAPE_MAX; up += WORLD_ESCAPE_STEP) {
+            if (entity.level().noBlockCollision(entity, box.move(0, up, 0))) return target.add(0, up, 0);
+        }
+        if (entity.level().noBlockCollision(entity, entity.getBoundingBox().deflate(1.0E-4))) return entity.position();
+        return target;
     }
 
     public static void keepSleeperOnBed(LivingEntity sleeper) {

@@ -141,6 +141,9 @@ public class OWAttacksOverlay {
             net.tiew.operationWild.entity.animals.aquatic.WalrusEntity bracedWalrus =
                     attack.getId() == OWAttacksHandler.WALRUS_BLUBBER_ID
                             && entity instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity bw && bw.isBlubberHolding() ? bw : null;
+            net.tiew.operationWild.entity.animals.aquatic.WhaleEntity siphonWhale =
+                    attack.getId() == OWAttacksHandler.WHALE_SECONDARY_ID
+                            && entity instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity sw && sw.isSiphonHolding() ? sw : null;
             net.tiew.operationWild.entity.animals.aquatic.MantaEntity spinManta =
                     attack.getId() == OWAttacksHandler.MANTA_SPIN_ID && entity instanceof net.tiew.operationWild.entity.animals.aquatic.MantaEntity sm ? sm : null;
             boolean isMantaStranded = (spinManta != null || attack.getId() == OWAttacksHandler.MANTA_VORTEX_ID)
@@ -193,6 +196,9 @@ public class OWAttacksOverlay {
             } else if (chargingRhino != null) {
                 fillProgress = Math.min(1f, chargingRhino.getChargeDisplay() / 100f);
                 isGlowing    = chargingRhino.isChargeRunning() || chargingRhino.isChargeLaunchable();
+            } else if (siphonWhale != null) {
+                fillProgress = siphonWhale.getSiphonRemaining(0f);
+                isGlowing    = true;
             } else if (bracedWalrus != null) {
                 fillProgress = bracedWalrus.getBlubberRemaining(0f);
                 isGlowing    = bracedWalrus.getBlubberCount() > 0;
@@ -344,6 +350,17 @@ public class OWAttacksOverlay {
                 } else {
                     fillProgress = 1.0f;
                     isGlowing = blessingGiraffe.pickBlessingTarget(player) != null;
+                }
+            }
+
+            if (attack.getId() == OWAttacksHandler.ORANGUTAN_LEAP_ID
+                    && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity leapOrangutan) {
+                if (OWAttackLogic.isOrangutanLeapCharging() && OWAttackLogic.orangutanLeapEntityId() == leapOrangutan.getId()) {
+                    fillProgress = OWAttackLogic.orangutanLeapHoldProgress();
+                    isGlowing = fillProgress >= 1.0f;
+                } else if (leapOrangutan.isLeaping()) {
+                    fillProgress = 1.0f;
+                    isGlowing = leapOrangutan.canHeelDiveLocal();
                 }
             }
 

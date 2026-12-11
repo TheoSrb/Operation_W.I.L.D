@@ -919,6 +919,11 @@ public class SlothEntity extends OWEntity implements IOWEntity, IOWTamable, IOWC
         return this.level().isClientSide() ? this.entityData.get(HAS_AMMO) : isMossAmmo(this.getInventory().getStackInSlot(AMMO_SLOT));
     }
 
+    @Override
+    public int[] autoPickupSlots() {
+        return new int[]{1, AMMO_SLOT};
+    }
+
     public static boolean isMossAmmo(ItemStack stack) {
         return !stack.isEmpty() && stack.is(OWTags.Items.SLOTH_MOSS_AMMO);
     }
@@ -997,7 +1002,16 @@ public class SlothEntity extends OWEntity implements IOWEntity, IOWTamable, IOWC
                 e -> e instanceof LivingEntity && e.isAlive() && !e.isSpectator() && !isAlly(e));
         if (entity != null) {
             Entity hit = entity.getEntity();
-            return hit.position().add(0, hit.getBbHeight() * 0.35, 0);
+            Vec3 aim = hit.position().add(0, hit.getBbHeight() * 0.45, 0);
+            Vec3 velocity = new Vec3(hit.getX() - hit.xo, 0, hit.getZ() - hit.zo);
+            if (velocity.lengthSqr() > 0.64) velocity = velocity.normalize().scale(0.8);
+            Vec3 from = handPosition(1f);
+            for (int i = 0; i < 2; i++) {
+                double flat = Math.sqrt((aim.x - from.x) * (aim.x - from.x) + (aim.z - from.z) * (aim.z - from.z));
+                int ticks = Mth.clamp((int) Math.round(6 + flat * 0.9), Sloth.MOSS_FLIGHT_MIN_TICKS, Sloth.MOSS_FLIGHT_MAX_TICKS);
+                aim = hit.position().add(0, hit.getBbHeight() * 0.45, 0).add(velocity.scale(ticks));
+            }
+            return aim;
         }
         if (block.getType() == HitResult.Type.MISS) {
             HitResult ground = this.level().clip(new ClipContext(far, far.add(0, -Sloth.MOSS_AIM_RANGE, 0),
@@ -1082,6 +1096,18 @@ public class SlothEntity extends OWEntity implements IOWEntity, IOWTamable, IOWC
         this.level().playSound(null, carrier.getX(), carrier.getY(), carrier.getZ(), OWSounds.SLOTH_REWIND_DRAW.get(),
                 SoundSource.NEUTRAL, 1.0f, 0.9f);
         return true;
+    }
+
+    public boolean canRewindCarrierDeath() {
+        return !this.level().isClientSide() && this.isTame() && isCarried() && getCarrier() != null
+                && OWPistePassives.has(this, OWPistePassives.SELF_REWIND)
+                && getMossHits() >= Sloth.REWIND_HITS_REQUIRED && !isRewinding();
+    }
+
+    public void consumeDeathRewind() {
+        cancelMossThrow();
+        this.entityData.set(MOSS_HITS, 0);
+        this.entityData.set(REWIND_TIMER, Sloth.REWIND_STRIKE_TICKS);
     }
 
     private void handleRewind() {

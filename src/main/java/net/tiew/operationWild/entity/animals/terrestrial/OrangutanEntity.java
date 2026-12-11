@@ -14,6 +14,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
@@ -53,6 +55,7 @@ import net.tiew.operationWild.entity.config.IOWRideable;
 import net.tiew.operationWild.entity.config.IOWTamable;
 import net.tiew.operationWild.entity.config.OWEntityConfig;
 import net.tiew.operationWild.entity.goals.NapGoal;
+import net.tiew.operationWild.entity.goals.orangutan.OrangutanCuriousThiefGoal;
 import net.tiew.operationWild.entity.misc.OrangutanCanopy;
 import net.tiew.operationWild.entity.goals.global.OWBreedGoal;
 import net.tiew.operationWild.entity.goals.global.OWRandomLookAroundGoal;
@@ -95,6 +98,7 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     private static final Vector3f REST_RIDER_FEET_MODEL = new Vector3f(0f, 9f / 16f, -5f / 16f);
     private static final int SEDATION_WAKE_TICKS = 50;
     private static final int SIT_TRANSITION_TICKS = 20;
+    private static final float AI_STEP_JUMP_FACTOR = 0.45f;
     private static final int IDLE_GESTURE_MIN_DELAY = 300;
     private static final int IDLE_GESTURE_MAX_DELAY = 750;
     private static final int IDLE_GESTURE_TICKS = 80;
@@ -112,6 +116,8 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     private static final double HANG_CYCLE_BLOCKS = 1.8;
     private static final float CANOPY_BLEND_SPEED = 0.25f;
     private static final float CANOPY_MOVE_BLEND_SPEED = 0.2f;
+    private static final double CLIMB_SIDE_CYCLE_BLOCKS = 1.4;
+    private static final float CLIMB_SIDE_BLEND_SPEED = 0.15f;
     private static final double CANOPY_MOVING_SPEED = 0.025;
     private static final int FLIP_TICKS = 15;
     private static final int MANTLE_TICKS = 9;
@@ -127,6 +133,11 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     private static final EntityDataAccessor<Integer> DATA_LEAP_STATE = SynchedEntityData.defineId(OrangutanEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_FRACAS_TICKS = SynchedEntityData.defineId(OrangutanEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_ULTIMATE_KILLS = SynchedEntityData.defineId(OrangutanEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<ItemStack> DATA_MOUTH_ITEM = SynchedEntityData.defineId(OrangutanEntity.class, EntityDataSerializers.ITEM_STACK);
+    private static final EntityDataAccessor<Integer> DATA_GREETING = SynchedEntityData.defineId(OrangutanEntity.class, EntityDataSerializers.INT);
+    private static final int MOUTH_ITEM_MIN_TICKS = 2400;
+    private static final int MOUTH_ITEM_MAX_TICKS = 3600;
+    private static final int WILD_LEAP_FALL_GRACE_TICKS = 200;
 
     public static final int GRAB_NONE = 0;
     public static final int GRAB_REACH = 1;
@@ -190,8 +201,13 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     private int canopyFallGrace = 0;
     private int canopyEventSeq = 0;
     private boolean wildClimbing = false;
+    private boolean wildScriptedClimb = false;
+    private boolean greetingPlayed = false;
+    private int mouthItemTicks = 0;
     private float climbBlend, climbBlendO, hangBlend, hangBlendO, leapBlend, leapBlendO, canopyMoveBlend, canopyMoveBlendO;
     private double canopyDistance, canopyDistanceO, canopyStepAccumulator;
+    private double climbRise, climbRiseO, climbSide, climbSideO;
+    private float climbSideRight, climbSideRightO, climbSideLeft, climbSideLeftO;
     private int grabPhaseTicks = 0;
     private int grabHoldTicks = 0;
     private int grabCooldown = 0;
@@ -229,6 +245,7 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
 
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(2, new OrangutanMeleeAttackGoal());
+        this.goalSelector.addGoal(4, new OrangutanCuriousThiefGoal(this));
         this.goalSelector.addGoal(5, new NapGoal(this, 1f, 800, true));
         this.goalSelector.addGoal(10, new OWBreedGoal(this, 1.0D));
         this.goalSelector.addGoal(10, new RandomStrollGoal(this, 0.8D));
@@ -248,6 +265,8 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
         builder.define(DATA_LEAP_STATE, LEAP_NONE);
         builder.define(DATA_FRACAS_TICKS, 0);
         builder.define(DATA_ULTIMATE_KILLS, 0);
+        builder.define(DATA_MOUTH_ITEM, ItemStack.EMPTY);
+        builder.define(DATA_GREETING, 0);
     }
 
     // ==================================================
@@ -542,6 +561,7 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
             tickGrabServer();
             tickLeapServer();
             tickFracasServer();
+            tickWildCuriosityServer();
         }
 
         if (this.level().isClientSide()) setupAnimationState();
@@ -600,7 +620,26 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     @Override
     public boolean hurt(DamageSource damageSource, float amount) {
         if (!this.isTame() && this.isSitting()) this.setSitting(false);
-        return super.hurt(damageSource, amount);
+        boolean hurt = super.hurt(damageSource, amount);
+        if (hurt && !this.level().isClientSide() && this.hasMouthItem() && damageSource.getEntity() instanceof Player) this.dropMouthItem();
+        return hurt;
+    }
+
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!this.isTame() && this.hasMouthItem() && this.isFood(stack)) {
+            if (this.level() instanceof ServerLevel server) {
+                this.dropMouthItem();
+                if (!player.getAbilities().instabuild) stack.shrink(1);
+                this.playSound(SoundEvents.GENERIC_EAT, 1f, 0.9f + this.random.nextFloat() * 0.2f);
+                this.playSound(SoundEvents.PANDA_AMBIENT, 1f, 1.3f);
+                server.sendParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getY() + this.getBbHeight() + 0.3, this.getZ(), 7, 0.5, 0.3, 0.5, 0.02);
+                this.setGreeting(40);
+            }
+            return InteractionResult.sidedSuccess(this.level().isClientSide());
+        }
+        return super.mobInteract(player, hand);
     }
 
     @Override
@@ -611,6 +650,7 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
 
     @Override
     public void die(DamageSource damageSource) {
+        if (!this.level().isClientSide()) this.dropMouthItem();
         super.die(damageSource);
         if (!this.level().isClientSide() && this.isSaddled()) {
             this.spawnAtLocation(acceptSaddle());
@@ -1345,6 +1385,10 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
         return entity != null && this.isGrabbing() && this.getGrabTargetId() == entity.getId();
     }
 
+    public static boolean isHeldPrey(Entity entity) {
+        return entity != null && entity.getVehicle() instanceof OrangutanEntity orangutan && orangutan.holdsPrey(entity);
+    }
+
     @Nullable
     public LivingEntity getGrabbedPrey() {
         int id = this.getGrabTargetId();
@@ -1401,6 +1445,12 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     }
 
     @Override
+    protected float getJumpPower() {
+        if (this.getControllingPassenger() != null) return super.getJumpPower();
+        return super.getJumpPower() * AI_STEP_JUMP_FACTOR;
+    }
+
+    @Override
     protected boolean absorbsFallDamage() {
         return canopyFallGrace > 0 || this.getCanopyMode() != OrangutanCanopy.NONE || this.getLeapState() != LEAP_NONE;
     }
@@ -1435,6 +1485,15 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     private void tickCanopyServer() {
         if (canopyFallGrace > 0) canopyFallGrace--;
         int mode = this.entityData.get(DATA_CANOPY_MODE);
+        if (wildScriptedClimb) {
+            if (this.isVehicle() || !this.isAlive()) {
+                this.endWildClimb();
+            } else {
+                this.fallDistance = 0f;
+                canopyFallGrace = CANOPY_FALL_GRACE_TICKS;
+                return;
+            }
+        }
         if (this.getControllingPassenger() instanceof Player) {
             wildClimbing = false;
             if (mode != OrangutanCanopy.NONE) {
@@ -1462,6 +1521,10 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
         leapBlendO = leapBlend;
         canopyMoveBlendO = canopyMoveBlend;
         canopyDistanceO = canopyDistance;
+        climbRiseO = climbRise;
+        climbSideO = climbSide;
+        climbSideRightO = climbSideRight;
+        climbSideLeftO = climbSideLeft;
 
         if (!this.isLocalCanopyPilot() && canopy.mode() != OrangutanCanopy.NONE) canopy.reset();
 
@@ -1488,6 +1551,26 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
             canopyStepAccumulator = CANOPY_STEP_DISTANCE * 0.6;
         }
         canopyMoveBlend = Mth.approach(canopyMoveBlend, gripping && moved > CANOPY_MOVING_SPEED ? 1f : 0f, CANOPY_MOVE_BLEND_SPEED);
+        float sideRightTarget = 0f;
+        float sideLeftTarget = 0f;
+        if (mode == OrangutanCanopy.CLIMB) {
+            float yaw = this.getYRot() * Mth.DEG_TO_RAD;
+            double rise = this.getY() - this.yo;
+            double lateral = -(this.getX() - this.xo) * Mth.cos(yaw) - (this.getZ() - this.zo) * Mth.sin(yaw);
+            climbRise += rise;
+            climbSide += Math.abs(lateral);
+            double total = Math.abs(rise) + Math.abs(lateral);
+            if (moved > CANOPY_MOVING_SPEED && total > 1.0E-4) {
+                float share = (float) (Math.abs(lateral) / total);
+                if (lateral > 0) sideRightTarget = share;
+                else sideLeftTarget = share;
+            } else {
+                sideRightTarget = climbSideRight;
+                sideLeftTarget = climbSideLeft;
+            }
+        }
+        climbSideRight = Mth.approach(climbSideRight, sideRightTarget, CLIMB_SIDE_BLEND_SPEED);
+        climbSideLeft = Mth.approach(climbSideLeft, sideLeftTarget, CLIMB_SIDE_BLEND_SPEED);
 
         if (canopyFlipTicks > 0 && --canopyFlipTicks == 0) {
             canopyFlipState.stop();
@@ -1531,7 +1614,7 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     }
 
     public float getCanopyFaceYaw() {
-        if (this.isLocalCanopyPilot()) return canopy.face().toYRot();
+        if (this.isLocalCanopyPilot()) return canopy.faceYaw();
         return this.entityData.get(DATA_CANOPY_FACE);
     }
 
@@ -1595,6 +1678,81 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
         server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), at.x, at.y, at.z, count, 0.35, 0.3, 0.35, 0.12);
     }
 
+    private void tickWildCuriosityServer() {
+        int greeting = this.entityData.get(DATA_GREETING);
+        if (greeting > 0) this.entityData.set(DATA_GREETING, greeting - 1);
+        if (!this.hasMouthItem()) return;
+        if (this.isTame() || --mouthItemTicks <= 0) this.dropMouthItem();
+    }
+
+    public ItemStack getMouthItem() { return this.entityData.get(DATA_MOUTH_ITEM); }
+
+    public boolean hasMouthItem() { return !this.getMouthItem().isEmpty(); }
+
+    public boolean stealFrom(Player player) {
+        ItemStack held = player.getMainHandItem();
+        if (held.isEmpty() || this.hasMouthItem()) return false;
+        ItemStack taken = held.split(1);
+        this.entityData.set(DATA_MOUTH_ITEM, taken);
+        mouthItemTicks = MOUTH_ITEM_MIN_TICKS + this.random.nextInt(MOUTH_ITEM_MAX_TICKS - MOUTH_ITEM_MIN_TICKS);
+        this.setPersistenceRequired();
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.NEUTRAL, 0.9f, 0.7f);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PANDA_AMBIENT, SoundSource.NEUTRAL, 1.2f, 1.5f);
+        this.swing(InteractionHand.MAIN_HAND);
+        return true;
+    }
+
+    public void dropMouthItem() {
+        if (!this.hasMouthItem()) return;
+        ItemStack stack = this.getMouthItem().copy();
+        this.entityData.set(DATA_MOUTH_ITEM, ItemStack.EMPTY);
+        mouthItemTicks = 0;
+        this.spawnAtLocation(stack, 0.6f);
+    }
+
+    public void setGreeting(int ticks) { this.entityData.set(DATA_GREETING, Math.max(0, ticks)); }
+
+    public boolean isGreeting() { return this.entityData.get(DATA_GREETING) > 0; }
+
+    public boolean isWildScriptedClimb() { return wildScriptedClimb; }
+
+    public void beginWildClimb(float faceYaw) {
+        wildScriptedClimb = true;
+        this.noPhysics = true;
+        this.setNoGravity(true);
+        this.setDeltaMovement(Vec3.ZERO);
+        this.getNavigation().stop();
+        this.entityData.set(DATA_CANOPY_MODE, OrangutanCanopy.CLIMB);
+        this.entityData.set(DATA_CANOPY_FACE, Mth.wrapDegrees(faceYaw));
+        this.broadcastCanopyEvent(OrangutanCanopy.EVENT_GRIP);
+    }
+
+    public void endWildClimb() {
+        if (!wildScriptedClimb) return;
+        wildScriptedClimb = false;
+        this.noPhysics = false;
+        this.setNoGravity(false);
+        this.entityData.set(DATA_CANOPY_MODE, OrangutanCanopy.NONE);
+        canopyFallGrace = Math.max(canopyFallGrace, CANOPY_FALL_GRACE_TICKS);
+    }
+
+    public void wildCanopyLeap(Vec3 direction) {
+        this.endWildClimb();
+        Vec3 flat = new Vec3(direction.x, 0, direction.z);
+        flat = flat.lengthSqr() > 1.0E-4 ? flat.normalize() : Vec3.ZERO;
+        this.setDeltaMovement(flat.x * 0.72, 0.45, flat.z * 0.72);
+        this.hasImpulse = true;
+        this.setYRot((float) (Mth.atan2(flat.z, flat.x) * Mth.RAD_TO_DEG) - 90f);
+        this.yBodyRot = this.getYRot();
+        canopyFallGrace = WILD_LEAP_FALL_GRACE_TICKS;
+        this.broadcastCanopyEvent(OrangutanCanopy.EVENT_FLIP);
+    }
+
+    private void broadcastCanopyEvent(int event) {
+        canopyEventSeq = (canopyEventSeq + 1) & 0xFFFFFF;
+        this.entityData.set(DATA_CANOPY_EVENT, (canopyEventSeq << 4) | event);
+    }
+
     private void startCanopyEventAnimation(int event) {
         switch (event) {
             case OrangutanCanopy.EVENT_FLIP -> {
@@ -1650,6 +1808,24 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
         return Mth.lerp(partialTick, canopyMoveBlendO, canopyMoveBlend);
     }
 
+    public long climbRiseMs(float partialTick) {
+        double rise = Mth.lerp(partialTick, climbRiseO, climbRise);
+        return Math.floorMod((long) (rise / CLIMB_CYCLE_BLOCKS * 1000.0), 1000L);
+    }
+
+    public long climbSideMs(float partialTick) {
+        double side = Mth.lerp(partialTick, climbSideO, climbSide);
+        return Math.floorMod((long) (side / CLIMB_SIDE_CYCLE_BLOCKS * 1000.0), 1000L);
+    }
+
+    public float climbSideRight(float partialTick) {
+        return Mth.lerp(partialTick, climbSideRightO, climbSideRight);
+    }
+
+    public float climbSideLeft(float partialTick) {
+        return Mth.lerp(partialTick, climbSideLeftO, climbSideLeft);
+    }
+
     public long canopyPhaseMs(float partialTick, boolean hanging) {
         double distance = Mth.lerp(partialTick, canopyDistanceO, canopyDistance);
         return hanging ? (long) (distance / HANG_CYCLE_BLOCKS * 1200.0) : (long) (distance / CLIMB_CYCLE_BLOCKS * 1000.0);
@@ -1672,6 +1848,16 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     }
 
     private void handleIdleGestures() {
+        if (!this.isGreeting()) {
+            greetingPlayed = false;
+        } else if (!greetingPlayed && standPhase == 0 && this.onGround() && !this.isVehicle()) {
+            greetingPlayed = true;
+            stopIdleGestures();
+            idleGestureTicks = 0;
+            standPhase = 1;
+            standTicks = STAND_UP_TICKS;
+            this.standUpAnimationState.start(this.tickCount);
+        }
         if (standPhase != 0) {
             tickStandGesture();
             return;
@@ -1702,7 +1888,7 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     }
 
     private void tickStandGesture() {
-        boolean interrupted = !canPlayIdleGesture();
+        boolean interrupted = this.isGreeting() ? !this.onGround() || this.isVehicle() || this.getTarget() != null : !canPlayIdleGesture();
         if (interrupted && standPhase != 3) {
             standPhase = 3;
             standTicks = STAND_DOWN_TICKS;
@@ -1743,9 +1929,9 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     }
 
     private void setupComboAnimations() {
-        setupComboAnimation(1, attack1Combo, attack1ComboTimer, (int) (39 / comboSpeedMultiplier));
-        setupComboAnimation(2, attack2Combo, attack2ComboTimer, (int) (39 / comboSpeedMultiplier));
-        setupComboAnimation(3, attack3Combo, attack3ComboTimer, (int) (47 / comboSpeedMultiplier));
+        setupComboAnimation(1, attack1Combo, attack1ComboTimer, (int) (28 / comboSpeedMultiplier));
+        setupComboAnimation(2, attack2Combo, attack2ComboTimer, (int) (28 / comboSpeedMultiplier));
+        setupComboAnimation(3, attack3Combo, attack3ComboTimer, (int) (33 / comboSpeedMultiplier));
     }
 
     private void setupComboAnimation(int comboNumber, AnimationState animationState, int timer, int maxTimer) {
@@ -1812,6 +1998,8 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
         tag.putInt("foodGiven", this.foodGiven);
         tag.putInt("foodWanted", this.foodWanted);
         tag.putInt("ultimateKillCount", this.getUltimateKillCount());
+        if (this.hasMouthItem()) tag.put("mouthItem", this.getMouthItem().save(this.registryAccess()));
+        tag.putInt("mouthItemTicks", this.mouthItemTicks);
     }
 
     @Override
@@ -1822,6 +2010,9 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
         this.foodGiven = tag.getInt("foodGiven");
         this.foodWanted = tag.getInt("foodWanted");
         this.setUltimateKillCount(tag.getInt("ultimateKillCount"));
+        if (tag.contains("mouthItem")) this.entityData.set(DATA_MOUTH_ITEM, ItemStack.parse(this.registryAccess(), tag.getCompound("mouthItem")).orElse(ItemStack.EMPTY));
+        this.mouthItemTicks = tag.getInt("mouthItemTicks");
+        this.setNoGravity(false);
         if (this.getSkinIndex() != 0) { this.nbtRestoring = true; this.changeSkin(this.getSkinIndex(), false); this.nbtRestoring = false; }
     }
 

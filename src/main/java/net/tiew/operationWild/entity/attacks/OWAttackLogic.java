@@ -59,8 +59,8 @@ public class OWAttackLogic {
     public static final long ULTIMATE_WOW_DURATION_MS = 700L;
 
     // Orca Tidal Rush — effet de rush caméra au déclenchement du bond
-    public static long orcaDashEffectStartMs = -1L;
-    public static final long ORCA_DASH_EFFECT_DURATION_MS = 1000L;
+    public static long orcaTailSlapEffectStartMs = -1L;
+    public static final long ORCA_TAIL_SLAP_SHAKE_MS = 420L;
 
     private static OWChargedAttack currentAttack = null;
     // Cooldown end timestamp — clé = pack(entityId, attackId), valeur = System.currentTimeMillis() de fin
@@ -502,6 +502,7 @@ public class OWAttackLogic {
         tickRhinoCharge(mc);
         tickOrangutanLeap(mc);
         tickWalrusBlubber(mc);
+        tickWhaleSiphon(mc);
         tickWalrusWall(mc);
         tickMantaSpin(mc);
         tickMantaVortex(mc);
@@ -586,19 +587,6 @@ public class OWAttackLogic {
         applyWalrusFov(event);
         applyMantaFov(event);
         applyHammerheadFov(event);
-        // Orca Tidal Rush — FOV increase (sensation de vitesse)
-        if (orcaDashEffectStartMs >= 0) {
-            long elapsed = System.currentTimeMillis() - orcaDashEffectStartMs;
-            if (elapsed < ORCA_DASH_EFFECT_DURATION_MS) {
-                float t = (float) elapsed / ORCA_DASH_EFFECT_DURATION_MS;
-                // Courbe en cloche : montée rapide, descente lente
-                float bell = (float) Math.sin(t * Math.PI);
-                event.setNewFovModifier(event.getNewFovModifier() * (1.0f + 0.18f * bell));
-            } else {
-                orcaDashEffectStartMs = -1L;
-            }
-        }
-
         // Wow effect : zoom rapide à l'activation d'un ultime
         if (ultimateWowEffectStartMs >= 0) {
             long elapsed = System.currentTimeMillis() - ultimateWowEffectStartMs;
@@ -826,20 +814,17 @@ public class OWAttackLogic {
         applyRhinoChargeShake(event);
         applyWalrusShake(event);
         applyMantaRoll(event);
-        // Orca Tidal Rush — secousse frontale + légère bascule au déclenchement
-        if (orcaDashEffectStartMs >= 0) {
-            long elapsed = System.currentTimeMillis() - orcaDashEffectStartMs;
-            if (elapsed < ORCA_DASH_EFFECT_DURATION_MS) {
-                float t = (float) elapsed / ORCA_DASH_EFFECT_DURATION_MS;
-                // Tremblement fort au départ qui décroît rapidement
-                float shakeFade = (1f - t) * (1f - t);
-                long tMs = System.currentTimeMillis();
-                float shake = shakeFade * 3.5f * (float) Math.sin(tMs / 22.0);
-                // Légère inclinaison avant (sensation de plongeon)
-                float bell = (float) Math.sin(t * Math.PI);
-                float forwardTilt = bell * 2.5f;
-                event.setPitch(event.getPitch() + forwardTilt + shake * 0.8f);
-                event.setRoll(event.getRoll()   + shake);
+        if (orcaTailSlapEffectStartMs >= 0) {
+            long elapsed = System.currentTimeMillis() - orcaTailSlapEffectStartMs;
+            if (elapsed >= ORCA_TAIL_SLAP_SHAKE_MS) {
+                orcaTailSlapEffectStartMs = -1L;
+            } else if (elapsed >= 0) {
+                float t = (float) elapsed / ORCA_TAIL_SLAP_SHAKE_MS;
+                float fade = (1f - t) * (1f - t);
+                float shake = fade * 2.6f * (float) Math.sin(System.currentTimeMillis() / 19.0);
+                float kick = (float) Math.sin(Math.min(1f, t * 3f) * Math.PI) * 1.8f;
+                event.setPitch(event.getPitch() - kick + shake * 0.6f);
+                event.setRoll(event.getRoll() + shake);
             }
         }
 
@@ -1666,6 +1651,16 @@ public class OWAttackLogic {
         return orangutanLeapStartMs >= 0L;
     }
 
+    public static int orangutanLeapEntityId() {
+        return orangutanLeapEntityId;
+    }
+
+    public static float orangutanLeapHoldProgress() {
+        if (!isOrangutanLeapCharging()) return 0f;
+        long held = System.currentTimeMillis() - orangutanLeapStartMs;
+        return net.minecraft.util.Mth.clamp(held / (float) OWAttacksConstants.Orangutan.LEAP_CHARGE_MAX_MS, 0f, 1f);
+    }
+
     public static float orangutanLeapFactor() {
         if (!isOrangutanLeapCharging()) return 0f;
         long held = System.currentTimeMillis() - orangutanLeapStartMs;
@@ -1777,6 +1772,50 @@ public class OWAttackLogic {
             return true;
         }
         return orangutan.isFracasActive() || orangutan.getLeapState() != OrangutanEntity.LEAP_NONE || isOrangutanLeapCharging();
+    }
+
+    private static boolean whaleSiphonHeld = false;
+    private static boolean whaleSiphonSent = false;
+
+    private static void handleWhaleSiphon(OWAttack attack, net.tiew.operationWild.entity.animals.aquatic.WhaleEntity whale, Player player, int action) {
+        if (action == GLFW.GLFW_RELEASE) {
+            releaseWhaleSiphon();
+            return;
+        }
+        if (action != GLFW.GLFW_PRESS || whaleSiphonHeld) return;
+        if (getSharedSecondaryProgress(whale) > 0f || !whale.canSiphon() || isCharging || whale.isCombo()
+                || playerHoldsUsableItem(player)) {
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        if (!whale.hasSiphonEnergy()) {
+            whale.canShowVitalEnergyLack = true;
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        whaleSiphonHeld = true;
+        whaleSiphonSent = true;
+        PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.WHALE_SECONDARY_ID, OWAttackPacket.ACTION_CHARGE_START, 0f));
+        recordAttackClick(OWAttacksHandler.WHALE_SECONDARY_ID, false);
+    }
+
+    private static void releaseWhaleSiphon() {
+        if (whaleSiphonHeld && whaleSiphonSent) {
+            PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.WHALE_SECONDARY_ID, OWAttackPacket.ACTION_CHARGE_RELEASE, 0f));
+        }
+        whaleSiphonHeld = false;
+        whaleSiphonSent = false;
+    }
+
+    private static void tickWhaleSiphon(Minecraft mc) {
+        if (!whaleSiphonHeld) return;
+        if (mc.player == null || !(mc.player.getVehicle() instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity whale)
+                || whale.getControllingPassenger() != mc.player) {
+            whaleSiphonHeld = false;
+            whaleSiphonSent = false;
+            return;
+        }
+        if (mc.screen != null || GLFW.glfwGetMouseButton(mc.getWindow().getWindow(), GLFW.GLFW_MOUSE_BUTTON_RIGHT) != GLFW.GLFW_PRESS) releaseWhaleSiphon();
     }
 
     private static boolean walrusBlubberHeld = false;
@@ -3026,6 +3065,15 @@ public class OWAttackLogic {
             }
         }
 
+        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT && owEntity instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity whale) {
+            OWAttack siphon = OWAttacksHandler.findInstantAttack(owEntity, event.getButton());
+            if (siphon != null && siphon.getId() == OWAttacksHandler.WHALE_SECONDARY_ID) {
+                handleWhaleSiphon(siphon, whale, mc.player, event.getAction());
+                if (event.getAction() == GLFW.GLFW_PRESS) event.setCanceled(true);
+                return;
+            }
+        }
+
         if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT && owEntity instanceof WalrusEntity walrus) {
             OWAttack blubber = OWAttacksHandler.findInstantAttack(owEntity, event.getButton());
             if (blubber != null && blubber.getId() == OWAttacksHandler.WALRUS_BLUBBER_ID) {
@@ -3137,9 +3185,9 @@ public class OWAttackLogic {
                     }
                     attack.applyLocalEffect(entity, chargeFactor, chargeDirection);
 
-                    // Orca Tidal Rush — déclenchement de l'effet caméra côté client
-                    if (attack.getId() == OWAttacksHandler.TIDAL_RUSH_ID && hasEnergy) {
-                        orcaDashEffectStartMs = System.currentTimeMillis();
+                    if (attack.getId() == OWAttacksHandler.ORCA_TAIL_SLAP_ID && hasEnergy) {
+                        orcaTailSlapEffectStartMs = System.currentTimeMillis()
+                                + OWAttacksConstants.Orca.TAIL_SLAP_IMPACT_TICK * 50L;
                     }
                 }
             }  else if (owEntity instanceof KodiakEntity && attack.getId() == OWAttacksHandler.PAW_SLAM_ID

@@ -353,9 +353,17 @@ public class OWAttacksConstants {
     }
 
     public static class Orca {
-        public static final int TIDAL_RUSH_COOLDOWN_TICKS = 400;
-        public static final float TIDAL_RUSH_SPEED = 3.5f;
-        public static final float TIDAL_RUSH_ENERGY = 100f;
+        public static final int TAIL_SLAP_COOLDOWN_TICKS = 140;
+        public static final float TAIL_SLAP_ENERGY = 25f;
+        public static final float TAIL_SLAP_DAMAGE_RATIO = 0.5f;
+        public static final int TAIL_SLAP_DURATION_TICKS = 20;
+        public static final int TAIL_SLAP_IMPACT_TICK = 11;
+        public static final double TAIL_SLAP_RADIUS = 3.0;
+        public static final double TAIL_SLAP_REAR_REACH = 6.0;
+        public static final double TAIL_SLAP_VERTICAL = 2.5;
+        public static final double TAIL_SLAP_LAUNCH_OUT = 1.15;
+        public static final double TAIL_SLAP_LAUNCH_UP = 0.85;
+        public static final double TAIL_SLAP_WATER_BOOST = 1.8;
         /** Damage multiplier applied to the Tidal Rush when the orca is wild:
          *  the dash then acts mainly as a mobility boost rather than a heavy hit.
          *  The tamed version keeps full damage (multiplier 1.0). */
@@ -1446,6 +1454,18 @@ public class OWAttacksConstants {
         public static final double COMBO_REACH = 3.5;
         public static final float COMBO_KNOCKBACK = 1.6f;
         public static final float COMBO_FINISHER_KNOCKBACK = 2.6f;
+
+        public static final int SIPHON_MAX_TICKS = 120;
+        public static final int SIPHON_OPEN_TICKS = 32;
+        public static final int SIPHON_GULP_TICKS = 12;
+        public static final double SIPHON_RADIUS = 3.0;
+        public static final double SIPHON_SWALLOW_DISTANCE = 1.3;
+        public static final double SIPHON_PULL_MIN = 0.08;
+        public static final double SIPHON_PULL_MAX = 0.34;
+        public static final float SIPHON_SPEED_FACTOR = 0.3f;
+        public static final float SIPHON_ENERGY = 8f;
+        public static final int SIPHON_COOLDOWN_TICKS = 100;
+        public static final int SIPHON_EMPTY_COOLDOWN_TICKS = 40;
     }
 
     public static class KomodoDragon {
@@ -1788,11 +1808,11 @@ public class OWAttacksConstants {
     }
 
     public static class Orangutan {
-        public static final int COMBO_TIME_MAX = 24;
-        public static final int COMBO_TIME_TO_HIT = 13;
-        public static final int KICK_TIME_MAX = 30;
-        public static final int KICK_TIME_TO_HIT = 17;
-        public static final int KICK_RECOVERY = 12;
+        public static final int COMBO_TIME_MAX = 17;
+        public static final int COMBO_TIME_TO_HIT = 9;
+        public static final int KICK_TIME_MAX = 21;
+        public static final int KICK_TIME_TO_HIT = 12;
+        public static final int KICK_RECOVERY = 9;
         public static final double COMBO_WIDTH = 3.0;
         public static final double COMBO_HEIGHT = 2.6;
         public static final double COMBO_REACH = 1.9;

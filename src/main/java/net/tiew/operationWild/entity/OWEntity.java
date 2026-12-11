@@ -1812,6 +1812,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     }
 
     public void setVitalEnergy(float getVitalEnergy) {
+        getVitalEnergy = net.tiew.operationWild.entity.passives.OWSpeciesPassives.scaleEnergyGain(this, this.entityData.get(VITAL_ENERGY), getVitalEnergy);
         this.entityData.set(VITAL_ENERGY, Math.max(0f, getVitalEnergy));
     }
 
@@ -3478,55 +3479,47 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         }
 
 
-        if (!this.level().isClientSide()) {
-            IItemHandler itemHandler = this.getInventory();
-
-            if (itemHandler != null) {
-                ItemStack foodStack = itemHandler.getStackInSlot(1);
-
-                if (!foodStack.isEmpty() && foodStack.getCount() < foodStack.getMaxStackSize()) {
-                    List<ItemEntity> nearbyItems = this.level().getEntitiesOfClass(
-                            ItemEntity.class,
-                            this.getBoundingBox().inflate(1.5),
-                            entity -> !entity.isRemoved() && entity.getItem().getItem() == foodStack.getItem()
-                    );
-
-                    if (!nearbyItems.isEmpty()) {
-                        for (ItemEntity itemEntity : nearbyItems) {
-                            ItemStack groundStack = itemEntity.getItem();
-
-                            if (groundStack.getItem() == foodStack.getItem()) {
-                                int spaceLeft = foodStack.getMaxStackSize() - foodStack.getCount();
-                                int amountToAdd = java.lang.Math.min(spaceLeft, groundStack.getCount());
-
-                                if (amountToAdd > 0) {
-                                    foodStack.grow(amountToAdd);
-
-                                    this.setFoodCount(foodStack.getCount());
-
-                                    groundStack.shrink(amountToAdd);
-                                    if (groundStack.isEmpty()) {
-                                        itemEntity.discard();
-                                    }
-
-                                    this.playSound(SoundEvents.ITEM_PICKUP, 0.2F,
-                                            ((this.getRandom().nextFloat() - this.getRandom().nextFloat()) * 0.7F + 1.0F) * 2.0F);
-
-                                    if (foodStack.getCount() >= foodStack.getMaxStackSize()) {
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-
-                        if (!this.isFed() && !foodStack.isEmpty()) {
-                            this.setFed(true);
-                        }
-                    }
-                }
+        if (!this.level().isClientSide() && this.isAutoPickup() && this.getInventory() != null) {
+            List<ItemEntity> nearbyItems = this.level().getEntitiesOfClass(ItemEntity.class, this.getBoundingBox().inflate(1.5),
+                    entity -> !entity.isRemoved() && !entity.getItem().isEmpty());
+            for (ItemEntity itemEntity : nearbyItems) {
+                absorbGroundItem(itemEntity);
             }
         }
 
+    }
+
+    public int[] autoPickupSlots() {
+        return new int[]{1};
+    }
+
+    public boolean absorbGroundItem(ItemEntity itemEntity) {
+        IItemHandler itemHandler = this.getInventory();
+        if (itemHandler == null || itemEntity.isRemoved()) return false;
+        ItemStack groundStack = itemEntity.getItem();
+        if (groundStack.isEmpty()) return false;
+        boolean absorbed = false;
+        for (int slot : autoPickupSlots()) {
+            if (slot < 0 || slot >= itemHandler.getSlots()) continue;
+            ItemStack stack = itemHandler.getStackInSlot(slot);
+            if (stack.isEmpty() || !ItemStack.isSameItemSameComponents(stack, groundStack)) continue;
+            int amountToAdd = java.lang.Math.min(stack.getMaxStackSize() - stack.getCount(), groundStack.getCount());
+            if (amountToAdd <= 0) continue;
+            stack.grow(amountToAdd);
+            groundStack.shrink(amountToAdd);
+            absorbed = true;
+            if (slot == 1) {
+                this.setFoodCount(stack.getCount());
+                if (!this.isFed()) this.setFed(true);
+            }
+            if (groundStack.isEmpty()) break;
+        }
+        if (!absorbed) return false;
+        if (groundStack.isEmpty()) itemEntity.discard();
+        else itemEntity.setItem(groundStack);
+        this.playSound(SoundEvents.ITEM_PICKUP, 0.2F,
+                ((this.getRandom().nextFloat() - this.getRandom().nextFloat()) * 0.7F + 1.0F) * 2.0F);
+        return true;
     }
 
     public boolean canAttack() {
@@ -5898,6 +5891,11 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     @Override
     public OWEntityConfig.Archetypes getArchetype() {
         return null;
+    }
+
+    @Override
+    public OWEntityConfig.Category getCategory() {
+        return OWEntityConfig.Category.of(getClass());
     }
 
     @Override

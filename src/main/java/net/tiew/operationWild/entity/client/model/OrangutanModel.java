@@ -2,6 +2,11 @@ package net.tiew.operationWild.entity.client.model;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.KeyframeAnimations;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -41,9 +46,12 @@ public class OrangutanModel<T extends OrangutanEntity> extends OWComboModel<T> i
     private static final long RUN_STEP_LEFT_MS = 375L;
     private static final long RUN_STEP_RIGHT_MS = 333L;
     private static final float GESTURE_FADE_MS = 220f;
-    private static final float COMBO_SPEED = 0.8333f;
+    private static final float COMBO_SPEED = 1.2f;
     private static final float MANTLE_FADE_MS = 100f;
     private static final float LEAP_CHARGE_FADE_MS = 150f;
+    private static final double MOUTH_ITEM_DROP = 0.30D;
+    private static final double MOUTH_ITEM_FORWARD = -0.50D;
+    private static final float MOUTH_ITEM_SCALE = 0.9f;
     private static final float RIDER_UPRIGHT_FACTOR = 0.75f;
     private static final OWSedationAnimationSet SEDATION = new OWSedationAnimationSet(OrangutanAnimations.SEDATED_FALL, OrangutanAnimations.SEDATED_REST, OrangutanAnimations.SEDATED_WAKE);
     private static final Vector3f ANIM_VECTOR = new Vector3f();
@@ -54,6 +62,8 @@ public class OrangutanModel<T extends OrangutanEntity> extends OWComboModel<T> i
     private float flipXRot = 0f;
     private float flipZRot = 0f;
     private float riderUpright = 0f;
+    private OrangutanEntity mouthCarrier;
+    private MultiBufferSource mouthBuffers;
 
     private final ModelPart ALL2;
     private final ModelPart ALL;
@@ -330,7 +340,8 @@ public class OrangutanModel<T extends OrangutanEntity> extends OWComboModel<T> i
             long ms = Math.min(orangutan.heelDiveState.getAccumulatedTime(), length);
             KeyframeAnimations.animate(this, OrangutanAnimations.HEEL_DIVE, ms, 1f, ANIM_VECTOR);
         }
-        this.flipXRot += this.ALL.xRot - xBefore;
+        if (isFirstPersonRider(orangutan)) this.ALL.xRot = xBefore;
+        else this.flipXRot += this.ALL.xRot - xBefore;
         animateOneShot(orangutan.heelImpactState, OrangutanAnimations.HEEL_IMPACT, ageInTicks);
         animateOneShot(orangutan.fracasAnimationState, OrangutanAnimations.FRACAS, ageInTicks);
     }
@@ -340,7 +351,15 @@ public class OrangutanModel<T extends OrangutanEntity> extends OWComboModel<T> i
         float move = orangutan.canopyMoveBlend(partialTick);
         if (climb > 0.001f) {
             if (move < 0.999f) KeyframeAnimations.animate(this, OrangutanAnimations.CLIMB_IDLE, age, climb * (1f - move), ANIM_VECTOR);
-            if (move > 0.001f) KeyframeAnimations.animate(this, OrangutanAnimations.CLIMB, orangutan.canopyPhaseMs(partialTick, false), climb * move, ANIM_VECTOR);
+            if (move > 0.001f) {
+                float right = orangutan.climbSideRight(partialTick);
+                float left = orangutan.climbSideLeft(partialTick);
+                float vertical = Math.max(0f, 1f - right - left);
+                long sideMs = orangutan.climbSideMs(partialTick);
+                if (vertical > 0.001f) KeyframeAnimations.animate(this, OrangutanAnimations.CLIMB, orangutan.climbRiseMs(partialTick), climb * move * vertical, ANIM_VECTOR);
+                if (right > 0.001f) KeyframeAnimations.animate(this, OrangutanAnimations.CLIMB_SIDE, sideMs, climb * move * right, ANIM_VECTOR);
+                if (left > 0.001f) KeyframeAnimations.animate(this, OrangutanAnimations.CLIMB_SIDE_LEFT, sideMs, climb * move * left, ANIM_VECTOR);
+            }
         }
         if (hang > 0.001f) {
             if (move < 0.999f) KeyframeAnimations.animate(this, OrangutanAnimations.HANG_IDLE, age, hang * (1f - move), ANIM_VECTOR);
@@ -355,7 +374,18 @@ public class OrangutanModel<T extends OrangutanEntity> extends OWComboModel<T> i
         animateOneShot(orangutan.canopySideFlipState, OrangutanAnimations.CANOPY_SIDE_FLIP, ageInTicks);
         this.flipXRot = this.ALL.xRot - xBefore;
         this.flipZRot = this.ALL.zRot - zBefore;
+        if (isFirstPersonRider(orangutan)) {
+            this.ALL.xRot = xBefore;
+            this.ALL.zRot = zBefore;
+            this.flipXRot = 0f;
+            this.flipZRot = 0f;
+        }
         animateOneShot(orangutan.canopyLandState, OrangutanAnimations.CANOPY_LAND, ageInTicks);
+    }
+
+    private static boolean isFirstPersonRider(OrangutanEntity orangutan) {
+        Minecraft minecraft = Minecraft.getInstance();
+        return minecraft.player != null && minecraft.player.getVehicle() == orangutan && minecraft.options.getCameraType().isFirstPerson();
     }
 
     private long oneShotMs(AnimationState state, AnimationDefinition animation, float ageInTicks) {
@@ -416,6 +446,29 @@ public class OrangutanModel<T extends OrangutanEntity> extends OWComboModel<T> i
     @Override
     public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, int color) {
         this.ALL2.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
+        OrangutanEntity carrier = this.mouthCarrier;
+        MultiBufferSource buffers = this.mouthBuffers;
+        this.mouthCarrier = null;
+        this.mouthBuffers = null;
+        if (carrier == null || buffers == null || !carrier.hasMouthItem()) return;
+
+        poseStack.pushPose();
+        this.ALL2.translateAndRotate(poseStack);
+        this.ALL.translateAndRotate(poseStack);
+        this.body.translateAndRotate(poseStack);
+        this.head.translateAndRotate(poseStack);
+        poseStack.translate(0.0D, MOUTH_ITEM_DROP, MOUTH_ITEM_FORWARD);
+        poseStack.mulPose(Axis.XP.rotationDegrees(90f));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(180f));
+        poseStack.scale(MOUTH_ITEM_SCALE, MOUTH_ITEM_SCALE, MOUTH_ITEM_SCALE);
+        Minecraft.getInstance().getItemRenderer().renderStatic(carrier.getMouthItem(), ItemDisplayContext.GROUND, packedLight,
+                OverlayTexture.NO_OVERLAY, poseStack, buffers, carrier.level(), 0);
+        poseStack.popPose();
+    }
+
+    public void prepareMouthItem(OrangutanEntity carrier, MultiBufferSource buffers) {
+        this.mouthCarrier = carrier;
+        this.mouthBuffers = buffers;
     }
 
     private void applyHeadRotation(float pNetHeadYaw, float pHeadPitch) {

@@ -301,6 +301,7 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
         builder.define(TAIL_FLICK_ID, 0);
         builder.define(WAVE_BREACH_ID, 0);
         builder.define(FLOP_SLAM_ID, 0);
+        builder.define(TAIL_SLAP_ID, 0);
     }
 
     @Override
@@ -1101,7 +1102,6 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
 
         if (!this.level().isClientSide()) {
             tickBigMouth();
-            tickSlipstream();
         }
 
         if (this.level().isClientSide()) {
@@ -1120,6 +1120,7 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
         tickDisinterest();
         tickFlopSlam();
         tickTailFlick();
+        tickTailSlap();
         if (this.isInResurrection()) this.setSleeping(true);
 
         if (!this.level().isClientSide() && false) {
@@ -1458,18 +1459,9 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
         return super.getRiddenSpeedVehicle(player);
     }
 
-    public Vec3 getDashAimDirection() {
-        LivingEntity rider = this.getControllingPassenger();
-        float pitch = rider != null ? this.getRiddenRotation(rider).x : this.getTargetPitch();
-        pitch = Mth.clamp(pitch, -75f, 75f);
-
-        Vec3 aim = Vec3.directionFromRotation(pitch, this.getYRot());
-        return aim.lengthSqr() < 1.0E-6 ? new Vec3(0, 0, 1) : aim.normalize();
-    }
-
     @Override
     protected float comboTrackingDegreesPerTick() {
-        return this.isVehicle() ? 360f : 14f;
+        return this.isVehicle() ? 360f : 24f;
     }
 
     private static final double WILD_BITE_WIDTH = 3.6;
@@ -1492,7 +1484,6 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
     public void die(DamageSource damageSource) {
         if (!this.level().isClientSide()) {
             if (hasSwallowed()) releaseSwallowed(true);
-            clearSlipstream();
         }
 
         super.die(damageSource);
@@ -1624,18 +1615,111 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
         }
     }
 
-    public void performOrcaDash() {
-        float cost = OWAttacksConstants.Orca.TIDAL_RUSH_ENERGY;
-        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
-            canShowVitalEnergyLack = true;
-            return;
-        }
-        setVitalEnergy(getVitalEnergy() + cost);
-        launchDash(getDashAimDirection());
+    public final net.minecraft.world.entity.AnimationState tailSlapAnimationState = new net.minecraft.world.entity.AnimationState();
+
+    private static final EntityDataAccessor<Integer> TAIL_SLAP_ID =
+            SynchedEntityData.defineId(OrcaEntity.class, EntityDataSerializers.INT);
+
+    private int tailSlapTicks = 0;
+    private int tailSlapClientTicks = -1;
+    private int lastSeenTailSlapId = Integer.MIN_VALUE;
+
+    public boolean isTailSlapping() {
+        return this.level().isClientSide() ? this.tailSlapClientTicks >= 0 : this.tailSlapTicks > 0;
     }
 
-    private void launchDash(Vec3 direction) {
-        launchDash(direction, RIDDEN_DASH_PEAK, RIDDEN_DASH_TICKS, RIDDEN_DASH_RANGE);
+    public boolean performTailSlap() {
+        if (this.level().isClientSide() || this.tailSlapTicks > 0) return false;
+        float cost = OWAttacksConstants.Orca.TAIL_SLAP_ENERGY;
+        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
+            canShowVitalEnergyLack = true;
+            return false;
+        }
+        setVitalEnergy(getVitalEnergy() + cost);
+        this.tailSlapTicks = OWAttacksConstants.Orca.TAIL_SLAP_DURATION_TICKS;
+        this.entityData.set(TAIL_SLAP_ID, this.entityData.get(TAIL_SLAP_ID) + 1);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
+                net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.NEUTRAL, 1.2f, 0.55f);
+        return true;
+    }
+
+    private void tickTailSlap() {
+        int id = this.entityData.get(TAIL_SLAP_ID);
+        if (this.level().isClientSide()) {
+            if (this.lastSeenTailSlapId == Integer.MIN_VALUE) {
+                this.lastSeenTailSlapId = id;
+            } else if (id != this.lastSeenTailSlapId) {
+                this.lastSeenTailSlapId = id;
+                this.tailSlapClientTicks = 0;
+                this.tailSlapAnimationState.start(this.tickCount);
+            } else if (this.tailSlapClientTicks >= 0
+                    && ++this.tailSlapClientTicks >= OWAttacksConstants.Orca.TAIL_SLAP_DURATION_TICKS) {
+                this.tailSlapClientTicks = -1;
+                this.tailSlapAnimationState.stop();
+            }
+            return;
+        }
+        if (this.tailSlapTicks <= 0) return;
+        this.tailSlapTicks--;
+        if (this.tailSlapTicks == OWAttacksConstants.Orca.TAIL_SLAP_DURATION_TICKS
+                - OWAttacksConstants.Orca.TAIL_SLAP_IMPACT_TICK) {
+            tailSlapImpact();
+        }
+    }
+
+    private void tailSlapImpact() {
+        if (!(this.level() instanceof ServerLevel level) || strikesAreSuppressed()) return;
+
+        double yaw = Math.toRadians(this.getYRot());
+        Vec3 forward = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
+        double halfWidth = this.getBbWidth() * 0.5;
+        double rear = OWAttacksConstants.Orca.TAIL_SLAP_REAR_REACH;
+        double radius = OWAttacksConstants.Orca.TAIL_SLAP_RADIUS;
+        AABB zone = this.getBoundingBox().inflate(rear, OWAttacksConstants.Orca.TAIL_SLAP_VERTICAL, rear);
+        float damage = this.getCombatDamage() * OWAttacksConstants.Orca.TAIL_SLAP_DAMAGE_RATIO;
+        net.tiew.operationWild.entity.bosses.OWBossStrikes.strike(this, zone, damage);
+
+        for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, zone)) {
+            if (victim == this || this.hasPassenger(victim) || this.isAlliedTo(victim)) continue;
+            if (victim instanceof Player player && (player.isCreative() || player.isSpectator())) continue;
+            if (victim.getVehicle() == this) continue;
+
+            Vec3 offset = victim.position().subtract(this.position());
+            Vec3 flat = new Vec3(offset.x, 0, offset.z);
+            double length = flat.length();
+            double behind = length > 1.0E-3 ? Mth.clamp(-flat.dot(forward) / length, 0.0, 1.0) : 0.0;
+            double reach = halfWidth + radius + (rear - radius) * behind + victim.getBbWidth() * 0.5;
+            if (length > reach) continue;
+
+            victim.invulnerableTime = 0;
+            victim.hurt(this.damageSources().mobAttack(this), damage);
+
+            Vec3 out = length > 1.0E-3 ? flat.scale(1.0 / length) : forward.scale(-1);
+            double boost = victim.isInWater() ? OWAttacksConstants.Orca.TAIL_SLAP_WATER_BOOST : 1.0;
+            double push = OWAttacksConstants.Orca.TAIL_SLAP_LAUNCH_OUT * boost;
+            OWUtils.launchResisted(this, victim, out.x * push,
+                    OWAttacksConstants.Orca.TAIL_SLAP_LAUNCH_UP * boost, out.z * push);
+            victim.hasImpulse = true;
+            victim.hurtMarked = true;
+        }
+
+        Vec3 tail = this.position().subtract(forward.scale(halfWidth + 1.5)).add(0, this.getBbHeight() * 0.5, 0);
+        boolean wet = this.isInWater();
+        for (int i = 0; i < 28; i++) {
+            double angle = i * (Math.PI * 2.0 / 28);
+            double ring = halfWidth + radius * 0.8;
+            double x = this.getX() + Math.cos(angle) * ring;
+            double z = this.getZ() + Math.sin(angle) * ring;
+            level.sendParticles(wet ? ParticleTypes.BUBBLE : ParticleTypes.SPLASH,
+                    x, this.getY() + 0.4, z, 3, 0.2, 0.15, 0.2, 0.15);
+        }
+        level.sendParticles(wet ? ParticleTypes.BUBBLE_COLUMN_UP : ParticleTypes.SPLASH,
+                tail.x, tail.y, tail.z, 40, 1.1, 0.6, 1.1, 0.4);
+        level.sendParticles(ParticleTypes.CLOUD, tail.x, tail.y, tail.z, 8, 0.8, 0.3, 0.8, 0.05);
+        level.playSound(null, tail.x, tail.y, tail.z,
+                net.minecraft.sounds.SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 1.8f, 0.6f);
+        level.playSound(null, tail.x, tail.y, tail.z,
+                net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.NEUTRAL, 1.4f, 0.55f);
     }
 
     private void launchDash(Vec3 direction, float peak, int ticks) {
@@ -1710,7 +1794,6 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
     public void remove(Entity.RemovalReason reason) {
         if (!this.level().isClientSide()) {
             if (hasSwallowed()) releaseSwallowed(false);
-            clearSlipstream();
         }
         super.remove(reason);
     }
@@ -2092,90 +2175,6 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
             serverLevel.sendParticles(ParticleTypes.BUBBLE,
                     getX(), getY() + 0.8, getZ(), 4, 0.5, 0.3, 0.5, 0.02);
         }
-    }
-
-    public static final double SLIPSTREAM_RADIUS = 32.0;
-    public static final double SLIPSTREAM_SPEED_BONUS = 0.15;
-    public static final int SLIPSTREAM_BREATH_NUM = 7;
-    public static final int SLIPSTREAM_BREATH_DEN = 27;
-
-    private static final int SLIPSTREAM_SCAN_INTERVAL = 10;
-
-    private static final ResourceLocation SLIPSTREAM_SPEED_MODIFIER =
-            ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "orca_slipstream_speed");
-
-    private final java.util.Set<Integer> slipstreamTargets = new java.util.HashSet<>();
-
-    public static int slipstreamBreathPercent() {
-        return Math.round(100f * (SLIPSTREAM_BREATH_DEN / (float) (SLIPSTREAM_BREATH_DEN - SLIPSTREAM_BREATH_NUM) - 1f));
-    }
-
-    private void tickSlipstream() {
-        if (!this.isTame() || this.isBaby()) {
-            if (!slipstreamTargets.isEmpty()) clearSlipstream();
-            return;
-        }
-
-        if (this.tickCount % SLIPSTREAM_SCAN_INTERVAL == 0) refreshSlipstreamTargets();
-        if (slipstreamTargets.isEmpty()) return;
-
-        for (int id : slipstreamTargets) {
-            if (!(this.level().getEntity(id) instanceof LivingEntity ally)) continue;
-            if (!ally.isInWater() || !ally.isAlive()) continue;
-            if ((ally.tickCount * SLIPSTREAM_BREATH_NUM) % SLIPSTREAM_BREATH_DEN >= SLIPSTREAM_BREATH_NUM) continue;
-            if (ally.getAirSupply() < ally.getMaxAirSupply()) {
-                ally.setAirSupply(Math.min(ally.getMaxAirSupply(), ally.getAirSupply() + 1));
-            }
-        }
-    }
-
-    private void refreshSlipstreamTargets() {
-        java.util.Set<Integer> previous = new java.util.HashSet<>(slipstreamTargets);
-        slipstreamTargets.clear();
-
-        AABB box = this.getBoundingBox().inflate(SLIPSTREAM_RADIUS);
-        for (LivingEntity ally : this.level().getEntitiesOfClass(LivingEntity.class, box, this::isSlipstreamAlly)) {
-            if (this.distanceToSqr(ally) > SLIPSTREAM_RADIUS * SLIPSTREAM_RADIUS) continue;
-            if (!ally.isInWater()) continue;
-            slipstreamTargets.add(ally.getId());
-            applySlipstreamSpeed(ally, true);
-        }
-
-        for (int id : previous) {
-            if (slipstreamTargets.contains(id)) continue;
-            if (this.level().getEntity(id) instanceof LivingEntity gone) applySlipstreamSpeed(gone, false);
-        }
-    }
-
-    private void applySlipstreamSpeed(LivingEntity ally, boolean active) {
-        var speed = ally.getAttribute(Attributes.MOVEMENT_SPEED);
-        if (speed == null) return;
-        if (active) {
-            speed.addOrUpdateTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(
-                    SLIPSTREAM_SPEED_MODIFIER, SLIPSTREAM_SPEED_BONUS,
-                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-        } else {
-            speed.removeModifier(SLIPSTREAM_SPEED_MODIFIER);
-        }
-    }
-
-    private boolean isSlipstreamAlly(LivingEntity candidate) {
-        if (candidate == this || !candidate.isAlive()) return false;
-        if (this.isTameGrabAlly(candidate)) return true;
-
-        if (candidate instanceof TamableAnimal pet && pet.isTame()) {
-            UUID petOwner = pet.getOwnerUUID();
-            if (petOwner == null) return false;
-            return petOwner.equals(this.getOwnerUUID()) || this.isInMyTribe(petOwner);
-        }
-        return false;
-    }
-
-    private void clearSlipstream() {
-        for (int id : slipstreamTargets) {
-            if (this.level().getEntity(id) instanceof LivingEntity ally) applySlipstreamSpeed(ally, false);
-        }
-        slipstreamTargets.clear();
     }
 
     public int getOrcaUltimateKillCount() {

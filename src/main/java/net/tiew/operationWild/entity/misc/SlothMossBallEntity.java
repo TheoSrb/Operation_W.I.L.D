@@ -76,7 +76,7 @@ public class SlothMossBallEntity extends Projectile {
         life++;
 
         if (!this.level().isClientSide()) {
-            HitResult hit = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
+            HitResult hit = forgivingHit();
             if (hit.getType() != HitResult.Type.MISS) {
                 this.onHit(hit);
                 if (this.isRemoved()) return;
@@ -112,6 +112,20 @@ public class SlothMossBallEntity extends Projectile {
         if (this.random.nextInt(4) == 0) {
             level.addParticle(ParticleTypes.FALLING_SPORE_BLOSSOM, this.getX(), y, this.getZ(), 0, 0, 0);
         }
+    }
+
+    private static final float HIT_MARGIN = 0.55f;
+
+    private HitResult forgivingHit() {
+        Vec3 from = this.position();
+        Vec3 motion = this.getDeltaMovement();
+        Vec3 to = from.add(motion);
+        HitResult block = this.level().clip(new net.minecraft.world.level.ClipContext(from, to,
+                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, this));
+        if (block.getType() != HitResult.Type.MISS) to = block.getLocation();
+        EntityHitResult entity = ProjectileUtil.getEntityHitResult(this.level(), this, from, to,
+                this.getBoundingBox().expandTowards(motion).inflate(1.0 + HIT_MARGIN), this::canHitEntity, HIT_MARGIN);
+        return entity != null ? entity : block;
     }
 
     public float spin(float partialTick) {
@@ -154,21 +168,29 @@ public class SlothMossBallEntity extends Projectile {
 
         SlothEntity sloth = this.getOwner() instanceof SlothEntity owner ? owner : null;
         boolean wide = sloth != null && OWPistePassives.has(sloth, OWPistePassives.WIDE_MOSS);
-        double radius = Sloth.MOSS_BURST_RADIUS * (wide ? OWPistePassives.WIDE_MOSS_RADIUS_FACTOR : 1.0);
+        double radius = wide ? OWPistePassives.WIDE_MOSS_BURST_RADIUS : 0.0;
         int duration = wide ? OWPistePassives.WIDE_MOSS_TICKS : Sloth.MOSS_ENTANGLE_TICKS;
 
-        level.sendParticles(MOSS_CHUNK, at.x, at.y, at.z, 34, 0.45, 0.35, 0.45, 0.18);
-        level.sendParticles(TRAIL_MOSS, at.x, at.y, at.z, 22, radius * 0.35, 0.4, radius * 0.35, 0.02);
-        level.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, at.x, at.y + 0.3, at.z, 18, radius * 0.4, 0.5,
-                radius * 0.4, 0.0);
+        level.sendParticles(MOSS_CHUNK, at.x, at.y, at.z, wide ? 34 : 18, 0.3, 0.25, 0.3, 0.16);
         level.playSound(null, at.x, at.y, at.z, OWSounds.SLOTH_MOSS_SPLAT.get(), SoundSource.NEUTRAL, 1.0f,
                 0.9f + this.random.nextFloat() * 0.2f);
+        if (wide) {
+            level.sendParticles(TRAIL_MOSS, at.x, at.y, at.z, 28, radius * 0.4, 0.4, radius * 0.4, 0.02);
+            level.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, at.x, at.y + 0.3, at.z, 22, radius * 0.45, 0.5,
+                    radius * 0.45, 0.0);
+            spawnBurstRing(level, at, radius);
+        } else {
+            level.sendParticles(TRAIL_MOSS, at.x, at.y, at.z, 10, 0.25, 0.25, 0.25, 0.02);
+        }
 
-        AABB area = new AABB(at, at).inflate(radius, radius * 0.8, radius);
-        List<LivingEntity> victims = level.getEntitiesOfClass(LivingEntity.class, area, e -> isValidVictim(e, sloth, at, radius));
+        List<LivingEntity> victims = new java.util.ArrayList<>();
+        if (wide) {
+            AABB area = new AABB(at, at).inflate(radius, radius * 0.8, radius);
+            victims.addAll(level.getEntitiesOfClass(LivingEntity.class, area, e -> isValidVictim(e, sloth, at, radius)));
+        }
         if (direct != null) {
             Entity body = direct instanceof PartEntity<?> part ? part.getParent() : direct;
-            if (body instanceof LivingEntity living && !victims.contains(living) && isValidVictim(living, sloth, at, radius * 4)) {
+            if (body instanceof LivingEntity living && !victims.contains(living) && isValidVictim(living, sloth, at, 4.0 + living.getBbWidth())) {
                 victims.add(living);
             }
         }
@@ -186,6 +208,16 @@ public class SlothMossBallEntity extends Projectile {
 
         if (sloth != null) sloth.onMossBallHit(victims.size());
         this.discard();
+    }
+
+    private void spawnBurstRing(ServerLevel level, Vec3 at, double radius) {
+        int points = 28;
+        for (int i = 0; i < points; i++) {
+            double angle = i * Math.PI * 2.0 / points;
+            double x = at.x + Math.cos(angle) * radius;
+            double z = at.z + Math.sin(angle) * radius;
+            level.sendParticles(TRAIL_LEAF, x, at.y + 0.1, z, 1, 0.05, 0.05, 0.05, 0.0);
+        }
     }
 
     private boolean isValidVictim(LivingEntity entity, @Nullable SlothEntity sloth, Vec3 at, double radius) {

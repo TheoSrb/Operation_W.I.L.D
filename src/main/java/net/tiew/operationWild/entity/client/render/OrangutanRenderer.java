@@ -47,6 +47,7 @@ public class OrangutanRenderer extends OWEntityRenderer<OrangutanEntity, Orangut
                 : getOrBakeModel(OrangutanModel.LAYER_LOCATION);
 
         this.model.externalBankRoll = orangutan.getBankRoll(partialTicks);
+        this.model.prepareMouthItem(orangutan, bufferSource);
 
         super.render(orangutan, entityYaw, partialTicks, poseStack, bufferSource, packedLight);
     }

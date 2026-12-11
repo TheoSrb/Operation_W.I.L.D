@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_orangutan": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:orangutan"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.lord_of_the_canopy.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:orangutan_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.lord_of_the_canopy.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_orangutan"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

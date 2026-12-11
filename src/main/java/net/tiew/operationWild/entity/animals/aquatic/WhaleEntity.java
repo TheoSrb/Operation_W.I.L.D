@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
@@ -30,7 +31,11 @@ import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.goal.TryFindWaterGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
+import net.minecraft.world.entity.animal.AbstractFish;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -48,7 +53,10 @@ import net.tiew.operationWild.core.OWTags;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.entity.OWWaterEntity;
+import net.tiew.operationWild.entity.attacks.OWAttackIds;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
+import net.tiew.operationWild.networking.packets.to_client.OWAttackRejectedPacket;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.tiew.operationWild.entity.breakout.OWBreakLevel;
 import net.tiew.operationWild.entity.config.IOWEntity;
 import net.tiew.operationWild.entity.config.IOWRideable;
@@ -154,6 +162,11 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
     private static final long SPAWN_CHUNK_SALT = 928374615L;
 
     private static final EntityDataAccessor<Integer> DATA_INITIAL_VARIANT = SynchedEntityData.defineId(WhaleEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> SIPHON_PHASE = SynchedEntityData.defineId(WhaleEntity.class, EntityDataSerializers.INT);
+
+    public static final int SIPHON_NONE = 0;
+    public static final int SIPHON_HOLD = 1;
+    public static final int SIPHON_GULP = 2;
 
     // ==================================================
     //             COMPTEURS ET ANIMATIONS
@@ -183,6 +196,11 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
     private float tailDriftYawO = Float.NaN;
     private float tailDriftPitchO = 0f;
     private int dryOutTicks = 0;
+    private int siphonTicks = 0;
+    private int siphonSwallowed = 0;
+    private int siphonClientTicks = 0;
+    private int siphonClientPhase = SIPHON_NONE;
+    private float siphonReleaseOpen = 0f;
 
     // ==================================================
     //            INTELLIGENCE ARTIFICIELLE
@@ -221,6 +239,7 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_INITIAL_VARIANT, -1);
+        builder.define(SIPHON_PHASE, SIPHON_NONE);
     }
 
     @Override
@@ -534,6 +553,9 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
             runBlendO = runBlend;
             runBlend = Mth.approach(runBlend, this.isRunning() || this.getState() == 2 ? 1f : 0f, RUN_BLEND_RATE);
             tickTailDrift();
+            tickSiphonClient();
+        } else if (this.level() instanceof ServerLevel serverLevel) {
+            tickSiphon(serverLevel);
         }
         if (this.isInResurrection()) this.setSleeping(true);
 
@@ -602,6 +624,206 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
         int count = this.getComboAttack() == 3 ? 40 : 20;
         level.sendParticles(ParticleTypes.SPLASH, mouth.x, mouth.y, mouth.z, count, 1.2, 0.6, 1.2, 0.2);
         level.sendParticles(ParticleTypes.BUBBLE, mouth.x, mouth.y, mouth.z, count, 1.0, 0.8, 1.0, 0.1);
+    }
+
+    public int getSiphonPhase() {
+        return this.entityData.get(SIPHON_PHASE);
+    }
+
+    public boolean isSiphonHolding() {
+        return getSiphonPhase() == SIPHON_HOLD;
+    }
+
+    public boolean isSiphonActive() {
+        return getSiphonPhase() != SIPHON_NONE;
+    }
+
+    public boolean canSiphon() {
+        return !isSiphonActive() && !this.isSitting() && !this.isKnockedOut() && !this.isSleeping() && !this.isAttackLocked();
+    }
+
+    public boolean hasSiphonEnergy() {
+        return getVitalEnergy() <= getVitalEnergyCapacity() - OWAttacksConstants.Whale.SIPHON_ENERGY;
+    }
+
+    public void startSiphon() {
+        if (!(this.level() instanceof ServerLevel serverLevel)) return;
+        if (!canSiphon() || isSecondaryOnCooldown() || this.isCombo() || !(this.getControllingPassenger() instanceof Player)) {
+            rejectSiphon();
+            return;
+        }
+        if (!hasSiphonEnergy()) {
+            canShowVitalEnergyLack = true;
+            rejectSiphon();
+            return;
+        }
+        setVitalEnergy(getVitalEnergy() + OWAttacksConstants.Whale.SIPHON_ENERGY);
+        siphonSwallowed = 0;
+        setSiphonPhase(SIPHON_HOLD);
+        Vec3 mouth = mouthPosition();
+        serverLevel.playSound(null, mouth.x, mouth.y, mouth.z, SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_INSIDE, SoundSource.NEUTRAL, 1.1f, 0.55f);
+        serverLevel.playSound(null, mouth.x, mouth.y, mouth.z, SoundEvents.DOLPHIN_AMBIENT_WATER, SoundSource.NEUTRAL, 0.9f, 0.45f);
+    }
+
+    public void releaseSiphon() {
+        if (!(this.level() instanceof ServerLevel serverLevel) || getSiphonPhase() != SIPHON_HOLD) return;
+        setSiphonPhase(SIPHON_GULP);
+        Vec3 mouth = mouthPosition();
+        serverLevel.playSound(null, mouth.x, mouth.y, mouth.z, SoundEvents.GENERIC_DRINK, SoundSource.NEUTRAL, 1.3f, 0.4f);
+        if (siphonSwallowed > 0) startSecondaryCooldown();
+        else startSecondaryCooldown(OWAttacksConstants.Whale.SIPHON_EMPTY_COOLDOWN_TICKS);
+    }
+
+    private void rejectSiphon() {
+        if (this.getControllingPassenger() instanceof ServerPlayer player) {
+            PacketDistributor.sendToPlayer(player, new OWAttackRejectedPacket(this.getId(), OWAttackIds.WHALE_SECONDARY));
+        }
+    }
+
+    private void setSiphonPhase(int phase) {
+        siphonTicks = 0;
+        this.entityData.set(SIPHON_PHASE, phase);
+    }
+
+    private void tickSiphon(ServerLevel level) {
+        int phase = getSiphonPhase();
+        if (phase == SIPHON_NONE) return;
+        siphonTicks++;
+
+        if (!this.isAlive() || this.isKnockedOut() || this.isSleeping()) {
+            setSiphonPhase(SIPHON_NONE);
+            return;
+        }
+
+        if (phase == SIPHON_GULP) {
+            if (siphonTicks == 5 && siphonSwallowed > 0) {
+                Vec3 mouth = mouthPosition();
+                level.playSound(null, mouth.x, mouth.y, mouth.z, SoundEvents.PLAYER_BURP, SoundSource.NEUTRAL, 1.2f, 0.35f);
+                level.sendParticles(ParticleTypes.BUBBLE, mouth.x, mouth.y, mouth.z, 18, 0.8, 0.5, 0.8, 0.15);
+            }
+            if (siphonTicks >= OWAttacksConstants.Whale.SIPHON_GULP_TICKS) setSiphonPhase(SIPHON_NONE);
+            return;
+        }
+
+        float open = siphonOpen(siphonTicks);
+        Vec3 mouth = mouthPosition();
+        AABB zone = this.parts[BONE_HEAD].getBoundingBox().inflate(OWAttacksConstants.Whale.SIPHON_RADIUS).minmax(new AABB(mouth, mouth).inflate(OWAttacksConstants.Whale.SIPHON_RADIUS));
+        double reach = OWAttacksConstants.Whale.SIPHON_RADIUS + this.parts[BONE_HEAD].getBbWidth() * 0.5;
+        for (AbstractFish fish : level.getEntitiesOfClass(AbstractFish.class, zone, f -> f.isAlive() && !f.hasCustomName())) {
+            Vec3 center = fish.position().add(0, fish.getBbHeight() * 0.5, 0);
+            Vec3 toMouth = mouth.subtract(center);
+            double distance = toMouth.length();
+            if (distance <= OWAttacksConstants.Whale.SIPHON_SWALLOW_DISTANCE + open * 0.6 && open > 0.3f) {
+                swallowFish(level, fish);
+                continue;
+            }
+            Vec3 dir = distance > 1.0E-4 ? toMouth.scale(1.0 / distance) : Vec3.ZERO;
+            Vec3 swirl = dir.cross(new Vec3(0, 1, 0));
+            double closeness = 1.0 - Mth.clamp(distance / (reach + 2.0), 0.0, 1.0);
+            double pull = Mth.lerp(open, OWAttacksConstants.Whale.SIPHON_PULL_MIN, OWAttacksConstants.Whale.SIPHON_PULL_MAX) * (0.6 + 0.8 * closeness);
+            fish.setDeltaMovement(fish.getDeltaMovement().scale(0.35).add(dir.scale(pull)).add(swirl.scale(pull * 0.45)));
+            fish.hurtMarked = true;
+            fish.getNavigation().stop();
+        }
+
+        if (siphonTicks % 16 == 1) {
+            level.playSound(null, mouth.x, mouth.y, mouth.z, SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_AMBIENT, SoundSource.NEUTRAL, 0.8f, 0.55f + 0.25f * open);
+        }
+
+        boolean riderless = !(this.getControllingPassenger() instanceof Player) || this.isSitting();
+        if (riderless || siphonTicks >= OWAttacksConstants.Whale.SIPHON_MAX_TICKS) releaseSiphon();
+    }
+
+    private void swallowFish(ServerLevel level, AbstractFish fish) {
+        Player rider = this.getControllingPassenger() instanceof Player player ? player : null;
+        Vec3 at = fish.position();
+        if (rider != null) fish.setLastHurtByPlayer(rider);
+        fish.invulnerableTime = 0;
+        fish.hurt(this.damageSources().mobAttack(this), fish.getMaxHealth() * 10f + 100f);
+        if (fish.isAlive()) return;
+        siphonSwallowed++;
+        level.sendParticles(ParticleTypes.BUBBLE_POP, at.x, at.y + 0.2, at.z, 8, 0.25, 0.25, 0.25, 0.05);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EAT, SoundSource.NEUTRAL, 0.9f, 0.55f + this.random.nextFloat() * 0.15f);
+        if (rider == null) return;
+        for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, new AABB(at, at).inflate(1.5), i -> i.getAge() < 2)) {
+            item.setPos(rider.getX(), rider.getY() + 0.4, rider.getZ());
+            item.setDeltaMovement(Vec3.ZERO);
+            item.setNoPickUpDelay();
+        }
+    }
+
+    private void tickSiphonClient() {
+        int phase = getSiphonPhase();
+        if (phase != siphonClientPhase) {
+            if (phase == SIPHON_GULP) siphonReleaseOpen = siphonClientPhase == SIPHON_HOLD ? siphonOpen(siphonClientTicks) : 1f;
+            siphonClientPhase = phase;
+            siphonClientTicks = 0;
+        } else {
+            siphonClientTicks++;
+        }
+        if (phase != SIPHON_HOLD) return;
+
+        float open = siphonOpen(siphonClientTicks);
+        Vec3 mouth = mouthPosition();
+        int count = 1 + Math.round(open * 4f);
+        for (int i = 0; i < count; i++) {
+            double angle = this.tickCount * 0.55 + i * (Math.PI * 2 / count);
+            double radius = 1.4 + this.random.nextDouble() * (1.2 + open * 1.4);
+            double ox = Math.cos(angle) * radius;
+            double oz = Math.sin(angle) * radius;
+            double oy = (this.random.nextDouble() - 0.5) * 1.6;
+            this.level().addParticle(ParticleTypes.NAUTILUS, mouth.x, mouth.y, mouth.z, ox, oy, oz);
+            if (this.isInWater() && this.random.nextFloat() < 0.6f) {
+                this.level().addParticle(ParticleTypes.BUBBLE, mouth.x + ox, mouth.y + oy, mouth.z + oz, -ox * 0.12, -oy * 0.12, -oz * 0.12);
+            }
+        }
+    }
+
+    private static float siphonOpen(float ticks) {
+        float t = Mth.clamp(ticks / OWAttacksConstants.Whale.SIPHON_OPEN_TICKS, 0f, 1f);
+        return t * t * (3f - 2f * t);
+    }
+
+    public float getSiphonOpen(float partialTick) {
+        int phase = siphonClientPhase;
+        if (phase == SIPHON_HOLD) return siphonOpen(siphonClientTicks + partialTick);
+        if (phase == SIPHON_GULP) {
+            float t = Mth.clamp((siphonClientTicks + partialTick) / OWAttacksConstants.Whale.SIPHON_GULP_TICKS, 0f, 1f);
+            float shut = Mth.clamp(t * 2.2f, 0f, 1f);
+            return siphonReleaseOpen * (1f - shut) * (1f - shut);
+        }
+        return 0f;
+    }
+
+    public float getSiphonPouch(float partialTick) {
+        int phase = siphonClientPhase;
+        if (phase == SIPHON_HOLD) return 0.28f * siphonOpen(siphonClientTicks + partialTick);
+        if (phase == SIPHON_GULP) {
+            float t = Mth.clamp((siphonClientTicks + partialTick) / OWAttacksConstants.Whale.SIPHON_GULP_TICKS, 0f, 1f);
+            return (0.28f * siphonReleaseOpen + 0.1f) * Mth.sin((float) Math.PI * Math.min(1f, 0.35f + t * 0.65f));
+        }
+        return 0f;
+    }
+
+    public float getSiphonRemaining(float partialTick) {
+        if (siphonClientPhase != SIPHON_HOLD) return 0f;
+        return 1f - Mth.clamp((siphonClientTicks + partialTick) / OWAttacksConstants.Whale.SIPHON_MAX_TICKS, 0f, 1f);
+    }
+
+    @Override
+    public float getRiddenSpeedVehicle(Player player) {
+        float speed = super.getRiddenSpeedVehicle(player);
+        return isSiphonActive() ? speed * OWAttacksConstants.Whale.SIPHON_SPEED_FACTOR : speed;
+    }
+
+    @Override
+    protected boolean pausesEnergyRecovery() {
+        return super.pausesEnergyRecovery() || isSiphonHolding();
+    }
+
+    @Override
+    public int getSecondaryCooldownDuration() {
+        return OWAttacksConstants.Whale.SIPHON_COOLDOWN_TICKS;
     }
 
     public Vec3 mouthPosition() {

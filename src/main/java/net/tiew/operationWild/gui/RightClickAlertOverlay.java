@@ -40,6 +40,20 @@ public class RightClickAlertOverlay {
     public static boolean hasClicked = false;
     public static int clickAnimationTimer = 0;
     private static int lastTickCount = -1;
+    private static final int STRUGGLE_CLICK_COOLDOWN = 3;
+    private static int leftCooldown = 0;
+    private static int rightCooldown = 0;
+    private static boolean lastClickLeft = false;
+
+    public static boolean tryStruggle(boolean left) {
+        if (left ? leftCooldown > 0 : rightCooldown > 0) return false;
+        if (left) leftCooldown = STRUGGLE_CLICK_COOLDOWN;
+        else rightCooldown = STRUGGLE_CLICK_COOLDOWN;
+        lastClickLeft = left;
+        hasClicked = true;
+        clickAnimationTimer = STRUGGLE_CLICK_COOLDOWN;
+        return true;
+    }
 
     public static OWEntity captorOf(Player player) {
         if (player.getVehicle() instanceof OWEntity mount && holds(mount, player)) return mount;
@@ -76,6 +90,8 @@ public class RightClickAlertOverlay {
                 clickAnimationTimer = 0;
                 hasClicked = false;
             }
+            if (leftCooldown > 0) leftCooldown--;
+            if (rightCooldown > 0) rightCooldown--;
         }
 
         int timeout = grabTimeout(captor);
@@ -210,7 +226,7 @@ public class RightClickAlertOverlay {
     private static final int MOUSE_HEIGHT = 16;
 
     /**
-     * Pictogramme de souris avec le bouton DROIT mis en avant.
+     * Pictogramme de souris avec les deux boutons mis en avant.
      *
      * <p>Il bat en permanence pour appeler le clic, et s'enfonce d'un pixel en s'éclairant à chaque
      * clic réussi — c'est ce retour-là qui manquait le plus : sans lui, rien à l'écran ne confirmait
@@ -237,20 +253,27 @@ public class RightClickAlertOverlay {
         guiGraphics.fill(x + 2, y + 1, x + w - 2, y + h - 1, 0xFF1A1A1A);
         guiGraphics.fill(x + 1, y + 3, x + w - 1, y + h - 3, 0xFF1A1A1A);
 
-        // Bouton droit : il bat au même rythme que le reste, éclat blanc au clic.
-        int accent = pressed ? 0xFFFFFFFF : (0xFF000000 | scaleRgb(0x37C8FF, 0.45f + 0.55f * beat));
-        guiGraphics.fill(x + w / 2 + 1, y + 1, x + w - 2, y + 6, accent);
-        guiGraphics.fill(x + w / 2 + 1, y + 2, x + w - 1, y + 6, accent);
+        int idle = 0xFF000000 | scaleRgb(0x37C8FF, 0.45f + 0.55f * beat);
+        int rightAccent = pressed && !lastClickLeft ? 0xFFFFFFFF : idle;
+        int leftAccent = pressed && lastClickLeft ? 0xFFFFFFFF : idle;
+        guiGraphics.fill(x + w / 2 + 1, y + 1, x + w - 2, y + 6, rightAccent);
+        guiGraphics.fill(x + w / 2 + 1, y + 2, x + w - 1, y + 6, rightAccent);
+        guiGraphics.fill(x + 2, y + 1, x + w / 2, y + 6, leftAccent);
+        guiGraphics.fill(x + 1, y + 2, x + w / 2, y + 6, leftAccent);
 
         // Séparation des deux boutons et bas de la coque.
         guiGraphics.fill(x + w / 2, y + 1, x + w / 2 + 1, y + 7, outline);
         guiGraphics.fill(x + 2, y + 6, x + w - 2, y + 7, outline);
 
         // Onde de clic : deux traits qui s'écartent du bouton, lisibles même en vision périphérique.
-        if (pressed) {
+        if (pressed && !lastClickLeft) {
             int ripple = 0xFFFFFFFF;
             guiGraphics.fill(x + w + 1, y + 1, x + w + 3, y + 2, ripple);
             guiGraphics.fill(x + w + 2, y + 4, x + w + 4, y + 5, ripple);
+        } else if (pressed) {
+            int ripple = 0xFFFFFFFF;
+            guiGraphics.fill(x - 3, y + 1, x - 1, y + 2, ripple);
+            guiGraphics.fill(x - 4, y + 4, x - 2, y + 5, ripple);
         }
     }
 

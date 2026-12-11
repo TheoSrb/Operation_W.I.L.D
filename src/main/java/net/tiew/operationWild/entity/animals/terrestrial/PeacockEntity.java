@@ -572,6 +572,23 @@ public class PeacockEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         level.sendParticles(ParticleTypes.CRIT, x, y, z, this.getComboAttack() == 3 ? 10 : 4, 0.25, 0.2, 0.25, 0.25);
     }
 
+    public static final float DAZZLE_STUN_CHANCE = 0.12f;
+    public static final int DAZZLE_STUN_TICKS = 40;
+
+    @Override
+    public void hurtAfterCombo(LivingEntity entity, int comboAttack) {
+        super.hurtAfterCombo(entity, comboAttack);
+        if (comboAttack != 3 || this.level().isClientSide() || !entity.isAlive() || entity.hurtTime <= 0) return;
+        if (net.tiew.operationWild.effect.OWStun.isStunned(entity)) return;
+        if (entity instanceof Player player && (player.isCreative() || player.isSpectator())) return;
+        if (this.getRandom().nextFloat() >= DAZZLE_STUN_CHANCE) return;
+        net.tiew.operationWild.effect.OWStun.stun(entity, DAZZLE_STUN_TICKS);
+        if (this.level() instanceof ServerLevel level) {
+            level.sendParticles(ParticleTypes.END_ROD, entity.getX(), entity.getY() + entity.getBbHeight() * 0.8, entity.getZ(),
+                    8, entity.getBbWidth() * 0.4, 0.2, entity.getBbWidth() * 0.4, 0.04);
+        }
+    }
+
     @Override
     public void setTarget(@Nullable LivingEntity target) {
         if (target != null && (isSedatedFleeing() || isNapping())) return;

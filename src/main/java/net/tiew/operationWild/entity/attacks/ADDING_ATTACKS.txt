@@ -65,6 +65,9 @@ IDs d'attaque déjà pris :
  61 → Paresseux SLOTH_REWIND     (Rembobinage — ultime, touche X, armé par 5 boules qui touchent : mur qui renvoie chaque créature traversée 5 s en arrière)
  62 → Taupe  MOLE_SECONDARY        (Torpille Fouisseuse — clic droit maintenu depuis l'épaule : trajectoire prévisualisée, la taupe fore 3 à 8 blocs selon la charge ou s'agrippe à un ennemi, puis revient seule ; re-clic = rappel)
  63 → Taupe  MOLE_ULTIMATE         Champ de Taupinières (5 kills) : plongeon, 8 s sous terre, taupinières sous les ennemis à 10 blocs, clic droit = rappel
+ 64 → Orang-outan ORANGUTAN_GRAB  (Poigne de la Canopée — clic droit : saisie à 2,9 blocs, tenue 8 s max ; clic gauche = écrasement gauche/droite, re-clic droit = projection ; débattement de la proie)
+ 65 → Orang-outan ORANGUTAN_LEAP  (Bond de la Canopée — clic droit MAINTENU 0,25 à 1,5 s puis relâché : bond vers la visée ; en l'air, clic gauche = Talon Plongeant, rayon et dégâts selon la hauteur ; vélocité appliquée côté client)
+ 66 → Orang-outan ORANGUTAN_ULTIMATE (Fracas de la Jungle — ultime, touche X, 5 kills : frappe de torse puis onde de choc au sol en éventail sur 16 blocs, rangées serveur toutes les 2 ticks)
 
 ------------------------------------------------------------
 ARCHITECTURE — CLIENT vs SERVEUR

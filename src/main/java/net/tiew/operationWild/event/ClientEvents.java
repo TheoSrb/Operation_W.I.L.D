@@ -103,13 +103,15 @@ public class ClientEvents {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
 
-        if (player == null || event.getButton() != 1 || event.getAction() != 1) return;
-        if (RightClickAlertOverlay.clickAnimationTimer > 0) return;
+        if (player == null || mc.screen != null) return;
+        int button = event.getButton();
+        if (button != 0 && button != 1) return;
         if (RightClickAlertOverlay.captorOf(player) == null) return;
+        if (button == 0) event.setCanceled(true);
+        if (event.getAction() != 1) return;
+        if (!RightClickAlertOverlay.tryStruggle(button == 0)) return;
 
         OWNetworkHandler.sendToServer(new OWEntityGrabManagerPacket(true));
-        RightClickAlertOverlay.hasClicked = true;
-        RightClickAlertOverlay.clickAnimationTimer = 3;
     }
 
     @SubscribeEvent

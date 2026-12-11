@@ -264,6 +264,13 @@ public final class OWWikiEntitySection {
             gameplay.add("archetype", object);
         });
 
+        OWWikiReflect.call(probe, "getCategory").ifPresent(category -> {
+            JsonObject object = new JsonObject();
+            object.addProperty("name", ((Enum<?>) category).name());
+            OWWikiReflect.putCall(object, "id", category, "id");
+            gameplay.add("category", object);
+        });
+
         OWWikiReflect.call(probe, "getDiet").ifPresent(diet -> {
             JsonObject object = new JsonObject();
             object.addProperty("name", ((Enum<?>) diet).name());

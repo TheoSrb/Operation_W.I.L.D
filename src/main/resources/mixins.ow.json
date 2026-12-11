@@ -27,7 +27,9 @@
     "RemotePilotGameRendererMixin",
     "RemotePilotMouseMixin",
     "RemotePilotLevelRendererMixin",
-    "SlothMossFreezeRendererMixin"
+    "SlothMossFreezeRendererMixin",
+    "SonarGlowMixin",
+    "AbyssalVisionLightMixin"
   ],
   "mixins": [
     "VehicleMovedWronglyMixin",

@@ -46,7 +46,7 @@ public final class OWPistePassives {
     public static final int ORE_SENSE_TICKS = 40;
     public static final int ORE_SENSE_MAX = 96;
 
-    public static final double WIDE_MOSS_RADIUS_FACTOR = 1.5;
+    public static final double WIDE_MOSS_BURST_RADIUS = 2.6;
     public static final int WIDE_MOSS_TICKS = 140;
 
     public static final float GRAND_GUARDIAN_RADIUS_FACTOR = 1.5f;

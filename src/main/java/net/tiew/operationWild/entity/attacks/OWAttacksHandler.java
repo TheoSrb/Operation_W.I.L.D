@@ -57,7 +57,7 @@ public class OWAttacksHandler {
     public static final int PRIMAL_DIVE_ID = OWAttackIds.PRIMAL_DIVE;
     public static final int PAW_SLAM_ID = OWAttackIds.PAW_SLAM;
     public static final int NAP_ULTIMATE_ID = OWAttackIds.NAP_ULTIMATE;
-    public static final int TIDAL_RUSH_ID = OWAttackIds.TIDAL_RUSH;
+    public static final int ORCA_TAIL_SLAP_ID = OWAttackIds.ORCA_TAIL_SLAP;
     public static final int BIG_MOUTH_ID = OWAttackIds.BIG_MOUTH;
     public static final int VENOM_FANGS_ID = OWAttackIds.VENOM_FANGS;
     public static final int CONSTRICT_ULTIMATE_ID = OWAttackIds.CONSTRICT_ULTIMATE;
@@ -167,7 +167,7 @@ public class OWAttacksHandler {
 
         registerCardOrigin(OrcaEntity.class, 0, 80);
         registerComboMaxTimer(OrcaEntity.class, 24);
-        register(OrcaEntity.class, OrcaAttacks.TIDAL_RUSH);
+        register(OrcaEntity.class, OrcaAttacks.TAIL_SLAP);
         register(OrcaEntity.class, OrcaAttacks.BIG_MOUTH);
 
         // Combo identique au Tigre (createCombo(16, 10, …)) → même comboMaxTimer d'affichage : 12.
@@ -987,7 +987,7 @@ public class OWAttacksHandler {
         public static final OWAttack SECONDARY = new OWAttack(
                 WHALE_SECONDARY_ID,
                 OW_ATTACK_0,
-                0,
+                OWAttacksConstants.Whale.SIPHON_ENERGY,
                 entity -> { },
                 0
         );
@@ -1330,32 +1330,20 @@ public class OWAttacksHandler {
 
     public static class OrcaAttacks {
 
-        public static final OWChargedAttack TIDAL_RUSH = new OWChargedAttack(
-                TIDAL_RUSH_ID,
+        public static final OWChargedAttack TAIL_SLAP = new OWChargedAttack(
+                ORCA_TAIL_SLAP_ID,
                 OW_ATTACK_0,
-                100f,
-                OWAttacksConstants.Orca.TIDAL_RUSH_COOLDOWN_TICKS,
+                OWAttacksConstants.Orca.TAIL_SLAP_ENERGY,
+                OWAttacksConstants.Orca.TAIL_SLAP_COOLDOWN_TICKS,
                 0L,
                 50L,
                 entity -> { },
                 entity -> { },
-                (entity, factor) -> ((OrcaEntity) entity).performOrcaDash(),
-                (entity, factor, dir) -> {
-                    // Élan en trois dimensions, et non plus aplati sur l'horizontale. C'est la
-                    // poussée que ressent réellement le joueur : sur une monture, c'est son client
-                    // qui fait autorité sur la position, donc une impulsion à plat ici annulait le
-                    // relief calculé côté serveur. La visée est lue via getDashAimDirection(), le
-                    // tangage propre de l'orque étant remis à zéro à chaque tick sous l'eau.
-                    if (entity instanceof OrcaEntity orca) {
-                        entity.setDeltaMovement(orca.getDashAimDirection()
-                                .scale(OWAttacksConstants.Orca.TIDAL_RUSH_SPEED));
-                        entity.hasImpulse = true;
-                        orca.setDashing(true);
-                    }
-                },
+                (entity, factor) -> ((OrcaEntity) entity).performTailSlap(),
+                (entity, factor, dir) -> { },
                 false,
                 false
-        ).withCanUsePredicate(entity -> entity.isInWater());
+        );
 
         /**
          * Grande Gueule — ultime (touche X). Cinq victimes pour l'armer. L'orque happe

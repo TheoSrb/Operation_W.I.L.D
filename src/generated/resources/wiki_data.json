@@ -243,6 +243,16 @@
       }
     },
     {
+      "constant": "ORANGUTAN_TAMED_ADVANCEMENT",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé un Orang-outan !"
+      },
+      "id": "ow:lord_of_the_canopy",
+      "title": {
+        "fr_fr": "Seigneur de la Canopée"
+      }
+    },
+    {
       "constant": "RHINOCEROS_TAMED_ADVANCEMENT",
       "description": {
         "fr_fr": "Vous avez apprivoisé un Rhinocéros !"
@@ -2408,6 +2418,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 34.0,
         "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 8,
         "diet": {
@@ -4266,6 +4280,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 34.0,
         "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 7,
         "diet": {
@@ -5796,6 +5814,10 @@
         },
         "arena_terrain_mask": 3,
         "bank_max_angle": 45.0,
+        "category": {
+          "id": "fighter",
+          "name": "FIGHTER"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 7,
         "diet": {
@@ -7319,6 +7341,10 @@
         },
         "arena_terrain_mask": 3,
         "bank_max_angle": 45.0,
+        "category": {
+          "id": "fighter",
+          "name": "FIGHTER"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 7,
         "diet": {
@@ -8552,35 +8578,35 @@
           },
           {
             "desc": {
-              "key": "ow.attacks.orca.tidal_rush.desc",
-              "plain": "L'orque fonce droit devant et inflige %s dégâts à ce qu'elle percute. Visez la surface pour sauter hors de l'eau. Recharge de %s s.",
+              "key": "ow.attacks.orca.echolocation.desc",
+              "plain": "En selle, une onde de sonar balaie %s blocs toutes les %s s : les ennemis apparaissent à travers les murs, en rouge s'ils vous traquent, en vert sinon.",
               "translations": {
-                "fr_fr": "L'orque fonce droit devant et inflige %s dégâts à ce qu'elle percute. Visez la surface pour sauter hors de l'eau. Recharge de %s s."
+                "fr_fr": "En selle, une onde de sonar balaie %s blocs toutes les %s s : les ennemis apparaissent à travers les murs, en rouge s'ils vous traquent, en vert sinon."
               }
             },
-            "slug": "tidal_rush",
+            "slug": "echolocation",
             "title": {
-              "key": "ow.attacks.orca.tidal_rush.title",
-              "plain": "Élan Marin",
+              "key": "ow.attacks.orca.echolocation.title",
+              "plain": "Écholocation",
               "translations": {
-                "fr_fr": "Élan Marin"
+                "fr_fr": "Écholocation"
               }
             }
           },
           {
             "desc": {
-              "key": "ow.attacks.orca.slipstream.desc",
-              "plain": "À %s blocs, vos bêtes et votre tribu nagent %s%% plus vite et tiennent %s%% plus longtemps sous l'eau.",
+              "key": "ow.attacks.orca.tail_slap.desc",
+              "plain": "L'orque enroule sa queue puis la claque d'un coup sec : %s dégâts autour d'elle, jusqu'à %s blocs derrière, et les cibles sont projetées, même sous l'eau. Recharge de %s s.",
               "translations": {
-                "fr_fr": "À %s blocs, vos bêtes et votre tribu nagent %s%% plus vite et tiennent %s%% plus longtemps sous l'eau."
+                "fr_fr": "L'orque enroule sa queue puis la claque d'un coup sec : %s dégâts autour d'elle, jusqu'à %s blocs derrière, et les cibles sont projetées, même sous l'eau. Recharge de %s s."
               }
             },
-            "slug": "slipstream",
+            "slug": "tail_slap",
             "title": {
-              "key": "ow.attacks.orca.slipstream.title",
-              "plain": "Courant Porteur",
+              "key": "ow.attacks.orca.tail_slap.title",
+              "plain": "Claque Caudale",
               "translations": {
-                "fr_fr": "Courant Porteur"
+                "fr_fr": "Claque Caudale"
               }
             }
           }
@@ -8591,9 +8617,17 @@
         "BIG_MOUTH_DURATION_MS": 50000,
         "BIG_MOUTH_ENERGY": 100.0,
         "BIG_MOUTH_KILLS_REQUIRED": 5,
-        "TIDAL_RUSH_COOLDOWN_TICKS": 400,
-        "TIDAL_RUSH_ENERGY": 100.0,
-        "TIDAL_RUSH_SPEED": 3.5,
+        "TAIL_SLAP_COOLDOWN_TICKS": 140,
+        "TAIL_SLAP_DAMAGE_RATIO": 0.5,
+        "TAIL_SLAP_DURATION_TICKS": 20,
+        "TAIL_SLAP_ENERGY": 25.0,
+        "TAIL_SLAP_IMPACT_TICK": 11,
+        "TAIL_SLAP_LAUNCH_OUT": 1.15,
+        "TAIL_SLAP_LAUNCH_UP": 0.85,
+        "TAIL_SLAP_RADIUS": 3.0,
+        "TAIL_SLAP_REAR_REACH": 6.0,
+        "TAIL_SLAP_VERTICAL": 2.5,
+        "TAIL_SLAP_WATER_BOOST": 1.8,
         "TIDAL_RUSH_WILD_DAMAGE_MULTIPLIER": 0.3
       },
       "attributes": {
@@ -8665,17 +8699,22 @@
           {
             "looping": false,
             "name": "ATTACK_STRIKE",
-            "seconds": 1.4286
+            "seconds": 1.4583
           },
           {
             "looping": false,
             "name": "ATTACK_STRIKE_2",
-            "seconds": 1.4286
+            "seconds": 1.4583
           },
           {
             "looping": false,
             "name": "ATTACK_STRIKE_3",
-            "seconds": 1.4286
+            "seconds": 1.5
+          },
+          {
+            "looping": false,
+            "name": "TAIL_SLAP",
+            "seconds": 1.0
           },
           {
             "looping": false,
@@ -8723,10 +8762,6 @@
         "MOUTH_SPIT_BURST": 4,
         "MOUTH_SPIT_HEAVE": 5,
         "MOUTH_SPIT_RECOVER": 8,
-        "SLIPSTREAM_BREATH_DEN": 27,
-        "SLIPSTREAM_BREATH_NUM": 7,
-        "SLIPSTREAM_RADIUS": 32.0,
-        "SLIPSTREAM_SPEED_BONUS": 0.15,
         "SOMNOLENCE_LOSS_INTERVAL": 2,
         "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 2,
         "SPAWN_CHUNK_ONE_IN": 24,
@@ -8768,6 +8803,10 @@
         "arena_terrain_mask": 2,
         "bank_max_angle": 34.0,
         "can_lean": false,
+        "category": {
+          "id": "fighter",
+          "name": "FIGHTER"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 7,
         "diet": {
@@ -8804,12 +8843,12 @@
         "walk_speed_blocks_per_second": 3.5999999999999996
       },
       "history": {
-        "created": "2026-10-17T21:51:07.1258579+02:00",
-        "created_date": "2026-10-17",
+        "created": "2026-12-11T17:38:14.6153633+01:00",
+        "created_date": "2026-12-11",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/OrcaEntity.java",
-        "last_modified": "2026-12-05T13:31:16.4492352+01:00",
-        "last_modified_date": "2026-12-05",
-        "size_bytes": 101766
+        "last_modified": "2026-12-11T17:38:14.6168848+01:00",
+        "last_modified_date": "2026-12-11",
+        "size_bytes": 100147
       },
       "id": "ow:orca",
       "loot": {
@@ -9468,6 +9507,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 30.0,
         "can_lean": true,
+        "category": {
+          "id": "farmer",
+          "name": "FARMER"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 7,
         "diet": {
@@ -10253,6 +10296,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 34.0,
         "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 2,
         "diet": {
@@ -10875,6 +10922,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 34.0,
         "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 2,
         "diet": {
@@ -11768,6 +11819,23 @@
                 "fr_fr": "Langue Vigilante"
               }
             }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.chameleon.blurred_silhouette.desc",
+              "plain": "Porté dans le dos (clic droit), il brouille votre silhouette : les créatures hostiles vous repèrent, vous et votre monture, %s%% moins loin. Sa langue fouette encore celles qui vous chassent dans votre dos à %s blocs.",
+              "translations": {
+                "fr_fr": "Porté dans le dos (clic droit), il brouille votre silhouette : les créatures hostiles vous repèrent, vous et votre monture, %s%% moins loin. Sa langue fouette encore celles qui vous chassent dans votre dos à %s blocs."
+              }
+            },
+            "slug": "blurred_silhouette",
+            "title": {
+              "key": "ow.attacks.chameleon.blurred_silhouette.title",
+              "plain": "Silhouette Fondue",
+              "translations": {
+                "fr_fr": "Silhouette Fondue"
+              }
+            }
           }
         ]
       },
@@ -12040,6 +12108,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 34.0,
         "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 0,
         "diet": {
@@ -12914,6 +12986,23 @@
                 "fr_fr": "Grappin de Soie"
               }
             }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.tarantula.climbing_instinct.desc",
+              "plain": "Portée au poignet, plaquez-vous contre un mur en pleine chute : vous glissez lentement le long de la paroi, sans dégâts de chute. Pour descendre, jamais pour monter.",
+              "translations": {
+                "fr_fr": "Portée au poignet, plaquez-vous contre un mur en pleine chute : vous glissez lentement le long de la paroi, sans dégâts de chute. Pour descendre, jamais pour monter."
+              }
+            },
+            "slug": "climbing_instinct",
+            "title": {
+              "key": "ow.attacks.tarantula.climbing_instinct.title",
+              "plain": "Instinct Grimpeur",
+              "translations": {
+                "fr_fr": "Instinct Grimpeur"
+              }
+            }
           }
         ]
       },
@@ -13180,6 +13269,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 34.0,
         "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 0,
         "diet": {
@@ -14327,6 +14420,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 34.0,
         "can_lean": false,
+        "category": {
+          "id": "fighter",
+          "name": "FIGHTER"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 1,
         "diet": {
@@ -14963,6 +15060,10 @@
         },
         "arena_terrain_mask": 3,
         "can_lean": true,
+        "category": {
+          "id": "fighter",
+          "name": "FIGHTER"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 1,
         "diet": {
@@ -15329,6 +15430,23 @@
                 "fr_fr": "Force de la Meute"
               }
             }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.lion.royal_presence.desc",
+              "plain": "Sur son dos ou à %s blocs d'un lion, les monstres ne vous ciblent plus, sauf si vous les frappez. Force de la Meute : +%s PV par lionne, +%s%% de dégâts par lionne à %s blocs.",
+              "translations": {
+                "fr_fr": "Sur son dos ou à %s blocs d'un lion, les monstres ne vous ciblent plus, sauf si vous les frappez. Force de la Meute : +%s PV par lionne, +%s%% de dégâts par lionne à %s blocs."
+              }
+            },
+            "slug": "royal_presence",
+            "title": {
+              "key": "ow.attacks.lion.royal_presence.title",
+              "plain": "Présence Royale",
+              "translations": {
+                "fr_fr": "Présence Royale"
+              }
+            }
           }
         ]
       },
@@ -15644,6 +15762,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 34.0,
         "can_lean": false,
+        "category": {
+          "id": "fighter",
+          "name": "FIGHTER"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 1,
         "diet": {
@@ -16004,6 +16126,23 @@
                 "fr_fr": "Vol Plané"
               }
             }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.peacock.dazzling_glint.desc",
+              "plain": "La 3e frappe du combo a %s%% de chances d'étourdir l'ennemi touché pendant %s s, s'il ne l'est pas déjà.",
+              "translations": {
+                "fr_fr": "La 3e frappe du combo a %s%% de chances d'étourdir l'ennemi touché pendant %s s, s'il ne l'est pas déjà."
+              }
+            },
+            "slug": "dazzling_glint",
+            "title": {
+              "key": "ow.attacks.peacock.dazzling_glint.title",
+              "plain": "Éclat Éblouissant",
+              "translations": {
+                "fr_fr": "Éclat Éblouissant"
+              }
+            }
           }
         ],
         "legacy_cards": [
@@ -16339,6 +16478,8 @@
         "BASE_DAMAGE": 4.0,
         "BASE_HEALTH": 18.0,
         "BASE_SPEED": 0.19,
+        "DAZZLE_STUN_CHANCE": 0.12,
+        "DAZZLE_STUN_TICKS": 40,
         "DEFAULT_SKIN_INDEX": 1,
         "ENTITY_COLOR": 2649795,
         "FAN_CLOSE": 5,
@@ -16432,6 +16573,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 34.0,
         "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 1,
         "diet": {
@@ -16467,12 +16612,12 @@
         "walk_speed_blocks_per_second": 3.8
       },
       "history": {
-        "created": "2026-11-23T17:27:28.8400206+01:00",
-        "created_date": "2026-11-23",
+        "created": "2026-12-11T17:00:07.0112083+01:00",
+        "created_date": "2026-12-11",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/PeacockEntity.java",
-        "last_modified": "2026-12-05T14:20:20.9565026+01:00",
-        "last_modified_date": "2026-12-05",
-        "size_bytes": 84230
+        "last_modified": "2026-12-11T17:00:07.0117132+01:00",
+        "last_modified_date": "2026-12-11",
+        "size_bytes": 85211
       },
       "id": "ow:peacock",
       "loot": {
@@ -17495,6 +17640,23 @@
                 "fr_fr": "Vigie"
               }
             }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.giraffe.caring_gaze.desc",
+              "plain": "En selle, vous suivez la santé de vos alliés et de votre tribu à %s blocs, même à travers les murs : leur tête, un anneau de vie et un pourcentage coloré.",
+              "translations": {
+                "fr_fr": "En selle, vous suivez la santé de vos alliés et de votre tribu à %s blocs, même à travers les murs : leur tête, un anneau de vie et un pourcentage coloré."
+              }
+            },
+            "slug": "caring_gaze",
+            "title": {
+              "key": "ow.attacks.giraffe.caring_gaze.title",
+              "plain": "Regard Veilleur",
+              "translations": {
+                "fr_fr": "Regard Veilleur"
+              }
+            }
           }
         ]
       },
@@ -17761,6 +17923,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 24.0,
         "can_lean": true,
+        "category": {
+          "id": "farmer",
+          "name": "FARMER"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 1,
         "diet": {
@@ -18733,6 +18899,23 @@
                 "fr_fr": "Salive Septique"
               }
             }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.komodo_dragon.predator_eye.desc",
+              "plain": "En selle, vous voyez les dégâts subis par les créatures à %s blocs, même à travers les murs.",
+              "translations": {
+                "fr_fr": "En selle, vous voyez les dégâts subis par les créatures à %s blocs, même à travers les murs."
+              }
+            },
+            "slug": "predator_eye",
+            "title": {
+              "key": "ow.attacks.komodo_dragon.predator_eye.title",
+              "plain": "Œil du Prédateur",
+              "translations": {
+                "fr_fr": "Œil du Prédateur"
+              }
+            }
           }
         ]
       },
@@ -18961,6 +19144,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 34.0,
         "can_lean": false,
+        "category": {
+          "id": "fighter",
+          "name": "FIGHTER"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 1,
         "diet": {
@@ -20027,6 +20214,23 @@
                 "fr_fr": "Force Brute"
               }
             }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.rhinoceros.armored_hide.desc",
+              "plain": "Les projectiles ricochent sur sa peau : flèches, pierres, potions… Seules les fléchettes tranquillisantes, concentrées comprises, la traversent.",
+              "translations": {
+                "fr_fr": "Les projectiles ricochent sur sa peau : flèches, pierres, potions… Seules les fléchettes tranquillisantes, concentrées comprises, la traversent."
+              }
+            },
+            "slug": "armored_hide",
+            "title": {
+              "key": "ow.attacks.rhinoceros.armored_hide.title",
+              "plain": "Cuir Blindé",
+              "translations": {
+                "fr_fr": "Cuir Blindé"
+              }
+            }
           }
         ]
       },
@@ -20323,6 +20527,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 25.0,
         "can_lean": true,
+        "category": {
+          "id": "fighter",
+          "name": "FIGHTER"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 1,
         "diet": {
@@ -21632,6 +21840,10 @@
         },
         "arena_terrain_mask": 3,
         "can_lean": true,
+        "category": {
+          "id": "fighter",
+          "name": "FIGHTER"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 1,
         "diet": {
@@ -22531,6 +22743,23 @@
                 "fr_fr": "Vol du Vautour"
               }
             }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.vulture.carrion_scent.desc",
+              "plain": "Sur l'épaule ou piloté à distance, il flaire la viande au sol à %s blocs : crue, cuite ou avariée, elle brille d'un point de sa propre couleur, même de loin.",
+              "translations": {
+                "fr_fr": "Sur l'épaule ou piloté à distance, il flaire la viande au sol à %s blocs : crue, cuite ou avariée, elle brille d'un point de sa propre couleur, même de loin."
+              }
+            },
+            "slug": "carrion_scent",
+            "title": {
+              "key": "ow.attacks.vulture.carrion_scent.title",
+              "plain": "Flair Charognard",
+              "translations": {
+                "fr_fr": "Flair Charognard"
+              }
+            }
           }
         ]
       },
@@ -22785,6 +23014,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 40.0,
         "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 0,
         "diet": {
@@ -23759,6 +23992,23 @@
                 "fr_fr": "Vol"
               }
             }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.condor.guarded_descent.desc",
+              "plain": "Quand vous descendez d'un condor, même en plein vol, les dégâts de chute sont annulés pendant %s s.",
+              "translations": {
+                "fr_fr": "Quand vous descendez d'un condor, même en plein vol, les dégâts de chute sont annulés pendant %s s."
+              }
+            },
+            "slug": "guarded_descent",
+            "title": {
+              "key": "ow.attacks.condor.guarded_descent.title",
+              "plain": "Descente Gardée",
+              "translations": {
+                "fr_fr": "Descente Gardée"
+              }
+            }
           }
         ]
       },
@@ -24030,6 +24280,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 40.0,
         "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 0,
         "diet": {
@@ -25022,6 +25276,23 @@
                 "fr_fr": "Volte-face"
               }
             }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.colossal_squid.abyssal_eye.desc",
+              "plain": "En selle sous l'eau, le brouillard des profondeurs recule et un peu de lumière revient : vous voyez plus loin et repérez les créatures de plus loin.",
+              "translations": {
+                "fr_fr": "En selle sous l'eau, le brouillard des profondeurs recule et un peu de lumière revient : vous voyez plus loin et repérez les créatures de plus loin."
+              }
+            },
+            "slug": "abyssal_eye",
+            "title": {
+              "key": "ow.attacks.colossal_squid.abyssal_eye.title",
+              "plain": "Œil des Abysses",
+              "translations": {
+                "fr_fr": "Œil des Abysses"
+              }
+            }
           }
         ]
       },
@@ -25349,6 +25620,10 @@
         "arena_terrain_mask": 2,
         "bank_max_angle": 60.0,
         "can_lean": false,
+        "category": {
+          "id": "fighter",
+          "name": "FIGHTER"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 0,
         "diet": {
@@ -26270,23 +26545,6 @@
           },
           {
             "desc": {
-              "key": "ow.attacks.whale.secondary.desc",
-              "plain": "Attaque secondaire à venir, pas encore disponible.",
-              "translations": {
-                "fr_fr": "Attaque secondaire à venir, pas encore disponible."
-              }
-            },
-            "slug": "secondary",
-            "title": {
-              "key": "ow.attacks.whale.secondary.title",
-              "plain": "Attaque à venir",
-              "translations": {
-                "fr_fr": "Attaque à venir"
-              }
-            }
-          },
-          {
-            "desc": {
               "key": "ow.attacks.whale.ultimate.desc",
               "plain": "Ultime à venir, encore verrouillé.",
               "translations": {
@@ -26318,6 +26576,23 @@
                 "fr_fr": "Base Flottante"
               }
             }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.whale.siphon.desc",
+              "plain": "Maintenez jusqu'à %s s : la gueule s'ouvre peu à peu et un tourbillon aspire les petits poissons à %s blocs de la tête. Avalés d'un coup, leur butin vous revient. Recharge %s s.",
+              "translations": {
+                "fr_fr": "Maintenez jusqu'à %s s : la gueule s'ouvre peu à peu et un tourbillon aspire les petits poissons à %s blocs de la tête. Avalés d'un coup, leur butin vous revient. Recharge %s s."
+              }
+            },
+            "slug": "siphon",
+            "title": {
+              "key": "ow.attacks.whale.siphon.title",
+              "plain": "Grande Aspiration",
+              "translations": {
+                "fr_fr": "Grande Aspiration"
+              }
+            }
           }
         ]
       },
@@ -26330,7 +26605,18 @@
         "COMBO_KNOCKBACK": 1.6,
         "COMBO_REACH": 3.5,
         "COMBO_TIME_MAX": 30,
-        "COMBO_WIDTH": 5.0
+        "COMBO_WIDTH": 5.0,
+        "SIPHON_COOLDOWN_TICKS": 100,
+        "SIPHON_EMPTY_COOLDOWN_TICKS": 40,
+        "SIPHON_ENERGY": 8.0,
+        "SIPHON_GULP_TICKS": 12,
+        "SIPHON_MAX_TICKS": 120,
+        "SIPHON_OPEN_TICKS": 32,
+        "SIPHON_PULL_MAX": 0.34,
+        "SIPHON_PULL_MIN": 0.08,
+        "SIPHON_RADIUS": 3.0,
+        "SIPHON_SPEED_FACTOR": 0.3,
+        "SIPHON_SWALLOW_DISTANCE": 1.3
       },
       "attributes": {
         "minecraft:generic.armor": 4.0,
@@ -26495,6 +26781,9 @@
         "MAX_PASSENGERS": 5,
         "MAX_SOMNOLENCE": 8000,
         "NAP_TRANSITION_TICKS": 50,
+        "SIPHON_GULP": 2,
+        "SIPHON_HOLD": 1,
+        "SIPHON_NONE": 0,
         "SOMNOLENCE_LOSS_INTERVAL": 3,
         "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 4,
         "SPAWN_CHUNK_ONE_IN": 32,
@@ -26513,6 +26802,10 @@
         "arena_terrain_mask": 2,
         "bank_max_angle": 36.0,
         "can_lean": false,
+        "category": {
+          "id": "farmer",
+          "name": "FARMER"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 1,
         "diet": {
@@ -26536,7 +26829,7 @@
         "rider_seat_frame_accurate": true,
         "rolling_figure": false,
         "secondary_attack_count": 1,
-        "secondary_cooldown_ticks": 0,
+        "secondary_cooldown_ticks": 100,
         "taming_experience": 400.0,
         "teleports_to_owner": false,
         "temperament": "NEUTRAL",
@@ -26552,9 +26845,9 @@
         "created": "2026-11-28T20:19:40.9265248+01:00",
         "created_date": "2026-11-28",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/WhaleEntity.java",
-        "last_modified": "2026-12-05T14:44:49.1978443+01:00",
-        "last_modified_date": "2026-12-05",
-        "size_bytes": 35993
+        "last_modified": "2026-12-11T17:18:07.8106118+01:00",
+        "last_modified_date": "2026-12-11",
+        "size_bytes": 45434
       },
       "id": "ow:whale",
       "loot": {
@@ -27466,6 +27759,23 @@
                 "fr_fr": "Grand Tourbillon"
               }
             }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.manta.hydrodynamics.desc",
+              "plain": "À %s blocs de la raie, vous, vos bêtes et votre tribu nagez %s%% plus vite sous l'eau et y dépensez %s%% d'énergie en moins.",
+              "translations": {
+                "fr_fr": "À %s blocs de la raie, vous, vos bêtes et votre tribu nagez %s%% plus vite sous l'eau et y dépensez %s%% d'énergie en moins."
+              }
+            },
+            "slug": "hydrodynamics",
+            "title": {
+              "key": "ow.attacks.manta.hydrodynamics.title",
+              "plain": "Hydrodynamisme",
+              "translations": {
+                "fr_fr": "Hydrodynamisme"
+              }
+            }
           }
         ]
       },
@@ -27700,6 +28010,10 @@
         "arena_terrain_mask": 2,
         "bank_max_angle": 50.0,
         "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 1,
         "diet": {
@@ -28724,6 +29038,10 @@
         "arena_terrain_mask": 2,
         "bank_max_angle": 35.0,
         "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 1,
         "diet": {
@@ -29515,9 +29833,9 @@
           {
             "desc": {
               "key": "ow.attacks.sloth.moss_ball.desc",
-              "plain": "Le paresseux arrache une touffe de mousse sur son dos et la lance en cloche. L'éclat englue les ennemis sur place %s s. De la mousse ou des feuilles dans son slot de munitions regarnissent son dos (%s s).",
+              "plain": "Le paresseux arrache une touffe de mousse sur son dos et la lance en cloche. Seule la créature touchée de plein fouet est figée %s s : visez bien. Mousse ou feuilles dans son slot de munitions regarnissent son dos (%s s).",
               "translations": {
-                "fr_fr": "Le paresseux arrache une touffe de mousse sur son dos et la lance en cloche. L'éclat englue les ennemis sur place %s s. De la mousse ou des feuilles dans son slot de munitions regarnissent son dos (%s s)."
+                "fr_fr": "Le paresseux arrache une touffe de mousse sur son dos et la lance en cloche. Seule la créature touchée de plein fouet est figée %s s : visez bien. Mousse ou feuilles dans son slot de munitions regarnissent son dos (%s s)."
               }
             },
             "slug": "moss_ball",
@@ -29532,9 +29850,9 @@
           {
             "desc": {
               "key": "ow.attacks.sloth.rewind.desc",
-              "plain": "Il trace au sol une horloge runique aux aiguilles inversées, puis la fait sonner : toute créature non alliée du cercle revient où elle était il y a %s s. S'arme avec %s boules qui touchent.",
+              "plain": "Il trace au sol une horloge runique puis la fait sonner : toute créature non alliée du cercle revient à son état d'il y a %s s (position, vie, oxygène, faim). S'arme avec %s boules qui touchent.",
               "translations": {
-                "fr_fr": "Il trace au sol une horloge runique aux aiguilles inversées, puis la fait sonner : toute créature non alliée du cercle revient où elle était il y a %s s. S'arme avec %s boules qui touchent."
+                "fr_fr": "Il trace au sol une horloge runique puis la fait sonner : toute créature non alliée du cercle revient à son état d'il y a %s s (position, vie, oxygène, faim). S'arme avec %s boules qui touchent."
               }
             },
             "slug": "rewind",
@@ -29817,6 +30135,10 @@
         "arena_terrain_mask": 1,
         "bank_max_angle": 34.0,
         "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 0,
         "diet": {
@@ -29852,12 +30174,12 @@
         "walk_speed_blocks_per_second": 2.2
       },
       "history": {
-        "created": "2026-12-07T22:40:43.9588178+01:00",
-        "created_date": "2026-12-07",
+        "created": "2026-12-11T16:55:25.4444421+01:00",
+        "created_date": "2026-12-11",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/SlothEntity.java",
-        "last_modified": "2026-12-07T22:44:44.8292422+01:00",
-        "last_modified_date": "2026-12-07",
-        "size_bytes": 58742
+        "last_modified": "2026-12-11T16:57:35.1068788+01:00",
+        "last_modified_date": "2026-12-11",
+        "size_bytes": 60006
       },
       "id": "ow:sloth",
       "loot": {
@@ -29915,9 +30237,9 @@
               {
                 "description": {
                   "key": "piste.attack.16.desc",
-                  "plain": "La Boule de Mousse éclate 50 % plus large et fige ses cibles 7 s au lieu de 4.",
+                  "plain": "La Boule de Mousse éclate en zone (2,6 blocs de rayon) et fige tous les ennemis touchés 7 s au lieu de 4.",
                   "translations": {
-                    "fr_fr": "La Boule de Mousse éclate 50 % plus large et fige ses cibles 7 s au lieu de 4."
+                    "fr_fr": "La Boule de Mousse éclate en zone (2,6 blocs de rayon) et fige tous les ennemis touchés 7 s au lieu de 4."
                   }
                 },
                 "icon": "ow:textures/misc/attacks/peacock_upgrading_skill_1.png",
@@ -29933,9 +30255,9 @@
               {
                 "description": {
                   "key": "piste.attack.17.desc",
-                  "plain": "L'ultime vous renvoie, vous et votre épaule, 10 s en arrière, sans attente ni cadran.",
+                  "plain": "Ultime sur vous : 10 s en arrière, état compris. Chargé, il annule même votre mort.",
                   "translations": {
-                    "fr_fr": "L'ultime vous renvoie, vous et votre épaule, 10 s en arrière, sans attente ni cadran."
+                    "fr_fr": "Ultime sur vous : 10 s en arrière, état compris. Chargé, il annule même votre mort."
                   }
                 },
                 "icon": "ow:textures/misc/attacks/condor_upgrading_skill_1.png",
@@ -30732,68 +31054,158 @@
         "cards": [
           {
             "desc": {
-              "key": "ow.attacks.mole.secondary.desc",
-              "plain": "La taupe garde encore ce talent sous terre. Il arrivera bientôt.",
+              "key": "ow.attacks.orangutan.combo.desc",
+              "plain": "Votre orang-outan frappe toutes les %s s : %s dégâts par coup. Un crochet de chaque bras, puis un double coup de pieds qui repousse loin (+%s %% de dégâts).",
               "translations": {
-                "fr_fr": "La taupe garde encore ce talent sous terre. Il arrivera bientôt."
+                "fr_fr": "Votre orang-outan frappe toutes les %s s : %s dégâts par coup. Un crochet de chaque bras, puis un double coup de pieds qui repousse loin (+%s %% de dégâts)."
               }
             },
-            "slug": "secondary",
+            "slug": "combo",
             "title": {
-              "key": "ow.attacks.mole.secondary.title",
-              "plain": "Talent enfoui",
+              "key": "ow.attacks.orangutan.combo.title",
+              "plain": "Crochets de Jungle",
               "translations": {
-                "fr_fr": "Talent enfoui"
+                "fr_fr": "Crochets de Jungle"
               }
             }
           },
           {
             "desc": {
-              "key": "ow.attacks.mole.ultimate.desc",
-              "plain": "La taupe garde encore son ultime sous terre. Elle se débloquera après %s éliminations.",
+              "key": "ow.attacks.orangutan.grab.desc",
+              "plain": "Il empoigne une créature à %s blocs et la tient jusqu'à %s s. Clic gauche : il l'écrase au sol d'un côté puis de l'autre. Clic droit : il la projette loin devant.",
               "translations": {
-                "fr_fr": "La taupe garde encore son ultime sous terre. Elle se débloquera après %s éliminations."
+                "fr_fr": "Il empoigne une créature à %s blocs et la tient jusqu'à %s s. Clic gauche : il l'écrase au sol d'un côté puis de l'autre. Clic droit : il la projette loin devant."
+              }
+            },
+            "slug": "grab",
+            "title": {
+              "key": "ow.attacks.orangutan.grab.title",
+              "plain": "Poigne de la Canopée",
+              "translations": {
+                "fr_fr": "Poigne de la Canopée"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.orangutan.leap.desc",
+              "plain": "Maintenez pour charger un bond (%s s au plus), relâchez pour sauter vers la visée. En l'air, clic gauche : Talon Plongeant, plus fort et plus large selon la hauteur (jusqu'à %s blocs).",
+              "translations": {
+                "fr_fr": "Maintenez pour charger un bond (%s s au plus), relâchez pour sauter vers la visée. En l'air, clic gauche : Talon Plongeant, plus fort et plus large selon la hauteur (jusqu'à %s blocs)."
+              }
+            },
+            "slug": "leap",
+            "title": {
+              "key": "ow.attacks.orangutan.leap.title",
+              "plain": "Bond de la Canopée",
+              "translations": {
+                "fr_fr": "Bond de la Canopée"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.orangutan.ultimate.desc",
+              "plain": "Après %s éliminations : il se frappe le torse puis abat ses poings. Une onde de choc fend le sol sur %s blocs devant lui et projette les ennemis en l'air.",
+              "translations": {
+                "fr_fr": "Après %s éliminations : il se frappe le torse puis abat ses poings. Une onde de choc fend le sol sur %s blocs devant lui et projette les ennemis en l'air."
               }
             },
             "slug": "ultimate",
             "title": {
-              "key": "ow.attacks.mole.ultimate.title",
-              "plain": "Ultime enfouie",
+              "key": "ow.attacks.orangutan.ultimate.title",
+              "plain": "Fracas de la Jungle",
               "translations": {
-                "fr_fr": "Ultime enfouie"
+                "fr_fr": "Fracas de la Jungle"
               }
             }
           }
         ]
       },
       "attack_constants": {
-        "COMBO_HEIGHT": 1.0,
-        "COMBO_KNOCKBACK": 0.2,
-        "COMBO_REACH": 0.8,
-        "COMBO_TIME_MAX": 16,
-        "COMBO_TIME_TO_HIT": 10,
-        "COMBO_WIDTH": 1.3,
-        "FINISHER_KNOCKBACK": 0.55,
-        "FINISHER_TIME_MAX": 20,
-        "FINISHER_TIME_TO_HIT": 14,
-        "MELEE_REACH": 0.9
+        "COMBO_HEIGHT": 2.6,
+        "COMBO_KNOCKBACK": 0.7,
+        "COMBO_REACH": 1.9,
+        "COMBO_TIME_MAX": 24,
+        "COMBO_TIME_TO_HIT": 13,
+        "COMBO_WIDTH": 3.0,
+        "FRACAS_COOLDOWN_TICKS": 1200,
+        "FRACAS_DAMAGE": 1.5,
+        "FRACAS_DURATION_MS": 2600,
+        "FRACAS_HALF_WIDTH_END": 3.6,
+        "FRACAS_HALF_WIDTH_START": 1.0,
+        "FRACAS_IMPACT_TICK": 22,
+        "FRACAS_KILLS_REQUIRED": 5,
+        "FRACAS_LIFT": 0.95,
+        "FRACAS_PUSH": 0.45,
+        "FRACAS_ROWS": 15,
+        "FRACAS_ROW_DELAY": 2,
+        "FRACAS_START": 1.8,
+        "FRACAS_TICKS": 52,
+        "GRAB_CATCH_FROM_TICK": 4,
+        "GRAB_CATCH_UNTIL_TICK": 8,
+        "GRAB_COOLDOWN_TICKS": 200,
+        "GRAB_ENERGY": 45.0,
+        "GRAB_MAX_HEIGHT": 2.4,
+        "GRAB_MAX_HOLD_TICKS": 160,
+        "GRAB_MAX_THEORETICAL_SCALE": 9.0,
+        "GRAB_MAX_TIMEOUT": 160,
+        "GRAB_MAX_WIDTH": 1.45,
+        "GRAB_MISS_TICKS": 9,
+        "GRAB_REACH": 2.9,
+        "GRAB_REACH_RADIUS": 0.75,
+        "GRAB_REACH_TICKS": 10,
+        "GRAB_START_TIMEOUT": 70,
+        "GRAB_STRUGGLE_REDUCTION": 11,
+        "HEEL_DAMAGE_BASE": 0.8,
+        "HEEL_DAMAGE_MAX": 2.0,
+        "HEEL_DAMAGE_PER_BLOCK": 0.07,
+        "HEEL_DIVE_VELOCITY": -1.75,
+        "HEEL_IMPACT_TICKS": 18,
+        "HEEL_LIFT": 0.62,
+        "HEEL_PUSH": 0.7,
+        "HEEL_RADIUS_BASE": 2.6,
+        "HEEL_RADIUS_MAX": 6.0,
+        "HEEL_RADIUS_PER_BLOCK": 0.22,
+        "KICK_DAMAGE_BONUS": 0.3,
+        "KICK_KNOCKBACK": 1.4,
+        "KICK_REACH": 2.3,
+        "KICK_RECOVERY": 12,
+        "KICK_TIME_MAX": 30,
+        "KICK_TIME_TO_HIT": 17,
+        "LEAP_CHARGE_MAX_MS": 1500,
+        "LEAP_CHARGE_MIN_MS": 250,
+        "LEAP_COOLDOWN_TICKS": 160,
+        "LEAP_DIVE_LOCK_TICKS": 4,
+        "LEAP_ENERGY": 50.0,
+        "LEAP_MAX_VELOCITY": 1.62,
+        "LEAP_MIN_VELOCITY": 0.92,
+        "MELEE_REACH": 2.7,
+        "SLAM_DAMAGE": 0.42,
+        "SLAM_IMPACT_TICK": 5,
+        "SLAM_TICKS": 10,
+        "THROW_DAMAGE": 0.35,
+        "THROW_FORWARD": 1.45,
+        "THROW_LIFT": 0.55,
+        "THROW_RELEASE_TICK": 4,
+        "THROW_TICKS": 9
       },
       "attributes": {
         "minecraft:generic.armor": 0.0,
         "minecraft:generic.armor_toughness": 0.0,
-        "minecraft:generic.attack_damage": 4.0,
+        "minecraft:generic.attack_damage": 7.0,
         "minecraft:generic.attack_knockback": 0.0,
         "minecraft:generic.burning_time": 1.0,
         "minecraft:generic.explosion_knockback_resistance": 0.0,
         "minecraft:generic.fall_damage_multiplier": 1.0,
-        "minecraft:generic.follow_range": 16.0,
+        "minecraft:generic.follow_range": 32.0,
         "minecraft:generic.gravity": 0.08,
-        "minecraft:generic.jump_strength": 0.41999998688697815,
-        "minecraft:generic.knockback_resistance": 0.0,
+        "minecraft:generic.jump_strength": 1.0,
+        "minecraft:generic.knockback_resistance": 0.5,
         "minecraft:generic.max_absorption": 0.0,
-        "minecraft:generic.max_health": 12.0,
+        "minecraft:generic.max_health": 30.0,
         "minecraft:generic.movement_efficiency": 0.0,
-        "minecraft:generic.movement_speed": 0.2,
+        "minecraft:generic.movement_speed": 0.18,
         "minecraft:generic.oxygen_bonus": 0.0,
         "minecraft:generic.safe_fall_distance": 3.0,
         "minecraft:generic.scale": 1.0,
@@ -30802,13 +31214,13 @@
         "neoforge:nametag_distance": 64.0,
         "neoforge:swim_speed": 1.0
       },
-      "class": "net.tiew.operationWild.entity.animals.terrestrial.MoleEntity",
+      "class": "net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity",
       "classification": {
         "boss": false,
         "family": "terrestrial",
         "friendly": true,
         "hierarchy": [
-          "MoleEntity",
+          "OrangutanEntity",
           "OWEntity",
           "TamableAnimal",
           "Animal",
@@ -30822,7 +31234,7 @@
         "interfaces": [
           "IOWEntity",
           "IOWTamable",
-          "IOWCarriedCompanion"
+          "IOWRideable"
         ],
         "max_instances_per_chunk": 10,
         "mob_category": "creature",
@@ -30833,7 +31245,7 @@
           {
             "looping": true,
             "name": "MISC_IDLE",
-            "seconds": 6.0
+            "seconds": 5.0
           },
           {
             "looping": false,
@@ -30841,64 +31253,54 @@
             "seconds": 4.0
           },
           {
-            "looping": true,
-            "name": "WALK",
-            "seconds": 0.6667
-          },
-          {
-            "looping": true,
-            "name": "RUN",
-            "seconds": 0.4167
-          },
-          {
             "looping": false,
-            "name": "ATTACK_STRIKE",
-            "seconds": 1.0
-          },
-          {
-            "looping": false,
-            "name": "ATTACK_STRIKE_2",
-            "seconds": 1.0
-          },
-          {
-            "looping": false,
-            "name": "ATTACK_STRIKE_3",
-            "seconds": 1.3333
-          },
-          {
-            "looping": false,
-            "name": "SEDATED_FALL",
-            "seconds": 1.6667
+            "name": "MISC_EAT",
+            "seconds": 3.5
           },
           {
             "looping": true,
-            "name": "SEDATED_REST",
-            "seconds": 5.0
-          },
-          {
-            "looping": false,
-            "name": "SEDATED_WAKE",
-            "seconds": 2.3333
-          },
-          {
-            "looping": false,
-            "name": "TRANSITION_IDLE_BURROW",
-            "seconds": 2.5
-          },
-          {
-            "looping": true,
-            "name": "MISC_BURROWED",
-            "seconds": 4.0
-          },
-          {
-            "looping": false,
-            "name": "TRANSITION_BURROW_IDLE",
+            "name": "MOVE_WALK",
             "seconds": 2.0
           },
           {
             "looping": true,
-            "name": "SWIM",
-            "seconds": 1.3333
+            "name": "MOVE_RUN",
+            "seconds": 0.75
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_2",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_3",
+            "seconds": 1.5
+          },
+          {
+            "looping": true,
+            "name": "SIT",
+            "seconds": 6.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_SIT",
+            "seconds": 1.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_SIT_IDLE",
+            "seconds": 1.0
+          },
+          {
+            "looping": true,
+            "name": "NAP",
+            "seconds": 6.0
           },
           {
             "looping": false,
@@ -30911,144 +31313,259 @@
             "seconds": 1.5
           },
           {
-            "looping": true,
-            "name": "NAP",
-            "seconds": 6.0
+            "looping": false,
+            "name": "TRANSITION_IDLE_STAND_UP",
+            "seconds": 1.0
           },
           {
             "looping": true,
-            "name": "SHOULDER_IDLE",
+            "name": "STANDING_UP_IDLE",
             "seconds": 4.0
           },
           {
-            "looping": false,
-            "name": "CLIMB_ON",
-            "seconds": 1.2917
+            "looping": true,
+            "name": "STANDING_UP_WALK",
+            "seconds": 1.0
           },
           {
             "looping": false,
-            "name": "JUMP_OFF",
-            "seconds": 0.7917
+            "name": "TRANSITION_STAND_UP_IDLE",
+            "seconds": 1.0
           },
           {
             "looping": false,
-            "name": "SHOULDER_SNIFF",
-            "seconds": 2.375
+            "name": "SEDATED_FALL",
+            "seconds": 2.25
+          },
+          {
+            "looping": true,
+            "name": "SEDATED_REST",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_WAKE",
+            "seconds": 2.5
+          },
+          {
+            "looping": true,
+            "name": "SWIM",
+            "seconds": 1.0
+          },
+          {
+            "looping": true,
+            "name": "CLIMB_IDLE",
+            "seconds": 3.0
+          },
+          {
+            "looping": true,
+            "name": "CLIMB",
+            "seconds": 1.0
+          },
+          {
+            "looping": true,
+            "name": "HANG_IDLE",
+            "seconds": 3.0
+          },
+          {
+            "looping": true,
+            "name": "HANG_MOVE",
+            "seconds": 1.2
+          },
+          {
+            "looping": true,
+            "name": "CANOPY_LEAP",
+            "seconds": 1.0
+          },
+          {
+            "looping": false,
+            "name": "CANOPY_FLIP",
+            "seconds": 0.75
+          },
+          {
+            "looping": false,
+            "name": "CANOPY_SIDE_FLIP",
+            "seconds": 0.75
+          },
+          {
+            "looping": false,
+            "name": "CANOPY_MANTLE",
+            "seconds": 0.45
+          },
+          {
+            "looping": false,
+            "name": "CANOPY_LAND",
+            "seconds": 0.5
+          },
+          {
+            "looping": false,
+            "name": "GRAB_REACH",
+            "seconds": 0.5
+          },
+          {
+            "looping": true,
+            "name": "GRAB_HOLD",
+            "seconds": 2.0
+          },
+          {
+            "looping": false,
+            "name": "GRAB_SLAM_LEFT",
+            "seconds": 0.5
+          },
+          {
+            "looping": false,
+            "name": "GRAB_SLAM_RIGHT",
+            "seconds": 0.5
+          },
+          {
+            "looping": false,
+            "name": "GRAB_THROW",
+            "seconds": 0.4583
+          },
+          {
+            "looping": true,
+            "name": "LEAP_CHARGE",
+            "seconds": 1.0
+          },
+          {
+            "looping": false,
+            "name": "HEEL_DIVE",
+            "seconds": 0.5
+          },
+          {
+            "looping": false,
+            "name": "HEEL_IMPACT",
+            "seconds": 0.9167
+          },
+          {
+            "looping": false,
+            "name": "FRACAS",
+            "seconds": 2.6
           }
         ],
         "layers": [
-          "MoleLayer"
+          "OrangutanLayer"
         ],
-        "model": "MoleModel",
-        "renderer": "MoleRenderer",
-        "skin": "MoleSkin"
+        "model": "OrangutanModel",
+        "renderer": "OrangutanRenderer",
+        "skin": "OrangutanSkin"
       },
       "constants": {
-        "BURROW_DIGGING": 1,
-        "BURROW_EMERGING": 3,
-        "BURROW_HIDDEN": 2,
-        "BURROW_NONE": 0,
-        "CARRIED_SCALE": 0.72,
-        "CLIMB_TICKS": 26,
-        "CROUCH_PITCH_DEGREES": 10.0,
-        "DEFAULT_SKIN_INDEX": 0,
-        "DIG_ANIM_SPEED": 1.25,
-        "DIG_ANIM_SPEED_FAST": 2.7777777,
-        "DIG_TICKS": 40,
-        "DIG_TICKS_FAST": 18,
-        "EMERGE_TICKS": 40,
-        "ENTITY_COLOR": 6251117,
-        "HELD_FIND_TICKS": 26,
-        "HOP_TICKS": 16,
-        "MAX_SOMNOLENCE": 90,
-        "SNIFF_TICKS": 48,
-        "SOMNOLENCE_LOSS_INTERVAL": 3,
-        "TAMING_EXPERIENCE": 20.0,
-        "ULTIMATE_KILLS_REQUIRED": 5
+        "BASE_DAMAGE": 7.0,
+        "BASE_HEALTH": 30.0,
+        "BASE_SPEED": 0.18,
+        "DEFAULT_SKIN_INDEX": 1,
+        "ENTITY_COLOR": 10573370,
+        "FOOD_WANTED_MAX": 13,
+        "FOOD_WANTED_MIN": 8,
+        "GRAB_ACTION_SLAM": 1,
+        "GRAB_ACTION_START": 0,
+        "GRAB_ACTION_THROW": 2,
+        "GRAB_HOLD": 2,
+        "GRAB_NONE": 0,
+        "GRAB_REACH": 1,
+        "GRAB_SLAM": 3,
+        "GRAB_THROW": 4,
+        "LEAP_AIR": 2,
+        "LEAP_CHARGING": 1,
+        "LEAP_DIVE": 3,
+        "LEAP_IMPACT": 4,
+        "LEAP_NONE": 0,
+        "MAX_SOMNOLENCE": 4000,
+        "NAP_TRANSITION_TICKS": 30,
+        "SOMNOLENCE_LOSS_INTERVAL": 1,
+        "TAMING_EXPERIENCE": 150.0
       },
       "cosmetics": [],
       "gameplay": {
         "allows_unowned_piloting": false,
         "archetype": {
-          "damage_multiplier": 1.1,
-          "energy_multiplier": 1.0,
-          "health_multiplier": 0.9,
-          "name": "MARAUDER",
-          "speed_multiplier": 1.25
+          "damage_multiplier": 0.8,
+          "energy_multiplier": 1.4,
+          "health_multiplier": 1.0,
+          "name": "SCOUT",
+          "speed_multiplier": 1.4
         },
         "arena_terrain_mask": 1,
-        "bank_max_angle": 34.0,
-        "can_lean": false,
-        "combo_pause_delay": 2,
-        "default_skin_index": 0,
-        "diet": {
-          "name": "CARNIVOROUS",
-          "saturation_multiplier": 1.0
+        "bank_max_angle": 14.0,
+        "can_lean": true,
+        "category": {
+          "id": "fighter",
+          "name": "FIGHTER"
         },
-        "entity_color": 6251117,
-        "entity_color_hex": "#5F626D",
+        "combo_pause_delay": 2,
+        "default_skin_index": 1,
+        "diet": {
+          "name": "OMNIVOROUS",
+          "saturation_multiplier": 0.825
+        },
+        "entity_color": 10573370,
+        "entity_color_hex": "#A1563A",
         "fights_in_arena": true,
-        "follow_owner_speed_factor": 11.0,
-        "initial_variant": 0,
-        "mounted_speed_blocks_per_second": 4.0,
-        "nap_particle_forward": 0.45,
-        "nap_particle_height": 0.25,
-        "pitch_max_angle": 45.0,
+        "follow_owner_speed_factor": 20.0,
+        "grab_max_timeout": 160,
+        "initial_variant": 2,
+        "mounted_speed_blocks_per_second": 8.228571428571428,
+        "nap_particle_forward": 1.25,
+        "nap_particle_height": 1.15,
+        "pitch_max_angle": 0.0,
         "prefers_cooked_meat": false,
-        "prefers_raw_meat": true,
-        "prefers_vegetables": false,
+        "prefers_raw_meat": false,
+        "prefers_vegetables": true,
         "rider_camera_follows_body_tilt": false,
         "rider_seat_frame_accurate": true,
         "rolling_figure": false,
-        "rotation_speed": 0.3,
-        "secondary_attack_count": 1,
-        "secondary_cooldown_ticks": 0,
-        "taming_experience": 20.0,
+        "secondary_attack_count": 2,
+        "secondary_cooldown_ticks": 200,
+        "taming_experience": 150.0,
         "teleports_to_owner": false,
         "temperament": "NEUTRAL",
-        "theoretical_scale": 2.0,
+        "theoretical_scale": 8.5,
         "unresolved": [
+          "getRotationSpeed",
           "maxUpStep",
           "getDefaultGravity"
         ],
-        "walk_speed_blocks_per_second": 4.0
+        "walk_speed_blocks_per_second": 3.5999999999999996
       },
       "history": {
-        "created": "2026-12-08T17:01:53.7713275+01:00",
-        "created_date": "2026-12-08",
-        "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/MoleEntity.java",
-        "last_modified": "2026-12-08T17:12:40.253067+01:00",
-        "last_modified_date": "2026-12-08",
-        "size_bytes": 61098
+        "created": "2026-12-09T17:51:47.2278342+01:00",
+        "created_date": "2026-12-09",
+        "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/OrangutanEntity.java",
+        "last_modified": "2026-12-09T18:11:25.5714225+01:00",
+        "last_modified_date": "2026-12-09",
+        "size_bytes": 92173
       },
-      "id": "ow:mole",
+      "id": "ow:orangutan",
       "loot": {
         "drops": [],
-        "table": "ow:entities/mole",
+        "table": "ow:entities/orangutan",
         "table_json": {
           "type": "minecraft:entity"
         }
       },
       "mount": {
-        "base_rider_y_offset": 0.3374999910593033,
+        "base_rider_y_offset": 1.4400000214576723,
         "changes_speed_during_combo": false,
-        "combo_speed_multiplier": 0.0,
+        "combo_speed_multiplier": 2.0,
         "increases_speed_during_sprint": false,
         "leaping_vehicle": false,
-        "max_vital_energy": 200.0,
-        "needs_saddle": false,
+        "max_vital_energy": 320.0,
+        "needs_saddle": true,
         "rideable": true,
         "rider_anim_y_offset": 0.0,
-        "run_speed_multiplier": 0.0,
+        "run_speed_multiplier": 4.0,
+        "saddle_item": "ow:kodiak_saddle",
+        "sprint_acceleration_multiplier": 1.4,
         "vital_energy_level_gain": 0.5,
-        "vital_energy_recuperation": 0.3,
-        "walk_speed_multiplier": 0.0,
-        "water_speed_divider": 0.0
+        "vital_energy_recuperation": 1.1,
+        "walk_speed_multiplier": 1.9,
+        "water_speed_divider": 3.0
       },
       "names": {
-        "fr_fr": "Taupe"
+        "fr_fr": "Orang-outan"
       },
-      "path": "mole",
+      "path": "orangutan",
       "piste": {
         "available": true,
         "node_count": 42,
@@ -31629,6 +32146,1162 @@
         "spawns_naturally": false,
         "tier": "none"
       },
+      "simple_class": "OrangutanEntity",
+      "size": {
+        "eye_height": 1.36,
+        "fixed": false,
+        "height": 1.6,
+        "theoretical_scale": 8.5,
+        "width": 1.5
+      },
+      "sounds": [],
+      "taming": {
+        "advancement": "ow:lord_of_the_canopy",
+        "breakout": {
+          "babies_break": false,
+          "below_percent": 80,
+          "level": 2,
+          "level_name": "wood",
+          "respects_mob_griefing": true
+        },
+        "experience": 150.0,
+        "feeding": {
+          "food_wanted_max": 13,
+          "food_wanted_min": 8,
+          "meal_interval_seconds_max": 90.0,
+          "meal_interval_seconds_min": 20.0,
+          "meal_interval_ticks_max": 1800,
+          "meal_interval_ticks_min": 400,
+          "somnolence_meal_interval_seconds_max": 45.0,
+          "somnolence_meal_interval_seconds_min": 10.0,
+          "somnolence_meal_interval_ticks_max": 900,
+          "somnolence_meal_interval_ticks_min": 200
+        },
+        "food_tags": [
+          {
+            "constant": "ORANGUTAN_FOOD",
+            "entries": [
+              "minecraft:apple",
+              "minecraft:sweet_berries",
+              "minecraft:melon_slice",
+              "minecraft:glow_berries",
+              "minecraft:cocoa_beans",
+              "minecraft:carrot",
+              "minecraft:egg"
+            ],
+            "id": "ow:orangutan_food"
+          }
+        ],
+        "food_tiers": [
+          {
+            "items_from": "food_tags",
+            "kind": "diet",
+            "portions": 1,
+            "tier": 1
+          },
+          {
+            "item": "minecraft:melon_slice",
+            "kind": "preferred",
+            "portions": 2,
+            "tier": 2
+          },
+          {
+            "item": "minecraft:golden_apple",
+            "kind": "adored",
+            "portions": 3,
+            "tier": 3
+          }
+        ],
+        "knockout": {
+          "bonus_lost_on_player_hit_only": false,
+          "flee_threshold_percent": 80,
+          "leash_drag_slack_blocks": 3.0,
+          "leash_drag_snap_blocks": 10.0,
+          "max_bonus_points": 5,
+          "meal_announce_seconds": 3.0,
+          "wake_warning_percent": 15
+        },
+        "somnolence": {
+          "decays": true,
+          "full_bar_asleep_seconds": 400.0,
+          "full_bar_awake_seconds": 200.0,
+          "loss_interval_ticks_asleep": 2,
+          "loss_interval_ticks_awake": 1,
+          "loss_per_second_asleep": 10.0,
+          "loss_per_second_awake": 20.0,
+          "max": 4000,
+          "max_max": 4800,
+          "max_min": 3200,
+          "spread_percent": 20
+        },
+        "tameable": true,
+        "valid_projectiles": [
+          "ow:tranquilizer_arrow",
+          "ow:tranquilizer_wooden_stinger",
+          "ow:slingshot_projectile",
+          "ow:tranquilizer_dart"
+        ]
+      },
+      "textures": [
+        "textures/entity/orangutan/orangutan_dark.png",
+        "textures/entity/orangutan/orangutan_default.png",
+        "textures/entity/orangutan/orangutan_saddle.png",
+        "textures/entity/orangutan/orangutan_sumatra.png"
+      ],
+      "tracking": {
+        "client_tracking_range": 5,
+        "fire_immune": false,
+        "loot_table": "ow:entities/orangutan",
+        "serializable": true,
+        "spawns_far_from_player": true,
+        "summonable": true,
+        "update_interval": 3
+      },
+      "traits": {
+        "diver": false,
+        "grabber": false,
+        "neutral_mob": false,
+        "rideable": true,
+        "rideable_jumping": false,
+        "tameable": true,
+        "waypoint": true
+      },
+      "translation_key": "entity.ow.orangutan",
+      "variants": [
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 0,
+          "name": "DEFAULT",
+          "ordinal": 0
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 1,
+          "name": "SUMATRA",
+          "ordinal": 1
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 2,
+          "name": "DARK",
+          "ordinal": 2
+        }
+      ],
+      "wild_behaviors": [
+        "OrangutanCuriousThiefGoal"
+      ]
+    },
+    {
+      "abilities": {
+        "cards": [
+          {
+            "desc": {
+              "key": "ow.attacks.mole.secondary.desc",
+              "plain": "Maintenez pour viser : la taupe est lancée et fore de %s à %s blocs selon la charge, vite dans la terre, lentement dans la pierre. Sur un ennemi, elle s'agrippe et griffe. Elle revient seule.",
+              "translations": {
+                "fr_fr": "Maintenez pour viser : la taupe est lancée et fore de %s à %s blocs selon la charge, vite dans la terre, lentement dans la pierre. Sur un ennemi, elle s'agrippe et griffe. Elle revient seule."
+              }
+            },
+            "slug": "secondary",
+            "title": {
+              "key": "ow.attacks.mole.secondary.title",
+              "plain": "Torpille Fouisseuse",
+              "translations": {
+                "fr_fr": "Torpille Fouisseuse"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.mole.ultimate.desc",
+              "plain": "Après %s éliminations : la taupe plonge sous terre 8 s et fait jaillir des taupinières sous les ennemis proches, projetés en l'air et ralentis. Clic droit pour la rappeler.",
+              "translations": {
+                "fr_fr": "Après %s éliminations : la taupe plonge sous terre 8 s et fait jaillir des taupinières sous les ennemis proches, projetés en l'air et ralentis. Clic droit pour la rappeler."
+              }
+            },
+            "slug": "ultimate",
+            "title": {
+              "key": "ow.attacks.mole.ultimate.title",
+              "plain": "Champ de Taupinières",
+              "translations": {
+                "fr_fr": "Champ de Taupinières"
+              }
+            }
+          }
+        ]
+      },
+      "attack_constants": {
+        "COMBO_HEIGHT": 1.0,
+        "COMBO_KNOCKBACK": 0.2,
+        "COMBO_REACH": 0.8,
+        "COMBO_TIME_MAX": 16,
+        "COMBO_TIME_TO_HIT": 10,
+        "COMBO_WIDTH": 1.3,
+        "FINISHER_KNOCKBACK": 0.55,
+        "FINISHER_TIME_MAX": 20,
+        "FINISHER_TIME_TO_HIT": 14,
+        "MELEE_REACH": 0.9,
+        "MOUNDS_DAMAGE": 0.55,
+        "MOUNDS_DIVE_DISTANCE": 1.8,
+        "MOUNDS_DIVE_TICKS": 9,
+        "MOUNDS_DURATION_MS": 8000,
+        "MOUNDS_DURATION_TICKS": 160,
+        "MOUNDS_IDLE_END_TICKS": 30,
+        "MOUNDS_LAUNCH": 0.48,
+        "MOUNDS_MAX_CHASE_TICKS": 40,
+        "MOUNDS_RADIUS": 10.0,
+        "MOUNDS_SLOW_TICKS": 40,
+        "MOUNDS_SURFACE_TICKS": 10,
+        "MOUNDS_TUNNEL_SPEED": 0.8,
+        "MOUND_LIFETIME_TICKS": 60,
+        "TOSS_BLOCKS_MAX": 8,
+        "TOSS_BLOCKS_MIN": 3,
+        "TOSS_BONK_TICKS": 14,
+        "TOSS_CHARGE_MAX_MS": 1200,
+        "TOSS_CHARGE_MIN_MS": 250,
+        "TOSS_CHARGE_MIN_TICKS": 4,
+        "TOSS_COOLDOWN_TICKS": 80,
+        "TOSS_DRAG": 0.99,
+        "TOSS_DRILL_BASE_TICKS": 3.0,
+        "TOSS_DRILL_MAX_TICKS": 220,
+        "TOSS_DRILL_TICKS_PER_HARDNESS": 5.5,
+        "TOSS_ENERGY": 18.0,
+        "TOSS_GRAVITY": 0.06,
+        "TOSS_IMPACT_DAMAGE_MAX": 0.7,
+        "TOSS_IMPACT_DAMAGE_MIN": 0.35,
+        "TOSS_LATCH_TICKS": 40,
+        "TOSS_MAX_FLIGHT_TICKS": 60,
+        "TOSS_MAX_HARDNESS": 5.0,
+        "TOSS_MEDIUM_TICKS": 16,
+        "TOSS_RETURN_LEASH": 64.0,
+        "TOSS_RETURN_MAX_TICKS": 28,
+        "TOSS_RETURN_MIN_TICKS": 10,
+        "TOSS_SCRATCH_DAMAGE": 0.1,
+        "TOSS_SCRATCH_INTERVAL": 8,
+        "TOSS_SOFT_TICKS": 8,
+        "TOSS_SPEED_MAX": 1.55,
+        "TOSS_SPEED_MIN": 0.7
+      },
+      "attributes": {
+        "minecraft:generic.armor": 0.0,
+        "minecraft:generic.armor_toughness": 0.0,
+        "minecraft:generic.attack_damage": 4.0,
+        "minecraft:generic.attack_knockback": 0.0,
+        "minecraft:generic.burning_time": 1.0,
+        "minecraft:generic.explosion_knockback_resistance": 0.0,
+        "minecraft:generic.fall_damage_multiplier": 1.0,
+        "minecraft:generic.follow_range": 16.0,
+        "minecraft:generic.gravity": 0.08,
+        "minecraft:generic.jump_strength": 0.41999998688697815,
+        "minecraft:generic.knockback_resistance": 0.0,
+        "minecraft:generic.max_absorption": 0.0,
+        "minecraft:generic.max_health": 12.0,
+        "minecraft:generic.movement_efficiency": 0.0,
+        "minecraft:generic.movement_speed": 0.2,
+        "minecraft:generic.oxygen_bonus": 0.0,
+        "minecraft:generic.safe_fall_distance": 3.0,
+        "minecraft:generic.scale": 1.0,
+        "minecraft:generic.step_height": 0.6,
+        "minecraft:generic.water_movement_efficiency": 0.0,
+        "neoforge:nametag_distance": 64.0,
+        "neoforge:swim_speed": 1.0
+      },
+      "class": "net.tiew.operationWild.entity.animals.terrestrial.MoleEntity",
+      "classification": {
+        "boss": false,
+        "family": "terrestrial",
+        "friendly": true,
+        "hierarchy": [
+          "MoleEntity",
+          "OWEntity",
+          "TamableAnimal",
+          "Animal",
+          "AgeableMob",
+          "PathfinderMob",
+          "Mob",
+          "LivingEntity",
+          "Entity",
+          "AttachmentHolder"
+        ],
+        "interfaces": [
+          "IOWEntity",
+          "IOWTamable",
+          "IOWCarriedCompanion"
+        ],
+        "max_instances_per_chunk": 10,
+        "mob_category": "creature",
+        "persistent": true
+      },
+      "client": {
+        "animations": [
+          {
+            "looping": true,
+            "name": "MISC_IDLE",
+            "seconds": 6.0
+          },
+          {
+            "looping": false,
+            "name": "MISC_IDLE_2",
+            "seconds": 4.0
+          },
+          {
+            "looping": true,
+            "name": "WALK",
+            "seconds": 0.6667
+          },
+          {
+            "looping": true,
+            "name": "RUN",
+            "seconds": 0.4167
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE",
+            "seconds": 1.0
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_2",
+            "seconds": 1.0
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_3",
+            "seconds": 1.3333
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_FALL",
+            "seconds": 1.6667
+          },
+          {
+            "looping": true,
+            "name": "SEDATED_REST",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_WAKE",
+            "seconds": 2.3333
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_BURROW",
+            "seconds": 2.5
+          },
+          {
+            "looping": true,
+            "name": "MISC_BURROWED",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_BURROW_IDLE",
+            "seconds": 2.0
+          },
+          {
+            "looping": true,
+            "name": "SWIM",
+            "seconds": 1.3333
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_NAP",
+            "seconds": 1.5
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_NAP_IDLE",
+            "seconds": 1.5
+          },
+          {
+            "looping": true,
+            "name": "NAP",
+            "seconds": 6.0
+          },
+          {
+            "looping": true,
+            "name": "SHOULDER_IDLE",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "CLIMB_ON",
+            "seconds": 1.2917
+          },
+          {
+            "looping": false,
+            "name": "JUMP_OFF",
+            "seconds": 0.7917
+          },
+          {
+            "looping": false,
+            "name": "SHOULDER_SNIFF",
+            "seconds": 2.375
+          },
+          {
+            "looping": true,
+            "name": "TOSS_CURL",
+            "seconds": 0.5
+          },
+          {
+            "looping": true,
+            "name": "TOSS_DRILL",
+            "seconds": 0.3333
+          },
+          {
+            "looping": true,
+            "name": "TOSS_LATCH",
+            "seconds": 0.4167
+          }
+        ],
+        "layers": [
+          "MoleLayer"
+        ],
+        "model": "MoleModel",
+        "renderer": "MoleRenderer",
+        "skin": "MoleSkin"
+      },
+      "constants": {
+        "BURROW_DIGGING": 1,
+        "BURROW_EMERGING": 3,
+        "BURROW_HIDDEN": 2,
+        "BURROW_NONE": 0,
+        "CARRIED_SCALE": 0.72,
+        "CLIMB_TICKS": 26,
+        "CROUCH_PITCH_DEGREES": 10.0,
+        "DEFAULT_SKIN_INDEX": 0,
+        "DIG_ANIM_SPEED": 1.25,
+        "DIG_ANIM_SPEED_FAST": 2.7777777,
+        "DIG_TICKS": 40,
+        "DIG_TICKS_FAST": 18,
+        "EMERGE_TICKS": 40,
+        "ENTITY_COLOR": 6251117,
+        "ESCAPE_HEALTH_RATIO": 0.6,
+        "HELD_FIND_TICKS": 26,
+        "HOP_TICKS": 16,
+        "MAX_SOMNOLENCE": 90,
+        "SNIFF_TICKS": 48,
+        "SOMNOLENCE_LOSS_INTERVAL": 3,
+        "TAMING_EXPERIENCE": 20.0,
+        "TOSS_BURROW": 7,
+        "TOSS_CHARGING": 1,
+        "TOSS_DIVE": 6,
+        "TOSS_DRILL": 3,
+        "TOSS_FLIGHT": 2,
+        "TOSS_LATCH": 4,
+        "TOSS_NONE": 0,
+        "TOSS_RETURN": 5,
+        "ULTIMATE_KILLS_REQUIRED": 5
+      },
+      "cosmetics": [],
+      "gameplay": {
+        "allows_unowned_piloting": false,
+        "archetype": {
+          "damage_multiplier": 1.1,
+          "energy_multiplier": 1.0,
+          "health_multiplier": 0.9,
+          "name": "MARAUDER",
+          "speed_multiplier": 1.25
+        },
+        "arena_terrain_mask": 1,
+        "bank_max_angle": 34.0,
+        "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
+        "combo_pause_delay": 2,
+        "default_skin_index": 0,
+        "diet": {
+          "name": "CARNIVOROUS",
+          "saturation_multiplier": 1.0
+        },
+        "entity_color": 6251117,
+        "entity_color_hex": "#5F626D",
+        "fights_in_arena": true,
+        "follow_owner_speed_factor": 11.0,
+        "initial_variant": 0,
+        "mounted_speed_blocks_per_second": 4.0,
+        "nap_particle_forward": 0.45,
+        "nap_particle_height": 0.25,
+        "pitch_max_angle": 45.0,
+        "prefers_cooked_meat": false,
+        "prefers_raw_meat": true,
+        "prefers_vegetables": false,
+        "rider_camera_follows_body_tilt": false,
+        "rider_seat_frame_accurate": true,
+        "rolling_figure": false,
+        "rotation_speed": 0.3,
+        "secondary_attack_count": 1,
+        "secondary_cooldown_ticks": 0,
+        "taming_experience": 20.0,
+        "teleports_to_owner": false,
+        "temperament": "NEUTRAL",
+        "theoretical_scale": 2.0,
+        "unresolved": [
+          "maxUpStep",
+          "getDefaultGravity"
+        ],
+        "walk_speed_blocks_per_second": 4.0
+      },
+      "history": {
+        "created": "2026-12-08T17:01:53.7713275+01:00",
+        "created_date": "2026-12-08",
+        "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/MoleEntity.java",
+        "last_modified": "2026-12-08T19:39:03.9964348+01:00",
+        "last_modified_date": "2026-12-08",
+        "size_bytes": 108924
+      },
+      "id": "ow:mole",
+      "loot": {
+        "drops": [],
+        "table": "ow:entities/mole",
+        "table_json": {
+          "type": "minecraft:entity"
+        }
+      },
+      "mount": {
+        "base_rider_y_offset": 0.3374999910593033,
+        "changes_speed_during_combo": false,
+        "combo_speed_multiplier": 0.0,
+        "increases_speed_during_sprint": false,
+        "leaping_vehicle": false,
+        "max_vital_energy": 200.0,
+        "needs_saddle": false,
+        "rideable": true,
+        "rider_anim_y_offset": 0.0,
+        "run_speed_multiplier": 0.0,
+        "vital_energy_level_gain": 0.5,
+        "vital_energy_recuperation": 0.3,
+        "walk_speed_multiplier": 0.0,
+        "water_speed_divider": 0.0
+      },
+      "names": {
+        "fr_fr": "Taupe"
+      },
+      "path": "mole",
+      "piste": {
+        "available": true,
+        "node_count": 42,
+        "nodes": [
+          {
+            "type": "START",
+            "children": [
+              1
+            ],
+            "cost": 0,
+            "exclusive_fork": false,
+            "id": 0,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 185
+          },
+          {
+            "type": "ATTACK",
+            "children": [],
+            "cost": 75,
+            "exclusive_fork": false,
+            "id": 31,
+            "passives": [
+              {
+                "description": {
+                  "key": "piste.attack.18.desc",
+                  "plain": "La Torpille Fouisseuse creuse une galerie de 2×2 blocs au lieu d'un seul.",
+                  "translations": {
+                    "fr_fr": "La Torpille Fouisseuse creuse une galerie de 2×2 blocs au lieu d'un seul."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/mole_upgrading_skill_0.png",
+                "id": 18,
+                "name": {
+                  "key": "piste.attack.18.name",
+                  "plain": "Grande Galerie",
+                  "translations": {
+                    "fr_fr": "Grande Galerie"
+                  }
+                }
+              },
+              {
+                "description": {
+                  "key": "piste.attack.19.desc",
+                  "plain": "Après le forage, les minerais proches du tunnel brillent à travers la roche 2 s.",
+                  "translations": {
+                    "fr_fr": "Après le forage, les minerais proches du tunnel brillent à travers la roche 2 s."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/mole_upgrading_skill_1.png",
+                "id": 19,
+                "name": {
+                  "key": "piste.attack.19.name",
+                  "plain": "Flair des Filons",
+                  "translations": {
+                    "fr_fr": "Flair des Filons"
+                  }
+                }
+              }
+            ],
+            "required_level": 42,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 0
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 28,
+            "required_level": 4,
+            "requires_all": false,
+            "reward": 25,
+            "x": 214,
+            "y": 67
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 30,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 138,
+            "y": 87
+          },
+          {
+            "type": "COINS",
+            "children": [
+              30,
+              31
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 16,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 87
+          },
+          {
+            "type": "STEP",
+            "children": [
+              26
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 14,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [
+              14,
+              15,
+              16
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 8,
+            "required_level": 42,
+            "requires_all": false,
+            "reward": 65,
+            "x": 175,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [
+              27,
+              28,
+              29
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 15,
+            "required_level": 48,
+            "requires_all": false,
+            "reward": 6,
+            "x": 214,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 27,
+            "required_level": 50,
+            "requires_all": true,
+            "reward": 250,
+            "x": 280,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 23,
+            "required_level": 34,
+            "requires_all": false,
+            "reward": 12,
+            "x": 87,
+            "y": 173
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 29,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 214,
+            "y": 173
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 26,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 22,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 0,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              22,
+              23
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 12,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 199
+          },
+          {
+            "type": "XP",
+            "children": [
+              12,
+              13
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 7,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 120,
+            "y": 199
+          },
+          {
+            "type": "COINS",
+            "children": [
+              7,
+              8
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 5,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              3
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 2,
+            "required_level": 6,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [
+              2
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 1,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 24,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 249
+          },
+          {
+            "type": "XP",
+            "children": [
+              24,
+              25
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 13,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 120,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 25,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 152,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [
+              5,
+              6
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 4,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 175,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [
+              4
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 3,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 32,
+            "required_level": 13,
+            "requires_all": false,
+            "reward": 4,
+            "x": 65,
+            "y": 264
+          },
+          {
+            "type": "XP",
+            "children": [
+              32,
+              33
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 17,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 104,
+            "y": 264
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 33,
+            "required_level": 26,
+            "requires_all": false,
+            "reward": 5,
+            "x": 138,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 39,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 214,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              39,
+              40
+            ],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 20,
+            "required_level": 33,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 40,
+            "required_level": 36,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              17,
+              18
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 9,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              9,
+              10,
+              11
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 6,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              19,
+              20
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 10,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              37,
+              38
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 19,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 295,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 37,
+            "required_level": 39,
+            "requires_all": false,
+            "reward": 6,
+            "x": 320,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              21
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 11,
+            "required_level": 15,
+            "requires_all": false,
+            "reward": 4,
+            "x": 175,
+            "y": 338
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 34,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 24,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              34,
+              35,
+              36
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 18,
+            "required_level": 19,
+            "requires_all": false,
+            "reward": 45,
+            "x": 104,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 35,
+            "required_level": 24,
+            "requires_all": false,
+            "reward": 60,
+            "x": 138,
+            "y": 374
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 38,
+            "required_level": 44,
+            "requires_all": false,
+            "reward": 6,
+            "x": 295,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              41
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 21,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 175,
+            "y": 389
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 41,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 255,
+            "y": 389
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 25,
+            "exclusive_fork": false,
+            "id": 36,
+            "required_level": 46,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 456
+          }
+        ],
+        "start_node": 0,
+        "total_cost": 470
+      },
+      "probe_resolved": true,
+      "rarity": {
+        "spawns_naturally": false,
+        "tier": "none"
+      },
       "simple_class": "MoleEntity",
       "size": {
         "eye_height": 0.3825,
@@ -31682,6 +33355,11 @@
           "constant": "MOLE_FIND",
           "id": "ow:mole_find",
           "path": "mole_find"
+        },
+        {
+          "constant": "MOLE_TOSS",
+          "id": "ow:mole_toss",
+          "path": "mole_toss"
         }
       ],
       "taming": {
@@ -31697,22 +33375,57 @@
         "food_tags": [
           {
             "constant": "MOLE_FOOD",
+            "entries": [
+              "minecraft:spider_eye",
+              "minecraft:rotten_flesh",
+              "minecraft:chicken"
+            ],
             "id": "ow:mole_food"
           },
           {
             "constant": "MOLE_COMMON_FINDS",
+            "entries": [
+              "minecraft:coal",
+              "minecraft:raw_copper",
+              "minecraft:raw_iron",
+              "minecraft:redstone",
+              "minecraft:lapis_lazuli",
+              "minecraft:flint"
+            ],
             "id": "ow:mole_common_finds"
           },
           {
             "constant": "MOLE_RARE_FINDS",
+            "entries": [
+              "minecraft:raw_gold",
+              "minecraft:amethyst_shard",
+              "minecraft:quartz"
+            ],
             "id": "ow:mole_rare_finds"
           },
           {
             "constant": "MOLE_PRECIOUS_FINDS",
+            "entries": [
+              "minecraft:diamond",
+              "minecraft:emerald"
+            ],
             "id": "ow:mole_precious_finds"
           },
           {
             "constant": "MOLE_DIGGABLE",
+            "entries": [
+              "#minecraft:dirt",
+              "#minecraft:sand",
+              "minecraft:gravel",
+              "minecraft:suspicious_gravel",
+              "minecraft:clay",
+              "minecraft:farmland",
+              "minecraft:dirt_path",
+              "minecraft:snow_block",
+              "minecraft:powder_snow",
+              "minecraft:soul_sand",
+              "minecraft:soul_soil"
+            ],
             "id": "ow:mole_diggable"
           }
         ],
@@ -31878,6 +33591,23 @@
               "plain": "Frénésie de Sang",
               "translations": {
                 "fr_fr": "Frénésie de Sang"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.hammerhead_shark.blood_pack.desc",
+              "plain": "À %s blocs d'un requin-marteau apprivoisé, vous, vos bêtes et votre tribu infligez +%s%% de dégâts aux créatures qui vous prennent pour cible.",
+              "translations": {
+                "fr_fr": "À %s blocs d'un requin-marteau apprivoisé, vous, vos bêtes et votre tribu infligez +%s%% de dégâts aux créatures qui vous prennent pour cible."
+              }
+            },
+            "slug": "blood_pack",
+            "title": {
+              "key": "ow.attacks.hammerhead_shark.blood_pack.title",
+              "plain": "Meute Sanglante",
+              "translations": {
+                "fr_fr": "Meute Sanglante"
               }
             }
           }
@@ -32162,6 +33892,10 @@
         "arena_terrain_mask": 2,
         "bank_max_angle": 40.0,
         "can_lean": false,
+        "category": {
+          "id": "fighter",
+          "name": "FIGHTER"
+        },
         "combo_pause_delay": 2,
         "default_skin_index": 1,
         "diet": {
@@ -33150,6 +34884,10 @@
       "NAP_ULTIMATE": 6,
       "OARFISH_SECONDARY": 58,
       "OARFISH_ULTIMATE": 59,
+      "ORANGUTAN_GRAB": 64,
+      "ORANGUTAN_LEAP": 65,
+      "ORANGUTAN_ULTIMATE": 66,
+      "ORCA_TAIL_SLAP": 7,
       "PAW_SLAM": 5,
       "PRIMAL_DIVE": 4,
       "PRIMAL_ROAR": 16,
@@ -33164,7 +34902,6 @@
       "SLOTH_MOSS_BALL": 60,
       "SLOTH_REWIND": 61,
       "TELLURIC_STOMP": 12,
-      "TIDAL_RUSH": 7,
       "TONGUE_VINE": 34,
       "VENOM_FANGS": 9,
       "VULTURE_GUST": 52,
@@ -33935,9 +35672,9 @@
         {
           "description": {
             "key": "piste.attack.16.desc",
-            "plain": "La Boule de Mousse éclate 50 % plus large et fige ses cibles 7 s au lieu de 4.",
+            "plain": "La Boule de Mousse éclate en zone (2,6 blocs de rayon) et fige tous les ennemis touchés 7 s au lieu de 4.",
             "translations": {
-              "fr_fr": "La Boule de Mousse éclate 50 % plus large et fige ses cibles 7 s au lieu de 4."
+              "fr_fr": "La Boule de Mousse éclate en zone (2,6 blocs de rayon) et fige tous les ennemis touchés 7 s au lieu de 4."
             }
           },
           "icon": "ow:textures/misc/attacks/peacock_upgrading_skill_1.png",
@@ -33953,9 +35690,9 @@
         {
           "description": {
             "key": "piste.attack.17.desc",
-            "plain": "L'ultime vous renvoie, vous et votre épaule, 10 s en arrière, sans attente ni cadran.",
+            "plain": "Ultime sur vous : 10 s en arrière, état compris. Chargé, il annule même votre mort.",
             "translations": {
-              "fr_fr": "L'ultime vous renvoie, vous et votre épaule, 10 s en arrière, sans attente ni cadran."
+              "fr_fr": "Ultime sur vous : 10 s en arrière, état compris. Chargé, il annule même votre mort."
             }
           },
           "icon": "ow:textures/misc/attacks/condor_upgrading_skill_1.png",
@@ -33965,6 +35702,42 @@
             "plain": "Rembobinage Personnel",
             "translations": {
               "fr_fr": "Rembobinage Personnel"
+            }
+          }
+        },
+        {
+          "description": {
+            "key": "piste.attack.18.desc",
+            "plain": "La Torpille Fouisseuse creuse une galerie de 2×2 blocs au lieu d'un seul.",
+            "translations": {
+              "fr_fr": "La Torpille Fouisseuse creuse une galerie de 2×2 blocs au lieu d'un seul."
+            }
+          },
+          "icon": "ow:textures/misc/attacks/mole_upgrading_skill_0.png",
+          "id": 18,
+          "name": {
+            "key": "piste.attack.18.name",
+            "plain": "Grande Galerie",
+            "translations": {
+              "fr_fr": "Grande Galerie"
+            }
+          }
+        },
+        {
+          "description": {
+            "key": "piste.attack.19.desc",
+            "plain": "Après le forage, les minerais proches du tunnel brillent à travers la roche 2 s.",
+            "translations": {
+              "fr_fr": "Après le forage, les minerais proches du tunnel brillent à travers la roche 2 s."
+            }
+          },
+          "icon": "ow:textures/misc/attacks/mole_upgrading_skill_1.png",
+          "id": 19,
+          "name": {
+            "key": "piste.attack.19.name",
+            "plain": "Flair des Filons",
+            "translations": {
+              "fr_fr": "Flair des Filons"
             }
           }
         }
@@ -35688,6 +37461,19 @@
     {
       "class": "DeferredSpawnEggItem",
       "fire_resistant": false,
+      "id": "ow:orangutan_spawn_egg",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Œuf d'apparition d'orang-outan"
+      },
+      "path": "orangutan_spawn_egg",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.orangutan_spawn_egg"
+    },
+    {
+      "class": "DeferredSpawnEggItem",
+      "fire_resistant": false,
       "id": "ow:mole_spawn_egg",
       "max_damage": 0,
       "max_stack_size": 64,
@@ -36268,7 +38054,7 @@
   "meta": {
     "generator": "OW Wiki Data",
     "languages": {
-      "fr_fr": 1524
+      "fr_fr": 1573
     },
     "mod_id": "ow",
     "mod_version": "0.0.1",
@@ -39344,6 +41130,11 @@
       "path": "mole_find"
     },
     {
+      "constant": "MOLE_TOSS",
+      "id": "ow:mole_toss",
+      "path": "mole_toss"
+    },
+    {
       "constant": "PEACOCK_IDLE",
       "id": "ow:peacock_idle",
       "path": "peacock_idle"
@@ -39760,6 +41551,19 @@
       },
       {
         "constant": "MOLE_DIGGABLE",
+        "entries": [
+          "#minecraft:dirt",
+          "#minecraft:sand",
+          "minecraft:gravel",
+          "minecraft:suspicious_gravel",
+          "minecraft:clay",
+          "minecraft:farmland",
+          "minecraft:dirt_path",
+          "minecraft:snow_block",
+          "minecraft:powder_snow",
+          "minecraft:soul_sand",
+          "minecraft:soul_soil"
+        ],
         "id": "ow:mole_diggable"
       },
       {
@@ -40050,18 +41854,40 @@
       },
       {
         "constant": "MOLE_FOOD",
+        "entries": [
+          "minecraft:spider_eye",
+          "minecraft:rotten_flesh",
+          "minecraft:chicken"
+        ],
         "id": "ow:mole_food"
       },
       {
         "constant": "MOLE_COMMON_FINDS",
+        "entries": [
+          "minecraft:coal",
+          "minecraft:raw_copper",
+          "minecraft:raw_iron",
+          "minecraft:redstone",
+          "minecraft:lapis_lazuli",
+          "minecraft:flint"
+        ],
         "id": "ow:mole_common_finds"
       },
       {
         "constant": "MOLE_RARE_FINDS",
+        "entries": [
+          "minecraft:raw_gold",
+          "minecraft:amethyst_shard",
+          "minecraft:quartz"
+        ],
         "id": "ow:mole_rare_finds"
       },
       {
         "constant": "MOLE_PRECIOUS_FINDS",
+        "entries": [
+          "minecraft:diamond",
+          "minecraft:emerald"
+        ],
         "id": "ow:mole_precious_finds"
       },
       {
@@ -40199,6 +42025,19 @@
           "minecraft:melon_slice"
         ],
         "id": "ow:rhinoceros_food"
+      },
+      {
+        "constant": "ORANGUTAN_FOOD",
+        "entries": [
+          "minecraft:apple",
+          "minecraft:sweet_berries",
+          "minecraft:melon_slice",
+          "minecraft:glow_berries",
+          "minecraft:cocoa_beans",
+          "minecraft:carrot",
+          "minecraft:egg"
+        ],
+        "id": "ow:orangutan_food"
       },
       {
         "constant": "WALRUS_FOOD",
@@ -45525,6 +47364,18 @@
           ]
         },
         {
+          "archetype": "SCOUT",
+          "danger": 1.0,
+          "fights_in_arena": true,
+          "id": "ow:orangutan",
+          "path": "orangutan",
+          "probe_resolved": true,
+          "terrain_mask": 1,
+          "terrains": [
+            "TERRESTRIAL"
+          ]
+        },
+        {
           "archetype": "MARAUDER",
           "danger": 1.0,
           "fights_in_arena": true,
@@ -46251,6 +48102,11 @@
           "carries_flag": false,
           "id": "ow:sloth",
           "model": "SlothModel"
+        },
+        {
+          "carries_flag": true,
+          "id": "ow:orangutan",
+          "model": "OrangutanModel"
         },
         {
           "carries_flag": false,
@@ -50741,6 +52597,19 @@
           "danger": 1.0,
           "id": "ow:sloth",
           "path": "sloth",
+          "value_by_level": {
+            "1": 11.4,
+            "10": 24.0,
+            "25": 45.0,
+            "40": 66.0,
+            "49": 78.6,
+            "50": 255.0
+          }
+        },
+        {
+          "danger": 1.0,
+          "id": "ow:orangutan",
+          "path": "orangutan",
           "value_by_level": {
             "1": 11.4,
             "10": 24.0,

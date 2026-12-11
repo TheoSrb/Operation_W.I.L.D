@@ -134,6 +134,19 @@ public class OperationWild {
         ItemStack pickedUpStack = event.getItemEntity().getItem();
         Player player = event.getPlayer();
 
+        if (!player.level().isClientSide()) {
+            for (net.minecraft.world.entity.Entity passenger : player.getPassengers()) {
+                if (!(passenger instanceof OWEntity companion) || !net.tiew.operationWild.entity.OWCarriedCompanions.isCarried(passenger)) continue;
+                if (!companion.isTame() || !companion.isAutoPickup()) continue;
+                companion.absorbGroundItem(event.getItemEntity());
+                if (event.getItemEntity().isRemoved() || event.getItemEntity().getItem().isEmpty()) {
+                    event.setCanPickup(TriState.FALSE);
+                    return;
+                }
+            }
+            pickedUpStack = event.getItemEntity().getItem();
+        }
+
         if (pickedUpStack.getItem() == OWItems.ANIMAL_SOUL.get()) {
             // Une âme n'appartient qu'à son propriétaire — en toutes circonstances, pas seulement
             // en arène. Personne ne peut ramasser le compagnon défunt de quelqu'un d'autre.

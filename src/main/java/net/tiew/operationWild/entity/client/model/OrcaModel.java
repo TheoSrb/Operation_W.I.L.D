@@ -305,6 +305,7 @@ public class OrcaModel<T extends OrcaEntity> extends OWComboModel<T> implements 
 		// jusqu'à son arrêt, puis la pose sautait d'un bloc à l'attaque suivante. La nage était par
 		// la même occasion suspendue pendant toute la durée du combo.
 		animateCombos(orca, ageInTicks, COMBO_ANIMATION_SPEED);
+		this.animate(orca.tailSlapAnimationState, OrcaAnimations.TAIL_SLAP, ageInTicks, 1.0f);
 
 		if ((orca.isRunning() || orca.getState() == 2)) {
 			float speed = orca.getControllingPassenger() != null ? 1.2f : 1.0f;

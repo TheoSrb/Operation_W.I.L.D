@@ -10,7 +10,7 @@ public final class OWAttackIds {
     public static final int PRIMAL_DIVE = 4;
     public static final int PAW_SLAM = 5;
     public static final int NAP_ULTIMATE = 6;
-    public static final int TIDAL_RUSH = 7;
+    public static final int ORCA_TAIL_SLAP = 7;
     public static final int BIG_MOUTH = 8;
     public static final int VENOM_FANGS = 9;
     public static final int CONSTRICT_ULTIMATE = 10;

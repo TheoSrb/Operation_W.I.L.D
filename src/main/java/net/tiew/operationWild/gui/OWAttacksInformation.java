@@ -410,8 +410,10 @@ public class OWAttacksInformation {
                 ),
 
                 new AttackSlot(-1, -1, "",
-                        title("ow.attacks.peacock.glide.title"),
-                        e -> desc("ow.attacks.peacock.glide.desc"))
+                        title("ow.attacks.peacock.dazzling_glint.title"),
+                        e -> desc("ow.attacks.peacock.dazzling_glint.desc",
+                                val(Math.round(net.tiew.operationWild.entity.animals.terrestrial.PeacockEntity.DAZZLE_STUN_CHANCE * 100)),
+                                val(net.tiew.operationWild.entity.animals.terrestrial.PeacockEntity.DAZZLE_STUN_TICKS / 20)))
 
         ));
 
@@ -436,8 +438,9 @@ public class OWAttacksInformation {
                 ),
 
                 new AttackSlot(-1, -1, "",
-                        title("ow.attacks.condor.flight.title"),
-                        e -> desc("ow.attacks.condor.flight.desc"))
+                        title("ow.attacks.condor.guarded_descent.title"),
+                        e -> desc("ow.attacks.condor.guarded_descent.desc",
+                                val(net.tiew.operationWild.entity.passives.OWSpeciesPassives.CONDOR_FALL_GRACE_TICKS / 20)))
 
         ));
 
@@ -470,8 +473,9 @@ public class OWAttacksInformation {
                 ),
 
                 new AttackSlot(-1, -1, "",
-                        title("ow.attacks.giraffe.watchtower.title"),
-                        e -> desc("ow.attacks.giraffe.watchtower.desc"))
+                        title("ow.attacks.giraffe.caring_gaze.title"),
+                        e -> desc("ow.attacks.giraffe.caring_gaze.desc",
+                                val((int) net.tiew.operationWild.entity.passives.OWSpeciesPassives.GIRAFFE_RADIUS)))
 
         ));
 
@@ -504,8 +508,9 @@ public class OWAttacksInformation {
                 ),
 
                 new AttackSlot(-1, -1, "",
-                        title("ow.attacks.komodo_dragon.venom.title"),
-                        e -> desc("ow.attacks.komodo_dragon.venom.desc"))
+                        title("ow.attacks.komodo_dragon.predator_eye.title"),
+                        e -> desc("ow.attacks.komodo_dragon.predator_eye.desc",
+                                val((int) net.tiew.operationWild.entity.passives.OWSpeciesPassives.KOMODO_RADIUS)))
 
         ));
 
@@ -534,8 +539,8 @@ public class OWAttacksInformation {
                 ),
 
                 new AttackSlot(-1, -1, "",
-                        title("ow.attacks.rhinoceros.breaker.title"),
-                        e -> desc("ow.attacks.rhinoceros.breaker.desc"))
+                        title("ow.attacks.rhinoceros.armored_hide.title"),
+                        e -> desc("ow.attacks.rhinoceros.armored_hide.desc"))
 
         ));
 
@@ -597,7 +602,12 @@ public class OWAttacksInformation {
                                 val(OWAttacksConstants.Manta.VORTEX_COOLDOWN_TICKS / 20))
                 ),
 
-                null
+                new AttackSlot(-1, -1, "",
+                        title("ow.attacks.manta.hydrodynamics.title"),
+                        e -> desc("ow.attacks.manta.hydrodynamics.desc",
+                                val((int) net.tiew.operationWild.entity.passives.OWSpeciesPassives.MANTA_RADIUS),
+                                val((int) Math.round(net.tiew.operationWild.entity.passives.OWSpeciesPassives.MANTA_SPEED_BONUS * 100)),
+                                val(Math.round(net.tiew.operationWild.entity.passives.OWSpeciesPassives.MANTA_ENERGY_SAVING * 100))))
 
         ));
 
@@ -629,7 +639,11 @@ public class OWAttacksInformation {
                                 val(OWAttacksConstants.HammerheadShark.FRENZY_COOLDOWN_TICKS / 20))
                 ),
 
-                null
+                new AttackSlot(-1, -1, "",
+                        title("ow.attacks.hammerhead_shark.blood_pack.title"),
+                        e -> desc("ow.attacks.hammerhead_shark.blood_pack.desc",
+                                val((int) net.tiew.operationWild.entity.passives.OWSpeciesPassives.HAMMERHEAD_RADIUS),
+                                val(Math.round(net.tiew.operationWild.entity.passives.OWSpeciesPassives.HAMMERHEAD_DAMAGE_BONUS * 100))))
 
         ));
 
@@ -654,7 +668,10 @@ public class OWAttacksInformation {
                         e -> desc("ow.attacks.vulture.ultimate.desc")
                 ),
 
-                null
+                new AttackSlot(-1, -1, "",
+                        title("ow.attacks.vulture.carrion_scent.title"),
+                        e -> desc("ow.attacks.vulture.carrion_scent.desc",
+                                val((int) net.tiew.operationWild.entity.passives.OWSpeciesPassives.VULTURE_SCENT_RADIUS)))
 
         ));
 
@@ -720,6 +737,40 @@ public class OWAttacksInformation {
 
         ));
 
+        PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.class, new EntityProfile(
+
+                new AttackSlot(176, 160, "LMB",
+                        title("ow.attacks.orangutan.combo.title"),
+                        e -> desc("ow.attacks.orangutan.combo.desc",
+                                val((OWAttacksConstants.Orangutan.COMBO_TIME_TO_HIT + 2) / 20f), val(e.getDamageToClient() / 3),
+                                val((int) (OWAttacksConstants.Orangutan.KICK_DAMAGE_BONUS * 100)))
+                ),
+
+                new AttackSlot(196, 160, "RMB",
+                        title("ow.attacks.orangutan.grab.title"),
+                        e -> desc("ow.attacks.orangutan.grab.desc",
+                                val((float) OWAttacksConstants.Orangutan.GRAB_REACH),
+                                val(OWAttacksConstants.Orangutan.GRAB_MAX_HOLD_TICKS / 20))
+                ),
+
+                new AttackSlot(216, 160, "RMB",
+                        title("ow.attacks.orangutan.leap.title"),
+                        e -> desc("ow.attacks.orangutan.leap.desc",
+                                val(OWAttacksConstants.Orangutan.LEAP_CHARGE_MAX_MS / 1000f),
+                                val((int) OWAttacksConstants.Orangutan.HEEL_RADIUS_MAX))
+                ),
+
+                new AttackSlot(236, 160, "X",
+                        title("ow.attacks.orangutan.ultimate.title"),
+                        e -> desc("ow.attacks.orangutan.ultimate.desc",
+                                val(OWAttacksConstants.Orangutan.FRACAS_KILLS_REQUIRED),
+                                val((int) (OWAttacksConstants.Orangutan.FRACAS_START + OWAttacksConstants.Orangutan.FRACAS_ROWS - 1)))
+                ),
+
+                null
+
+        ));
+
         PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.class, new EntityProfile(
 
                 new AttackSlot(196, 200, "LMB",
@@ -729,8 +780,11 @@ public class OWAttacksInformation {
                 ),
 
                 new AttackSlot(216, 200, "RMB",
-                        title("ow.attacks.whale.secondary.title"),
-                        e -> desc("ow.attacks.whale.secondary.desc")
+                        title("ow.attacks.whale.siphon.title"),
+                        e -> desc("ow.attacks.whale.siphon.desc",
+                                val(OWAttacksConstants.Whale.SIPHON_MAX_TICKS / 20),
+                                val((int) OWAttacksConstants.Whale.SIPHON_RADIUS),
+                                val(OWAttacksConstants.Whale.SIPHON_COOLDOWN_TICKS / 20))
                 ),
 
                 new AttackSlot(236, 200, "X",
@@ -782,11 +836,8 @@ public class OWAttacksInformation {
                 ),
 
                 new AttackSlot(-1, -1, "",
-                        title("ow.attacks.colossal_squid.volte_face.title"),
-                        e -> desc("ow.attacks.colossal_squid.volte_face.desc",
-                                val(String.format(java.util.Locale.ROOT, "%.2f", OWAttacksConstants.ColossalSquid.TURN_TICKS / 20f)),
-                                val(OWAttacksConstants.ColossalSquid.TURN_BACK_IDLE_TICKS / 20))
-                )
+                        title("ow.attacks.colossal_squid.abyssal_eye.title"),
+                        e -> desc("ow.attacks.colossal_squid.abyssal_eye.desc"))
 
         ));
 
@@ -816,12 +867,11 @@ public class OWAttacksInformation {
                 ),
 
                 new AttackSlot(-1, -1, "",
-                        title("ow.attacks.lion.pride_bond.title"),
-                        e -> desc("ow.attacks.lion.pride_bond.desc",
+                        title("ow.attacks.lion.royal_presence.title"),
+                        e -> desc("ow.attacks.lion.royal_presence.desc",
+                                val((int) net.tiew.operationWild.entity.passives.OWSpeciesPassives.LION_RADIUS),
                                 val((int) OWAttacksConstants.Lion.PACK_HEALTH_PER_LIONESS),
-                                val(OWAttacksConstants.Lion.CLAN_MAX_LIONESSES),
                                 val((int) (OWAttacksConstants.Lion.PACK_BONUS_PER_LIONESS * 100)),
-                                val(OWAttacksConstants.Lion.PACK_BONUS_MAX_LIONESSES),
                                 val((int) OWAttacksConstants.Lion.PACK_NEARBY_RADIUS))
                 )
 
@@ -853,12 +903,11 @@ public class OWAttacksInformation {
                 ),
 
                 new AttackSlot(-1, -1, "",
-                        title("ow.attacks.lion.pride_bond.title"),
-                        e -> desc("ow.attacks.lion.pride_bond.desc",
+                        title("ow.attacks.lion.royal_presence.title"),
+                        e -> desc("ow.attacks.lion.royal_presence.desc",
+                                val((int) net.tiew.operationWild.entity.passives.OWSpeciesPassives.LION_RADIUS),
                                 val((int) OWAttacksConstants.Lion.PACK_HEALTH_PER_LIONESS),
-                                val(OWAttacksConstants.Lion.CLAN_MAX_LIONESSES),
                                 val((int) (OWAttacksConstants.Lion.PACK_BONUS_PER_LIONESS * 100)),
-                                val(OWAttacksConstants.Lion.PACK_BONUS_MAX_LIONESSES),
                                 val((int) OWAttacksConstants.Lion.PACK_NEARBY_RADIUS))
                 )
 
@@ -903,8 +952,6 @@ public class OWAttacksInformation {
 
         ));
 
-        // L'orque n'avait aucune fiche : ses trois cartes s'affichaient muettes, sans nom ni
-        // description, alors que toutes les autres espèces documentent les leurs.
         PROFILES.put(OrcaEntity.class, new EntityProfile(
 
                 new AttackSlot(0, 80, "LMB",
@@ -914,10 +961,11 @@ public class OWAttacksInformation {
                 ),
 
                 new AttackSlot(20, 80, "RMB",
-                        title("ow.attacks.orca.tidal_rush.title"),
-                        e -> desc("ow.attacks.orca.tidal_rush.desc",
-                                val(e.getDamageToClient()),
-                                val(OWAttacksConstants.Orca.TIDAL_RUSH_COOLDOWN_TICKS / 20))
+                        title("ow.attacks.orca.tail_slap.title"),
+                        e -> desc("ow.attacks.orca.tail_slap.desc",
+                                val(e.getDamageToClient() * OWAttacksConstants.Orca.TAIL_SLAP_DAMAGE_RATIO),
+                                val((int) OWAttacksConstants.Orca.TAIL_SLAP_REAR_REACH),
+                                val(OWAttacksConstants.Orca.TAIL_SLAP_COOLDOWN_TICKS / 20))
                 ),
 
                 new AttackSlot(40, 80, "X",
@@ -930,15 +978,11 @@ public class OWAttacksInformation {
                                 val(OWAttacksConstants.Orca.BIG_MOUTH_COOLDOWN_TICKS / 20))
                 ),
 
-                // Passif documenté et non enregistré comme OWPassive : il n'y a rien à surligner à
-                // l'écran, seulement un trait de l'espèce à faire connaître au joueur.
                 new AttackSlot(-1, -1, "",
-                        title("ow.attacks.orca.slipstream.title"),
-                        e -> desc("ow.attacks.orca.slipstream.desc",
-                                val((int) OrcaEntity.SLIPSTREAM_RADIUS),
-                                val((int) (OrcaEntity.SLIPSTREAM_SPEED_BONUS * 100)),
-                                val(OrcaEntity.slipstreamBreathPercent()))
-                )
+                        title("ow.attacks.orca.echolocation.title"),
+                        e -> desc("ow.attacks.orca.echolocation.desc",
+                                val((int) net.tiew.operationWild.entity.passives.OWSpeciesPassives.ORCA_SONAR_RADIUS),
+                                val(net.tiew.operationWild.entity.passives.OWSpeciesPassives.ORCA_SONAR_PERIOD_TICKS / 20)))
 
         ));
 
@@ -1031,7 +1075,9 @@ public class OWAttacksInformation {
 
                 null,
 
-                null
+                new AttackSlot(-1, -1, "",
+                        title("ow.attacks.tarantula.climbing_instinct.title"),
+                        e -> desc("ow.attacks.tarantula.climbing_instinct.desc"))
 
         ));
 
@@ -1055,10 +1101,10 @@ public class OWAttacksInformation {
                 ),
 
                 new AttackSlot(-1, -1, "",
-                        title("ow.attacks.chameleon.watchful_tongue.title"),
-                        e -> desc("ow.attacks.chameleon.watchful_tongue.desc",
-                                val((int) OWAttacksConstants.Chameleon.WATCH_RADIUS),
-                                val(OWAttacksConstants.Chameleon.TONGUE_COOLDOWN_TICKS / 20f))
+                        title("ow.attacks.chameleon.blurred_silhouette.title"),
+                        e -> desc("ow.attacks.chameleon.blurred_silhouette.desc",
+                                val(Math.round((1f - net.tiew.operationWild.entity.passives.OWSpeciesPassives.CHAMELEON_VISIBILITY) * 100)),
+                                val((int) OWAttacksConstants.Chameleon.WATCH_RADIUS))
                 )
 
         ));
@@ -1076,7 +1122,10 @@ public class OWAttacksInformation {
 
             null,
 
-            null
+            new AttackSlot(-1, -1, "",
+                    title("ow.attacks.vulture.carrion_scent.title"),
+                    e -> desc("ow.attacks.vulture.carrion_scent.desc",
+                            val((int) net.tiew.operationWild.entity.passives.OWSpeciesPassives.VULTURE_SCENT_RADIUS)))
 
     );
 

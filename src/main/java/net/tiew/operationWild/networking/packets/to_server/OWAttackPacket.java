@@ -171,6 +171,14 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                 return;
             }
 
+            if (packet.attackId() == OWAttackIds.WHALE_SECONDARY) {
+                if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity whale) {
+                    if (packet.action() == ACTION_CHARGE_START) whale.startSiphon();
+                    else if (packet.action() == ACTION_CHARGE_RELEASE || packet.action() == ACTION_CHARGE_CANCEL) whale.releaseSiphon();
+                }
+                return;
+            }
+
             if (packet.attackId() == OWAttackIds.WALRUS_BLUBBER) {
                 if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity walrus) {
                     if (packet.action() == ACTION_CHARGE_START) walrus.startBlubber();
@@ -649,15 +657,18 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                                         net.tiew.operationWild.entity.attacks.OWAttacksConstants.Crocodile.MOUTH_SLAM_COOLDOWN_TICKS);
                             }
                         }
-                        case OWAttackIds.TIDAL_RUSH -> {
+                        case OWAttackIds.ORCA_TAIL_SLAP -> {
                             if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.OrcaEntity orca) {
                                 float factor = guardChargedRelease(player, entity, packet,
-                                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Orca.TIDAL_RUSH_ENERGY,
+                                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Orca.TAIL_SLAP_ENERGY,
                                         0L, 0L, false);
                                 if (factor < 0f) return;
-                                orca.performOrcaDash();
+                                if (!orca.performTailSlap()) {
+                                    reject(player, entity, packet);
+                                    return;
+                                }
                                 entity.startServerAttackCooldown(packet.attackId(),
-                                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Orca.TIDAL_RUSH_COOLDOWN_TICKS);
+                                        net.tiew.operationWild.entity.attacks.OWAttacksConstants.Orca.TAIL_SLAP_COOLDOWN_TICKS);
                             }
                         }
                         case OWAttackIds.CLAN_CALL -> {

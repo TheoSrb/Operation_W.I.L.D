@@ -49,20 +49,45 @@ public final class SlothRewind {
         }
     }
 
+    public record Vitals(float health, float absorption, int air, int fire, int frozen, int food, float saturation, float energy) {
+
+        public static Vitals of(LivingEntity entity) {
+            int food = -1;
+            float saturation = 0f;
+            if (entity instanceof Player player) {
+                food = player.getFoodData().getFoodLevel();
+                saturation = player.getFoodData().getSaturationLevel();
+            }
+            float energy = entity instanceof net.tiew.operationWild.entity.OWEntity owEntity ? owEntity.getVitalEnergy() : -1f;
+            return new Vitals(entity.getHealth(), entity.getAbsorptionAmount(), entity.getAirSupply(), entity.getRemainingFireTicks(),
+                    entity.getTicksFrozen(), food, saturation, energy);
+        }
+
+        public static Vitals lerp(float f, Vitals a, Vitals b) {
+            return new Vitals(Mth.lerp(f, a.health, b.health), Mth.lerp(f, a.absorption, b.absorption),
+                    Math.round(Mth.lerp(f, a.air, b.air)), f < 0.5f ? a.fire : b.fire, Math.round(Mth.lerp(f, a.frozen, b.frozen)),
+                    a.food < 0 || b.food < 0 ? b.food : Math.round(Mth.lerp(f, a.food, b.food)), Mth.lerp(f, a.saturation, b.saturation),
+                    a.energy < 0f || b.energy < 0f ? b.energy : Mth.lerp(f, a.energy, b.energy));
+        }
+    }
+
     private static final class History {
         private final ArrayDeque<Frame> frames = new ArrayDeque<>();
+        private final ArrayDeque<Vitals> vitals = new ArrayDeque<>();
         private long lastTick = Long.MIN_VALUE;
     }
 
     private static final class Replay {
         private final List<Frame> path;
+        private final List<Vitals> vitals;
         private final boolean hadNoAi;
         private final boolean hadNoGravity;
         private final int duration;
         private int tick = 0;
 
-        private Replay(List<Frame> path, boolean hadNoAi, boolean hadNoGravity, int duration) {
+        private Replay(List<Frame> path, List<Vitals> vitals, boolean hadNoAi, boolean hadNoGravity, int duration) {
             this.path = path;
+            this.vitals = vitals;
             this.hadNoAi = hadNoAi;
             this.hadNoGravity = hadNoGravity;
             this.duration = duration;
@@ -74,13 +99,18 @@ public final class SlothRewind {
         long now = level.getGameTime();
         AABB area = sloth.getBoundingBox().inflate(Sloth.REWIND_TRACK_RADIUS);
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, area, e -> e.isAlive() && !e.isSpectator())) {
-            if (REPLAYS.containsKey(entity)) continue;
+            if (REPLAYS.containsKey(entity) || SlothDeathRewind.isPending(entity)) continue;
             History history = HISTORY.computeIfAbsent(entity, e -> new History());
             if (history.lastTick == now) continue;
-            if (history.lastTick != Long.MIN_VALUE && now - history.lastTick > 2) history.frames.clear();
+            if (history.lastTick != Long.MIN_VALUE && now - history.lastTick > 2) {
+                history.frames.clear();
+                history.vitals.clear();
+            }
             history.lastTick = now;
             history.frames.addFirst(Frame.of(entity));
+            history.vitals.addFirst(Vitals.of(entity));
             while (history.frames.size() > Sloth.REWIND_HISTORY_TICKS + 1) history.frames.removeLast();
+            while (history.vitals.size() > Sloth.REWIND_HISTORY_TICKS + 1) history.vitals.removeLast();
         }
     }
 
@@ -114,8 +144,13 @@ public final class SlothRewind {
     private static boolean begin(ServerLevel level, LivingEntity victim, int duration) {
         History history = HISTORY.get(victim);
         List<Frame> path = new ArrayList<>();
+        List<Vitals> vitals = new ArrayList<>();
         path.add(Frame.of(victim));
-        if (history != null) path.addAll(history.frames);
+        vitals.add(Vitals.of(victim));
+        if (history != null) {
+            path.addAll(history.frames);
+            vitals.addAll(history.vitals);
+        }
         if (path.size() < 3) return false;
 
         boolean hadNoAi = victim instanceof Mob mob && mob.isNoAi();
@@ -125,7 +160,7 @@ public final class SlothRewind {
         }
         boolean hadNoGravity = victim.isNoGravity();
         victim.setNoGravity(true);
-        REPLAYS.put(victim, new Replay(path, hadNoAi, hadNoGravity, duration));
+        REPLAYS.put(victim, new Replay(path, vitals, hadNoAi, hadNoGravity, duration));
         if (victim instanceof ServerPlayer player) {
             PacketDistributor.sendToPlayer(player, new SlothRewindPathPacket(duration, List.copyOf(path)));
         }
@@ -156,8 +191,10 @@ public final class SlothRewind {
             }
             replay.tick++;
             float progress = Mth.clamp(replay.tick / (float) replay.duration, 0f, 1f);
-            if (!(victim instanceof ServerPlayer)) apply(victim, sample(replay.path, ease(progress)));
+            float eased = ease(progress);
+            if (!(victim instanceof ServerPlayer)) apply(victim, sample(replay.path, eased));
             else holdPlayer((ServerPlayer) victim);
+            applyVitals(victim, sampleVitals(replay.vitals, eased));
             if (progress >= 1f) {
                 finish(victim, replay);
                 iterator.remove();
@@ -210,6 +247,35 @@ public final class SlothRewind {
                 Mth.rotLerp(f, a.headRot, b.headRot), Mth.rotLerp(f, a.bodyRot, b.bodyRot));
     }
 
+    public static Vitals sampleVitals(List<Vitals> vitals, float t) {
+        if (vitals.isEmpty()) return null;
+        float index = t * (vitals.size() - 1);
+        int from = Mth.clamp(Mth.floor(index), 0, vitals.size() - 1);
+        int to = Math.min(from + 1, vitals.size() - 1);
+        return Vitals.lerp(index - from, vitals.get(from), vitals.get(to));
+    }
+
+    private static void applyVitals(LivingEntity victim, Vitals vitals) {
+        if (vitals == null) return;
+        victim.setHealth(Mth.clamp(vitals.health(), 0.5f, victim.getMaxHealth()));
+        victim.setAbsorptionAmount(Math.max(0f, vitals.absorption()));
+        victim.setAirSupply(Mth.clamp(vitals.air(), -20, victim.getMaxAirSupply()));
+        victim.setRemainingFireTicks(vitals.fire());
+        victim.setTicksFrozen(Math.max(0, vitals.frozen()));
+        if (victim instanceof Player player && vitals.food() >= 0) {
+            player.getFoodData().setFoodLevel(Mth.clamp(vitals.food(), 0, 20));
+            player.getFoodData().setSaturation(Mth.clamp(vitals.saturation(), 0f, player.getFoodData().getFoodLevel()));
+        }
+        if (victim instanceof net.tiew.operationWild.entity.OWEntity owEntity && vitals.energy() >= 0f) {
+            owEntity.setVitalEnergy(vitals.energy());
+        }
+    }
+
+    public static boolean hasHistory(LivingEntity entity) {
+        History history = HISTORY.get(entity);
+        return history != null && history.frames.size() >= 2;
+    }
+
     private static void apply(LivingEntity victim, Frame frame) {
         victim.setDeltaMovement(Vec3.ZERO);
         victim.fallDistance = 0f;
@@ -236,6 +302,7 @@ public final class SlothRewind {
                 player.connection.teleport(end.x, end.y, end.z, end.yRot, end.xRot);
             }
         }
+        if (!replay.vitals.isEmpty()) applyVitals(victim, replay.vitals.get(replay.vitals.size() - 1));
         restore(victim, replay);
         if (!(victim.level() instanceof ServerLevel level)) return;
         double y = victim.getY() + victim.getBbHeight() * 0.5;

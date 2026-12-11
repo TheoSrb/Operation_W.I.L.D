@@ -306,6 +306,21 @@ public class WhaleModel<T extends WhaleEntity> extends OWComboModel<T> implement
         }
 
         animateCombos(whale, ageInTicks, COMBO_ANIMATION_SPEED);
+        applySiphon(whale, pt, ageInTicks);
+    }
+
+    private void applySiphon(T whale, float pt, float ageInTicks) {
+        float open = whale.getSiphonOpen(pt);
+        float pouch = whale.getSiphonPouch(pt);
+        if (open <= 0.001f && pouch <= 0.001f) return;
+        float flutter = open * 0.035f * Mth.sin(ageInTicks * 0.9f);
+        this.mouth_Down.xRot += open * 34f * Mth.DEG_TO_RAD + flutter;
+        this.mouth_Up.xRot -= open * 12f * Mth.DEG_TO_RAD;
+        this.head.xRot -= open * 5f * Mth.DEG_TO_RAD;
+        this.mouth_Down.yScale *= 1f + pouch;
+        this.mouth_Down.xScale *= 1f + pouch * 0.18f;
+        this.left_Fin.zRot += open * 0.14f;
+        this.right_Fin.zRot -= open * 0.14f;
     }
 
     private void driftTail(T whale, float pt, float strength) {

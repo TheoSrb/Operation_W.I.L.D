@@ -64,6 +64,21 @@ public final class OrangutanCanopy {
     private static final int SURGE_TICKS = 7;
     private static final int HOP_COOLDOWN_TICKS = 8;
     private static final double FLIP_MIN_SPEED = 0.8;
+    private static final double WRAP_SPEED = 0.26;
+    private static final double WRAP_GAP = 0.03;
+    private static final int WRAP_MAX_TICKS = 24;
+    private static final int WRAP_GRACE_TICKS = 16;
+    private static final int PILLAR_MAX_WIDTH = 2;
+    private static final double PILLAR_REACH = 0.6;
+    private static final double ORBIT_GAP = 0.03;
+    private static final double ORBIT_MAX_STEP = 0.35;
+    private static final double ORBIT_SIDE_HYSTERESIS = 0.08;
+    private static final double ORBIT_CORNER_BULGE = 0.07;
+    private static final double PILLAR_PROBE_DEPTH = 0.4;
+    private static final double ORBIT_RESYNC_DISTANCE = 0.3;
+    private static final double ORBIT_CORNER_BULGE_WIDTH = 0.5;
+    private static final float FACE_YAW_SYNC_STEP = 3f;
+    private static final int VINE_REGRIP_AIR_TICKS = 5;
 
     private final OrangutanEntity owner;
 
@@ -79,10 +94,20 @@ public final class OrangutanCanopy {
     private int airTicks = 0;
     private int hopCooldown = 0;
     private int lateralSign = 0;
+    private int wrapStage = 0;
+    private int wrapTicks = 0;
+    private int wrapGraceTicks = 0;
+    private int wrapLateral = 0;
+    private Vec3 wrapCorner = Vec3.ZERO;
+    private Vec3 wrapTarget = Vec3.ZERO;
     private boolean jumpWasDown = false;
     private int sentMode = -1;
     private float sentFace = Float.NaN;
     private int pendingEvent = EVENT_NONE;
+    private boolean onPillar = false;
+    private boolean orbitValid = false;
+    private double orbitAt, orbitCx, orbitCz;
+    private float pillarYaw = 0f;
 
     public OrangutanCanopy(OrangutanEntity owner) {
         this.owner = owner;
@@ -139,6 +164,31 @@ public final class OrangutanCanopy {
         return hits >= 2;
     }
 
+    public static boolean isSolidGrip(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return isGrip(state) && !state.getCollisionShape(level, pos).isEmpty();
+    }
+
+    public static boolean solidWallGrip(Level level, AABB box, Direction face, double fromY, double toY) {
+        double half = (box.maxX - box.minX) * 0.5;
+        double cx = (box.minX + box.maxX) * 0.5;
+        double cz = (box.minZ + box.maxZ) * 0.5;
+        double edge = half + PROBE_DEPTH * 0.5;
+        double px = cx + face.getStepX() * edge;
+        double pz = cz + face.getStepZ() * edge;
+        Direction side = face.getClockWise();
+        double[] lateral = {-half * 0.75, 0.0, half * 0.75};
+        double span = toY - fromY;
+        int rows = Math.max(2, (int) Math.ceil(span / 0.5) + 1);
+        for (int r = 0; r < rows; r++) {
+            double y = fromY + span * r / (rows - 1);
+            for (double l : lateral) {
+                if (isSolidGrip(level, BlockPos.containing(px + side.getStepX() * l, y, pz + side.getStepZ() * l))) return true;
+            }
+        }
+        return false;
+    }
+
     public static boolean insideClimbable(Level level, AABB box) {
         AABB inner = box.deflate(0.15);
         int x0 = Mth.floor(inner.minX), x1 = Mth.floor(inner.maxX);
@@ -156,13 +206,190 @@ public final class OrangutanCanopy {
     }
 
     public static Direction gripFaceAround(Level level, AABB box, Direction preferred) {
+        return gripFaceAround(level, box, preferred, true);
+    }
+
+    public static Direction gripFaceAround(Level level, AABB box, Direction preferred, boolean allowVines) {
         double lo = box.minY + (box.maxY - box.minY) * 0.35;
         double hi = box.maxY - 0.05;
+        if (preferred != null && solidWallGrip(level, box, preferred, lo, hi)) return preferred;
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            if (d != preferred && solidWallGrip(level, box, d, lo, hi)) return d;
+        }
+        if (!allowVines) return null;
         if (preferred != null && wallGrip(level, box, preferred, lo, hi)) return preferred;
         for (Direction d : Direction.Plane.HORIZONTAL) {
             if (d != preferred && wallGrip(level, box, d, lo, hi)) return d;
         }
         return null;
+    }
+
+    private record Pillar(double cx, double cz, double hx, double hz) {}
+
+    private boolean anySolidInPlane(Level level, boolean faceOnX, int wallF, double[] heights, double centerR, double half) {
+        for (double y : heights) {
+            int by = Mth.floor(y);
+            for (int r = Mth.floor(centerR - half - PILLAR_REACH); r <= Mth.floor(centerR + half + PILLAR_REACH); r++) {
+                if (isSolidGrip(level, at(faceOnX, wallF, by, r))) return true;
+            }
+        }
+        return false;
+    }
+
+    private Pillar findPillar(Level level, AABB box) {
+        double half = (box.maxX - box.minX) * 0.5;
+        boolean faceOnX = face.getAxis() == Direction.Axis.X;
+        int fStep = faceOnX ? face.getStepX() : face.getStepZ();
+        double centerF = faceOnX ? owner.getX() : owner.getZ();
+        double centerR = faceOnX ? owner.getZ() : owner.getX();
+        double[] heights = {box.minY + (box.maxY - box.minY) * 0.45, box.minY + (box.maxY - box.minY) * 0.8, box.minY + 0.2};
+        int wallF = Mth.floor(centerF + fStep * (half + 0.05));
+        if (!anySolidInPlane(level, faceOnX, wallF, heights, centerR, half)) wallF = Mth.floor(centerF + fStep * (half + PILLAR_PROBE_DEPTH));
+        for (double y : heights) {
+            int by = Mth.floor(y);
+            Integer start = null;
+            double best = Double.MAX_VALUE;
+            for (int r = Mth.floor(centerR - half - PILLAR_REACH); r <= Mth.floor(centerR + half + PILLAR_REACH); r++) {
+                if (!isSolidGrip(level, at(faceOnX, wallF, by, r))) continue;
+                double d = Math.abs(r + 0.5 - centerR);
+                if (d < best) {
+                    best = d;
+                    start = r;
+                }
+            }
+            if (start == null) continue;
+            int r0 = start, r1 = start;
+            while (r0 - 1 >= start - PILLAR_MAX_WIDTH && isSolidGrip(level, at(faceOnX, wallF, by, r0 - 1))) r0--;
+            while (r1 + 1 <= start + PILLAR_MAX_WIDTH && isSolidGrip(level, at(faceOnX, wallF, by, r1 + 1))) r1++;
+            if (r1 - r0 + 1 > PILLAR_MAX_WIDTH) return null;
+            int f0 = wallF, f1 = wallF;
+            while (Math.abs(f1 + fStep - wallF) < PILLAR_MAX_WIDTH + 1 && isSolidGrip(level, at(faceOnX, f1 + fStep, by, start))) f1 += fStep;
+            if (Math.abs(f1 - f0) + 1 > PILLAR_MAX_WIDTH) return null;
+            for (int f = Math.min(f0, f1); f <= Math.max(f0, f1); f++) {
+                if (isSolidGrip(level, at(faceOnX, f, by, r0 - 1)) || isSolidGrip(level, at(faceOnX, f, by, r1 + 1))) return null;
+            }
+            if (isSolidGrip(level, at(faceOnX, f1 + fStep, by, r0)) || isSolidGrip(level, at(faceOnX, f1 + fStep, by, r1))) return null;
+            double fMin = Math.min(f0, f1), fMax = Math.max(f0, f1) + 1;
+            double rMin = r0, rMax = r1 + 1;
+            double cF = (fMin + fMax) * 0.5, hF = (fMax - fMin) * 0.5;
+            double cR = (rMin + rMax) * 0.5, hR = (rMax - rMin) * 0.5;
+            return faceOnX ? new Pillar(cF, cR, hF, hR) : new Pillar(cR, cF, hR, hF);
+        }
+        return null;
+    }
+
+    private static BlockPos at(boolean faceOnX, int f, int y, int r) {
+        return faceOnX ? new BlockPos(f, y, r) : new BlockPos(r, y, f);
+    }
+
+    private void orbit(Pillar pillar, double move, double vertical, double half) {
+        double sx = pillar.hx() + half + ORBIT_GAP;
+        double sz = pillar.hz() + half + ORBIT_GAP;
+        double lx = owner.getX() - pillar.cx();
+        double lz = owner.getZ() - pillar.cz();
+        double perimeter = 4 * (sx + sz);
+        double at = perimeterOf(lx, lz, sx, sz);
+        if (orbitValid && orbitCx == pillar.cx() && orbitCz == pillar.cz()) {
+            double[] expected = orbitPoint(orbitAt, sx, sz);
+            if (Mth.square(expected[0] - lx) + Mth.square(expected[1] - lz) < ORBIT_RESYNC_DISTANCE * ORBIT_RESYNC_DISTANCE) at = orbitAt;
+        }
+        double[] from = orbitPoint(at, sx, sz);
+        double advance = move;
+        for (int i = 0; i < 3 && Math.abs(move) > 1.0E-6; i++) {
+            double[] probe = orbitPoint(Mth.positiveModulo(at + advance, perimeter), sx, sz);
+            double length = Math.sqrt(Mth.square(probe[0] - from[0]) + Mth.square(probe[1] - from[1]));
+            if (length < 1.0E-6) break;
+            advance *= Math.abs(move) / length;
+        }
+        double next = Mth.positiveModulo(at + advance, perimeter);
+        double[] target = orbitPoint(next, sx, sz);
+        Direction side = sideOf(next, sx, sz);
+        double[] span = sideRange(side, sx, sz);
+        double fromStart = next - span[0];
+        double toEnd = span[1] - next;
+        orbitAt = next;
+        orbitCx = pillar.cx();
+        orbitCz = pillar.cz();
+        orbitValid = true;
+        double vx = pillar.cx() + target[0] - owner.getX();
+        double vz = pillar.cz() + target[1] - owner.getZ();
+        double step = Math.sqrt(vx * vx + vz * vz);
+        if (step > ORBIT_MAX_STEP) {
+            vx *= ORBIT_MAX_STEP / step;
+            vz *= ORBIT_MAX_STEP / step;
+        }
+        velocity = new Vec3(vx, vertical, vz);
+
+        double[] range = sideRange(face.getOpposite(), sx, sz);
+        boolean keep = range != null && inRange(next, range[0] - ORBIT_SIDE_HYSTERESIS, range[1] + ORBIT_SIDE_HYSTERESIS, perimeter);
+        if (!keep && side.getOpposite() != face) {
+            face = side.getOpposite();
+            event(EVENT_GRIP);
+        }
+
+        double zone = half + ORBIT_GAP;
+        float sideYaw = side.getOpposite().toYRot();
+        float corner = 0f;
+        if (toEnd < zone) corner = 45f * (float) (1 - toEnd / zone);
+        else if (fromStart < zone) corner = -45f * (float) (1 - fromStart / zone);
+        pillarYaw = Mth.wrapDegrees(sideYaw + corner);
+        onPillar = true;
+        turnBody(pillarYaw, FACE_TURN_DEGREES);
+    }
+
+    private static double[] orbitPoint(double at, double sx, double sz) {
+        double[] point = pointAt(at, sx, sz);
+        Direction side = sideOf(at, sx, sz);
+        double[] span = sideRange(side, sx, sz);
+        double fromStart = at - span[0];
+        double toEnd = span[1] - at;
+        double fade = Mth.clamp(Math.min(fromStart, toEnd) / ORBIT_CORNER_BULGE_WIDTH, 0, 1);
+        double bulge = ORBIT_CORNER_BULGE * (1 - fade * fade * (3 - 2 * fade));
+        Direction adjacent = toEnd < fromStart ? side.getClockWise() : side.getCounterClockWise();
+        double diagonal = bulge * Mth.SQRT_OF_TWO * 0.5;
+        point[0] += (side.getStepX() + adjacent.getStepX()) * diagonal;
+        point[1] += (side.getStepZ() + adjacent.getStepZ()) * diagonal;
+        return point;
+    }
+
+    private static double perimeterOf(double lx, double lz, double sx, double sz) {
+        if (Math.abs(lx) * sz >= Math.abs(lz) * sx) {
+            double z = Mth.clamp(lz, -sz, sz);
+            return lx >= 0 ? z + sz : 2 * sz + 2 * sx + (sz - z);
+        }
+        double x = Mth.clamp(lx, -sx, sx);
+        return lz >= 0 ? 2 * sz + (sx - x) : 4 * sz + 2 * sx + (x + sx);
+    }
+
+    private static double[] pointAt(double at, double sx, double sz) {
+        if (at < 2 * sz) return new double[]{sx, at - sz};
+        at -= 2 * sz;
+        if (at < 2 * sx) return new double[]{sx - at, sz};
+        at -= 2 * sx;
+        if (at < 2 * sz) return new double[]{-sx, sz - at};
+        at -= 2 * sz;
+        return new double[]{at - sx, -sz};
+    }
+
+    private static Direction sideOf(double at, double sx, double sz) {
+        if (at < 2 * sz) return Direction.EAST;
+        if (at < 2 * sz + 2 * sx) return Direction.SOUTH;
+        if (at < 4 * sz + 2 * sx) return Direction.WEST;
+        return Direction.NORTH;
+    }
+
+    private static double[] sideRange(Direction side, double sx, double sz) {
+        return switch (side) {
+            case EAST -> new double[]{0, 2 * sz};
+            case SOUTH -> new double[]{2 * sz, 2 * sz + 2 * sx};
+            case WEST -> new double[]{2 * sz + 2 * sx, 4 * sz + 2 * sx};
+            case NORTH -> new double[]{4 * sz + 2 * sx, 4 * sz + 4 * sx};
+            default -> null;
+        };
+    }
+
+    private static boolean inRange(double at, double from, double to, double perimeter) {
+        return (at >= from && at <= to) || (at + perimeter >= from && at + perimeter <= to) || (at - perimeter >= from && at - perimeter <= to);
     }
 
     public int mode() {
@@ -171,6 +398,10 @@ public final class OrangutanCanopy {
 
     public Direction face() {
         return face;
+    }
+
+    public float faceYaw() {
+        return onPillar && mode == CLIMB ? pillarYaw : face.toYRot();
     }
 
     public boolean ownsMotion() {
@@ -183,10 +414,13 @@ public final class OrangutanCanopy {
 
     public void reset() {
         setMode(NONE);
+        orbitValid = false;
         velocity = Vec3.ZERO;
         noGripTicks = 0;
         mantleTicks = 0;
         surgeTicks = 0;
+        wrapStage = 0;
+        wrapGraceTicks = 0;
     }
 
     public void tickRider(Player rider) {
@@ -287,13 +521,14 @@ public final class OrangutanCanopy {
         Direction preferred = motion.horizontalDistanceSqr() > 1.0E-3
                 ? Direction.getNearest(motion.x, 0, motion.z)
                 : Direction.fromYRot(owner.getYRot());
-        Direction found = gripFaceAround(level, box, preferred);
+        boolean allowVines = rider.zza > 0 && airTicks >= VINE_REGRIP_AIR_TICKS;
+        Direction found = gripFaceAround(level, box, preferred, allowVines);
         if (found != null && found == ignoredFace) found = null;
         if (found != null) {
             grip(CLIMB, found);
             return true;
         }
-        if (insideClimbable(level, box)) {
+        if (allowVines && insideClimbable(level, box)) {
             grip(CLIMB, Direction.fromYRot(owner.getYRot()));
             return true;
         }
@@ -302,8 +537,11 @@ public final class OrangutanCanopy {
 
     private void grip(int newMode, Direction newFace) {
         face = newFace;
+        onPillar = false;
+        orbitValid = false;
         noGripTicks = 0;
         lateralSign = 0;
+        wrapStage = 0;
         velocity = Vec3.ZERO;
         setMode(newMode);
         event(EVENT_GRIP);
@@ -312,8 +550,16 @@ public final class OrangutanCanopy {
     private void tickClimb(Player rider, boolean jumpPressed) {
         Level level = owner.level();
         AABB box = owner.getBoundingBox();
-        float faceYaw = face.toYRot();
-        turnBody(faceYaw, FACE_TURN_DEGREES);
+        Pillar pillar = wrapStage == 0 ? findPillar(level, box) : null;
+        onPillar = pillar != null;
+        if (!onPillar) orbitValid = false;
+        float faceYaw = onPillar ? owner.getYRot() : face.toYRot();
+        if (!onPillar) turnBody(faceYaw, FACE_TURN_DEGREES);
+        if (wrapStage != 0) {
+            tickWrap();
+            return;
+        }
+        if (wrapGraceTicks > 0) wrapGraceTicks--;
 
         float rel = Mth.wrapDegrees(rider.getYRot() - faceYaw);
         float pitch = rider.getXRot();
@@ -328,7 +574,12 @@ public final class OrangutanCanopy {
             return;
         }
 
-        if (rider.zza > 0 && Math.abs(rel) > WALK_OFF_ANGLE) {
+        if (pillar != null) {
+            tickPillar(rider, pillar, rel, pitch, box);
+            return;
+        }
+
+        if (rider.zza > 0 && Math.abs(rel) > WALK_OFF_ANGLE && wrapGraceTicks == 0) {
             Vec3 away = Vec3.directionFromRotation(0f, rider.getYRot());
             detach(null, 0, 0.12, REGRIP_SAME_FACE_TICKS);
             velocity = new Vec3(away.x * 0.3, 0.12, away.z * 0.3);
@@ -337,7 +588,9 @@ public final class OrangutanCanopy {
 
         Direction right = face.getClockWise();
         double up = 0, lateral = 0;
-        if (rider.zza > 0) {
+        if (rider.zza > 0 && wrapGraceTicks > 0 && Math.abs(rel) > 90f) {
+            lateral += wrapLateral;
+        } else if (rider.zza > 0) {
             float vertical = Mth.clamp((LOOK_DOWN_START - pitch) / LOOK_DOWN_RANGE, -1f, 1f);
             up += Mth.cos(rel * Mth.DEG_TO_RAD) * vertical;
             lateral += Mth.sin(rel * Mth.DEG_TO_RAD);
@@ -400,10 +653,8 @@ public final class OrangutanCanopy {
         }
 
         noGripTicks++;
-        if (noGripTicks == WRAP_AFTER_TICKS && lateralSign != 0) {
-            Direction wrapped = lateralSign > 0 ? face.getCounterClockWise() : face.getClockWise();
-            velocity = velocity.add(face.getStepX() * 0.28, 0, face.getStepZ() * 0.28);
-            face = wrapped;
+        if (noGripTicks >= WRAP_AFTER_TICKS && noGripTicks <= NO_GRIP_GRACE_TICKS && lateralSign != 0
+                && startWrap(lateralSign > 0 ? right : right.getOpposite())) {
             return;
         }
         if (noGripTicks > WRAP_AFTER_TICKS && noGripTicks <= NO_GRIP_GRACE_TICKS) {
@@ -411,6 +662,121 @@ public final class OrangutanCanopy {
             return;
         }
         if (noGripTicks > NO_GRIP_GRACE_TICKS) detach(null, 0, 0, 0);
+    }
+
+    private void tickPillar(Player rider, Pillar pillar, float rel, float pitch, AABB box) {
+        Level level = owner.level();
+        noGripTicks = 0;
+        double lateral = -rider.xxa;
+        double up = 0;
+        if (rider.zza > 0) {
+            lateral += Mth.sin(rel * Mth.DEG_TO_RAD);
+            if (Math.abs(rel) < 90f) {
+                float vertical = Mth.clamp((LOOK_DOWN_START - pitch) / LOOK_DOWN_RANGE, -1f, 1f);
+                up = Mth.cos(rel * Mth.DEG_TO_RAD) * vertical;
+            }
+        }
+        double length = Math.sqrt(up * up + lateral * lateral);
+        if (length > 1) {
+            up /= length;
+            lateral /= length;
+        }
+        double speed = owner.isRunning() ? CLIMB_SPRINT_SPEED : CLIMB_SPEED;
+        if (surgeTicks > 0) {
+            surgeTicks--;
+            up = Math.max(up, 0) + WALL_SURGE_SPEED * surgeTicks / SURGE_TICKS / speed;
+        }
+        lateralSign = Math.abs(lateral) > 0.2 ? (lateral > 0 ? 1 : -1) : 0;
+        orbit(pillar, -lateral * speed, up * speed, (box.maxX - box.minX) * 0.5);
+
+        if (up > 0.1 && owner.verticalCollision && ceilingGrip(level, box)) {
+            grip(HANG, face);
+            return;
+        }
+        boolean topGrip = solidWallGrip(level, box, face, box.maxY - 0.35, box.maxY + 0.15);
+        boolean lowGrip = solidWallGrip(level, box, face, box.minY + 0.05, box.minY + 0.6);
+        if (up > 0.05 && !topGrip && lowGrip && mantleRoom(level, box)) {
+            mantleTicks = 0;
+            setMode(MANTLE);
+            event(EVENT_MANTLE);
+            return;
+        }
+        if (up < -0.05 && owner.onGround()) {
+            setMode(NONE);
+            velocity = Vec3.ZERO;
+            event(EVENT_LAND);
+        }
+    }
+
+    private boolean startWrap(Direction lateralDir) {
+        Level level = owner.level();
+        AABB box = owner.getBoundingBox();
+        double half = (box.maxX - box.minX) * 0.5;
+        boolean faceOnX = face.getAxis() == Direction.Axis.X;
+        int fStep = faceOnX ? face.getStepX() : face.getStepZ();
+        int rStep = faceOnX ? lateralDir.getStepZ() : lateralDir.getStepX();
+        double centerF = faceOnX ? owner.getX() : owner.getZ();
+        double centerR = faceOnX ? owner.getZ() : owner.getX();
+        double front = centerF + fStep * half;
+        int wallF = Mth.floor(front + fStep * 0.05);
+        double lo = box.minY + 0.3;
+        double hi = box.maxY - 0.05;
+
+        Integer cornerR = null;
+        for (int k = 0; k <= 14 && cornerR == null; k++) {
+            double r = centerR + rStep * half - rStep * k * 0.25;
+            for (int row = 0; row < 3; row++) {
+                double y = lo + (hi - lo) * row / 2.0;
+                BlockPos pos = faceOnX ? BlockPos.containing(wallF + 0.5, y, r) : BlockPos.containing(r, y, wallF + 0.5);
+                if (isSolidGrip(level, pos)) {
+                    cornerR = Mth.floor(r);
+                    break;
+                }
+            }
+        }
+        if (cornerR == null) return false;
+
+        double edge = rStep > 0 ? cornerR + 1 : cornerR;
+        double targetR = edge + rStep * (half + WRAP_GAP);
+        double targetF = wallF + 0.5;
+        Vec3 corner = faceOnX ? new Vec3(centerF, owner.getY(), targetR) : new Vec3(targetR, owner.getY(), centerF);
+        Vec3 target = faceOnX ? new Vec3(targetF, owner.getY(), targetR) : new Vec3(targetR, owner.getY(), targetF);
+        AABB size = box.move(-owner.getX(), -owner.getY(), -owner.getZ());
+        if (!level.noCollision(owner, size.move(corner)) || !level.noCollision(owner, size.move(target))) return false;
+
+        wrapCorner = corner;
+        wrapTarget = target;
+        wrapStage = 1;
+        wrapTicks = 0;
+        wrapLateral = lateralSign;
+        face = lateralDir.getOpposite();
+        velocity = Vec3.ZERO;
+        return true;
+    }
+
+    private void tickWrap() {
+        wrapTicks++;
+        Vec3 goal = wrapStage == 1 ? wrapCorner : wrapTarget;
+        double dx = goal.x - owner.getX();
+        double dz = goal.z - owner.getZ();
+        double dist = Math.sqrt(dx * dx + dz * dz);
+        if (dist <= WRAP_SPEED) {
+            velocity = new Vec3(dx, 0, dz);
+            if (wrapStage == 1) {
+                wrapStage = 2;
+            } else {
+                wrapStage = 0;
+                noGripTicks = 0;
+                wrapGraceTicks = WRAP_GRACE_TICKS;
+                event(EVENT_GRIP);
+            }
+        } else {
+            velocity = new Vec3(dx / dist * WRAP_SPEED, 0, dz / dist * WRAP_SPEED);
+        }
+        if (wrapTicks > WRAP_MAX_TICKS) {
+            wrapStage = 0;
+            detach(null, 0, 0, 0);
+        }
     }
 
     private boolean mantleRoom(Level level, AABB box) {
@@ -560,8 +926,10 @@ public final class OrangutanCanopy {
     }
 
     private void sync() {
-        float faceYaw = face.toYRot();
-        if (mode == sentMode && faceYaw == sentFace && pendingEvent == EVENT_NONE) return;
+        float faceYaw = faceYaw();
+        boolean faceMoved = Float.isNaN(sentFace) || Math.abs(Mth.wrapDegrees(faceYaw - sentFace)) >= FACE_YAW_SYNC_STEP
+                || (faceYaw != sentFace && !onPillar);
+        if (mode == sentMode && !faceMoved && pendingEvent == EVENT_NONE) return;
         sentMode = mode;
         sentFace = faceYaw;
         owner.onLocalCanopyChanged(mode, faceYaw, pendingEvent);
