@@ -450,6 +450,12 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
     }
 
     @Override
+    public void onStunned() {
+        super.onStunned();
+        stopWhirlwind();
+    }
+
+    @Override
     protected boolean isImmobile() {
         return isSpinning() || isTelluricStomping() || super.isImmobile();
     }

@@ -2406,6 +2406,13 @@ public class MoleEntity extends OWEntity implements IOWEntity, IOWTamable, IOWCa
 
     // ==================================================
     //               DONNÉES SAUVEGARDÉES
+
+    @Override
+    public void onStunned() {
+        super.onStunned();
+        cancelTossCharge();
+    }
+
     // ==================================================
 
     @Override

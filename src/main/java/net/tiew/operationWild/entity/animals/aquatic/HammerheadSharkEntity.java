@@ -1269,6 +1269,13 @@ public class HammerheadSharkEntity extends OWWaterEntity implements IOWEntity, I
 
     // ==================================================
     //               DONNÉES SAUVEGARDÉES
+
+    @Override
+    public void onStunned() {
+        super.onStunned();
+        stopTracking();
+    }
+
     // ==================================================
 
     @Override

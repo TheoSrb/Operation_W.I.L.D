@@ -91,6 +91,13 @@ public class OWEntityLootTableProvider extends EntityLootSubProvider {
         this.add(OWEntityRegistry.CONDOR.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.WHALE.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.OARFISH.get(), LootTable.lootTable());
+        this.add(OWEntityRegistry.JELLYFISH.get(), LootTable.lootTable()
+                .withPool(createBasicPool(OWItems.STINGING_FILAMENT.get(), 1.0F, 3.0F, true))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(OWItems.BIOLUMINESCENT_JELLY.get()))
+                        .when(LootItemRandomChanceCondition.randomChance(0.25F)))
+        );
         this.add(OWEntityRegistry.SLOTH.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.MOLE.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.KOMODO_DRAGON.get(), LootTable.lootTable()

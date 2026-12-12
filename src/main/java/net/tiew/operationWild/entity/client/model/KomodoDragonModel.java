@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity;
+import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
 import net.tiew.operationWild.entity.client.animation.KomodoDragonAnimations;
 import net.tiew.operationWild.entity.client.animation.OWSedationAnimationSet;
 import net.tiew.operationWild.entity.client.animation.OWSedationAnimator;
@@ -246,6 +247,7 @@ public class KomodoDragonModel<T extends KomodoDragonEntity> extends OWComboMode
         }
 
         this.applyHeadRotation(netHeadYaw, headPitch);
+        this.applyGaze(komodo, ageInTicks);
 
         animateCombos(komodo, ageInTicks);
         trackBiteSnap(komodo);
@@ -285,6 +287,23 @@ public class KomodoDragonModel<T extends KomodoDragonEntity> extends OWComboMode
         animateSwim(komodo, KomodoDragonAnimations.SWIM, ageInTicks, swim);
 
         this.animate(komodo.acidSpitAnimationState, KomodoDragonAnimations.ATTACK_ACID_SPIT, ageInTicks, 1.0f);
+        this.animate(komodo.eruptionAnimationState, KomodoDragonAnimations.ULTIMATE_ERUPTION, ageInTicks, 1.0f);
+    }
+
+    private void applyGaze(T komodo, float ageInTicks) {
+        float pt = Mth.clamp(ageInTicks - komodo.tickCount, 0f, 1f);
+        float weight = komodo.gazeWeight(pt) * (komodo.isErupting() ? 0f : 1f);
+        if (weight <= 0.001f) return;
+        float yaw = komodo.gazeYaw(pt);
+        float neckYaw = Mth.clamp(yaw * OWAttacksConstants.KomodoDragon.GAZE_NECK_SHARE,
+                -OWAttacksConstants.KomodoDragon.GAZE_MAX_NECK_YAW, OWAttacksConstants.KomodoDragon.GAZE_MAX_NECK_YAW);
+        float headYaw = Mth.clamp(yaw - neckYaw,
+                -OWAttacksConstants.KomodoDragon.GAZE_MAX_HEAD_YAW, OWAttacksConstants.KomodoDragon.GAZE_MAX_HEAD_YAW);
+        float headPitch = Mth.clamp(-komodo.gazePitch(pt),
+                -OWAttacksConstants.KomodoDragon.GAZE_MAX_HEAD_PITCH, OWAttacksConstants.KomodoDragon.GAZE_MAX_HEAD_PITCH);
+        this.neck.yRot = Mth.lerp(weight, this.neck.yRot, neckYaw * Mth.DEG_TO_RAD);
+        this.head.yRot = Mth.lerp(weight, this.head.yRot, headYaw * Mth.DEG_TO_RAD);
+        this.head.xRot = Mth.lerp(weight, this.head.xRot, headPitch * Mth.DEG_TO_RAD);
     }
 
     private void trackBiteSnap(KomodoDragonEntity komodo) {

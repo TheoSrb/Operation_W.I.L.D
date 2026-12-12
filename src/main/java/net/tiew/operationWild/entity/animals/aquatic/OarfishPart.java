@@ -62,7 +62,7 @@ public class OarfishPart extends PartEntity<OarfishEntity> {
 
     @Override
     public boolean isPickable() {
-        return this.getParent().isAlive();
+        return this.getParent().isAlive() && !this.getParent().isCoiling();
     }
 
     @Override
@@ -72,7 +72,8 @@ public class OarfishPart extends PartEntity<OarfishEntity> {
 
     @Override
     public boolean skipAttackInteraction(Entity attacker) {
-        return this.getParent().hasPassenger(attacker) || super.skipAttackInteraction(attacker);
+        return this.getParent().hasPassenger(attacker) || (this.getParent().isCoiling() && attacker == this.getParent().getCoilTarget())
+                || super.skipAttackInteraction(attacker);
     }
 
     @Nullable

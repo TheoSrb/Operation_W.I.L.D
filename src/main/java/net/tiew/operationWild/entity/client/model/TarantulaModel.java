@@ -98,6 +98,8 @@ public class TarantulaModel<T extends TarantulaEntity> extends OWComboModel<T> {
         return null;
     }
 
+    private static final float HAIR_STORM_WEIGHT = 1.35f;
+
     @Override
     public void setupAnim(T tarantula, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         this.prevLimbSwing = OWStepTracker.begin(tarantula, limbSwing, ageInTicks);
@@ -141,6 +143,7 @@ public class TarantulaModel<T extends TarantulaEntity> extends OWComboModel<T> {
         this.animate(tarantula.refuseAnimationState, TarantulaAnimations.ARM_REFUSE, ageInTicks, 1.0f);
         this.animate(tarantula.eatAnimationState, TarantulaAnimations.ARM_EAT, ageInTicks, 1.0f);
         this.animate(tarantula.selectAnimationState, TarantulaAnimations.ARM_SELECT, ageInTicks, 1.0f);
+        this.animateWeighted(tarantula.hairStormAnimationState, TarantulaAnimations.MISC_HAIR_FLICK, ageInTicks, 1.0f, HAIR_STORM_WEIGHT);
         if (ARM_SCUTTLE > 0.01f) {
             this.animateWalkWeighted(TarantulaAnimations.MOVE_RUN, ageInTicks * SCUTTLE_TIME_SCALE, 1f, WALK_SPEED, WALK_AMOUNT_GAIN, ARM_SCUTTLE);
         }

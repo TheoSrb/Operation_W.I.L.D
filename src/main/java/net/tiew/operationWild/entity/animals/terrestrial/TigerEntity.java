@@ -1073,6 +1073,16 @@ public class TigerEntity extends OWEntity implements IOWEntity, IOWTamable, IOWR
     }
 
     @Override
+    public void onStunned() {
+        super.onStunned();
+        cancelJumpCharge();
+        cancelRoarCharge();
+        this.isLeaping = false;
+        this.isPreparing = false;
+        syncLeapState(false, false);
+    }
+
+    @Override
     protected boolean isImmobile() {
         return this.isRoaring() || this.isJumpCharging || this.isPlayerGrab || this.isGrabbing();
     }

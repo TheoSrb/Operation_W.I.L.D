@@ -1,4 +1,4 @@
-// 1.21	2026-12-11T17:43:08.3039598	Tags for minecraft:item mod id ow
+// 1.21	2026-12-12T10:17:01.8676198	Tags for minecraft:item mod id ow
 b92abfac4c9de067fab29f9b4732a719cb806e4b data/c/tags/item/foods.json
 26a434c4a2555410c3c8b33b2779d316ee9507c0 data/c/tags/item/foods/cooked_meat.json
 d6a2720e7041cdea9ac61b45bccdf0538aa57b94 data/c/tags/item/foods/raw_meat.json
@@ -28,6 +28,7 @@ bb8c1db3edd079a983b11a83189a660cfbd29510 data/ow/tags/item/giraffe_food.json
 a2a4afa51caee8037097bd69e8ec1e6236360cb5 data/ow/tags/item/gorilla_food.json
 9848e89ff245bbfdc2c682369771182a82878a8b data/ow/tags/item/hammerhead_shark_food.json
 dc69a30c9847f80cef10e0bb6c7fb8e5cdb6ac27 data/ow/tags/item/hippopotamus_food.json
+4fa4ef3fee986b3a9f5d145b9430d8c911716691 data/ow/tags/item/jellyfish_food.json
 d47129685f4cff2843892f180a9d38430d2fb4c5 data/ow/tags/item/kodiak_dangerous_food.json
 3fe6df0882f02c83c296f5dfaed148dab475c556 data/ow/tags/item/kodiak_food.json
 e5f01d4a63f0bb2c10a48a7275c8a2ce1af44928 data/ow/tags/item/komodo_dragon_food.json

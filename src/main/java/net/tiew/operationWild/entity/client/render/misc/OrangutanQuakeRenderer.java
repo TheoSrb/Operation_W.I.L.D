@@ -16,8 +16,8 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity;
-import net.tiew.operationWild.entity.attacks.OWAttacksConstants.Orangutan;
+import net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity;
+import net.tiew.operationWild.entity.attacks.OWAttacksConstants.Rhinoceros;
 import net.tiew.operationWild.networking.packets.to_client.OrangutanQuakePacket;
 
 import java.util.ArrayList;
@@ -79,9 +79,9 @@ public final class OrangutanQuakeRenderer {
         if (forward.lengthSqr() < 1.0E-4) return slabs;
         forward = forward.normalize();
         Vec3 side = new Vec3(-forward.z, 0, forward.x);
-        for (int row = 0; row < Orangutan.FRACAS_ROWS; row++) {
-            double distance = Orangutan.FRACAS_START + row;
-            double halfWidth = OrangutanEntity.fracasHalfWidth(row);
+        for (int row = 0; row < Rhinoceros.THUNDER_ROWS; row++) {
+            double distance = Rhinoceros.THUNDER_START + row;
+            double halfWidth = RhinocerosEntity.thunderHalfWidth(row);
             int columns = Mth.floor(halfWidth);
             for (int column = -columns; column <= columns; column++) {
                 double across = column + (random.nextDouble() - 0.5) * 0.3;
@@ -89,8 +89,8 @@ public final class OrangutanQuakeRenderer {
                 double x = packet.x() + forward.x * along + side.x * across;
                 double z = packet.z() + forward.z * along + side.z * across;
                 float edge = (float) (1.0 - Math.abs(across) / (halfWidth + 1.0));
-                float delay = row * Orangutan.FRACAS_ROW_DELAY + Math.abs(column) * 0.4f + random.nextFloat() * 0.6f;
-                float height = (0.45f + 0.55f * edge) * (0.85f + random.nextFloat() * 0.3f);
+                float delay = row * Rhinoceros.THUNDER_ROW_DELAY + Math.abs(column) * 0.4f + random.nextFloat() * 0.6f;
+                float height = (0.55f + 0.65f * edge) * (0.85f + random.nextFloat() * 0.3f);
                 float outward = column == 0 ? (random.nextFloat() - 0.5f) * 10f : Math.signum(column) * (8f + random.nextFloat() * 14f);
                 addSlab(slabs, level, random, x, packet.y(), z, delay, height, outward, (float) Math.toDegrees(Math.atan2(forward.x, forward.z)));
             }

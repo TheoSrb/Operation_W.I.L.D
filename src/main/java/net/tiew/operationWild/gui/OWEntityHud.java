@@ -45,6 +45,9 @@ public class OWEntityHud {
                 OWEntity shoulderPanda = net.tiew.operationWild.entity.OWCarriedCompanions.getCarried(rider);
                 if (shoulderPanda != null && shoulderPanda.isTame()) {
                     createHUD(guiGraphics, shoulderPanda, screenWidth, screenHeight);
+                    if (shoulderPanda instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity jellyfish) {
+                        createJellyfishMoisture(guiGraphics, jellyfish, screenWidth);
+                    }
                 }
                 return;
             }
@@ -171,6 +174,7 @@ public class OWEntityHud {
             case "WhaleEntity": return 29;
             case "MantaEntity": return 30;
             case "OarfishEntity": return 31;
+            case "JellyfishEntity": return 32;
             case "SlothEntity": return 33;
             case "OrangutanEntity": return 20;
             case "MoleEntity": return 34;
@@ -256,6 +260,8 @@ public class OWEntityHud {
             return new EntityIconData(0, 0, 23, 30, -(23 / 2), -21);
         } else if (type == OWEntityRegistry.ORANGUTAN.get()) {
             return new EntityIconData(177, 146, 18, 18, -(18 / 2), -9);
+        } else if (type == OWEntityRegistry.JELLYFISH.get()) {
+            return new EntityIconData(25, 0, 18, 14, -(18 / 2), -7);
         } else if (type == OWEntityRegistry.SLOTH.get()) {
             return new EntityIconData(45, 0, 18, 16, -(18 / 2), -9);
         } else if (type == OWEntityRegistry.MOLE.get()) {
@@ -266,6 +272,14 @@ public class OWEntityHud {
         return null;
     }
 
+
+    private static void createJellyfishMoisture(GuiGraphics guiGraphics, net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity jellyfish, int screenWidth) {
+        if (jellyfish.isDried() || jellyfish.getAirSupply() >= jellyfish.getMaxAirSupply()) {
+            airRowWasVisible = false;
+            return;
+        }
+        createEntityAirBubbles(guiGraphics, jellyfish, screenWidth, false);
+    }
 
     private static void renderPressureWarning(GuiGraphics guiGraphics, int screenWidth, int tickCount) {
         Component warning = Component.translatable("tooHighPressure");
@@ -285,6 +299,17 @@ public class OWEntityHud {
     private static float airRowY = ENTITY_AIR_ROW_Y_ALONE;
     private static boolean airRowWasVisible = false;
     private static long airRowLastMs = 0L;
+
+    public static void renderCarrierAir(GuiGraphics guiGraphics, int screenWidth) {
+        Player player = Minecraft.getInstance().player;
+        if (player == null || player.getVehicle() != null) return;
+        net.tiew.operationWild.entity.platform.OWPlatformPhysics.StandInfo stand = net.tiew.operationWild.entity.platform.OWPlatformPhysics.localStand(player);
+        if (stand == null || !(stand.platform().carrier() instanceof OWEntity carrier)) {
+            airRowWasVisible = false;
+            return;
+        }
+        createEntityAirBubbles(guiGraphics, carrier, screenWidth, false);
+    }
 
     public static void createEntityAirBubbles(GuiGraphics guiGraphics, OWEntity entity, int screenWidth,
                                               boolean depthShown) {

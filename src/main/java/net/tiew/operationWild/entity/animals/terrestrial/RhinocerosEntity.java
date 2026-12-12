@@ -134,6 +134,8 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
     private static final EntityDataAccessor<Float> CHARGE_POWER = SynchedEntityData.defineId(RhinocerosEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> CHARGE_HITS = SynchedEntityData.defineId(RhinocerosEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> CHARGE_LOSS = SynchedEntityData.defineId(RhinocerosEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> DATA_THUNDER_TICKS = SynchedEntityData.defineId(RhinocerosEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_ULTIMATE_KILLS = SynchedEntityData.defineId(RhinocerosEntity.class, EntityDataSerializers.INT);
 
     // ==================================================
     //             COMPTEURS ET ANIMATIONS
@@ -143,6 +145,7 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
     public final AnimationState chargeRunAnimationState = new AnimationState();
     public final AnimationState chargeImpactAnimationState = new AnimationState();
     public final AnimationState chargeStunAnimationState = new AnimationState();
+    public final AnimationState thunderAnimationState = new AnimationState();
     public final AnimationState napInState = new AnimationState();
     public final AnimationState napOutState = new AnimationState();
 
@@ -166,6 +169,9 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
     private double recentSpeed = 0.0;
     private final Set<Integer> chargeStruck = new HashSet<>();
     private final OWRammer rammer = new OWRammer(this);
+    private Vec3 thunderDirection = Vec3.ZERO;
+    private Vec3 thunderOrigin = Vec3.ZERO;
+    private final Set<Integer> thunderHits = new HashSet<>();
 
     private float riddenSpeed = 0f;
     private float gaugeDisplay = 0f;
@@ -223,6 +229,8 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
         builder.define(CHARGE_POWER, 0f);
         builder.define(CHARGE_HITS, 0);
         builder.define(CHARGE_LOSS, 0f);
+        builder.define(DATA_THUNDER_TICKS, 0);
+        builder.define(DATA_ULTIMATE_KILLS, 0);
     }
 
     // ==================================================
@@ -580,9 +588,118 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
 
         if (this.level() instanceof ServerLevel serverLevel) {
             tickCharge(serverLevel);
+            tickThunderServer(serverLevel);
         } else {
             tickClientCharge();
         }
+    }
+
+    public boolean activateThunder() {
+        if (this.level().isClientSide() || this.isThunderActive()) return false;
+        if (this.getUltimateKillCount() < OWAttacksConstants.Rhinoceros.THUNDER_KILLS_REQUIRED) return false;
+        if (getChargePhase() != CHARGE_NONE) return false;
+        this.setUltimateKillCount(0);
+        this.resetCombo(0);
+        this.actualAttackNumber = 0;
+        Entity rider = this.getFirstPassenger();
+        Vec3 look = rider != null ? rider.getLookAngle() : this.getLookAngle();
+        Vec3 flat = new Vec3(look.x, 0, look.z);
+        thunderDirection = flat.lengthSqr() > 1.0E-4 ? flat.normalize() : Vec3.directionFromRotation(0, this.yBodyRot);
+        thunderHits.clear();
+        this.entityData.set(DATA_THUNDER_TICKS, OWAttacksConstants.Rhinoceros.THUNDER_TICKS);
+        this.getNavigation().stop();
+        riddenSpeed = 0f;
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.NEUTRAL, 2.4f, 0.75f);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HORSE_ANGRY, SoundSource.NEUTRAL, 1.6f, 0.45f);
+        return true;
+    }
+
+    private void tickThunderServer(ServerLevel server) {
+        int ticks = this.entityData.get(DATA_THUNDER_TICKS);
+        if (ticks <= 0) return;
+        this.entityData.set(DATA_THUNDER_TICKS, ticks - 1);
+        int elapsed = OWAttacksConstants.Rhinoceros.THUNDER_TICKS - ticks;
+        if (elapsed < OWAttacksConstants.Rhinoceros.THUNDER_IMPACT_TICK) {
+            Entity rider = this.getFirstPassenger();
+            if (rider != null) {
+                Vec3 look = rider.getLookAngle();
+                Vec3 flat = new Vec3(look.x, 0, look.z);
+                if (flat.lengthSqr() > 1.0E-4) thunderDirection = flat.normalize();
+            }
+            if (elapsed == 8) {
+                server.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_STUNNED, SoundSource.NEUTRAL, 1.4f, 0.6f);
+            }
+            return;
+        }
+        if (elapsed == OWAttacksConstants.Rhinoceros.THUNDER_IMPACT_TICK) {
+            thunderOrigin = this.position();
+            Vec3 feet = thunderOrigin.add(thunderDirection.scale(OWAttacksConstants.Rhinoceros.THUNDER_START - 0.9));
+            BlockPos below = BlockPos.containing(feet.x, this.getY() - 0.2, feet.z);
+            BlockState ground = server.getBlockState(below);
+            if (!ground.isAir()) {
+                server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ground), feet.x, this.getY() + 0.1, feet.z, 90, 1.1, 0.1, 1.1, 0.35);
+                server.playSound(null, feet.x, feet.y, feet.z, ground.getSoundType(server, below, this).getBreakSound(), SoundSource.NEUTRAL, 2.2f, 0.45f);
+            }
+            server.sendParticles(ParticleTypes.EXPLOSION, feet.x, this.getY() + 0.3, feet.z, 3, 0.7, 0.1, 0.7, 0);
+            server.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, feet.x, this.getY() + 0.2, feet.z, 10, 1.0, 0.1, 1.0, 0.02);
+            server.playSound(null, feet.x, feet.y, feet.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 1.8f, 0.6f);
+            server.playSound(null, feet.x, feet.y, feet.z, SoundEvents.ANVIL_LAND, SoundSource.NEUTRAL, 0.8f, 0.4f);
+            server.playSound(null, feet.x, feet.y, feet.z, SoundEvents.RAVAGER_ATTACK, SoundSource.NEUTRAL, 1.6f, 0.6f);
+            PacketDistributor.sendToPlayersTrackingEntityAndSelf(this,
+                    new net.tiew.operationWild.networking.packets.to_client.OrangutanQuakePacket(thunderOrigin.x, this.getY(), thunderOrigin.z,
+                            (float) thunderDirection.x, (float) thunderDirection.z, 1f,
+                            net.tiew.operationWild.networking.packets.to_client.OrangutanQuakePacket.WAVE));
+        }
+        int waveTicks = elapsed - OWAttacksConstants.Rhinoceros.THUNDER_IMPACT_TICK;
+        if (waveTicks % OWAttacksConstants.Rhinoceros.THUNDER_ROW_DELAY != 0) return;
+        int row = waveTicks / OWAttacksConstants.Rhinoceros.THUNDER_ROW_DELAY;
+        if (row >= OWAttacksConstants.Rhinoceros.THUNDER_ROWS) return;
+        this.thunderRowHit(server, row);
+    }
+
+    private void thunderRowHit(ServerLevel server, int row) {
+        double distance = OWAttacksConstants.Rhinoceros.THUNDER_START + row;
+        double halfWidth = thunderHalfWidth(row);
+        Vec3 side = new Vec3(-thunderDirection.z, 0, thunderDirection.x);
+        Vec3 center = thunderOrigin.add(thunderDirection.scale(distance));
+        AABB area = new AABB(center, center).inflate(halfWidth + 1.5, 0, halfWidth + 1.5).expandTowards(0, 2.8, 0).move(0, -0.6, 0);
+        for (LivingEntity living : server.getEntitiesOfClass(LivingEntity.class, area)) {
+            if (thunderHits.contains(living.getId()) || !this.isUltimateFoe(living)) continue;
+            Vec3 offset = living.position().subtract(thunderOrigin);
+            double along = offset.dot(thunderDirection);
+            double across = Math.abs(offset.dot(side));
+            if (Math.abs(along - distance) > 0.9 || across > halfWidth + living.getBbWidth() * 0.5) continue;
+            thunderHits.add(living.getId());
+            living.invulnerableTime = 0;
+            living.hurt(this.damageSources().mobAttack(this), this.getCombatDamage() * OWAttacksConstants.Rhinoceros.THUNDER_DAMAGE);
+            OWUtils.launchResisted(this, living, thunderDirection.x * OWAttacksConstants.Rhinoceros.THUNDER_PUSH,
+                    OWAttacksConstants.Rhinoceros.THUNDER_LIFT, thunderDirection.z * OWAttacksConstants.Rhinoceros.THUNDER_PUSH);
+            living.hasImpulse = true;
+            living.hurtMarked = true;
+            server.playSound(null, living.getX(), living.getY(), living.getZ(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.NEUTRAL, 1.0f, 0.7f);
+        }
+        if (row % 3 == 0) {
+            server.playSound(null, center.x, center.y, center.z, SoundEvents.ROOTED_DIRT_BREAK, SoundSource.NEUTRAL, 1.5f, 0.55f);
+        }
+    }
+
+    public static double thunderHalfWidth(int row) {
+        float t = row / (float) Math.max(1, OWAttacksConstants.Rhinoceros.THUNDER_ROWS - 1);
+        return Mth.lerp(t, OWAttacksConstants.Rhinoceros.THUNDER_HALF_WIDTH_START, OWAttacksConstants.Rhinoceros.THUNDER_HALF_WIDTH_END);
+    }
+
+    public boolean isThunderActive() { return this.entityData.get(DATA_THUNDER_TICKS) > 0; }
+
+    public int getUltimateKillCount() { return this.entityData.get(DATA_ULTIMATE_KILLS); }
+
+    private void setUltimateKillCount(int count) { this.entityData.set(DATA_ULTIMATE_KILLS, Math.max(0, count)); }
+
+    @Override
+    public boolean killedEntity(ServerLevel level, LivingEntity target) {
+        if (this.isTame()) {
+            this.setUltimateKillCount(Math.min(OWAttacksConstants.Rhinoceros.THUNDER_KILLS_REQUIRED, this.getUltimateKillCount() + 1));
+        }
+        return super.killedEntity(level, target);
     }
 
     @Override
@@ -673,18 +790,24 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
     }
 
     @Override
+    public void onStunned() {
+        super.onStunned();
+        stopCharge();
+    }
+
+    @Override
     protected boolean isImmobile() {
-        return super.isImmobile() || isChargeStaggered();
+        return super.isImmobile() || isChargeStaggered() || isThunderActive();
     }
 
     @Override
     public boolean canStartCombo() {
-        return super.canStartCombo() && getChargePhase() == CHARGE_NONE;
+        return super.canStartCombo() && getChargePhase() == CHARGE_NONE && !isThunderActive();
     }
 
     @Override
     public boolean canUseUltimate() {
-        return super.canUseUltimate() && getChargePhase() == CHARGE_NONE;
+        return super.canUseUltimate() && getChargePhase() == CHARGE_NONE && !isThunderActive();
     }
 
     @Override
@@ -1124,6 +1247,12 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
             riderBraking = false;
         }
 
+        if (isThunderActive()) {
+            riddenSpeed = 0f;
+            braking = false;
+            updateGauge(phase);
+            return 0f;
+        }
         float speed = switch (phase) {
             case CHARGE_STUN -> crashRecoil();
             case CHARGE_IMPACT -> {
@@ -1397,6 +1526,13 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
 
         handleIdleGestures();
         setupComboAnimations();
+
+        int thunder = this.entityData.get(DATA_THUNDER_TICKS);
+        if (thunder > 0 && !thunderAnimationState.isStarted()) {
+            thunderAnimationState.start(this.tickCount - (OWAttacksConstants.Rhinoceros.THUNDER_TICKS - thunder));
+        } else if (thunder <= 0 && thunderAnimationState.isStarted()) {
+            thunderAnimationState.stop();
+        }
     }
 
     private void handleIdleGestures() {
@@ -1417,7 +1553,7 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
 
     public boolean canPlayIdleGesture() {
         return this.getTarget() == null && !this.isNapping() && !this.isSleeping() && !this.isSitting() && !this.isMoving()
-                && !this.isInWater() && !this.isCombo() && getChargePhase() == CHARGE_NONE && !isKnockedOut();
+                && !this.isInWater() && !this.isCombo() && getChargePhase() == CHARGE_NONE && !isKnockedOut() && !isThunderActive();
     }
 
     private void setupComboAnimations() {
@@ -1515,6 +1651,7 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
         tag.putInt("Variant", this.getTypeVariant());
         tag.putInt("foodGiven", this.foodGiven);
         tag.putInt("foodWanted", this.foodWanted);
+        tag.putInt("ultimateKillCount", this.getUltimateKillCount());
     }
 
     @Override
@@ -1524,6 +1661,7 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
         this.entityData.set(VARIANT, tag.getInt("Variant"));
         this.foodGiven = tag.getInt("foodGiven");
         this.foodWanted = tag.getInt("foodWanted");
+        this.setUltimateKillCount(tag.getInt("ultimateKillCount"));
         if (this.getSkinIndex() != 0) { this.nbtRestoring = true; this.changeSkin(this.getSkinIndex(), false); this.nbtRestoring = false; }
     }
 

@@ -55,6 +55,13 @@ public record OWPisteAdvancePacket(int nodeId, int choice) implements CustomPack
 
             // Déjà débloqué : simple repositionnement du pion le long d'un couloir déjà ouvert (gratuit).
             if (entity.isPisteNodeUnlocked(targetId)) {
+                if (target.isAttackChoice() && entity.getPisteChoice(targetId) < 0 && packet.choice() >= 0
+                        && packet.choice() < target.getAttackIds().size()
+                        && net.tiew.operationWild.entity.piste.OWPisteAttacks.isSelectable(target.getAttackIds().get(packet.choice()))) {
+                    entity.setPisteChoice(targetId, packet.choice());
+                    entity.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
+                    return;
+                }
                 if (adjacentToUnlocked(graph, entity, targetId)) {
                     entity.setPisteCurrentNode(targetId);
                 }

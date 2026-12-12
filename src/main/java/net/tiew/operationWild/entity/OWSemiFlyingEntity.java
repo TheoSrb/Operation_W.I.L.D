@@ -318,7 +318,7 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
     public boolean canFlyNow() {
         return this.isAlive() && !this.isKnockedOut() && !this.isSleeping() && !this.isNapping() && !this.isBaby()
                 && !this.isLeashed() && !this.isInResurrection() && !this.isSedationWaking() && !this.isPassenger()
-                && !this.isImmobile();
+                && !this.isImmobile() && !net.tiew.operationWild.effect.OWStun.isStunned(this);
     }
 
     /** Whether there is enough free space above the mount to take off. */
@@ -361,6 +361,11 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
     @Override
     public boolean isRunning() {
         return super.isRunning() && getFlightState() != FLIGHT_GLIDE;
+    }
+
+    /** A velocity that replaces the pilot's flight for this tick, or null to let the controller fly normally. */
+    public @Nullable Vec3 pilotMotionOverride(Player pilot) {
+        return null;
     }
 
     /** Whether this player is the one flying the mount. Remote pilots are not passengers, so they override this. */

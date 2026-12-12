@@ -646,6 +646,12 @@ public class PeacockEntity extends OWEntity implements IOWEntity, IOWTamable, IO
     }
 
     @Override
+    public void onStunned() {
+        super.onStunned();
+        cancelFeatherCharge();
+    }
+
+    @Override
     protected boolean isImmobile() {
         return super.isImmobile() || isSweeping() || isFanLocked();
     }

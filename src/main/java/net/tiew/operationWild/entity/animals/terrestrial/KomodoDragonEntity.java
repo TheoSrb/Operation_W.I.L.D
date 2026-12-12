@@ -44,6 +44,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -117,6 +118,9 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
     private static final EntityDataAccessor<Integer> DATA_INITIAL_VARIANT = SynchedEntityData.defineId(KomodoDragonEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ACID_STOCK = SynchedEntityData.defineId(KomodoDragonEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ACID_SHOT = SynchedEntityData.defineId(KomodoDragonEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> GAZE_TARGET = SynchedEntityData.defineId(KomodoDragonEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> ERUPTION_TICKS = SynchedEntityData.defineId(KomodoDragonEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> ULTIMATE_KILLS = SynchedEntityData.defineId(KomodoDragonEntity.class, EntityDataSerializers.INT);
 
     // ==================================================
     //             COMPTEURS ET ANIMATIONS
@@ -126,6 +130,7 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
     public final AnimationState idleGestureAnimationState = new AnimationState();
     public final AnimationState napInState = new AnimationState();
     public final AnimationState napOutState = new AnimationState();
+    public final AnimationState eruptionAnimationState = new AnimationState();
 
     private int acidSpitAnimationTicks = 0;
     private int idleGestureCooldown = IDLE_GESTURE_MIN_DELAY;
@@ -144,6 +149,8 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
     private int clientLastStock = -1;
     private int clientSeenShot = 0;
     public long biteAnimMs = -1L;
+    private int eruptionRainSpawned = 0;
+    private float gazeYaw, gazeYawO, gazePitch, gazePitchO, gazeWeight, gazeWeightO;
 
     // ==================================================
     //            INTELLIGENCE ARTIFICIELLE
@@ -181,6 +188,9 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
         builder.define(DATA_INITIAL_VARIANT, -1);
         builder.define(ACID_STOCK, OWAttacksConstants.KomodoDragon.ACID_MAX_STOCK);
         builder.define(ACID_SHOT, 0);
+        builder.define(GAZE_TARGET, -1);
+        builder.define(ERUPTION_TICKS, 0);
+        builder.define(ULTIMATE_KILLS, 0);
     }
 
     // ==================================================
@@ -245,7 +255,7 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
 
     @Override
     public OWEntityConfig.Archetypes getArchetype() {
-        return OWEntityConfig.Archetypes.MARAUDER;
+        return OWEntityConfig.Archetypes.ASSASSIN;
     }
 
     @Override
@@ -472,9 +482,252 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
 
         if (this.level() instanceof ServerLevel serverLevel) {
             tickAcid(serverLevel);
+            tickGaze();
+            tickEruption(serverLevel);
         } else {
             tickClientAcid();
+            tickClientGaze();
         }
+    }
+
+    public @Nullable LivingEntity getGazeTarget() {
+        int id = this.entityData.get(GAZE_TARGET);
+        if (id < 0) return null;
+        return this.level().getEntity(id) instanceof LivingEntity living && living.isAlive() ? living : null;
+    }
+
+    @Override
+    public net.minecraft.world.phys.Vec2 getRiddenRotation(LivingEntity rider) {
+        net.minecraft.world.phys.Vec2 base = super.getRiddenRotation(rider);
+        LivingEntity target = getGazeTarget();
+        if (target == null || isEruptionLocked()) return base;
+        Vec3 to = target.position().subtract(this.position());
+        if (to.horizontalDistanceSqr() < 0.25) return base;
+        return new net.minecraft.world.phys.Vec2(base.x, (float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90f);
+    }
+
+    @Override
+    protected boolean forceRiderLookBodyRotation() {
+        return hasGazeLock() || super.forceRiderLookBodyRotation();
+    }
+
+    public boolean hasGazeLock() {
+        return this.entityData.get(GAZE_TARGET) >= 0;
+    }
+
+    public boolean isGazeCandidate(@Nullable Entity entity) {
+        if (!(entity instanceof LivingEntity living) || !living.isAlive() || living.isSpectator()) return false;
+        if (living instanceof Player player && player.isCreative()) return false;
+        return !isAcidAlly(living) && living.distanceToSqr(this) <= OWAttacksConstants.KomodoDragon.GAZE_RANGE * OWAttacksConstants.KomodoDragon.GAZE_RANGE;
+    }
+
+    public void toggleGaze(int targetId) {
+        if (!(this.getControllingPassenger() instanceof Player)) return;
+        Entity picked = targetId >= 0 ? this.level().getEntity(targetId) : null;
+        int current = this.entityData.get(GAZE_TARGET);
+        if (picked != null && isGazeCandidate(picked) && picked.getId() != current) {
+            this.entityData.set(GAZE_TARGET, picked.getId());
+            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HOGLIN_ANGRY, SoundSource.NEUTRAL, 0.6f, 1.6f);
+            if (this.level() instanceof ServerLevel level) {
+                level.sendParticles(ACID_DUST, picked.getX(), picked.getY() + picked.getBbHeight() + 0.3, picked.getZ(), 8, 0.2, 0.1, 0.2, 0.01);
+            }
+            return;
+        }
+        if (current >= 0) {
+            this.entityData.set(GAZE_TARGET, -1);
+            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HOGLIN_STEP, SoundSource.NEUTRAL, 0.6f, 1.3f);
+        }
+    }
+
+    private void tickGaze() {
+        int id = this.entityData.get(GAZE_TARGET);
+        if (id < 0) return;
+        Entity target = this.level().getEntity(id);
+        double limit = OWAttacksConstants.KomodoDragon.GAZE_BREAK_RANGE;
+        if (!(this.getControllingPassenger() instanceof Player) || !(target instanceof LivingEntity living) || !living.isAlive()
+                || living.isRemoved() || living.distanceToSqr(this) > limit * limit || isKnockedOut()) {
+            this.entityData.set(GAZE_TARGET, -1);
+        }
+    }
+
+    private void tickClientGaze() {
+        gazeYawO = gazeYaw;
+        gazePitchO = gazePitch;
+        gazeWeightO = gazeWeight;
+        LivingEntity target = getGazeTarget();
+        float wanted = target != null ? 1f : 0f;
+        gazeWeight += (wanted - gazeWeight) * 0.35f;
+        if (target == null) return;
+        Vec3 eye = mouthPosition();
+        Vec3 to = target.position().add(0, target.getBbHeight() * 0.6, 0).subtract(eye);
+        float yaw = (float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90f;
+        float pitch = (float) (Mth.atan2(to.y, to.horizontalDistance()) * Mth.RAD_TO_DEG);
+        gazeYaw = Mth.wrapDegrees(yaw - this.yBodyRot);
+        gazePitch = pitch;
+    }
+
+    public float gazeWeight(float partialTick) { return Mth.lerp(partialTick, gazeWeightO, gazeWeight); }
+
+    public float gazeYaw(float partialTick) { return Mth.rotLerp(partialTick, gazeYawO, gazeYaw); }
+
+    public float gazePitch(float partialTick) { return Mth.lerp(partialTick, gazePitchO, gazePitch); }
+
+    public int getUltimateKillCount() { return this.entityData.get(ULTIMATE_KILLS); }
+
+    private void setUltimateKillCount(int count) {
+        this.entityData.set(ULTIMATE_KILLS, Mth.clamp(count, 0, OWAttacksConstants.KomodoDragon.ERUPTION_KILLS_REQUIRED));
+    }
+
+    @Override
+    public boolean killedEntity(ServerLevel level, LivingEntity target) {
+        if (this.isTame()) setUltimateKillCount(getUltimateKillCount() + 1);
+        return super.killedEntity(level, target);
+    }
+
+    public int getEruptionTicks() { return this.entityData.get(ERUPTION_TICKS); }
+
+    public boolean isErupting() { return getEruptionTicks() > 0; }
+
+    public boolean isEruptionLocked() {
+        int ticks = getEruptionTicks();
+        return ticks > 0 && OWAttacksConstants.KomodoDragon.ERUPTION_TICKS - ticks < OWAttacksConstants.KomodoDragon.ERUPTION_LOCK_TICKS;
+    }
+
+    public boolean canStartEruption() {
+        return !isErupting() && !this.isUnderWater() && !this.isInWater() && !isKnockedOut() && !isSitting() && !isSleeping();
+    }
+
+    public boolean activateEruption() {
+        if (this.level().isClientSide() || !canStartEruption()) return false;
+        if (getUltimateKillCount() < OWAttacksConstants.KomodoDragon.ERUPTION_KILLS_REQUIRED) return false;
+        setUltimateKillCount(0);
+        this.resetCombo(0);
+        this.actualAttackNumber = 0;
+        this.acidReleaseTimer = 0;
+        this.eruptionRainSpawned = 0;
+        this.getNavigation().stop();
+        this.entityData.set(ERUPTION_TICKS, OWAttacksConstants.KomodoDragon.ERUPTION_TICKS);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HOGLIN_ANGRY, SoundSource.NEUTRAL, 1.6f, 0.5f);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_STUNNED, SoundSource.NEUTRAL, 1.0f, 0.7f);
+        return true;
+    }
+
+    private void tickEruption(ServerLevel level) {
+        int ticks = getEruptionTicks();
+        if (ticks <= 0) return;
+        if (isKnockedOut() || !this.isAlive()) {
+            this.entityData.set(ERUPTION_TICKS, 0);
+            return;
+        }
+        this.entityData.set(ERUPTION_TICKS, ticks - 1);
+        int elapsed = OWAttacksConstants.KomodoDragon.ERUPTION_TICKS - ticks;
+        Vec3 mouth = eruptionMouth();
+
+        if (elapsed >= 8 && elapsed < OWAttacksConstants.KomodoDragon.ERUPTION_IMPACT_TICK && elapsed % 2 == 0) {
+            level.sendParticles(ACID_DUST, mouth.x, mouth.y, mouth.z, 3, 0.15, 0.1, 0.15, 0.02);
+        }
+        for (int heave : OWAttacksConstants.KomodoDragon.ERUPTION_HEAVE_TICKS) {
+            if (heave != elapsed) continue;
+            for (int i = 0; i < OWAttacksConstants.KomodoDragon.ERUPTION_BALLS_PER_HEAVE; i++) {
+                Vec3 up = new Vec3((this.random.nextDouble() - 0.5) * 0.35, 1.0, (this.random.nextDouble() - 0.5) * 0.35).normalize();
+                KomodoAcidBallEntity.launchSkyward(level, this, mouth, up.scale(OWAttacksConstants.KomodoDragon.ERUPTION_SKY_SPEED),
+                        OWAttacksConstants.KomodoDragon.ERUPTION_SKY_TICKS);
+            }
+            level.sendParticles(ACID_DUST, mouth.x, mouth.y, mouth.z, 14, 0.2, 0.3, 0.2, 0.08);
+            level.sendParticles(ParticleTypes.ITEM_SLIME, mouth.x, mouth.y, mouth.z, 8, 0.15, 0.2, 0.15, 0.15);
+            level.playSound(null, mouth.x, mouth.y, mouth.z, SoundEvents.LLAMA_SPIT, SoundSource.NEUTRAL, 1.3f, 0.55f + this.random.nextFloat() * 0.1f);
+            level.playSound(null, mouth.x, mouth.y, mouth.z, SoundEvents.PLAYER_BURP, SoundSource.NEUTRAL, 0.9f, 0.5f);
+        }
+
+        if (elapsed == OWAttacksConstants.KomodoDragon.ERUPTION_IMPACT_TICK) eruptionImpact(level);
+
+        int rainTicks = elapsed - OWAttacksConstants.KomodoDragon.ERUPTION_RAIN_START;
+        if (rainTicks >= 0 && rainTicks % OWAttacksConstants.KomodoDragon.ERUPTION_RAIN_INTERVAL == 0
+                && eruptionRainSpawned < OWAttacksConstants.KomodoDragon.ERUPTION_RAIN_BALLS) {
+            spawnAcidRain(level);
+            if (eruptionRainSpawned < OWAttacksConstants.KomodoDragon.ERUPTION_RAIN_BALLS && this.random.nextInt(3) == 0) spawnAcidRain(level);
+        }
+    }
+
+    private Vec3 eruptionMouth() {
+        return this.position().add(0, (ACID_MOUTH_UP + 0.9) * this.getScale(), 0)
+                .add(Vec3.directionFromRotation(0f, this.yBodyRot).scale(ACID_MOUTH_FORWARD * 0.75 * this.getScale()));
+    }
+
+    private void eruptionImpact(ServerLevel level) {
+        double radius = OWAttacksConstants.KomodoDragon.ERUPTION_IMPACT_RADIUS;
+        Vec3 center = this.position();
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntityAndSelf(this,
+                new net.tiew.operationWild.networking.packets.to_client.OrangutanQuakePacket(center.x, center.y, center.z,
+                        0f, 0f, (float) radius, net.tiew.operationWild.networking.packets.to_client.OrangutanQuakePacket.RING));
+        for (int i = 0; i < 24; i++) {
+            double angle = Math.PI * 2.0 * i / 24;
+            double cos = Math.cos(angle);
+            double sin = Math.sin(angle);
+            level.sendParticles(ACID_DUST, center.x + cos * 1.2, center.y + 0.2, center.z + sin * 1.2, 0, cos, 0.45, sin, 0.55);
+            level.sendParticles(ParticleTypes.ITEM_SLIME, center.x + cos * radius * 0.6, center.y + 0.3, center.z + sin * radius * 0.6, 2, 0.2, 0.2, 0.2, 0.15);
+        }
+        level.sendParticles(ParticleTypes.EXPLOSION, center.x, center.y + 0.5, center.z, 2, 0.6, 0.2, 0.6, 0.0);
+        level.sendParticles(ACID_DUST, center.x, center.y + 1.0, center.z, 60, 0.6, 1.6, 0.6, 0.12);
+        net.tiew.operationWild.particle.EmpressFx.wave(level, new Vec3(center.x, center.y + 0.05, center.z),
+                radius, net.tiew.operationWild.particle.EmpressFx.TOXIC, 24);
+        level.playSound(null, center.x, center.y, center.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 1.0f, 0.6f);
+        level.playSound(null, center.x, center.y, center.z, SoundEvents.SLIME_SQUISH, SoundSource.NEUTRAL, 2.0f, 0.4f);
+        level.playSound(null, center.x, center.y, center.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 1.2f, 0.6f);
+
+        AABB area = this.getBoundingBox().inflate(radius, 2.0, radius);
+        for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, area, this::isUltimateFoe)) {
+            double distance = living.position().distanceTo(center);
+            if (distance > radius) continue;
+            float falloff = (float) Mth.clamp(1.0 - distance / (radius * 1.4), 0.35, 1.0);
+            living.hurt(this.damageSources().mobAttack(this), this.getCombatDamage() * OWAttacksConstants.KomodoDragon.ERUPTION_IMPACT_DAMAGE * falloff);
+            Vec3 away = living.position().subtract(center).multiply(1, 0, 1);
+            away = away.lengthSqr() > 1.0E-4 ? away.normalize() : Vec3.directionFromRotation(0, this.yBodyRot);
+            net.tiew.operationWild.core.OWUtils.launchResisted(this, living, away.x * OWAttacksConstants.KomodoDragon.ERUPTION_IMPACT_PUSH * falloff,
+                    OWAttacksConstants.KomodoDragon.ERUPTION_IMPACT_LIFT * falloff, away.z * OWAttacksConstants.KomodoDragon.ERUPTION_IMPACT_PUSH * falloff);
+            living.addEffect(new MobEffectInstance(MobEffects.POISON, OWAttacksConstants.KomodoDragon.POOL_POISON_TICKS,
+                    OWAttacksConstants.KomodoDragon.ACID_HIT_POISON_AMPLIFIER), this);
+        }
+    }
+
+    private void spawnAcidRain(ServerLevel level) {
+        eruptionRainSpawned++;
+        double angle = this.random.nextDouble() * Math.PI * 2.0;
+        double min = OWAttacksConstants.KomodoDragon.ERUPTION_RAIN_MIN_RADIUS;
+        double max = OWAttacksConstants.KomodoDragon.ERUPTION_RAIN_MAX_RADIUS;
+        double radius = Math.sqrt(min * min + this.random.nextDouble() * (max * max - min * min));
+        double x = this.getX() + Math.cos(angle) * radius;
+        double z = this.getZ() + Math.sin(angle) * radius;
+        double top = this.getY() + OWAttacksConstants.KomodoDragon.ERUPTION_RAIN_HEIGHT;
+        BlockHitResult ground = level.clip(new ClipContext(new Vec3(x, top, z), new Vec3(x, this.getY() - 8, z),
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, this));
+        Vec3 landing = ground.getType() == HitResult.Type.MISS ? new Vec3(x, this.getY(), z) : ground.getLocation();
+        Vec3 start = new Vec3(x + (this.random.nextDouble() - 0.5) * 2.0, Math.min(top, landing.y + OWAttacksConstants.KomodoDragon.ERUPTION_RAIN_HEIGHT), z + (this.random.nextDouble() - 0.5) * 2.0);
+        Vec3 velocity = landing.subtract(start).normalize().scale(OWAttacksConstants.KomodoDragon.ERUPTION_RAIN_SPEED);
+        boolean pool = this.random.nextInt(OWAttacksConstants.KomodoDragon.ERUPTION_RAIN_POOL_ONE_IN) == 0;
+        KomodoAcidBallEntity.launchRain(level, this, start, velocity, pool);
+        level.sendParticles(ACID_DUST, landing.x, landing.y + 0.05, landing.z, 6, 0.35, 0.0, 0.35, 0.0);
+    }
+
+    @Override
+    protected boolean isImmobile() {
+        return super.isImmobile() || isEruptionLocked();
+    }
+
+    @Override
+    public boolean canStartCombo() {
+        return super.canStartCombo() && !isEruptionLocked();
+    }
+
+    @Override
+    public boolean canUseUltimate() {
+        return super.canUseUltimate() && !isErupting();
+    }
+
+    @Override
+    public float getRiddenSpeedVehicle(Player player) {
+        if (isEruptionLocked()) return 0f;
+        return super.getRiddenSpeedVehicle(player);
     }
 
     @Override
@@ -599,6 +852,7 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
 
     public boolean isAcidAlly(@Nullable Entity target) {
         if (target == null || target == this) return true;
+        if (this.isTame() && target instanceof LivingEntity living && this.isUltimateAlly(living)) return true;
         if (this.hasPassenger(target) || target.getRootVehicle() == this) return true;
         if (this.isAlliedTo(target)) return true;
         if (target instanceof OWEntity other && this.getOwnerUUID() != null && this.getOwnerUUID().equals(other.getOwnerUUID())) return true;
@@ -606,7 +860,7 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
     }
 
     public boolean canSpitAcid() {
-        return getAcidStock() > 0 && !isAttackLocked() && !isKnockedOut() && !isSitting() && !isSleeping()
+        return getAcidStock() > 0 && !isAttackLocked() && !isEruptionLocked() && !isKnockedOut() && !isSitting() && !isSleeping()
                 && !this.isUnderWater();
     }
 
@@ -678,6 +932,16 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
     }
 
     private Vec3 acidAimDirection(Vec3 origin, Vec3 fallback) {
+        LivingEntity locked = getGazeTarget();
+        if (locked != null) {
+            Vec3 aim = locked.position().add(0, locked.getBbHeight() * 0.5, 0)
+                    .add(locked.getDeltaMovement().multiply(1, 0, 1).scale(origin.distanceTo(locked.position()) / OWAttacksConstants.KomodoDragon.ACID_SPEED * OWAttacksConstants.KomodoDragon.GAZE_AIM_LEAD));
+            Vec3 toTarget = aim.subtract(origin);
+            if (toTarget.lengthSqr() > 1.0) {
+                double drop = toTarget.horizontalDistance() / OWAttacksConstants.KomodoDragon.ACID_SPEED;
+                return toTarget.add(0, 0.5 * OWAttacksConstants.KomodoDragon.ACID_GRAVITY * drop * drop - OWAttacksConstants.KomodoDragon.ACID_UPWARD_BOOST * drop, 0).normalize();
+            }
+        }
         if (!(this.getControllingPassenger() instanceof Player rider)) return fallback;
 
         Vec3 eye = rider.getEyePosition();
@@ -805,6 +1069,13 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
         createTransitionAnimation("komodoNapIn", napInState, napPose, NAP_TRANSITION_TICKS);
         createTransitionAnimation("komodoNapOut", napOutState, !napPose, NAP_TRANSITION_TICKS);
 
+        int eruption = getEruptionTicks();
+        if (eruption > 0 && !eruptionAnimationState.isStarted()) {
+            eruptionAnimationState.start(this.tickCount - (OWAttacksConstants.KomodoDragon.ERUPTION_TICKS - eruption));
+        } else if (eruption <= 0 && eruptionAnimationState.isStarted()) {
+            eruptionAnimationState.stop();
+        }
+
         if (acidSpitAnimationTicks > 0 && --acidSpitAnimationTicks <= 0) this.acidSpitAnimationState.stop();
         if (isKnockedOut() && this.acidSpitAnimationState.isStarted()) {
             acidSpitAnimationTicks = 0;
@@ -833,7 +1104,7 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
 
     public boolean canPlayIdleGesture() {
         return this.getTarget() == null && !this.isNapping() && !this.isSleeping() && !this.isSitting() && !this.isMoving()
-                && !this.isInWater() && !this.isCombo() && !isAcidSpitting() && !isKnockedOut();
+                && !this.isInWater() && !this.isCombo() && !isAcidSpitting() && !isKnockedOut() && !isErupting();
     }
 
     private void setupComboAnimations() {
@@ -914,6 +1185,7 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
         tag.putInt("foodGiven", this.foodGiven);
         tag.putInt("foodWanted", this.foodWanted);
         tag.putInt("acidStock", this.getAcidStock());
+        tag.putInt("ultimateKillCount", this.getUltimateKillCount());
     }
 
     @Override
@@ -926,6 +1198,7 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
         if (tag.contains("acidStock")) {
             this.entityData.set(ACID_STOCK, Mth.clamp(tag.getInt("acidStock"), 0, OWAttacksConstants.KomodoDragon.ACID_MAX_STOCK));
         }
+        setUltimateKillCount(tag.getInt("ultimateKillCount"));
         if (this.getSkinIndex() != 0) { this.nbtRestoring = true; this.changeSkin(this.getSkinIndex(), false); this.nbtRestoring = false; }
     }
 

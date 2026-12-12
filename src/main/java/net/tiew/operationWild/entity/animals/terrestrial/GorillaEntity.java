@@ -1343,6 +1343,13 @@ public class GorillaEntity extends OWEntity implements IOWEntity, IOWTamable, IO
     }
 
     @Override
+    public void onStunned() {
+        super.onStunned();
+        cancelRockCharge();
+        cancelRiderLaunchCharge();
+    }
+
+    @Override
     protected boolean isImmobile() {
         return isRockCharging() || isLaunchCharging() || isChestBeating() || isClimbing();
     }

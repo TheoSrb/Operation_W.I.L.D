@@ -35,6 +35,19 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.tiew.operationWild.entity.attacks.OWAttackIds;
+import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
+import net.tiew.operationWild.networking.packets.to_client.OWAttackRejectedPacket;
 import net.neoforged.neoforge.entity.PartEntity;
 import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.core.OWTags;
@@ -55,6 +68,8 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -138,6 +153,22 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
 
     private static final EntityDataAccessor<Integer> DATA_INITIAL_VARIANT = SynchedEntityData.defineId(OarfishEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ULTIMATE_KILL_COUNT = SynchedEntityData.defineId(OarfishEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> COIL_TARGET = SynchedEntityData.defineId(OarfishEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> COIL_PHASE = SynchedEntityData.defineId(OarfishEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> COIL_COOLDOWN = SynchedEntityData.defineId(OarfishEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> COIL_YAW = SynchedEntityData.defineId(OarfishEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> TSUNAMI_TICKS = SynchedEntityData.defineId(OarfishEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> TSUNAMI_COOLDOWN = SynchedEntityData.defineId(OarfishEntity.class, EntityDataSerializers.INT);
+
+    public static final int COIL_NONE = 0;
+    public static final int COIL_APPROACH = 1;
+    public static final int COIL_WRAPPED = 2;
+    public static final int COIL_RELEASE = 3;
+    private static final double COIL_MAX_WIDTH = 1.6;
+    private static final int COIL_DRY_GRACE_TICKS = 40;
+    private int coilDryTicks;
+    private static final double COIL_MAX_HEIGHT = 2.6;
+    private static final Map<LivingEntity, OarfishEntity> GUARDIANS = new WeakHashMap<>();
 
     // ==================================================
     //                VARIABLES PROPRES
@@ -156,6 +187,14 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
     private float tailDriftPitchO = 0f;
     private boolean sedatedOnLand = false;
     private int dryOutTicks = 0;
+
+    public final AnimationState coilAnimationState = new AnimationState();
+    public final AnimationState coilSqueezeAnimationState = new AnimationState();
+    public final AnimationState tsunamiAnimationState = new AnimationState();
+    private int coilPhaseSeen = COIL_NONE;
+    private int coilPhaseTicks = 0;
+    private float coilBlend, coilBlendO;
+    private boolean tsunamiWasActive = false;
 
     // ==================================================
     //            INTELLIGENCE ARTIFICIELLE
@@ -193,6 +232,12 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
         super.defineSynchedData(builder);
         builder.define(DATA_INITIAL_VARIANT, -1);
         builder.define(ULTIMATE_KILL_COUNT, 0);
+        builder.define(COIL_TARGET, -1);
+        builder.define(COIL_PHASE, COIL_NONE);
+        builder.define(COIL_COOLDOWN, 0);
+        builder.define(COIL_YAW, 0f);
+        builder.define(TSUNAMI_TICKS, 0);
+        builder.define(TSUNAMI_COOLDOWN, 0);
     }
 
     @Override
@@ -484,10 +529,31 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
 
         // ------------ FONCTIONNEMENT GLOBAL ------------
 
+        boolean finisher = this.getComboAttack() == 3;
+        createCombo(OWAttacksConstants.Oarfish.COMBO_TIME_MAX, OWAttacksConstants.Oarfish.COMBO_TIME_TO_HIT, SoundEvents.TRIDENT_HIT,
+                OWAttacksConstants.Oarfish.COMBO_WIDTH, OWAttacksConstants.Oarfish.COMBO_HEIGHT, OWAttacksConstants.Oarfish.COMBO_REACH, false,
+                finisher ? OWAttacksConstants.Oarfish.COMBO_FINISHER_KNOCKBACK : OWAttacksConstants.Oarfish.COMBO_KNOCKBACK);
         setTamingPercentage(this.foodGiven, this.foodWanted);
         if (this.isInResurrection()) this.setSleeping(true);
 
         // ------------ FONCTIONNEMENT PROPRE ------------
+
+        int coilPhase = getCoilPhase();
+        if (coilPhase != this.coilPhaseSeen) {
+            this.coilPhaseSeen = coilPhase;
+            this.coilPhaseTicks = 0;
+        } else {
+            this.coilPhaseTicks++;
+        }
+
+        if (this.level() instanceof ServerLevel serverLevel) {
+            tickCoil(serverLevel);
+            tickTsunami(serverLevel);
+        } else {
+            coilBlendO = coilBlend;
+            if (coilPhase == COIL_WRAPPED) coilBlend = 1f;
+            else coilBlend = Math.max(0f, coilBlend - 1f / OWAttacksConstants.Oarfish.COIL_RELEASE_TICKS);
+        }
 
         if (this.level().isClientSide()) {
             runBlendO = runBlend;
@@ -544,7 +610,54 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
 
     @Override
     public boolean canStartCombo() {
-        return false;
+        return !isStranded() && !isCoiling() && !isTsunamiActive() && !isKnockedOut();
+    }
+
+    @Override
+    protected boolean ownsRiddenMotion() {
+        int phase = getCoilPhase();
+        return phase == COIL_APPROACH || phase == COIL_WRAPPED || isTsunamiActive();
+    }
+
+    @Override
+    protected void afterRiddenTick(Player player, float yawOBefore, float yawBefore, float bodyBefore) {
+        super.afterRiddenTick(player, yawOBefore, yawBefore, bodyBefore);
+        if (!this.isControlledByLocalInstance()) return;
+        if (isTsunamiActive()) {
+            holdTsunamiCast(player);
+            return;
+        }
+        int phase = getCoilPhase();
+        LivingEntity target = getCoilTarget();
+        if (target == null || (phase != COIL_APPROACH && phase != COIL_WRAPPED)) return;
+
+        float yaw;
+        if (phase == COIL_APPROACH) {
+            Vec3 to = target.position().subtract(this.position());
+            float wanted = (float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90f;
+            yaw = Mth.approachDegrees(this.getYRot(), wanted, 14f);
+            Vec3 delta = coilAnchor(target, yaw).subtract(this.position());
+            double distance = delta.length();
+            double speed = Math.min(distance, OWAttacksConstants.Oarfish.COIL_APPROACH_SPEED);
+            this.setDeltaMovement(distance < 1.0E-4 ? Vec3.ZERO : delta.scale(speed / distance));
+        } else {
+            yaw = coilYawAt(this.coilPhaseTicks);
+            this.setDeltaMovement(coilAnchor(target, yaw).subtract(this.position()).scale(OWAttacksConstants.Oarfish.COIL_FOLLOW_RESPONSE));
+        }
+        this.setYRot(yaw);
+        this.yBodyRot = yaw;
+        this.yHeadRot = yaw;
+    }
+
+    @Override
+    public boolean isPushable() {
+        return !isCoiling() && super.isPushable();
+    }
+
+    @Override
+    protected void doPush(Entity entity) {
+        if (isCoiling() && entity == getCoilTarget()) return;
+        super.doPush(entity);
     }
 
     @Override
@@ -593,6 +706,7 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
     public boolean hurtPart(OarfishPart part, DamageSource source, float amount) {
         Entity attacker = source.getEntity();
         if (attacker == this || (attacker != null && this.hasPassenger(attacker))) return false;
+        if (attacker != null && isCoiling() && attacker == getCoilTarget()) return false;
         return this.hurt(source, amount);
     }
 
@@ -730,7 +844,329 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
     private void setupAnimationState() {
         createIdleAnimation(true);
         createSitAnimation(true);
+        setupComboAnimations();
+
+        int phase = getCoilPhase();
+        if (phase == COIL_WRAPPED) {
+            this.coilAnimationState.startIfStopped(this.tickCount);
+            this.coilSqueezeAnimationState.startIfStopped(this.tickCount);
+        } else if (coilBlend <= 0f) {
+            this.coilAnimationState.stop();
+            this.coilSqueezeAnimationState.stop();
+        }
+
+        boolean tsunami = isTsunamiActive();
+        if (tsunami && !this.tsunamiWasActive) this.tsunamiAnimationState.start(this.tickCount);
+        else if (!tsunami) this.tsunamiAnimationState.stop();
+        this.tsunamiWasActive = tsunami;
     }
+
+    private void setupComboAnimations() {
+        setupComboAnimation(1, attack1Combo, attack1ComboTimer, OWAttacksConstants.Oarfish.COMBO_STRIKE_TICKS);
+        setupComboAnimation(2, attack2Combo, attack2ComboTimer, OWAttacksConstants.Oarfish.COMBO_STRIKE_TICKS);
+        setupComboAnimation(3, attack3Combo, attack3ComboTimer, OWAttacksConstants.Oarfish.COMBO_FINISHER_TICKS);
+    }
+
+    private void setupComboAnimation(int comboNumber, AnimationState animationState, int timer, int maxTimer) {
+        timer = tickComboAnimation(comboNumber, animationState, timer, maxTimer, this.isCombo(comboNumber));
+        switch (comboNumber) {
+            case 1: attack1ComboTimer = timer; break;
+            case 2: attack2ComboTimer = timer; break;
+            case 3: attack3ComboTimer = timer; break;
+        }
+    }
+
+    public float coilBlend(float partialTick) { return Mth.lerp(partialTick, coilBlendO, coilBlend); }
+
+    public int getCoilPhase() { return this.entityData.get(COIL_PHASE); }
+
+    public boolean isCoiling() { return getCoilPhase() != COIL_NONE; }
+
+    public int getCoilCooldown() { return this.entityData.get(COIL_COOLDOWN); }
+
+    public int getCoilPhaseTicks() { return this.coilPhaseTicks; }
+
+    public int getCoilTargetId() { return this.entityData.get(COIL_TARGET); }
+
+    public @Nullable LivingEntity getCoilTarget() {
+        int id = getCoilTargetId();
+        if (id < 0) return null;
+        return this.level().getEntity(id) instanceof LivingEntity living && living.isAlive() ? living : null;
+    }
+
+    public boolean isCoilGuarding(LivingEntity living) {
+        return getCoilPhase() == COIL_WRAPPED && living != null && living.getId() == getCoilTargetId();
+    }
+
+    public float coilHoldProgress() {
+        int phase = getCoilPhase();
+        if (phase == COIL_APPROACH) return 1f;
+        if (phase != COIL_WRAPPED) return 0f;
+        return 1f - Mth.clamp((float) this.coilPhaseTicks / (OWAttacksConstants.Oarfish.COIL_WRAP_TICKS + OWAttacksConstants.Oarfish.COIL_HOLD_TICKS), 0f, 1f);
+    }
+
+    public boolean canCoil() {
+        return !isCoiling() && !isTsunamiActive() && getCoilCooldown() <= 0 && !isKnockedOut() && !this.isSitting()
+                && this.isInWater() && !isStranded();
+    }
+
+    public boolean isCoilCandidate(@Nullable Entity entity) {
+        if (!(entity instanceof LivingEntity living) || living == this || !living.isAlive()) return false;
+        if (living instanceof Player player && player.isSpectator()) return false;
+        if (this.isAlliedTo(living)) return true;
+        java.util.UUID owner = this.getOwnerUUID();
+        if (owner == null) return false;
+        if (living instanceof Player player && owner.equals(player.getUUID())) return true;
+        if (living instanceof OWEntity other && owner.equals(other.getOwnerUUID())) return true;
+        if (!this.level().isClientSide()) return shareTribe(this, living);
+        net.tiew.operationWild.team.OWTeam tribe = net.tiew.operationWild.client.OWClientTribeData.get();
+        if (tribe == null || !tribe.isMember(owner)) return false;
+        if (living instanceof Player player) return tribe.isMember(player.getUUID());
+        return living instanceof OWEntity other && other.getOwnerUUID() != null && tribe.isMember(other.getOwnerUUID());
+    }
+
+    private boolean isCoilWet(LivingEntity target) {
+        if (target.isInWaterOrBubble()) return true;
+        BlockPos below = BlockPos.containing(target.getX(), target.getY() - 0.4, target.getZ());
+        return target.level().getFluidState(below).is(FluidTags.WATER);
+    }
+
+    public @Nullable String coilBlockReason(LivingEntity target) {
+        if (target.getBbWidth() > COIL_MAX_WIDTH || target.getBbHeight() > COIL_MAX_HEIGHT) return "ow.attacks.oarfish.coil.too_big";
+        if (!isCoilWet(target)) return "ow.attacks.oarfish.coil.dry";
+        return null;
+    }
+
+    public @Nullable LivingEntity pickCoilTarget(LivingEntity aimer) {
+        double range = OWAttacksConstants.Oarfish.COIL_RANGE;
+        double tolerance = OWAttacksConstants.Oarfish.COIL_AIM_TOLERANCE;
+        Vec3 eye = aimer.getEyePosition();
+        Vec3 look = aimer.getLookAngle().normalize();
+        LivingEntity best = null;
+        double bestScore = Double.MAX_VALUE;
+        for (LivingEntity candidate : this.level().getEntitiesOfClass(LivingEntity.class, aimer.getBoundingBox().inflate(range))) {
+            if (candidate == aimer || candidate.getVehicle() != null || this.hasPassenger(candidate) || !isCoilCandidate(candidate)) continue;
+            Vec3 center = candidate.position().add(0, candidate.getBbHeight() * 0.5, 0);
+            Vec3 delta = center.subtract(eye);
+            double along = delta.dot(look);
+            if (along < OWAttacksConstants.Oarfish.COIL_MIN_AIM_DISTANCE || along > range) continue;
+            double offset = delta.subtract(look.scale(along)).length() - candidate.getBbWidth() * 0.5;
+            if (offset > tolerance) continue;
+            double score = offset * 4 + along * 0.05;
+            if (score < bestScore) {
+                bestScore = score;
+                best = candidate;
+            }
+        }
+        return best;
+    }
+
+    public void requestCoil(int targetId) {
+        if (this.level().isClientSide()) return;
+        if (isCoiling()) {
+            releaseCoil();
+            return;
+        }
+        Entity picked = this.level().getEntity(targetId);
+        if (!(this.getControllingPassenger() instanceof Player) || !(picked instanceof LivingEntity target) || !isCoilCandidate(target)
+                || target.getVehicle() != null || this.hasPassenger(target) || coilBlockReason(target) != null
+                || this.distanceTo(target) > OWAttacksConstants.Oarfish.COIL_RANGE + 4.0 || !canCoil()) {
+            rejectAttack(OWAttackIds.OARFISH_SECONDARY);
+            return;
+        }
+        float cost = OWAttacksConstants.Oarfish.COIL_ENERGY;
+        if (getVitalEnergy() > getVitalEnergyCapacity() - cost) {
+            canShowVitalEnergyLack = true;
+            rejectAttack(OWAttackIds.OARFISH_SECONDARY);
+            return;
+        }
+        setVitalEnergy(getVitalEnergy() + cost);
+        if (this.isCombo()) {
+            resetCombo(0);
+            actualAttackNumber = 0;
+        }
+        this.entityData.set(COIL_TARGET, target.getId());
+        this.entityData.set(COIL_PHASE, COIL_APPROACH);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.DOLPHIN_PLAY, SoundSource.NEUTRAL, 1.0f, 0.6f);
+    }
+
+    public void releaseCoil() {
+        int phase = getCoilPhase();
+        LivingEntity target = getCoilTarget();
+        if (target != null && GUARDIANS.get(target) == this) GUARDIANS.remove(target);
+        if (phase == COIL_APPROACH) {
+            this.entityData.set(COIL_PHASE, COIL_NONE);
+            this.entityData.set(COIL_TARGET, -1);
+            this.entityData.set(COIL_COOLDOWN, OWAttacksConstants.Oarfish.COIL_COOLDOWN_TICKS / 4);
+        } else if (phase == COIL_WRAPPED) {
+            this.entityData.set(COIL_PHASE, COIL_RELEASE);
+            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.AMBIENT_UNDERWATER_EXIT, SoundSource.NEUTRAL, 0.8f, 1.2f);
+        }
+    }
+
+    public Vec3 coilAnchor(LivingEntity target, float yaw) {
+        Vec3 center = target.position().add(0, target.getBbHeight() * 0.5, 0);
+        float scale = this.modelRenderScale();
+        double radians = Math.toRadians(yaw);
+        double cos = Math.cos(radians);
+        double sin = Math.sin(radians);
+        double x = OWAttacksConstants.Oarfish.COIL_CENTER_X / 16.0;
+        double y = OWAttacksConstants.Oarfish.COIL_CENTER_Y / 16.0;
+        double z = OWAttacksConstants.Oarfish.COIL_CENTER_Z / 16.0;
+        return center.subtract((x * cos + z * sin) * scale, (MODEL_ORIGIN_Y - y) * scale, (x * sin - z * cos) * scale);
+    }
+
+    private float coilYawAt(int ticks) {
+        return Mth.wrapDegrees(this.entityData.get(COIL_YAW) + ticks * OWAttacksConstants.Oarfish.COIL_ORBIT_DEGREES_PER_TICK);
+    }
+
+    private void tickCoil(ServerLevel level) {
+        int phase = getCoilPhase();
+        if (phase == COIL_NONE) {
+            int cooldown = getCoilCooldown();
+            if (cooldown > 0) this.entityData.set(COIL_COOLDOWN, cooldown - 1);
+            return;
+        }
+        LivingEntity target = getCoilTarget();
+        this.coilDryTicks = phase == COIL_WRAPPED && target != null && !isCoilWet(target) ? this.coilDryTicks + 1 : 0;
+        if (phase == COIL_RELEASE) {
+            if (this.coilPhaseTicks >= OWAttacksConstants.Oarfish.COIL_RELEASE_TICKS) {
+                this.entityData.set(COIL_PHASE, COIL_NONE);
+                this.entityData.set(COIL_TARGET, -1);
+                this.entityData.set(COIL_COOLDOWN, OWAttacksConstants.Oarfish.COIL_COOLDOWN_TICKS);
+            }
+            return;
+        }
+        boolean broken = target == null || !(this.getControllingPassenger() instanceof Player) || isKnockedOut() || !this.isAlive()
+                || this.distanceTo(target) > OWAttacksConstants.Oarfish.COIL_BREAK_DISTANCE
+                || this.getHealth() < this.getMaxHealth() * OWAttacksConstants.Oarfish.COIL_MIN_HEALTH_FRACTION
+                || this.coilDryTicks > COIL_DRY_GRACE_TICKS;
+        if (broken) {
+            if (target == null && phase == COIL_WRAPPED) {
+                this.entityData.set(COIL_PHASE, COIL_RELEASE);
+            } else {
+                releaseCoil();
+            }
+            return;
+        }
+
+        if (phase == COIL_APPROACH) {
+            if (coilAnchor(target, this.getYRot()).distanceTo(this.position()) <= OWAttacksConstants.Oarfish.COIL_ARRIVE_DISTANCE) {
+                this.entityData.set(COIL_YAW, this.getYRot());
+                this.entityData.set(COIL_PHASE, COIL_WRAPPED);
+                GUARDIANS.put(target, this);
+                level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.CONDUIT_ACTIVATE, SoundSource.NEUTRAL, 0.9f, 1.3f);
+                level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, target.getX(), target.getY() + 0.2, target.getZ(), 30, 0.6, 0.2, 0.6, 0.1);
+            } else if (this.coilPhaseTicks > OWAttacksConstants.Oarfish.COIL_APPROACH_MAX_TICKS) {
+                releaseCoil();
+            }
+            return;
+        }
+
+        GUARDIANS.put(target, this);
+        target.setAirSupply(target.getMaxAirSupply());
+        Vec3 center = target.position().add(0, target.getBbHeight() * 0.5, 0);
+        if (this.coilPhaseTicks % 4 == 0) {
+            double angle = this.coilPhaseTicks * 0.45;
+            level.sendParticles(ParticleTypes.BUBBLE, center.x + Math.cos(angle) * 1.1, center.y - 0.6 + (this.coilPhaseTicks % 20) * 0.06,
+                    center.z + Math.sin(angle) * 1.1, 3, 0.1, 0.1, 0.1, 0.02);
+        }
+        if (this.coilPhaseTicks > 0 && this.coilPhaseTicks % OWAttacksConstants.Oarfish.COIL_HEAL_INTERVAL == 0 && target.getHealth() < target.getMaxHealth()) {
+            target.heal(OWAttacksConstants.Oarfish.COIL_HEAL_AMOUNT);
+            level.sendParticles(ParticleTypes.HEART, center.x, target.getY() + target.getBbHeight() + 0.3, center.z, 2, 0.3, 0.1, 0.3, 0.0);
+            level.playSound(null, center.x, center.y, center.z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.9f, 1.4f);
+        }
+        if (this.coilPhaseTicks >= OWAttacksConstants.Oarfish.COIL_WRAP_TICKS + OWAttacksConstants.Oarfish.COIL_HOLD_TICKS) releaseCoil();
+    }
+
+    public float absorbGuardedDamage(LivingEntity ally, DamageSource source, float amount) {
+        if (!isCoilGuarding(ally) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return amount;
+        Entity attacker = source.getEntity();
+        if (attacker == this || (attacker != null && this.hasPassenger(attacker))) return amount;
+        this.hurt(source, amount * OWAttacksConstants.Oarfish.COIL_DAMAGE_SHARE);
+        if (this.level() instanceof ServerLevel level) {
+            Vec3 center = ally.position().add(0, ally.getBbHeight() * 0.5, 0);
+            level.sendParticles(ParticleTypes.SPLASH, center.x, center.y, center.z, 14, 0.5, 0.4, 0.5, 0.2);
+            level.playSound(null, center.x, center.y, center.z, SoundEvents.SHIELD_BLOCK, SoundSource.NEUTRAL, 0.7f, 1.3f);
+        }
+        return 0f;
+    }
+
+    public static float redirectGuardedDamage(LivingEntity victim, DamageSource source, float amount) {
+        OarfishEntity guardian = GUARDIANS.get(victim);
+        if (guardian == null) return amount;
+        if (guardian.isRemoved()) {
+            GUARDIANS.remove(victim);
+            return amount;
+        }
+        return guardian.absorbGuardedDamage(victim, source, amount);
+    }
+
+    private void rejectAttack(int attackId) {
+        if (this.getControllingPassenger() instanceof ServerPlayer player) {
+            PacketDistributor.sendToPlayer(player, new OWAttackRejectedPacket(this.getId(), attackId));
+        }
+    }
+
+    public int getTsunamiTicks() { return this.entityData.get(TSUNAMI_TICKS); }
+
+    public int getTsunamiCooldown() { return this.entityData.get(TSUNAMI_COOLDOWN); }
+
+    public boolean isTsunamiActive() { return getTsunamiTicks() > 0; }
+
+    public int tsunamiElapsed() { return isTsunamiActive() ? OWAttacksConstants.Oarfish.TSUNAMI_TICKS - getTsunamiTicks() : 0; }
+
+    public boolean canStartTsunami() {
+        return !isTsunamiActive() && !isCoiling() && getTsunamiCooldown() <= 0 && !isKnockedOut() && !this.isSitting()
+                && this.isInWater() && !isStranded() && this.getControllingPassenger() instanceof Player;
+    }
+
+    public boolean activateTsunami() {
+        if (this.level().isClientSide() || !canStartTsunami()) return false;
+        if (getUltimateKillCount() < ULTIMATE_KILLS_REQUIRED) return false;
+        setUltimateKillCount(0);
+        this.resetCombo(0);
+        this.actualAttackNumber = 0;
+        this.entityData.set(TSUNAMI_TICKS, OWAttacksConstants.Oarfish.TSUNAMI_TICKS);
+        this.entityData.set(TSUNAMI_COOLDOWN, OWAttacksConstants.Oarfish.TSUNAMI_COOLDOWN_TICKS);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.NEUTRAL, 0.7f, 1.6f);
+        return true;
+    }
+
+    private void holdTsunamiCast(Player player) {
+        float yaw = Mth.approachDegrees(this.getYRot(), player.getYRot(), 7f);
+        this.setYRot(yaw);
+        this.yBodyRot = yaw;
+        this.yHeadRot = yaw;
+        this.setDeltaMovement(this.getDeltaMovement().scale(0.55));
+    }
+
+    private void tickTsunami(ServerLevel level) {
+        int cooldown = getTsunamiCooldown();
+        if (cooldown > 0 && !isTsunamiActive()) this.entityData.set(TSUNAMI_COOLDOWN, cooldown - 1);
+        int ticks = getTsunamiTicks();
+        if (ticks <= 0) return;
+        if (isKnockedOut() || !this.isAlive()) {
+            this.entityData.set(TSUNAMI_TICKS, 0);
+            return;
+        }
+        int elapsed = OWAttacksConstants.Oarfish.TSUNAMI_TICKS - ticks;
+        this.entityData.set(TSUNAMI_TICKS, ticks - 1);
+        if (elapsed < OWAttacksConstants.Oarfish.TSUNAMI_CAST_TICK) {
+            level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, this.getX(), this.getY() + 0.3, this.getZ(), 8, 1.4, 0.4, 1.4, 0.15);
+            if (elapsed % 4 == 0) level.sendParticles(ParticleTypes.SPLASH, this.getX(), this.getY() + this.getBbHeight() + 0.4, this.getZ(), 15, 1.5, 0.2, 1.5, 0.2);
+            return;
+        }
+        if (elapsed != OWAttacksConstants.Oarfish.TSUNAMI_CAST_TICK) return;
+        float yaw = this.getControllingPassenger() instanceof Player rider ? rider.getYRot() : this.getYRot();
+        Vec3 heading = Vec3.directionFromRotation(0f, yaw);
+        Vec3 at = this.position().add(heading.scale(OWAttacksConstants.Oarfish.TSUNAMI_SPAWN_DISTANCE));
+        net.tiew.operationWild.entity.misc.OarfishWaveEntity.spawn(this, new Vec3(at.x, this.getY() + this.getBbHeight() * 0.5, at.z), yaw);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 2.0f, 0.5f);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_RIPTIDE_3.value(), SoundSource.NEUTRAL, 1.4f, 0.55f);
+        level.sendParticles(ParticleTypes.SPLASH, at.x, this.getY() + 1.5, at.z, 80, 2.5, 1.0, 2.5, 0.5);
+    }
+
 
     public float runBlend(float partialTick) { return Mth.lerp(partialTick, runBlendO, runBlend); }
 
@@ -798,6 +1234,8 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
         tag.putInt("foodGiven", this.foodGiven);
         tag.putInt("foodWanted", this.foodWanted);
         tag.putInt("ultimateKillCount", this.getUltimateKillCount());
+        tag.putInt("coilCooldown", this.getCoilCooldown());
+        tag.putInt("tsunamiCooldown", this.getTsunamiCooldown());
     }
 
     @Override
@@ -808,6 +1246,8 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
         this.foodGiven = tag.getInt("foodGiven");
         this.foodWanted = tag.getInt("foodWanted");
         this.setUltimateKillCount(tag.getInt("ultimateKillCount"));
+        this.entityData.set(COIL_COOLDOWN, tag.getInt("coilCooldown"));
+        this.entityData.set(TSUNAMI_COOLDOWN, tag.getInt("tsunamiCooldown"));
         if (this.getSkinIndex() != 0) { this.nbtRestoring = true; this.changeSkin(this.getSkinIndex(), false); this.nbtRestoring = false; }
     }
 

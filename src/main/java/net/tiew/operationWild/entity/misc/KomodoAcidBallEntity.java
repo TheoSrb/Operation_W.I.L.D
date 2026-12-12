@@ -34,7 +34,12 @@ public class KomodoAcidBallEntity extends Projectile {
     private static final double AIR_DRAG = 0.99;
     private static final int POOL_SEARCH_DEPTH = 4;
 
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DATA_SKYWARD =
+            SynchedEntityData.defineId(KomodoAcidBallEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+
     private int life = 0;
+    private int skywardTicks = 0;
+    private boolean leavesPool = true;
 
     public KomodoAcidBallEntity(EntityType<? extends KomodoAcidBallEntity> type, Level level) {
         super(type, level);
@@ -52,14 +57,56 @@ public class KomodoAcidBallEntity extends Projectile {
         return ball;
     }
 
+    public static KomodoAcidBallEntity launchSkyward(ServerLevel level, KomodoDragonEntity komodo, Vec3 origin, Vec3 velocity, int ticks) {
+        KomodoAcidBallEntity ball = new KomodoAcidBallEntity(OWEntityRegistry.KOMODO_ACID_BALL.get(), level);
+        ball.setOwner(komodo);
+        ball.setPos(origin.x, origin.y, origin.z);
+        ball.setDeltaMovement(velocity);
+        ball.skywardTicks = Math.max(1, ticks);
+        ball.entityData.set(DATA_SKYWARD, true);
+        ball.leavesPool = false;
+        level.addFreshEntity(ball);
+        return ball;
+    }
+
+    public static KomodoAcidBallEntity launchRain(ServerLevel level, KomodoDragonEntity komodo, Vec3 origin, Vec3 velocity, boolean leavesPool) {
+        KomodoAcidBallEntity ball = new KomodoAcidBallEntity(OWEntityRegistry.KOMODO_ACID_BALL.get(), level);
+        ball.setOwner(komodo);
+        ball.setPos(origin.x, origin.y, origin.z);
+        ball.setDeltaMovement(velocity);
+        ball.leavesPool = leavesPool;
+        level.addFreshEntity(ball);
+        return ball;
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(DATA_SKYWARD, false);
     }
 
     @Override
     public void tick() {
         super.tick();
         life++;
+
+        if (this.level().isClientSide() && this.entityData.get(DATA_SKYWARD)) {
+            Vec3 velocity = this.getDeltaMovement();
+            this.setPos(this.getX() + velocity.x, this.getY() + velocity.y, this.getZ() + velocity.z);
+            this.setDeltaMovement(velocity.scale(0.97));
+            spawnTrail(velocity);
+            return;
+        }
+        if (skywardTicks > 0 && this.level() instanceof ServerLevel server) {
+            Vec3 velocity = this.getDeltaMovement();
+            this.setPos(this.getX() + velocity.x, this.getY() + velocity.y, this.getZ() + velocity.z);
+            this.setDeltaMovement(velocity.scale(0.97));
+            if (--skywardTicks <= 0 || !this.level().noCollision(this, this.getBoundingBox().move(velocity))) {
+                server.sendParticles(TRAIL_ACID, this.getX(), this.getY(), this.getZ(), 10, 0.3, 0.3, 0.3, 0.05);
+                server.sendParticles(ParticleTypes.ITEM_SLIME, this.getX(), this.getY(), this.getZ(), 4, 0.2, 0.2, 0.2, 0.08);
+                this.discard();
+            }
+            return;
+        }
 
         if (!this.level().isClientSide()) {
             HitResult hit = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
@@ -156,7 +203,7 @@ public class KomodoAcidBallEntity extends Projectile {
         level.playSound(null, at.x, at.y, at.z, SoundEvents.SLIME_SQUISH, SoundSource.NEUTRAL, 1.0f, 0.6f);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 0.35f, 1.6f);
 
-        if (ground != null) {
+        if (ground != null && leavesPool) {
             KomodoAcidPoolEntity.spawn(level, this.getOwner() instanceof KomodoDragonEntity komodo ? komodo : null, ground);
         }
         this.discard();

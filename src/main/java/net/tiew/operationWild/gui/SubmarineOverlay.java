@@ -30,12 +30,12 @@ public class SubmarineOverlay {
 
                         guiGraphics.blit(TEXTURE, (screenWidth / 2) - 50, 200, 0, 0, 101, 43);
                         guiGraphics.drawString(Minecraft.getInstance().font, String.valueOf((int) (seabug.getHealth())), (screenWidth / 2) - 18, 216, 0xFFFFFF);
-                        guiGraphics.drawString(Minecraft.getInstance().font, String.valueOf((int) (seabug.getEnergy())), (screenWidth / 2) + 26, 216, 0xFFFFFF);
+                        guiGraphics.drawString(Minecraft.getInstance().font, String.valueOf((int) (seabug.getDisplayedEnergy())), (screenWidth / 2) + 26, 216, 0xFFFFFF);
 
                         int healthBarHeight = (int) (9 * (seabug.getHealth() / (float) seabug.getMaxHealth()));
                         guiGraphics.blit(TEXTURE, ((screenWidth / 2) - 50) + 18, (200) + 10 + 9 - healthBarHeight, 1, 72 + 9 - healthBarHeight, 9, healthBarHeight);
 
-                        int energyBarHeight = (int) (24 * (seabug.getEnergy() / 100.0f));
+                        int energyBarHeight = (int) (24 * (seabug.getDisplayedEnergy() / 100.0f));
                         int energyYOffset = 24 - energyBarHeight;
                         guiGraphics.blit(TEXTURE, ((screenWidth / 2) - 50) + 56, (200) + 9 + energyYOffset, 0, 42 + energyYOffset, 18, energyBarHeight);
                     }

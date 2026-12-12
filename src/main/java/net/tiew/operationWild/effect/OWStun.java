@@ -28,12 +28,37 @@ public final class OWStun {
     }
 
     public static void stun(LivingEntity target, int ticks) {
+        stun(target, ticks, true);
+    }
+
+    public static void stun(LivingEntity target, int ticks, boolean withSound) {
         if (target.level().isClientSide() || ticks <= 0 || !target.isAlive()) return;
         MobEffectInstance current = target.getEffect(OWEffects.STUNNED);
         if (current != null && current.getDuration() >= ticks) return;
         target.addEffect(new MobEffectInstance(OWEffects.STUNNED, ticks, 0, false, false, true));
-        target.level().playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.RAVAGER_STUNNED, SoundSource.HOSTILE, 0.9f, 1.15f + target.getRandom().nextFloat() * 0.2f);
+        freeze(target);
+        if (withSound) target.level().playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.RAVAGER_STUNNED, SoundSource.HOSTILE, 0.9f, 1.15f + target.getRandom().nextFloat() * 0.2f);
         sync(target, ticks);
+    }
+
+    public static void freeze(LivingEntity target) {
+        if (target instanceof net.minecraft.world.entity.player.Player) return;
+        if (target instanceof net.tiew.operationWild.entity.OWEntity owEntity) owEntity.onStunned();
+        if (target instanceof net.minecraft.world.entity.Mob mob) {
+            stopGoals(mob);
+            mob.getNavigation().stop();
+            mob.setJumping(false);
+        }
+        Vec3 motion = target.getDeltaMovement();
+        target.setDeltaMovement(0, Math.min(motion.y, 0), 0);
+        target.hurtMarked = true;
+    }
+
+    public static void stopGoals(net.minecraft.world.entity.Mob mob) {
+        mob.goalSelector.getAvailableGoals().stream()
+                .filter(net.minecraft.world.entity.ai.goal.WrappedGoal::isRunning)
+                .toList()
+                .forEach(net.minecraft.world.entity.ai.goal.WrappedGoal::stop);
     }
 
     public static void sync(LivingEntity target, int ticks) {

@@ -174,6 +174,18 @@ public final class OWTargetLists {
             net.tiew.operationWild.entity.animals.aquatic.MantaEntity.class
     );
 
+    public static final List<Class<?>> JELLYFISH = List.of(
+            Player.class,
+            Cod.class, Salmon.class, TropicalFish.class, Pufferfish.class,
+            net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.class,
+            net.tiew.operationWild.entity.animals.aquatic.MantaEntity.class,
+            net.tiew.operationWild.entity.animals.aquatic.OrcaEntity.class,
+            net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.class,
+            net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.class,
+            ColossalSquidEntity.class,
+            net.tiew.operationWild.entity.animals.aquatic.WalrusEntity.class
+    );
+
     public static final List<Class<?>> TARANTULA = List.of(
             net.minecraft.world.entity.monster.Silverfish.class, net.minecraft.world.entity.monster.Endermite.class
     );

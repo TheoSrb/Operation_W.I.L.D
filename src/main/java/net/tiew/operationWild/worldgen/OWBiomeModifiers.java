@@ -85,7 +85,7 @@ public class OWBiomeModifiers {
     );
 
     public static final ArrayList<ResourceKey<Biome>> JELLYFISH_BIOMES = new ArrayList<>(
-            List.of(Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_FROZEN_OCEAN)
+            List.of(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN)
     );
 
     public static final ArrayList<ResourceKey<Biome>> KODIAK_BIOMES = new ArrayList<>(
@@ -213,7 +213,8 @@ public class OWBiomeModifiers {
             new SpawnRule(SPAWN_VULTURE, OWEntityRegistry.VULTURE, VULTURE_BIOMES, 6, 1, 3),
             new SpawnRule(SPAWN_COLOSSAL_SQUID, OWEntityRegistry.COLOSSAL_SQUID, COLOSSAL_SQUID_BIOMES, 2, 1, 1, net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity.SPAWN_CHUNK_ONE_IN),
             new SpawnRule(SPAWN_MANTA, OWEntityRegistry.MANTA, MANTA_BIOMES, 3, 1, 2, net.tiew.operationWild.entity.animals.aquatic.MantaEntity.SPAWN_CHUNK_ONE_IN),
-            new SpawnRule(SPAWN_HAMMERHEAD_SHARK, OWEntityRegistry.HAMMERHEAD_SHARK, HAMMERHEAD_SHARK_BIOMES, 3, 1, 2, net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.SPAWN_CHUNK_ONE_IN));
+            new SpawnRule(SPAWN_HAMMERHEAD_SHARK, OWEntityRegistry.HAMMERHEAD_SHARK, HAMMERHEAD_SHARK_BIOMES, 3, 1, 2, net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.SPAWN_CHUNK_ONE_IN),
+            new SpawnRule(SPAWN_JELLYFISH, OWEntityRegistry.JELLYFISH, JELLYFISH_BIOMES, 6, 3, 8, net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.SPAWN_CHUNK_ONE_IN));
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
         var placedFeature = context.lookup(Registries.PLACED_FEATURE);

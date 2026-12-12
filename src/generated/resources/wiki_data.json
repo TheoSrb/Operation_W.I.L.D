@@ -223,6 +223,16 @@
       }
     },
     {
+      "constant": "JELLYFISH_TAMED_ADVANCEMENT",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé une Méduse !"
+      },
+      "id": "ow:living_current",
+      "title": {
+        "fr_fr": "Courant Vivant"
+      }
+    },
+    {
       "constant": "SLOTH_TAMED_ADVANCEMENT",
       "description": {
         "fr_fr": "Vous avez apprivoisé un Paresseux !"
@@ -29832,6 +29842,1138 @@
         "cards": [
           {
             "desc": {
+              "key": "ow.attacks.jellyfish.secondary.desc",
+              "plain": "Cette carte attend encore son attaque : la méduse n'a pas de clic droit pour le moment.",
+              "translations": {
+                "fr_fr": "Cette carte attend encore son attaque : la méduse n'a pas de clic droit pour le moment."
+              }
+            },
+            "slug": "secondary",
+            "title": {
+              "key": "ow.attacks.jellyfish.secondary.title",
+              "plain": "Attaque à venir",
+              "translations": {
+                "fr_fr": "Attaque à venir"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.jellyfish.ultimate.desc",
+              "plain": "Se débloque après %s éliminations. L'ultime de la méduse n'est pas encore prêt.",
+              "translations": {
+                "fr_fr": "Se débloque après %s éliminations. L'ultime de la méduse n'est pas encore prêt."
+              }
+            },
+            "slug": "ultimate",
+            "title": {
+              "key": "ow.attacks.jellyfish.ultimate.title",
+              "plain": "Ultime à venir",
+              "translations": {
+                "fr_fr": "Ultime à venir"
+              }
+            }
+          }
+        ]
+      },
+      "attributes": {
+        "minecraft:generic.armor": 0.0,
+        "minecraft:generic.armor_toughness": 0.0,
+        "minecraft:generic.attack_damage": 1.5,
+        "minecraft:generic.attack_knockback": 0.0,
+        "minecraft:generic.burning_time": 1.0,
+        "minecraft:generic.explosion_knockback_resistance": 0.0,
+        "minecraft:generic.fall_damage_multiplier": 1.0,
+        "minecraft:generic.follow_range": 12.0,
+        "minecraft:generic.gravity": 0.08,
+        "minecraft:generic.jump_strength": 0.41999998688697815,
+        "minecraft:generic.knockback_resistance": 0.0,
+        "minecraft:generic.max_absorption": 0.0,
+        "minecraft:generic.max_health": 8.0,
+        "minecraft:generic.movement_efficiency": 0.0,
+        "minecraft:generic.movement_speed": 0.06,
+        "minecraft:generic.oxygen_bonus": 0.0,
+        "minecraft:generic.safe_fall_distance": 3.0,
+        "minecraft:generic.scale": 1.0,
+        "minecraft:generic.step_height": 0.6,
+        "minecraft:generic.water_movement_efficiency": 0.0,
+        "neoforge:nametag_distance": 64.0,
+        "neoforge:swim_speed": 1.0
+      },
+      "chapter_names": {
+        "fr_fr": "Méduse"
+      },
+      "class": "net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity",
+      "classification": {
+        "boss": false,
+        "family": "aquatic",
+        "friendly": true,
+        "hierarchy": [
+          "JellyfishEntity",
+          "OWWaterEntity",
+          "OWEntity",
+          "TamableAnimal",
+          "Animal",
+          "AgeableMob",
+          "PathfinderMob",
+          "Mob",
+          "LivingEntity",
+          "Entity",
+          "AttachmentHolder"
+        ],
+        "interfaces": [
+          "IOWEntity",
+          "IOWTamable",
+          "IOWCarriedCompanion"
+        ],
+        "max_instances_per_chunk": 5,
+        "mob_category": "water_creature",
+        "persistent": false
+      },
+      "client": {
+        "animations": [
+          {
+            "looping": true,
+            "name": "MISC_IDLE",
+            "seconds": 8.0
+          },
+          {
+            "looping": true,
+            "name": "SWIM",
+            "seconds": 1.25
+          },
+          {
+            "looping": true,
+            "name": "ELECTRIFIED",
+            "seconds": 0.5
+          },
+          {
+            "looping": false,
+            "name": "SHOCK",
+            "seconds": 0.5833
+          },
+          {
+            "looping": true,
+            "name": "BACK_IDLE",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "BACK_SHOCK",
+            "seconds": 0.5833
+          },
+          {
+            "looping": false,
+            "name": "CLIMB_ON",
+            "seconds": 1.125
+          },
+          {
+            "looping": false,
+            "name": "JUMP_OFF",
+            "seconds": 1.125
+          },
+          {
+            "looping": true,
+            "name": "BEACHED",
+            "seconds": 3.0
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_FALL",
+            "seconds": 1.5
+          },
+          {
+            "looping": true,
+            "name": "SEDATED_REST",
+            "seconds": 3.0
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_WAKE",
+            "seconds": 2.0
+          },
+          {
+            "looping": true,
+            "name": "DRIED",
+            "seconds": 1.0
+          },
+          {
+            "looping": true,
+            "name": "BACK_DRIED",
+            "seconds": 1.0
+          },
+          {
+            "looping": false,
+            "name": "DRY_OUT",
+            "seconds": 1.5
+          },
+          {
+            "looping": false,
+            "name": "REHYDRATE",
+            "seconds": 1.5
+          }
+        ],
+        "layers": [
+          "JellyfishGlowLayer"
+        ],
+        "model": "JellyfishModel",
+        "renderer": "JellyfishRenderer",
+        "skin": "JellyfishSkin"
+      },
+      "constants": {
+        "BASE_DAMAGE": 1.5,
+        "BASE_HEALTH": 8.0,
+        "BASE_SPEED": 0.06,
+        "BELL_HEIGHT": 1.5625,
+        "CARRIED_SCALE": 0.6,
+        "CLIMB_TICKS": 18,
+        "CROUCH_BLEND": 0.35,
+        "DEFAULT_SKIN_INDEX": 0,
+        "ENTITY_COLOR": 8700370,
+        "MAX_SOMNOLENCE": 1800,
+        "REHYDRATE_TICKS": 30,
+        "RIM_HEIGHT": 1.3125,
+        "SHOCK_TICKS": 12,
+        "SOMNOLENCE_LOSS_INTERVAL": 1,
+        "SPAWN_CHUNK_ONE_IN": 3,
+        "SPIN_PERIOD_TICKS": 160,
+        "TAMING_EXPERIENCE": 35.0,
+        "ULTIMATE_KILLS_REQUIRED": 5
+      },
+      "cosmetics": [],
+      "gameplay": {
+        "allows_unowned_piloting": false,
+        "archetype": {
+          "damage_multiplier": 1.0,
+          "energy_multiplier": 1.0,
+          "health_multiplier": 1.0,
+          "name": "NORMAL",
+          "speed_multiplier": 1.0
+        },
+        "arena_terrain_mask": 2,
+        "bank_max_angle": 34.0,
+        "can_lean": false,
+        "category": {
+          "id": "fighter",
+          "name": "FIGHTER"
+        },
+        "combo_pause_delay": 2,
+        "default_skin_index": 0,
+        "diet": {
+          "name": "CARNIVOROUS",
+          "saturation_multiplier": 1.0
+        },
+        "entity_color": 8700370,
+        "entity_color_hex": "#84C1D2",
+        "fights_in_arena": true,
+        "follow_owner_speed_factor": 5.0,
+        "initial_variant": 0,
+        "max_depth": 30,
+        "mounted_speed_blocks_per_second": 1.2,
+        "nap_particle_forward": 1.25,
+        "nap_particle_height": 1.15,
+        "pitch_max_angle": 45.0,
+        "prefers_cooked_meat": false,
+        "prefers_raw_meat": true,
+        "prefers_vegetables": false,
+        "rider_camera_follows_body_tilt": false,
+        "rider_seat_frame_accurate": true,
+        "rolling_figure": false,
+        "rotation_speed": 0.05,
+        "secondary_attack_count": 1,
+        "secondary_cooldown_ticks": 0,
+        "taming_experience": 35.0,
+        "teleports_to_owner": false,
+        "temperament": "AGGRESSIVE",
+        "theoretical_scale": 3.0,
+        "unresolved": [
+          "maxUpStep",
+          "getDefaultGravity"
+        ],
+        "walk_speed_blocks_per_second": 1.2
+      },
+      "history": {
+        "created": "2026-12-12T10:26:49.8474524+01:00",
+        "created_date": "2026-12-12",
+        "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/JellyfishEntity.java",
+        "last_modified": "2026-12-12T10:53:54.2783803+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 50688
+      },
+      "id": "ow:jellyfish",
+      "loot": {
+        "drops": [
+          {
+            "item": "ow:stinging_filament",
+            "looting_bonus": true,
+            "max": 3.0,
+            "min": 1.0,
+            "rolls": 1.0
+          },
+          {
+            "chance": 0.25,
+            "item": "ow:bioluminescent_jelly",
+            "rolls": 1.0
+          }
+        ],
+        "table": "ow:entities/jellyfish",
+        "table_json": {
+          "type": "minecraft:entity",
+          "pools": [
+            {
+              "bonus_rolls": 0.0,
+              "entries": [
+                {
+                  "type": "minecraft:item",
+                  "functions": [
+                    {
+                      "add": false,
+                      "count": {
+                        "type": "minecraft:uniform",
+                        "max": 3.0,
+                        "min": 1.0
+                      },
+                      "function": "minecraft:set_count"
+                    },
+                    {
+                      "count": {
+                        "type": "minecraft:uniform",
+                        "max": 1.0,
+                        "min": 0.0
+                      },
+                      "enchantment": "minecraft:looting",
+                      "function": "minecraft:enchanted_count_increase"
+                    }
+                  ],
+                  "name": "ow:stinging_filament"
+                }
+              ],
+              "rolls": 1.0
+            },
+            {
+              "bonus_rolls": 0.0,
+              "conditions": [
+                {
+                  "chance": 0.25,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "entries": [
+                {
+                  "type": "minecraft:item",
+                  "name": "ow:bioluminescent_jelly"
+                }
+              ],
+              "rolls": 1.0
+            }
+          ]
+        }
+      },
+      "mount": {
+        "base_rider_y_offset": 1.4249999821186066,
+        "changes_speed_during_combo": false,
+        "combo_speed_multiplier": 0.0,
+        "increases_speed_during_sprint": false,
+        "leaping_vehicle": false,
+        "max_vital_energy": 300.0,
+        "needs_saddle": false,
+        "rideable": true,
+        "rider_anim_y_offset": 0.0,
+        "run_speed_multiplier": 0.0,
+        "vital_energy_level_gain": 0.5,
+        "vital_energy_recuperation": 1.0,
+        "walk_speed_multiplier": 0.0,
+        "water_speed_divider": 0.0
+      },
+      "names": {
+        "fr_fr": "Méduse"
+      },
+      "path": "jellyfish",
+      "piste": {
+        "available": true,
+        "node_count": 42,
+        "nodes": [
+          {
+            "type": "START",
+            "children": [
+              1
+            ],
+            "cost": 0,
+            "exclusive_fork": false,
+            "id": 0,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 31,
+            "required_level": 41,
+            "requires_all": false,
+            "reward": 12,
+            "x": 175,
+            "y": 0
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 28,
+            "required_level": 4,
+            "requires_all": false,
+            "reward": 25,
+            "x": 214,
+            "y": 67
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 30,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 138,
+            "y": 87
+          },
+          {
+            "type": "COINS",
+            "children": [
+              30,
+              31
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 16,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 87
+          },
+          {
+            "type": "STEP",
+            "children": [
+              26
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 14,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [
+              14,
+              15,
+              16
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 8,
+            "required_level": 42,
+            "requires_all": false,
+            "reward": 65,
+            "x": 175,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [
+              27,
+              28,
+              29
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 15,
+            "required_level": 48,
+            "requires_all": false,
+            "reward": 6,
+            "x": 214,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 27,
+            "required_level": 50,
+            "requires_all": true,
+            "reward": 250,
+            "x": 280,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 23,
+            "required_level": 34,
+            "requires_all": false,
+            "reward": 12,
+            "x": 87,
+            "y": 173
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 29,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 214,
+            "y": 173
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 26,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 22,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 0,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              22,
+              23
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 12,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 199
+          },
+          {
+            "type": "XP",
+            "children": [
+              12,
+              13
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 7,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 120,
+            "y": 199
+          },
+          {
+            "type": "COINS",
+            "children": [
+              7,
+              8
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 5,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              3
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 2,
+            "required_level": 6,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [
+              2
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 1,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 24,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 249
+          },
+          {
+            "type": "XP",
+            "children": [
+              24,
+              25
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 13,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 120,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 25,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 152,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [
+              5,
+              6
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 4,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 175,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [
+              4
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 3,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 32,
+            "required_level": 13,
+            "requires_all": false,
+            "reward": 4,
+            "x": 65,
+            "y": 264
+          },
+          {
+            "type": "XP",
+            "children": [
+              32,
+              33
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 17,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 104,
+            "y": 264
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 33,
+            "required_level": 26,
+            "requires_all": false,
+            "reward": 5,
+            "x": 138,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 39,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 214,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              39,
+              40
+            ],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 20,
+            "required_level": 33,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 40,
+            "required_level": 36,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              17,
+              18
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 9,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              9,
+              10,
+              11
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 6,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              19,
+              20
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 10,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              37,
+              38
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 19,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 295,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 37,
+            "required_level": 39,
+            "requires_all": false,
+            "reward": 6,
+            "x": 320,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              21
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 11,
+            "required_level": 15,
+            "requires_all": false,
+            "reward": 4,
+            "x": 175,
+            "y": 338
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 34,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 24,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              34,
+              35,
+              36
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 18,
+            "required_level": 19,
+            "requires_all": false,
+            "reward": 45,
+            "x": 104,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 35,
+            "required_level": 24,
+            "requires_all": false,
+            "reward": 60,
+            "x": 138,
+            "y": 374
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 38,
+            "required_level": 44,
+            "requires_all": false,
+            "reward": 6,
+            "x": 295,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              41
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 21,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 175,
+            "y": 389
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 41,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 255,
+            "y": 389
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 25,
+            "exclusive_fork": false,
+            "id": 36,
+            "required_level": 46,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 456
+          }
+        ],
+        "start_node": 0,
+        "total_cost": 410
+      },
+      "probe_resolved": true,
+      "rarity": {
+        "spawns_naturally": false,
+        "tier": "none"
+      },
+      "simple_class": "JellyfishEntity",
+      "size": {
+        "eye_height": 1.615,
+        "fixed": false,
+        "height": 1.9,
+        "theoretical_scale": 3.0,
+        "width": 1.0
+      },
+      "sounds": [
+        {
+          "constant": "JELLYFISH_ELECTRIFIED",
+          "id": "ow:jellyfish_electrified",
+          "path": "jellyfish_electrified"
+        }
+      ],
+      "spawn": {
+        "biome_modifier": "ow:spawn_jellyfish",
+        "biomes": [
+          "minecraft:warm_ocean",
+          "minecraft:lukewarm_ocean",
+          "minecraft:deep_lukewarm_ocean"
+        ],
+        "chunk_one_in": 3,
+        "max_count": 8,
+        "min_count": 3,
+        "weight": 6
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_jellyfish",
+          "biomes": [
+            "minecraft:warm_ocean",
+            "minecraft:lukewarm_ocean",
+            "minecraft:deep_lukewarm_ocean"
+          ],
+          "chunk_one_in": 3,
+          "max_count": 8,
+          "min_count": 3,
+          "weight": 6
+        }
+      ],
+      "taming": {
+        "advancement": "ow:living_current",
+        "breakout": {
+          "babies_break": false,
+          "below_percent": 80,
+          "level": -1,
+          "level_name": "none",
+          "respects_mob_griefing": true
+        },
+        "experience": 35.0,
+        "food_tags": [
+          {
+            "constant": "JELLYFISH_FOOD",
+            "entries": [
+              "minecraft:cod",
+              "minecraft:salmon",
+              "minecraft:tropical_fish"
+            ],
+            "id": "ow:jellyfish_food"
+          }
+        ],
+        "food_tiers": [
+          {
+            "items_from": "food_tags",
+            "kind": "diet",
+            "portions": 1,
+            "tier": 1
+          },
+          {
+            "item": "minecraft:salmon",
+            "kind": "preferred",
+            "portions": 2,
+            "tier": 2
+          },
+          {
+            "item": "minecraft:tropical_fish",
+            "kind": "adored",
+            "portions": 3,
+            "tier": 3
+          }
+        ],
+        "knockout": {
+          "bonus_lost_on_player_hit_only": false,
+          "flee_threshold_percent": 80,
+          "leash_drag_slack_blocks": 3.0,
+          "leash_drag_snap_blocks": 10.0,
+          "max_bonus_points": 5,
+          "meal_announce_seconds": 3.0,
+          "wake_warning_percent": 15
+        },
+        "somnolence": {
+          "decays": true,
+          "full_bar_asleep_seconds": 180.0,
+          "full_bar_awake_seconds": 90.0,
+          "loss_interval_ticks_asleep": 2,
+          "loss_interval_ticks_awake": 1,
+          "loss_per_second_asleep": 10.0,
+          "loss_per_second_awake": 20.0,
+          "max": 1800,
+          "max_max": 2160,
+          "max_min": 1440,
+          "spread_percent": 20
+        },
+        "tameable": true,
+        "valid_projectiles": [
+          "ow:tranquilizer_arrow",
+          "ow:tranquilizer_wooden_stinger",
+          "ow:slingshot_projectile",
+          "ow:tranquilizer_dart"
+        ]
+      },
+      "textures": [
+        "textures/entity/jellyfish/jellyfish_default.png",
+        "textures/entity/jellyfish/jellyfish_default_dried.png",
+        "textures/entity/jellyfish/jellyfish_electrified.png",
+        "textures/entity/jellyfish/jellyfish_green.png",
+        "textures/entity/jellyfish/jellyfish_green_dried.png",
+        "textures/entity/jellyfish/jellyfish_orange.png",
+        "textures/entity/jellyfish/jellyfish_orange_dried.png",
+        "textures/entity/jellyfish/jellyfish_pink.png",
+        "textures/entity/jellyfish/jellyfish_pink_dried.png",
+        "textures/entity/jellyfish/jellyfish_violet.png",
+        "textures/entity/jellyfish/jellyfish_violet_dried.png",
+        "textures/entity/jellyfish/jellyfish_white.png",
+        "textures/entity/jellyfish/jellyfish_white_dried.png",
+        "textures/entity/jellyfish/jellyfish_yellow.png",
+        "textures/entity/jellyfish/jellyfish_yellow_dried.png"
+      ],
+      "tracking": {
+        "client_tracking_range": 10,
+        "fire_immune": false,
+        "loot_table": "ow:entities/jellyfish",
+        "serializable": true,
+        "spawns_far_from_player": false,
+        "summonable": true,
+        "update_interval": 1
+      },
+      "traits": {
+        "diver": true,
+        "grabber": false,
+        "neutral_mob": false,
+        "rideable": true,
+        "rideable_jumping": false,
+        "tameable": true,
+        "waypoint": true
+      },
+      "translation_key": "entity.ow.jellyfish",
+      "variants": [
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 0,
+          "name": "DEFAULT",
+          "ordinal": 0
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 1,
+          "name": "VIOLET",
+          "ordinal": 1
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 2,
+          "name": "ORANGE",
+          "ordinal": 2
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 3,
+          "name": "GREEN",
+          "ordinal": 3
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 4,
+          "name": "PINK",
+          "ordinal": 4
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 5,
+          "name": "YELLOW",
+          "ordinal": 5
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 6,
+          "name": "WHITE",
+          "ordinal": 6
+        }
+      ]
+    },
+    {
+      "abilities": {
+        "cards": [
+          {
+            "desc": {
               "key": "ow.attacks.sloth.moss_ball.desc",
               "plain": "Le paresseux arrache une touffe de mousse sur son dos et la lance en cloche. Seule la créature touchée de plein fouet est figée %s s : visez bien. Mousse ou feuilles dans son slot de munitions regarnissent son dos (%s s).",
               "translations": {
@@ -31126,8 +32268,8 @@
         "COMBO_HEIGHT": 2.6,
         "COMBO_KNOCKBACK": 0.7,
         "COMBO_REACH": 1.9,
-        "COMBO_TIME_MAX": 24,
-        "COMBO_TIME_TO_HIT": 13,
+        "COMBO_TIME_MAX": 17,
+        "COMBO_TIME_TO_HIT": 9,
         "COMBO_WIDTH": 3.0,
         "FRACAS_COOLDOWN_TICKS": 1200,
         "FRACAS_DAMAGE": 1.5,
@@ -31170,9 +32312,9 @@
         "KICK_DAMAGE_BONUS": 0.3,
         "KICK_KNOCKBACK": 1.4,
         "KICK_REACH": 2.3,
-        "KICK_RECOVERY": 12,
-        "KICK_TIME_MAX": 30,
-        "KICK_TIME_TO_HIT": 17,
+        "KICK_RECOVERY": 9,
+        "KICK_TIME_MAX": 21,
+        "KICK_TIME_TO_HIT": 12,
         "LEAP_CHARGE_MAX_MS": 1500,
         "LEAP_CHARGE_MIN_MS": 250,
         "LEAP_COOLDOWN_TICKS": 160,
@@ -31364,6 +32506,16 @@
           },
           {
             "looping": true,
+            "name": "CLIMB_SIDE",
+            "seconds": 1.0
+          },
+          {
+            "looping": true,
+            "name": "CLIMB_SIDE_LEFT",
+            "seconds": 1.0
+          },
+          {
+            "looping": true,
             "name": "HANG_IDLE",
             "seconds": 3.0
           },
@@ -31529,12 +32681,12 @@
         "walk_speed_blocks_per_second": 3.5999999999999996
       },
       "history": {
-        "created": "2026-12-09T17:51:47.2278342+01:00",
-        "created_date": "2026-12-09",
+        "created": "2026-12-11T17:54:18.2048498+01:00",
+        "created_date": "2026-12-11",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/OrangutanEntity.java",
-        "last_modified": "2026-12-09T18:11:25.5714225+01:00",
-        "last_modified_date": "2026-12-09",
-        "size_bytes": 92173
+        "last_modified": "2026-12-11T20:22:06.9559839+01:00",
+        "last_modified_date": "2026-12-11",
+        "size_bytes": 94533
       },
       "id": "ow:orangutan",
       "loot": {
@@ -34870,6 +36022,8 @@
       "HIPPO_ROLL": 22,
       "HUNTING_LEAP": 26,
       "INK_FRENZY": 29,
+      "JELLYFISH_SECONDARY": 67,
+      "JELLYFISH_ULTIMATE": 68,
       "KOMODO_ACID_SPIT": 44,
       "KOMODO_SECONDARY_2": 45,
       "KOMODO_ULTIMATE": 46,
@@ -37448,6 +38602,19 @@
     {
       "class": "DeferredSpawnEggItem",
       "fire_resistant": false,
+      "id": "ow:jellyfish_spawn_egg",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Oeuf d'apparition de méduse"
+      },
+      "path": "jellyfish_spawn_egg",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.jellyfish_spawn_egg"
+    },
+    {
+      "class": "DeferredSpawnEggItem",
+      "fire_resistant": false,
       "id": "ow:sloth_spawn_egg",
       "max_damage": 0,
       "max_stack_size": 64,
@@ -38054,7 +39221,7 @@
   "meta": {
     "generator": "OW Wiki Data",
     "languages": {
-      "fr_fr": 1573
+      "fr_fr": 1621
     },
     "mod_id": "ow",
     "mod_version": "0.0.1",
@@ -42077,6 +43244,15 @@
           "minecraft:tropical_fish"
         ],
         "id": "ow:oarfish_food"
+      },
+      {
+        "constant": "JELLYFISH_FOOD",
+        "entries": [
+          "minecraft:cod",
+          "minecraft:salmon",
+          "minecraft:tropical_fish"
+        ],
+        "id": "ow:jellyfish_food"
       },
       {
         "constant": "VULTURE_FOOD",
@@ -47355,6 +48531,18 @@
           "archetype": "NORMAL",
           "danger": 1.0,
           "fights_in_arena": true,
+          "id": "ow:jellyfish",
+          "path": "jellyfish",
+          "probe_resolved": true,
+          "terrain_mask": 2,
+          "terrains": [
+            "AQUATIC"
+          ]
+        },
+        {
+          "archetype": "NORMAL",
+          "danger": 1.0,
+          "fights_in_arena": true,
           "id": "ow:sloth",
           "path": "sloth",
           "probe_resolved": true,
@@ -48097,6 +49285,11 @@
           "carries_flag": false,
           "id": "ow:oarfish",
           "model": "OarfishModel"
+        },
+        {
+          "carries_flag": false,
+          "id": "ow:jellyfish",
+          "model": "JellyfishModel"
         },
         {
           "carries_flag": false,
@@ -52595,6 +53788,19 @@
         },
         {
           "danger": 1.0,
+          "id": "ow:jellyfish",
+          "path": "jellyfish",
+          "value_by_level": {
+            "1": 11.4,
+            "10": 24.0,
+            "25": 45.0,
+            "40": 66.0,
+            "49": 78.6,
+            "50": 255.0
+          }
+        },
+        {
+          "danger": 1.0,
           "id": "ow:sloth",
           "path": "sloth",
           "value_by_level": {
@@ -53110,6 +54316,19 @@
         "max_count": 2,
         "min_count": 1,
         "weight": 3
+      },
+      {
+        "biome_modifier": "ow:spawn_jellyfish",
+        "biomes": [
+          "minecraft:warm_ocean",
+          "minecraft:lukewarm_ocean",
+          "minecraft:deep_lukewarm_ocean"
+        ],
+        "chunk_one_in": 3,
+        "entity": "ow:jellyfish",
+        "max_count": 8,
+        "min_count": 3,
+        "weight": 6
       }
     ]
   }

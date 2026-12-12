@@ -282,14 +282,18 @@ public class CondorModel<T extends CondorEntity> extends OWComboModel<T> impleme
         float flapping = 1f - soar;
         float talon = Mth.clamp((grab + drop + carry) * flapping, 0f, 1f);
 
-        float flight = air * (1f - talon);
+        float dive = smoothStep(condor.diveBlend(pt)) * air;
+        float flight = air * (1f - talon) * (1f - dive);
         if (flight > 0.001f) animateFlight(condor, pt, time, flight, soar, dash);
+        if (dive > 0.001f) KeyframeAnimations.animate(this, CondorAnimations.DIVE, time, dive, ANIM_VECTOR);
         if (air * talon > 0.001f) animateTalons(condor, pt, air * grab * flapping, air * carry * flapping, air * drop * flapping);
         float glidingTalons = air * soar * Mth.clamp(grab + drop + carry, 0f, 1f);
         if (glidingTalons > 0.001f) holdTalonLegs(condor, pt, grab, carry, drop, glidingTalons);
 
         animateOneShot(CondorAnimations.TAKEOFF, condor.takeoffSeconds(pt), 1f);
         animateOneShot(CondorAnimations.LANDING, condor.landingSeconds(pt), 1f);
+        animateAttack(condor.windAnimationState, CondorAnimations.WIND_GUST, ageInTicks, 1f);
+        animateAttack(condor.diveImpactAnimationState, CondorAnimations.DIVE_IMPACT, ageInTicks, 1f);
 
         for (int i = 1; i < this.flyCombo.length; i++) this.flyCombo[i] = condor.isFlyCombo(i);
         animateCombos(condor, ageInTicks, 1.0f);
@@ -409,6 +413,14 @@ public class CondorModel<T extends CondorEntity> extends OWComboModel<T> impleme
         float in = Mth.clamp(ms / ONE_SHOT_FADE_MS, 0f, 1f);
         float out = Mth.clamp((total - ms) / ONE_SHOT_FADE_MS, 0f, 1f);
         KeyframeAnimations.animate(this, animation, ms, weight * smoothStep(Math.min(in, out)), ANIM_VECTOR);
+    }
+
+    private void animateAttack(AnimationState state, AnimationDefinition animation, float ageInTicks, float weight) {
+        if (!state.isStarted()) return;
+        state.updateTime(ageInTicks, 1f);
+        long ms = state.getAccumulatedTime();
+        if (ms >= (long) (animation.lengthInSeconds() * 1000f)) return;
+        KeyframeAnimations.animate(this, animation, ms, weight, ANIM_VECTOR);
     }
 
     private void animateGesture(AnimationState state, AnimationDefinition animation, float ageInTicks, float weight) {

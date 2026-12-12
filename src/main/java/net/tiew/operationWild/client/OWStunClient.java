@@ -2,13 +2,17 @@ package net.tiew.operationWild.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.Input;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.effect.OWStun;
 import net.tiew.operationWild.entity.OWEntity;
@@ -34,6 +38,22 @@ public final class OWStunClient {
         boolean wasStunned = OWStun.clientStunStart(entity) >= 0 && OWStun.isStunned(entity);
         OWStun.receive(entity, ticks);
         if (ticks > 0 && !wasStunned) spawnRing(level, entity);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onMovementInput(MovementInputUpdateEvent event) {
+        Player player = event.getEntity();
+        if (player.isPassenger() || !OWStun.isStunned(player)) return;
+        Input input = event.getInput();
+        input.forwardImpulse = 0f;
+        input.leftImpulse = 0f;
+        input.up = false;
+        input.down = false;
+        input.left = false;
+        input.right = false;
+        input.jumping = false;
+        input.shiftKeyDown = false;
+        player.setSprinting(false);
     }
 
     @SubscribeEvent

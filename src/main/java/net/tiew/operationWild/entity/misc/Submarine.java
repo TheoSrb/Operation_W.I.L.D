@@ -64,6 +64,9 @@ public class Submarine extends OWEntity implements IOWWaypointEntity {
     private static final EntityDataAccessor<Boolean> IS_LIGHT_ON = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> IS_OFF = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Float> ENERGY = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Boolean> JAMMED = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
+
+    private int jamTicks = 0;
 
 
     protected Submarine(EntityType<? extends TamableAnimal> entityType, Level level, float scale, int maxSleepBar, int sleepBarDownSpeed) {
@@ -122,7 +125,28 @@ public class Submarine extends OWEntity implements IOWWaypointEntity {
     }
 
     public boolean isOff() {
-        return this.entityData.get(IS_OFF);
+        return this.entityData.get(IS_OFF) || isJammed();
+    }
+
+    public boolean isJammed() {
+        return this.entityData.get(JAMMED);
+    }
+
+    public void jam(int ticks) {
+        this.jamTicks = Math.max(this.jamTicks, ticks);
+        if (!isJammed()) this.entityData.set(JAMMED, true);
+    }
+
+    private void tickJam() {
+        if (this.level().isClientSide) {
+            if (isJammed() && this.random.nextInt(3) == 0) {
+                this.level().addParticle(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
+                        this.getRandomX(0.6D), this.getRandomY(), this.getRandomZ(0.6D),
+                        this.random.nextGaussian() * 0.15D, this.random.nextGaussian() * 0.15D, this.random.nextGaussian() * 0.15D);
+            }
+            return;
+        }
+        if (jamTicks > 0 && --jamTicks == 0) this.entityData.set(JAMMED, false);
     }
 
     public void spawnBubbleParticles() {
@@ -429,6 +453,10 @@ public class Submarine extends OWEntity implements IOWWaypointEntity {
         return this.entityData.get(ENERGY);
     }
 
+    public float getDisplayedEnergy() {
+        return isJammed() ? 0f : getEnergy();
+    }
+
     @Override
     public void die(DamageSource damageSource) {
         super.die(damageSource);
@@ -443,6 +471,8 @@ public class Submarine extends OWEntity implements IOWWaypointEntity {
     @Override
     public void tick() {
         super.tick();
+
+        tickJam();
 
         if (isOff()) {
             if (!canDesactivateLight) {
@@ -471,13 +501,14 @@ public class Submarine extends OWEntity implements IOWWaypointEntity {
         builder.define(IS_LIGHT_ON, false);
         builder.define(ENERGY, 0.0f);
         builder.define(IS_OFF, false);
+        builder.define(JAMMED, false);
     }
 
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("isLightOn", this.isLightOn());
-        tag.putBoolean("isOff", this.isOff());
+        tag.putBoolean("isOff", this.entityData.get(IS_OFF));
         tag.putFloat("getEnergy", this.getEnergy());
     }
 

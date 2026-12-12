@@ -166,6 +166,11 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
     private static final EntityDataAccessor<Integer> REFUSE_TIMER = SynchedEntityData.defineId(TarantulaEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> WALL_FACE = SynchedEntityData.defineId(TarantulaEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> WALL_DESCENDING = SynchedEntityData.defineId(TarantulaEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final net.minecraft.core.particles.DustParticleOptions HAIR_DUST =
+            new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.72f, 0.5f, 0.27f), 0.6f);
+    private static final EntityDataAccessor<Integer> HAIR_TICKS = SynchedEntityData.defineId(TarantulaEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> HAIR_COOLDOWN = SynchedEntityData.defineId(TarantulaEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> HAIR_CHARGE = SynchedEntityData.defineId(TarantulaEntity.class, EntityDataSerializers.INT);
 
     // ==================================================
     //             COMPTEURS ET ANIMATIONS
@@ -183,6 +188,9 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
     public final AnimationState refuseAnimationState = new AnimationState();
     public final AnimationState eatAnimationState = new AnimationState();
     public final AnimationState selectAnimationState = new AnimationState();
+    public final AnimationState hairStormAnimationState = new AnimationState();
+    private final java.util.Map<UUID, Integer> hairStormHits = new java.util.HashMap<>();
+    private Vec3 hairStormCenter = Vec3.ZERO;
 
     public int miscIdleAnimationStartTime = 0;
 
@@ -282,6 +290,9 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
         builder.define(REFUSE_TIMER, 0);
         builder.define(WALL_FACE, -1);
         builder.define(WALL_DESCENDING, false);
+        builder.define(HAIR_TICKS, 0);
+        builder.define(HAIR_COOLDOWN, 0);
+        builder.define(HAIR_CHARGE, 0);
     }
 
     // ==================================================
@@ -507,6 +518,8 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
             if (getWebShotTimer() > 0) this.entityData.set(WEB_SHOT_TIMER, getWebShotTimer() - 1);
             if (getWebCooldown() > 0) this.entityData.set(WEB_COOLDOWN, getWebCooldown() - 1);
             if (getRefuseTimer() > 0) this.entityData.set(REFUSE_TIMER, getRefuseTimer() - 1);
+            if (getHairCooldown() > 0) this.entityData.set(HAIR_COOLDOWN, getHairCooldown() - 1);
+            tickHairStorm();
 
             handleCarrierClimb();
             handleCarrierRestore();
@@ -1164,6 +1177,99 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
         burst(ParticleTypes.WHITE_ASH, origin, 6, 0.05, 0.02);
     }
 
+    private void addHairCharge() {
+        int charge = getHairCharge();
+        if (charge < OWAttacksConstants.Tarantula.HAIR_HITS_REQUIRED) this.entityData.set(HAIR_CHARGE, charge + 1);
+    }
+
+    public int getHairCharge() { return this.entityData.get(HAIR_CHARGE); }
+
+    public int getHairTicks() { return this.entityData.get(HAIR_TICKS); }
+
+    public int getHairCooldown() { return this.entityData.get(HAIR_COOLDOWN); }
+
+    public boolean isHairStormActive() { return getHairTicks() > 0; }
+
+    public boolean isHairStormArmed() { return getHairCharge() >= OWAttacksConstants.Tarantula.HAIR_HITS_REQUIRED; }
+
+    public boolean canStartHairStorm() {
+        return isCarried() && isHairStormArmed() && getHairCooldown() <= 0 && !isHairStormActive()
+                && !isWebAttached() && !isClimbing() && !this.isInResurrection();
+    }
+
+    public boolean activateHairStorm() {
+        if (!canStartHairStorm()) return false;
+        Player carrier = getCarrier();
+        if (carrier == null) return false;
+        this.entityData.set(HAIR_CHARGE, 0);
+        this.entityData.set(HAIR_TICKS, OWAttacksConstants.Tarantula.HAIR_TICKS);
+        this.entityData.set(HAIR_COOLDOWN, OWAttacksConstants.Tarantula.HAIR_COOLDOWN_TICKS + OWAttacksConstants.Tarantula.HAIR_TICKS);
+        this.hairStormHits.clear();
+        updateHairStormCenter(carrier);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), OWSounds.TARANTULA_SCUTTLE.get(), SoundSource.NEUTRAL, 1.0f, 0.7f);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.SPIDER_AMBIENT, SoundSource.NEUTRAL, 0.8f, 1.5f);
+        return true;
+    }
+
+    private void updateHairStormCenter(Player carrier) {
+        Vec3 look = carrier.getLookAngle().multiply(1, 0, 1);
+        if (look.lengthSqr() < 1.0E-4) look = Vec3.directionFromRotation(0, carrier.getYRot());
+        look = look.normalize();
+        Vec3 wanted = carrier.position().add(look.scale(OWAttacksConstants.Tarantula.HAIR_FORWARD));
+        BlockHitResult ground = this.level().clip(new ClipContext(wanted.add(0, 3, 0), wanted.add(0, -8, 0),
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, carrier));
+        this.hairStormCenter = ground.getType() == HitResult.Type.MISS ? wanted : ground.getLocation();
+    }
+
+    private void tickHairStorm() {
+        int ticks = getHairTicks();
+        if (ticks <= 0) return;
+        Player carrier = getCarrier();
+        if (carrier == null || !isCarried()) {
+            this.entityData.set(HAIR_TICKS, 0);
+            return;
+        }
+        int elapsed = OWAttacksConstants.Tarantula.HAIR_TICKS - ticks;
+        this.entityData.set(HAIR_TICKS, ticks - 1);
+        if (!(this.level() instanceof ServerLevel level)) return;
+        Vec3 origin = this.position().add(0, this.getBbHeight() * 0.6, 0);
+        if (elapsed >= 6 && elapsed < 30 && elapsed % 3 == 0) {
+            level.sendParticles(HAIR_DUST, origin.x, origin.y, origin.z, 4, 0.12, 0.08, 0.12, 0.01);
+            level.playSound(null, origin.x, origin.y, origin.z, SoundEvents.BRUSH_GENERIC, SoundSource.NEUTRAL, 0.6f,
+                    1.3f + this.random.nextFloat() * 0.3f);
+        }
+        int[] bursts = OWAttacksConstants.Tarantula.HAIR_BURST_TICKS;
+        for (int i = 0; i < bursts.length; i++) {
+            if (bursts[i] != elapsed) continue;
+            updateHairStormCenter(carrier);
+            boolean finale = i == bursts.length - 1;
+            int count = OWAttacksConstants.Tarantula.HAIR_BURST_COUNTS[i];
+            for (int h = 0; h < count; h++) launchHair(level, origin, finale);
+            level.sendParticles(HAIR_DUST, origin.x, origin.y + 0.2, origin.z, finale ? 30 : 12, 0.25, 0.35, 0.25, 0.06);
+            level.sendParticles(ParticleTypes.WHITE_ASH, origin.x, origin.y + 0.3, origin.z, finale ? 40 : 14, 0.4, 0.6, 0.4, 0.05);
+            level.playSound(null, origin.x, origin.y, origin.z, finale ? SoundEvents.BRUSH_SAND_COMPLETED : SoundEvents.BRUSH_SAND,
+                    SoundSource.NEUTRAL, finale ? 1.2f : 0.8f, finale ? 0.8f : 1.2f);
+            if (finale) {
+                level.playSound(null, origin.x, origin.y, origin.z, SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), SoundSource.NEUTRAL, 0.6f, 1.7f);
+            }
+        }
+    }
+
+    private void launchHair(ServerLevel level, Vec3 origin, boolean finale) {
+        double angle = this.random.nextDouble() * Math.PI * 2.0;
+        double radius = OWAttacksConstants.Tarantula.HAIR_SPREAD * Math.sqrt(this.random.nextDouble()) * (finale ? 1.0 : 0.8);
+        Vec3 landing = hairStormCenter.add(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
+        int flight = Mth.nextInt(this.random, OWAttacksConstants.Tarantula.HAIR_FLIGHT_MIN_TICKS, OWAttacksConstants.Tarantula.HAIR_FLIGHT_MAX_TICKS);
+        net.tiew.operationWild.entity.misc.TarantulaHairEntity.launch(level, this, origin, landing, flight);
+    }
+
+    public boolean registerHairHit(LivingEntity target) {
+        int hits = hairStormHits.getOrDefault(target.getUUID(), 0);
+        if (hits >= OWAttacksConstants.Tarantula.HAIR_MAX_HITS_PER_TARGET) return false;
+        hairStormHits.put(target.getUUID(), hits + 1);
+        return true;
+    }
+
     private void burst(ParticleOptions particle, Vec3 at, int count, double spread, double speed) {
         if (this.level() instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(particle, at.x, at.y, at.z, count, spread, spread, spread, speed);
@@ -1222,6 +1328,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
                 living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, OWAttacksConstants.Tarantula.WEB_SLOWNESS_TICKS,
                         OWAttacksConstants.Tarantula.WEB_SLOWNESS_AMPLIFIER), this);
             }
+            if (isUltimateFoe(living)) addHairCharge();
             Player carrier = getCarrier();
             if (carrier != null && living instanceof Mob mob && mob.isAlive() && isHostileOrNeutral(mob) && mob.canAttack(carrier)) {
                 mob.setTarget(carrier);
@@ -1566,6 +1673,9 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
         }
         lastClimbTimer = climbTimer;
 
+        if (isHairStormActive() && carried) this.hairStormAnimationState.startIfStopped(this.tickCount);
+        else if (!isHairStormActive()) this.hairStormAnimationState.stop();
+
         if (resting && !carried) this.napAnimationState.startIfStopped(this.tickCount);
         else this.napAnimationState.stop();
 
@@ -1721,6 +1831,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
         tag.putInt("foodWanted", this.foodWanted);
         tag.putBoolean("webLoaded", this.isWebLoaded());
         tag.putBoolean("halfMealBanked", this.halfMealBanked);
+        tag.putInt("hairCharge", getHairCharge());
 
         Player carrier = getCarrier();
         if (carrier != null) {
@@ -1741,6 +1852,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
         this.foodWanted = tag.getInt("foodWanted");
         this.entityData.set(WEB_LOADED, tag.getBoolean("webLoaded"));
         this.halfMealBanked = tag.getBoolean("halfMealBanked");
+        this.entityData.set(HAIR_CHARGE, Mth.clamp(tag.getInt("hairCharge"), 0, OWAttacksConstants.Tarantula.HAIR_HITS_REQUIRED));
         this.pendingCarrier = tag.hasUUID("wristCarrier") ? tag.getUUID("wristCarrier") : null;
         this.pendingCarrierSlot = tag.getInt("wristSlot") == SLOT_LEFT ? SLOT_LEFT : SLOT_RIGHT;
         this.pendingCarrierTicks = 0;

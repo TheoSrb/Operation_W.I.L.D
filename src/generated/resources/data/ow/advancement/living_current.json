@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_jellyfish": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:jellyfish"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.living_current.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:jellyfish_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.living_current.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_jellyfish"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

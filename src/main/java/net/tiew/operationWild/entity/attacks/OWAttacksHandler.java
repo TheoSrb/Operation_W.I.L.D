@@ -114,6 +114,8 @@ public class OWAttacksHandler {
     public static final int ORANGUTAN_GRAB_ID = OWAttackIds.ORANGUTAN_GRAB;
     public static final int ORANGUTAN_LEAP_ID = OWAttackIds.ORANGUTAN_LEAP;
     public static final int ORANGUTAN_ULTIMATE_ID = OWAttackIds.ORANGUTAN_ULTIMATE;
+    public static final int JELLYFISH_SECONDARY_ID = OWAttackIds.JELLYFISH_SECONDARY;
+    public static final int JELLYFISH_ULTIMATE_ID = OWAttackIds.JELLYFISH_ULTIMATE;
     public static final int VULTURE_SOAR_ID = OWAttackIds.VULTURE_SOAR;
     public static final int VULTURE_GUST_ID = OWAttackIds.VULTURE_GUST;
     public static final int VULTURE_ULTIMATE_ID = OWAttackIds.VULTURE_ULTIMATE;
@@ -195,6 +197,7 @@ public class OWAttacksHandler {
 
         registerCardOrigin(TarantulaEntity.class, 80, 0);
         register(TarantulaEntity.class, TarantulaAttacks.WEB_GRAPPLE);
+        register(TarantulaEntity.class, TarantulaAttacks.HAIR_STORM);
 
         registerCardOrigin(GorillaEntity.class, 0, 120);
         registerComboMaxTimer(GorillaEntity.class, 13);
@@ -289,6 +292,8 @@ public class OWAttacksHandler {
         register(net.tiew.operationWild.entity.animals.flying.VultureEntity.class, VultureAttacks.SOAR);
 
         registerCardOrigin(net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.class, 80, 80);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.class,
+                OWAttacksConstants.Oarfish.COMBO_TIME_TO_HIT + 2);
         register(net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.class, OarfishAttacks.SECONDARY);
         register(net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.class, OarfishAttacks.ULTIMATE);
 
@@ -301,6 +306,10 @@ public class OWAttacksHandler {
         registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.class, OWAttacksConstants.Mole.COMBO_TIME_TO_HIT + 2);
         register(net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.class, MoleAttacks.SECONDARY);
         register(net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.class, MoleAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.class, 60, 140);
+        register(net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.class, JellyfishAttacks.SECONDARY);
+        register(net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.class, JellyfishAttacks.ULTIMATE);
     }
 
     public static List<OWAttack> getAttacks(Class<?> entityClass) {
@@ -738,9 +747,14 @@ public class OWAttacksHandler {
                 OW_ATTACK_1,
                 0,
                 entity -> { },
-                0
-        ).withUnlockCondition(entity -> false)
-                .withUnlockProgress(entity -> 0f);
+                OWAttacksConstants.KomodoDragon.ERUPTION_COOLDOWN_TICKS
+        ).withUnlockCondition(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity komodo
+                        && komodo.getUltimateKillCount() >= OWAttacksConstants.KomodoDragon.ERUPTION_KILLS_REQUIRED)
+                .withUnlockProgress(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity komodo
+                        ? Math.min(1f, (float) komodo.getUltimateKillCount() / OWAttacksConstants.KomodoDragon.ERUPTION_KILLS_REQUIRED) : 0f)
+                .withUnlockCounter(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity komodo
+                        ? komodo.getUltimateKillCount() : 0, OWAttacksConstants.KomodoDragon.ERUPTION_KILLS_REQUIRED)
+                .withUltimateDuration(OWAttacksConstants.KomodoDragon.ERUPTION_DURATION_MS);
     }
 
     public static class RhinocerosAttacks {
@@ -758,9 +772,14 @@ public class OWAttacksHandler {
                 OW_ATTACK_1,
                 0,
                 entity -> { },
-                0
-        ).withUnlockCondition(entity -> false)
-                .withUnlockProgress(entity -> 0f);
+                OWAttacksConstants.Rhinoceros.THUNDER_COOLDOWN_TICKS
+        ).withUnlockCondition(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity rhino
+                        && rhino.getUltimateKillCount() >= OWAttacksConstants.Rhinoceros.THUNDER_KILLS_REQUIRED)
+                .withUnlockProgress(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity rhino
+                        ? Math.min(1f, (float) rhino.getUltimateKillCount() / OWAttacksConstants.Rhinoceros.THUNDER_KILLS_REQUIRED) : 0f)
+                .withUnlockCounter(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity rhino
+                        ? rhino.getUltimateKillCount() : 0, OWAttacksConstants.Rhinoceros.THUNDER_KILLS_REQUIRED)
+                .withUltimateDuration(OWAttacksConstants.Rhinoceros.THUNDER_DURATION_MS);
     }
 
     public static class WalrusAttacks {
@@ -950,14 +969,9 @@ public class OWAttacksHandler {
                 OW_ATTACK_1,
                 0,
                 entity -> { },
-                OWAttacksConstants.Orangutan.FRACAS_COOLDOWN_TICKS
-        ).withUnlockCondition(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity orangutan
-                        && orangutan.getUltimateKillCount() >= OWAttacksConstants.Orangutan.FRACAS_KILLS_REQUIRED)
-                .withUnlockProgress(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity orangutan
-                        ? Math.min(1f, (float) orangutan.getUltimateKillCount() / OWAttacksConstants.Orangutan.FRACAS_KILLS_REQUIRED) : 0f)
-                .withUnlockCounter(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity orangutan
-                        ? orangutan.getUltimateKillCount() : 0, OWAttacksConstants.Orangutan.FRACAS_KILLS_REQUIRED)
-                .withUltimateDuration(OWAttacksConstants.Orangutan.FRACAS_DURATION_MS);
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
     }
 
     public static class OarfishAttacks {
@@ -965,7 +979,7 @@ public class OWAttacksHandler {
         public static final OWAttack SECONDARY = new OWAttack(
                 OARFISH_SECONDARY_ID,
                 OW_ATTACK_0,
-                0,
+                OWAttacksConstants.Oarfish.COIL_ENERGY,
                 entity -> { },
                 0
         );
@@ -975,11 +989,38 @@ public class OWAttacksHandler {
                 OW_ATTACK_1,
                 0,
                 entity -> { },
-                0
+                OWAttacksConstants.Oarfish.TSUNAMI_COOLDOWN_TICKS
         ).withUnlockCondition(entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.OarfishEntity oarfish
                         && oarfish.getUltimateKillCount() >= net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.ULTIMATE_KILLS_REQUIRED)
                 .withUnlockProgress(entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.OarfishEntity oarfish
-                        ? Math.min(1f, (float) oarfish.getUltimateKillCount() / net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.ULTIMATE_KILLS_REQUIRED) : 0f);
+                        ? Math.min(1f, (float) oarfish.getUltimateKillCount() / net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.ULTIMATE_KILLS_REQUIRED) : 0f)
+                .withUnlockCounter(entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.OarfishEntity oarfish
+                        ? oarfish.getUltimateKillCount() : 0, net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.ULTIMATE_KILLS_REQUIRED)
+                .withUltimateDuration((OWAttacksConstants.Oarfish.TSUNAMI_CAST_TICK + OWAttacksConstants.Oarfish.WAVE_LIFETIME_TICKS) * 50L);
+    }
+
+    public static class JellyfishAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                JELLYFISH_SECONDARY_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                JELLYFISH_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity jellyfish
+                        && jellyfish.getUltimateKillCount() >= net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.ULTIMATE_KILLS_REQUIRED)
+                .withUnlockProgress(entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity jellyfish
+                        ? Math.min(1f, (float) jellyfish.getUltimateKillCount() / net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.ULTIMATE_KILLS_REQUIRED) : 0f)
+                .withUnlockCounter(entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity jellyfish
+                        ? jellyfish.getUltimateKillCount() : 0, net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.ULTIMATE_KILLS_REQUIRED);
     }
 
     public static class WhaleAttacks {
@@ -997,9 +1038,9 @@ public class OWAttacksHandler {
                 OW_ATTACK_1,
                 0,
                 entity -> { },
-                0
-        ).withUnlockCondition(entity -> false)
-                .withUnlockProgress(entity -> 0f);
+                OWAttacksConstants.Whale.VOYAGE_COOLDOWN_TICKS
+        ).withUnlockCondition(entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity whale && whale.isTame())
+                .withUnlockProgress(entity -> 1f);
     }
 
     public static class CondorAttacks {
@@ -1015,7 +1056,7 @@ public class OWAttacksHandler {
         public static final OWAttack WIND_BLAST = new OWAttack(
                 CONDOR_WIND_ID,
                 OW_ATTACK_0,
-                OWAttacksConstants.Condor.TALON_ENERGY,
+                OWAttacksConstants.Condor.WIND_ENERGY,
                 entity -> { },
                 0
         );
@@ -1025,9 +1066,13 @@ public class OWAttacksHandler {
                 OW_ATTACK_1,
                 0,
                 entity -> { },
-                0
-        ).withUnlockCondition(entity -> false)
-                .withUnlockProgress(entity -> 0f);
+                OWAttacksConstants.Condor.DIVE_COOLDOWN_TICKS
+        ).withUnlockCondition(entity -> entity instanceof CondorEntity condor
+                        && condor.getUltimateKillCount() >= OWAttacksConstants.Condor.DIVE_KILLS_REQUIRED)
+                .withUnlockProgress(entity -> entity instanceof CondorEntity condor
+                        ? Math.min(1f, (float) condor.getUltimateKillCount() / OWAttacksConstants.Condor.DIVE_KILLS_REQUIRED) : 0f)
+                .withUnlockCounter(entity -> entity instanceof CondorEntity condor
+                        ? condor.getUltimateKillCount() : 0, OWAttacksConstants.Condor.DIVE_KILLS_REQUIRED);
     }
 
     public static class LionAttacks {
@@ -1177,6 +1222,18 @@ public class OWAttacksHandler {
                 entity -> ((TarantulaEntity) entity).useWeb(),
                 OWAttacksConstants.Tarantula.WEB_COOLDOWN_TICKS
         );
+
+        public static final OWAttack HAIR_STORM = new OWAttack(
+                OWAttackIds.TARANTULA_HAIR_STORM,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                OWAttacksConstants.Tarantula.HAIR_COOLDOWN_TICKS
+        ).withUnlockCondition(entity -> entity instanceof TarantulaEntity tarantula && tarantula.isHairStormArmed())
+                .withUnlockProgress(entity -> entity instanceof TarantulaEntity tarantula
+                        ? Math.min(1f, (float) tarantula.getHairCharge() / OWAttacksConstants.Tarantula.HAIR_HITS_REQUIRED) : 0f)
+                .withUnlockCounter(entity -> entity instanceof TarantulaEntity tarantula ? tarantula.getHairCharge() : 0,
+                        OWAttacksConstants.Tarantula.HAIR_HITS_REQUIRED);
     }
 
     public static class ChameleonPassives {

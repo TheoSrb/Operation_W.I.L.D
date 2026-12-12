@@ -139,6 +139,9 @@ public class OWAdvancementProvider extends AdvancementProvider {
             AdvancementHolder oarfishTamingAdvancement =
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.OARFISH_SPAWN_EGG.get(), OWEntityRegistry.OARFISH.get(), "ribbon_of_the_abyss", AdvancementType.GOAL);
 
+            AdvancementHolder jellyfishTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.JELLYFISH_SPAWN_EGG.get(), OWEntityRegistry.JELLYFISH.get(), "living_current", AdvancementType.GOAL);
+
             AdvancementHolder slothTamingAdvancement =
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.SLOTH_SPAWN_EGG.get(), OWEntityRegistry.SLOTH.get(), "slow_and_steady", AdvancementType.GOAL);
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.ORANGUTAN_SPAWN_EGG.get(), OWEntityRegistry.ORANGUTAN.get(), "lord_of_the_canopy", AdvancementType.GOAL);

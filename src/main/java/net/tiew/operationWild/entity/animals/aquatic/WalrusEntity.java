@@ -688,6 +688,12 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
     }
 
     @Override
+    public void onStunned() {
+        super.onStunned();
+        releaseBlubber();
+    }
+
+    @Override
     protected boolean isImmobile() {
         return super.isImmobile() || isWallWindup();
     }

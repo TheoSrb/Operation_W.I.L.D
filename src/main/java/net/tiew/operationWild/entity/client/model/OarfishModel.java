@@ -2,6 +2,7 @@ package net.tiew.operationWild.entity.client.model;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.KeyframeAnimations;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -22,7 +23,7 @@ import net.tiew.operationWild.entity.client.animation.OWSedationAnimator;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
-public class OarfishModel<T extends OarfishEntity> extends HierarchicalModel<T> {
+public class OarfishModel<T extends OarfishEntity> extends OWComboModel<T> {
 
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "oarfish_default"), "main");
 
@@ -125,12 +126,23 @@ public class OarfishModel<T extends OarfishEntity> extends HierarchicalModel<T> 
     }
 
     @Override
+    protected AnimationDefinition comboAnimation(int index) {
+        return switch (index) {
+            case 1 -> OarfishAnimations.ATTACK_1;
+            case 2 -> OarfishAnimations.ATTACK_2;
+            case 3 -> OarfishAnimations.ATTACK_3;
+            default -> null;
+        };
+    }
+
+    @Override
     public void setupAnim(T oarfish, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         this.root().getAllParts().forEach(ModelPart::resetPose);
         float pt = Mth.clamp(ageInTicks - oarfish.tickCount, 0f, 1f);
 
-        if (Math.abs(externalRiderPitch) > 0.01f) this.ALL2.xRot = externalRiderPitch * Mth.DEG_TO_RAD;
-        if (Math.abs(externalBankRoll) > 0.01f) this.ALL2.zRot = externalBankRoll * Mth.DEG_TO_RAD;
+        float upright = 1f - smoothStep(oarfish.coilBlend(pt));
+        if (Math.abs(externalRiderPitch) > 0.01f) this.ALL2.xRot = externalRiderPitch * upright * Mth.DEG_TO_RAD;
+        if (Math.abs(externalBankRoll) > 0.01f) this.ALL2.zRot = externalBankRoll * upright * Mth.DEG_TO_RAD;
 
         OWSedationAnimationSet sedationSet = oarfish.isSedatedOnLand() ? SEDATION_LAND : SEDATION;
         float sedation = OWSedationAnimator.weight(oarfish, sedationSet, ageInTicks);
@@ -169,15 +181,24 @@ public class OarfishModel<T extends OarfishEntity> extends HierarchicalModel<T> 
             return;
         }
 
-        this.applyHeadRotation(netHeadYaw, headPitch);
+        float coil = smoothStep(oarfish.coilBlend(pt));
+        this.animateWeighted(oarfish.coilAnimationState, OarfishAnimations.COIL, ageInTicks, 1.0f, coil);
+        this.animateWeighted(oarfish.coilSqueezeAnimationState, OarfishAnimations.COIL_SQUEEZE, ageInTicks, 1.0f, coil);
+        float free = 1f - coil;
+        if (free <= 0.001f) return;
+
+        this.applyHeadRotation(netHeadYaw * free, headPitch * free);
 
         float moving = smoothStep(Math.min(limbSwingAmount * MOVING_WEIGHT_FACTOR, 1f));
         float fast = smoothStep(oarfish.runBlend(pt));
         float idle = 1f - moving;
 
-        if (idle > 0.001f) KeyframeAnimations.animate(this, OarfishAnimations.MISC_IDLE, time, idle, ANIM_VECTOR);
-        if (moving * (1f - fast) > 0.001f) KeyframeAnimations.animate(this, OarfishAnimations.MOVE_SWIM, time, moving * (1f - fast), ANIM_VECTOR);
-        if (moving * fast > 0.001f) KeyframeAnimations.animate(this, OarfishAnimations.MOVE_SWIM_FAST, time, moving * fast, ANIM_VECTOR);
+        if (idle * free > 0.001f) KeyframeAnimations.animate(this, OarfishAnimations.MISC_IDLE, time, idle * free, ANIM_VECTOR);
+        if (moving * (1f - fast) * free > 0.001f) KeyframeAnimations.animate(this, OarfishAnimations.MOVE_SWIM, time, moving * (1f - fast) * free, ANIM_VECTOR);
+        if (moving * fast * free > 0.001f) KeyframeAnimations.animate(this, OarfishAnimations.MOVE_SWIM_FAST, time, moving * fast * free, ANIM_VECTOR);
+
+        this.animateCombos(oarfish, ageInTicks);
+        this.animateWeighted(oarfish.tsunamiAnimationState, OarfishAnimations.TSUNAMI, ageInTicks, 1.0f, free);
     }
 
     private void driftTail(T oarfish, float pt, float strength) {

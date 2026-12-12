@@ -2535,4 +2535,10 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
     protected int experienceRewardMax() {
         return 10;
     }
+
+    @Override
+    public void onStunned() {
+        super.onStunned();
+        cancelMouthSlamCharge();
+    }
 }

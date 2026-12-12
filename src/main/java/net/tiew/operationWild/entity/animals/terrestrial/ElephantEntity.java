@@ -1333,6 +1333,13 @@ public class ElephantEntity extends OWEntity implements IOWEntity, IOWTamable, I
     }
 
     @Override
+    public void onStunned() {
+        super.onStunned();
+        cancelShoulderBash();
+        stopTrunkAction();
+    }
+
+    @Override
     protected boolean isImmobile() {
         return this.isEarthquakeGesture() || isSlammingCombo() || this.isAlarming()
                 || (this.isShoulderBashing() && !this.isVehicle());

@@ -42,6 +42,7 @@ public class ModEventBusEvents {
         event.put(OWEntityRegistry.RHINOCEROS.get(), net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity.createAttributes().build());
         event.put(OWEntityRegistry.WALRUS.get(), net.tiew.operationWild.entity.animals.aquatic.WalrusEntity.createAttributes().build());
         event.put(OWEntityRegistry.MANTA.get(), net.tiew.operationWild.entity.animals.aquatic.MantaEntity.createAttributes().build());
+        event.put(OWEntityRegistry.JELLYFISH.get(), net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.createAttributes().build());
         event.put(OWEntityRegistry.OARFISH.get(), net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.createAttributes().build());
         event.put(OWEntityRegistry.SLOTH.get(), net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.createAttributes().build());
         event.put(OWEntityRegistry.ORANGUTAN.get(), net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.createAttributes().build());
@@ -115,5 +116,7 @@ public class ModEventBusEvents {
                 net.tiew.operationWild.entity.animals.aquatic.MantaEntity::checkMantaSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
         event.register(OWEntityRegistry.HAMMERHEAD_SHARK.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR,
                 net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity::checkHammerheadSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
+        event.register(OWEntityRegistry.JELLYFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR,
+                net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity::checkJellyfishSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
     }
 }

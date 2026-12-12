@@ -419,22 +419,31 @@ public class OWAttacksInformation {
 
         PROFILES.put(net.tiew.operationWild.entity.animals.flying.CondorEntity.class, new EntityProfile(
 
-                new AttackSlot(196, 100, "LMB",
+                new AttackSlot(176, 100, "LMB",
                         title("ow.attacks.condor.combo.title"),
                         e -> desc("ow.attacks.condor.combo.desc",
                                 val("0.8"), val(e.getDamageToClient() / 3))
                 ),
 
-                new AttackSlot(216, 100, "RMB",
+                new AttackSlot(196, 100, "RMB",
                         title("ow.attacks.condor.talons.title"),
                         e -> desc("ow.attacks.condor.talons.desc",
                                 val(OWAttacksConstants.Condor.ENEMY_MAX_CARRY_TICKS / 20),
                                 val(OWAttacksConstants.Condor.TALON_COOLDOWN_TICKS / 20))
                 ),
 
+                new AttackSlot(216, 100, "RMB",
+                        title("ow.attacks.condor.wind.title"),
+                        e -> desc("ow.attacks.condor.wind.desc",
+                                val((int) OWAttacksConstants.Condor.WIND_RADIUS),
+                                val(OWAttacksConstants.Condor.WIND_COOLDOWN_TICKS / 20))
+                ),
+
                 new AttackSlot(236, 100, "X",
                         title("ow.attacks.condor.storm.title"),
-                        e -> desc("ow.attacks.condor.storm.desc")
+                        e -> desc("ow.attacks.condor.storm.desc",
+                                val((int) OWAttacksConstants.Condor.DIVE_MIN_HEIGHT),
+                                val(OWAttacksConstants.Condor.DIVE_COOLDOWN_TICKS / 20))
                 ),
 
                 new AttackSlot(-1, -1, "",
@@ -499,12 +508,15 @@ public class OWAttacksInformation {
 
                 new AttackSlot(120, 40, "RMB",
                         title("ow.attacks.komodo_dragon.secondary_2.title"),
-                        e -> desc("ow.attacks.komodo_dragon.secondary_2.desc")
+                        e -> desc("ow.attacks.komodo_dragon.secondary_2.desc",
+                                val((int) OWAttacksConstants.KomodoDragon.GAZE_RANGE))
                 ),
 
                 new AttackSlot(140, 40, "X",
                         title("ow.attacks.komodo_dragon.ultimate.title"),
-                        e -> desc("ow.attacks.komodo_dragon.ultimate.desc")
+                        e -> desc("ow.attacks.komodo_dragon.ultimate.desc",
+                                val((int) OWAttacksConstants.KomodoDragon.ERUPTION_RAIN_MAX_RADIUS),
+                                val(OWAttacksConstants.KomodoDragon.ERUPTION_COOLDOWN_TICKS / 20))
                 ),
 
                 new AttackSlot(-1, -1, "",
@@ -535,7 +547,9 @@ public class OWAttacksInformation {
 
                 new AttackSlot(236, 220, "X",
                         title("ow.attacks.rhinoceros.ultimate.title"),
-                        e -> desc("ow.attacks.rhinoceros.ultimate.desc")
+                        e -> desc("ow.attacks.rhinoceros.ultimate.desc",
+                                val((int) (OWAttacksConstants.Rhinoceros.THUNDER_START + OWAttacksConstants.Rhinoceros.THUNDER_ROWS - 1)),
+                                val(OWAttacksConstants.Rhinoceros.THUNDER_COOLDOWN_TICKS / 20))
                 ),
 
                 new AttackSlot(-1, -1, "",
@@ -677,17 +691,51 @@ public class OWAttacksInformation {
 
         PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.class, new EntityProfile(
 
-                null,
+                new AttackSlot(80, 80, "LMB",
+                        title("ow.attacks.oarfish.combo.title"),
+                        e -> desc("ow.attacks.oarfish.combo.desc")
+                ),
 
                 new AttackSlot(100, 80, "RMB",
                         title("ow.attacks.oarfish.secondary.title"),
-                        e -> desc("ow.attacks.oarfish.secondary.desc")
+                        e -> desc("ow.attacks.oarfish.secondary.desc",
+                                val((int) OWAttacksConstants.Oarfish.COIL_RANGE),
+                                val((int) (OWAttacksConstants.Oarfish.COIL_DAMAGE_SHARE * 100f)),
+                                val(OWAttacksConstants.Oarfish.COIL_HOLD_TICKS / 20))
                 ),
 
                 new AttackSlot(120, 80, "X",
                         title("ow.attacks.oarfish.ultimate.title"),
                         e -> desc("ow.attacks.oarfish.ultimate.desc",
-                                val(net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.ULTIMATE_KILLS_REQUIRED))
+                                val(net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.ULTIMATE_KILLS_REQUIRED),
+                                val(OWAttacksConstants.Oarfish.TSUNAMI_COOLDOWN_TICKS / 20))
+                ),
+
+                null
+
+        ));
+
+        PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.class, new EntityProfile(
+
+                null,
+
+                new AttackSlot(80, 140, "RMB",
+                        title("ow.attacks.jellyfish.secondary.title"),
+                        e -> desc("ow.attacks.jellyfish.secondary.desc",
+                                val((float) net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.ARC_RANGE),
+                                val(net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.ARC_DAMAGE_FACTOR * 100f),
+                                val(net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.ARC_MAX_TICKS / 20f),
+                                val(net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.ARC_COOLDOWN_TICKS / 20f))
+                ),
+
+                new AttackSlot(100, 140, "X",
+                        title("ow.attacks.jellyfish.ultimate.title"),
+                        e -> desc("ow.attacks.jellyfish.ultimate.desc",
+                                val(net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.ULTIMATE_KILLS_REQUIRED),
+                                val((float) net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.SHOCKWAVE_RADIUS),
+                                val(net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.SHOCKWAVE_STUN_TICKS / 20f),
+                                val(net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.SHOCKWAVE_SLOW_TICKS / 20f),
+                                val(net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.SHOCKWAVE_JAM_TICKS / 20f))
                 ),
 
                 null
@@ -762,9 +810,7 @@ public class OWAttacksInformation {
 
                 new AttackSlot(236, 160, "X",
                         title("ow.attacks.orangutan.ultimate.title"),
-                        e -> desc("ow.attacks.orangutan.ultimate.desc",
-                                val(OWAttacksConstants.Orangutan.FRACAS_KILLS_REQUIRED),
-                                val((int) (OWAttacksConstants.Orangutan.FRACAS_START + OWAttacksConstants.Orangutan.FRACAS_ROWS - 1)))
+                        e -> desc("ow.attacks.orangutan.ultimate.desc")
                 ),
 
                 null
@@ -789,7 +835,7 @@ public class OWAttacksInformation {
 
                 new AttackSlot(236, 200, "X",
                         title("ow.attacks.whale.ultimate.title"),
-                        e -> desc("ow.attacks.whale.ultimate.desc")
+                        e -> desc("ow.attacks.whale.ultimate.desc", val(net.tiew.operationWild.entity.misc.WhaleVoyageChart.RANGE), val(OWAttacksConstants.Whale.VOYAGE_COOLDOWN_TICKS / 20))
                 ),
 
                 new AttackSlot(-1, -1, "",
@@ -1073,7 +1119,12 @@ public class OWAttacksInformation {
                                 val(OWAttacksConstants.Tarantula.WEB_COOLDOWN_TICKS / 20f))
                 ),
 
-                null,
+                new AttackSlot(120, 0, "X",
+                        title("ow.attacks.tarantula.hair_storm.title"),
+                        e -> desc("ow.attacks.tarantula.hair_storm.desc",
+                                val((int) OWAttacksConstants.Tarantula.HAIR_SPREAD),
+                                val(OWAttacksConstants.Tarantula.HAIR_COOLDOWN_TICKS / 20))
+                ),
 
                 new AttackSlot(-1, -1, "",
                         title("ow.attacks.tarantula.climbing_instinct.title"),

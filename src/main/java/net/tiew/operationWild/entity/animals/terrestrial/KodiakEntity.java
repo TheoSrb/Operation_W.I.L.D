@@ -489,6 +489,12 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
     }
 
     @Override
+    public void onStunned() {
+        super.onStunned();
+        cancelPawSlamCharge();
+    }
+
+    @Override
     protected boolean isImmobile() {
         return this.isRubs() || this.isPawSlamCharging() || this.isPawSlamStriking() || this.isForaging();
     }

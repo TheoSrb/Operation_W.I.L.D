@@ -109,6 +109,7 @@ public class OWTags {
         public static final TagKey<Item> MANTA_FOOD = tag("manta_food");
         public static final TagKey<Item> HAMMERHEAD_SHARK_FOOD = tag("hammerhead_shark_food");
         public static final TagKey<Item> OARFISH_FOOD = tag("oarfish_food");
+        public static final TagKey<Item> JELLYFISH_FOOD = tag("jellyfish_food");
 
         public static final TagKey<Item> VULTURE_FOOD = tag("vulture_food");
 

@@ -97,6 +97,10 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
             net.tiew.operationWild.entity.OWCarriedCompanions.selectSlot(player, slot);
             return;
         }
+        if (packet.attackId() == OWAttackIds.TARANTULA_HAIR_STORM) {
+            if (packet.action() == ACTION_EXECUTE && !tarantula.activateHairStorm()) reject(player, tarantula, packet);
+            return;
+        }
         if (packet.action() == ACTION_EXECUTE) {
             if (!tarantula.isWebAttached()) net.tiew.operationWild.entity.OWCarriedCompanions.selectSlot(player, slot);
             tarantula.useWeb();
@@ -107,7 +111,7 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
         context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
 
-            if (packet.attackId() == OWAttackIds.WEB_GRAPPLE) {
+            if (packet.attackId() == OWAttackIds.WEB_GRAPPLE || packet.attackId() == OWAttackIds.TARANTULA_HAIR_STORM) {
                 handleTarantula(packet, player);
                 return;
             }
@@ -175,6 +179,14 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                 if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity whale) {
                     if (packet.action() == ACTION_CHARGE_START) whale.startSiphon();
                     else if (packet.action() == ACTION_CHARGE_RELEASE || packet.action() == ACTION_CHARGE_CANCEL) whale.releaseSiphon();
+                }
+                return;
+            }
+
+            if (packet.attackId() == OWAttackIds.JELLYFISH_SECONDARY) {
+                if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity jellyfish) {
+                    if (packet.action() == ACTION_CHARGE_START && !jellyfish.startArc()) reject(player, entity, packet);
+                    else if (packet.action() == ACTION_CHARGE_CANCEL || packet.action() == ACTION_CHARGE_RELEASE) jellyfish.stopArc();
                 }
                 return;
             }
@@ -299,6 +311,11 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                 return;
             }
 
+            if (packet.attackId() == OWAttackIds.CONDOR_WIND) {
+                if (entity instanceof net.tiew.operationWild.entity.animals.flying.CondorEntity condorWind && packet.action() == ACTION_EXECUTE) condorWind.useWind();
+                return;
+            }
+
             if (packet.attackId() == OWAttackIds.ABYSSAL_GRAB
                     && entity instanceof net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity squid) {
                 switch (packet.action()) {
@@ -348,7 +365,17 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                         return;
                     }
 
-                    if (packet.attackId() == OWAttackIds.KOMODO_SECONDARY_2) return;
+                    if (packet.attackId() == OWAttackIds.OARFISH_SECONDARY) {
+                        if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.OarfishEntity oarfishCoil)
+                            oarfishCoil.requestCoil(Float.floatToRawIntBits(packet.value()));
+                        return;
+                    }
+
+                    if (packet.attackId() == OWAttackIds.KOMODO_SECONDARY_2) {
+                        if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity komodoGaze)
+                            komodoGaze.toggleGaze(Float.floatToRawIntBits(packet.value()));
+                        return;
+                    }
 
                     if (packet.attackId() == OWAttackIds.HIPPO_ROLL) {
                         if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.HippopotamusEntity hippo)
@@ -445,10 +472,25 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                         case OWAttackIds.MOLE_ULTIMATE ->
                                 entity instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity moleMounds
                                         && moleMounds.activateMolehills();
-                        case OWAttackIds.ORANGUTAN_ULTIMATE ->
-                                entity instanceof net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity orangutanFracas
-                                        && orangutanFracas.activateFracas();
-                        case OWAttackIds.KOMODO_ULTIMATE, OWAttackIds.RHINO_ULTIMATE, OWAttackIds.VULTURE_ULTIMATE -> false;
+                        case OWAttackIds.CONDOR_STORM ->
+                                entity instanceof net.tiew.operationWild.entity.animals.flying.CondorEntity condorDive
+                                        && condorDive.activateDive();
+                        case OWAttackIds.RHINO_ULTIMATE ->
+                                entity instanceof net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity rhinoThunder
+                                        && rhinoThunder.activateThunder();
+                        case OWAttackIds.JELLYFISH_ULTIMATE ->
+                                entity instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity jellyfishWave
+                                        && jellyfishWave.activateShockwave();
+                        case OWAttackIds.KOMODO_ULTIMATE ->
+                                entity instanceof net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity komodoEruption
+                                        && komodoEruption.activateEruption();
+                        case OWAttackIds.OARFISH_ULTIMATE ->
+                                entity instanceof net.tiew.operationWild.entity.animals.aquatic.OarfishEntity oarfishTsunami
+                                        && oarfishTsunami.activateTsunami();
+                        case OWAttackIds.WHALE_ULTIMATE ->
+                                entity instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity voyagingWhale
+                                        && voyagingWhale.startVoyage(player, Float.floatToRawIntBits(packet.value()));
+                        case OWAttackIds.ORANGUTAN_ULTIMATE, OWAttackIds.VULTURE_ULTIMATE -> false;
                         default -> true;
                     };
 

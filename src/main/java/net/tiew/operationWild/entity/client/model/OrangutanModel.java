@@ -343,7 +343,6 @@ public class OrangutanModel<T extends OrangutanEntity> extends OWComboModel<T> i
         if (isFirstPersonRider(orangutan)) this.ALL.xRot = xBefore;
         else this.flipXRot += this.ALL.xRot - xBefore;
         animateOneShot(orangutan.heelImpactState, OrangutanAnimations.HEEL_IMPACT, ageInTicks);
-        animateOneShot(orangutan.fracasAnimationState, OrangutanAnimations.FRACAS, ageInTicks);
     }
 
     private void animateCanopy(T orangutan, float ageInTicks, float partialTick, float climb, float hang, float leap, float mantle, long mantleMs) {

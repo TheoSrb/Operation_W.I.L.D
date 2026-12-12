@@ -84,7 +84,7 @@ public class OWPisteNode {
     public List<Integer> getAttackIds() { return Collections.unmodifiableList(attackIds); }
 
     /** Vrai si ce palier propose un choix définitif entre deux attaques. */
-    public boolean isAttackChoice() { return type == Type.ATTACK && attackIds.size() >= 2; }
+    public boolean isAttackChoice() { return type == Type.ATTACK && !attackIds.isEmpty(); }
 
     public int getId() { return id; }
 

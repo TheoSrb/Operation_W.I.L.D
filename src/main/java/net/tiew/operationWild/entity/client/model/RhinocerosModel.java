@@ -256,7 +256,7 @@ public class RhinocerosModel<T extends RhinocerosEntity> extends OWComboModel<T>
         float stun = rhinoceros.stunBlend(pt);
         float charge = Mth.clamp(paw + run + stun, 0f, 1f);
 
-        float gaze = rhinoceros.chargeImpactAnimationState.isStarted() ? 0f : 1f - charge;
+        float gaze = rhinoceros.chargeImpactAnimationState.isStarted() || rhinoceros.thunderAnimationState.isStarted() ? 0f : 1f - charge;
         this.applyHeadRotation(netHeadYaw * gaze, headPitch * gaze);
 
         animateCombos(rhinoceros, ageInTicks);
@@ -300,6 +300,7 @@ public class RhinocerosModel<T extends RhinocerosEntity> extends OWComboModel<T>
                 CHARGE_RUN_MIN_SPEED + CHARGE_RUN_SPEED_GAIN * rhinoceros.chargeSpeedRatio(), run);
         this.animateWeighted(rhinoceros.chargeStunAnimationState, RhinocerosAnimations.CHARGE_STUN, ageInTicks, 1.0f, stun);
         this.animate(rhinoceros.chargeImpactAnimationState, RhinocerosAnimations.CHARGE_IMPACT, ageInTicks, 1.0f);
+        this.animate(rhinoceros.thunderAnimationState, RhinocerosAnimations.THUNDER, ageInTicks, 1.0f);
     }
 
     private void captureBodyState(RhinocerosEntity rhinoceros) {

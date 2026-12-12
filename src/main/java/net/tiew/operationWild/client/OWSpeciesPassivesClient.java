@@ -632,8 +632,9 @@ public final class OWSpeciesPassivesClient {
         if (giraffeAllies.isEmpty()) return;
         int width = gui.guiWidth();
         int height = gui.guiHeight();
-        List<int[]> placed = new ArrayList<>();
+        List<float[]> placed = new ArrayList<>();
         Vec3 cam = camera.getPosition();
+        gui.flush();
 
         List<LivingEntity> allies = new ArrayList<>();
         for (int id : giraffeAllies) {
@@ -656,11 +657,11 @@ public final class OWSpeciesPassivesClient {
             shown += (ratio - shown) * 0.18f;
             giraffeShownRatio.put(ally.getId(), shown);
 
-            int x = Math.round(screen[0]) - BADGE_SIZE / 2;
-            int y = Math.round(screen[1]) - BADGE_SIZE;
+            float x = screen[0] - BADGE_SIZE / 2f;
+            float y = screen[1] - BADGE_SIZE;
             for (int pass = 0; pass < 6; pass++) {
                 boolean moved = false;
-                for (int[] other : placed) {
+                for (float[] other : placed) {
                     if (Math.abs(other[0] - x) < BADGE_SIZE + 1 && Math.abs(other[1] - y) < BADGE_SIZE + 1) {
                         x = x >= other[0] ? other[0] + BADGE_SIZE + 1 : other[0] - BADGE_SIZE - 1;
                         moved = true;
@@ -668,7 +669,7 @@ public final class OWSpeciesPassivesClient {
                 }
                 if (!moved) break;
             }
-            placed.add(new int[]{x, y});
+            placed.add(new float[]{x, y});
 
             drawBadge(gui, ally, x, y, shown, ratio, alpha);
         }
@@ -685,7 +686,7 @@ public final class OWSpeciesPassivesClient {
         return (Math.min(255, r) << 16) | (Math.min(255, g) << 8) | Math.min(255, b);
     }
 
-    private static void drawBadge(GuiGraphics gui, LivingEntity ally, int x, int y, float shown, float ratio, float alpha) {
+    private static void drawBadge(GuiGraphics gui, LivingEntity ally, float x, float y, float shown, float ratio, float alpha) {
         int color = healthColor(shown);
         boolean blink = ratio < 0.25f && (gameTick / 6) % 2 == 0;
         int lit = blink ? shade(color, 1.35f) : color;
@@ -693,7 +694,10 @@ public final class OWSpeciesPassivesClient {
 
         RenderSystem.disableDepthTest();
         gui.pose().pushPose();
-        gui.pose().translate(0, 0, 300);
+        gui.pose().translate(x, y, 300);
+        Matrix4f matrix = gui.pose().last().pose();
+        com.mojang.blaze3d.vertex.BufferBuilder pixels = com.mojang.blaze3d.vertex.Tesselator.getInstance().begin(
+                com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS, com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_COLOR);
         for (int py = 0; py < BADGE_SIZE; py++) {
             for (int px = 0; px < BADGE_SIZE; px++) {
                 int cell = BADGE_MASK[py][px];
@@ -709,8 +713,18 @@ public final class OWSpeciesPassivesClient {
                 } else {
                     argb = argb(0x101010, 0.55f * alpha);
                 }
-                gui.fill(x + px, y + py, x + px + 1, y + py + 1, argb);
+                pixels.addVertex(matrix, px, py, 0).setColor(argb);
+                pixels.addVertex(matrix, px, py + 1, 0).setColor(argb);
+                pixels.addVertex(matrix, px + 1, py + 1, 0).setColor(argb);
+                pixels.addVertex(matrix, px + 1, py, 0).setColor(argb);
             }
+        }
+        com.mojang.blaze3d.vertex.MeshData mesh = pixels.build();
+        if (mesh != null) {
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+            RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionColorShader);
+            com.mojang.blaze3d.vertex.BufferUploader.drawWithShader(mesh);
         }
         gui.pose().popPose();
 
@@ -725,10 +739,10 @@ public final class OWSpeciesPassivesClient {
             }
         } else if (ally instanceof AbstractClientPlayer other) {
             gui.pose().pushPose();
-            gui.pose().translate(0, 0, 310);
+            gui.pose().translate(x, y, 310);
             RenderSystem.enableBlend();
             RenderSystem.setShaderColor(1f, 1f, 1f, alpha);
-            PlayerFaceRenderer.draw(gui, other.getSkin(), x + 4, y + 4, 8);
+            PlayerFaceRenderer.draw(gui, other.getSkin(), 4, 4, 8);
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
             gui.pose().popPose();
         } else {

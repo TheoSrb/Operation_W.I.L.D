@@ -111,7 +111,7 @@ public class OWPisteGraph {
             OWPisteNode n = nodes.get(id);
             if (n == null) throw new IllegalArgumentException("attack() sur un nœud inexistant: " + id);
             n.addAttack(attackA);
-            n.addAttack(attackB);
+            if (attackB >= 0) n.addAttack(attackB);
             return this;
         }
 

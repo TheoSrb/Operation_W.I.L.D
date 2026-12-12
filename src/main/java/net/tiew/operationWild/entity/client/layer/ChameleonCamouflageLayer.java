@@ -39,10 +39,12 @@ public class ChameleonCamouflageLayer<T extends LivingEntity, M extends EntityMo
                        float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks,
                        float netHeadYaw, float headPitch) {
 
-        double healthTier = entity.getMaxHealth() / 4;
-        if (entity.getHealth() < healthTier) renderOverlay(poseStack, bufferSource, BLOODY_STAGE_2_TEXTURE, packedLight);
-        else if (entity.getHealth() < healthTier * 2) renderOverlay(poseStack, bufferSource, BLOODY_STAGE_1_TEXTURE, packedLight);
-        else if (entity.getHealth() < healthTier * 3) renderOverlay(poseStack, bufferSource, BLOODY_STAGE_0_TEXTURE, packedLight);
+        if (entity instanceof ChameleonEntity) {
+            double healthTier = entity.getMaxHealth() / 4;
+            if (entity.getHealth() < healthTier) renderOverlay(poseStack, bufferSource, BLOODY_STAGE_2_TEXTURE, packedLight);
+            else if (entity.getHealth() < healthTier * 2) renderOverlay(poseStack, bufferSource, BLOODY_STAGE_1_TEXTURE, packedLight);
+            else if (entity.getHealth() < healthTier * 3) renderOverlay(poseStack, bufferSource, BLOODY_STAGE_0_TEXTURE, packedLight);
+        }
 
         ChameleonEntity source = ChameleonCamouflage.mimicSource(entity);
         if (source == null) return;

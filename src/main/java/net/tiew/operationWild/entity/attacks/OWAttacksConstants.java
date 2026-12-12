@@ -1082,6 +1082,35 @@ public class OWAttacksConstants {
         public static final float EXHAUSTED_MARGIN = 0.5f;
         public static final float CARRY_ENERGY_PER_TICK = 0.25f;
         public static final int SOFT_LANDING_MAX_TICKS = 200;
+
+        public static final float WIND_ENERGY = 35f;
+        public static final int WIND_COOLDOWN_TICKS = 160;
+        public static final int WIND_TICKS = 36;
+        public static final int WIND_FIRST_PULSE = 14;
+        public static final int WIND_SECOND_PULSE = 24;
+        public static final double WIND_RADIUS = 6.5;
+        public static final double WIND_PUSH = 1.5;
+        public static final double WIND_PUSH_SECOND = 0.9;
+        public static final double WIND_LIFT = 0.35;
+
+        public static final int DIVE_KILLS_REQUIRED = 5;
+        public static final int DIVE_COOLDOWN_TICKS = 900;
+        public static final double DIVE_MIN_HEIGHT = 6.0;
+        public static final int DIVE_WINDUP_TICKS = 9;
+        public static final int DIVE_MAX_TICKS = 100;
+        public static final int DIVE_IMPACT_TICKS = 24;
+        public static final double DIVE_SPEED_START = 0.75;
+        public static final double DIVE_SPEED_MAX = 2.4;
+        public static final double DIVE_ACCELERATION = 0.11;
+        public static final float DIVE_MIN_PITCH = 38f;
+        public static final float DIVE_DAMAGE_MIN = 1.2f;
+        public static final float DIVE_DAMAGE_MAX = 4.0f;
+        public static final float DIVE_DAMAGE_PER_BLOCK = 0.1f;
+        public static final double DIVE_RADIUS_MIN = 3.0;
+        public static final double DIVE_RADIUS_MAX = 6.5;
+        public static final double DIVE_RADIUS_PER_BLOCK = 0.12;
+        public static final double DIVE_LIFT = 0.85;
+        public static final double DIVE_PUSH = 1.1;
     }
 
     public static class Slide {
@@ -1403,6 +1432,23 @@ public class OWAttacksConstants {
         public static final double COCOON_MAX_SLOW = 0.75;
         public static final int STRONG_SILK_TIME_FACTOR = 2;
         public static final float STRONG_SILK_DRAIN_FACTOR = 0.5f;
+
+        public static final int HAIR_HITS_REQUIRED = 6;
+        public static final int HAIR_COOLDOWN_TICKS = 700;
+        public static final int HAIR_TICKS = 52;
+        public static final int[] HAIR_BURST_TICKS = {11, 18, 24, 31};
+        public static final int[] HAIR_BURST_COUNTS = {10, 10, 12, 26};
+        public static final double HAIR_FORWARD = 3.5;
+        public static final double HAIR_SPREAD = 6.0;
+        public static final int HAIR_FLIGHT_MIN_TICKS = 24;
+        public static final int HAIR_FLIGHT_MAX_TICKS = 40;
+        public static final double HAIR_GRAVITY = 0.035;
+        public static final double HAIR_TERMINAL_FALL = 0.3;
+        public static final double HAIR_FLUTTER = 0.035;
+        public static final int HAIR_LIFETIME_TICKS = 90;
+        public static final float HAIR_DAMAGE = 1.0f;
+        public static final int HAIR_MAX_HITS_PER_TARGET = 8;
+        public static final int HAIR_ITCH_TICKS = 100;
     }
 
     public static class Giraffe {
@@ -1466,6 +1512,22 @@ public class OWAttacksConstants {
         public static final float SIPHON_ENERGY = 8f;
         public static final int SIPHON_COOLDOWN_TICKS = 100;
         public static final int SIPHON_EMPTY_COOLDOWN_TICKS = 40;
+
+        public static final int VOYAGE_COOLDOWN_TICKS = 2400;
+        public static final double VOYAGE_ACCELERATION = 0.012;
+        public static final float VOYAGE_TURN_DEGREES = 3.5f;
+        public static final double VOYAGE_WAYPOINT_RADIUS = 12.0;
+        public static final double VOYAGE_ARRIVE_RADIUS = 8.0;
+        public static final double VOYAGE_SLOWDOWN_DISTANCE = 28.0;
+        public static final double VOYAGE_DANGER_RADIUS = 18.0;
+        public static final int VOYAGE_STUCK_WINDOW_TICKS = 80;
+        public static final double VOYAGE_STUCK_PROGRESS = 2.5;
+        public static final int VOYAGE_MAX_REPLANS = 5;
+        public static final int VOYAGE_STRANDED_TICKS = 60;
+        public static final int VOYAGE_CHART_REUSE_TICKS = 100;
+        public static final int VOYAGE_REFINE_RADIUS = 8;
+        public static final double VOYAGE_CHART_REUSE_DISTANCE = 48.0;
+        public static final float VOYAGE_LOW_AIR_FRACTION = 0.6f;
     }
 
     public static class KomodoDragon {
@@ -1502,9 +1564,55 @@ public class OWAttacksConstants {
         public static final int POOL_TICK_INTERVAL = 10;
         public static final int POOL_POISON_TICKS = 60;
         public static final int POOL_POISON_AMPLIFIER = 0;
+
+        public static final double GAZE_RANGE = 40.0;
+        public static final double GAZE_BREAK_RANGE = 56.0;
+        public static final double GAZE_PICK_INFLATE = 1.2;
+        public static final float GAZE_NECK_SHARE = 0.45f;
+        public static final float GAZE_MAX_NECK_YAW = 35f;
+        public static final float GAZE_MAX_HEAD_YAW = 40f;
+        public static final float GAZE_MAX_HEAD_PITCH = 35f;
+        public static final double GAZE_AIM_LEAD = 0.6;
+
+        public static final int ERUPTION_KILLS_REQUIRED = 5;
+        public static final int ERUPTION_COOLDOWN_TICKS = 1100;
+        public static final int ERUPTION_TICKS = 96;
+        public static final int ERUPTION_LOCK_TICKS = 46;
+        public static final int[] ERUPTION_HEAVE_TICKS = {12, 17, 23, 28};
+        public static final int ERUPTION_BALLS_PER_HEAVE = 2;
+        public static final double ERUPTION_SKY_SPEED = 1.45;
+        public static final int ERUPTION_SKY_TICKS = 16;
+        public static final int ERUPTION_IMPACT_TICK = 36;
+        public static final double ERUPTION_IMPACT_RADIUS = 5.0;
+        public static final float ERUPTION_IMPACT_DAMAGE = 0.9f;
+        public static final double ERUPTION_IMPACT_LIFT = 0.75;
+        public static final double ERUPTION_IMPACT_PUSH = 0.6;
+        public static final int ERUPTION_RAIN_START = 40;
+        public static final int ERUPTION_RAIN_INTERVAL = 2;
+        public static final int ERUPTION_RAIN_BALLS = 26;
+        public static final double ERUPTION_RAIN_MIN_RADIUS = 2.5;
+        public static final double ERUPTION_RAIN_MAX_RADIUS = 11.0;
+        public static final double ERUPTION_RAIN_HEIGHT = 16.0;
+        public static final double ERUPTION_RAIN_SPEED = 0.55;
+        public static final int ERUPTION_RAIN_POOL_ONE_IN = 2;
+        public static final long ERUPTION_DURATION_MS = ERUPTION_TICKS * 50L;
     }
 
     public static class Rhinoceros {
+        public static final int THUNDER_KILLS_REQUIRED = 5;
+        public static final int THUNDER_COOLDOWN_TICKS = 1200;
+        public static final int THUNDER_TICKS = 52;
+        public static final int THUNDER_IMPACT_TICK = 22;
+        public static final long THUNDER_DURATION_MS = 2600L;
+        public static final int THUNDER_ROWS = 16;
+        public static final int THUNDER_ROW_DELAY = 2;
+        public static final double THUNDER_START = 2.4;
+        public static final double THUNDER_HALF_WIDTH_START = 1.4;
+        public static final double THUNDER_HALF_WIDTH_END = 4.0;
+        public static final float THUNDER_DAMAGE = 1.6f;
+        public static final double THUNDER_LIFT = 1.0;
+        public static final double THUNDER_PUSH = 0.55;
+
         public static final int COMBO_TIME_MAX = 22;
         public static final int COMBO_TIME_TO_HIT = 14;
         public static final int GORE_TIME_MAX = 26;
@@ -1724,6 +1832,61 @@ public class OWAttacksConstants {
         public static final float FRENZY_RESISTANCE_PER_POINT = 0.02f;
     }
 
+    public static class Oarfish {
+        public static final int COMBO_TIME_MAX = 26;
+        public static final int COMBO_TIME_TO_HIT = 13;
+        public static final double COMBO_WIDTH = 3.4;
+        public static final double COMBO_HEIGHT = 2.4;
+        public static final double COMBO_REACH = 2.4;
+        public static final float COMBO_KNOCKBACK = 0.45f;
+        public static final float COMBO_FINISHER_KNOCKBACK = 0.9f;
+        public static final int COMBO_STRIKE_TICKS = 25;
+        public static final int COMBO_FINISHER_TICKS = 30;
+
+        public static final float COIL_ENERGY = 30f;
+        public static final double COIL_RANGE = 14.0;
+        public static final double COIL_AIM_TOLERANCE = 1.2;
+        public static final double COIL_MIN_AIM_DISTANCE = 1.5;
+        public static final double COIL_BREAK_DISTANCE = 22.0;
+        public static final double COIL_APPROACH_SPEED = 0.75;
+        public static final int COIL_APPROACH_MAX_TICKS = 40;
+        public static final double COIL_ARRIVE_DISTANCE = 1.6;
+        public static final int COIL_WRAP_TICKS = 12;
+        public static final int COIL_HOLD_TICKS = 200;
+        public static final int COIL_RELEASE_TICKS = 10;
+        public static final int COIL_COOLDOWN_TICKS = 500;
+        public static final int COIL_HEAL_INTERVAL = 20;
+        public static final float COIL_HEAL_AMOUNT = 2.0f;
+        public static final float COIL_DAMAGE_SHARE = 0.75f;
+        public static final float COIL_MIN_HEALTH_FRACTION = 0.15f;
+        public static final float COIL_ORBIT_DEGREES_PER_TICK = 1.0f;
+        public static final double COIL_FOLLOW_RESPONSE = 0.45;
+        public static final float COIL_CENTER_X = 17.4f;
+        public static final float COIL_CENTER_Y = 22.0f;
+        public static final float COIL_CENTER_Z = -22.5f;
+
+        public static final float TSUNAMI_ENERGY = 0f;
+        public static final int TSUNAMI_TICKS = 28;
+        public static final int TSUNAMI_CAST_TICK = 14;
+        public static final int TSUNAMI_COOLDOWN_TICKS = 1200;
+        public static final double TSUNAMI_SPAWN_DISTANCE = 3.0;
+        public static final int WAVE_LIFETIME_TICKS = 120;
+        public static final int WAVE_RISE_TICKS = 16;
+        public static final int WAVE_COLLAPSE_TICKS = 16;
+        public static final double WAVE_SPEED = 0.3;
+        public static final double WAVE_WIDTH = 12.0;
+        public static final double WAVE_HEIGHT = 5.5;
+        public static final double WAVE_DEPTH = 3.5;
+        public static final double WAVE_REACH_BELOW = 6.0;
+        public static final double WAVE_CARRY = 0.15;
+        public static final float TSUNAMI_DAMAGE = 5.0f;
+        public static final double TSUNAMI_LIFT = 0.12;
+        public static final float TSUNAMI_HEAL = 6.0f;
+        public static final int TSUNAMI_REGEN_TICKS = 100;
+        public static final double TSUNAMI_CRASH_RADIUS = 6.0;
+        public static final float TSUNAMI_CRASH_DAMAGE = 3.0f;
+    }
+
     public static class Walrus {
         public static final int COMBO_TIME_MAX = 24;
         public static final int COMBO_TIME_TO_HIT = 14;
@@ -1864,18 +2027,5 @@ public class OWAttacksConstants {
         public static final double HEEL_PUSH = 0.7;
         public static final int HEEL_IMPACT_TICKS = 18;
 
-        public static final int FRACAS_KILLS_REQUIRED = 5;
-        public static final int FRACAS_COOLDOWN_TICKS = 1200;
-        public static final int FRACAS_TICKS = 52;
-        public static final int FRACAS_IMPACT_TICK = 22;
-        public static final long FRACAS_DURATION_MS = 2600L;
-        public static final int FRACAS_ROWS = 15;
-        public static final int FRACAS_ROW_DELAY = 2;
-        public static final double FRACAS_START = 1.8;
-        public static final double FRACAS_HALF_WIDTH_START = 1.0;
-        public static final double FRACAS_HALF_WIDTH_END = 3.6;
-        public static final float FRACAS_DAMAGE = 1.5f;
-        public static final double FRACAS_LIFT = 0.95;
-        public static final double FRACAS_PUSH = 0.45;
     }
 }

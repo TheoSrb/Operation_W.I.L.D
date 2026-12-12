@@ -1056,6 +1056,10 @@ public class ClientEvents {
                 OWIndicationOverlay.render(event.getGuiGraphics(), event.getGuiGraphics().guiWidth(), event.getGuiGraphics().guiHeight());
                 net.tiew.operationWild.gui.OWGorillaAimOverlay.render(event.getGuiGraphics(), event.getGuiGraphics().guiWidth(), event.getGuiGraphics().guiHeight());
                 net.tiew.operationWild.gui.OWLionessHuntOverlay.render(event.getGuiGraphics(), event.getGuiGraphics().guiWidth(), event.getGuiGraphics().guiHeight());
+                net.tiew.operationWild.gui.OWKomodoGazeOverlay.render(event.getGuiGraphics(), event.getGuiGraphics().guiWidth(), event.getGuiGraphics().guiHeight());
+                net.tiew.operationWild.gui.OWOarfishCoilOverlay.render(event.getGuiGraphics(), event.getGuiGraphics().guiWidth(), event.getGuiGraphics().guiHeight());
+            } else if (!minecraft.options.hideGui) {
+                OWEntityHud.renderCarrierAir(event.getGuiGraphics(), event.getGuiGraphics().guiWidth());
             }
 
             if (isNotifiedOWBook) {
@@ -1856,6 +1860,8 @@ public class ClientEvents {
     private static final Matrix4f cachedProj = new Matrix4f();
     private static final Map<UUID, WaypointState> waypointStates = new LinkedHashMap<>();
     private static final Map<UUID, Integer> currentEntityIds = new HashMap<>();
+    private static final UUID VOYAGE_WAYPOINT = UUID.nameUUIDFromBytes("operationwild:whale_voyage_destination".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    private static final String VOYAGE_WAYPOINT_TYPE = "operationwild:whale_voyage_destination";
 
     private static class WaypointState {
         UUID ownerUUID;
@@ -1980,6 +1986,26 @@ public class ClientEvents {
             // elle s'affiche tout de suite, son tick serveur l'y inscrira dans la seconde.
             state.isEnabled = net.tiew.operationWild.waypoint.OWClientWaypoints.isEnabled(uuid);
             present.add(uuid);
+        }
+
+        net.tiew.operationWild.entity.animals.aquatic.WhaleEntity voyaging = net.tiew.operationWild.gui.OWWhaleVoyageOverlay.aboardVoyagingWhale(mc);
+        if (voyaging != null) {
+            WaypointState state = waypointStates.computeIfAbsent(VOYAGE_WAYPOINT, k -> new WaypointState());
+            state.ownerUUID = player.getUUID();
+            state.hasBeenSeen = true;
+            state.lastPos = new Vec3(voyaging.getVoyageTargetX() + 0.5, Mth.lerp(pt, voyaging.yOld, voyaging.getY()) + voyaging.getBbHeight() * 0.5, voyaging.getVoyageTargetZ() + 0.5);
+            state.name = net.minecraft.network.chat.Component.translatable("ow.whale.voyage.waypoint").getString();
+            state.entityTypeId = VOYAGE_WAYPOINT_TYPE;
+            state.fillColor = 0xD03030;
+            state.borderColor = 0xFFFFFF;
+            state.textColor = 0xFFD0D0;
+            state.iconSize = 7;
+            state.maxDist = 4000;
+            state.minDist = 6f;
+            state.minOpacity = 0.6f;
+            state.fontScale = 1.0f;
+            state.isEnabled = true;
+            present.add(VOYAGE_WAYPOINT);
         }
 
         waypointStates.keySet().retainAll(present);
@@ -2116,7 +2142,7 @@ public class ClientEvents {
         for (Map.Entry<UUID, WaypointState> e : waypointStates.entrySet()) {
             WaypointState s = e.getValue();
             if (s.hasBeenSeen && s.lastPos != null && s.isEnabled
-                    && player.getUUID().equals(s.ownerUUID))
+                    && player.getUUID().equals(s.ownerUUID) && !VOYAGE_WAYPOINT.equals(e.getKey()))
                 allOwned.add(e.getKey());
         }
 
@@ -2304,6 +2330,7 @@ public class ClientEvents {
             renderHealTargetOutline(event);
             net.tiew.operationWild.entity.client.render.misc.PeacockLifeLinkRenderer.render(event);
             net.tiew.operationWild.entity.client.render.misc.GiraffeSentinelRenderer.render(event);
+            net.tiew.operationWild.entity.client.render.misc.OarfishCoilRenderer.render(event);
             net.tiew.operationWild.entity.client.render.misc.MoleTossAimPreview.render(event);
             net.tiew.operationWild.entity.client.render.misc.MoleOreSenseRenderer.render(event);
             net.tiew.operationWild.entity.client.render.misc.MoleMoundRenderer.render(event);
@@ -2519,8 +2546,21 @@ public class ClientEvents {
         PoseStack pose = gui.pose();
         float scaledHalf;
 
-        OWEntityHud.EntityIconData head = net.tiew.operationWild.gui.OWWaypointHeads.iconFor(entityTypeId);
-        if (head != null) {
+        OWEntityHud.EntityIconData head = VOYAGE_WAYPOINT_TYPE.equals(entityTypeId) ? null : net.tiew.operationWild.gui.OWWaypointHeads.iconFor(entityTypeId);
+        if (VOYAGE_WAYPOINT_TYPE.equals(entityTypeId)) {
+            float crossScale = Mth.lerp(popFactor, 0.85f, 1.45f) * visibility;
+            int alpha = (int) (Mth.lerp(popFactor, 0.75f, 1f) * 0xFF * visibility);
+            pose.pushPose();
+            pose.translate(x, y, 300);
+            pose.scale(crossScale, crossScale, 1f);
+            pose.mulPose(Axis.ZP.rotationDegrees(45));
+            gui.fill(-7, -2, 7, 2, (alpha << 24) | 0x1A1A1A);
+            gui.fill(-2, -7, 2, 7, (alpha << 24) | 0x1A1A1A);
+            gui.fill(-6, -1, 6, 1, (alpha << 24) | fillColor);
+            gui.fill(-1, -6, 1, 6, (alpha << 24) | fillColor);
+            pose.popPose();
+            scaledHalf = 7f * crossScale;
+        } else if (head != null) {
             float headScale = waypointHeadScale(head, popFactor) * visibility;
             net.tiew.operationWild.gui.OWWaypointHeads.draw(gui, head, x, y,
                     headScale, popFactor, Mth.lerp(popFactor, WAYPOINT_HEAD_IDLE_ALPHA, 1f) * visibility);

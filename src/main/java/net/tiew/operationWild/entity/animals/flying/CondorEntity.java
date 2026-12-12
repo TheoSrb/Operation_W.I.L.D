@@ -45,6 +45,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.core.OWTags;
+import net.tiew.operationWild.core.OWUtils;
 import net.tiew.operationWild.effect.OWEffects;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.OWEntityRegistry;
@@ -124,6 +125,15 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
     private static final EntityDataAccessor<Integer> TALON_PREY = SynchedEntityData.defineId(CondorEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TALON_PHASE = SynchedEntityData.defineId(CondorEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TALON_COOLDOWN = SynchedEntityData.defineId(CondorEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> WIND_TICKS = SynchedEntityData.defineId(CondorEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> WIND_COOLDOWN = SynchedEntityData.defineId(CondorEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DIVE_PHASE = SynchedEntityData.defineId(CondorEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> ULTIMATE_KILLS = SynchedEntityData.defineId(CondorEntity.class, EntityDataSerializers.INT);
+
+    public static final int DIVE_NONE = 0;
+    public static final int DIVE_WINDUP = 1;
+    public static final int DIVE_FALL = 2;
+    public static final int DIVE_IMPACT = 3;
 
     // ==================================================
     //             COMPTEURS ET ANIMATIONS
@@ -133,6 +143,12 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
     public final AnimationState preenAnimationState = new AnimationState();
     public final AnimationState shakeAnimationState = new AnimationState();
     public final AnimationState displayAnimationState = new AnimationState();
+    public final AnimationState windAnimationState = new AnimationState();
+    public final AnimationState diveImpactAnimationState = new AnimationState();
+    private int diveTicks = 0;
+    private double diveStartY = 0;
+    private int localDiveTicks = 0;
+    private float diveBlend, diveBlendO;
     private final boolean[] flyCombo = new boolean[4];
     private final boolean[] comboActiveSeen = new boolean[4];
 
@@ -203,6 +219,10 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         builder.define(TALON_PREY, -1);
         builder.define(TALON_PHASE, TALON_NONE);
         builder.define(TALON_COOLDOWN, 0);
+        builder.define(WIND_TICKS, 0);
+        builder.define(WIND_COOLDOWN, 0);
+        builder.define(DIVE_PHASE, DIVE_NONE);
+        builder.define(ULTIMATE_KILLS, 0);
     }
 
     // ==================================================
@@ -540,6 +560,11 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         playStepSoundFromAnimation(1.0f);
     }
 
+    @Override
+    protected boolean staysAboveWater() {
+        return this.getControllingPassenger() instanceof Player && canFlyNow();
+    }
+
     // ==================================================
     //             CORPS DU FONCTIONNEMENT
     // ==================================================
@@ -571,10 +596,294 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         if (this.level().isClientSide()) {
             tickAnimationBlends();
             tickTalonVisuals();
+            tickAttackVisuals();
         } else {
             tickTalons();
+            tickWind();
+            tickDive();
         }
     }
+
+    @Override
+    public int getSecondaryAttackCount() {
+        return 2;
+    }
+
+    public int getWindTicks() { return this.entityData.get(WIND_TICKS); }
+
+    public int getWindCooldownTicks() { return this.entityData.get(WIND_COOLDOWN); }
+
+    public boolean canUseWind() {
+        return getWindTicks() <= 0 && getWindCooldownTicks() <= 0 && !this.isAirborneFlight() && getDivePhase() == DIVE_NONE
+                && getTalonPhase() == TALON_NONE;
+    }
+
+    public void useWind() {
+        if (this.level().isClientSide() || !canUseWind()) return;
+        if (!(this.getControllingPassenger() instanceof Player) || this.isCombo() || this.isAttackLocked()) return;
+        if (this.getVitalEnergy() > this.getVitalEnergyCapacity() - Condor.WIND_ENERGY) {
+            this.canShowVitalEnergyLack = true;
+            return;
+        }
+        this.setVitalEnergy(this.getVitalEnergy() + Condor.WIND_ENERGY);
+        this.entityData.set(WIND_TICKS, Condor.WIND_TICKS);
+        this.entityData.set(WIND_COOLDOWN, Condor.WIND_COOLDOWN_TICKS);
+        this.getNavigation().stop();
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.NEUTRAL, 1.4f, 0.7f * wingFlapPitch());
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PARROT_AMBIENT, SoundSource.NEUTRAL, 1.6f, this.getVoicePitch() * 0.8f);
+    }
+
+    private void tickWind() {
+        int cooldown = getWindCooldownTicks();
+        if (cooldown > 0) this.entityData.set(WIND_COOLDOWN, cooldown - 1);
+        int ticks = getWindTicks();
+        if (ticks <= 0) return;
+        this.entityData.set(WIND_TICKS, ticks - 1);
+        int elapsed = Condor.WIND_TICKS - ticks;
+        if (!(this.level() instanceof ServerLevel server)) return;
+        if (elapsed == Condor.WIND_FIRST_PULSE) blowWind(server, Condor.WIND_PUSH, true);
+        else if (elapsed == Condor.WIND_SECOND_PULSE) blowWind(server, Condor.WIND_PUSH_SECOND, false);
+    }
+
+    private void blowWind(ServerLevel server, double strength, boolean first) {
+        double radius = Condor.WIND_RADIUS * Math.max(1f, this.getScale() * 0.8f);
+        Vec3 center = this.position().add(0, 0.6, 0);
+        for (LivingEntity target : server.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(radius, 2.5, radius))) {
+            if (!this.isUltimateFoe(target) || this.hasPassenger(target)) continue;
+            Vec3 offset = target.position().subtract(this.position());
+            Vec3 flat = new Vec3(offset.x, 0, offset.z);
+            double distance = flat.length();
+            if (distance > radius + target.getBbWidth() * 0.5) continue;
+            Vec3 away = distance < 0.2 ? Vec3.directionFromRotation(0, this.yBodyRot) : flat.scale(1.0 / distance);
+            double force = strength * Mth.lerp(Mth.clamp(distance / radius, 0.0, 1.0), 1.0, 0.45);
+            OWUtils.addVelocityResisted(this, target, away.x * force, Condor.WIND_LIFT * (first ? 1.0 : 0.6), away.z * force);
+            target.hurtMarked = true;
+            target.hasImpulse = true;
+            if (target.isOnFire()) target.clearFire();
+            server.sendParticles(ParticleTypes.CLOUD, target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(), 4, 0.2, 0.2, 0.2, 0.05);
+        }
+        for (net.minecraft.world.entity.projectile.Projectile projectile : server.getEntitiesOfClass(net.minecraft.world.entity.projectile.Projectile.class, this.getBoundingBox().inflate(radius))) {
+            if (projectile.getOwner() == this.getControllingPassenger()) continue;
+            Vec3 away = projectile.position().subtract(center);
+            if (away.lengthSqr() < 1.0E-4) continue;
+            projectile.setDeltaMovement(away.normalize().scale(1.2).add(0, 0.2, 0));
+            projectile.hurtMarked = true;
+        }
+        int rings = first ? 3 : 2;
+        for (int ring = 1; ring <= rings; ring++) {
+            double r = radius * ring / (double) rings;
+            int count = 10 + ring * 8;
+            for (int i = 0; i < count; i++) {
+                double angle = Math.PI * 2.0 * i / count + this.random.nextDouble() * 0.2;
+                double x = this.getX() + Math.cos(angle) * r * 0.35;
+                double z = this.getZ() + Math.sin(angle) * r * 0.35;
+                server.sendParticles(OWParticles.WIND_TRAIL.get(), x, this.getY() + 0.3 + this.random.nextDouble() * 1.2, z, 0,
+                        Math.cos(angle) * (0.45 + 0.12 * ring), 0.02, Math.sin(angle) * (0.45 + 0.12 * ring), 1.0);
+            }
+        }
+        server.sendParticles(ParticleTypes.GUST_EMITTER_SMALL, this.getX(), this.getY() + 0.4, this.getZ(), 1, 0, 0, 0, 0);
+        BlockState ground = server.getBlockState(this.blockPosition().below());
+        if (!ground.isAir()) {
+            server.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, ground), this.getX(), this.getY() + 0.1, this.getZ(),
+                    first ? 40 : 24, radius * 0.3, 0.05, radius * 0.3, 0.2);
+        }
+        server.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.NEUTRAL, first ? 1.4f : 1.0f, first ? 0.7f : 0.85f);
+        server.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.NEUTRAL, 1.6f, 0.6f * wingFlapPitch());
+    }
+
+    public int getDivePhase() { return this.entityData.get(DIVE_PHASE); }
+
+    public boolean isDiving() { return getDivePhase() == DIVE_WINDUP || getDivePhase() == DIVE_FALL; }
+
+    public int getUltimateKillCount() { return this.entityData.get(ULTIMATE_KILLS); }
+
+    private void setUltimateKillCount(int count) { this.entityData.set(ULTIMATE_KILLS, Math.max(0, count)); }
+
+    @Override
+    public boolean killedEntity(ServerLevel level, LivingEntity target) {
+        if (this.isTame()) setUltimateKillCount(Math.min(Condor.DIVE_KILLS_REQUIRED, getUltimateKillCount() + 1));
+        return super.killedEntity(level, target);
+    }
+
+    public double heightAboveGround() {
+        Vec3 from = this.position();
+        Vec3 to = from.add(0, -64, 0);
+        net.minecraft.world.phys.BlockHitResult hit = this.level().clip(new net.minecraft.world.level.ClipContext(from, to,
+                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.ANY, this));
+        if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) return 64.0;
+        return from.y - hit.getLocation().y;
+    }
+
+    public boolean canStartDive() {
+        return this.isAirborneFlight() && getDivePhase() == DIVE_NONE && !isCarryingPrey()
+                && heightAboveGround() >= Condor.DIVE_MIN_HEIGHT;
+    }
+
+    @Override
+    public boolean canUseUltimate() {
+        return super.canUseUltimate() && getDivePhase() == DIVE_NONE;
+    }
+
+    public boolean activateDive() {
+        if (this.level().isClientSide() || !canStartDive()) return false;
+        if (getUltimateKillCount() < Condor.DIVE_KILLS_REQUIRED) return false;
+        if (!(this.getControllingPassenger() instanceof Player)) return false;
+        setUltimateKillCount(0);
+        this.resetCombo(0);
+        this.actualAttackNumber = 0;
+        if (getTalonPhase() != TALON_NONE) abortGrab();
+        diveTicks = 0;
+        diveStartY = this.getY();
+        this.entityData.set(DIVE_PHASE, DIVE_WINDUP);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PARROT_AMBIENT, SoundSource.NEUTRAL, 2.4f, this.getVoicePitch() * 0.7f);
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PHANTOM_SWOOP, SoundSource.NEUTRAL, 1.6f, 0.55f);
+        return true;
+    }
+
+    private void tickDive() {
+        int phase = getDivePhase();
+        if (phase == DIVE_NONE) return;
+        diveTicks++;
+        this.resetFallDistance();
+        Entity rider = this.getControllingPassenger();
+        if (rider != null) rider.resetFallDistance();
+        switch (phase) {
+            case DIVE_WINDUP -> {
+                if (!this.isAirborneFlight() || rider == null) {
+                    endDive();
+                    return;
+                }
+                if (diveTicks >= Condor.DIVE_WINDUP_TICKS) {
+                    diveTicks = 0;
+                    diveStartY = Math.max(diveStartY, this.getY());
+                    this.entityData.set(DIVE_PHASE, DIVE_FALL);
+                    this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ELYTRA_FLYING, SoundSource.NEUTRAL, 1.2f, 1.3f);
+                }
+            }
+            case DIVE_FALL -> {
+                boolean landed = this.onGround() || this.isInWater() || this.isInLava()
+                        || (this.verticalCollision && this.getDeltaMovement().y <= 0.0) || heightAboveGround() < 0.35;
+                if (landed && this.level() instanceof ServerLevel server) {
+                    diveImpact(server);
+                    return;
+                }
+                if (diveTicks > Condor.DIVE_MAX_TICKS || rider == null) endDive();
+            }
+            case DIVE_IMPACT -> {
+                if (diveTicks >= Condor.DIVE_IMPACT_TICKS) endDive();
+            }
+            default -> endDive();
+        }
+    }
+
+    private void endDive() {
+        diveTicks = 0;
+        this.entityData.set(DIVE_PHASE, DIVE_NONE);
+    }
+
+    private void diveImpact(ServerLevel server) {
+        double fall = Math.max(0.0, diveStartY - this.getY());
+        float multiplier = Mth.clamp(Condor.DIVE_DAMAGE_MIN + (float) fall * Condor.DIVE_DAMAGE_PER_BLOCK, Condor.DIVE_DAMAGE_MIN, Condor.DIVE_DAMAGE_MAX);
+        double radius = Mth.clamp(Condor.DIVE_RADIUS_MIN + fall * Condor.DIVE_RADIUS_PER_BLOCK, Condor.DIVE_RADIUS_MIN, Condor.DIVE_RADIUS_MAX);
+        boolean water = this.isInWater();
+        if (water) {
+            multiplier *= 0.6f;
+            radius *= 0.8;
+        }
+        diveTicks = 0;
+        this.entityData.set(DIVE_PHASE, DIVE_IMPACT);
+        this.setFlightState(FLIGHT_GROUND);
+        this.resetFallDistance();
+
+        float damage = this.getCombatDamage() * multiplier;
+        for (LivingEntity target : server.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(radius, 2.0, radius))) {
+            if (!this.isUltimateFoe(target) || this.hasPassenger(target)) continue;
+            Vec3 offset = target.position().subtract(this.position());
+            Vec3 flat = new Vec3(offset.x, 0, offset.z);
+            double distance = flat.length();
+            if (distance > radius + target.getBbWidth() * 0.5) continue;
+            float falloff = (float) Mth.lerp(Mth.clamp(distance / radius, 0.0, 1.0), 1.0, 0.55);
+            target.invulnerableTime = 0;
+            target.hurt(this.damageSources().mobAttack(this), damage * falloff);
+            Vec3 away = distance < 0.2 ? Vec3.directionFromRotation(0, this.yBodyRot) : flat.scale(1.0 / distance);
+            OWUtils.launchResisted(this, target, away.x * Condor.DIVE_PUSH * falloff, Condor.DIVE_LIFT * falloff, away.z * Condor.DIVE_PUSH * falloff);
+            target.hurtMarked = true;
+            target.hasImpulse = true;
+        }
+
+        BlockPos below = this.blockPosition().below();
+        BlockState ground = server.getBlockState(below);
+        if (water) {
+            server.sendParticles(ParticleTypes.SPLASH, this.getX(), this.getY() + 0.5, this.getZ(), 120, radius * 0.4, 0.3, radius * 0.4, 0.4);
+            server.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, this.getX(), this.getY(), this.getZ(), 40, radius * 0.3, 0.3, radius * 0.3, 0.2);
+            server.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_SPLASH, SoundSource.NEUTRAL, 2.0f, 0.6f);
+        } else {
+            if (!ground.isAir()) {
+                server.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, ground), this.getX(), this.getY() + 0.1, this.getZ(),
+                        110, radius * 0.35, 0.1, radius * 0.35, 0.4);
+                server.playSound(null, this.getX(), this.getY(), this.getZ(), ground.getSoundType(server, below, this).getBreakSound(), SoundSource.NEUTRAL, 2.2f, 0.5f);
+            }
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntityAndSelf(this,
+                    new net.tiew.operationWild.networking.packets.to_client.OrangutanQuakePacket(this.getX(), this.getY(), this.getZ(),
+                            0f, 0f, (float) radius, net.tiew.operationWild.networking.packets.to_client.OrangutanQuakePacket.RING));
+        }
+        server.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.getX(), this.getY() + 0.4, this.getZ(), 1, 0, 0, 0, 0);
+        server.sendParticles(ParticleTypes.GUST_EMITTER_LARGE, this.getX(), this.getY() + 0.4, this.getZ(), 1, 0, 0, 0, 0);
+        server.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 2.0f, 0.75f);
+        server.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.NEUTRAL, 2.0f, 0.8f);
+        server.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PARROT_AMBIENT, SoundSource.NEUTRAL, 2.4f, this.getVoicePitch() * 0.6f);
+    }
+
+    @Override
+    public @Nullable Vec3 pilotMotionOverride(Player pilot) {
+        int phase = getDivePhase();
+        if (phase == DIVE_WINDUP) {
+            Vec3 motion = this.getDeltaMovement();
+            return new Vec3(motion.x * 0.55, Math.max(-0.02, motion.y * 0.4) + 0.04, motion.z * 0.55);
+        }
+        if (phase != DIVE_FALL) return null;
+        float pitch = Math.max(pilot.getXRot(), Condor.DIVE_MIN_PITCH);
+        Vec3 direction = Vec3.directionFromRotation(pitch, pilot.getYRot());
+        double speed = Math.min(Condor.DIVE_SPEED_MAX, Condor.DIVE_SPEED_START + localDiveTicks * Condor.DIVE_ACCELERATION);
+        return direction.scale(speed);
+    }
+
+    @Override
+    protected boolean isImmobile() {
+        return super.isImmobile() || getDivePhase() == DIVE_IMPACT || getWindTicks() > 0;
+    }
+
+    @Override
+    public float getRiddenSpeedVehicle(Player player) {
+        if (getDivePhase() == DIVE_IMPACT || getWindTicks() > 0) return 0f;
+        return super.getRiddenSpeedVehicle(player);
+    }
+
+    private void tickAttackVisuals() {
+        int phase = getDivePhase();
+        localDiveTicks = phase == DIVE_FALL ? localDiveTicks + 1 : 0;
+        diveBlendO = diveBlend;
+        diveBlend = approach(diveBlend, isDiving() ? 1f : 0f, isDiving() ? 0.2f : 0.34f);
+
+        if (phase == DIVE_IMPACT && !diveImpactAnimationState.isStarted()) diveImpactAnimationState.start(this.tickCount);
+        else if (phase != DIVE_IMPACT && diveImpactAnimationState.isStarted()) diveImpactAnimationState.stop();
+
+        int wind = getWindTicks();
+        if (wind > 0 && !windAnimationState.isStarted()) windAnimationState.start(this.tickCount - (Condor.WIND_TICKS - wind));
+        else if (wind <= 0 && windAnimationState.isStarted()) windAnimationState.stop();
+
+        if (phase == DIVE_FALL) {
+            Vec3 motion = this.getDeltaMovement();
+            for (int i = 0; i < 2; i++) {
+                double side = (this.random.nextDouble() - 0.5) * this.getBbWidth() * 2.4;
+                Vec3 right = new Vec3(-Math.cos(Math.toRadians(this.getYRot())), 0, -Math.sin(Math.toRadians(this.getYRot())));
+                this.level().addParticle(OWParticles.WIND_TRAIL.get(), this.getX() + right.x * side, this.getY() + this.getBbHeight() * 0.5, this.getZ() + right.z * side,
+                        -motion.x * 0.2, -motion.y * 0.2, -motion.z * 0.2);
+            }
+        }
+    }
+
+    public float diveBlend(float partialTick) { return Mth.lerp(partialTick, diveBlendO, diveBlend); }
 
     @Override
     public void applyComboModification(int timeToHit) {
@@ -1277,6 +1586,7 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         tag.putInt("Variant", this.getTypeVariant());
         tag.putInt("foodGiven", this.foodGiven);
         tag.putInt("foodWanted", this.foodWanted);
+        tag.putInt("ultimateKillCount", this.getUltimateKillCount());
     }
 
     @Override
@@ -1286,6 +1596,7 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         this.entityData.set(VARIANT, tag.getInt("Variant"));
         this.foodGiven = tag.getInt("foodGiven");
         this.foodWanted = tag.getInt("foodWanted");
+        this.setUltimateKillCount(tag.getInt("ultimateKillCount"));
         if (this.getSkinIndex() != 0) { this.nbtRestoring = true; this.changeSkin(this.getSkinIndex(), false); this.nbtRestoring = false; }
     }
 

@@ -15,15 +15,16 @@ public final class OWPisteGraphs {
     static {
         BY_SPECIES.put("KodiakEntity", buildKodiak(0, 1, 35));
         BY_SPECIES.put("TigerEntity", buildTiger());
-        BY_SPECIES.put("CrocodileEntity", buildCrocodile());
-        BY_SPECIES.put("ColossalSquidEntity", buildCrocodile());
-        BY_SPECIES.put("WhaleEntity", buildCrocodile());
-        BY_SPECIES.put("KomodoDragonEntity", buildCrocodile());
+        BY_SPECIES.put("CrocodileEntity", buildCrocodile(0, 1));
+        BY_SPECIES.put("ColossalSquidEntity", buildCrocodile(0, 1));
+        BY_SPECIES.put("WhaleEntity", buildCrocodile(net.tiew.operationWild.entity.attacks.OWPistePassives.GREAT_DECK, NO_PASSIVE));
+        BY_SPECIES.put("KomodoDragonEntity", buildCrocodile(0, 1));
         BY_SPECIES.put("RhinocerosEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
         BY_SPECIES.put("OrangutanEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
         BY_SPECIES.put("WalrusEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
         BY_SPECIES.put("MantaEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
         BY_SPECIES.put("OarfishEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
+        BY_SPECIES.put("JellyfishEntity", buildKodiak(net.tiew.operationWild.entity.attacks.OWPistePassives.JELLYFISH_MEND, net.tiew.operationWild.entity.attacks.OWPistePassives.JELLYFISH_CHAIN, 38));
         BY_SPECIES.put("SlothEntity", buildKodiak(net.tiew.operationWild.entity.attacks.OWPistePassives.WIDE_MOSS, net.tiew.operationWild.entity.attacks.OWPistePassives.SELF_REWIND, 40));
         BY_SPECIES.put("HammerheadSharkEntity", buildKodiak(NO_PASSIVE, NO_PASSIVE, 0));
         BY_SPECIES.put("MoleEntity", buildKodiak(net.tiew.operationWild.entity.attacks.OWPistePassives.WIDE_GALLERY, net.tiew.operationWild.entity.attacks.OWPistePassives.ORE_SENSE, 42));
@@ -163,9 +164,7 @@ public final class OWPisteGraphs {
                 .build();
     }
 
-    private static OWPisteGraph buildCrocodile() {
-        return OWPisteMaze.create(U)
-                .map("""
+    private static final String CROCODILE_ART = """
                         A
                         |
                         |
@@ -175,15 +174,19 @@ public final class OWPisteGraphs {
                     |O-T| E-J-o---I
                     ||  |   |     |
                     |o--o---J-W Q |
-                    V   |   | | | R
+                    V   |   | | | D
                     K   | W | | K-P--N
                     |   | | T |   |  |
-                R---o---M | | P---C  O
+                D---o---M | | P---C  O
                        F--V-o |      |
                           | S-o      W
                           |
                           Z
-                """)
+                """;
+
+    private static OWPisteGraph buildCrocodile(int firstPassive, int secondPassive) {
+        return OWPisteMaze.create(U)
+                .map(CROCODILE_ART)
                 .coins('P', 3, 5, 0)
                 .fork('P')
                 .xp('C', 25, 5, 3)
@@ -203,7 +206,8 @@ public final class OWPisteGraphs {
                 .xp('G', 70, 10, 36)
                 .coins('K', 6, 15, 39)
                 .xp('A', 90, 15, 42)
-                .attack('R', 0, 1, 75, 46)
+                .attack('R', firstPassive, secondPassive, 75, 46)
+                .coins('D', 6, 15, 44)
                 .xp('Z', 250, 15, 50).requireAll('Z')
                 .build();
     }

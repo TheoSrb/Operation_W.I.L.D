@@ -324,6 +324,25 @@ public class OWAttackLogic {
     // ── Animation de rebond des cartes d'attaque ──────────────────────────────
 
     /** Enregistre un clic sur une carte d'attaque (ID ≥ 1). */
+    public static long whaleVoyageCooldownMs(net.tiew.operationWild.entity.animals.aquatic.WhaleEntity whale) {
+        long endMs = getCooldownEnd(whale.getId(), OWAttacksHandler.WHALE_ULTIMATE_ID);
+        return endMs == -1L ? 0L : Math.max(0L, endMs - System.currentTimeMillis());
+    }
+
+    public static boolean launchWhaleVoyage(net.tiew.operationWild.entity.animals.aquatic.WhaleEntity whale, int packedTarget) {
+        OWAttack attack = OWAttacksHandler.WhaleAttacks.ULTIMATE;
+        if (whaleVoyageCooldownMs(whale) > 0L || !attack.isUnlocked(whale) || !whale.canUseUltimate()) {
+            recordAttackClick(attack.getId(), true);
+            return false;
+        }
+        PacketDistributor.sendToServer(new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_EXECUTE, Float.intBitsToFloat(packedTarget)));
+        long now = System.currentTimeMillis();
+        setCooldownEnd(whale.getId(), attack.getId(), now + (long) attack.getCooldownTicks() * 50L);
+        recordAttackClick(attack.getId(), false);
+        ultimateWowEffectStartMs = now;
+        return true;
+    }
+
     public static void recordAttackClick(int attackId, boolean invalid) {
         long now = System.currentTimeMillis();
         clickAnimTimeByAttackId.put(attackId, now);
@@ -509,6 +528,7 @@ public class OWAttackLogic {
         OWBountyClient.tick(mc);
         tickDeferredRightPress(mc);
         tickMoleToss(mc);
+        tickJellyfishArc(mc);
 
         if (peacockLinkAiming && (mc.player == null
                 || !(mc.player.getRootVehicle() instanceof net.tiew.operationWild.entity.animals.terrestrial.PeacockEntity linkPeacock)
@@ -557,6 +577,13 @@ public class OWAttackLogic {
             shortChargeCooldownEndMs = System.currentTimeMillis() + 300L;
             PacketDistributor.sendToServer(
                     new OWAttackPacket(currentAttack.getId(), OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
+            currentAttack = null;
+            return;
+        }
+
+        if (mc.player.getRootVehicle() instanceof OWEntity stunnedMount && net.tiew.operationWild.effect.OWStun.isStunned(stunnedMount)) {
+            isCharging = false;
+            PacketDistributor.sendToServer(new OWAttackPacket(currentAttack.getId(), OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
             currentAttack = null;
             return;
         }
@@ -1553,6 +1580,49 @@ public class OWAttackLogic {
         if (System.currentTimeMillis() >= komodoAcidNextMs) sendAcidSpit(attack);
     }
 
+    private static void handleKomodoGaze(OWAttack attack,
+                                         net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity komodo,
+                                         Player player) {
+        if (playerHoldsUsableItem(player)) return;
+        net.minecraft.world.entity.Entity picked = pickGazeTarget(komodo, player);
+        boolean locked = komodo.hasGazeLock();
+        if (picked == null && !locked) {
+            player.playSound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BASS.value(), 0.6f, 0.6f);
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        int id = picked != null ? picked.getId() : -1;
+        PacketDistributor.sendToServer(new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_EXECUTE, Float.intBitsToFloat(id)));
+        recordAttackClick(attack.getId(), false);
+    }
+
+    private static net.minecraft.world.entity.Entity pickGazeTarget(net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity komodo,
+                                                                      Player player) {
+        double range = OWAttacksConstants.KomodoDragon.GAZE_RANGE;
+        net.minecraft.world.phys.Vec3 eye = player.getEyePosition();
+        net.minecraft.world.phys.Vec3 look = player.getLookAngle();
+        net.minecraft.world.phys.Vec3 end = eye.add(look.scale(range));
+        net.minecraft.world.phys.HitResult block = player.level().clip(new net.minecraft.world.level.ClipContext(eye, end,
+                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, player));
+        if (block.getType() != net.minecraft.world.phys.HitResult.Type.MISS) end = block.getLocation();
+        net.minecraft.world.phys.AABB sweep = player.getBoundingBox().expandTowards(end.subtract(eye))
+                .inflate(OWAttacksConstants.KomodoDragon.GAZE_PICK_INFLATE);
+        net.minecraft.world.entity.Entity best = null;
+        double bestScore = Double.MAX_VALUE;
+        for (net.minecraft.world.entity.Entity entity : player.level().getEntities(player, sweep, komodo::isGazeCandidate)) {
+            net.minecraft.world.phys.AABB box = entity.getBoundingBox().inflate(OWAttacksConstants.KomodoDragon.GAZE_PICK_INFLATE * 0.5);
+            java.util.Optional<net.minecraft.world.phys.Vec3> hit = box.clip(eye, end);
+            if (box.contains(eye)) hit = java.util.Optional.of(eye);
+            if (hit.isEmpty()) continue;
+            double score = eye.distanceToSqr(hit.get());
+            if (score < bestScore) {
+                bestScore = score;
+                best = entity;
+            }
+        }
+        return best;
+    }
+
     private static void sendAcidSpit(OWAttack attack) {
         PacketDistributor.sendToServer(new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_EXECUTE, 0f));
         recordAttackClick(attack.getId(), false);
@@ -1688,7 +1758,7 @@ public class OWAttackLogic {
         if (card == null || isOrangutanLeapCharging()) return;
 
         boolean busy = isAttackOnCooldown(orangutan, card) || isCharging || playerHoldsUsableItem(player)
-                || orangutan.isFracasActive() || orangutan.getLeapState() != OrangutanEntity.LEAP_NONE
+                || orangutan.getLeapState() != OrangutanEntity.LEAP_NONE
                 || orangutan.getCanopyMode() != net.tiew.operationWild.entity.misc.OrangutanCanopy.NONE;
         if (busy) {
             recordAttackClick(card.getId(), true);
@@ -1771,7 +1841,7 @@ public class OWAttackLogic {
             }
             return true;
         }
-        return orangutan.isFracasActive() || orangutan.getLeapState() != OrangutanEntity.LEAP_NONE || isOrangutanLeapCharging();
+        return orangutan.getLeapState() != OrangutanEntity.LEAP_NONE || isOrangutanLeapCharging();
     }
 
     private static boolean whaleSiphonHeld = false;
@@ -1815,7 +1885,7 @@ public class OWAttackLogic {
             whaleSiphonSent = false;
             return;
         }
-        if (mc.screen != null || GLFW.glfwGetMouseButton(mc.getWindow().getWindow(), GLFW.GLFW_MOUSE_BUTTON_RIGHT) != GLFW.GLFW_PRESS) releaseWhaleSiphon();
+        if (mc.screen != null || !whale.isInWater() || GLFW.glfwGetMouseButton(mc.getWindow().getWindow(), GLFW.GLFW_MOUSE_BUTTON_RIGHT) != GLFW.GLFW_PRESS) releaseWhaleSiphon();
     }
 
     private static boolean walrusBlubberHeld = false;
@@ -1913,6 +1983,33 @@ public class OWAttackLogic {
         manta.predictSpin();
         PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.MANTA_SPIN_ID, OWAttackPacket.ACTION_EXECUTE, 0f));
         recordAttackClick(OWAttacksHandler.MANTA_SPIN_ID, false);
+    }
+
+    private static void handleOarfishCoil(OWAttack attack, net.tiew.operationWild.entity.animals.aquatic.OarfishEntity oarfish, Player player) {
+        if (playerHoldsUsableItem(player)) return;
+        if (oarfish.isCoiling()) {
+            if (oarfish.getCoilPhase() == net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.COIL_RELEASE) return;
+            PacketDistributor.sendToServer(new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_EXECUTE, Float.intBitsToFloat(-1)));
+            recordAttackClick(attack.getId(), false);
+            return;
+        }
+        if (!oarfish.canCoil() || isCharging || oarfish.isAttackLocked()) {
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        if (oarfish.getVitalEnergy() > oarfish.getVitalEnergyCapacity() - attack.getEnergyRequired()) {
+            oarfish.canShowVitalEnergyLack = true;
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        net.minecraft.world.entity.LivingEntity target = oarfish.pickCoilTarget(player);
+        if (target == null || oarfish.coilBlockReason(target) != null) {
+            player.playSound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BASS.value(), 0.8f, 0.5f);
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        PacketDistributor.sendToServer(new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_EXECUTE, Float.intBitsToFloat(target.getId())));
+        recordAttackClick(attack.getId(), false);
     }
 
     private static void handleHammerheadContract(OWAttack attack, HammerheadSharkEntity shark, Player player) {
@@ -2076,6 +2173,22 @@ public class OWAttackLogic {
         recordAttackClick(attack.getId(), false);
     }
 
+    private static void handleCondorWind(OWAttack attack,
+                                         net.tiew.operationWild.entity.animals.flying.CondorEntity condor,
+                                         Player player) {
+        if (!condor.canUseWind() || isCharging || condor.isCombo() || condor.isAttackLocked() || playerHoldsUsableItem(player)) {
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        if (condor.getVitalEnergy() > condor.getVitalEnergyCapacity() - attack.getEnergyRequired()) {
+            condor.canShowVitalEnergyLack = true;
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+        PacketDistributor.sendToServer(new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_EXECUTE, 0f));
+        recordAttackClick(attack.getId(), false);
+    }
+
     private static void handleCondorTalons(OWAttack attack,
                                            net.tiew.operationWild.entity.animals.flying.CondorEntity condor,
                                            Player player) {
@@ -2175,6 +2288,13 @@ public class OWAttackLogic {
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) return;
+        if (mc.player.getVehicle() instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity voyager
+                && voyager.isVoyaging() && voyager.isVoyageCaptain(mc.player)
+                && event.getKey() == OWAttacksHandler.OW_ATTACK_1.getKey().getValue()) {
+            PacketDistributor.sendToServer(new net.tiew.operationWild.networking.packets.to_server.WhaleVoyagePacket(
+                    voyager.getId(), net.tiew.operationWild.networking.packets.to_server.WhaleVoyagePacket.ACTION_OPEN_CHART));
+            return;
+        }
         OWEntity owEntity = RedPandaEntity.resolveControlledEntity(mc.player);
         if (owEntity == null || owEntity instanceof net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity) return;
         if (isLocalPlayerGrabbed(owEntity, mc.player)) return;
@@ -2183,6 +2303,17 @@ public class OWAttackLogic {
 
         OWAttack attack = OWAttacksHandler.findInstantAttack(owEntity, event.getKey());
         if (attack == null) return;
+
+        if (attack.getId() == OWAttacksHandler.WHALE_ULTIMATE_ID
+                && owEntity instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity chartWhale) {
+            if (!attack.isUnlocked(chartWhale) || !chartWhale.canUseUltimate()) {
+                recordAttackClick(attack.getId(), true);
+                return;
+            }
+            PacketDistributor.sendToServer(new net.tiew.operationWild.networking.packets.to_server.WhaleVoyagePacket(
+                    chartWhale.getId(), net.tiew.operationWild.networking.packets.to_server.WhaleVoyagePacket.ACTION_OPEN_CHART));
+            return;
+        }
 
         if (attack.getId() == OWAttacksHandler.MANTA_VORTEX_ID && owEntity instanceof MantaEntity vortexManta) {
             handleMantaVortexKey(attack, vortexManta);
@@ -2301,6 +2432,12 @@ public class OWAttackLogic {
         if (attack.getId() == OWAttacksHandler.DISTRESS_CALL_ID
                 && owEntity instanceof net.tiew.operationWild.entity.animals.terrestrial.LionEntity distressLion
                 && !distressLion.isDistressReady()) {
+            recordAttackClick(attack.getId(), true);
+            return;
+        }
+
+        if (attack.getId() == OWAttacksHandler.CONDOR_STORM_ID
+                && owEntity instanceof net.tiew.operationWild.entity.animals.flying.CondorEntity divingCondor && !divingCondor.canStartDive()) {
             recordAttackClick(attack.getId(), true);
             return;
         }
@@ -2604,6 +2741,25 @@ public class OWAttackLogic {
         recordAttackClick(orb.getId(), false);
     }
 
+    private static boolean jellyfishArcHeld = false;
+
+    private static void stopJellyfishArc() {
+        jellyfishArcHeld = false;
+        PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.JELLYFISH_SECONDARY_ID, OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
+    }
+
+    private static void tickJellyfishArc(Minecraft mc) {
+        if (!jellyfishArcHeld) return;
+        if (mc.player == null) {
+            jellyfishArcHeld = false;
+            return;
+        }
+        boolean carried = RedPandaEntity.resolveControlledEntity(mc.player) instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity jellyfish
+                && jellyfish.isCarried() && !jellyfish.isDried();
+        boolean pressed = mc.screen == null && GLFW.glfwGetMouseButton(mc.getWindow().getWindow(), GLFW.GLFW_MOUSE_BUTTON_RIGHT) == GLFW.GLFW_PRESS;
+        if (!carried || !pressed) stopJellyfishArc();
+    }
+
     private static boolean rightPressPending = false;
     private static boolean replayingRightPress = false;
     private static long rightPressPendingMs = 0L;
@@ -2778,6 +2934,37 @@ public class OWAttackLogic {
             if (mc.hitResult != null && mc.hitResult.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) return;
 
             chameleonTonguePressMs = !isRefusalLocked(OWAttacksHandler.TONGUE_VINE_ID) && handleChameleonTongue(chameleon) ? System.currentTimeMillis() : -1L;
+            event.setCanceled(true);
+            return;
+        }
+
+        if (owEntity instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity jellyfish && jellyfish.isCarried()) {
+            if (event.getButton() != GLFW.GLFW_MOUSE_BUTTON_RIGHT) return;
+            if (event.getAction() == GLFW.GLFW_RELEASE) {
+                if (jellyfishArcHeld) stopJellyfishArc();
+                return;
+            }
+            if (event.getAction() != GLFW.GLFW_PRESS) return;
+            if (net.tiew.operationWild.event.OWItemUseRestrictions.holdsRightClickItem(mc.player)) return;
+            if (mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult entityHit
+                    && (entityHit.getEntity() instanceof net.minecraft.world.entity.npc.Npc
+                    || (jellyfish.isAlly(entityHit.getEntity()) && !jellyfish.isMending()))) return;
+            if (mc.player.isShiftKeyDown()) {
+                if (!mc.player.getMainHandItem().isEmpty()) return;
+                PacketDistributor.sendToServer(new net.tiew.operationWild.networking.packets.to_server.RedPandaDismountPacket());
+                event.setCanceled(true);
+                return;
+            }
+            if (targetsInteractiveBlock(mc)) return;
+            boolean arcEnergy = jellyfish.getVitalEnergy() <= jellyfish.getVitalEnergyCapacity()
+                    - jellyfish.arcEnergyCost() * net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.ARC_MIN_ENERGY_TICKS;
+            if (!jellyfish.isDried() && arcEnergy && !jellyfish.isSecondaryOnCooldown() && !isRefusalLocked(OWAttacksHandler.JELLYFISH_SECONDARY_ID)) {
+                PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.JELLYFISH_SECONDARY_ID, OWAttackPacket.ACTION_CHARGE_START, 0f));
+                jellyfishArcHeld = true;
+                recordAttackClick(OWAttacksHandler.JELLYFISH_SECONDARY_ID, false);
+            } else {
+                recordAttackClick(OWAttacksHandler.JELLYFISH_SECONDARY_ID, true);
+            }
             event.setCanceled(true);
             return;
         }
@@ -2985,6 +3172,13 @@ public class OWAttackLogic {
                 }
                 return;
             }
+            if (talons != null && talons.getId() == OWAttacksHandler.CONDOR_WIND_ID) {
+                if (event.getAction() == GLFW.GLFW_PRESS) {
+                    handleCondorWind(talons, condor, mc.player);
+                    event.setCanceled(true);
+                }
+                return;
+            }
         }
 
         if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT
@@ -3025,6 +3219,13 @@ public class OWAttackLogic {
                 if (event.getAction() == GLFW.GLFW_PRESS) event.setCanceled(true);
                 return;
             }
+            if (acid != null && acid.getId() == OWAttacksHandler.KOMODO_SECONDARY_2_ID) {
+                if (event.getAction() == GLFW.GLFW_PRESS) {
+                    handleKomodoGaze(acid, komodo, mc.player);
+                    event.setCanceled(true);
+                }
+                return;
+            }
             if (acid != null) {
                 if (event.getAction() == GLFW.GLFW_PRESS) {
                     recordAttackClick(acid.getId(), true);
@@ -3048,6 +3249,18 @@ public class OWAttackLogic {
             if (spin != null && spin.getId() == OWAttacksHandler.MANTA_SPIN_ID) {
                 if (event.getAction() == GLFW.GLFW_PRESS) {
                     handleMantaSpin(spin, manta, mc.player);
+                    event.setCanceled(true);
+                }
+                return;
+            }
+        }
+
+        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT
+                && owEntity instanceof net.tiew.operationWild.entity.animals.aquatic.OarfishEntity oarfish) {
+            OWAttack coil = OWAttacksHandler.findInstantAttack(owEntity, event.getButton());
+            if (coil != null && coil.getId() == OWAttacksHandler.OARFISH_SECONDARY_ID) {
+                if (event.getAction() == GLFW.GLFW_PRESS) {
+                    handleOarfishCoil(coil, oarfish, mc.player);
                     event.setCanceled(true);
                 }
                 return;

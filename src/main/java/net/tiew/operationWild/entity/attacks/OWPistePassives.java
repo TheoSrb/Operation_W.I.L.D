@@ -41,6 +41,11 @@ public final class OWPistePassives {
     public static final int SELF_REWIND = 17;
     public static final int WIDE_GALLERY = 18;
     public static final int ORE_SENSE = 19;
+    public static final int JELLYFISH_MEND = 20;
+    public static final int JELLYFISH_CHAIN = 21;
+    public static final int GREAT_DECK = 22;
+
+    public static final int GREAT_DECK_BLOCK_LIMIT = 200;
 
     public static final int ORE_SENSE_RADIUS = 5;
     public static final int ORE_SENSE_TICKS = 40;

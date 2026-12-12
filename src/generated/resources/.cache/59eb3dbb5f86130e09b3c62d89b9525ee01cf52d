@@ -1,4 +1,4 @@
-// 1.21	2026-12-11T17:43:08.3008057	Loot Tables
+// 1.21	2026-12-12T10:17:01.8645696	Loot Tables
 39411953e31428b0099044fec99043fae3ff3335 data/ow/loot_table/blocks/animal_carcass.json
 21b0793ae3d401beeb314311ffbd4936db7dfe6d data/ow/loot_table/blocks/bear_trap.json
 6f82ac1c1d6f229b28ecea4374dcfb2416e64f22 data/ow/loot_table/blocks/camellia.json
@@ -58,6 +58,7 @@ c5c186921ceb1a3d8aad9da431e8eade98bba182 data/ow/loot_table/entities/giraffe.jso
 4981c8813f3183c2290c7f163f5b8ffa6c128096 data/ow/loot_table/entities/gorilla.json
 dd4312862c6703a69216234949e1d36057acddde data/ow/loot_table/entities/hammerhead_shark.json
 ebf5249432a6d1774555dceef0a5df61fd1cac3b data/ow/loot_table/entities/hippopotamus.json
+c09c8f848f8729dc4acdce140828ec3ef37cc19e data/ow/loot_table/entities/jellyfish.json
 ac439941d9641cf5781efaab6ef5e6c96daf8c97 data/ow/loot_table/entities/kangaroo.json
 be73d7ecf6c368985dbc35b3fd75a80fb1a78266 data/ow/loot_table/entities/kodiak.json
 93cd493a082e1045f25dd184a0bfcff496476b7c data/ow/loot_table/entities/komodo_dragon.json

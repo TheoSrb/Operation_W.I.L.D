@@ -17,6 +17,7 @@ import net.tiew.operationWild.entity.variants.OrangutanVariant;
 import net.tiew.operationWild.entity.variants.MantaVariant;
 import net.tiew.operationWild.entity.variants.OarfishVariant;
 import net.tiew.operationWild.entity.variants.SlothVariant;
+import net.tiew.operationWild.entity.variants.JellyfishVariant;
 import net.tiew.operationWild.entity.variants.MoleVariant;
 import net.tiew.operationWild.entity.variants.HammerheadSharkVariant;
 import net.tiew.operationWild.entity.variants.WalrusVariant;
@@ -316,6 +317,39 @@ public final class SkinRegistry {
 
         public static SlothSkin get(SlothVariant variant) {
             return REGISTRY.getOrDefault(variant, REGISTRY.get(SlothVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class JellyfishSkins {
+
+        private static final Map<JellyfishVariant, JellyfishSkin> REGISTRY = new EnumMap<>(JellyfishVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/jellyfish/" + path);
+        }
+
+        static {
+            for (JellyfishVariant variant : JellyfishVariant.values()) {
+                register(variant, JellyfishSkin.base(tex("jellyfish_" + variant.name().toLowerCase(java.util.Locale.ROOT) + ".png")));
+            }
+        }
+
+        public static void register(JellyfishVariant variant, JellyfishSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static JellyfishSkin get(JellyfishVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(JellyfishVariant.DEFAULT));
         }
 
         public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {

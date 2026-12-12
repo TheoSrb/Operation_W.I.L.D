@@ -32,6 +32,9 @@
     "AbyssalVisionLightMixin"
   ],
   "mixins": [
+    "StunImmobileMixin",
+    "JellyfishSignalMixin",
+    "CreeperPowerAccessor",
     "VehicleMovedWronglyMixin",
     "FlyingVehicleFloatMixin",
     "MultiNoiseBiomeSourceMixin",
@@ -57,6 +60,7 @@
     "WalkAnimationStateAccessor",
     "SlothRewindWalkStateMixin",
     "SlothRewindWalkMixin",
-    "SlothMossFreezeMobMixin"
+    "SlothMossFreezeMobMixin",
+    "DeathMessageSpeciesMixin"
   ]
 }

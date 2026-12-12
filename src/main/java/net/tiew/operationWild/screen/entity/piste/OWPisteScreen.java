@@ -796,9 +796,9 @@ public class OWPisteScreen extends Screen {
         if (pendingAttack != null) {
             if (button == 0) {
                 if (dlgAttackClose.mouseClicked(mouseX, mouseY, button)) return true;   // croix de fermeture
-                if (!entity.isPisteNodeUnlocked(pendingAttack.getId())) {   // sélection : boutons "Choisir"
+                if (entity.getPisteChoice(pendingAttack.getId()) < 0) {   // sélection : boutons "Choisir"
                     if (dlgChoisirA.mouseClicked(mouseX, mouseY, button)) return true;
-                    if (dlgChoisirB.mouseClicked(mouseX, mouseY, button)) return true;
+                    if (pendingAttack.getAttackIds().size() > 1 && dlgChoisirB.mouseClicked(mouseX, mouseY, button)) return true;
                 }
                 if (outsideBox(mouseX, mouseY)) pendingAttack = null;
             }
@@ -1017,11 +1017,14 @@ public class OWPisteScreen extends Screen {
         dlgAttackClose.setPosition(bx + W - 18, by + 4);
         dlgAttackClose.render(graphics, mouseX, mouseY, 0f);
 
+        boolean review = entity.isPisteNodeUnlocked(pendingAttack.getId()) && entity.getPisteChoice(pendingAttack.getId()) >= 0;
+        int chosen = entity.getPisteChoice(pendingAttack.getId());
+        if (pendingAttack.getAttackIds().size() == 1) {
+            drawAttackColumn(graphics, 0, bx + W / 4, by + 20, W / 2, H - 28, review, chosen, mouseX, mouseY);
+            return;
+        }
         // Trait de séparation vertical au milieu.
         graphics.fill(bx + W / 2, by + 22, bx + W / 2 + 1, by + H - 8, 0xFF3A3A42);
-
-        boolean review = entity.isPisteNodeUnlocked(pendingAttack.getId());
-        int chosen = entity.getPisteChoice(pendingAttack.getId());
         drawAttackColumn(graphics, 0, bx + 4, by + 20, W / 2 - 6, H - 28, review, chosen, mouseX, mouseY);
         drawAttackColumn(graphics, 1, bx + W / 2 + 2, by + 20, W / 2 - 6, H - 28, review, chosen, mouseX, mouseY);
     }

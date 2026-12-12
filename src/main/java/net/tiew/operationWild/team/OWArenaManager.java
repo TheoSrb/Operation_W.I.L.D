@@ -1545,6 +1545,7 @@ public final class OWArenaManager {
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.WHALE.get(),          // TANK, eau
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.MANTA.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.OARFISH.get(),
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.JELLYFISH.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.SLOTH.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.ORANGUTAN.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.MOLE.get(),

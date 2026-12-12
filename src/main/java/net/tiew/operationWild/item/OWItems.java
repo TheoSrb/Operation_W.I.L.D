@@ -222,11 +222,13 @@ public class OWItems {
             () -> new DeferredSpawnEggItem(OWEntityRegistry.MANTA, 0x3d4c60, 0xcbe3e8, new Item.Properties()));
     public static final DeferredHolder<Item, Item> OARFISH_SPAWN_EGG = ITEMS.register("oarfish_spawn_egg",
             () -> new DeferredSpawnEggItem(OWEntityRegistry.OARFISH, 0x9598a3, 0xda6b3c, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> JELLYFISH_SPAWN_EGG = ITEMS.register("jellyfish_spawn_egg",
+            () -> new DeferredSpawnEggItem(OWEntityRegistry.JELLYFISH, 0x84c1d2, 0x5581be, new Item.Properties()));
 
     public static final DeferredHolder<Item, Item> SLOTH_SPAWN_EGG = ITEMS.register("sloth_spawn_egg",
-            () -> new DeferredSpawnEggItem(OWEntityRegistry.SLOTH, 0x756657, 0x958e75, new Item.Properties()));
+            () -> new DeferredSpawnEggItem(OWEntityRegistry.SLOTH, 0x8c8169, 0x69584f, new Item.Properties()));
     public static final DeferredHolder<Item, Item> ORANGUTAN_SPAWN_EGG = ITEMS.register("orangutan_spawn_egg",
-            () -> new DeferredSpawnEggItem(OWEntityRegistry.ORANGUTAN, 0xa1563a, 0x9f9993, new Item.Properties()));
+            () -> new DeferredSpawnEggItem(OWEntityRegistry.ORANGUTAN, 0xa1563a, 0xb3afa8, new Item.Properties()));
     public static final DeferredHolder<Item, Item> MOLE_SPAWN_EGG = ITEMS.register("mole_spawn_egg",
             () -> new DeferredSpawnEggItem(OWEntityRegistry.MOLE, 0x5f626d, 0xca868c, new Item.Properties()));
     public static final DeferredHolder<Item, Item> HAMMERHEAD_SHARK_SPAWN_EGG = ITEMS.register("hammerhead_shark_spawn_egg",
@@ -236,7 +238,7 @@ public class OWItems {
     public static final DeferredHolder<Item, Item> RHINOCEROS_SPAWN_EGG = ITEMS.register("rhinoceros_spawn_egg",
             () -> new DeferredSpawnEggItem(OWEntityRegistry.RHINOCEROS, 0x7a8087, 0x4b4e5d, new Item.Properties()));
     public static final DeferredHolder<Item, Item> WALRUS_SPAWN_EGG = ITEMS.register("walrus_spawn_egg",
-            () -> new DeferredSpawnEggItem(OWEntityRegistry.WALRUS, 0x855142, 0xa47558, new Item.Properties()));
+            () -> new DeferredSpawnEggItem(OWEntityRegistry.WALRUS, 0xa47558, 0xe4cb9b, new Item.Properties()));
     public static final DeferredHolder<Item, Item> VULTURE_SPAWN_EGG = ITEMS.register("vulture_spawn_egg",
             () -> new DeferredSpawnEggItem(OWEntityRegistry.VULTURE, 0x694235, 0xd7c7a7, new Item.Properties()));
 

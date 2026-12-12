@@ -3895,7 +3895,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     }
 
     public boolean isAttackLocked() {
-        return isPanicking();
+        return isPanicking() || OWStun.isStunned(this);
     }
 
     public boolean canStartCombo() {
@@ -3980,6 +3980,30 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         if (teamA == null) return false;
         OWTeam teamB = second.resolvedTeam();
         return teamB != null && teamA.getTeamId() == teamB.getTeamId();
+    }
+
+    public boolean isUltimateFoe(net.minecraft.world.entity.LivingEntity living) {
+        if (living == null || living == this || !living.isAlive()) return false;
+        if (living instanceof Player player && (player.isCreative() || player.isSpectator())) return false;
+        if (living.getVehicle() == this || this.hasPassenger(living)) return false;
+        if (living instanceof net.minecraft.world.entity.decoration.ArmorStand) return false;
+        net.minecraft.world.entity.LivingEntity owner = this.getOwner();
+        if (owner != null && living == owner) return false;
+        if (living instanceof net.minecraft.world.entity.TamableAnimal tamed && owner != null && tamed.isOwnedBy(owner)) return false;
+        if (living instanceof OWEntity other && other.getVehicle() != null && other.getVehicle() == owner) return false;
+        if (!this.isTame()) return living == this.getTarget() || living instanceof Player;
+        if (shareTribe(this, living)) return false;
+        return !this.isTameGrabAlly(living);
+    }
+
+    public boolean isUltimateAlly(net.minecraft.world.entity.LivingEntity living) {
+        if (living == null || !living.isAlive() || living == this) return false;
+        if (living instanceof Player player && player.isSpectator()) return false;
+        net.minecraft.world.entity.LivingEntity owner = this.getOwner();
+        if (owner != null && living == owner) return true;
+        if (living instanceof net.minecraft.world.entity.TamableAnimal tamed && owner != null && tamed.isOwnedBy(owner)) return true;
+        if (shareTribe(this, living)) return true;
+        return this.isTameGrabAlly(living);
     }
 
     public boolean isTameGrabAlly(Entity target) {
@@ -4696,6 +4720,16 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         }
     }
 
+    public void interruptCombo() {
+        resetCombo(0);
+        actualAttackNumber = 0;
+    }
+
+    public void onStunned() {
+        interruptCombo();
+        this.isChargingAttack = false;
+    }
+
     public void resetCombo(int numberOfAttacks) {
         continueComboMaxTimer = 0;
         setPauseCombo(false);
@@ -4959,6 +4993,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     }
 
     public void setCombo(boolean isCombo, int numberOfAttacks) {
+        if (isCombo && OWStun.isStunned(this)) return;
         this.entityData.set(IS_COMBO, isCombo);
         this.entityData.set(GET_COMBO_ATTACK, numberOfAttacks);
     }

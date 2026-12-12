@@ -131,8 +131,6 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     private static final EntityDataAccessor<Integer> DATA_GRAB_TARGET = SynchedEntityData.defineId(OrangutanEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_GRAB_TIMEOUT = SynchedEntityData.defineId(OrangutanEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_LEAP_STATE = SynchedEntityData.defineId(OrangutanEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> DATA_FRACAS_TICKS = SynchedEntityData.defineId(OrangutanEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> DATA_ULTIMATE_KILLS = SynchedEntityData.defineId(OrangutanEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<ItemStack> DATA_MOUTH_ITEM = SynchedEntityData.defineId(OrangutanEntity.class, EntityDataSerializers.ITEM_STACK);
     private static final EntityDataAccessor<Integer> DATA_GREETING = SynchedEntityData.defineId(OrangutanEntity.class, EntityDataSerializers.INT);
     private static final int MOUTH_ITEM_MIN_TICKS = 2400;
@@ -181,7 +179,6 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     public final AnimationState leapChargeState = new AnimationState();
     public final AnimationState heelDiveState = new AnimationState();
     public final AnimationState heelImpactState = new AnimationState();
-    public final AnimationState fracasAnimationState = new AnimationState();
 
     private int canopyFlipTicks = 0;
     private int canopyMantleTicks = 0;
@@ -217,9 +214,6 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     private int localLeapAirTicks = 0;
     private int heelImpactStartTick = 0;
     private int grabThrowStartTick = 0;
-    private Vec3 fracasDirection = Vec3.ZERO;
-    private Vec3 fracasOrigin = Vec3.ZERO;
-    private final java.util.Set<Integer> fracasHits = new java.util.HashSet<>();
 
     // ==================================================
     //            INTELLIGENCE ARTIFICIELLE
@@ -263,8 +257,6 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
         builder.define(DATA_GRAB_TARGET, -1);
         builder.define(DATA_GRAB_TIMEOUT, 0);
         builder.define(DATA_LEAP_STATE, LEAP_NONE);
-        builder.define(DATA_FRACAS_TICKS, 0);
-        builder.define(DATA_ULTIMATE_KILLS, 0);
         builder.define(DATA_MOUTH_ITEM, ItemStack.EMPTY);
         builder.define(DATA_GREETING, 0);
     }
@@ -560,7 +552,6 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
             tickCanopyServer();
             tickGrabServer();
             tickLeapServer();
-            tickFracasServer();
             tickWildCuriosityServer();
         }
 
@@ -721,7 +712,7 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     @Override
     public float getRiddenSpeedVehicle(Player player) {
         float speed = super.getRiddenSpeedVehicle(player);
-        if (this.isFracasActive() || this.getLeapState() == LEAP_IMPACT || this.getLeapState() == LEAP_CHARGING) return 0f;
+        if (this.getLeapState() == LEAP_IMPACT || this.getLeapState() == LEAP_CHARGING) return 0f;
         int grab = this.getGrabPhase();
         if (grab == GRAB_REACH || grab == GRAB_THROW) return speed * 0.2f;
         if (grab != GRAB_NONE) return speed * GRAB_RIDDEN_SPEED_FACTOR;
@@ -729,8 +720,14 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     }
 
     @Override
+    public void onStunned() {
+        super.onStunned();
+        cancelLeapCharge();
+    }
+
+    @Override
     public boolean isImmobile() {
-        return super.isImmobile() || this.isFracasActive() || this.getLeapState() == LEAP_IMPACT;
+        return super.isImmobile() || this.getLeapState() == LEAP_IMPACT;
     }
 
     @Override
@@ -779,14 +776,6 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     }
 
     @Override
-    public boolean killedEntity(ServerLevel level, LivingEntity target) {
-        if (this.isTame()) {
-            this.setUltimateKillCount(Math.min(OWAttacksConstants.Orangutan.FRACAS_KILLS_REQUIRED, this.getUltimateKillCount() + 1));
-        }
-        return super.killedEntity(level, target);
-    }
-
-    @Override
     public void remove(Entity.RemovalReason reason) {
         if (!this.level().isClientSide()) this.releaseGrab();
         super.remove(reason);
@@ -802,7 +791,7 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     }
 
     public boolean startGrab() {
-        if (this.isBaby() || this.getGrabPhase() != GRAB_NONE || this.isFracasActive() || grabCooldown > 0) return false;
+        if (this.isBaby() || this.getGrabPhase() != GRAB_NONE || grabCooldown > 0) return false;
         if (this.getLeapState() != LEAP_NONE || this.getCanopyMode() != OrangutanCanopy.NONE) return false;
         if (this.isSecondaryOnCooldown()) return false;
         if (this.lacksVitalEnergyFor(OWAttacksConstants.Orangutan.GRAB_ENERGY)) {
@@ -1066,7 +1055,7 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     }
 
     public void startLeapCharge() {
-        if (this.getLeapState() != LEAP_NONE || this.getGrabPhase() != GRAB_NONE || this.isFracasActive()) return;
+        if (this.getLeapState() != LEAP_NONE || this.getGrabPhase() != GRAB_NONE) return;
         this.entityData.set(DATA_LEAP_STATE, LEAP_CHARGING);
     }
 
@@ -1188,108 +1177,10 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
         return !this.isTameGrabAlly(living);
     }
 
-    public boolean activateFracas() {
-        if (this.level().isClientSide() || this.isFracasActive()) return false;
-        if (this.getUltimateKillCount() < OWAttacksConstants.Orangutan.FRACAS_KILLS_REQUIRED) return false;
-        this.setUltimateKillCount(0);
-        this.releaseGrab();
-        this.cancelLeapCharge();
-        this.resetCombo(0);
-        this.actualAttackNumber = 0;
-        Entity rider = this.getFirstPassenger();
-        Vec3 look = rider != null ? rider.getLookAngle() : this.getLookAngle();
-        Vec3 flat = new Vec3(look.x, 0, look.z);
-        fracasDirection = flat.lengthSqr() > 1.0E-4 ? flat.normalize() : Vec3.directionFromRotation(0, this.yBodyRot);
-        fracasHits.clear();
-        this.entityData.set(DATA_FRACAS_TICKS, OWAttacksConstants.Orangutan.FRACAS_TICKS);
-        this.getNavigation().stop();
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.NEUTRAL, 2.2f, 1.35f);
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PANDA_AGGRESSIVE_AMBIENT, SoundSource.NEUTRAL, 2.0f, 0.7f);
-        return true;
-    }
-
-    private void tickFracasServer() {
-        int ticks = this.entityData.get(DATA_FRACAS_TICKS);
-        if (ticks <= 0) return;
-        this.entityData.set(DATA_FRACAS_TICKS, ticks - 1);
-        int elapsed = OWAttacksConstants.Orangutan.FRACAS_TICKS - ticks;
-        if (!(this.level() instanceof ServerLevel server)) return;
-        if (elapsed < OWAttacksConstants.Orangutan.FRACAS_IMPACT_TICK) {
-            Entity rider = this.getFirstPassenger();
-            if (rider != null) {
-                Vec3 look = rider.getLookAngle();
-                Vec3 flat = new Vec3(look.x, 0, look.z);
-                if (flat.lengthSqr() > 1.0E-4) fracasDirection = flat.normalize();
-            }
-            return;
-        }
-        if (elapsed == OWAttacksConstants.Orangutan.FRACAS_IMPACT_TICK) {
-            fracasOrigin = this.position();
-            Vec3 fists = fracasOrigin.add(fracasDirection.scale(OWAttacksConstants.Orangutan.FRACAS_START - 0.6));
-            BlockPos below = BlockPos.containing(fists.x, this.getY() - 0.2, fists.z);
-            BlockState ground = server.getBlockState(below);
-            if (!ground.isAir()) {
-                server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ground), fists.x, this.getY() + 0.1, fists.z, 60, 0.8, 0.1, 0.8, 0.3);
-                server.playSound(null, fists.x, fists.y, fists.z, ground.getSoundType(server, below, this).getBreakSound(), SoundSource.NEUTRAL, 2.0f, 0.5f);
-            }
-            server.sendParticles(ParticleTypes.EXPLOSION, fists.x, this.getY() + 0.3, fists.z, 2, 0.5, 0.1, 0.5, 0);
-            server.playSound(null, fists.x, fists.y, fists.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 1.6f, 0.7f);
-            server.playSound(null, fists.x, fists.y, fists.z, SoundEvents.ANVIL_LAND, SoundSource.NEUTRAL, 0.7f, 0.5f);
-            this.playProjectionSound(fists, 1.2f);
-            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntityAndSelf(this,
-                    new net.tiew.operationWild.networking.packets.to_client.OrangutanQuakePacket(fracasOrigin.x, this.getY(), fracasOrigin.z,
-                            (float) fracasDirection.x, (float) fracasDirection.z, 0f,
-                            net.tiew.operationWild.networking.packets.to_client.OrangutanQuakePacket.WAVE));
-        }
-        int waveTicks = elapsed - OWAttacksConstants.Orangutan.FRACAS_IMPACT_TICK;
-        if (waveTicks % OWAttacksConstants.Orangutan.FRACAS_ROW_DELAY != 0) return;
-        int row = waveTicks / OWAttacksConstants.Orangutan.FRACAS_ROW_DELAY;
-        if (row >= OWAttacksConstants.Orangutan.FRACAS_ROWS) return;
-        this.fracasRowHit(server, row);
-    }
-
-    private void fracasRowHit(ServerLevel server, int row) {
-        double distance = OWAttacksConstants.Orangutan.FRACAS_START + row;
-        double halfWidth = fracasHalfWidth(row);
-        Vec3 side = new Vec3(-fracasDirection.z, 0, fracasDirection.x);
-        Vec3 center = fracasOrigin.add(fracasDirection.scale(distance));
-        net.minecraft.world.phys.AABB area = new net.minecraft.world.phys.AABB(center, center)
-                .inflate(halfWidth + 1.5, 0, halfWidth + 1.5).expandTowards(0, 2.8, 0).move(0, -0.6, 0);
-        for (LivingEntity living : server.getEntitiesOfClass(LivingEntity.class, area)) {
-            if (living == this || fracasHits.contains(living.getId()) || !this.isAreaEnemy(living)) continue;
-            Vec3 offset = living.position().subtract(fracasOrigin);
-            double along = offset.dot(fracasDirection);
-            double across = Math.abs(offset.dot(side));
-            if (Math.abs(along - distance) > 0.9 || across > halfWidth + living.getBbWidth() * 0.5) continue;
-            fracasHits.add(living.getId());
-            living.invulnerableTime = 0;
-            living.hurt(this.damageSource, this.getCombatDamage() * OWAttacksConstants.Orangutan.FRACAS_DAMAGE);
-            OWUtils.launchResisted(this, living, fracasDirection.x * OWAttacksConstants.Orangutan.FRACAS_PUSH,
-                    OWAttacksConstants.Orangutan.FRACAS_LIFT, fracasDirection.z * OWAttacksConstants.Orangutan.FRACAS_PUSH);
-            living.hasImpulse = true;
-            living.hurtMarked = true;
-            this.playProjectionSound(living.position(), 0.8f);
-        }
-        if (row % 3 == 0) {
-            server.playSound(null, center.x, center.y, center.z, SoundEvents.ROOTED_DIRT_BREAK, SoundSource.NEUTRAL, 1.4f, 0.6f);
-        }
-    }
-
-    public static double fracasHalfWidth(int row) {
-        float t = row / (float) Math.max(1, OWAttacksConstants.Orangutan.FRACAS_ROWS - 1);
-        return Mth.lerp(t, OWAttacksConstants.Orangutan.FRACAS_HALF_WIDTH_START, OWAttacksConstants.Orangutan.FRACAS_HALF_WIDTH_END);
-    }
-
     private void tickAttacksClient() {
         grabPhaseTicks++;
         if (this.getLeapState() == LEAP_AIR || this.getLeapState() == LEAP_DIVE) localLeapAirTicks++;
         else localLeapAirTicks = 0;
-        int fracas = this.entityData.get(DATA_FRACAS_TICKS);
-        if (fracas > 0 && !fracasAnimationState.isStarted()) {
-            fracasAnimationState.start(this.tickCount - (OWAttacksConstants.Orangutan.FRACAS_TICKS - fracas));
-        } else if (fracas <= 0 && fracasAnimationState.isStarted()) {
-            fracasAnimationState.stop();
-        }
         if (heelImpactState.isStarted() && this.tickCount - heelImpactStartTick > 30) heelImpactState.stop();
         if (grabThrowState.isStarted() && this.getGrabPhase() != GRAB_THROW && this.tickCount - grabThrowStartTick > 12) grabThrowState.stop();
         if (grabReachState.isStarted() && this.getGrabPhase() != GRAB_REACH && this.getGrabPhase() != GRAB_HOLD) grabReachState.stop();
@@ -1417,11 +1308,8 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
 
     public int getLeapState() { return this.entityData.get(DATA_LEAP_STATE); }
 
-    public boolean isFracasActive() { return this.entityData.get(DATA_FRACAS_TICKS) > 0; }
 
-    public int getUltimateKillCount() { return this.entityData.get(DATA_ULTIMATE_KILLS); }
 
-    private void setUltimateKillCount(int count) { this.entityData.set(DATA_ULTIMATE_KILLS, Math.max(0, count)); }
 
 
     @Override
@@ -1619,7 +1507,7 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     }
 
     public boolean isCanopyLocked() {
-        return this.isCombo() || this.getGrabPhase() != GRAB_NONE || this.isFracasActive()
+        return this.isCombo() || this.getGrabPhase() != GRAB_NONE
                 || this.getLeapState() == LEAP_CHARGING || this.getLeapState() == LEAP_DIVE || this.getLeapState() == LEAP_IMPACT;
     }
 
@@ -1997,7 +1885,6 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
         tag.putInt("Variant", this.getTypeVariant());
         tag.putInt("foodGiven", this.foodGiven);
         tag.putInt("foodWanted", this.foodWanted);
-        tag.putInt("ultimateKillCount", this.getUltimateKillCount());
         if (this.hasMouthItem()) tag.put("mouthItem", this.getMouthItem().save(this.registryAccess()));
         tag.putInt("mouthItemTicks", this.mouthItemTicks);
     }
@@ -2009,7 +1896,6 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
         this.entityData.set(VARIANT, tag.getInt("Variant"));
         this.foodGiven = tag.getInt("foodGiven");
         this.foodWanted = tag.getInt("foodWanted");
-        this.setUltimateKillCount(tag.getInt("ultimateKillCount"));
         if (tag.contains("mouthItem")) this.entityData.set(DATA_MOUTH_ITEM, ItemStack.parse(this.registryAccess(), tag.getCompound("mouthItem")).orElse(ItemStack.EMPTY));
         this.mouthItemTicks = tag.getInt("mouthItemTicks");
         this.setNoGravity(false);

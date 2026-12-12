@@ -31,6 +31,17 @@ public final class OWClientHooks {
      * qui est protégé et donc hors de portée depuis la monture — c'est le cavalier qu'on interroge,
      * pas soi-même. Même source que le pilotage du submersible.
      */
+    public static void openWhaleChart(net.tiew.operationWild.networking.packets.to_client.WhaleChartPacket packet) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || !(mc.level.getEntity(packet.whaleId()) instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity whale)) return;
+        if (mc.screen instanceof net.tiew.operationWild.gui.WhaleVoyageScreen open && open.whale() == whale) {
+            open.refresh(packet);
+            return;
+        }
+        if (mc.screen != null || packet.update()) return;
+        mc.setScreen(new net.tiew.operationWild.gui.WhaleVoyageScreen(whale, packet));
+    }
+
     public static boolean isJumpKeyDown() {
         return Minecraft.getInstance().options.keyJump.isDown();
     }

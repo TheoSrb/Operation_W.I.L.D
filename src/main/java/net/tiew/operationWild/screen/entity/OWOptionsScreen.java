@@ -112,7 +112,7 @@ public class OWOptionsScreen extends Screen {
                     entity::isFollowingOwner,
                     () -> OWNetworkHandler.sendToServer(new OWEntityTogglePacket("followOwner"))
             ));
-            if (entity.isHealer()) {
+            if (entity.isHealer() && !(entity instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity)) {
                 scrollPanel.add(toggle(
                         Component.translatable("option.autoHeal"),
                         Component.translatable("option.autoHeal.desc"),

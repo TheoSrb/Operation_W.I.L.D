@@ -144,6 +144,9 @@ public class OWAttacksOverlay {
             net.tiew.operationWild.entity.animals.aquatic.WhaleEntity siphonWhale =
                     attack.getId() == OWAttacksHandler.WHALE_SECONDARY_ID
                             && entity instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity sw && sw.isSiphonHolding() ? sw : null;
+            net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity arcJellyfish =
+                    attack.getId() == OWAttacksHandler.JELLYFISH_SECONDARY_ID
+                            && entity instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity aj && aj.isArcActive() ? aj : null;
             net.tiew.operationWild.entity.animals.aquatic.MantaEntity spinManta =
                     attack.getId() == OWAttacksHandler.MANTA_SPIN_ID && entity instanceof net.tiew.operationWild.entity.animals.aquatic.MantaEntity sm ? sm : null;
             boolean isMantaStranded = (spinManta != null || attack.getId() == OWAttacksHandler.MANTA_VORTEX_ID)
@@ -196,6 +199,9 @@ public class OWAttacksOverlay {
             } else if (chargingRhino != null) {
                 fillProgress = Math.min(1f, chargingRhino.getChargeDisplay() / 100f);
                 isGlowing    = chargingRhino.isChargeRunning() || chargingRhino.isChargeLaunchable();
+            } else if (arcJellyfish != null) {
+                fillProgress = arcJellyfish.getArcRemaining(0f);
+                isGlowing    = true;
             } else if (siphonWhale != null) {
                 fillProgress = siphonWhale.getSiphonRemaining(0f);
                 isGlowing    = true;
@@ -296,6 +302,8 @@ public class OWAttacksOverlay {
             net.tiew.operationWild.gui.cardhint.OWCardHint cardHint = net.tiew.operationWild.gui.cardhint.OWCardHints.find(entity, attack, player);
             boolean isHintBlocked = cardHint != null && cardHint.greysCard();
 
+            boolean isJellyfishDried = entity instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity driedJellyfish && driedJellyfish.isDried();
+
             boolean isTuskWallDrowned = attack.getId() == OWAttacksHandler.WALRUS_WALL_ID
                     && entity instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity drownedWalrus && drownedWalrus.isWallDrowned();
 
@@ -395,7 +403,37 @@ public class OWAttacksOverlay {
                 }
             }
 
-            if (isHintBlocked || isMantaStranded || isSharkStranded || isGrabbing || isWhirlwindBlockedInWater || isHealOrbBlocked || isClanCallEmpty || isDistressBlocked || glideBlocked || isTongueBlocked || isGustGrounded || isTalonsGrounded || isTuskWallDrowned) {
+            boolean isNewCardBlocked = false;
+            if (attack.getId() == OWAttacksHandler.CONDOR_WIND_ID
+                    && entity instanceof net.tiew.operationWild.entity.animals.flying.CondorEntity windCondor) {
+                int windCooldown = windCondor.getWindCooldownTicks();
+                if (windCondor.getWindTicks() > 0) {
+                    fillProgress = 1.0f;
+                    isGlowing = true;
+                } else if (windCooldown > 0) {
+                    fillProgress = 1.0f - (float) windCooldown / OWAttacksConstants.Condor.WIND_COOLDOWN_TICKS;
+                    isGlowing = false;
+                } else {
+                    fillProgress = 1.0f;
+                    isNewCardBlocked = windCondor.isAirborneFlight();
+                }
+            }
+            if (attack.getId() == OWAttacksHandler.CONDOR_STORM_ID
+                    && entity instanceof net.tiew.operationWild.entity.animals.flying.CondorEntity diveCondor) {
+                if (diveCondor.isDiving()) {
+                    fillProgress = 1.0f;
+                    isGlowing = true;
+                } else if (attack.isUnlocked(entity) && OWAttackLogic.getCooldownProgress(entity.getId(), attack.getId()) <= 0f && !diveCondor.canStartDive()) {
+                    isNewCardBlocked = true;
+                }
+            }
+            isNewCardBlocked |= OWAttacksOverlayHooks.isBlocked(entity, attack);
+            if (OWAttacksOverlayHooks.overrides(entity, attack)) {
+                fillProgress = OWAttacksOverlayHooks.fill(entity, attack, fillProgress);
+                isGlowing = OWAttacksOverlayHooks.glowing(entity, attack, isGlowing);
+            }
+
+            if (isHintBlocked || isMantaStranded || isSharkStranded || isGrabbing || isWhirlwindBlockedInWater || isHealOrbBlocked || isClanCallEmpty || isDistressBlocked || glideBlocked || isTongueBlocked || isGustGrounded || isTalonsGrounded || isTuskWallDrowned || isJellyfishDried || isNewCardBlocked) {
                 fillProgress     = 0f;
                 isGlowing        = false;
                 isNapDrainActive = false;
@@ -557,6 +595,56 @@ public class OWAttacksOverlay {
             boolean webReady = tarantula.isWebLoaded() && !tarantula.isEating();
             OWStockBarOverlay.draw(g, tarantula, web.getId(), cardX, baseY, webReady ? 1 : 0, 1,
                     OWStockBarOverlay.SILK, () -> bodyTop(tarantula, 0.5f));
+
+            int stormX = slots[i] == net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity.SLOT_LEFT
+                    ? cardX - CARD_SPACING : cardX + CARD_SPACING;
+            renderTarantulaStormCard(g, tarantula, entityClass, stormX, baseY,
+                    net.tiew.operationWild.entity.OWCarriedCompanions.selectedSlot(player) == slots[i]);
+        }
+    }
+
+    private static void renderTarantulaStormCard(GuiGraphics g, net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity tarantula,
+                                                 Class<?> entityClass, int cardX, int baseY, boolean selected) {
+        OWAttack storm = OWAttacksHandler.TarantulaAttacks.HAIR_STORM;
+        int texX = OWAttacksHandler.getCardTexX(entityClass, storm);
+        int texY = OWAttacksHandler.getCardTexY(entityClass, storm);
+        boolean active = tarantula.isHairStormActive();
+        boolean armed = tarantula.isHairStormArmed();
+        int cooldown = tarantula.getHairCooldown();
+        float fillProgress;
+        boolean glowing = false;
+        if (active) {
+            fillProgress = (float) tarantula.getHairTicks() / OWAttacksConstants.Tarantula.HAIR_TICKS;
+            glowing = true;
+        } else if (cooldown > 0) {
+            fillProgress = 1.0f - (float) cooldown / (OWAttacksConstants.Tarantula.HAIR_COOLDOWN_TICKS + OWAttacksConstants.Tarantula.HAIR_TICKS);
+        } else if (!armed) {
+            fillProgress = storm.getUnlockProgress(tarantula);
+        } else {
+            fillProgress = 1.0f;
+            glowing = !tarantula.isWebAttached();
+        }
+        int grayH = CARD_SIZE - (int) (CARD_SIZE * Mth.clamp(fillProgress, 0f, 1f));
+        float clickScale = OWAttackLogic.getAttackClickScale(storm.getId());
+        float cardScale = glowing && clickScale == 1f ? OWAttackLogic.getGlowPulseScale() : clickScale;
+        boolean invalid = OWAttackLogic.isAttackClickInvalid(storm.getId());
+        final boolean fGlowing = glowing;
+
+        applyCardScale(g, cardX, baseY, cardScale, () -> {
+            OWAttackCards.draw(g, cardX, baseY, texX, texY, grayH);
+            if (fGlowing) drawGlowBorder(g, cardX, baseY, GLOW_BORDER_ULTIMATE);
+            if (invalid) {
+                float p = OWAttackLogic.getClickAnimProgress(storm.getId());
+                if (p >= 0f && p < 1f) {
+                    int alpha = (int) ((1f - p) * 80);
+                    g.fill(cardX, baseY, cardX + CARD_SIZE, baseY + CARD_SIZE, (alpha << 24) | ERROR_CARD_COLOR);
+                }
+            }
+        });
+
+        if (selected && !armed && cooldown <= 0 && !active) {
+            noteUnlockCounter(tarantula.getId(), tarantula.getHairCharge());
+            drawUnlockPop(g, cardX, baseY, tarantula.getId());
         }
     }
 

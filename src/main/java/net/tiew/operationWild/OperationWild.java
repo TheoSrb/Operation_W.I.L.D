@@ -304,6 +304,7 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.MANTA.get(), net.tiew.operationWild.entity.client.render.MantaRenderer::new);
             EntityRenderers.register(OWEntityRegistry.OARFISH.get(), net.tiew.operationWild.entity.client.render.OarfishRenderer::new);
             EntityRenderers.register(OWEntityRegistry.SLOTH.get(), net.tiew.operationWild.entity.client.render.SlothRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.JELLYFISH.get(), net.tiew.operationWild.entity.client.render.JellyfishRenderer::new);
             EntityRenderers.register(OWEntityRegistry.ORANGUTAN.get(), net.tiew.operationWild.entity.client.render.OrangutanRenderer::new);
             EntityRenderers.register(OWEntityRegistry.MOLE.get(), net.tiew.operationWild.entity.client.render.MoleRenderer::new);
             EntityRenderers.register(OWEntityRegistry.MOLE_HILL.get(), net.tiew.operationWild.entity.client.render.MoleHillRenderer::new);
@@ -313,6 +314,8 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.MANTA_VORTEX.get(), net.tiew.operationWild.entity.client.render.MantaVortexRenderer::new);
             EntityRenderers.register(OWEntityRegistry.CONDOR.get(), net.tiew.operationWild.entity.client.render.CondorRenderer::new);
             EntityRenderers.register(OWEntityRegistry.PEACOCK_FEATHER.get(), net.tiew.operationWild.entity.client.render.PeacockFeatherRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.TARANTULA_HAIR.get(), net.tiew.operationWild.entity.client.render.TarantulaHairRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.OARFISH_WAVE.get(), net.tiew.operationWild.entity.client.render.OarfishWaveRenderer::new);
             EntityRenderers.register(OWEntityRegistry.COLOSSAL_SQUID.get(), net.tiew.operationWild.entity.client.render.ColossalSquidRenderer::new);
             EntityRenderers.register(OWEntityRegistry.THROWN_ROCK.get(), net.tiew.operationWild.entity.client.render.ThrownRockRenderer::new);
             EntityRenderers.register(OWEntityRegistry.HEAL_SNACK.get(), net.tiew.operationWild.entity.client.render.HealSnackRenderer::new);

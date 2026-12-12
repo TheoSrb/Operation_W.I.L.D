@@ -1,6 +1,16 @@
 package net.tiew.operationWild.entity.animals.aquatic;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.monster.Enemy;
+import net.tiew.operationWild.entity.misc.WhaleVoyageChart;
+import net.tiew.operationWild.networking.packets.to_client.WhaleChartPacket;
+import java.util.ArrayList;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -44,6 +54,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -55,6 +66,7 @@ import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.entity.OWWaterEntity;
 import net.tiew.operationWild.entity.attacks.OWAttackIds;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
+import net.tiew.operationWild.entity.attacks.OWPistePassives;
 import net.tiew.operationWild.networking.packets.to_client.OWAttackRejectedPacket;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.tiew.operationWild.entity.breakout.OWBreakLevel;
@@ -72,6 +84,7 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -163,6 +176,13 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
 
     private static final EntityDataAccessor<Integer> DATA_INITIAL_VARIANT = SynchedEntityData.defineId(WhaleEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SIPHON_PHASE = SynchedEntityData.defineId(WhaleEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> VOYAGE = SynchedEntityData.defineId(WhaleEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> VOYAGE_DANGER = SynchedEntityData.defineId(WhaleEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> VOYAGE_TARGET_X = SynchedEntityData.defineId(WhaleEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> VOYAGE_TARGET_Z = SynchedEntityData.defineId(WhaleEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> VOYAGE_TOTAL = SynchedEntityData.defineId(WhaleEntity.class, EntityDataSerializers.FLOAT);
+    private static final TicketType<Integer> VOYAGE_TICKET = TicketType.create("operationwild_whale_voyage", Integer::compareTo, 60);
+    private static final float[] VOYAGE_PROBE_OFFSETS = {0f, 20f, -20f, 40f, -40f, 65f, -65f, 95f, -95f, 130f, -130f};
 
     public static final int SIPHON_NONE = 0;
     public static final int SIPHON_HOLD = 1;
@@ -201,6 +221,21 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
     private int siphonClientTicks = 0;
     private int siphonClientPhase = SIPHON_NONE;
     private float siphonReleaseOpen = 0f;
+    private WhaleVoyageChart voyageChart;
+    private int voyageChartTick;
+    private double voyageChartX;
+    private double voyageChartZ;
+    private List<WhaleVoyageChart.Point> voyageRoute = List.of();
+    private int voyageRouteIndex;
+    private int voyageReplans;
+    private int voyageTicks;
+    private int voyageDryTicks;
+    private double voyageSpeed;
+    private boolean voyageSounding;
+    private static final org.slf4j.Logger VOYAGE_LOGGER = com.mojang.logging.LogUtils.getLogger();
+    private float voyageYaw;
+    private Vec3 voyageCheckpoint;
+    private List<LivingEntity> voyageThreats = List.of();
 
     // ==================================================
     //            INTELLIGENCE ARTIFICIELLE
@@ -240,6 +275,11 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
         super.defineSynchedData(builder);
         builder.define(DATA_INITIAL_VARIANT, -1);
         builder.define(SIPHON_PHASE, SIPHON_NONE);
+        builder.define(VOYAGE, false);
+        builder.define(VOYAGE_DANGER, false);
+        builder.define(VOYAGE_TARGET_X, 0);
+        builder.define(VOYAGE_TARGET_Z, 0);
+        builder.define(VOYAGE_TOTAL, 0f);
     }
 
     @Override
@@ -363,7 +403,12 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
 
     @Override
     public int platformBlockLimit() {
-        return 70;
+        return OWPistePassives.has(this, OWPistePassives.GREAT_DECK) ? OWPistePassives.GREAT_DECK_BLOCK_LIMIT : 70;
+    }
+
+    @Override
+    public float platformOverloadPenalty() {
+        return 0.01f;
     }
 
     @Override
@@ -556,6 +601,7 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
             tickSiphonClient();
         } else if (this.level() instanceof ServerLevel serverLevel) {
             tickSiphon(serverLevel);
+            tickVoyage(serverLevel);
         }
         if (this.isInResurrection()) this.setSleeping(true);
 
@@ -639,7 +685,7 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
     }
 
     public boolean canSiphon() {
-        return !isSiphonActive() && !this.isSitting() && !this.isKnockedOut() && !this.isSleeping() && !this.isAttackLocked();
+        return !isSiphonActive() && this.isInWater() && !this.isSitting() && !this.isKnockedOut() && !this.isSleeping() && !this.isAttackLocked();
     }
 
     public boolean hasSiphonEnergy() {
@@ -702,6 +748,11 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
                 level.sendParticles(ParticleTypes.BUBBLE, mouth.x, mouth.y, mouth.z, 18, 0.8, 0.5, 0.8, 0.15);
             }
             if (siphonTicks >= OWAttacksConstants.Whale.SIPHON_GULP_TICKS) setSiphonPhase(SIPHON_NONE);
+            return;
+        }
+
+        if (!this.isInWater()) {
+            releaseSiphon();
             return;
         }
 
@@ -1126,7 +1177,483 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
 
     // ==================================================
     //               DONNÉES SAUVEGARDÉES
+
+    @Override
+    public void onStunned() {
+        super.onStunned();
+        releaseSiphon();
+    }
+
     // ==================================================
+
+
+    public boolean isVoyaging() {
+        return this.entityData.get(VOYAGE);
+    }
+
+    public boolean isVoyageDanger() {
+        return this.entityData.get(VOYAGE_DANGER);
+    }
+
+    public int getVoyageTargetX() {
+        return this.entityData.get(VOYAGE_TARGET_X);
+    }
+
+    public int getVoyageTargetZ() {
+        return this.entityData.get(VOYAGE_TARGET_Z);
+    }
+
+    public float getVoyageTotal() {
+        return this.entityData.get(VOYAGE_TOTAL);
+    }
+
+    public double voyageRemaining() {
+        return Math.hypot(getVoyageTargetX() + 0.5 - this.getX(), getVoyageTargetZ() + 0.5 - this.getZ());
+    }
+
+    public float voyageProgress() {
+        float total = getVoyageTotal();
+        return total <= 0f ? 0f : Mth.clamp(1f - (float) voyageRemaining() / total, 0f, 1f);
+    }
+
+    public double voyageCruiseSpeed() {
+        return this.getSpeed() * (this.vehicleRunSpeedMultiplier() / 1.75f) / this.vehicleWaterSpeedDivider();
+    }
+
+    public boolean isVoyageCaptain(Player player) {
+        return player != null && this.isTame() && this.getFirstPassenger() == player;
+    }
+
+    @Override
+    public @Nullable LivingEntity getControllingPassenger() {
+        return this.isVoyaging() ? null : super.getControllingPassenger();
+    }
+
+    @Override
+    public boolean canUseUltimate() {
+        return super.canUseUltimate() && this.isInWater() && !this.isVoyaging();
+    }
+
+    @Override
+    public void travel(Vec3 travelVector) {
+        if (this.isVoyaging() && !this.level().isClientSide()) {
+            this.move(MoverType.SELF, this.getDeltaMovement());
+            this.calculateEntityAnimation(false);
+            return;
+        }
+        super.travel(travelVector);
+    }
+
+    public void sendVoyageChart(ServerPlayer player) {
+        if (!(this.level() instanceof ServerLevel serverLevel)) return;
+        boolean stale = this.voyageChart == null
+                || this.tickCount - this.voyageChartTick > OWAttacksConstants.Whale.VOYAGE_CHART_REUSE_TICKS
+                || Math.hypot(this.getX() - this.voyageChartX, this.getZ() - this.voyageChartZ) > OWAttacksConstants.Whale.VOYAGE_CHART_REUSE_DISTANCE;
+        if (stale && !this.isVoyaging()) {
+            this.voyageChart = WhaleVoyageChart.sample(serverLevel, this.getX(), this.getZ());
+            this.voyageChartTick = this.tickCount;
+            this.voyageChartX = this.getX();
+            this.voyageChartZ = this.getZ();
+            soundVoyageChart(serverLevel, this.voyageChart, player);
+        }
+        if (this.voyageChart == null) return;
+        sendVoyageChartPacket(player, false);
+    }
+
+    private void soundVoyageChart(ServerLevel level, WhaleVoyageChart chart, ServerPlayer player) {
+        int[] indices = chart.takePending();
+        if (indices.length == 0) return;
+        this.voyageSounding = true;
+        byte[] guesses = chart.guessesFor(indices);
+        int workers = Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() - 1));
+        byte[] predicted = new byte[indices.length];
+        CompletableFuture<?>[] jobs = new CompletableFuture<?>[workers];
+        for (int w = 0; w < workers; w++) {
+            int worker = w;
+            jobs[w] = CompletableFuture.runAsync(() -> {
+                int count = (indices.length - worker + workers - 1) / workers;
+                int[] part = new int[count];
+                byte[] partGuesses = new byte[count];
+                for (int k = 0; k < count; k++) {
+                    part[k] = indices[worker + k * workers];
+                    partGuesses[k] = guesses[worker + k * workers];
+                }
+                byte[] types = WhaleVoyageChart.predict(level, chart.originX, chart.originZ, part, partGuesses);
+                for (int k = 0; k < count; k++) predicted[worker + k * workers] = types[k];
+            }, Util.backgroundExecutor());
+        }
+        CompletableFuture.allOf(jobs).thenApply(done -> predicted)
+                .whenCompleteAsync((types, error) -> {
+                    if (this.voyageChart == chart) this.voyageSounding = false;
+                    if (error != null) {
+                        VOYAGE_LOGGER.warn("Whale chart sounding failed", error);
+                        return;
+                    }
+                    chart.applyPredictions(indices, types);
+                    if (this.isRemoved() || this.voyageChart != chart || player.hasDisconnected()) return;
+                    sendVoyageChartPacket(player, true);
+                }, level.getServer());
+    }
+
+    private void sendVoyageChartPacket(ServerPlayer player, boolean update) {
+        int[] route = new int[0];
+        if (this.isVoyaging()) {
+            int remaining = Math.max(0, this.voyageRoute.size() - this.voyageRouteIndex);
+            route = new int[remaining * 2];
+            for (int k = 0; k < remaining; k++) {
+                WhaleVoyageChart.Point point = this.voyageRoute.get(this.voyageRouteIndex + k);
+                route[k * 2] = Mth.floor(point.x());
+                route[k * 2 + 1] = Mth.floor(point.z());
+            }
+        }
+        PacketDistributor.sendToPlayer(player, new WhaleChartPacket(this.getId(), this.voyageChart.originX, this.voyageChart.originZ,
+                this.voyageChart.cells.clone(), this.isVoyaging(), getVoyageTargetX(), getVoyageTargetZ(), route, this.voyageSounding, update));
+    }
+
+    public static int packVoyageTarget(int offsetX, int offsetZ) {
+        return (Mth.clamp(offsetX, 0, 2047)) | (Mth.clamp(offsetZ, 0, 2047) << 11);
+    }
+
+    public boolean startVoyage(ServerPlayer player, int packedTarget) {
+        if (this.isVoyaging() || this.voyageChart == null || !this.isVoyageCaptain(player) || !this.isInWater()
+                || this.isKnockedOut() || this.isInResurrection()) return false;
+        double targetX = this.voyageChart.originX + (packedTarget & 2047) + 0.5;
+        double targetZ = this.voyageChart.originZ + ((packedTarget >>> 11) & 2047) + 0.5;
+        WhaleVoyageChart.Plan plan = this.voyageChart.planOn(this.level(), this.getX(), this.getZ(), targetX, targetZ);
+        if (!plan.ok()) {
+            player.displayClientMessage(Component.translatable(voyageFailureKey(plan.failure())).withStyle(ChatFormatting.RED), true);
+            return false;
+        }
+        this.voyageRoute = refineVoyageRoute(this.level(), this.voyageChart, plan.points());
+        this.voyageRouteIndex = 0;
+        this.voyageReplans = 0;
+        this.voyageTicks = 0;
+        this.voyageDryTicks = 0;
+        this.voyageCheckpoint = this.position();
+        this.voyageSpeed = this.getDeltaMovement().horizontalDistance();
+        this.voyageYaw = this.getYRot();
+        this.voyageThreats = List.of();
+        this.entityData.set(VOYAGE_TARGET_X, Mth.floor(targetX));
+        this.entityData.set(VOYAGE_TARGET_Z, Mth.floor(targetZ));
+        this.entityData.set(VOYAGE_TOTAL, (float) Math.hypot(targetX - this.getX(), targetZ - this.getZ()));
+        this.entityData.set(VOYAGE_DANGER, false);
+        this.entityData.set(VOYAGE, true);
+        this.setTarget(null);
+        this.getNavigation().stop();
+        this.goalSelector.disableControlFlag(Goal.Flag.MOVE);
+        this.goalSelector.disableControlFlag(Goal.Flag.LOOK);
+        this.goalSelector.disableControlFlag(Goal.Flag.JUMP);
+        this.targetSelector.disableControlFlag(Goal.Flag.TARGET);
+        if (this.level() instanceof ServerLevel serverLevel) {
+            voyageSpout(serverLevel, 1.6f);
+            serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.DOLPHIN_AMBIENT_WATER, SoundSource.NEUTRAL, 2.5f, 0.45f);
+        }
+        player.displayClientMessage(Component.translatable("ow.whale.voyage.departure").withStyle(ChatFormatting.AQUA), true);
+        return true;
+    }
+
+    private static String voyageFailureKey(WhaleVoyageChart.Failure failure) {
+        return switch (failure) {
+            case LAND -> "ow.whale.voyage.fail.land";
+            case TOO_CLOSE -> "ow.whale.voyage.fail.close";
+            case OUT_OF_RANGE -> "ow.whale.voyage.fail.range";
+            default -> "ow.whale.voyage.fail.route";
+        };
+    }
+
+    public void stopVoyage(@Nullable String messageKey) {
+        if (!this.isVoyaging()) return;
+        this.entityData.set(VOYAGE, false);
+        this.entityData.set(VOYAGE_DANGER, false);
+        this.voyageRoute = List.of();
+        this.voyageThreats = List.of();
+        this.goalSelector.enableControlFlag(Goal.Flag.MOVE);
+        this.goalSelector.enableControlFlag(Goal.Flag.LOOK);
+        this.goalSelector.enableControlFlag(Goal.Flag.JUMP);
+        this.targetSelector.enableControlFlag(Goal.Flag.TARGET);
+        this.setDeltaMovement(this.getDeltaMovement().scale(0.4));
+        if (messageKey == null) return;
+        ChatFormatting color = messageKey.endsWith("arrived") ? ChatFormatting.AQUA : ChatFormatting.GOLD;
+        for (Entity passenger : this.getPassengers()) {
+            if (passenger instanceof Player rider) rider.displayClientMessage(Component.translatable(messageKey).withStyle(color), true);
+        }
+    }
+
+    private void tickVoyage(ServerLevel level) {
+        if (!this.isVoyaging()) return;
+        if (!this.isAlive() || this.isKnockedOut() || this.isInResurrection() || this.voyageRoute.isEmpty()) {
+            stopVoyage("ow.whale.voyage.cancelled");
+            return;
+        }
+        this.voyageTicks++;
+        if (this.isSleeping()) this.setSleeping(false);
+        if (this.voyageTicks % 20 == 1) {
+            level.getChunkSource().addRegionTicket(VOYAGE_TICKET, new ChunkPos(this.blockPosition()), 3, this.getId());
+        }
+
+        if (!this.isInWater()) {
+            if (++this.voyageDryTicks > OWAttacksConstants.Whale.VOYAGE_STRANDED_TICKS) {
+                stopVoyage("ow.whale.voyage.stranded");
+                return;
+            }
+        } else {
+            this.voyageDryTicks = 0;
+        }
+
+        WhaleVoyageChart.Point last = this.voyageRoute.get(this.voyageRoute.size() - 1);
+        double toFinal = Math.hypot(last.x() - this.getX(), last.z() - this.getZ());
+        if (toFinal < OWAttacksConstants.Whale.VOYAGE_ARRIVE_RADIUS) {
+            voyageSpout(level, 2.2f);
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.DOLPHIN_AMBIENT_WATER, SoundSource.NEUTRAL, 2.5f, 0.55f);
+            stopVoyage("ow.whale.voyage.arrived");
+            return;
+        }
+
+        while (this.voyageRouteIndex < this.voyageRoute.size() - 1) {
+            WhaleVoyageChart.Point waypoint = this.voyageRoute.get(this.voyageRouteIndex);
+            if (Math.hypot(waypoint.x() - this.getX(), waypoint.z() - this.getZ()) > OWAttacksConstants.Whale.VOYAGE_WAYPOINT_RADIUS) break;
+            this.voyageRouteIndex++;
+        }
+        WhaleVoyageChart.Point waypoint = this.voyageRoute.get(this.voyageRouteIndex);
+        double dirX = waypoint.x() - this.getX();
+        double dirZ = waypoint.z() - this.getZ();
+        double dirLength = Math.max(1.0E-4, Math.hypot(dirX, dirZ));
+        dirX /= dirLength;
+        dirZ /= dirLength;
+
+        if (this.voyageTicks % 5 == 1) {
+            double radius = OWAttacksConstants.Whale.VOYAGE_DANGER_RADIUS;
+            this.voyageThreats = level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(radius),
+                    entity -> entity != this && entity.isAlive() && !this.hasPassenger(entity) && isVoyageThreat(entity));
+        }
+        double awayX = 0;
+        double awayZ = 0;
+        for (LivingEntity threat : this.voyageThreats) {
+            double ex = this.getX() - threat.getX();
+            double ez = this.getZ() - threat.getZ();
+            double distance = Math.max(1.0, Math.hypot(ex, ez));
+            double weight = (OWAttacksConstants.Whale.VOYAGE_DANGER_RADIUS - distance) / OWAttacksConstants.Whale.VOYAGE_DANGER_RADIUS;
+            if (weight <= 0 || !threat.isAlive()) continue;
+            awayX += ex / distance * weight;
+            awayZ += ez / distance * weight;
+        }
+        boolean danger = awayX * awayX + awayZ * awayZ > 1.0E-4;
+        if (danger != this.isVoyageDanger()) this.entityData.set(VOYAGE_DANGER, danger);
+        double wishX = dirX + awayX * 2.2;
+        double wishZ = dirZ + awayZ * 2.2;
+        float desiredYaw = (float) (Mth.atan2(wishZ, wishX) * Mth.RAD_TO_DEG) - 90f;
+
+        float chosenYaw = Float.NaN;
+        for (float offset : VOYAGE_PROBE_OFFSETS) {
+            if (voyageProbeClear(level, desiredYaw + offset)) {
+                chosenYaw = desiredYaw + offset;
+                break;
+            }
+        }
+        boolean blocked = Float.isNaN(chosenYaw);
+        if (blocked) chosenYaw = this.voyageYaw + 120f;
+
+        float yaw = Mth.wrapDegrees(Mth.approachDegrees(this.voyageYaw, chosenYaw, OWAttacksConstants.Whale.VOYAGE_TURN_DEGREES));
+        this.voyageYaw = yaw;
+        this.setYRot(yaw);
+        this.yBodyRot = yaw;
+        this.yHeadRot = yaw;
+
+        double turnFactor = 1.0 - 0.55 * Math.min(1.0, Math.abs(Mth.wrapDegrees(chosenYaw - yaw)) / 90.0);
+        double arrivalFactor = Mth.clamp(toFinal / OWAttacksConstants.Whale.VOYAGE_SLOWDOWN_DISTANCE, 0.35, 1.0);
+        double targetSpeed = voyageCruiseSpeed() * turnFactor * arrivalFactor * (blocked ? 0.25 : 1.0);
+        double step = OWAttacksConstants.Whale.VOYAGE_ACCELERATION * (targetSpeed < this.voyageSpeed ? 2.5 : 1.0);
+        this.voyageSpeed += Mth.clamp(targetSpeed - this.voyageSpeed, -step, step);
+
+        boolean lowAir = false;
+        for (Entity passenger : this.getPassengers()) {
+            if (passenger instanceof LivingEntity living && living.getAirSupply() < living.getMaxAirSupply() * OWAttacksConstants.Whale.VOYAGE_LOW_AIR_FRACTION) {
+                lowAir = true;
+                break;
+            }
+        }
+        double surface = voyageSurfaceY(level);
+        double desiredY = surface - this.getBbHeight() * (lowAir ? 0.3 : 0.6);
+        double verticalSpeed = Mth.clamp((desiredY - this.getY()) * 0.1, -0.1, 0.12);
+
+        float radians = yaw * Mth.DEG_TO_RAD;
+        this.setDeltaMovement(-Mth.sin(radians) * this.voyageSpeed, verticalSpeed, Mth.cos(radians) * this.voyageSpeed);
+        this.getNavigation().stop();
+        this.getMoveControl().setWantedPosition(this.getX() - Mth.sin(radians) * 6.0, desiredY, this.getZ() + Mth.cos(radians) * 6.0, 0.0);
+
+        if (this.voyageTicks % OWAttacksConstants.Whale.VOYAGE_STUCK_WINDOW_TICKS == 0) {
+            if (this.voyageCheckpoint != null && this.voyageCheckpoint.distanceTo(this.position()) < OWAttacksConstants.Whale.VOYAGE_STUCK_PROGRESS) {
+                replanVoyage(yaw);
+                if (!this.isVoyaging()) return;
+            }
+            this.voyageCheckpoint = this.position();
+        }
+        if (this.voyageTicks % 90 == 45) voyageSpout(level, 1.0f);
+    }
+
+    private void replanVoyage(float yaw) {
+        if (++this.voyageReplans > OWAttacksConstants.Whale.VOYAGE_MAX_REPLANS || this.voyageChart == null) {
+            stopVoyage("ow.whale.voyage.blocked");
+            return;
+        }
+        float radians = yaw * Mth.DEG_TO_RAD;
+        this.voyageChart.block(this.getX() - Mth.sin(radians) * WhaleVoyageChart.CELL, this.getZ() + Mth.cos(radians) * WhaleVoyageChart.CELL);
+        WhaleVoyageChart.Point last = this.voyageRoute.get(this.voyageRoute.size() - 1);
+        WhaleVoyageChart.Plan plan = this.voyageChart.plan(this.getX(), this.getZ(), last.x(), last.z());
+        if (plan.failure() == WhaleVoyageChart.Failure.TOO_CLOSE) {
+            stopVoyage("ow.whale.voyage.arrived");
+            return;
+        }
+        if (!plan.ok()) {
+            stopVoyage("ow.whale.voyage.blocked");
+            return;
+        }
+        this.voyageRoute = refineVoyageRoute(this.level(), this.voyageChart, plan.points());
+        this.voyageRouteIndex = 0;
+    }
+
+    private boolean isVoyageThreat(LivingEntity entity) {
+        if (entity instanceof Player) return false;
+        if (entity instanceof OWEntity owEntity && owEntity.isTame()) return false;
+        if (entity instanceof Enemy) return true;
+        if (entity instanceof net.minecraft.world.entity.Mob mob && mob.getTarget() != null) {
+            LivingEntity target = mob.getTarget();
+            return target == this || this.hasPassenger(target);
+        }
+        return false;
+    }
+
+    private static List<WhaleVoyageChart.Point> refineVoyageRoute(Level level, WhaleVoyageChart chart, List<WhaleVoyageChart.Point> points) {
+        List<WhaleVoyageChart.Point> refined = new ArrayList<>(points.size());
+        for (int k = 0; k < points.size(); k++) {
+            WhaleVoyageChart.Point point = points.get(k);
+            if (k == points.size() - 1) {
+                refined.add(point);
+                continue;
+            }
+            WhaleVoyageChart.Point lane = laneThroughCell(level, chart, point);
+            refined.add(lane != null ? lane : centerInWater(level, point));
+        }
+        return refined;
+    }
+
+    private static WhaleVoyageChart.Point laneThroughCell(Level level, WhaleVoyageChart chart, WhaleVoyageChart.Point point) {
+        int axis = chart.crossingAxis(point.x(), point.z());
+        if (axis == 0) return null;
+        int minX = chart.cellMinX(point.x());
+        int minZ = chart.cellMinZ(point.z());
+        int cell = WhaleVoyageChart.CELL;
+        if (!level.hasChunksAt(minX, minZ, minX + cell - 1, minZ + cell - 1)) return null;
+        int bestStart = -1;
+        int bestLength = 0;
+        int runStart = -1;
+        for (int lane = 0; lane <= cell; lane++) {
+            boolean full = lane < cell;
+            for (int along = 0; along < cell && full; along++) {
+                full = axis == 1 ? swimColumn(level, minX + along, minZ + lane) : swimColumn(level, minX + lane, minZ + along);
+            }
+            if (full && runStart < 0) runStart = lane;
+            if (!full && runStart >= 0) {
+                if (lane - runStart > bestLength) {
+                    bestLength = lane - runStart;
+                    bestStart = runStart;
+                }
+                runStart = -1;
+            }
+        }
+        if (bestStart < 0) return null;
+        double middle = bestStart + bestLength * 0.5;
+        return axis == 1 ? new WhaleVoyageChart.Point(minX + cell * 0.5, minZ + middle) : new WhaleVoyageChart.Point(minX + middle, minZ + cell * 0.5);
+    }
+
+    private static WhaleVoyageChart.Point centerInWater(Level level, WhaleVoyageChart.Point point) {
+        int baseX = Mth.floor(point.x());
+        int baseZ = Mth.floor(point.z());
+        int radius = OWAttacksConstants.Whale.VOYAGE_REFINE_RADIUS;
+        if (!level.hasChunksAt(baseX - radius - VOYAGE_CLEARANCE, baseZ - radius - VOYAGE_CLEARANCE,
+                baseX + radius + VOYAGE_CLEARANCE, baseZ + radius + VOYAGE_CLEARANCE)) return point;
+        double bestScore = -Double.MAX_VALUE;
+        int bestX = baseX;
+        int bestZ = baseZ;
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dz = -radius; dz <= radius; dz++) {
+                int x = baseX + dx;
+                int z = baseZ + dz;
+                if (!swimColumn(level, x, z)) continue;
+                int clearance = VOYAGE_CLEARANCE;
+                for (int ring = 1; ring <= VOYAGE_CLEARANCE && clearance == VOYAGE_CLEARANCE; ring++) {
+                    for (int a = -ring; a <= ring && clearance == VOYAGE_CLEARANCE; a++) {
+                        if (!swimColumn(level, x + a, z - ring) || !swimColumn(level, x + a, z + ring)
+                                || !swimColumn(level, x - ring, z + a) || !swimColumn(level, x + ring, z + a)) clearance = ring - 1;
+                    }
+                }
+                double score = clearance - 0.12 * Math.sqrt(dx * dx + dz * dz);
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestX = x;
+                    bestZ = z;
+                }
+            }
+        }
+        return bestScore == -Double.MAX_VALUE ? point : new WhaleVoyageChart.Point(bestX + 0.5, bestZ + 0.5);
+    }
+
+    private static final int VOYAGE_CLEARANCE = 4;
+
+    private static boolean swimColumn(Level level, int x, int z) {
+        int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+        int floor = level.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z) - 1;
+        BlockPos surface = new BlockPos(x, top, z);
+        boolean water = level.getFluidState(surface).is(FluidTags.WATER) || level.getFluidState(surface.below()).is(FluidTags.WATER);
+        return water && top - floor >= WhaleVoyageChart.WHALE_DEPTH;
+    }
+
+    private boolean voyageProbeClear(Level level, float yaw) {
+        float radians = yaw * Mth.DEG_TO_RAD;
+        double forwardX = -Mth.sin(radians);
+        double forwardZ = Mth.cos(radians);
+        double half = this.getBbWidth() * 0.5;
+        int baseY = Mth.floor(this.getY() + 0.3);
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (double distance : new double[]{half + 2.0, half + 5.0, half + 8.0}) {
+            for (double side : new double[]{-half * 0.8, 0.0, half * 0.8}) {
+                double x = this.getX() + forwardX * distance - forwardZ * side;
+                double z = this.getZ() + forwardZ * distance + forwardX * side;
+                pos.set(Mth.floor(x), baseY, Mth.floor(z));
+                if (!level.isLoaded(pos)) continue;
+                if (!level.getFluidState(pos).is(FluidTags.WATER)) return false;
+                for (int dy = 0; dy <= 1; dy++) {
+                    pos.setY(baseY + dy);
+                    if (!level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()) return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private double voyageSurfaceY(Level level) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(this.getBlockX(), Mth.floor(this.getY() + this.getBbHeight()), this.getBlockZ());
+        if (level.getFluidState(pos).is(FluidTags.WATER)) {
+            for (int k = 0; k < 24 && level.getFluidState(pos.above()).is(FluidTags.WATER); k++) pos.move(0, 1, 0);
+            return pos.getY() + 0.9;
+        }
+        for (int k = 0; k < Mth.ceil(this.getBbHeight()) + 6; k++) {
+            pos.move(0, -1, 0);
+            if (level.getFluidState(pos).is(FluidTags.WATER)) return pos.getY() + 0.9;
+        }
+        return this.getY() + this.getBbHeight() * 0.6;
+    }
+
+    private void voyageSpout(ServerLevel level, float strength) {
+        float radians = this.getYRot() * Mth.DEG_TO_RAD;
+        double x = this.getX() - Mth.sin(radians) * this.getBbWidth() * 0.25;
+        double z = this.getZ() + Mth.cos(radians) * this.getBbWidth() * 0.25;
+        double y = this.getY() + this.getBbHeight() * 0.95;
+        level.sendParticles(ParticleTypes.SPLASH, x, y + 0.6 * strength, z, (int) (40 * strength), 0.25, 0.9 * strength, 0.25, 0.4);
+        level.sendParticles(ParticleTypes.CLOUD, x, y + 0.8, z, (int) (8 * strength), 0.15, 0.6 * strength, 0.15, 0.06);
+        level.sendParticles(ParticleTypes.FALLING_WATER, x, y + 2.2 * strength, z, (int) (24 * strength), 0.8, 0.4, 0.8, 0.0);
+        level.playSound(null, x, y, z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 0.8f * strength, 0.55f);
+    }
 
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {

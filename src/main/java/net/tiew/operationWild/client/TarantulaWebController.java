@@ -135,6 +135,37 @@ public final class TarantulaWebController {
         event.setCanceled(true);
     }
 
+    @SubscribeEvent
+    public static void onKeyInput(InputEvent.Key event) {
+        if (event.getAction() != GLFW.GLFW_PRESS) return;
+        Minecraft mc = Minecraft.getInstance();
+        Player player = mc.player;
+        if (player == null || mc.screen != null || player.getVehicle() != null) return;
+        if (event.getKey() != net.tiew.operationWild.core.OWKeysBinding.OW_ATTACK_1.getKey().getValue()) return;
+
+        int selected = net.tiew.operationWild.entity.OWCarriedCompanions.selectedSlot(player);
+        int first = selected == TarantulaEntity.SLOT_LEFT ? TarantulaEntity.SLOT_LEFT : TarantulaEntity.SLOT_RIGHT;
+        TarantulaEntity chosen = null;
+        TarantulaEntity fallback = null;
+        for (int slot : new int[]{first, 1 - first}) {
+            TarantulaEntity tarantula = TarantulaEntity.carriedOn(player, slot);
+            if (tarantula == null || !tarantula.canPilotAttacks(player)) continue;
+            if (fallback == null) fallback = tarantula;
+            if (tarantula.canStartHairStorm()) {
+                chosen = tarantula;
+                break;
+            }
+        }
+        if (fallback == null) return;
+        if (chosen == null) {
+            OWAttackLogic.recordAttackClick(OWAttackIds.TARANTULA_HAIR_STORM, true);
+            return;
+        }
+        autoSelect(player, chosen, chosen.carrySlot());
+        PacketDistributor.sendToServer(new OWAttackPacket(OWAttackIds.TARANTULA_HAIR_STORM, OWAttackPacket.ACTION_EXECUTE, chosen.carrySlot()));
+        OWAttackLogic.recordAttackClick(OWAttackIds.TARANTULA_HAIR_STORM, false);
+    }
+
     private static void autoSelect(Player player, TarantulaEntity tarantula, int slot) {
         if (net.tiew.operationWild.entity.OWCarriedCompanions.selectedSlot(player) == slot) return;
         net.tiew.operationWild.entity.OWCarriedCompanions.selectSlot(player, slot);

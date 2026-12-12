@@ -132,11 +132,19 @@ public final class OWFlightController {
 
         steer(player);
 
-        switch (mode) {
-            case TAKEOFF -> driveTakeoff(player);
-            case AIR -> driveAir(player, jump);
-            case GLIDE -> driveGlide(player, jump);
-            default -> { }
+        net.minecraft.world.phys.Vec3 forced = owner.pilotMotionOverride(player);
+        if (forced != null) {
+            vx = forced.x;
+            vy = forced.y;
+            vz = forced.z;
+            speed = Math.sqrt(vx * vx + vz * vz);
+        } else {
+            switch (mode) {
+                case TAKEOFF -> driveTakeoff(player);
+                case AIR -> driveAir(player, jump);
+                case GLIDE -> driveGlide(player, jump);
+                default -> { }
+            }
         }
 
         if (owner.horizontalCollision || (aboveWater && owner.isStoppedByWater())) {
