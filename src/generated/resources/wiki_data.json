@@ -23937,7 +23937,7 @@
         "GLIDE_DIVE_SPEED_BONUS": 0.14,
         "GLIDE_FALL_GRACE_TICKS": 12,
         "GLIDE_FLAP_COOLDOWN_TICKS": 12,
-        "GLIDE_FLAP_ENERGY": 15.0,
+        "GLIDE_FLAP_ENERGY": 30.0,
         "GLIDE_FLAP_LIFT": 0.42,
         "GLIDE_REPORT_TIMEOUT_TICKS": 40,
         "GLIDE_SINK": 0.07,
@@ -23970,8 +23970,13 @@
         "SERENADE_COOLDOWN_TICKS": 1800,
         "SERENADE_DURATION_MS": 12000,
         "SERENADE_ENERGY": 60.0,
+        "SERENADE_PITCH_MAX": 1,
+        "SERENADE_PITCH_MIN": -1,
         "SERENADE_RADIUS": 10.0,
-        "SERENADE_SING_TICKS": 60,
+        "SERENADE_SING_PASSES": 2,
+        "SERENADE_SONG_STEPS": 32,
+        "SERENADE_STEP_TICKS_MAX": 5,
+        "SERENADE_STEP_TICKS_MIN": 4,
         "SERENADE_WAVE_TICK": 16,
         "TRANCE_TICKS": 240
       },
@@ -24178,7 +24183,7 @@
         "ENTITY_COLOR": 3884638,
         "FOOD_WANTED_MAX": 5,
         "FOOD_WANTED_MIN": 3,
-        "HEAD_SCALE": 0.58,
+        "HEAD_SCALE": 0.82,
         "LIFT_CHARGING": 1,
         "LIFT_HOVER": 3,
         "LIFT_NONE": 0,
@@ -24240,12 +24245,12 @@
         "walk_speed_blocks_per_second": 3.8
       },
       "history": {
-        "created": "2026-12-13T10:56:44.2404793+01:00",
+        "created": "2026-12-13T11:28:27.9054758+01:00",
         "created_date": "2026-12-13",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/flying/ToucanEntity.java",
-        "last_modified": "2026-12-13T10:56:44.2409809+01:00",
+        "last_modified": "2026-12-13T12:22:19.053599+01:00",
         "last_modified_date": "2026-12-13",
-        "size_bytes": 56729
+        "size_bytes": 62615
       },
       "id": "ow:toucan",
       "loot": {
@@ -24927,6 +24932,12 @@
         "food_tags": [
           {
             "constant": "TOUCAN_FOOD",
+            "entries": [
+              "minecraft:apple",
+              "minecraft:sweet_berries",
+              "minecraft:glow_berries",
+              "minecraft:melon_slice"
+            ],
             "id": "ow:toucan_food"
           }
         ],
@@ -40494,7 +40505,7 @@
   "meta": {
     "generator": "OW Wiki Data",
     "languages": {
-      "fr_fr": 1689
+      "fr_fr": 1686
     },
     "mod_id": "ow",
     "mod_version": "0.0.1",
@@ -44542,6 +44553,12 @@
       },
       {
         "constant": "TOUCAN_FOOD",
+        "entries": [
+          "minecraft:apple",
+          "minecraft:sweet_berries",
+          "minecraft:glow_berries",
+          "minecraft:melon_slice"
+        ],
         "id": "ow:toucan_food"
       },
       {

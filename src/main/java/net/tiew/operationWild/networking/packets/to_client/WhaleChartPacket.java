@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.tiew.operationWild.OperationWild;
 
-public record WhaleChartPacket(int whaleId, int originX, int originZ, byte[] cells, boolean voyaging,
+public record WhaleChartPacket(int whaleId, int originX, int originZ, int stamp, int revision, boolean voyaging,
                                int targetX, int targetZ, int[] route, boolean sounding, boolean update) implements CustomPacketPayload {
 
     public static final CustomPacketPayload.Type<WhaleChartPacket> TYPE =
@@ -18,7 +18,8 @@ public record WhaleChartPacket(int whaleId, int originX, int originZ, byte[] cel
                 buf.writeVarInt(packet.whaleId());
                 buf.writeInt(packet.originX());
                 buf.writeInt(packet.originZ());
-                buf.writeByteArray(packet.cells());
+                buf.writeVarInt(packet.stamp());
+                buf.writeVarInt(packet.revision());
                 buf.writeBoolean(packet.voyaging());
                 buf.writeInt(packet.targetX());
                 buf.writeInt(packet.targetZ());
@@ -26,7 +27,7 @@ public record WhaleChartPacket(int whaleId, int originX, int originZ, byte[] cel
                 buf.writeBoolean(packet.sounding());
                 buf.writeBoolean(packet.update());
             },
-            buf -> new WhaleChartPacket(buf.readVarInt(), buf.readInt(), buf.readInt(), buf.readByteArray(),
+            buf -> new WhaleChartPacket(buf.readVarInt(), buf.readInt(), buf.readInt(), buf.readVarInt(), buf.readVarInt(),
                     buf.readBoolean(), buf.readInt(), buf.readInt(), buf.readVarIntArray(), buf.readBoolean(), buf.readBoolean())
     );
 

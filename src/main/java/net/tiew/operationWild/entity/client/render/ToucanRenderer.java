@@ -85,6 +85,7 @@ public class ToucanRenderer extends OWEntityRenderer<ToucanEntity, ToucanModel<T
         Vec3 axis = carrierPosition.subtract(entity);
         poseStack.translate(axis.x, axis.y, axis.z);
         OWPlayerPoses.applyBodyTo(carrier, poseStack, partialTicks);
+        net.tiew.operationWild.client.OWTranceClient.applyDance(carrier, poseStack, partialTicks);
         float headPitch = OWToucanFlightPoses.headPitchOffset(carrier, partialTicks);
         if (headPitch != 0f) {
             float bodyYaw = ChameleonEntity.renderedBodyYaw(carrier, partialTicks);

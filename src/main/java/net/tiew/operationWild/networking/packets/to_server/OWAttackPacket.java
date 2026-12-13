@@ -519,7 +519,7 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                                         && oarfishTsunami.activateTsunami();
                         case OWAttackIds.WHALE_ULTIMATE ->
                                 entity instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity voyagingWhale
-                                        && voyagingWhale.startVoyage(player, Float.floatToRawIntBits(packet.value()));
+                                        && voyagingWhale.startVoyage(player);
                         case OWAttackIds.ORANGUTAN_ULTIMATE, OWAttackIds.VULTURE_ULTIMATE -> false;
                         default -> true;
                     };

@@ -11,19 +11,14 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.RandomState;
+
+import net.minecraft.util.Mth;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
-import java.util.PriorityQueue;
-import java.util.WeakHashMap;
-import java.util.concurrent.ConcurrentHashMap;
 
 public final class WhaleVoyageChart {
 
@@ -39,10 +34,10 @@ public final class WhaleVoyageChart {
     public static final byte FROZEN = 9;
     public static final byte ICE = 10;
     public static final byte SHOAL = 11;
-    public static final int TERRAIN_COUNT = 12;
+    public static final byte UNKNOWN = 12;
 
     public static final int CELL = 16;
-    public static final int RANGE = 1000;
+    public static final int RANGE = 3000;
     public static final int HALF = (RANGE + CELL - 1) / CELL;
     public static final int SIZE = HALF * 2 + 1;
     public static final int MIN_DEPTH = 4;
@@ -70,13 +65,15 @@ public final class WhaleVoyageChart {
         public boolean ok() { return failure == Failure.NONE; }
     }
 
-    private static final Map<ServerLevel, Map<Long, Byte>> PREDICTED = Collections.synchronizedMap(new WeakHashMap<>());
-    private static final int PREDICTED_LIMIT = 400_000;
+    private static final ThreadLocal<Search> SEARCH = ThreadLocal.withInitial(Search::new);
 
     public final int originX;
     public final int originZ;
     public final byte[] cells;
-    private int[] pending = new int[0];
+    public int revision;
+    private long[] missing = new long[0];
+    private int[] liveIndex = new int[0];
+    private byte[] liveValue = new byte[0];
 
     public WhaleVoyageChart(int originX, int originZ, byte[] cells) {
         this.originX = originX;
@@ -93,95 +90,128 @@ public final class WhaleVoyageChart {
     }
 
     public static WhaleVoyageChart sample(ServerLevel level, double centerX, double centerZ) {
-        int centerChunkX = BlockPos.containing(centerX, 0, centerZ).getX() >> 4;
-        int centerChunkZ = BlockPos.containing(centerX, 0, centerZ).getZ() >> 4;
-        int originX = (centerChunkX - HALF) * CELL;
-        int originZ = (centerChunkZ - HALF) * CELL;
+        int centerChunkX = Mth.floor(centerX) >> 4;
+        int centerChunkZ = Mth.floor(centerZ) >> 4;
+        int originCellX = centerChunkX - HALF;
+        int originCellZ = centerChunkZ - HALF;
         byte[] cells = new byte[SIZE * SIZE];
-        boolean[] guessed = new boolean[SIZE * SIZE];
-        Map<Long, Byte> predicted = predictions(level);
+        Arrays.fill(cells, UNKNOWN);
+        WhaleVoyageChart chart = new WhaleVoyageChart(originCellX * CELL, originCellZ * CELL, cells);
+        WhaleChartAtlas atlas = WhaleChartAtlas.of(level);
+        int tile = WhaleChartAtlas.TILE;
+        int minTileX = Math.floorDiv(originCellX, tile);
+        int minTileZ = Math.floorDiv(originCellZ, tile);
+        int maxTileX = Math.floorDiv(originCellX + SIZE - 1, tile);
+        int maxTileZ = Math.floorDiv(originCellZ + SIZE - 1, tile);
+        double focusX = (double) centerChunkX / tile;
+        double focusZ = (double) centerChunkZ / tile;
+        List<Long> missing = new ArrayList<>();
+        for (int tz = minTileZ; tz <= maxTileZ; tz++) {
+            for (int tx = minTileX; tx <= maxTileX; tx++) {
+                long key = WhaleChartAtlas.key(tx, tz);
+                byte[] known = atlas.get(key);
+                if (known != null) {
+                    chart.copyTile(tx, tz, known);
+                } else {
+                    missing.add(key);
+                    atlas.request(level, key, Math.hypot(tx + 0.5 - focusX, tz + 0.5 - focusZ));
+                }
+            }
+        }
+        chart.missing = missing.stream().mapToLong(Long::longValue).toArray();
+        int radius = Math.min(HALF, level.getServer().getPlayerList().getViewDistance() + 1);
         int seaLevel = level.getSeaLevel();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int j = 0; j < SIZE; j++) {
-            for (int i = 0; i < SIZE; i++) {
-                int cellX = originX + i * CELL;
-                int cellZ = originZ + j * CELL;
-                int x = cellX + CELL / 2;
-                int z = cellZ + CELL / 2;
-                LevelChunk chunk = level.getChunkSource().getChunkNow(x >> 4, z >> 4);
-                if (chunk != null) {
-                    cells[j * SIZE + i] = sampleLoaded(chunk, pos, cellX, cellZ, seaLevel);
-                    continue;
-                }
-                Byte known = predicted.get(chunkKey(x >> 4, z >> 4));
-                if (known != null) {
-                    cells[j * SIZE + i] = known;
-                    continue;
-                }
-                cells[j * SIZE + i] = classifyBiome(
-                        level.getUncachedNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(seaLevel), QuartPos.fromBlock(z)), true);
-                guessed[j * SIZE + i] = true;
+        List<Integer> liveIndex = new ArrayList<>();
+        List<Byte> liveValue = new ArrayList<>();
+        for (int dz = -radius; dz <= radius; dz++) {
+            for (int dx = -radius; dx <= radius; dx++) {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(centerChunkX + dx, centerChunkZ + dz);
+                if (chunk == null) continue;
+                int index = (HALF + dz) * SIZE + HALF + dx;
+                byte value = sampleLoaded(chunk, pos, (centerChunkX + dx) * CELL, (centerChunkZ + dz) * CELL, seaLevel);
+                cells[index] = value;
+                liveIndex.add(index);
+                liveValue.add(value);
             }
         }
-        WhaleVoyageChart chart = new WhaleVoyageChart(originX, originZ, cells);
-        List<Integer> doubtful = new ArrayList<>();
-        for (int j = 0; j < SIZE; j++) {
-            for (int i = 0; i < SIZE; i++) {
-                if (guessed[j * SIZE + i] && chart.nearWater(i, j)) doubtful.add(j * SIZE + i);
-            }
-        }
-        chart.pending = doubtful.stream().mapToInt(Integer::intValue).toArray();
+        chart.liveIndex = liveIndex.stream().mapToInt(Integer::intValue).toArray();
+        chart.liveValue = new byte[liveValue.size()];
+        for (int k = 0; k < chart.liveValue.length; k++) chart.liveValue[k] = liveValue.get(k);
         return chart;
     }
 
-    private boolean nearWater(int i, int j) {
-        for (int dj = -1; dj <= 1; dj++) {
-            for (int di = -1; di <= 1; di++) {
-                byte type = type(i + di, j + dj);
-                if (isWater(type) || type == SAND) return true;
+    public boolean isSounding() {
+        return this.missing.length > 0;
+    }
+
+    public List<int[]> applyReady(WhaleChartAtlas atlas) {
+        if (this.missing.length == 0) return List.of();
+        List<int[]> regions = new ArrayList<>();
+        int kept = 0;
+        for (long key : this.missing) {
+            byte[] tile = atlas.get(key);
+            if (tile == null) {
+                this.missing[kept++] = key;
+                continue;
+            }
+            regions.add(copyTile(WhaleChartAtlas.tileX(key), WhaleChartAtlas.tileZ(key), tile));
+        }
+        if (regions.isEmpty()) return regions;
+        this.missing = Arrays.copyOf(this.missing, kept);
+        for (int k = 0; k < this.liveIndex.length; k++) this.cells[this.liveIndex[k]] = this.liveValue[k];
+        this.revision++;
+        return regions;
+    }
+
+    public List<int[]> knownRegions() {
+        List<int[]> regions = new ArrayList<>();
+        int tile = WhaleChartAtlas.TILE;
+        for (int z = 0; z < SIZE; z += tile) {
+            for (int x = 0; x < SIZE; x += tile) {
+                int w = Math.min(tile, SIZE - x);
+                int h = Math.min(tile, SIZE - z);
+                boolean known = false;
+                for (int row = z; row < z + h && !known; row++) {
+                    for (int col = x; col < x + w; col++) {
+                        if (this.cells[row * SIZE + col] != UNKNOWN) {
+                            known = true;
+                            break;
+                        }
+                    }
+                }
+                if (known) regions.add(new int[]{x, z, w, h});
             }
         }
-        return false;
+        return regions;
     }
 
-    public boolean isSounding() {
-        return this.pending.length > 0;
-    }
-
-    public int[] takePending() {
-        int[] taken = this.pending;
-        this.pending = new int[0];
-        return taken;
-    }
-
-    private static long chunkKey(int chunkX, int chunkZ) {
-        return ((long) chunkX << 32) | (chunkZ & 0xFFFFFFFFL);
-    }
-
-    private static Map<Long, Byte> predictions(ServerLevel level) {
-        return PREDICTED.computeIfAbsent(level, key -> new ConcurrentHashMap<>());
-    }
-
-    public static byte[] predict(ServerLevel level, int originX, int originZ, int[] indices, byte[] guesses) {
-        ChunkGenerator generator = level.getChunkSource().getGenerator();
-        RandomState random = level.getChunkSource().randomState();
-        int seaLevel = level.getSeaLevel();
-        Map<Long, Byte> predicted = predictions(level);
-        if (predicted.size() > PREDICTED_LIMIT) predicted.clear();
-        byte[] result = new byte[indices.length];
-        for (int k = 0; k < indices.length; k++) {
-            int index = indices[k];
-            int x = originX + (index % SIZE) * CELL + CELL / 2;
-            int z = originZ + (index / SIZE) * CELL + CELL / 2;
-            int floor = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, random);
-            byte type = fromDepth(seaLevel - floor, guesses[k]);
-            result[k] = type;
-            predicted.put(chunkKey(x >> 4, z >> 4), type);
+    private int[] copyTile(int tileX, int tileZ, byte[] tile) {
+        int size = WhaleChartAtlas.TILE;
+        int originCellX = Math.floorDiv(this.originX, CELL);
+        int originCellZ = Math.floorDiv(this.originZ, CELL);
+        int x0 = Math.max(tileX * size, originCellX);
+        int z0 = Math.max(tileZ * size, originCellZ);
+        int x1 = Math.min(tileX * size + size, originCellX + SIZE);
+        int z1 = Math.min(tileZ * size + size, originCellZ + SIZE);
+        for (int z = z0; z < z1; z++) {
+            System.arraycopy(tile, (z - tileZ * size) * size + x0 - tileX * size, this.cells, (z - originCellZ) * SIZE + x0 - originCellX, x1 - x0);
         }
-        return result;
+        return new int[]{x0 - originCellX, z0 - originCellZ, x1 - x0, z1 - z0};
     }
 
-    private static byte fromDepth(int depth, byte guess) {
+    public byte[] region(int x0, int z0, int w, int h) {
+        byte[] out = new byte[w * h];
+        for (int row = 0; row < h; row++) System.arraycopy(this.cells, (z0 + row) * SIZE + x0, out, row * w, w);
+        return out;
+    }
+
+    public void writeRegion(int x0, int z0, int w, int h, byte[] data) {
+        if (x0 < 0 || z0 < 0 || w <= 0 || h <= 0 || x0 + w > SIZE || z0 + h > SIZE || data.length != w * h) return;
+        for (int row = 0; row < h; row++) System.arraycopy(data, row * w, this.cells, (z0 + row) * SIZE + x0, w);
+    }
+
+    static byte fromDepth(int depth, byte guess) {
         if (depth >= MIN_DEPTH) {
             if (guess == FROZEN || guess == ICE) return FROZEN;
             return depth >= DEEP_DEPTH ? DEEP : OCEAN;
@@ -191,14 +221,12 @@ public final class WhaleVoyageChart {
         return isWater(guess) ? SAND : guess;
     }
 
-    public byte[] guessesFor(int[] indices) {
-        byte[] guesses = new byte[indices.length];
-        for (int k = 0; k < indices.length; k++) guesses[k] = (byte) (this.cells[indices[k]] & TYPE_MASK);
-        return guesses;
+    static byte guessBiome(Holder<Biome> biome) {
+        return classifyBiome(biome, true);
     }
 
-    public void applyPredictions(int[] indices, byte[] types) {
-        for (int k = 0; k < indices.length; k++) this.cells[indices[k]] = types[k];
+    static boolean doubtfulBiome(Holder<Biome> biome) {
+        return biome.is(BiomeTags.IS_BEACH) || biome.is(BiomeTags.IS_RIVER);
     }
 
     private static byte sampleLoaded(LevelChunk chunk, BlockPos.MutableBlockPos pos, int cellX, int cellZ, int seaLevel) {
@@ -379,6 +407,67 @@ public final class WhaleVoyageChart {
         return plan(fromX, fromZ, toX, toZ);
     }
 
+    private static final class Search {
+        float[] cost = new float[0];
+        int[] parent = new int[0];
+        int[] mark = new int[0];
+        int stamp;
+        int[] heapNode = new int[1024];
+        float[] heapKey = new float[1024];
+        int heapSize;
+
+        void prepare(int total) {
+            if (this.mark.length < total) {
+                this.cost = new float[total];
+                this.parent = new int[total];
+                this.mark = new int[total];
+                this.stamp = 0;
+            }
+            if (this.stamp > Integer.MAX_VALUE - 4) {
+                Arrays.fill(this.mark, 0);
+                this.stamp = 0;
+            }
+            this.stamp += 2;
+            this.heapSize = 0;
+        }
+
+        void push(int node, float key) {
+            if (this.heapSize == this.heapNode.length) {
+                this.heapNode = Arrays.copyOf(this.heapNode, this.heapSize * 2);
+                this.heapKey = Arrays.copyOf(this.heapKey, this.heapSize * 2);
+            }
+            int at = this.heapSize++;
+            while (at > 0) {
+                int up = (at - 1) >> 1;
+                if (this.heapKey[up] <= key) break;
+                this.heapNode[at] = this.heapNode[up];
+                this.heapKey[at] = this.heapKey[up];
+                at = up;
+            }
+            this.heapNode[at] = node;
+            this.heapKey[at] = key;
+        }
+
+        int pop() {
+            int top = this.heapNode[0];
+            int lastNode = this.heapNode[--this.heapSize];
+            float lastKey = this.heapKey[this.heapSize];
+            int at = 0;
+            while (true) {
+                int child = at * 2 + 1;
+                if (child >= this.heapSize) break;
+                if (child + 1 < this.heapSize && this.heapKey[child + 1] < this.heapKey[child]) child++;
+                if (this.heapKey[child] >= lastKey) break;
+                this.heapNode[at] = this.heapNode[child];
+                this.heapKey[at] = this.heapKey[child];
+                at = child;
+            }
+            this.heapNode[at] = lastNode;
+            this.heapKey[at] = lastKey;
+            return top;
+        }
+    }
+
     public Plan plan(double fromX, double fromZ, double toX, double toZ) {
         int si = cellOf(fromX, true);
         int sj = cellOf(fromZ, false);
@@ -389,48 +478,57 @@ public final class WhaleVoyageChart {
         double direct = Math.hypot(toX - fromX, toZ - fromZ);
         if (direct < MIN_TRIP) return new Plan(List.of(), Failure.TOO_CLOSE, 0);
 
-        int total = SIZE * SIZE;
-        float[] cost = new float[total];
-        int[] parent = new int[total];
-        boolean[] closed = new boolean[total];
-        Arrays.fill(cost, Float.MAX_VALUE);
-        Arrays.fill(parent, -1);
+        Search search = SEARCH.get();
+        search.prepare(SIZE * SIZE);
+        float[] cost = search.cost;
+        int[] parent = search.parent;
+        int[] mark = search.mark;
+        int openMark = search.stamp;
+        int closedMark = search.stamp + 1;
         int start = sj * SIZE + si;
         int goal = tj * SIZE + ti;
         cost[start] = 0f;
-        PriorityQueue<float[]> open = new PriorityQueue<>((a, b) -> Float.compare(a[0], b[0]));
-        open.add(new float[]{heuristic(si, sj, ti, tj), start});
-        while (!open.isEmpty()) {
-            int current = (int) open.poll()[1];
-            if (closed[current]) continue;
-            if (current == goal) break;
-            closed[current] = true;
+        parent[start] = -1;
+        mark[start] = openMark;
+        search.push(start, heuristic(si, sj, ti, tj));
+        boolean reached = start == goal;
+        while (search.heapSize > 0 && !reached) {
+            int current = search.pop();
+            if (mark[current] == closedMark) continue;
+            if (current == goal) {
+                reached = true;
+                break;
+            }
+            mark[current] = closedMark;
             int ci = current % SIZE;
             int cj = current / SIZE;
+            float base = cost[current];
             for (int dj = -1; dj <= 1; dj++) {
                 for (int di = -1; di <= 1; di++) {
                     if (di == 0 && dj == 0) continue;
                     int ni = ci + di;
                     int nj = cj + dj;
-                    if (!inside(ni, nj) || !navigable(ni, nj) || !crossable(ci, cj, ni, nj, di, dj, start, goal)) continue;
-                    if (di != 0 && dj != 0 && (!passable(ci + di, cj, start) || !passable(ci, cj + dj, start))) continue;
+                    if (!inside(ni, nj)) continue;
                     int next = nj * SIZE + ni;
-                    if (closed[next]) continue;
-                    byte nextType = type(ni, nj);
+                    if (mark[next] == closedMark) continue;
+                    byte nextType = (byte) (this.cells[next] & TYPE_MASK);
+                    if (!isNavigable(nextType) || !crossable(ci, cj, ni, nj, di, dj, start, goal)) continue;
+                    if (di != 0 && dj != 0 && (!passable(ci + di, cj, start) || !passable(ci, cj + dj, start))) continue;
                     float step = (di != 0 && dj != 0 ? DIAGONAL : 1f)
                             * (nextType == FROZEN ? FROZEN_COST : nextType == SHALLOW ? SHALLOW_COST : 1f);
                     if (nearCoast(ni, nj)) step += COAST_PENALTY;
-                    if (narrow(ni, nj)) step += NARROW_COST;
-                    float candidate = cost[current] + step;
-                    if (candidate < cost[next]) {
+                    if ((this.cells[next] & NARROW) != 0) step += NARROW_COST;
+                    float candidate = base + step;
+                    if (mark[next] != openMark || candidate < cost[next]) {
                         cost[next] = candidate;
                         parent[next] = current;
-                        open.add(new float[]{candidate + heuristic(ni, nj, ti, tj), next});
+                        mark[next] = openMark;
+                        search.push(next, candidate + heuristic(ni, nj, ti, tj));
                     }
                 }
             }
         }
-        if (parent[goal] == -1 && goal != start) return new Plan(List.of(), Failure.NO_ROUTE, 0);
+        if (!reached) return new Plan(List.of(), Failure.NO_ROUTE, 0);
 
         List<Integer> chain = new ArrayList<>();
         for (int node = goal; node != -1; node = parent[node]) chain.add(node);

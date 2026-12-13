@@ -330,13 +330,15 @@ public class OWAttackLogic {
         return endMs == -1L ? 0L : Math.max(0L, endMs - System.currentTimeMillis());
     }
 
-    public static boolean launchWhaleVoyage(net.tiew.operationWild.entity.animals.aquatic.WhaleEntity whale, int packedTarget) {
+    public static boolean launchWhaleVoyage(net.tiew.operationWild.entity.animals.aquatic.WhaleEntity whale, int targetX, int targetZ) {
         OWAttack attack = OWAttacksHandler.WhaleAttacks.ULTIMATE;
         if (whaleVoyageCooldownMs(whale) > 0L || !attack.isUnlocked(whale) || !whale.canUseUltimate()) {
             recordAttackClick(attack.getId(), true);
             return false;
         }
-        PacketDistributor.sendToServer(new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_EXECUTE, Float.intBitsToFloat(packedTarget)));
+        PacketDistributor.sendToServer(new net.tiew.operationWild.networking.packets.to_server.WhaleVoyagePacket(whale.getId(),
+                net.tiew.operationWild.networking.packets.to_server.WhaleVoyagePacket.ACTION_TARGET, targetX, targetZ));
+        PacketDistributor.sendToServer(new OWAttackPacket(attack.getId(), OWAttackPacket.ACTION_EXECUTE, 0f));
         long now = System.currentTimeMillis();
         setCooldownEnd(whale.getId(), attack.getId(), now + (long) attack.getCooldownTicks() * 50L);
         recordAttackClick(attack.getId(), false);
@@ -2293,8 +2295,7 @@ public class OWAttackLogic {
         if (mc.player.getVehicle() instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity voyager
                 && voyager.isVoyaging() && voyager.isVoyageCaptain(mc.player)
                 && event.getKey() == OWAttacksHandler.OW_ATTACK_1.getKey().getValue()) {
-            PacketDistributor.sendToServer(new net.tiew.operationWild.networking.packets.to_server.WhaleVoyagePacket(
-                    voyager.getId(), net.tiew.operationWild.networking.packets.to_server.WhaleVoyagePacket.ACTION_OPEN_CHART));
+            PacketDistributor.sendToServer(net.tiew.operationWild.entity.misc.WhaleChartCache.openRequest(voyager.getId()));
             return;
         }
         OWEntity owEntity = RedPandaEntity.resolveControlledEntity(mc.player);
@@ -2312,8 +2313,7 @@ public class OWAttackLogic {
                 recordAttackClick(attack.getId(), true);
                 return;
             }
-            PacketDistributor.sendToServer(new net.tiew.operationWild.networking.packets.to_server.WhaleVoyagePacket(
-                    chartWhale.getId(), net.tiew.operationWild.networking.packets.to_server.WhaleVoyagePacket.ACTION_OPEN_CHART));
+            PacketDistributor.sendToServer(net.tiew.operationWild.entity.misc.WhaleChartCache.openRequest(chartWhale.getId()));
             return;
         }
 

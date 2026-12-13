@@ -34,12 +34,22 @@ public final class OWClientHooks {
     public static void openWhaleChart(net.tiew.operationWild.networking.packets.to_client.WhaleChartPacket packet) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || !(mc.level.getEntity(packet.whaleId()) instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity whale)) return;
+        net.tiew.operationWild.entity.misc.WhaleVoyageChart chart = net.tiew.operationWild.entity.misc.WhaleChartCache.accept(packet);
+        if (chart == null) return;
         if (mc.screen instanceof net.tiew.operationWild.gui.WhaleVoyageScreen open && open.whale() == whale) {
-            open.refresh(packet);
+            open.refresh(packet, chart);
             return;
         }
         if (mc.screen != null || packet.update()) return;
-        mc.setScreen(new net.tiew.operationWild.gui.WhaleVoyageScreen(whale, packet));
+        mc.setScreen(new net.tiew.operationWild.gui.WhaleVoyageScreen(whale, packet, chart));
+    }
+
+    public static void receiveWhaleChartCells(net.tiew.operationWild.networking.packets.to_client.WhaleChartCellsPacket packet) {
+        int[] region = net.tiew.operationWild.entity.misc.WhaleChartCache.accept(packet);
+        if (region != null && Minecraft.getInstance().screen instanceof net.tiew.operationWild.gui.WhaleVoyageScreen open
+                && open.whale().getId() == packet.whaleId()) {
+            open.regionChanged(region[0], region[1], region[2], region[3]);
+        }
     }
 
     public static boolean isJumpKeyDown() {

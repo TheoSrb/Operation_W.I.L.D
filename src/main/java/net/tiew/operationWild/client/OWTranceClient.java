@@ -9,7 +9,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.EventPriority;
@@ -71,7 +70,6 @@ public final class OWTranceClient {
     }
 
     public static void danceHumanoid(HumanoidModel<?> model, LivingEntity entity, float ageInTicks) {
-        if (entity instanceof Player) return;
         float partialTick = Mth.clamp(ageInTicks - entity.tickCount, 0f, 1f);
         float weight = danceWeight(entity, partialTick);
         if (weight <= 0.001f) return;
@@ -100,8 +98,14 @@ public final class OWTranceClient {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onRenderLivingPre(RenderLivingEvent.Pre<?, ?> event) {
         LivingEntity entity = event.getEntity();
-        if (entity instanceof Player) return;
-        float partialTick = event.getPartialTick();
+        if (danceWeight(entity, event.getPartialTick()) <= 0.001f) return;
+        PoseStack poseStack = event.getPoseStack();
+        poseStack.pushPose();
+        applyDance(entity, poseStack, event.getPartialTick());
+        PUSHED.add(entity.getId());
+    }
+
+    public static void applyDance(LivingEntity entity, PoseStack poseStack, float partialTick) {
         float weight = danceWeight(entity, partialTick);
         if (weight <= 0.001f) return;
 
@@ -112,12 +116,9 @@ public final class OWTranceClient {
         float sway = Mth.sin(phase) * SWAY_DEGREES * weight;
         float twist = Mth.sin(time * TWIST_SPEED + seed(entity) * 2f) * TWIST_DEGREES * weight;
 
-        PoseStack poseStack = event.getPoseStack();
-        poseStack.pushPose();
         poseStack.translate(0.0, hop, 0.0);
         poseStack.mulPose(Axis.YP.rotationDegrees(twist));
         poseStack.mulPose(Axis.ZP.rotationDegrees(sway));
-        PUSHED.add(entity.getId());
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

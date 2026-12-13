@@ -34,7 +34,12 @@ public class WhaleVoyageScreen extends Screen {
     private static final int PANEL_HEIGHT = 214;
     private static final int SIDE_WIDTH = 110;
     private static final int PIXELS_PER_CELL = 4;
-    private static final int TEXTURE_SIZE = WhaleVoyageChart.SIZE * PIXELS_PER_CELL;
+    private static final int BLOCK = 64;
+    private static final int BLOCKS = (WhaleVoyageChart.SIZE + BLOCK - 1) / BLOCK;
+    private static final int HIGH_LIMIT = 40;
+    private static final int HIGH_BUDGET = 3;
+    private static final int LOW_BUDGET = 24;
+    private static final double HIGH_CELL_PIXELS = 3.0;
     private static final double WORLD_SIZE = WhaleVoyageChart.SIZE * WhaleVoyageChart.CELL;
     private static final double MAX_ZOOM = 1.6;
     private static final double DEFAULT_VIEW_BLOCKS = 640.0;
@@ -42,8 +47,18 @@ public class WhaleVoyageScreen extends Screen {
     private static final int BAD = 0xFFB02020;
     private static final int GOOD = 0xFF1F6F2A;
     private static final int[] TERRAIN_COLORS = {
-            0x7FB238, 0x2F7A1E, 0x3F6E2A, 0xE8D99A, 0x8A8A8A, 0xF4F8FF, 0x7FA8F0, 0x3F5FE0, 0x2A3DA8, 0x9FB8F0, 0xD6E8FF, 0xA9C8EC
+            0x7FB238, 0x2F7A1E, 0x3F6E2A, 0xE8D99A, 0x8A8A8A, 0xF4F8FF, 0x7FA8F0, 0x3F5FE0, 0x2A3DA8, 0x9FB8F0, 0xD6E8FF, 0xA9C8EC, 0x3A4458
     };
+
+    private static final class MapTile {
+        DynamicTexture low;
+        DynamicTexture high;
+        ResourceLocation lowId;
+        ResourceLocation highId;
+        boolean lowDirty = true;
+        boolean highDirty = true;
+        long used;
+    }
 
     private final WhaleEntity whale;
     private boolean sounding;
@@ -52,8 +67,9 @@ public class WhaleVoyageScreen extends Screen {
     private int voyageTargetX;
     private int voyageTargetZ;
     private List<WhaleVoyageChart.Point> activeRoute = List.of();
-    private DynamicTexture texture;
-    private ResourceLocation textureLocation;
+    private final MapTile[] tiles = new MapTile[BLOCKS * BLOCKS];
+    private int highCount;
+    private long frame;
 
     private double centerX;
     private double centerZ;
@@ -74,10 +90,10 @@ public class WhaleVoyageScreen extends Screen {
     private int mapWidth;
     private int mapHeight;
 
-    public WhaleVoyageScreen(WhaleEntity whale, WhaleChartPacket packet) {
+    public WhaleVoyageScreen(WhaleEntity whale, WhaleChartPacket packet, WhaleVoyageChart chart) {
         super(Component.translatable("ow.whale.voyage.title"));
         this.whale = whale;
-        apply(packet);
+        apply(packet, chart);
         this.centerX = whale.getX();
         this.centerZ = whale.getZ();
         this.zoom = -1;
@@ -87,14 +103,30 @@ public class WhaleVoyageScreen extends Screen {
         return this.whale;
     }
 
-    public void refresh(WhaleChartPacket packet) {
+    public void refresh(WhaleChartPacket packet, WhaleVoyageChart chart) {
         boolean wasSounding = this.sounding;
-        apply(packet);
+        apply(packet, chart);
         if (this.hasSelection && !this.voyaging) select(this.selectedX, this.selectedZ, wasSounding && !this.sounding);
     }
 
-    private void apply(WhaleChartPacket packet) {
-        this.chart = new WhaleVoyageChart(packet.originX(), packet.originZ(), packet.cells());
+    public void regionChanged(int x0, int z0, int width, int height) {
+        int fromX = Math.max(0, (x0 - 1) / BLOCK);
+        int fromZ = Math.max(0, (z0 - 1) / BLOCK);
+        int toX = Math.min(BLOCKS - 1, (x0 + width) / BLOCK);
+        int toZ = Math.min(BLOCKS - 1, (z0 + height) / BLOCK);
+        for (int bz = fromZ; bz <= toZ; bz++) {
+            for (int bx = fromX; bx <= toX; bx++) {
+                MapTile tile = this.tiles[bz * BLOCKS + bx];
+                if (tile == null) continue;
+                tile.lowDirty = true;
+                tile.highDirty = true;
+            }
+        }
+    }
+
+    private void apply(WhaleChartPacket packet, WhaleVoyageChart chart) {
+        if (this.chart != chart) releaseTiles();
+        this.chart = chart;
         this.voyaging = packet.voyaging();
         this.sounding = packet.sounding();
         this.voyageTargetX = packet.targetX();
@@ -107,7 +139,6 @@ public class WhaleVoyageScreen extends Screen {
             this.hasSelection = false;
             this.plan = null;
         }
-        rebuildTexture();
     }
 
     @Override
@@ -167,57 +198,142 @@ public class WhaleVoyageScreen extends Screen {
             return;
         }
         if (!this.hasSelection || this.plan == null || !this.plan.ok()) return;
-        int packed = WhaleEntity.packVoyageTarget(Mth.floor(this.selectedX) - this.chart.originX, Mth.floor(this.selectedZ) - this.chart.originZ);
-        if (OWAttackLogic.launchWhaleVoyage(this.whale, packed)) this.onClose();
+        if (OWAttackLogic.launchWhaleVoyage(this.whale, Mth.floor(this.selectedX), Mth.floor(this.selectedZ))) this.onClose();
     }
 
-    private void rebuildTexture() {
+    private ResourceLocation tileTexture(int bx, int bz, boolean wantHigh, int[] budget) {
+        MapTile tile = this.tiles[bz * BLOCKS + bx];
+        if (tile == null) {
+            tile = new MapTile();
+            this.tiles[bz * BLOCKS + bx] = tile;
+        }
+        tile.used = this.frame;
+        if (wantHigh) {
+            if (tile.high != null && !tile.highDirty) return tile.highId;
+            if (budget[0] > 0) {
+                budget[0]--;
+                if (tile.high == null) {
+                    evictHigh();
+                    tile.high = new DynamicTexture(BLOCK * PIXELS_PER_CELL, BLOCK * PIXELS_PER_CELL, false);
+                    tile.highId = Minecraft.getInstance().getTextureManager().register("ow_whale_chart_high", tile.high);
+                    this.highCount++;
+                }
+                paintHigh(tile.high.getPixels(), bx, bz);
+                tile.high.upload();
+                tile.highDirty = false;
+                return tile.highId;
+            }
+            if (tile.high != null) return tile.highId;
+        }
+        if (tile.low != null && !tile.lowDirty) return tile.lowId;
+        if (budget[1] > 0 || tile.low == null) {
+            budget[1]--;
+            if (tile.low == null) {
+                tile.low = new DynamicTexture(BLOCK, BLOCK, false);
+                tile.lowId = Minecraft.getInstance().getTextureManager().register("ow_whale_chart_low", tile.low);
+            }
+            paintLow(tile.low.getPixels(), bx, bz);
+            tile.low.upload();
+            tile.lowDirty = false;
+        }
+        return tile.lowId;
+    }
+
+    private void evictHigh() {
+        if (this.highCount < HIGH_LIMIT) return;
+        MapTile oldest = null;
+        for (MapTile tile : this.tiles) {
+            if (tile != null && tile.high != null && tile.used < this.frame && (oldest == null || tile.used < oldest.used)) oldest = tile;
+        }
+        if (oldest == null) return;
+        Minecraft.getInstance().getTextureManager().release(oldest.highId);
+        oldest.high = null;
+        oldest.highId = null;
+        oldest.highDirty = true;
+        this.highCount--;
+    }
+
+    private void releaseTiles() {
         Minecraft mc = Minecraft.getInstance();
-        NativeImage image = new NativeImage(TEXTURE_SIZE, TEXTURE_SIZE, false);
-        byte[] types = new byte[TEXTURE_SIZE * TEXTURE_SIZE];
-        for (int py = 0; py < TEXTURE_SIZE; py++) {
-            for (int px = 0; px < TEXTURE_SIZE; px++) {
+        for (int k = 0; k < this.tiles.length; k++) {
+            MapTile tile = this.tiles[k];
+            if (tile == null) continue;
+            if (tile.lowId != null) mc.getTextureManager().release(tile.lowId);
+            if (tile.highId != null) mc.getTextureManager().release(tile.highId);
+            this.tiles[k] = null;
+        }
+        this.highCount = 0;
+    }
+
+    private void paintHigh(NativeImage image, int bx, int bz) {
+        int size = BLOCK * PIXELS_PER_CELL;
+        int span = size + 2;
+        int baseX = bx * size - 1;
+        int baseY = bz * size - 1;
+        byte[] types = new byte[span * span];
+        int last = WhaleVoyageChart.SIZE - 1;
+        for (int y = 0; y < span; y++) {
+            for (int x = 0; x < span; x++) {
+                int px = baseX + x;
+                int py = baseY + y;
                 double jitterX = (hash(px, py, 17) - 0.5) * 0.9;
                 double jitterZ = (hash(px, py, 53) - 0.5) * 0.9;
-                int i = Mth.floor((px + 0.5) / PIXELS_PER_CELL + jitterX);
-                int j = Mth.floor((py + 0.5) / PIXELS_PER_CELL + jitterZ);
-                i = Mth.clamp(i, 0, WhaleVoyageChart.SIZE - 1);
-                j = Mth.clamp(j, 0, WhaleVoyageChart.SIZE - 1);
-                types[py * TEXTURE_SIZE + px] = this.chart.type(i, j);
+                int i = Mth.clamp(Mth.floor((px + 0.5) / PIXELS_PER_CELL + jitterX), 0, last);
+                int j = Mth.clamp(Mth.floor((py + 0.5) / PIXELS_PER_CELL + jitterZ), 0, last);
+                types[y * span + x] = this.chart.type(i, j);
             }
         }
-        for (int py = 0; py < TEXTURE_SIZE; py++) {
-            for (int px = 0; px < TEXTURE_SIZE; px++) {
-                byte type = types[py * TEXTURE_SIZE + px];
+        for (int y = 0; y < size; y++) {
+            for (int x = 0; x < size; x++) {
+                int index = (y + 1) * span + x + 1;
+                byte type = types[index];
                 boolean water = WhaleVoyageChart.isWater(type);
-                boolean edge = false;
-                for (int k = 0; k < 4 && !edge; k++) {
-                    int nx = px + (k == 0 ? 1 : k == 1 ? -1 : 0);
-                    int ny = py + (k == 2 ? 1 : k == 3 ? -1 : 0);
-                    if (nx < 0 || ny < 0 || nx >= TEXTURE_SIZE || ny >= TEXTURE_SIZE) continue;
-                    edge = WhaleVoyageChart.isWater(types[ny * TEXTURE_SIZE + nx]) != water;
-                }
-                int rgb = TERRAIN_COLORS[Mth.clamp(type, 0, TERRAIN_COLORS.length - 1)];
-                float shade;
-                if (water) {
-                    shade = ((px / 2 + py / 2) & 1) == 0 ? 0.9f : 0.97f;
-                    if (edge) {
-                        rgb = 0xC8DEFF;
-                        shade = 1f;
-                    }
-                } else {
-                    shade = 0.84f + 0.16f * (float) hash(px / 2, py / 2, 91);
-                    if (edge) shade = 0.58f;
-                }
-                int r = Mth.clamp((int) (((rgb >> 16) & 255) * shade), 0, 255);
-                int g = Mth.clamp((int) (((rgb >> 8) & 255) * shade), 0, 255);
-                int b = Mth.clamp((int) ((rgb & 255) * shade), 0, 255);
-                image.setPixelRGBA(px, py, 0xFF000000 | (b << 16) | (g << 8) | r);
+                boolean edge = type != WhaleVoyageChart.UNKNOWN
+                        && (differs(types[index + 1], water) || differs(types[index - 1], water)
+                        || differs(types[index + span], water) || differs(types[index - span], water));
+                image.setPixelRGBA(x, y, shade(type, water, edge, baseX + 1 + x, baseY + 1 + y));
             }
         }
-        if (this.textureLocation != null) mc.getTextureManager().release(this.textureLocation);
-        this.texture = new DynamicTexture(image);
-        this.textureLocation = mc.getTextureManager().register("ow_whale_chart", this.texture);
+    }
+
+    private void paintLow(NativeImage image, int bx, int bz) {
+        for (int y = 0; y < BLOCK; y++) {
+            for (int x = 0; x < BLOCK; x++) {
+                int i = bx * BLOCK + x;
+                int j = bz * BLOCK + y;
+                byte type = this.chart.type(Math.min(i, WhaleVoyageChart.SIZE - 1), Math.min(j, WhaleVoyageChart.SIZE - 1));
+                boolean water = WhaleVoyageChart.isWater(type);
+                boolean edge = type != WhaleVoyageChart.UNKNOWN
+                        && (differs(this.chart.type(i + 1, j), water) || differs(this.chart.type(i - 1, j), water)
+                        || differs(this.chart.type(i, j + 1), water) || differs(this.chart.type(i, j - 1), water));
+                image.setPixelRGBA(x, y, shade(type, water, edge, i * 2, j * 2));
+            }
+        }
+    }
+
+    private static boolean differs(byte type, boolean water) {
+        return type != WhaleVoyageChart.UNKNOWN && WhaleVoyageChart.isWater(type) != water;
+    }
+
+    private static int shade(byte type, boolean water, boolean edge, int px, int py) {
+        int rgb = TERRAIN_COLORS[Mth.clamp(type, 0, TERRAIN_COLORS.length - 1)];
+        float shade;
+        if (type == WhaleVoyageChart.UNKNOWN) {
+            shade = ((px / 2 + py / 2) & 1) == 0 ? 0.92f : 1f;
+        } else if (water) {
+            shade = ((px / 2 + py / 2) & 1) == 0 ? 0.9f : 0.97f;
+            if (edge) {
+                rgb = 0xC8DEFF;
+                shade = 1f;
+            }
+        } else {
+            shade = 0.84f + 0.16f * (float) hash(px / 2, py / 2, 91);
+            if (edge) shade = 0.58f;
+        }
+        int r = Mth.clamp((int) (((rgb >> 16) & 255) * shade), 0, 255);
+        int g = Mth.clamp((int) (((rgb >> 8) & 255) * shade), 0, 255);
+        int b = Mth.clamp((int) ((rgb & 255) * shade), 0, 255);
+        return 0xFF000000 | (b << 16) | (g << 8) | r;
     }
 
     private static double hash(int x, int y, int salt) {
@@ -229,10 +345,7 @@ public class WhaleVoyageScreen extends Screen {
 
     @Override
     public void removed() {
-        if (this.textureLocation != null && this.minecraft != null) {
-            this.minecraft.getTextureManager().release(this.textureLocation);
-            this.textureLocation = null;
-        }
+        releaseTiles();
         super.removed();
     }
 
@@ -344,14 +457,7 @@ public class WhaleVoyageScreen extends Screen {
 
     private void drawMap(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         g.enableScissor(this.mapX, this.mapY, this.mapX + this.mapWidth, this.mapY + this.mapHeight);
-        if (this.textureLocation != null) {
-            float texScale = (float) (this.zoom * WhaleVoyageChart.CELL / PIXELS_PER_CELL);
-            g.pose().pushPose();
-            g.pose().translate((float) worldToScreenX(this.chart.originX), (float) worldToScreenZ(this.chart.originZ), 0f);
-            g.pose().scale(texScale, texScale, 1f);
-            g.blit(this.textureLocation, 0, 0, 0f, 0f, TEXTURE_SIZE, TEXTURE_SIZE, TEXTURE_SIZE, TEXTURE_SIZE);
-            g.pose().popPose();
-        }
+        drawTiles(g);
 
         if (insideMap(mouseX, mouseY) && this.zoom * WhaleVoyageChart.CELL >= 6) {
             int i = this.chart.cellOf(screenToWorldX(mouseX), true);
@@ -400,8 +506,42 @@ public class WhaleVoyageScreen extends Screen {
         g.disableScissor();
     }
 
+    private void drawTiles(GuiGraphics g) {
+        this.frame++;
+        double cellPixels = this.zoom * WhaleVoyageChart.CELL;
+        double blockWorld = BLOCK * WhaleVoyageChart.CELL;
+        int fromX = Mth.clamp(Mth.floor((screenToWorldX(this.mapX) - this.chart.originX) / blockWorld), 0, BLOCKS - 1);
+        int toX = Mth.clamp(Mth.floor((screenToWorldX(this.mapX + this.mapWidth) - this.chart.originX) / blockWorld), 0, BLOCKS - 1);
+        int fromZ = Mth.clamp(Mth.floor((screenToWorldZ(this.mapY) - this.chart.originZ) / blockWorld), 0, BLOCKS - 1);
+        int toZ = Mth.clamp(Mth.floor((screenToWorldZ(this.mapY + this.mapHeight) - this.chart.originZ) / blockWorld), 0, BLOCKS - 1);
+        boolean wantHigh = cellPixels >= HIGH_CELL_PIXELS;
+        int[] budget = {HIGH_BUDGET, LOW_BUDGET};
+        double focusX = (fromX + toX) / 2.0;
+        double focusZ = (fromZ + toZ) / 2.0;
+        List<int[]> order = new ArrayList<>();
+        for (int bz = fromZ; bz <= toZ; bz++) for (int bx = fromX; bx <= toX; bx++) order.add(new int[]{bx, bz});
+        order.sort((a, b) -> Double.compare(Math.hypot(a[0] - focusX, a[1] - focusZ), Math.hypot(b[0] - focusX, b[1] - focusZ)));
+        for (int[] block : order) {
+            int bx = block[0];
+            int bz = block[1];
+            ResourceLocation texture = tileTexture(bx, bz, wantHigh, budget);
+            if (texture == null) continue;
+            MapTile tile = this.tiles[bz * BLOCKS + bx];
+            boolean high = texture.equals(tile.highId);
+            int ppc = high ? PIXELS_PER_CELL : 1;
+            int cellsX = Math.min(BLOCK, WhaleVoyageChart.SIZE - bx * BLOCK);
+            int cellsZ = Math.min(BLOCK, WhaleVoyageChart.SIZE - bz * BLOCK);
+            float scale = (float) (cellPixels / ppc);
+            g.pose().pushPose();
+            g.pose().translate((float) worldToScreenX(this.chart.originX + bx * blockWorld), (float) worldToScreenZ(this.chart.originZ + bz * blockWorld), 0f);
+            g.pose().scale(scale, scale, 1f);
+            g.blit(texture, 0, 0, 0f, 0f, cellsX * ppc, cellsZ * ppc, BLOCK * ppc, BLOCK * ppc);
+            g.pose().popPose();
+        }
+    }
+
     private void drawScaleBar(GuiGraphics g) {
-        int[] options = {25, 50, 100, 200, 500};
+        int[] options = {25, 50, 100, 200, 500, 1000, 2000, 5000};
         int blocks = options[options.length - 1];
         for (int option : options) {
             if (option * this.zoom >= 28) {

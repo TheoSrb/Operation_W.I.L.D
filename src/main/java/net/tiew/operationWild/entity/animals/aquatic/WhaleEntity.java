@@ -1,14 +1,15 @@
 package net.tiew.operationWild.entity.animals.aquatic;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.Enemy;
+import net.tiew.operationWild.entity.misc.WhaleChartAtlas;
 import net.tiew.operationWild.entity.misc.WhaleVoyageChart;
+import net.tiew.operationWild.networking.packets.to_client.WhaleChartCellsPacket;
 import net.tiew.operationWild.networking.packets.to_client.WhaleChartPacket;
 import java.util.ArrayList;
 import net.minecraft.core.particles.ParticleTypes;
@@ -84,7 +85,6 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -231,8 +231,12 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
     private int voyageTicks;
     private int voyageDryTicks;
     private double voyageSpeed;
-    private boolean voyageSounding;
-    private static final org.slf4j.Logger VOYAGE_LOGGER = com.mojang.logging.LogUtils.getLogger();
+    private static final java.util.concurrent.atomic.AtomicInteger VOYAGE_CHART_STAMP = new java.util.concurrent.atomic.AtomicInteger();
+    private int voyageChartStamp;
+    private java.util.UUID voyageChartViewer;
+    private int voyageTargetX;
+    private int voyageTargetZ;
+    private int voyageTargetTick = -1;
     private float voyageYaw;
     private Vec3 voyageCheckpoint;
     private List<LivingEntity> voyageThreats = List.of();
@@ -602,6 +606,7 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
         } else if (this.level() instanceof ServerLevel serverLevel) {
             tickSiphon(serverLevel);
             tickVoyage(serverLevel);
+            tickVoyageChart(serverLevel);
         }
         if (this.isInResurrection()) this.setSleeping(true);
 
@@ -1244,55 +1249,43 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
         super.travel(travelVector);
     }
 
-    public void sendVoyageChart(ServerPlayer player) {
+    public void sendVoyageChart(ServerPlayer player, int cachedStamp, int cachedRevision) {
         if (!(this.level() instanceof ServerLevel serverLevel)) return;
         boolean stale = this.voyageChart == null
                 || this.tickCount - this.voyageChartTick > OWAttacksConstants.Whale.VOYAGE_CHART_REUSE_TICKS
                 || Math.hypot(this.getX() - this.voyageChartX, this.getZ() - this.voyageChartZ) > OWAttacksConstants.Whale.VOYAGE_CHART_REUSE_DISTANCE;
         if (stale && !this.isVoyaging()) {
             this.voyageChart = WhaleVoyageChart.sample(serverLevel, this.getX(), this.getZ());
+            this.voyageChartStamp = VOYAGE_CHART_STAMP.incrementAndGet();
             this.voyageChartTick = this.tickCount;
             this.voyageChartX = this.getX();
             this.voyageChartZ = this.getZ();
-            soundVoyageChart(serverLevel, this.voyageChart, player);
         }
         if (this.voyageChart == null) return;
+        this.voyageChartViewer = player.getUUID();
         sendVoyageChartPacket(player, false);
+        if (cachedStamp != this.voyageChartStamp || cachedRevision != this.voyageChart.revision) {
+            sendVoyageChartRegions(player, this.voyageChart.knownRegions());
+        }
     }
 
-    private void soundVoyageChart(ServerLevel level, WhaleVoyageChart chart, ServerPlayer player) {
-        int[] indices = chart.takePending();
-        if (indices.length == 0) return;
-        this.voyageSounding = true;
-        byte[] guesses = chart.guessesFor(indices);
-        int workers = Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() - 1));
-        byte[] predicted = new byte[indices.length];
-        CompletableFuture<?>[] jobs = new CompletableFuture<?>[workers];
-        for (int w = 0; w < workers; w++) {
-            int worker = w;
-            jobs[w] = CompletableFuture.runAsync(() -> {
-                int count = (indices.length - worker + workers - 1) / workers;
-                int[] part = new int[count];
-                byte[] partGuesses = new byte[count];
-                for (int k = 0; k < count; k++) {
-                    part[k] = indices[worker + k * workers];
-                    partGuesses[k] = guesses[worker + k * workers];
-                }
-                byte[] types = WhaleVoyageChart.predict(level, chart.originX, chart.originZ, part, partGuesses);
-                for (int k = 0; k < count; k++) predicted[worker + k * workers] = types[k];
-            }, Util.backgroundExecutor());
+    private void tickVoyageChart(ServerLevel level) {
+        if (this.voyageChart == null || !this.voyageChart.isSounding() || this.tickCount % 4 != 0) return;
+        WhaleChartAtlas atlas = WhaleChartAtlas.of(level);
+        List<int[]> regions = this.voyageChart.applyReady(atlas);
+        if (regions.isEmpty()) return;
+        atlas.flush();
+        ServerPlayer viewer = this.voyageChartViewer == null ? null : level.getServer().getPlayerList().getPlayer(this.voyageChartViewer);
+        if (viewer == null) return;
+        sendVoyageChartRegions(viewer, regions);
+        if (!this.voyageChart.isSounding()) sendVoyageChartPacket(viewer, true);
+    }
+
+    private void sendVoyageChartRegions(ServerPlayer player, List<int[]> regions) {
+        for (int[] region : regions) {
+            PacketDistributor.sendToPlayer(player, WhaleChartCellsPacket.of(this.getId(), this.voyageChartStamp, this.voyageChart.revision,
+                    region[0], region[1], region[2], region[3], this.voyageChart.region(region[0], region[1], region[2], region[3])));
         }
-        CompletableFuture.allOf(jobs).thenApply(done -> predicted)
-                .whenCompleteAsync((types, error) -> {
-                    if (this.voyageChart == chart) this.voyageSounding = false;
-                    if (error != null) {
-                        VOYAGE_LOGGER.warn("Whale chart sounding failed", error);
-                        return;
-                    }
-                    chart.applyPredictions(indices, types);
-                    if (this.isRemoved() || this.voyageChart != chart || player.hasDisconnected()) return;
-                    sendVoyageChartPacket(player, true);
-                }, level.getServer());
     }
 
     private void sendVoyageChartPacket(ServerPlayer player, boolean update) {
@@ -1307,18 +1300,24 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
             }
         }
         PacketDistributor.sendToPlayer(player, new WhaleChartPacket(this.getId(), this.voyageChart.originX, this.voyageChart.originZ,
-                this.voyageChart.cells.clone(), this.isVoyaging(), getVoyageTargetX(), getVoyageTargetZ(), route, this.voyageSounding, update));
+                this.voyageChartStamp, this.voyageChart.revision, this.isVoyaging(), getVoyageTargetX(), getVoyageTargetZ(), route,
+                this.voyageChart.isSounding(), update));
     }
 
-    public static int packVoyageTarget(int offsetX, int offsetZ) {
-        return (Mth.clamp(offsetX, 0, 2047)) | (Mth.clamp(offsetZ, 0, 2047) << 11);
+    public void setVoyageTarget(ServerPlayer player, int targetX, int targetZ) {
+        if (!this.isVoyageCaptain(player)) return;
+        this.voyageTargetX = targetX;
+        this.voyageTargetZ = targetZ;
+        this.voyageTargetTick = this.tickCount;
     }
 
-    public boolean startVoyage(ServerPlayer player, int packedTarget) {
+    public boolean startVoyage(ServerPlayer player) {
         if (this.isVoyaging() || this.voyageChart == null || !this.isVoyageCaptain(player) || !this.isInWater()
                 || this.isKnockedOut() || this.isInResurrection()) return false;
-        double targetX = this.voyageChart.originX + (packedTarget & 2047) + 0.5;
-        double targetZ = this.voyageChart.originZ + ((packedTarget >>> 11) & 2047) + 0.5;
+        if (this.voyageTargetTick < 0 || this.tickCount - this.voyageTargetTick > 100) return false;
+        this.voyageTargetTick = -1;
+        double targetX = this.voyageTargetX + 0.5;
+        double targetZ = this.voyageTargetZ + 0.5;
         WhaleVoyageChart.Plan plan = this.voyageChart.planOn(this.level(), this.getX(), this.getZ(), targetX, targetZ);
         if (!plan.ok()) {
             player.displayClientMessage(Component.translatable(voyageFailureKey(plan.failure())).withStyle(ChatFormatting.RED), true);

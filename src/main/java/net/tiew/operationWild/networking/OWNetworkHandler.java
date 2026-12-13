@@ -122,6 +122,7 @@ public class OWNetworkHandler {
         registrar.playToClient(TigerLeapStatePacket.TYPE, TigerLeapStatePacket.STREAM_CODEC, TigerLeapStatePacket::handle);
         registrar.playToClient(OWAttackRejectedPacket.TYPE, OWAttackRejectedPacket.STREAM_CODEC, OWAttackRejectedPacket::handle);
         registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.WhaleChartPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.WhaleChartPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.WhaleChartPacket::handle);
+        registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.WhaleChartCellsPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.WhaleChartCellsPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.WhaleChartCellsPacket::handle);
         registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.RiderLaunchPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.RiderLaunchPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.RiderLaunchPacket::handle);
         registrar.playToClient(HeartShotPacket.TYPE, HeartShotPacket.STREAM_CODEC, HeartShotPacket::handle);
         registrar.playToClient(RemotePilotPacket.TYPE, RemotePilotPacket.STREAM_CODEC, RemotePilotPacket::handle);

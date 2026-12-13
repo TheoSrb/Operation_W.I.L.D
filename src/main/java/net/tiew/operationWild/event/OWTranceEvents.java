@@ -59,6 +59,12 @@ public final class OWTranceEvents {
     }
 
     @SubscribeEvent
+    public static void onEffectAdded(MobEffectEvent.Added event) {
+        if (event.getEntity().level().isClientSide() || event.getEffectInstance().getEffect().value() != OWEffects.TRANCE.get()) return;
+        OWTrance.sync(event.getEntity(), event.getEffectInstance().getDuration());
+    }
+
+    @SubscribeEvent
     public static void onEffectRemoved(MobEffectEvent.Remove event) {
         if (event.getEntity().level().isClientSide() || event.getEffect().value() != OWEffects.TRANCE.get()) return;
         OWTrance.sync(event.getEntity(), 0);
