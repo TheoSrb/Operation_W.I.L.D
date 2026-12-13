@@ -44,6 +44,8 @@ public final class OWPistePassives {
     public static final int JELLYFISH_MEND = 20;
     public static final int JELLYFISH_CHAIN = 21;
     public static final int GREAT_DECK = 22;
+    public static final int THERMAL_COLUMN = 23;
+    public static final int CONTAGIOUS_CHOIR = 24;
 
     public static final int GREAT_DECK_BLOCK_LIMIT = 200;
 

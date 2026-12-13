@@ -73,6 +73,8 @@ public final class OWAttackIds {
     public static final int JELLYFISH_SECONDARY = 67;
     public static final int JELLYFISH_ULTIMATE = 68;
     public static final int TARANTULA_HAIR_STORM = 69;
+    public static final int TOUCAN_LIFT = 70;
+    public static final int TOUCAN_SERENADE = 71;
 
     private static final Set<Integer> ULTIMATES = Set.of(
             SHADOW_STRIKE,
@@ -104,7 +106,8 @@ public final class OWAttackIds {
             MOLE_ULTIMATE,
             ORANGUTAN_ULTIMATE,
             JELLYFISH_ULTIMATE,
-            TARANTULA_HAIR_STORM
+            TARANTULA_HAIR_STORM,
+            TOUCAN_SERENADE
     );
 
     public static boolean isUltimate(int id) {

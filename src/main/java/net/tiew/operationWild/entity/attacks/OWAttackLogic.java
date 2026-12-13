@@ -207,6 +207,7 @@ public class OWAttackLogic {
             if (attackId == OWAttacksHandler.PRIMAL_ROAR_ID) rejectedTiger.setRoarCharging(false);
         }
 
+        if (attackId == OWAttacksHandler.TOUCAN_LIFT_ID) net.tiew.operationWild.client.ToucanFlightController.cancelLift();
         if (attackId == OWAttacksHandler.MANTA_SPIN_ID && Minecraft.getInstance().level != null
                 && Minecraft.getInstance().level.getEntity(entityId) instanceof MantaEntity manta) {
             manta.cancelPredictedSpin();
@@ -528,6 +529,7 @@ public class OWAttackLogic {
         OWBountyClient.tick(mc);
         tickDeferredRightPress(mc);
         tickMoleToss(mc);
+        tickToucanLift(mc);
         tickJellyfishArc(mc);
 
         if (peacockLinkAiming && (mc.player == null
@@ -2655,6 +2657,78 @@ public class OWAttackLogic {
         PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.MOLE_SECONDARY_ID, OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
     }
 
+    private static long toucanLiftChargeStartMs = -1L;
+    private static int toucanLiftEntityId = -1;
+
+    public static boolean isToucanLiftCharging() {
+        return toucanLiftChargeStartMs >= 0L;
+    }
+
+    public static int toucanLiftEntityId() {
+        return toucanLiftEntityId;
+    }
+
+    public static boolean isToucanLiftArmed() {
+        return isToucanLiftCharging() && System.currentTimeMillis() - toucanLiftChargeStartMs >= OWAttacksConstants.Toucan.LIFT_CHARGE_MIN_MS;
+    }
+
+    public static float toucanLiftFactor() {
+        if (!isToucanLiftCharging()) return 0f;
+        long held = System.currentTimeMillis() - toucanLiftChargeStartMs;
+        return net.minecraft.util.Mth.clamp((held - OWAttacksConstants.Toucan.LIFT_CHARGE_MIN_MS)
+                / (float) (OWAttacksConstants.Toucan.LIFT_CHARGE_MAX_MS - OWAttacksConstants.Toucan.LIFT_CHARGE_MIN_MS), 0f, 1f);
+    }
+
+    public static float toucanLiftHoldProgress() {
+        if (!isToucanLiftCharging()) return 0f;
+        return net.minecraft.util.Mth.clamp((System.currentTimeMillis() - toucanLiftChargeStartMs)
+                / (float) OWAttacksConstants.Toucan.LIFT_CHARGE_MAX_MS, 0f, 1f);
+    }
+
+    private static void beginToucanLift(net.tiew.operationWild.entity.animals.flying.ToucanEntity toucan) {
+        int id = OWAttacksHandler.TOUCAN_LIFT_ID;
+        long endMs = getCooldownEnd(toucan.getId(), id);
+        if (!toucan.canStartLift() || net.tiew.operationWild.client.ToucanFlightController.isLifting()
+                || (endMs != -1L && System.currentTimeMillis() < endMs)) {
+            recordAttackClick(id, true);
+            return;
+        }
+        if (toucan.lacksVitalEnergyFor(OWAttacksConstants.Toucan.LIFT_ENERGY)) {
+            toucan.canShowVitalEnergyLack = true;
+            recordAttackClick(id, true);
+            return;
+        }
+        toucanLiftChargeStartMs = System.currentTimeMillis();
+        toucanLiftEntityId = toucan.getId();
+        PacketDistributor.sendToServer(new OWAttackPacket(id, OWAttackPacket.ACTION_CHARGE_START, 0f));
+        recordAttackClick(id, false);
+    }
+
+    private static void releaseToucanLift(net.tiew.operationWild.entity.animals.flying.ToucanEntity toucan) {
+        boolean armed = isToucanLiftArmed();
+        float factor = toucanLiftFactor();
+        toucanLiftChargeStartMs = -1L;
+        if (!armed || !toucan.isCarried() || !toucan.canStartLift()) {
+            PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.TOUCAN_LIFT_ID, OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
+            return;
+        }
+        setCooldownEnd(toucan.getId(), OWAttacksHandler.TOUCAN_LIFT_ID,
+                System.currentTimeMillis() + (long) OWAttacksConstants.Toucan.LIFT_COOLDOWN_TICKS * 50L);
+        net.tiew.operationWild.client.ToucanFlightController.predictLift(toucan, factor);
+        PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.TOUCAN_LIFT_ID, OWAttackPacket.ACTION_CHARGE_RELEASE, factor));
+    }
+
+    private static void tickToucanLift(Minecraft mc) {
+        if (!isToucanLiftCharging()) return;
+        boolean valid = mc.player != null && mc.level != null && mc.screen == null
+                && mc.level.getEntity(toucanLiftEntityId) instanceof net.tiew.operationWild.entity.animals.flying.ToucanEntity toucan
+                && toucan.getVehicle() == mc.player
+                && System.currentTimeMillis() - toucanLiftChargeStartMs < 30_000L;
+        if (valid) return;
+        toucanLiftChargeStartMs = -1L;
+        PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.TOUCAN_LIFT_ID, OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
+    }
+
     private static void handleSlothMossBall(net.tiew.operationWild.entity.animals.terrestrial.SlothEntity sloth) {
         OWAttack moss = OWAttacksHandler.SlothAttacks.MOSS_BALL;
 
@@ -2982,6 +3056,28 @@ public class OWAttackLogic {
             if (targetsInteractiveBlock(mc)) return;
 
             if (!isRefusalLocked(OWAttacksHandler.SLOTH_MOSS_BALL_ID)) handleSlothMossBall(sloth);
+            event.setCanceled(true);
+            return;
+        }
+
+        if (owEntity instanceof net.tiew.operationWild.entity.animals.flying.ToucanEntity toucan && toucan.isCarried()) {
+            if (event.getButton() != GLFW.GLFW_MOUSE_BUTTON_RIGHT) return;
+            if (event.getAction() == GLFW.GLFW_RELEASE) {
+                if (toucanLiftChargeStartMs >= 0L) releaseToucanLift(toucan);
+                return;
+            }
+            if (event.getAction() != GLFW.GLFW_PRESS) return;
+            if (net.tiew.operationWild.event.OWItemUseRestrictions.holdsRightClickItem(mc.player)) return;
+            if (mc.hitResult != null && mc.hitResult.getType() == net.minecraft.world.phys.HitResult.Type.ENTITY) return;
+            if (mc.player.isShiftKeyDown()) {
+                if (!mc.player.getMainHandItem().isEmpty()) return;
+                PacketDistributor.sendToServer(new net.tiew.operationWild.networking.packets.to_server.RedPandaDismountPacket());
+                event.setCanceled(true);
+                return;
+            }
+            if (targetsInteractiveBlock(mc)) return;
+
+            if (!isRefusalLocked(OWAttacksHandler.TOUCAN_LIFT_ID)) beginToucanLift(toucan);
             event.setCanceled(true);
             return;
         }

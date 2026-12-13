@@ -292,7 +292,7 @@ public class TigerModel<T extends TigerEntity> extends OWComboModel<T> implement
 		}
 
 
-		if (tiger.isMad() && !tiger.isEating()) {
+		if (!net.tiew.operationWild.effect.OWTrance.isEntranced(tiger) && (tiger.isMad() && !tiger.isEating())) {
 			this.left_eyeBall.xScale = 0;
 			this.left_eyeBall.yScale = 0;
 			this.left_eyeBall.zScale = 0;

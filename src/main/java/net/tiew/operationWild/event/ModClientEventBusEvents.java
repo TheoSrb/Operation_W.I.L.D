@@ -86,6 +86,7 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.RhinocerosModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.RhinocerosModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.WalrusModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.WalrusModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.VultureModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.VultureModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.ToucanModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.ToucanModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.WalrusIceSpikeModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.WalrusIceSpikeModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.KomodoAcidBallModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.KomodoAcidBallModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.WhaleModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.WhaleModel::createBodyLayer);

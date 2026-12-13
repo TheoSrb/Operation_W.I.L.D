@@ -119,6 +119,8 @@ public class OWAttacksHandler {
     public static final int VULTURE_SOAR_ID = OWAttackIds.VULTURE_SOAR;
     public static final int VULTURE_GUST_ID = OWAttackIds.VULTURE_GUST;
     public static final int VULTURE_ULTIMATE_ID = OWAttackIds.VULTURE_ULTIMATE;
+    public static final int TOUCAN_LIFT_ID = OWAttackIds.TOUCAN_LIFT;
+    public static final int TOUCAN_SERENADE_ID = OWAttackIds.TOUCAN_SERENADE;
 
 
     public static void register(Class<? extends OWEntity> entityClass, OWAttack attack) {
@@ -310,6 +312,10 @@ public class OWAttacksHandler {
         registerCardOrigin(net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.class, 60, 140);
         register(net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.class, JellyfishAttacks.SECONDARY);
         register(net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.class, JellyfishAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.flying.ToucanEntity.class, 80, 160);
+        register(net.tiew.operationWild.entity.animals.flying.ToucanEntity.class, ToucanAttacks.LIFT);
+        register(net.tiew.operationWild.entity.animals.flying.ToucanEntity.class, ToucanAttacks.SERENADE);
     }
 
     public static List<OWAttack> getAttacks(Class<?> entityClass) {
@@ -1021,6 +1027,26 @@ public class OWAttacksHandler {
                         ? Math.min(1f, (float) jellyfish.getUltimateKillCount() / net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.ULTIMATE_KILLS_REQUIRED) : 0f)
                 .withUnlockCounter(entity -> entity instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity jellyfish
                         ? jellyfish.getUltimateKillCount() : 0, net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.ULTIMATE_KILLS_REQUIRED);
+    }
+
+    public static class ToucanAttacks {
+
+        public static final OWAttack LIFT = new OWAttack(
+                TOUCAN_LIFT_ID,
+                OW_ATTACK_0,
+                OWAttacksConstants.Toucan.LIFT_ENERGY,
+                entity -> { },
+                OWAttacksConstants.Toucan.LIFT_COOLDOWN_TICKS
+        );
+
+        public static final OWAttack SERENADE = new OWAttack(
+                TOUCAN_SERENADE_ID,
+                OW_ATTACK_1,
+                OWAttacksConstants.Toucan.SERENADE_ENERGY,
+                entity -> { },
+                OWAttacksConstants.Toucan.SERENADE_COOLDOWN_TICKS
+        ).withUnlockCondition(entity -> true)
+                .withUltimateDuration(OWAttacksConstants.Toucan.SERENADE_DURATION_MS);
     }
 
     public static class WhaleAttacks {

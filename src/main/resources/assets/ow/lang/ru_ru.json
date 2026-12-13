@@ -1658,5 +1658,20 @@
   "ow.whale.terrain.10": "Паковый лёд",
   "ow.whale.voyage.waypoint": "Пункт назначения",
   "ow.whale.terrain.11": "Отмели",
-  "ow.whale.voyage.sounding": "Промер глубин%s"
+  "ow.whale.voyage.sounding": "Промер глубин%s",
+  "entity.ow.toucan": "Тукан",
+  "item.ow.toucan_spawn_egg": "Яйцо призыва тукана",
+  "ow.advancements.tropical_crown.title": "Тропическая корона",
+  "ow.advancements.tropical_crown.description": "Вы приручили тукана!",
+  "effect.ow.trance": "Транс",
+  "ow.attacks.toucan.lift.title": "Вихревой взлёт",
+  "ow.attacks.toucan.lift.desc": "Удерживайте для заряда: тукан машет крыльями и поднимает вас по спирали на %s–%s блоков в зависимости от заряда. Наверху он даёт вам планировать. Перезарядка: %s с.",
+  "ow.attacks.toucan.serenade.title": "Тропическая серенада",
+  "ow.attacks.toucan.serenade.desc": "Тукан поёт: враги в радиусе %s блоков танцуют %s с и перестают нападать, если вы их не ударите. Боссы и игроки невосприимчивы. Перезарядка: %s с.",
+  "ow.attacks.toucan.glide.title": "Несущие крылья",
+  "ow.attacks.toucan.glide.desc": "Прыгните в пропасть, и тукан даст вам планировать. Взгляд вниз — пике, прыжок — взмах крыльями (энергия), присед — сложить крылья.",
+  "piste.attack.23.name": "Термический поток",
+  "piste.attack.23.desc": "Вихревой взлёт поднимает до 28 блоков, а тукан держится наверху 2 с, прежде чем планировать.",
+  "piste.attack.24.name": "Заразительный хор",
+  "piste.attack.24.desc": "Во время транса любой враг, вошедший в круг серенады, тоже начинает танцевать."
 }

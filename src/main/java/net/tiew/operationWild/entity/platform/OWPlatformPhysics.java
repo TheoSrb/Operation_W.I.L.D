@@ -1,5 +1,6 @@
 package net.tiew.operationWild.entity.platform;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -94,7 +95,11 @@ public final class OWPlatformPhysics {
 
         boolean fresh = entity.tickCount < LOAD_GRACE_TICKS && gridBox.minY > -ANCHORED_RECOVERY;
         boolean anchored = gridMove.y <= 0.0 && (fresh || isAnchoredTo(entity, platform));
-        List<VoxelShape> shapes = anchored ? platform.collisionShapes() : solidShapes(entity, platform, gridBox);
+        List<VoxelShape> shapes = withContextual(entity, platform, gridBox,
+                anchored ? platform.collisionShapes() : solidShapes(entity, platform, gridBox));
+        AABB startBox = gridBox;
+        Vec3 escape = escapeWalls(gridBox, shapes);
+        if (escape != Vec3.ZERO) gridBox = gridBox.move(escape);
         double lift = penetration(gridBox, shapes, anchored ? ANCHORED_RECOVERY : PENETRATION_TOLERANCE);
         if (gridMove.y > 0.0) lift = Math.max(0.0, lift - gridMove.y);
         if (lift > 0.0) gridBox = gridBox.move(0.0, lift, 0.0);
@@ -132,16 +137,94 @@ public final class OWPlatformPhysics {
             }
         }
         if (lift > 0.0) result = result.add(0.0, lift, 0.0);
+        if (escape != Vec3.ZERO) result = result.add(escape);
 
         if (result.equals(gridMove)) return movement;
         if (result.x == gridMove.x && result.z == gridMove.z) {
             double slope = transform.vectorToGrid(new Vec3(0.0, 1.0, 0.0)).y;
             double base = transform.vectorToGrid(new Vec3(movement.x, 0.0, movement.z)).y;
-            if (Math.abs(slope) > 1.0E-3) return new Vec3(movement.x, (result.y - base) / slope, movement.z);
+            if (Math.abs(slope) > 1.0E-3) {
+                Vec3 exact = new Vec3(movement.x, (result.y - base) / slope, movement.z);
+                if (!entersShape(startBox, transform.vectorToGrid(exact), result, shapes)) return exact;
+            }
         }
-        return transform.vectorToWorld(result);
+        Vec3 world = transform.vectorToWorld(result);
+        if (result.y == gridMove.y && world.y != movement.y && Math.abs(world.y - movement.y) <= VERTICAL_KEEP) {
+            Vec3 kept = keepWorldY(transform, result, movement.y);
+            if (kept != null && !entersShape(startBox, transform.vectorToGrid(kept), result, shapes)) return kept;
+        }
+        return world;
     }
 
+    private static List<VoxelShape> withContextual(Entity entity, OWPlatform platform, AABB gridBox, List<VoxelShape> shapes) {
+        List<BlockPos> cells = platform.contextualCells();
+        if (cells.isEmpty()) return shapes;
+        AABB reach = gridBox.inflate(2.0);
+        net.minecraft.world.phys.shapes.CollisionContext context = null;
+        List<VoxelShape> extended = null;
+        for (BlockPos cell : cells) {
+            if (!reach.contains(cell.getX() + 0.5, cell.getY() + 0.5, cell.getZ() + 0.5)) continue;
+            if (context == null) context = OWPlatformBlockRules.gridContext(entity, gridBox.minY);
+            VoxelShape shape = OWPlatformBlockRules.contextualShape(platform, cell, context);
+            if (shape.isEmpty()) continue;
+            if (extended == null) extended = new java.util.ArrayList<>(shapes);
+            extended.add(shape);
+        }
+        return extended == null ? shapes : extended;
+    }
+
+    private static Vec3 escapeWalls(AABB box, List<VoxelShape> shapes) {
+        AABB probe = box.deflate(1.0E-4);
+        double best = 0.0;
+        Vec3 push = Vec3.ZERO;
+        for (VoxelShape shape : shapes) {
+            if (shape.isEmpty() || !shape.bounds().intersects(probe)) continue;
+            for (AABB part : shape.toAabbs()) {
+                if (!part.intersects(probe)) continue;
+                double px = part.maxX - box.minX;
+                double nx = box.maxX - part.minX;
+                double pz = part.maxZ - box.minZ;
+                double nz = box.maxZ - part.minZ;
+                double least = Math.min(Math.min(px, nx), Math.min(pz, nz));
+                if (least >= Math.min(part.maxY - box.minY, box.maxY - part.minY) || least <= best) continue;
+                best = least;
+                push = least == px ? new Vec3(px, 0, 0) : least == nx ? new Vec3(-nx, 0, 0) : least == pz ? new Vec3(0, 0, pz) : new Vec3(0, 0, -nz);
+            }
+        }
+        if (best <= 1.0E-4) return Vec3.ZERO;
+        if (best > MAX_ESCAPE_STEP) push = push.scale(MAX_ESCAPE_STEP / best);
+        return push.add(Math.signum(push.x) * 1.0E-4, 0.0, Math.signum(push.z) * 1.0E-4);
+    }
+
+    @Nullable
+    private static Vec3 keepWorldY(OWPlatformTransform transform, Vec3 gridResult, double worldY) {
+        Vec3 ex = transform.vectorToGrid(new Vec3(1.0, 0.0, 0.0));
+        Vec3 ey = transform.vectorToGrid(new Vec3(0.0, 1.0, 0.0));
+        Vec3 ez = transform.vectorToGrid(new Vec3(0.0, 0.0, 1.0));
+        double det = ex.x * ez.z - ez.x * ex.z;
+        if (Math.abs(det) < 1.0E-6) return null;
+        double rx = gridResult.x - ey.x * worldY;
+        double rz = gridResult.z - ey.z * worldY;
+        return new Vec3((rx * ez.z - ez.x * rz) / det, worldY, (ex.x * rz - rx * ex.z) / det);
+    }
+
+    private static boolean entersShape(AABB startBox, Vec3 candidate, Vec3 result, List<VoxelShape> shapes) {
+        AABB wanted = startBox.move(candidate).deflate(1.0E-7);
+        AABB safe = startBox.move(result).deflate(1.0E-7);
+        for (VoxelShape shape : shapes) {
+            if (shape.isEmpty() || !shape.bounds().intersects(wanted)) continue;
+            for (AABB part : shape.toAabbs()) {
+                if (part.intersects(wanted) && !part.intersects(safe)) return true;
+            }
+        }
+        return false;
+    }
+
+    private static final double MAX_ESCAPE_STEP = 0.2;
+    private static final double VERTICAL_KEEP = 0.05;
+    private static final double SUPPORT_PROBE = 1.0E-3;
+    private static final double SUPPORT_TOLERANCE = 0.02;
+    private static final double CELL_EPSILON = 1.0E-4;
     private static final double PENETRATION_TOLERANCE = 0.01;
     private static final double ANCHORED_RECOVERY = 0.6;
     private static final int LOAD_GRACE_TICKS = 40;
@@ -286,6 +369,103 @@ public final class OWPlatformPhysics {
         if (contact == null || contact.grid == null || !contact.platform.isActive()
                 || mover.tickCount - contact.lastGround > AIR_GRACE_TICKS) return null;
         return new StandInfo(contact.platform, contact.grid);
+    }
+
+    @Nullable
+    private static OWPlatform platformAround(Entity entity) {
+        if (OWPlatformRegistry.isEmpty(entity.level()) || entity.isPassenger()) return null;
+        OWPlatform known = deckUnder(entity);
+        if (known != null && known.isActive() && known.isCollidable() && known.carrier().level() == entity.level()) return known;
+        AABB box = entity.getBoundingBox();
+        for (OWPlatform platform : OWPlatformRegistry.near(entity.level(), box.inflate(0.5))) {
+            if (!platform.isActive() || !platform.isCollidable() || isExcluded(entity, platform)) continue;
+            if (platform.gridBounds().inflate(0.5).intersects(gridBoxOf(platform, box))) return platform;
+        }
+        return null;
+    }
+
+    private static AABB gridBoxOf(OWPlatform platform, AABB box) {
+        Vec3 center = platform.current().toGrid(box.getCenter());
+        double hx = box.getXsize() / 2.0;
+        double hy = box.getYsize() / 2.0;
+        double hz = box.getZsize() / 2.0;
+        return new AABB(center.x - hx, center.y - hy, center.z - hz, center.x + hx, center.y + hy, center.z + hz);
+    }
+
+    @Nullable
+    private static BlockPos supportCell(Entity entity, OWPlatform platform, Vec3 feet) {
+        if (!entity.onGround()) return null;
+        double half = entity.getBbWidth() / 2.0;
+        double[][] probes = {{0, 0}, {-half, -half}, {half, -half}, {-half, half}, {half, half}};
+        for (double[] probe : probes) {
+            BlockPos cell = BlockPos.containing(feet.x + probe[0], feet.y - SUPPORT_PROBE, feet.z + probe[1]);
+            for (BlockPos candidate : new BlockPos[]{cell, cell.below()}) {
+                net.minecraft.world.level.block.state.BlockState state = platform.stateAt(candidate);
+                if (state.isAir()) continue;
+                VoxelShape shape = state.getCollisionShape(platform.level(), candidate);
+                if (shape.isEmpty()) continue;
+                double top = candidate.getY() + shape.max(Direction.Axis.Y);
+                if (Math.abs(top - feet.y) <= SUPPORT_TOLERANCE) return candidate;
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    public static BlockPos platformOnPos(Entity entity, float yOffset) {
+        OWPlatform platform = platformAround(entity);
+        if (platform == null) return null;
+        Vec3 feet = platform.current().toGrid(entity.position());
+        BlockPos support = supportCell(entity, platform, feet);
+        BlockPos cell;
+        if (support == null) {
+            cell = BlockPos.containing(feet.x, feet.y - yOffset, feet.z);
+        } else if (yOffset <= 1.0E-5F || (yOffset <= 0.5F
+                && platform.stateAt(support).collisionExtendsVertically(platform.level(), support, entity))) {
+            cell = support;
+        } else {
+            cell = new BlockPos(support.getX(), Mth.floor(feet.y - yOffset), support.getZ());
+        }
+        if (platform.stateAt(cell).isAir() && deckUnder(entity) != platform) return null;
+        return OWPlatformSpace.toVoid(platform, cell);
+    }
+
+    @Nullable
+    public static net.minecraft.world.level.block.state.BlockState platformInBlockState(Entity entity) {
+        OWPlatform platform = platformAround(entity);
+        if (platform == null) return null;
+        Vec3 feet = platform.current().toGrid(entity.position());
+        net.minecraft.world.level.block.state.BlockState state = platform.stateAt(BlockPos.containing(feet.x, feet.y + CELL_EPSILON, feet.z));
+        return state.isAir() ? null : state;
+    }
+
+    public static void forEachPlatformCellInside(Entity entity, java.util.function.BiConsumer<BlockPos, net.minecraft.world.level.block.state.BlockState> visitor) {
+        OWPlatform platform = platformAround(entity);
+        if (platform == null || !platform.hasBlocks()) return;
+        AABB box = gridBoxOf(platform, entity.getBoundingBox());
+        BlockPos min = BlockPos.containing(box.minX + 1.0E-7, box.minY + 1.0E-7, box.minZ + 1.0E-7);
+        BlockPos max = BlockPos.containing(box.maxX - 1.0E-7, box.maxY - 1.0E-7, box.maxZ - 1.0E-7);
+        for (BlockPos cell : BlockPos.betweenClosed(min, max)) {
+            if (!entity.isAlive()) return;
+            if (!platform.contains(cell)) continue;
+            net.minecraft.world.level.block.state.BlockState state = platform.get(cell);
+            if (state.isAir()) continue;
+            visitor.accept(OWPlatformSpace.toVoid(platform, cell), state);
+        }
+    }
+
+    public static java.util.Optional<BlockPos> platformLadder(LivingEntity entity) {
+        OWPlatform platform = platformAround(entity);
+        if (platform == null || !platform.hasBlocks()) return java.util.Optional.empty();
+        Vec3 feet = platform.current().toGrid(entity.position());
+        BlockPos cell = BlockPos.containing(feet.x, feet.y + CELL_EPSILON, feet.z);
+        if (!platform.contains(cell)) return java.util.Optional.empty();
+        net.minecraft.world.level.block.state.BlockState state = platform.get(cell);
+        if (state.isAir()) return java.util.Optional.empty();
+        BlockPos voidPos = OWPlatformSpace.toVoid(platform, cell);
+        java.util.Optional<BlockPos> ladder = net.neoforged.neoforge.common.CommonHooks.isLivingOnLadder(state, entity.level(), voidPos, entity);
+        if (ladder.isPresent() && simulatesHere(entity)) recordContact(entity, platform, platform.current());
+        return ladder;
     }
 
     public static boolean standsOnDryDeck(Entity entity) {

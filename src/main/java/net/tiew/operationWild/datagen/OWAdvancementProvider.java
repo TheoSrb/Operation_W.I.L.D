@@ -149,6 +149,9 @@ public class OWAdvancementProvider extends AdvancementProvider {
             AdvancementHolder moleTamingAdvancement =
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.MOLE_SPAWN_EGG.get(), OWEntityRegistry.MOLE.get(), "living_shovel", AdvancementType.GOAL);
 
+            AdvancementHolder toucanTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.TOUCAN_SPAWN_EGG.get(), OWEntityRegistry.TOUCAN.get(), "tropical_crown", AdvancementType.GOAL);
+
 
         }
     }

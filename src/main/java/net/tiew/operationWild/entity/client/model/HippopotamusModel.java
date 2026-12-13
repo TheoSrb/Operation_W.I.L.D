@@ -277,7 +277,7 @@ public class HippopotamusModel<T extends HippopotamusEntity> extends OWComboMode
 
         float roarWeight = roarWeight(hippo, pt);
 
-        if (hippo.isMad()) {
+        if (!net.tiew.operationWild.effect.OWTrance.isEntranced(hippo) && hippo.isMad()) {
             this.left_eyeBall.xScale = 0;
             this.left_eyeBall.yScale = 0;
             this.left_eyeBall.zScale = 0;

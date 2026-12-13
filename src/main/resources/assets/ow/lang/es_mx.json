@@ -1658,5 +1658,20 @@
   "ow.whale.terrain.10": "Banquisa",
   "ow.whale.voyage.waypoint": "Destino",
   "ow.whale.terrain.11": "Bajíos",
-  "ow.whale.voyage.sounding": "Sondeando el fondo%s"
+  "ow.whale.voyage.sounding": "Sondeando el fondo%s",
+  "entity.ow.toucan": "Tucán",
+  "item.ow.toucan_spawn_egg": "Huevo generador de tucán",
+  "ow.advancements.tropical_crown.title": "Corona tropical",
+  "ow.advancements.tropical_crown.description": "¡Has domesticado un Tucán!",
+  "effect.ow.trance": "Trance",
+  "ow.attacks.toucan.lift.title": "Despegue en Espiral",
+  "ow.attacks.toucan.lift.desc": "Mantén para cargar: el tucán bate las alas y te eleva en espiral de %s a %s bloques según la carga. En lo alto, te hace planear. Recarga: %s s.",
+  "ow.attacks.toucan.serenade.title": "Serenata Tropical",
+  "ow.attacks.toucan.serenade.desc": "El tucán canta: los enemigos a %s bloques bailan %s s y dejan de atacarte, salvo si los golpeas. Jefes y jugadores son inmunes. Recarga: %s s.",
+  "ow.attacks.toucan.glide.title": "Alas Portantes",
+  "ow.attacks.toucan.glide.desc": "Salta al vacío y el tucán te hace planear. Mira abajo para picar, Saltar para aletear (energía), Agacharse para plegar las alas.",
+  "piste.attack.23.name": "Columna Térmica",
+  "piste.attack.23.desc": "El Despegue en Espiral sube hasta 28 bloques y el tucán se mantiene arriba 2 s antes de planear.",
+  "piste.attack.24.name": "Coro Contagioso",
+  "piste.attack.24.desc": "Durante el trance, todo enemigo que entre en el círculo de la Serenata se pone a bailar también."
 }

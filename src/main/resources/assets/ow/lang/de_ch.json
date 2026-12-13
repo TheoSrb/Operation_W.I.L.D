@@ -1658,5 +1658,20 @@
   "ow.whale.terrain.10": "Packeis",
   "ow.whale.voyage.waypoint": "Ziel",
   "ow.whale.terrain.11": "Untiefen",
-  "ow.whale.voyage.sounding": "Lotung der Tiefen%s"
+  "ow.whale.voyage.sounding": "Lotung der Tiefen%s",
+  "entity.ow.toucan": "Tukan",
+  "item.ow.toucan_spawn_egg": "Tukan-Spawn-Ei",
+  "ow.advancements.tropical_crown.title": "Tropenkrone",
+  "ow.advancements.tropical_crown.description": "Du hast einen Tukan gezähmt!",
+  "effect.ow.trance": "Trance",
+  "ow.attacks.toucan.lift.title": "Wirbelnder Aufstieg",
+  "ow.attacks.toucan.lift.desc": "Gedrückt halten zum Aufladen: Der Tukan schlägt mit den Flügeln und hebt dich spiralförmig %s bis %s Blöcke hoch. Oben lässt er dich gleiten. Abklingzeit: %s s.",
+  "ow.attacks.toucan.serenade.title": "Tropische Serenade",
+  "ow.attacks.toucan.serenade.desc": "Der Tukan singt: Gegner im Umkreis von %s Blöcken tanzen %s s lang und greifen dich nicht mehr an, außer du schlägst sie. Bosse und Spieler sind immun. Abklingzeit: %s s.",
+  "ow.attacks.toucan.glide.title": "Tragende Flügel",
+  "ow.attacks.toucan.glide.desc": "Spring in die Tiefe und der Tukan lässt dich gleiten. Nach unten schauen zum Sturzflug, Springen zum Flügelschlag (Energie), Schleichen zum Einklappen.",
+  "piste.attack.23.name": "Thermiksäule",
+  "piste.attack.23.desc": "Der Wirbelnde Aufstieg erreicht bis zu 28 Blöcke, und der Tukan hält sich oben 2 s, bevor er gleitet.",
+  "piste.attack.24.name": "Ansteckender Chor",
+  "piste.attack.24.desc": "Während der Trance beginnt jeder Gegner, der den Kreis der Serenade betritt, ebenfalls zu tanzen."
 }

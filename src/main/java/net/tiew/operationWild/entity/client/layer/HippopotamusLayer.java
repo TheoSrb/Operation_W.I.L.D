@@ -52,7 +52,7 @@ public class HippopotamusLayer extends RenderLayer<HippopotamusEntity, Hippopota
             renderOverlay(poseStack, bufferSource, NECKLACE_SPIKES_TEXTURE, false, packedLight);
         }
 
-        if (hippo.isMad()) renderOverlay(poseStack, bufferSource, ANGRY_EYES_TEXTURE, false, packedLight);
+        if (!net.tiew.operationWild.effect.OWTrance.isEntranced(hippo) && hippo.isMad()) renderOverlay(poseStack, bufferSource, ANGRY_EYES_TEXTURE, false, packedLight);
         if (hippo.isSaddled()) renderOverlay(poseStack, bufferSource, SADDLE_TEXTURE, false, packedLight);
 
         double healthTier = hippo.getMaxHealth() / 4;

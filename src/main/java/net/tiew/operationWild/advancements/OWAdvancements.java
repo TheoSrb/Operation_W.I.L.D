@@ -36,5 +36,6 @@ public class OWAdvancements {
     public static final ResourceLocation RHINOCEROS_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "living_ram");
     public static final ResourceLocation VULTURE_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "eyes_in_the_sky");
     public static final ResourceLocation MOLE_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "living_shovel");
+    public static final ResourceLocation TOUCAN_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "tropical_crown");
 
 }

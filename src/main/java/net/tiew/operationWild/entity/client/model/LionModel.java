@@ -314,7 +314,7 @@ public class LionModel<T extends LionEntity> extends OWComboModel<T> implements 
         applyWildPose(lion, ageInTicks, pt, land);
         applyEarFlick(lion, pt, land);
 
-        if (lion.isMad() || lion.isEmpowered() || lion.isRallied() || lion.isLatchActive()) hideEyeBalls();
+        if (!net.tiew.operationWild.effect.OWTrance.isEntranced(lion) && (lion.isMad() || lion.isEmpowered() || lion.isRallied() || lion.isLatchActive())) hideEyeBalls();
     }
 
     private void animateLionessHunt(T lion, float ageInTicks, long time, float latch, float leap, float release, float distress, float guard) {

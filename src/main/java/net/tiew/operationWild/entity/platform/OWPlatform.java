@@ -63,6 +63,7 @@ public final class OWPlatform {
     private long animatedPoseTime;
     private OWPlatformTransform lighting;
     private List<VoxelShape> shapes = List.of();
+    private List<BlockPos> contextualCells = List.of();
     private int shapesRevision = -1;
 
     public OWPlatform(Entity carrier, OWPlatformProfile profile) {
@@ -272,6 +273,10 @@ public final class OWPlatform {
 
     public BlockState stateAt(BlockPos pos) {
         return stateAt(pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    public boolean hasBlocks() {
+        return !cells.isEmpty();
     }
 
     public boolean contains(BlockPos pos) {
@@ -566,14 +571,25 @@ public final class OWPlatform {
     public List<VoxelShape> collisionShapes() {
         if (shapesRevision == revision) return shapes;
         List<VoxelShape> list = new ArrayList<>();
+        List<BlockPos> contextual = new ArrayList<>();
         for (AABB floor : floorBoxes()) list.add(Shapes.create(floor));
         forEachBlock((pos, state) -> {
+            if (OWPlatformBlockRules.hasContextualCollision(state)) {
+                contextual.add(pos.immutable());
+                return;
+            }
             VoxelShape shape = state.getCollisionShape(level, pos);
             if (!shape.isEmpty()) list.add(shape.move(pos.getX(), pos.getY(), pos.getZ()));
         });
         shapes = List.copyOf(list);
+        contextualCells = List.copyOf(contextual);
         shapesRevision = revision;
         return shapes;
+    }
+
+    public List<BlockPos> contextualCells() {
+        collisionShapes();
+        return contextualCells;
     }
 
     public AABB worldBounds() {

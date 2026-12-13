@@ -112,6 +112,7 @@ public class OWTags {
         public static final TagKey<Item> JELLYFISH_FOOD = tag("jellyfish_food");
 
         public static final TagKey<Item> VULTURE_FOOD = tag("vulture_food");
+        public static final TagKey<Item> TOUCAN_FOOD = tag("toucan_food");
 
         public static final TagKey<Item> SOMNOLENCE_FOOD = tag("somnolence_food");
 

@@ -182,6 +182,7 @@ public class OWEntityHud {
             case "KomodoDragonEntity": return 26;
             case "RhinocerosEntity": return 19;
             case "VultureEntity": return 24;
+            case "ToucanEntity": return 23;
             default: return 0;
         }
     }
@@ -246,6 +247,8 @@ public class OWEntityHud {
             return new EntityIconData(161, 146, 14, 22, -(14 / 2), -13);
         } else if (type == OWEntityRegistry.VULTURE.get()) {
             return new EntityIconData(219, 170, 12, 16, -(12 / 2), -8);
+        } else if (type == OWEntityRegistry.TOUCAN.get()) {
+            return new EntityIconData(190, 203, 14, 16, -(14 / 2), -8);
         } else if (type == OWEntityRegistry.WALRUS.get()) {
             return new EntityIconData(161, 170, 24, 31, -(24 / 2), -22);
         } else if (type == OWEntityRegistry.KOMODO_DRAGON.get()) {

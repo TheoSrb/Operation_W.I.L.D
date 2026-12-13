@@ -369,6 +369,12 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(Items.VINE)
                 .add(Items.GLOW_LICHEN);
 
+        tag(OWTags.Items.TOUCAN_FOOD)
+                .add(Items.APPLE)
+                .add(Items.SWEET_BERRIES)
+                .add(Items.GLOW_BERRIES)
+                .add(Items.MELON_SLICE);
+
         tag(OWTags.Items.MOLE_FOOD)
                 .add(Items.SPIDER_EYE)
                 .add(Items.ROTTEN_FLESH)

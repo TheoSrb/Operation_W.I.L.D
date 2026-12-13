@@ -36,6 +36,8 @@ public final class OWPlayerPoses {
             OWSpearThrowPose.INSTANCE,
             OWVultureLaunchPose.INSTANCE,
             OWMoleTossPose.INSTANCE,
+            OWToucanFlightPoses.LIFT,
+            OWToucanFlightPoses.GLIDE,
             OWAssailedPoses.LATCH,
             OWRiderPoses.RODEO,
             OWRiderPoses.SURF,
@@ -122,6 +124,23 @@ public final class OWPlayerPoses {
             }
             body(POSES.get(i), poseStack, player, state, i, weight, partialTick, bodyYaw);
         }
+    }
+
+    public static void applyBodyTo(Player player, PoseStack poseStack, float partialTick) {
+        OWPlayerPoseState state = STATES.get(player.getId());
+        if (state == null) return;
+        float bodyYaw = Mth.rotLerp(partialTick, player.yBodyRotO, player.yBodyRot);
+        for (int i = 0; i < POSES.size(); i++) {
+            float weight = state.weight(i, partialTick);
+            if (weight <= MIN_WEIGHT) continue;
+            body(POSES.get(i), poseStack, player, state, i, weight, partialTick, bodyYaw);
+        }
+    }
+
+    public static float weightOf(Player player, OWPlayerPose<?> pose, float partialTick) {
+        OWPlayerPoseState state = STATES.get(player.getId());
+        int index = POSES.indexOf(pose);
+        return state == null || index < 0 ? 0f : state.weight(index, partialTick);
     }
 
     @SubscribeEvent

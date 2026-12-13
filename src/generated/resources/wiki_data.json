@@ -291,6 +291,16 @@
       "title": {
         "fr_fr": "Pelle vivante"
       }
+    },
+    {
+      "constant": "TOUCAN_TAMED_ADVANCEMENT",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé un Toucan !"
+      },
+      "id": "ow:tropical_crown",
+      "title": {
+        "fr_fr": "Couronne tropicale"
+      }
     }
   ],
   "blocks": [
@@ -2471,9 +2481,9 @@
         "created": "2026-12-05T10:38:06.5992624+01:00",
         "created_date": "2026-12-05",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/TigerEntity.java",
-        "last_modified": "2026-12-05T11:27:20.2550343+01:00",
-        "last_modified_date": "2026-12-05",
-        "size_bytes": 99756
+        "last_modified": "2026-12-12T15:10:31.6871638+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 97611
       },
       "id": "ow:tiger",
       "loot": {
@@ -4332,9 +4342,9 @@
         "created": "2026-12-05T14:26:39.552817+01:00",
         "created_date": "2026-12-05",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/KodiakEntity.java",
-        "last_modified": "2026-12-05T14:45:29.3551776+01:00",
-        "last_modified_date": "2026-12-05",
-        "size_bytes": 77418
+        "last_modified": "2026-12-12T14:45:31.3771112+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 77527
       },
       "id": "ow:kodiak",
       "loot": {
@@ -5869,9 +5879,9 @@
         "created": "2026-12-07T22:09:09.865017+01:00",
         "created_date": "2026-12-07",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/CrocodileEntity.java",
-        "last_modified": "2026-12-07T22:09:10.0957964+01:00",
-        "last_modified_date": "2026-12-07",
-        "size_bytes": 97516
+        "last_modified": "2026-12-12T14:45:25.9505704+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 97627
       },
       "id": "ow:crocodile",
       "loot": {
@@ -6003,8 +6013,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 277
+            "x": 216,
+            "y": 238
           },
           {
             "type": "XP",
@@ -6031,7 +6041,7 @@
             "requires_all": false,
             "reward": 45,
             "x": 160,
-            "y": 61
+            "y": 41
           },
           {
             "type": "STEP",
@@ -6042,8 +6052,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 223,
-            "y": 61
+            "x": 203,
+            "y": 41
           },
           {
             "type": "ATTACK",
@@ -6093,7 +6103,7 @@
             "requires_all": false,
             "reward": 0,
             "x": 0,
-            "y": 101
+            "y": 73
           },
           {
             "type": "XP",
@@ -6107,8 +6117,8 @@
             "required_level": 33,
             "requires_all": false,
             "reward": 55,
-            "x": 83,
-            "y": 101
+            "x": 81,
+            "y": 73
           },
           {
             "type": "XP",
@@ -6124,7 +6134,7 @@
             "requires_all": false,
             "reward": 70,
             "x": 160,
-            "y": 101
+            "y": 73
           },
           {
             "type": "STEP",
@@ -6137,8 +6147,8 @@
             "required_level": 19,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 101
+            "x": 216,
+            "y": 73
           },
           {
             "type": "XP",
@@ -6149,8 +6159,8 @@
             "required_level": 3,
             "requires_all": false,
             "reward": 25,
-            "x": 293,
-            "y": 101
+            "x": 270,
+            "y": 73
           },
           {
             "type": "COINS",
@@ -6163,8 +6173,8 @@
             "required_level": 9,
             "requires_all": false,
             "reward": 4,
-            "x": 104,
-            "y": 125
+            "x": 102,
+            "y": 90
           },
           {
             "type": "STEP",
@@ -6175,8 +6185,8 @@
             "required_level": 12,
             "requires_all": false,
             "reward": 0,
-            "x": 142,
-            "y": 125
+            "x": 145,
+            "y": 90
           },
           {
             "type": "XP",
@@ -6187,8 +6197,8 @@
             "required_level": 24,
             "requires_all": false,
             "reward": 45,
-            "x": 207,
-            "y": 125
+            "x": 188,
+            "y": 90
           },
           {
             "type": "COINS",
@@ -6202,8 +6212,8 @@
             "required_level": 7,
             "requires_all": false,
             "reward": 4,
-            "x": 239,
-            "y": 125
+            "x": 216,
+            "y": 90
           },
           {
             "type": "STEP",
@@ -6216,8 +6226,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 276,
-            "y": 125
+            "x": 254,
+            "y": 90
           },
           {
             "type": "COINS",
@@ -6230,8 +6240,8 @@
             "required_level": 16,
             "requires_all": false,
             "reward": 5,
-            "x": 346,
-            "y": 125
+            "x": 332,
+            "y": 90
           },
           {
             "type": "STEP",
@@ -6244,8 +6254,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 104,
-            "y": 161
+            "x": 102,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -6261,7 +6271,7 @@
             "requires_all": false,
             "reward": 0,
             "x": 160,
-            "y": 161
+            "y": 128
           },
           {
             "type": "COINS",
@@ -6276,8 +6286,8 @@
             "required_level": 7,
             "requires_all": false,
             "reward": 4,
-            "x": 239,
-            "y": 161
+            "x": 216,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -6290,8 +6300,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 276,
-            "y": 161
+            "x": 254,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -6302,8 +6312,8 @@
             "required_level": 14,
             "requires_all": false,
             "reward": 0,
-            "x": 307,
-            "y": 161
+            "x": 296,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -6314,58 +6324,20 @@
             "required_level": 27,
             "requires_all": false,
             "reward": 0,
-            "x": 83,
-            "y": 178
+            "x": 81,
+            "y": 148
           },
           {
-            "type": "ATTACK",
+            "type": "COINS",
             "children": [],
-            "cost": 75,
+            "cost": 15,
             "exclusive_fork": false,
             "id": 36,
-            "passives": [
-              {
-                "description": {
-                  "key": "piste.attack.0.desc",
-                  "plain": "Les proies tuées lâchent plus de viande crue.",
-                  "translations": {
-                    "fr_fr": "Les proies tuées lâchent plus de viande crue."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_0.png",
-                "id": 0,
-                "name": {
-                  "key": "piste.attack.0.name",
-                  "plain": "Festin du Prédateur",
-                  "translations": {
-                    "fr_fr": "Festin du Prédateur"
-                  }
-                }
-              },
-              {
-                "description": {
-                  "key": "piste.attack.1.desc",
-                  "plain": "Chance de désarmer la cible après un coup réussi.",
-                  "translations": {
-                    "fr_fr": "Chance de désarmer la cible après un coup réussi."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_1.png",
-                "id": 1,
-                "name": {
-                  "key": "piste.attack.1.name",
-                  "plain": "Griffe Désarmante",
-                  "translations": {
-                    "fr_fr": "Griffe Désarmante"
-                  }
-                }
-              }
-            ],
-            "required_level": 46,
+            "required_level": 44,
             "requires_all": false,
-            "reward": 0,
-            "x": 346,
-            "y": 178
+            "reward": 6,
+            "x": 332,
+            "y": 148
           },
           {
             "type": "COINS",
@@ -6376,8 +6348,8 @@
             "required_level": 39,
             "requires_all": false,
             "reward": 6,
-            "x": 83,
-            "y": 195
+            "x": 81,
+            "y": 169
           },
           {
             "type": "STEP",
@@ -6388,8 +6360,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 207,
-            "y": 195
+            "x": 188,
+            "y": 169
           },
           {
             "type": "COINS",
@@ -6402,8 +6374,8 @@
             "required_level": 39,
             "requires_all": false,
             "reward": 6,
-            "x": 307,
-            "y": 195
+            "x": 296,
+            "y": 169
           },
           {
             "type": "COINS",
@@ -6417,8 +6389,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 3,
-            "x": 346,
-            "y": 195
+            "x": 332,
+            "y": 169
           },
           {
             "type": "COINS",
@@ -6431,8 +6403,8 @@
             "required_level": 21,
             "requires_all": false,
             "reward": 5,
-            "x": 406,
-            "y": 195
+            "x": 393,
+            "y": 169
           },
           {
             "type": "STEP",
@@ -6445,58 +6417,20 @@
             "required_level": 12,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 219
+            "x": 216,
+            "y": 188
           },
           {
-            "type": "ATTACK",
+            "type": "COINS",
             "children": [],
-            "cost": 75,
+            "cost": 15,
             "exclusive_fork": false,
             "id": 34,
-            "passives": [
-              {
-                "description": {
-                  "key": "piste.attack.0.desc",
-                  "plain": "Les proies tuées lâchent plus de viande crue.",
-                  "translations": {
-                    "fr_fr": "Les proies tuées lâchent plus de viande crue."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_0.png",
-                "id": 0,
-                "name": {
-                  "key": "piste.attack.0.name",
-                  "plain": "Festin du Prédateur",
-                  "translations": {
-                    "fr_fr": "Festin du Prédateur"
-                  }
-                }
-              },
-              {
-                "description": {
-                  "key": "piste.attack.1.desc",
-                  "plain": "Chance de désarmer la cible après un coup réussi.",
-                  "translations": {
-                    "fr_fr": "Chance de désarmer la cible après un coup réussi."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_1.png",
-                "id": 1,
-                "name": {
-                  "key": "piste.attack.1.name",
-                  "plain": "Griffe Désarmante",
-                  "translations": {
-                    "fr_fr": "Griffe Désarmante"
-                  }
-                }
-              }
-            ],
-            "required_level": 46,
+            "required_level": 44,
             "requires_all": false,
-            "reward": 0,
+            "reward": 6,
             "x": 0,
-            "y": 240
+            "y": 202
           },
           {
             "type": "STEP",
@@ -6510,8 +6444,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 83,
-            "y": 240
+            "x": 81,
+            "y": 202
           },
           {
             "type": "COINS",
@@ -6525,7 +6459,7 @@
             "requires_all": false,
             "reward": 6,
             "x": 160,
-            "y": 240
+            "y": 202
           },
           {
             "type": "COINS",
@@ -6539,8 +6473,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 3,
-            "x": 276,
-            "y": 240
+            "x": 254,
+            "y": 202
           },
           {
             "type": "XP",
@@ -6553,8 +6487,8 @@
             "required_level": 3,
             "requires_all": false,
             "reward": 25,
-            "x": 346,
-            "y": 240
+            "x": 332,
+            "y": 202
           },
           {
             "type": "COINS",
@@ -6567,8 +6501,8 @@
             "required_level": 9,
             "requires_all": false,
             "reward": 4,
-            "x": 406,
-            "y": 240
+            "x": 393,
+            "y": 202
           },
           {
             "type": "XP",
@@ -6579,8 +6513,8 @@
             "required_level": 33,
             "requires_all": false,
             "reward": 55,
-            "x": 142,
-            "y": 257
+            "x": 145,
+            "y": 221
           },
           {
             "type": "STEP",
@@ -6595,8 +6529,8 @@
             "required_level": 27,
             "requires_all": false,
             "reward": 0,
-            "x": 207,
-            "y": 257
+            "x": 188,
+            "y": 221
           },
           {
             "type": "STEP",
@@ -6609,8 +6543,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 257
+            "x": 216,
+            "y": 221
           },
           {
             "type": "STEP",
@@ -6623,8 +6557,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 276,
-            "y": 277
+            "x": 254,
+            "y": 238
           },
           {
             "type": "STEP",
@@ -6635,8 +6569,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 406,
-            "y": 277
+            "x": 393,
+            "y": 238
           },
           {
             "type": "XP",
@@ -6647,12 +6581,12 @@
             "required_level": 50,
             "requires_all": true,
             "reward": 250,
-            "x": 207,
-            "y": 324
+            "x": 188,
+            "y": 283
           }
         ],
         "start_node": 0,
-        "total_cost": 555
+        "total_cost": 435
       },
       "probe_resolved": true,
       "rarity": {
@@ -9559,9 +9493,9 @@
         "created": "2026-12-04T17:51:38.9223221+01:00",
         "created_date": "2026-12-04",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/ElephantEntity.java",
-        "last_modified": "2026-12-04T18:09:45.1668253+01:00",
-        "last_modified_date": "2026-12-04",
-        "size_bytes": 142621
+        "last_modified": "2026-12-12T14:45:31.3746006+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 139475
       },
       "id": "ow:elephant",
       "loot": {
@@ -10349,9 +10283,9 @@
         "created": "2026-12-06T18:39:35.4781508+01:00",
         "created_date": "2026-12-06",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/KangarooEntity.java",
-        "last_modified": "2026-12-06T18:39:35.4781508+01:00",
-        "last_modified_date": "2026-12-06",
-        "size_bytes": 75116
+        "last_modified": "2026-12-12T14:45:31.3771112+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 73383
       },
       "id": "ow:kangaroo",
       "loot": {
@@ -13013,6 +12947,23 @@
                 "fr_fr": "Instinct Grimpeur"
               }
             }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.tarantula.hair_storm.desc",
+              "plain": "Touche X : la tarentule du poignet frotte son abdomen et projette ses poils urticants en l'air. Ils retombent en pluie sur %s blocs devant vous, piquent et affaiblissent les ennemis ; alliés et tribu épargnés. Recharge %s s.",
+              "translations": {
+                "fr_fr": "Touche X : la tarentule du poignet frotte son abdomen et projette ses poils urticants en l'air. Ils retombent en pluie sur %s blocs devant vous, piquent et affaiblissent les ennemis ; alliés et tribu épargnés. Recharge %s s."
+              }
+            },
+            "slug": "hair_storm",
+            "title": {
+              "key": "ow.attacks.tarantula.hair_storm.title",
+              "plain": "Pluie d'Urticants",
+              "translations": {
+                "fr_fr": "Pluie d'Urticants"
+              }
+            }
           }
         ]
       },
@@ -13033,6 +12984,20 @@
         "DETACH_HOP_PUSH": 0.18,
         "EAT_SOUND_INTERVAL": 6,
         "EAT_TICKS": 22,
+        "HAIR_COOLDOWN_TICKS": 700,
+        "HAIR_DAMAGE": 1.0,
+        "HAIR_FLIGHT_MAX_TICKS": 40,
+        "HAIR_FLIGHT_MIN_TICKS": 24,
+        "HAIR_FLUTTER": 0.035,
+        "HAIR_FORWARD": 3.5,
+        "HAIR_GRAVITY": 0.035,
+        "HAIR_HITS_REQUIRED": 6,
+        "HAIR_ITCH_TICKS": 100,
+        "HAIR_LIFETIME_TICKS": 90,
+        "HAIR_MAX_HITS_PER_TARGET": 8,
+        "HAIR_SPREAD": 6.0,
+        "HAIR_TERMINAL_FALL": 0.3,
+        "HAIR_TICKS": 52,
         "PREDICTION_TIMEOUT_TICKS": 10,
         "REEL_ARRIVE_DISTANCE": 1.3,
         "REEL_GRAVITY_SHARE": 0.7,
@@ -13321,9 +13286,9 @@
         "created": "2026-11-27T22:16:09.5863952+01:00",
         "created_date": "2026-11-27",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/TarantulaEntity.java",
-        "last_modified": "2026-12-04T17:57:55.9324304+01:00",
-        "last_modified_date": "2026-12-04",
-        "size_bytes": 76101
+        "last_modified": "2026-12-12T15:16:13.8384012+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 82963
       },
       "id": "ow:tarantula",
       "loot": {
@@ -14087,6 +14052,7 @@
       "textures": [
         "textures/entity/tarantula/cocoon.png",
         "textures/entity/tarantula/cocoon_overlay.png",
+        "textures/entity/tarantula/hair.png",
         "textures/entity/tarantula/tarantula_bloody_stage_0.png",
         "textures/entity/tarantula/tarantula_bloody_stage_1.png",
         "textures/entity/tarantula/tarantula_bloody_stage_2.png",
@@ -14472,9 +14438,9 @@
         "created": "2026-10-29T20:21:47.2318351+01:00",
         "created_date": "2026-10-29",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/GorillaEntity.java",
-        "last_modified": "2026-12-04T18:10:18.9465709+01:00",
-        "last_modified_date": "2026-12-04",
-        "size_bytes": 88033
+        "last_modified": "2026-12-12T14:45:31.3761039+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 85990
       },
       "id": "ow:gorilla",
       "loot": {
@@ -16625,9 +16591,9 @@
         "created": "2026-12-11T17:00:07.0112083+01:00",
         "created_date": "2026-12-11",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/PeacockEntity.java",
-        "last_modified": "2026-12-11T17:00:07.0117132+01:00",
-        "last_modified_date": "2026-12-11",
-        "size_bytes": 85211
+        "last_modified": "2026-12-12T14:45:31.3801653+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 85320
       },
       "id": "ow:peacock",
       "loot": {
@@ -17975,9 +17941,9 @@
         "created": "2026-11-28T16:03:47.3658326+01:00",
         "created_date": "2026-11-28",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/GiraffeEntity.java",
-        "last_modified": "2026-12-06T18:15:52.702359+01:00",
-        "last_modified_date": "2026-12-06",
-        "size_bytes": 55793
+        "last_modified": "2026-12-12T14:45:31.3746006+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 54554
       },
       "id": "ow:giraffe",
       "loot": {
@@ -18862,34 +18828,34 @@
           {
             "desc": {
               "key": "ow.attacks.komodo_dragon.secondary_2.desc",
-              "plain": "Seconde attaque secondaire à venir, pas encore disponible.",
+              "plain": "Clic droit sur un ennemi à %s blocs au plus : le komodo se tourne vers lui et ne le lâche plus. Avancer fonce droit sur la cible, les côtés tournent autour, et l'acide file sur elle. Re-clic : relâcher. Sans recharge.",
               "translations": {
-                "fr_fr": "Seconde attaque secondaire à venir, pas encore disponible."
+                "fr_fr": "Clic droit sur un ennemi à %s blocs au plus : le komodo se tourne vers lui et ne le lâche plus. Avancer fonce droit sur la cible, les côtés tournent autour, et l'acide file sur elle. Re-clic : relâcher. Sans recharge."
               }
             },
             "slug": "secondary_2",
             "title": {
               "key": "ow.attacks.komodo_dragon.secondary_2.title",
-              "plain": "Attaque à venir",
+              "plain": "Regard Verrouillé",
               "translations": {
-                "fr_fr": "Attaque à venir"
+                "fr_fr": "Regard Verrouillé"
               }
             }
           },
           {
             "desc": {
               "key": "ow.attacks.komodo_dragon.ultimate.desc",
-              "plain": "Ultime à venir, encore verrouillé.",
+              "plain": "Le komodo se dresse et vomit des boules d'acide vers le ciel, puis frappe le sol : une onde toxique projette les ennemis autour de lui et l'acide retombe en pluie sur %s blocs. Alliés et tribu épargnés. Recharge %s s.",
               "translations": {
-                "fr_fr": "Ultime à venir, encore verrouillé."
+                "fr_fr": "Le komodo se dresse et vomit des boules d'acide vers le ciel, puis frappe le sol : une onde toxique projette les ennemis autour de lui et l'acide retombe en pluie sur %s blocs. Alliés et tribu épargnés. Recharge %s s."
               }
             },
             "slug": "ultimate",
             "title": {
               "key": "ow.attacks.komodo_dragon.ultimate.title",
-              "plain": "Ultime à venir",
+              "plain": "Éruption Acide",
               "translations": {
-                "fr_fr": "Ultime à venir"
+                "fr_fr": "Éruption Acide"
               }
             }
           },
@@ -18952,6 +18918,35 @@
         "COMBO_TIME_MAX": 18,
         "COMBO_TIME_TO_HIT": 10,
         "COMBO_WIDTH": 3.0,
+        "ERUPTION_BALLS_PER_HEAVE": 2,
+        "ERUPTION_COOLDOWN_TICKS": 1100,
+        "ERUPTION_DURATION_MS": 4800,
+        "ERUPTION_IMPACT_DAMAGE": 0.9,
+        "ERUPTION_IMPACT_LIFT": 0.75,
+        "ERUPTION_IMPACT_PUSH": 0.6,
+        "ERUPTION_IMPACT_RADIUS": 5.0,
+        "ERUPTION_IMPACT_TICK": 36,
+        "ERUPTION_KILLS_REQUIRED": 5,
+        "ERUPTION_LOCK_TICKS": 46,
+        "ERUPTION_RAIN_BALLS": 26,
+        "ERUPTION_RAIN_HEIGHT": 16.0,
+        "ERUPTION_RAIN_INTERVAL": 2,
+        "ERUPTION_RAIN_MAX_RADIUS": 11.0,
+        "ERUPTION_RAIN_MIN_RADIUS": 2.5,
+        "ERUPTION_RAIN_POOL_ONE_IN": 2,
+        "ERUPTION_RAIN_SPEED": 0.55,
+        "ERUPTION_RAIN_START": 40,
+        "ERUPTION_SKY_SPEED": 1.45,
+        "ERUPTION_SKY_TICKS": 16,
+        "ERUPTION_TICKS": 96,
+        "GAZE_AIM_LEAD": 0.6,
+        "GAZE_BREAK_RANGE": 56.0,
+        "GAZE_MAX_HEAD_PITCH": 35.0,
+        "GAZE_MAX_HEAD_YAW": 40.0,
+        "GAZE_MAX_NECK_YAW": 35.0,
+        "GAZE_NECK_SHARE": 0.45,
+        "GAZE_PICK_INFLATE": 1.2,
+        "GAZE_RANGE": 40.0,
         "POOL_DURATION_TICKS": 120,
         "POOL_POISON_AMPLIFIER": 0,
         "POOL_POISON_TICKS": 60,
@@ -19103,6 +19098,11 @@
             "looping": false,
             "name": "ATTACK_ACID_SPIT",
             "seconds": 0.7083
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 2.5
           }
         ],
         "layers": [
@@ -19145,11 +19145,11 @@
       "gameplay": {
         "allows_unowned_piloting": false,
         "archetype": {
-          "damage_multiplier": 1.1,
-          "energy_multiplier": 1.0,
-          "health_multiplier": 0.9,
-          "name": "MARAUDER",
-          "speed_multiplier": 1.25
+          "damage_multiplier": 1.3,
+          "energy_multiplier": 0.9,
+          "health_multiplier": 0.8,
+          "name": "ASSASSIN",
+          "speed_multiplier": 1.0
         },
         "arena_terrain_mask": 1,
         "bank_max_angle": 34.0,
@@ -19196,9 +19196,9 @@
         "created": "2026-12-01T19:42:31.9400478+01:00",
         "created_date": "2026-12-01",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/KomodoDragonEntity.java",
-        "last_modified": "2026-12-04T18:14:04.8543034+01:00",
-        "last_modified_date": "2026-12-04",
-        "size_bytes": 41527
+        "last_modified": "2026-12-12T15:32:54.2530149+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 57650
       },
       "id": "ow:komodo_dragon",
       "loot": {
@@ -19284,8 +19284,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 277
+            "x": 216,
+            "y": 238
           },
           {
             "type": "XP",
@@ -19312,7 +19312,7 @@
             "requires_all": false,
             "reward": 45,
             "x": 160,
-            "y": 61
+            "y": 41
           },
           {
             "type": "STEP",
@@ -19323,8 +19323,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 223,
-            "y": 61
+            "x": 203,
+            "y": 41
           },
           {
             "type": "ATTACK",
@@ -19374,7 +19374,7 @@
             "requires_all": false,
             "reward": 0,
             "x": 0,
-            "y": 101
+            "y": 73
           },
           {
             "type": "XP",
@@ -19388,8 +19388,8 @@
             "required_level": 33,
             "requires_all": false,
             "reward": 55,
-            "x": 83,
-            "y": 101
+            "x": 81,
+            "y": 73
           },
           {
             "type": "XP",
@@ -19405,7 +19405,7 @@
             "requires_all": false,
             "reward": 70,
             "x": 160,
-            "y": 101
+            "y": 73
           },
           {
             "type": "STEP",
@@ -19418,8 +19418,8 @@
             "required_level": 19,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 101
+            "x": 216,
+            "y": 73
           },
           {
             "type": "XP",
@@ -19430,8 +19430,8 @@
             "required_level": 3,
             "requires_all": false,
             "reward": 25,
-            "x": 293,
-            "y": 101
+            "x": 270,
+            "y": 73
           },
           {
             "type": "COINS",
@@ -19444,8 +19444,8 @@
             "required_level": 9,
             "requires_all": false,
             "reward": 4,
-            "x": 104,
-            "y": 125
+            "x": 102,
+            "y": 90
           },
           {
             "type": "STEP",
@@ -19456,8 +19456,8 @@
             "required_level": 12,
             "requires_all": false,
             "reward": 0,
-            "x": 142,
-            "y": 125
+            "x": 145,
+            "y": 90
           },
           {
             "type": "XP",
@@ -19468,8 +19468,8 @@
             "required_level": 24,
             "requires_all": false,
             "reward": 45,
-            "x": 207,
-            "y": 125
+            "x": 188,
+            "y": 90
           },
           {
             "type": "COINS",
@@ -19483,8 +19483,8 @@
             "required_level": 7,
             "requires_all": false,
             "reward": 4,
-            "x": 239,
-            "y": 125
+            "x": 216,
+            "y": 90
           },
           {
             "type": "STEP",
@@ -19497,8 +19497,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 276,
-            "y": 125
+            "x": 254,
+            "y": 90
           },
           {
             "type": "COINS",
@@ -19511,8 +19511,8 @@
             "required_level": 16,
             "requires_all": false,
             "reward": 5,
-            "x": 346,
-            "y": 125
+            "x": 332,
+            "y": 90
           },
           {
             "type": "STEP",
@@ -19525,8 +19525,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 104,
-            "y": 161
+            "x": 102,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -19542,7 +19542,7 @@
             "requires_all": false,
             "reward": 0,
             "x": 160,
-            "y": 161
+            "y": 128
           },
           {
             "type": "COINS",
@@ -19557,8 +19557,8 @@
             "required_level": 7,
             "requires_all": false,
             "reward": 4,
-            "x": 239,
-            "y": 161
+            "x": 216,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -19571,8 +19571,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 276,
-            "y": 161
+            "x": 254,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -19583,8 +19583,8 @@
             "required_level": 14,
             "requires_all": false,
             "reward": 0,
-            "x": 307,
-            "y": 161
+            "x": 296,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -19595,58 +19595,20 @@
             "required_level": 27,
             "requires_all": false,
             "reward": 0,
-            "x": 83,
-            "y": 178
+            "x": 81,
+            "y": 148
           },
           {
-            "type": "ATTACK",
+            "type": "COINS",
             "children": [],
-            "cost": 75,
+            "cost": 15,
             "exclusive_fork": false,
             "id": 36,
-            "passives": [
-              {
-                "description": {
-                  "key": "piste.attack.0.desc",
-                  "plain": "Les proies tuées lâchent plus de viande crue.",
-                  "translations": {
-                    "fr_fr": "Les proies tuées lâchent plus de viande crue."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_0.png",
-                "id": 0,
-                "name": {
-                  "key": "piste.attack.0.name",
-                  "plain": "Festin du Prédateur",
-                  "translations": {
-                    "fr_fr": "Festin du Prédateur"
-                  }
-                }
-              },
-              {
-                "description": {
-                  "key": "piste.attack.1.desc",
-                  "plain": "Chance de désarmer la cible après un coup réussi.",
-                  "translations": {
-                    "fr_fr": "Chance de désarmer la cible après un coup réussi."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_1.png",
-                "id": 1,
-                "name": {
-                  "key": "piste.attack.1.name",
-                  "plain": "Griffe Désarmante",
-                  "translations": {
-                    "fr_fr": "Griffe Désarmante"
-                  }
-                }
-              }
-            ],
-            "required_level": 46,
+            "required_level": 44,
             "requires_all": false,
-            "reward": 0,
-            "x": 346,
-            "y": 178
+            "reward": 6,
+            "x": 332,
+            "y": 148
           },
           {
             "type": "COINS",
@@ -19657,8 +19619,8 @@
             "required_level": 39,
             "requires_all": false,
             "reward": 6,
-            "x": 83,
-            "y": 195
+            "x": 81,
+            "y": 169
           },
           {
             "type": "STEP",
@@ -19669,8 +19631,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 207,
-            "y": 195
+            "x": 188,
+            "y": 169
           },
           {
             "type": "COINS",
@@ -19683,8 +19645,8 @@
             "required_level": 39,
             "requires_all": false,
             "reward": 6,
-            "x": 307,
-            "y": 195
+            "x": 296,
+            "y": 169
           },
           {
             "type": "COINS",
@@ -19698,8 +19660,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 3,
-            "x": 346,
-            "y": 195
+            "x": 332,
+            "y": 169
           },
           {
             "type": "COINS",
@@ -19712,8 +19674,8 @@
             "required_level": 21,
             "requires_all": false,
             "reward": 5,
-            "x": 406,
-            "y": 195
+            "x": 393,
+            "y": 169
           },
           {
             "type": "STEP",
@@ -19726,58 +19688,20 @@
             "required_level": 12,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 219
+            "x": 216,
+            "y": 188
           },
           {
-            "type": "ATTACK",
+            "type": "COINS",
             "children": [],
-            "cost": 75,
+            "cost": 15,
             "exclusive_fork": false,
             "id": 34,
-            "passives": [
-              {
-                "description": {
-                  "key": "piste.attack.0.desc",
-                  "plain": "Les proies tuées lâchent plus de viande crue.",
-                  "translations": {
-                    "fr_fr": "Les proies tuées lâchent plus de viande crue."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_0.png",
-                "id": 0,
-                "name": {
-                  "key": "piste.attack.0.name",
-                  "plain": "Festin du Prédateur",
-                  "translations": {
-                    "fr_fr": "Festin du Prédateur"
-                  }
-                }
-              },
-              {
-                "description": {
-                  "key": "piste.attack.1.desc",
-                  "plain": "Chance de désarmer la cible après un coup réussi.",
-                  "translations": {
-                    "fr_fr": "Chance de désarmer la cible après un coup réussi."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_1.png",
-                "id": 1,
-                "name": {
-                  "key": "piste.attack.1.name",
-                  "plain": "Griffe Désarmante",
-                  "translations": {
-                    "fr_fr": "Griffe Désarmante"
-                  }
-                }
-              }
-            ],
-            "required_level": 46,
+            "required_level": 44,
             "requires_all": false,
-            "reward": 0,
+            "reward": 6,
             "x": 0,
-            "y": 240
+            "y": 202
           },
           {
             "type": "STEP",
@@ -19791,8 +19715,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 83,
-            "y": 240
+            "x": 81,
+            "y": 202
           },
           {
             "type": "COINS",
@@ -19806,7 +19730,7 @@
             "requires_all": false,
             "reward": 6,
             "x": 160,
-            "y": 240
+            "y": 202
           },
           {
             "type": "COINS",
@@ -19820,8 +19744,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 3,
-            "x": 276,
-            "y": 240
+            "x": 254,
+            "y": 202
           },
           {
             "type": "XP",
@@ -19834,8 +19758,8 @@
             "required_level": 3,
             "requires_all": false,
             "reward": 25,
-            "x": 346,
-            "y": 240
+            "x": 332,
+            "y": 202
           },
           {
             "type": "COINS",
@@ -19848,8 +19772,8 @@
             "required_level": 9,
             "requires_all": false,
             "reward": 4,
-            "x": 406,
-            "y": 240
+            "x": 393,
+            "y": 202
           },
           {
             "type": "XP",
@@ -19860,8 +19784,8 @@
             "required_level": 33,
             "requires_all": false,
             "reward": 55,
-            "x": 142,
-            "y": 257
+            "x": 145,
+            "y": 221
           },
           {
             "type": "STEP",
@@ -19876,8 +19800,8 @@
             "required_level": 27,
             "requires_all": false,
             "reward": 0,
-            "x": 207,
-            "y": 257
+            "x": 188,
+            "y": 221
           },
           {
             "type": "STEP",
@@ -19890,8 +19814,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 257
+            "x": 216,
+            "y": 221
           },
           {
             "type": "STEP",
@@ -19904,8 +19828,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 276,
-            "y": 277
+            "x": 254,
+            "y": 238
           },
           {
             "type": "STEP",
@@ -19916,8 +19840,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 406,
-            "y": 277
+            "x": 393,
+            "y": 238
           },
           {
             "type": "XP",
@@ -19928,12 +19852,12 @@
             "required_level": 50,
             "requires_all": true,
             "reward": 250,
-            "x": 207,
-            "y": 324
+            "x": 188,
+            "y": 283
           }
         ],
         "start_node": 0,
-        "total_cost": 555
+        "total_cost": 435
       },
       "probe_resolved": true,
       "rarity": {
@@ -20194,17 +20118,17 @@
           {
             "desc": {
               "key": "ow.attacks.rhinoceros.ultimate.desc",
-              "plain": "Ultime à venir, encore verrouillé.",
+              "plain": "Le rhinocéros se cabre puis s'abat de tout son poids : une onde de choc fend le sol droit devant, sur %s blocs, et projette les ennemis en l'air. Les alliés et la tribu sont épargnés. Recharge %s s.",
               "translations": {
-                "fr_fr": "Ultime à venir, encore verrouillé."
+                "fr_fr": "Le rhinocéros se cabre puis s'abat de tout son poids : une onde de choc fend le sol droit devant, sur %s blocs, et projette les ennemis en l'air. Les alliés et la tribu sont épargnés. Recharge %s s."
               }
             },
             "slug": "ultimate",
             "title": {
               "key": "ow.attacks.rhinoceros.ultimate.title",
-              "plain": "Ultime à venir",
+              "plain": "Tonnerre de Pierre",
               "translations": {
-                "fr_fr": "Ultime à venir"
+                "fr_fr": "Tonnerre de Pierre"
               }
             }
           },
@@ -20300,7 +20224,20 @@
         "IMPACT_TICKS": 22,
         "IMPACT_TOSS_TICK": 6,
         "MELEE_REACH": 3.1,
-        "STUN_TICKS": 40
+        "STUN_TICKS": 40,
+        "THUNDER_COOLDOWN_TICKS": 1200,
+        "THUNDER_DAMAGE": 1.6,
+        "THUNDER_DURATION_MS": 2600,
+        "THUNDER_HALF_WIDTH_END": 4.0,
+        "THUNDER_HALF_WIDTH_START": 1.4,
+        "THUNDER_IMPACT_TICK": 22,
+        "THUNDER_KILLS_REQUIRED": 5,
+        "THUNDER_LIFT": 1.0,
+        "THUNDER_PUSH": 0.55,
+        "THUNDER_ROWS": 16,
+        "THUNDER_ROW_DELAY": 2,
+        "THUNDER_START": 2.4,
+        "THUNDER_TICKS": 52
       },
       "attributes": {
         "minecraft:generic.armor": 2.5,
@@ -20458,6 +20395,11 @@
             "looping": false,
             "name": "DEFINITION",
             "seconds": 3.0
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 2.6
           }
         ],
         "layers": [
@@ -20579,9 +20521,9 @@
         "created": "2026-12-02T16:59:02.6805027+01:00",
         "created_date": "2026-12-02",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/RhinocerosEntity.java",
-        "last_modified": "2026-12-04T17:58:05.6708606+01:00",
-        "last_modified_date": "2026-12-04",
-        "size_bytes": 64882
+        "last_modified": "2026-12-12T14:59:49.7517811+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 73475
       },
       "id": "ow:rhinoceros",
       "loot": {
@@ -21894,9 +21836,9 @@
         "created": "2026-12-02T18:01:54.7925193+01:00",
         "created_date": "2026-12-02",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/WalrusEntity.java",
-        "last_modified": "2026-12-04T18:14:04.8537981+01:00",
-        "last_modified_date": "2026-12-04",
-        "size_bytes": 66499
+        "last_modified": "2026-12-12T14:45:31.3715734+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 65028
       },
       "id": "ow:walrus",
       "loot": {
@@ -23937,6 +23879,1155 @@
         "cards": [
           {
             "desc": {
+              "key": "ow.attacks.toucan.lift.desc",
+              "plain": "Maintenez pour charger : le toucan bat des ailes et vous soulève en spirale de %s à %s blocs selon la charge. Au sommet, il vous fait planer. Recharge : %s s.",
+              "translations": {
+                "fr_fr": "Maintenez pour charger : le toucan bat des ailes et vous soulève en spirale de %s à %s blocs selon la charge. Au sommet, il vous fait planer. Recharge : %s s."
+              }
+            },
+            "slug": "lift",
+            "title": {
+              "key": "ow.attacks.toucan.lift.title",
+              "plain": "Envol Tournoyant",
+              "translations": {
+                "fr_fr": "Envol Tournoyant"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.toucan.serenade.desc",
+              "plain": "Le toucan chante : les ennemis à %s blocs dansent %s s et ne vous attaquent plus, sauf si vous les frappez. Boss et joueurs insensibles. Recharge : %s s.",
+              "translations": {
+                "fr_fr": "Le toucan chante : les ennemis à %s blocs dansent %s s et ne vous attaquent plus, sauf si vous les frappez. Boss et joueurs insensibles. Recharge : %s s."
+              }
+            },
+            "slug": "serenade",
+            "title": {
+              "key": "ow.attacks.toucan.serenade.title",
+              "plain": "Sérénade Tropicale",
+              "translations": {
+                "fr_fr": "Sérénade Tropicale"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.toucan.glide.desc",
+              "plain": "Tombez dans le vide : le toucan vous fait planer. Regardez en bas pour piquer, Saut pour battre des ailes (énergie), Accroupi pour les replier.",
+              "translations": {
+                "fr_fr": "Tombez dans le vide : le toucan vous fait planer. Regardez en bas pour piquer, Saut pour battre des ailes (énergie), Accroupi pour les replier."
+              }
+            },
+            "slug": "glide",
+            "title": {
+              "key": "ow.attacks.toucan.glide.title",
+              "plain": "Ailes Portantes",
+              "translations": {
+                "fr_fr": "Ailes Portantes"
+              }
+            }
+          }
+        ]
+      },
+      "attack_constants": {
+        "CHOIR_INTERVAL_TICKS": 10,
+        "GLIDE_ACCELERATION": 0.05,
+        "GLIDE_DIVE_SINK": 0.32,
+        "GLIDE_DIVE_SPEED_BONUS": 0.14,
+        "GLIDE_FALL_GRACE_TICKS": 12,
+        "GLIDE_FLAP_COOLDOWN_TICKS": 12,
+        "GLIDE_FLAP_ENERGY": 15.0,
+        "GLIDE_FLAP_LIFT": 0.42,
+        "GLIDE_REPORT_TIMEOUT_TICKS": 40,
+        "GLIDE_SINK": 0.07,
+        "GLIDE_SINK_RESPONSE": 0.18,
+        "GLIDE_SPEED": 0.32,
+        "GLIDE_TRIGGER_FALL": 2.5,
+        "LIFT_ARRIVAL_GAIN": 0.22,
+        "LIFT_ARRIVAL_MIN_SPEED": 0.14,
+        "LIFT_BLOCKS_MAX": 20,
+        "LIFT_BLOCKS_MIN": 4,
+        "LIFT_BLOCKS_THERMAL": 28,
+        "LIFT_CHARGE_MAX_MS": 1500,
+        "LIFT_CHARGE_MIN_MS": 250,
+        "LIFT_COOLDOWN_TICKS": 200,
+        "LIFT_ENERGY": 40.0,
+        "LIFT_HORIZONTAL_DAMPING": 0.82,
+        "LIFT_HOVER_SINK": 0.045,
+        "LIFT_HOVER_TICKS": 8,
+        "LIFT_MAX_RISE_TICKS": 70,
+        "LIFT_RAMP_TICKS": 5,
+        "LIFT_RISE_SPEED_MAX": 0.8,
+        "LIFT_RISE_SPEED_MIN": 0.48,
+        "LIFT_SERVER_GRACE_TICKS": 30,
+        "LIFT_SPIN_MAX_SPEED": 26.0,
+        "LIFT_SPIN_RAMP": 3.2,
+        "LIFT_SPIRAL_DEGREES_PER_TICK": 18.0,
+        "LIFT_SPIRAL_SPEED": 0.16,
+        "LIFT_STUCK_TICKS": 4,
+        "LIFT_THERMAL_HOVER_TICKS": 40,
+        "SERENADE_COOLDOWN_TICKS": 1800,
+        "SERENADE_DURATION_MS": 12000,
+        "SERENADE_ENERGY": 60.0,
+        "SERENADE_RADIUS": 10.0,
+        "SERENADE_SING_TICKS": 60,
+        "SERENADE_WAVE_TICK": 16,
+        "TRANCE_TICKS": 240
+      },
+      "attributes": {
+        "minecraft:generic.armor": 0.0,
+        "minecraft:generic.armor_toughness": 0.0,
+        "minecraft:generic.attack_damage": 3.0,
+        "minecraft:generic.attack_knockback": 0.0,
+        "minecraft:generic.burning_time": 1.0,
+        "minecraft:generic.explosion_knockback_resistance": 0.0,
+        "minecraft:generic.fall_damage_multiplier": 1.0,
+        "minecraft:generic.follow_range": 32.0,
+        "minecraft:generic.gravity": 0.08,
+        "minecraft:generic.jump_strength": 0.41999998688697815,
+        "minecraft:generic.knockback_resistance": 0.05,
+        "minecraft:generic.max_absorption": 0.0,
+        "minecraft:generic.max_health": 14.0,
+        "minecraft:generic.movement_efficiency": 0.0,
+        "minecraft:generic.movement_speed": 0.19,
+        "minecraft:generic.oxygen_bonus": 0.0,
+        "minecraft:generic.safe_fall_distance": 3.0,
+        "minecraft:generic.scale": 1.0,
+        "minecraft:generic.step_height": 0.6,
+        "minecraft:generic.water_movement_efficiency": 0.0,
+        "neoforge:nametag_distance": 64.0,
+        "neoforge:swim_speed": 1.0
+      },
+      "class": "net.tiew.operationWild.entity.animals.flying.ToucanEntity",
+      "classification": {
+        "boss": false,
+        "family": "terrestrial",
+        "friendly": true,
+        "hierarchy": [
+          "ToucanEntity",
+          "OWSemiFlyingEntity",
+          "OWEntity",
+          "TamableAnimal",
+          "Animal",
+          "AgeableMob",
+          "PathfinderMob",
+          "Mob",
+          "LivingEntity",
+          "Entity",
+          "AttachmentHolder"
+        ],
+        "interfaces": [
+          "IOWEntity",
+          "IOWTamable",
+          "IOWCarriedCompanion"
+        ],
+        "max_instances_per_chunk": 10,
+        "mob_category": "creature",
+        "persistent": true
+      },
+      "client": {
+        "animations": [
+          {
+            "looping": true,
+            "name": "MISC_IDLE",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "MISC_FRUIT_TOSS",
+            "seconds": 3.0
+          },
+          {
+            "looping": false,
+            "name": "MISC_PREEN",
+            "seconds": 4.0
+          },
+          {
+            "looping": true,
+            "name": "MOVE_WALK",
+            "seconds": 0.6667
+          },
+          {
+            "looping": true,
+            "name": "MOVE_RUN",
+            "seconds": 0.4167
+          },
+          {
+            "looping": false,
+            "name": "TAKEOFF",
+            "seconds": 1.0
+          },
+          {
+            "looping": true,
+            "name": "FLY",
+            "seconds": 0.5
+          },
+          {
+            "looping": true,
+            "name": "FLY_GLIDE",
+            "seconds": 3.0
+          },
+          {
+            "looping": false,
+            "name": "LANDING",
+            "seconds": 1.0
+          },
+          {
+            "looping": true,
+            "name": "PERCH_IDLE",
+            "seconds": 6.0
+          },
+          {
+            "looping": true,
+            "name": "PERCH_MOVE",
+            "seconds": 0.75
+          },
+          {
+            "looping": false,
+            "name": "PERCH_FLAP",
+            "seconds": 1.0
+          },
+          {
+            "looping": true,
+            "name": "SIT",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_SIT",
+            "seconds": 0.75
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_SIT_IDLE",
+            "seconds": 0.75
+          },
+          {
+            "looping": true,
+            "name": "NAP",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_NAP",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_NAP_IDLE",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_FALL",
+            "seconds": 2.0
+          },
+          {
+            "looping": true,
+            "name": "SEDATED_REST",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_WAKE",
+            "seconds": 2.0
+          },
+          {
+            "looping": true,
+            "name": "SWIM",
+            "seconds": 1.0
+          },
+          {
+            "looping": true,
+            "name": "LIFT_CHARGE",
+            "seconds": 0.5
+          },
+          {
+            "looping": true,
+            "name": "LIFT",
+            "seconds": 0.25
+          },
+          {
+            "looping": true,
+            "name": "HEAD_GLIDE",
+            "seconds": 3.0
+          },
+          {
+            "looping": false,
+            "name": "GLIDE_FLAP",
+            "seconds": 0.5833
+          },
+          {
+            "looping": false,
+            "name": "SING",
+            "seconds": 3.0
+          }
+        ],
+        "layers": [
+          "ToucanLayer"
+        ],
+        "model": "ToucanModel",
+        "renderer": "ToucanRenderer"
+      },
+      "constants": {
+        "BASE_DAMAGE": 3.0,
+        "BASE_HEALTH": 14.0,
+        "BASE_SPEED": 0.19,
+        "DEFAULT_SKIN_INDEX": 0,
+        "ENTITY_COLOR": 3884638,
+        "FOOD_WANTED_MAX": 5,
+        "FOOD_WANTED_MIN": 3,
+        "HEAD_SCALE": 0.58,
+        "LIFT_CHARGING": 1,
+        "LIFT_HOVER": 3,
+        "LIFT_NONE": 0,
+        "LIFT_RISING": 2,
+        "MAX_SOMNOLENCE": 120,
+        "SOMNOLENCE_LOSS_INTERVAL": 1,
+        "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 5,
+        "TAMING_EXPERIENCE": 40.0
+      },
+      "cosmetics": [],
+      "gameplay": {
+        "allows_unowned_piloting": false,
+        "archetype": {
+          "damage_multiplier": 1.1,
+          "energy_multiplier": 1.0,
+          "health_multiplier": 0.9,
+          "name": "MARAUDER",
+          "speed_multiplier": 1.25
+        },
+        "arena_terrain_mask": 1,
+        "bank_max_angle": 40.0,
+        "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
+        "combo_pause_delay": 2,
+        "default_skin_index": 0,
+        "diet": {
+          "name": "VEGETARIAN",
+          "saturation_multiplier": 0.75
+        },
+        "entity_color": 3884638,
+        "entity_color_hex": "#3B465E",
+        "fights_in_arena": true,
+        "follow_owner_speed_factor": 6.0,
+        "initial_variant": 3,
+        "mounted_speed_blocks_per_second": 4.77714296068464,
+        "nap_particle_forward": 1.25,
+        "nap_particle_height": 1.15,
+        "pitch_max_angle": 45.0,
+        "prefers_cooked_meat": false,
+        "prefers_raw_meat": false,
+        "prefers_vegetables": true,
+        "rider_camera_follows_body_tilt": true,
+        "rider_seat_frame_accurate": true,
+        "rolling_figure": false,
+        "rotation_speed": 0.3,
+        "secondary_attack_count": 1,
+        "secondary_cooldown_ticks": 0,
+        "taming_experience": 40.0,
+        "teleports_to_owner": false,
+        "temperament": "PASSIVE",
+        "theoretical_scale": 2.0,
+        "unresolved": [
+          "maxUpStep",
+          "getDefaultGravity"
+        ],
+        "walk_speed_blocks_per_second": 3.8
+      },
+      "history": {
+        "created": "2026-12-13T10:56:44.2404793+01:00",
+        "created_date": "2026-12-13",
+        "file": "src/main/java/net/tiew/operationWild/entity/animals/flying/ToucanEntity.java",
+        "last_modified": "2026-12-13T10:56:44.2409809+01:00",
+        "last_modified_date": "2026-12-13",
+        "size_bytes": 56729
+      },
+      "id": "ow:toucan",
+      "loot": {
+        "drops": [],
+        "table": "ow:entities/toucan",
+        "table_json": {
+          "type": "minecraft:entity"
+        }
+      },
+      "mount": {
+        "base_rider_y_offset": 0.7124999910593033,
+        "changes_speed_during_combo": false,
+        "combo_speed_multiplier": 1.0,
+        "increases_speed_during_sprint": false,
+        "leaping_vehicle": false,
+        "max_vital_energy": 250.0,
+        "needs_saddle": false,
+        "rideable": true,
+        "rider_anim_y_offset": 0.0,
+        "run_speed_multiplier": 2.2,
+        "vital_energy_level_gain": 0.5,
+        "vital_energy_recuperation": 1.0,
+        "walk_speed_multiplier": 3.0,
+        "water_speed_divider": 2.2
+      },
+      "names": {
+        "fr_fr": "Toucan"
+      },
+      "path": "toucan",
+      "piste": {
+        "available": true,
+        "node_count": 42,
+        "nodes": [
+          {
+            "type": "START",
+            "children": [
+              1
+            ],
+            "cost": 0,
+            "exclusive_fork": false,
+            "id": 0,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 185
+          },
+          {
+            "type": "ATTACK",
+            "children": [],
+            "cost": 75,
+            "exclusive_fork": false,
+            "id": 31,
+            "passives": [
+              {
+                "description": {
+                  "key": "piste.attack.23.desc",
+                  "plain": "L'Envol Tournoyant monte jusqu'à 28 blocs, et le toucan tient le sommet 2 s avant de planer.",
+                  "translations": {
+                    "fr_fr": "L'Envol Tournoyant monte jusqu'à 28 blocs, et le toucan tient le sommet 2 s avant de planer."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/toucan_upgrading_skill_0.png",
+                "id": 23,
+                "name": {
+                  "key": "piste.attack.23.name",
+                  "plain": "Colonne Thermique",
+                  "translations": {
+                    "fr_fr": "Colonne Thermique"
+                  }
+                }
+              },
+              {
+                "description": {
+                  "key": "piste.attack.24.desc",
+                  "plain": "Pendant la transe, tout ennemi qui entre dans le cercle de la Sérénade se met à danser à son tour.",
+                  "translations": {
+                    "fr_fr": "Pendant la transe, tout ennemi qui entre dans le cercle de la Sérénade se met à danser à son tour."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/toucan_upgrading_skill_1.png",
+                "id": 24,
+                "name": {
+                  "key": "piste.attack.24.name",
+                  "plain": "Chœur Contagieux",
+                  "translations": {
+                    "fr_fr": "Chœur Contagieux"
+                  }
+                }
+              }
+            ],
+            "required_level": 40,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 0
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 28,
+            "required_level": 4,
+            "requires_all": false,
+            "reward": 25,
+            "x": 214,
+            "y": 67
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 30,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 138,
+            "y": 87
+          },
+          {
+            "type": "COINS",
+            "children": [
+              30,
+              31
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 16,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 87
+          },
+          {
+            "type": "STEP",
+            "children": [
+              26
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 14,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [
+              14,
+              15,
+              16
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 8,
+            "required_level": 42,
+            "requires_all": false,
+            "reward": 65,
+            "x": 175,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [
+              27,
+              28,
+              29
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 15,
+            "required_level": 48,
+            "requires_all": false,
+            "reward": 6,
+            "x": 214,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 27,
+            "required_level": 50,
+            "requires_all": true,
+            "reward": 250,
+            "x": 280,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 23,
+            "required_level": 34,
+            "requires_all": false,
+            "reward": 12,
+            "x": 87,
+            "y": 173
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 29,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 214,
+            "y": 173
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 26,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 22,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 0,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              22,
+              23
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 12,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 199
+          },
+          {
+            "type": "XP",
+            "children": [
+              12,
+              13
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 7,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 120,
+            "y": 199
+          },
+          {
+            "type": "COINS",
+            "children": [
+              7,
+              8
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 5,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              3
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 2,
+            "required_level": 6,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [
+              2
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 1,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 24,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 249
+          },
+          {
+            "type": "XP",
+            "children": [
+              24,
+              25
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 13,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 120,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 25,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 152,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [
+              5,
+              6
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 4,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 175,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [
+              4
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 3,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 32,
+            "required_level": 13,
+            "requires_all": false,
+            "reward": 4,
+            "x": 65,
+            "y": 264
+          },
+          {
+            "type": "XP",
+            "children": [
+              32,
+              33
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 17,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 104,
+            "y": 264
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 33,
+            "required_level": 26,
+            "requires_all": false,
+            "reward": 5,
+            "x": 138,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 39,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 214,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              39,
+              40
+            ],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 20,
+            "required_level": 33,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 40,
+            "required_level": 36,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              17,
+              18
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 9,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              9,
+              10,
+              11
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 6,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              19,
+              20
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 10,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              37,
+              38
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 19,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 295,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 37,
+            "required_level": 39,
+            "requires_all": false,
+            "reward": 6,
+            "x": 320,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              21
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 11,
+            "required_level": 15,
+            "requires_all": false,
+            "reward": 4,
+            "x": 175,
+            "y": 338
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 34,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 24,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              34,
+              35,
+              36
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 18,
+            "required_level": 19,
+            "requires_all": false,
+            "reward": 45,
+            "x": 104,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 35,
+            "required_level": 24,
+            "requires_all": false,
+            "reward": 60,
+            "x": 138,
+            "y": 374
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 38,
+            "required_level": 44,
+            "requires_all": false,
+            "reward": 6,
+            "x": 295,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              41
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 21,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 175,
+            "y": 389
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 41,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 255,
+            "y": 389
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 25,
+            "exclusive_fork": false,
+            "id": 36,
+            "required_level": 46,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 456
+          }
+        ],
+        "start_node": 0,
+        "total_cost": 470
+      },
+      "probe_resolved": true,
+      "rarity": {
+        "spawns_naturally": false,
+        "tier": "none"
+      },
+      "simple_class": "ToucanEntity",
+      "size": {
+        "eye_height": 0.8075,
+        "fixed": false,
+        "height": 0.95,
+        "theoretical_scale": 2.0,
+        "width": 0.6
+      },
+      "sounds": [],
+      "taming": {
+        "advancement": "ow:tropical_crown",
+        "breakout": {
+          "babies_break": false,
+          "below_percent": 80,
+          "level": -1,
+          "level_name": "none",
+          "respects_mob_griefing": true
+        },
+        "experience": 40.0,
+        "feeding": {
+          "food_wanted_max": 5,
+          "food_wanted_min": 3,
+          "meal_interval_seconds_max": 90.0,
+          "meal_interval_seconds_min": 20.0,
+          "meal_interval_ticks_max": 1800,
+          "meal_interval_ticks_min": 400,
+          "somnolence_meal_interval_seconds_max": 45.0,
+          "somnolence_meal_interval_seconds_min": 10.0,
+          "somnolence_meal_interval_ticks_max": 900,
+          "somnolence_meal_interval_ticks_min": 200
+        },
+        "food_tags": [
+          {
+            "constant": "TOUCAN_FOOD",
+            "id": "ow:toucan_food"
+          }
+        ],
+        "food_tiers": [
+          {
+            "items_from": "food_tags",
+            "kind": "diet",
+            "portions": 1,
+            "tier": 1
+          }
+        ],
+        "knockout": {
+          "bonus_lost_on_player_hit_only": false,
+          "flee_threshold_percent": 80,
+          "leash_drag_slack_blocks": 3.0,
+          "leash_drag_snap_blocks": 10.0,
+          "max_bonus_points": 5,
+          "meal_announce_seconds": 3.0,
+          "wake_warning_percent": 15
+        },
+        "somnolence": {
+          "decays": true,
+          "full_bar_asleep_seconds": 30.0,
+          "full_bar_awake_seconds": 6.0,
+          "loss_interval_ticks_asleep": 5,
+          "loss_interval_ticks_awake": 1,
+          "loss_per_second_asleep": 4.0,
+          "loss_per_second_awake": 20.0,
+          "max": 120,
+          "max_max": 144,
+          "max_min": 96,
+          "spread_percent": 20
+        },
+        "tameable": true,
+        "valid_projectiles": [
+          "ow:tranquilizer_arrow",
+          "ow:tranquilizer_wooden_stinger",
+          "ow:slingshot_projectile"
+        ]
+      },
+      "textures": [
+        "textures/entity/toucan/toucan_ariel.png",
+        "textures/entity/toucan/toucan_default.png",
+        "textures/entity/toucan/toucan_keel_billed.png",
+        "textures/entity/toucan/toucan_red_billed.png"
+      ],
+      "tracking": {
+        "client_tracking_range": 10,
+        "fire_immune": false,
+        "loot_table": "ow:entities/toucan",
+        "serializable": true,
+        "spawns_far_from_player": true,
+        "summonable": true,
+        "update_interval": 1
+      },
+      "traits": {
+        "diver": false,
+        "grabber": false,
+        "neutral_mob": false,
+        "rideable": true,
+        "rideable_jumping": false,
+        "tameable": true,
+        "waypoint": true
+      },
+      "translation_key": "entity.ow.toucan",
+      "variants": [
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 0,
+          "name": "DEFAULT",
+          "ordinal": 0
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 1,
+          "name": "KEEL_BILLED",
+          "ordinal": 1
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 2,
+          "name": "RED_BILLED",
+          "ordinal": 2
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 3,
+          "name": "ARIEL",
+          "ordinal": 3
+        }
+      ]
+    },
+    {
+      "abilities": {
+        "cards": [
+          {
+            "desc": {
               "key": "ow.attacks.condor.combo.desc",
               "plain": "Faites frapper votre condor toutes les %s s : %s dégâts par coup. Le troisième coup est une rafale qui repousse.",
               "translations": {
@@ -23972,17 +25063,17 @@
           {
             "desc": {
               "key": "ow.attacks.condor.storm.desc",
-              "plain": "Ultime à venir, encore verrouillé.",
+              "plain": "En vol, à %s blocs du sol au moins : le condor replie ses ailes et pique là où vous regardez. À l'impact, une onde frappe et projette les ennemis ; plus la chute est haute, plus elle est forte. Recharge %s s.",
               "translations": {
-                "fr_fr": "Ultime à venir, encore verrouillé."
+                "fr_fr": "En vol, à %s blocs du sol au moins : le condor replie ses ailes et pique là où vous regardez. À l'impact, une onde frappe et projette les ennemis ; plus la chute est haute, plus elle est forte. Recharge %s s."
               }
             },
             "slug": "storm",
             "title": {
               "key": "ow.attacks.condor.storm.title",
-              "plain": "Tempête des Andes",
+              "plain": "Piqué des Andes",
               "translations": {
-                "fr_fr": "Tempête des Andes"
+                "fr_fr": "Piqué des Andes"
               }
             }
           },
@@ -24019,12 +25110,47 @@
                 "fr_fr": "Descente Gardée"
               }
             }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.condor.wind.desc",
+              "plain": "Au sol, clic droit : le condor ouvre ses ailes et bat deux fois. Le souffle repousse tout ce qui l'entoure sur %s blocs, dévie les projectiles et éteint les flammes. Recharge %s s.",
+              "translations": {
+                "fr_fr": "Au sol, clic droit : le condor ouvre ses ailes et bat deux fois. Le souffle repousse tout ce qui l'entoure sur %s blocs, dévie les projectiles et éteint les flammes. Recharge %s s."
+              }
+            },
+            "slug": "wind",
+            "title": {
+              "key": "ow.attacks.condor.wind.title",
+              "plain": "Bourrasque",
+              "translations": {
+                "fr_fr": "Bourrasque"
+              }
+            }
           }
         ]
       },
       "attack_constants": {
         "CARRY_ENERGY_PER_TICK": 0.25,
         "CARRY_SPEED_FACTOR": 0.75,
+        "DIVE_ACCELERATION": 0.11,
+        "DIVE_COOLDOWN_TICKS": 900,
+        "DIVE_DAMAGE_MAX": 4.0,
+        "DIVE_DAMAGE_MIN": 1.2,
+        "DIVE_DAMAGE_PER_BLOCK": 0.1,
+        "DIVE_IMPACT_TICKS": 24,
+        "DIVE_KILLS_REQUIRED": 5,
+        "DIVE_LIFT": 0.85,
+        "DIVE_MAX_TICKS": 100,
+        "DIVE_MIN_HEIGHT": 6.0,
+        "DIVE_MIN_PITCH": 38.0,
+        "DIVE_PUSH": 1.1,
+        "DIVE_RADIUS_MAX": 6.5,
+        "DIVE_RADIUS_MIN": 3.0,
+        "DIVE_RADIUS_PER_BLOCK": 0.12,
+        "DIVE_SPEED_MAX": 2.4,
+        "DIVE_SPEED_START": 0.75,
+        "DIVE_WINDUP_TICKS": 9,
         "ENEMY_MAX_CARRY_TICKS": 300,
         "EXHAUSTED_MARGIN": 0.5,
         "PREY_MAX_HEIGHT": 2.0,
@@ -24043,7 +25169,16 @@
         "TALON_REACH_ABOVE": 0.6,
         "TALON_REACH_AHEAD": 0.6,
         "TALON_REACH_BELOW": 4.0,
-        "TALON_REACH_RADIUS": 2.4
+        "TALON_REACH_RADIUS": 2.4,
+        "WIND_COOLDOWN_TICKS": 160,
+        "WIND_ENERGY": 35.0,
+        "WIND_FIRST_PULSE": 14,
+        "WIND_LIFT": 0.35,
+        "WIND_PUSH": 1.5,
+        "WIND_PUSH_SECOND": 0.9,
+        "WIND_RADIUS": 6.5,
+        "WIND_SECOND_PULSE": 24,
+        "WIND_TICKS": 36
       },
       "attributes": {
         "minecraft:generic.armor": 0.0,
@@ -24252,6 +25387,21 @@
             "looping": false,
             "name": "DEFINITION",
             "seconds": 1.375
+          },
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 0.5
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 1.1667
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 1.5
           }
         ],
         "layers": [
@@ -24265,6 +25415,10 @@
         "BASE_HEALTH": 32.0,
         "BASE_SPEED": 0.16,
         "DEFAULT_SKIN_INDEX": 0,
+        "DIVE_FALL": 2,
+        "DIVE_IMPACT": 3,
+        "DIVE_NONE": 0,
+        "DIVE_WINDUP": 1,
         "ENTITY_COLOR": 4212055,
         "FOOD_WANTED_MAX": 13,
         "FOOD_WANTED_MIN": 8,
@@ -24316,7 +25470,7 @@
         "rider_seat_frame_accurate": true,
         "rolling_figure": false,
         "rotation_speed": 0.12,
-        "secondary_attack_count": 1,
+        "secondary_attack_count": 2,
         "secondary_cooldown_ticks": 0,
         "taming_experience": 190.0,
         "teleports_to_owner": false,
@@ -24329,12 +25483,12 @@
         "walk_speed_blocks_per_second": 3.2
       },
       "history": {
-        "created": "2026-12-05T11:28:33.8877865+01:00",
-        "created_date": "2026-12-05",
+        "created": "2026-12-12T14:50:53.6777278+01:00",
+        "created_date": "2026-12-12",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/flying/CondorEntity.java",
-        "last_modified": "2026-12-05T14:20:20.9546415+01:00",
-        "last_modified_date": "2026-12-05",
-        "size_bytes": 50329
+        "last_modified": "2026-12-12T15:08:56.2835198+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 69450
       },
       "id": "ow:condor",
       "loot": {
@@ -25723,8 +26877,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 277
+            "x": 216,
+            "y": 238
           },
           {
             "type": "XP",
@@ -25751,7 +26905,7 @@
             "requires_all": false,
             "reward": 45,
             "x": 160,
-            "y": 61
+            "y": 41
           },
           {
             "type": "STEP",
@@ -25762,8 +26916,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 223,
-            "y": 61
+            "x": 203,
+            "y": 41
           },
           {
             "type": "ATTACK",
@@ -25813,7 +26967,7 @@
             "requires_all": false,
             "reward": 0,
             "x": 0,
-            "y": 101
+            "y": 73
           },
           {
             "type": "XP",
@@ -25827,8 +26981,8 @@
             "required_level": 33,
             "requires_all": false,
             "reward": 55,
-            "x": 83,
-            "y": 101
+            "x": 81,
+            "y": 73
           },
           {
             "type": "XP",
@@ -25844,7 +26998,7 @@
             "requires_all": false,
             "reward": 70,
             "x": 160,
-            "y": 101
+            "y": 73
           },
           {
             "type": "STEP",
@@ -25857,8 +27011,8 @@
             "required_level": 19,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 101
+            "x": 216,
+            "y": 73
           },
           {
             "type": "XP",
@@ -25869,8 +27023,8 @@
             "required_level": 3,
             "requires_all": false,
             "reward": 25,
-            "x": 293,
-            "y": 101
+            "x": 270,
+            "y": 73
           },
           {
             "type": "COINS",
@@ -25883,8 +27037,8 @@
             "required_level": 9,
             "requires_all": false,
             "reward": 4,
-            "x": 104,
-            "y": 125
+            "x": 102,
+            "y": 90
           },
           {
             "type": "STEP",
@@ -25895,8 +27049,8 @@
             "required_level": 12,
             "requires_all": false,
             "reward": 0,
-            "x": 142,
-            "y": 125
+            "x": 145,
+            "y": 90
           },
           {
             "type": "XP",
@@ -25907,8 +27061,8 @@
             "required_level": 24,
             "requires_all": false,
             "reward": 45,
-            "x": 207,
-            "y": 125
+            "x": 188,
+            "y": 90
           },
           {
             "type": "COINS",
@@ -25922,8 +27076,8 @@
             "required_level": 7,
             "requires_all": false,
             "reward": 4,
-            "x": 239,
-            "y": 125
+            "x": 216,
+            "y": 90
           },
           {
             "type": "STEP",
@@ -25936,8 +27090,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 276,
-            "y": 125
+            "x": 254,
+            "y": 90
           },
           {
             "type": "COINS",
@@ -25950,8 +27104,8 @@
             "required_level": 16,
             "requires_all": false,
             "reward": 5,
-            "x": 346,
-            "y": 125
+            "x": 332,
+            "y": 90
           },
           {
             "type": "STEP",
@@ -25964,8 +27118,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 104,
-            "y": 161
+            "x": 102,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -25981,7 +27135,7 @@
             "requires_all": false,
             "reward": 0,
             "x": 160,
-            "y": 161
+            "y": 128
           },
           {
             "type": "COINS",
@@ -25996,8 +27150,8 @@
             "required_level": 7,
             "requires_all": false,
             "reward": 4,
-            "x": 239,
-            "y": 161
+            "x": 216,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -26010,8 +27164,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 276,
-            "y": 161
+            "x": 254,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -26022,8 +27176,8 @@
             "required_level": 14,
             "requires_all": false,
             "reward": 0,
-            "x": 307,
-            "y": 161
+            "x": 296,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -26034,58 +27188,20 @@
             "required_level": 27,
             "requires_all": false,
             "reward": 0,
-            "x": 83,
-            "y": 178
+            "x": 81,
+            "y": 148
           },
           {
-            "type": "ATTACK",
+            "type": "COINS",
             "children": [],
-            "cost": 75,
+            "cost": 15,
             "exclusive_fork": false,
             "id": 36,
-            "passives": [
-              {
-                "description": {
-                  "key": "piste.attack.0.desc",
-                  "plain": "Les proies tuées lâchent plus de viande crue.",
-                  "translations": {
-                    "fr_fr": "Les proies tuées lâchent plus de viande crue."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_0.png",
-                "id": 0,
-                "name": {
-                  "key": "piste.attack.0.name",
-                  "plain": "Festin du Prédateur",
-                  "translations": {
-                    "fr_fr": "Festin du Prédateur"
-                  }
-                }
-              },
-              {
-                "description": {
-                  "key": "piste.attack.1.desc",
-                  "plain": "Chance de désarmer la cible après un coup réussi.",
-                  "translations": {
-                    "fr_fr": "Chance de désarmer la cible après un coup réussi."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_1.png",
-                "id": 1,
-                "name": {
-                  "key": "piste.attack.1.name",
-                  "plain": "Griffe Désarmante",
-                  "translations": {
-                    "fr_fr": "Griffe Désarmante"
-                  }
-                }
-              }
-            ],
-            "required_level": 46,
+            "required_level": 44,
             "requires_all": false,
-            "reward": 0,
-            "x": 346,
-            "y": 178
+            "reward": 6,
+            "x": 332,
+            "y": 148
           },
           {
             "type": "COINS",
@@ -26096,8 +27212,8 @@
             "required_level": 39,
             "requires_all": false,
             "reward": 6,
-            "x": 83,
-            "y": 195
+            "x": 81,
+            "y": 169
           },
           {
             "type": "STEP",
@@ -26108,8 +27224,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 207,
-            "y": 195
+            "x": 188,
+            "y": 169
           },
           {
             "type": "COINS",
@@ -26122,8 +27238,8 @@
             "required_level": 39,
             "requires_all": false,
             "reward": 6,
-            "x": 307,
-            "y": 195
+            "x": 296,
+            "y": 169
           },
           {
             "type": "COINS",
@@ -26137,8 +27253,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 3,
-            "x": 346,
-            "y": 195
+            "x": 332,
+            "y": 169
           },
           {
             "type": "COINS",
@@ -26151,8 +27267,8 @@
             "required_level": 21,
             "requires_all": false,
             "reward": 5,
-            "x": 406,
-            "y": 195
+            "x": 393,
+            "y": 169
           },
           {
             "type": "STEP",
@@ -26165,58 +27281,20 @@
             "required_level": 12,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 219
+            "x": 216,
+            "y": 188
           },
           {
-            "type": "ATTACK",
+            "type": "COINS",
             "children": [],
-            "cost": 75,
+            "cost": 15,
             "exclusive_fork": false,
             "id": 34,
-            "passives": [
-              {
-                "description": {
-                  "key": "piste.attack.0.desc",
-                  "plain": "Les proies tuées lâchent plus de viande crue.",
-                  "translations": {
-                    "fr_fr": "Les proies tuées lâchent plus de viande crue."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_0.png",
-                "id": 0,
-                "name": {
-                  "key": "piste.attack.0.name",
-                  "plain": "Festin du Prédateur",
-                  "translations": {
-                    "fr_fr": "Festin du Prédateur"
-                  }
-                }
-              },
-              {
-                "description": {
-                  "key": "piste.attack.1.desc",
-                  "plain": "Chance de désarmer la cible après un coup réussi.",
-                  "translations": {
-                    "fr_fr": "Chance de désarmer la cible après un coup réussi."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_1.png",
-                "id": 1,
-                "name": {
-                  "key": "piste.attack.1.name",
-                  "plain": "Griffe Désarmante",
-                  "translations": {
-                    "fr_fr": "Griffe Désarmante"
-                  }
-                }
-              }
-            ],
-            "required_level": 46,
+            "required_level": 44,
             "requires_all": false,
-            "reward": 0,
+            "reward": 6,
             "x": 0,
-            "y": 240
+            "y": 202
           },
           {
             "type": "STEP",
@@ -26230,8 +27308,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 83,
-            "y": 240
+            "x": 81,
+            "y": 202
           },
           {
             "type": "COINS",
@@ -26245,7 +27323,7 @@
             "requires_all": false,
             "reward": 6,
             "x": 160,
-            "y": 240
+            "y": 202
           },
           {
             "type": "COINS",
@@ -26259,8 +27337,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 3,
-            "x": 276,
-            "y": 240
+            "x": 254,
+            "y": 202
           },
           {
             "type": "XP",
@@ -26273,8 +27351,8 @@
             "required_level": 3,
             "requires_all": false,
             "reward": 25,
-            "x": 346,
-            "y": 240
+            "x": 332,
+            "y": 202
           },
           {
             "type": "COINS",
@@ -26287,8 +27365,8 @@
             "required_level": 9,
             "requires_all": false,
             "reward": 4,
-            "x": 406,
-            "y": 240
+            "x": 393,
+            "y": 202
           },
           {
             "type": "XP",
@@ -26299,8 +27377,8 @@
             "required_level": 33,
             "requires_all": false,
             "reward": 55,
-            "x": 142,
-            "y": 257
+            "x": 145,
+            "y": 221
           },
           {
             "type": "STEP",
@@ -26315,8 +27393,8 @@
             "required_level": 27,
             "requires_all": false,
             "reward": 0,
-            "x": 207,
-            "y": 257
+            "x": 188,
+            "y": 221
           },
           {
             "type": "STEP",
@@ -26329,8 +27407,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 257
+            "x": 216,
+            "y": 221
           },
           {
             "type": "STEP",
@@ -26343,8 +27421,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 276,
-            "y": 277
+            "x": 254,
+            "y": 238
           },
           {
             "type": "STEP",
@@ -26355,8 +27433,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 406,
-            "y": 277
+            "x": 393,
+            "y": 238
           },
           {
             "type": "XP",
@@ -26367,12 +27445,12 @@
             "required_level": 50,
             "requires_all": true,
             "reward": 250,
-            "x": 207,
-            "y": 324
+            "x": 188,
+            "y": 283
           }
         ],
         "start_node": 0,
-        "total_cost": 555
+        "total_cost": 435
       },
       "probe_resolved": true,
       "rarity": {
@@ -26556,17 +27634,17 @@
           {
             "desc": {
               "key": "ow.attacks.whale.ultimate.desc",
-              "plain": "Ultime à venir, encore verrouillé.",
+              "plain": "Touche X : la carte des courants s'ouvre sur %s blocs alentour. Choisissez un point dans l'océan : la baleine y nage seule, en surface, en contournant terres et ennemis. Recharge %s s.",
               "translations": {
-                "fr_fr": "Ultime à venir, encore verrouillé."
+                "fr_fr": "Touche X : la carte des courants s'ouvre sur %s blocs alentour. Choisissez un point dans l'océan : la baleine y nage seule, en surface, en contournant terres et ennemis. Recharge %s s."
               }
             },
             "slug": "ultimate",
             "title": {
               "key": "ow.attacks.whale.ultimate.title",
-              "plain": "Ultime à venir",
+              "plain": "Grande Traversée",
               "translations": {
-                "fr_fr": "Ultime à venir"
+                "fr_fr": "Grande Traversée"
               }
             }
           },
@@ -26626,7 +27704,22 @@
         "SIPHON_PULL_MIN": 0.08,
         "SIPHON_RADIUS": 3.0,
         "SIPHON_SPEED_FACTOR": 0.3,
-        "SIPHON_SWALLOW_DISTANCE": 1.3
+        "SIPHON_SWALLOW_DISTANCE": 1.3,
+        "VOYAGE_ACCELERATION": 0.012,
+        "VOYAGE_ARRIVE_RADIUS": 8.0,
+        "VOYAGE_CHART_REUSE_DISTANCE": 48.0,
+        "VOYAGE_CHART_REUSE_TICKS": 100,
+        "VOYAGE_COOLDOWN_TICKS": 2400,
+        "VOYAGE_DANGER_RADIUS": 18.0,
+        "VOYAGE_LOW_AIR_FRACTION": 0.6,
+        "VOYAGE_MAX_REPLANS": 5,
+        "VOYAGE_REFINE_RADIUS": 8,
+        "VOYAGE_SLOWDOWN_DISTANCE": 28.0,
+        "VOYAGE_STRANDED_TICKS": 60,
+        "VOYAGE_STUCK_PROGRESS": 2.5,
+        "VOYAGE_STUCK_WINDOW_TICKS": 80,
+        "VOYAGE_TURN_DEGREES": 3.5,
+        "VOYAGE_WAYPOINT_RADIUS": 12.0
       },
       "attributes": {
         "minecraft:generic.armor": 4.0,
@@ -26852,12 +27945,12 @@
         "walk_speed_blocks_per_second": 2.6
       },
       "history": {
-        "created": "2026-11-28T20:19:40.9265248+01:00",
-        "created_date": "2026-11-28",
+        "created": "2026-12-12T22:01:50.3069301+01:00",
+        "created_date": "2026-12-12",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/WhaleEntity.java",
-        "last_modified": "2026-12-11T17:18:07.8106118+01:00",
-        "last_modified_date": "2026-12-11",
-        "size_bytes": 45434
+        "last_modified": "2026-12-12T22:19:57.5950059+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 73263
       },
       "id": "ow:whale",
       "loot": {
@@ -26903,8 +27996,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 277
+            "x": 216,
+            "y": 238
           },
           {
             "type": "XP",
@@ -26931,7 +28024,7 @@
             "requires_all": false,
             "reward": 45,
             "x": 160,
-            "y": 61
+            "y": 41
           },
           {
             "type": "STEP",
@@ -26942,8 +28035,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 223,
-            "y": 61
+            "x": 203,
+            "y": 41
           },
           {
             "type": "ATTACK",
@@ -26954,37 +28047,19 @@
             "passives": [
               {
                 "description": {
-                  "key": "piste.attack.0.desc",
-                  "plain": "Les proies tuées lâchent plus de viande crue.",
+                  "key": "piste.attack.22.desc",
+                  "plain": "Le pont de votre baleine porte 200 blocs avant de la ralentir, au lieu de 70.",
                   "translations": {
-                    "fr_fr": "Les proies tuées lâchent plus de viande crue."
+                    "fr_fr": "Le pont de votre baleine porte 200 blocs avant de la ralentir, au lieu de 70."
                   }
                 },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_0.png",
-                "id": 0,
+                "icon": "ow:textures/misc/attacks/whale_upgrading_skill_0.png",
+                "id": 22,
                 "name": {
-                  "key": "piste.attack.0.name",
-                  "plain": "Festin du Prédateur",
+                  "key": "piste.attack.22.name",
+                  "plain": "Grand Pont",
                   "translations": {
-                    "fr_fr": "Festin du Prédateur"
-                  }
-                }
-              },
-              {
-                "description": {
-                  "key": "piste.attack.1.desc",
-                  "plain": "Chance de désarmer la cible après un coup réussi.",
-                  "translations": {
-                    "fr_fr": "Chance de désarmer la cible après un coup réussi."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_1.png",
-                "id": 1,
-                "name": {
-                  "key": "piste.attack.1.name",
-                  "plain": "Griffe Désarmante",
-                  "translations": {
-                    "fr_fr": "Griffe Désarmante"
+                    "fr_fr": "Grand Pont"
                   }
                 }
               }
@@ -26993,7 +28068,7 @@
             "requires_all": false,
             "reward": 0,
             "x": 0,
-            "y": 101
+            "y": 73
           },
           {
             "type": "XP",
@@ -27007,8 +28082,8 @@
             "required_level": 33,
             "requires_all": false,
             "reward": 55,
-            "x": 83,
-            "y": 101
+            "x": 81,
+            "y": 73
           },
           {
             "type": "XP",
@@ -27024,7 +28099,7 @@
             "requires_all": false,
             "reward": 70,
             "x": 160,
-            "y": 101
+            "y": 73
           },
           {
             "type": "STEP",
@@ -27037,8 +28112,8 @@
             "required_level": 19,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 101
+            "x": 216,
+            "y": 73
           },
           {
             "type": "XP",
@@ -27049,8 +28124,8 @@
             "required_level": 3,
             "requires_all": false,
             "reward": 25,
-            "x": 293,
-            "y": 101
+            "x": 270,
+            "y": 73
           },
           {
             "type": "COINS",
@@ -27063,8 +28138,8 @@
             "required_level": 9,
             "requires_all": false,
             "reward": 4,
-            "x": 104,
-            "y": 125
+            "x": 102,
+            "y": 90
           },
           {
             "type": "STEP",
@@ -27075,8 +28150,8 @@
             "required_level": 12,
             "requires_all": false,
             "reward": 0,
-            "x": 142,
-            "y": 125
+            "x": 145,
+            "y": 90
           },
           {
             "type": "XP",
@@ -27087,8 +28162,8 @@
             "required_level": 24,
             "requires_all": false,
             "reward": 45,
-            "x": 207,
-            "y": 125
+            "x": 188,
+            "y": 90
           },
           {
             "type": "COINS",
@@ -27102,8 +28177,8 @@
             "required_level": 7,
             "requires_all": false,
             "reward": 4,
-            "x": 239,
-            "y": 125
+            "x": 216,
+            "y": 90
           },
           {
             "type": "STEP",
@@ -27116,8 +28191,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 276,
-            "y": 125
+            "x": 254,
+            "y": 90
           },
           {
             "type": "COINS",
@@ -27130,8 +28205,8 @@
             "required_level": 16,
             "requires_all": false,
             "reward": 5,
-            "x": 346,
-            "y": 125
+            "x": 332,
+            "y": 90
           },
           {
             "type": "STEP",
@@ -27144,8 +28219,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 104,
-            "y": 161
+            "x": 102,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -27161,7 +28236,7 @@
             "requires_all": false,
             "reward": 0,
             "x": 160,
-            "y": 161
+            "y": 128
           },
           {
             "type": "COINS",
@@ -27176,8 +28251,8 @@
             "required_level": 7,
             "requires_all": false,
             "reward": 4,
-            "x": 239,
-            "y": 161
+            "x": 216,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -27190,8 +28265,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 276,
-            "y": 161
+            "x": 254,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -27202,8 +28277,8 @@
             "required_level": 14,
             "requires_all": false,
             "reward": 0,
-            "x": 307,
-            "y": 161
+            "x": 296,
+            "y": 128
           },
           {
             "type": "STEP",
@@ -27214,58 +28289,20 @@
             "required_level": 27,
             "requires_all": false,
             "reward": 0,
-            "x": 83,
-            "y": 178
+            "x": 81,
+            "y": 148
           },
           {
-            "type": "ATTACK",
+            "type": "COINS",
             "children": [],
-            "cost": 75,
+            "cost": 15,
             "exclusive_fork": false,
             "id": 36,
-            "passives": [
-              {
-                "description": {
-                  "key": "piste.attack.0.desc",
-                  "plain": "Les proies tuées lâchent plus de viande crue.",
-                  "translations": {
-                    "fr_fr": "Les proies tuées lâchent plus de viande crue."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_0.png",
-                "id": 0,
-                "name": {
-                  "key": "piste.attack.0.name",
-                  "plain": "Festin du Prédateur",
-                  "translations": {
-                    "fr_fr": "Festin du Prédateur"
-                  }
-                }
-              },
-              {
-                "description": {
-                  "key": "piste.attack.1.desc",
-                  "plain": "Chance de désarmer la cible après un coup réussi.",
-                  "translations": {
-                    "fr_fr": "Chance de désarmer la cible après un coup réussi."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_1.png",
-                "id": 1,
-                "name": {
-                  "key": "piste.attack.1.name",
-                  "plain": "Griffe Désarmante",
-                  "translations": {
-                    "fr_fr": "Griffe Désarmante"
-                  }
-                }
-              }
-            ],
-            "required_level": 46,
+            "required_level": 44,
             "requires_all": false,
-            "reward": 0,
-            "x": 346,
-            "y": 178
+            "reward": 6,
+            "x": 332,
+            "y": 148
           },
           {
             "type": "COINS",
@@ -27276,8 +28313,8 @@
             "required_level": 39,
             "requires_all": false,
             "reward": 6,
-            "x": 83,
-            "y": 195
+            "x": 81,
+            "y": 169
           },
           {
             "type": "STEP",
@@ -27288,8 +28325,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 207,
-            "y": 195
+            "x": 188,
+            "y": 169
           },
           {
             "type": "COINS",
@@ -27302,8 +28339,8 @@
             "required_level": 39,
             "requires_all": false,
             "reward": 6,
-            "x": 307,
-            "y": 195
+            "x": 296,
+            "y": 169
           },
           {
             "type": "COINS",
@@ -27317,8 +28354,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 3,
-            "x": 346,
-            "y": 195
+            "x": 332,
+            "y": 169
           },
           {
             "type": "COINS",
@@ -27331,8 +28368,8 @@
             "required_level": 21,
             "requires_all": false,
             "reward": 5,
-            "x": 406,
-            "y": 195
+            "x": 393,
+            "y": 169
           },
           {
             "type": "STEP",
@@ -27345,58 +28382,20 @@
             "required_level": 12,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 219
+            "x": 216,
+            "y": 188
           },
           {
-            "type": "ATTACK",
+            "type": "COINS",
             "children": [],
-            "cost": 75,
+            "cost": 15,
             "exclusive_fork": false,
             "id": 34,
-            "passives": [
-              {
-                "description": {
-                  "key": "piste.attack.0.desc",
-                  "plain": "Les proies tuées lâchent plus de viande crue.",
-                  "translations": {
-                    "fr_fr": "Les proies tuées lâchent plus de viande crue."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_0.png",
-                "id": 0,
-                "name": {
-                  "key": "piste.attack.0.name",
-                  "plain": "Festin du Prédateur",
-                  "translations": {
-                    "fr_fr": "Festin du Prédateur"
-                  }
-                }
-              },
-              {
-                "description": {
-                  "key": "piste.attack.1.desc",
-                  "plain": "Chance de désarmer la cible après un coup réussi.",
-                  "translations": {
-                    "fr_fr": "Chance de désarmer la cible après un coup réussi."
-                  }
-                },
-                "icon": "ow:textures/misc/attacks/tiger_passive_misc_1.png",
-                "id": 1,
-                "name": {
-                  "key": "piste.attack.1.name",
-                  "plain": "Griffe Désarmante",
-                  "translations": {
-                    "fr_fr": "Griffe Désarmante"
-                  }
-                }
-              }
-            ],
-            "required_level": 46,
+            "required_level": 44,
             "requires_all": false,
-            "reward": 0,
+            "reward": 6,
             "x": 0,
-            "y": 240
+            "y": 202
           },
           {
             "type": "STEP",
@@ -27410,8 +28409,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 83,
-            "y": 240
+            "x": 81,
+            "y": 202
           },
           {
             "type": "COINS",
@@ -27425,7 +28424,7 @@
             "requires_all": false,
             "reward": 6,
             "x": 160,
-            "y": 240
+            "y": 202
           },
           {
             "type": "COINS",
@@ -27439,8 +28438,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 3,
-            "x": 276,
-            "y": 240
+            "x": 254,
+            "y": 202
           },
           {
             "type": "XP",
@@ -27453,8 +28452,8 @@
             "required_level": 3,
             "requires_all": false,
             "reward": 25,
-            "x": 346,
-            "y": 240
+            "x": 332,
+            "y": 202
           },
           {
             "type": "COINS",
@@ -27467,8 +28466,8 @@
             "required_level": 9,
             "requires_all": false,
             "reward": 4,
-            "x": 406,
-            "y": 240
+            "x": 393,
+            "y": 202
           },
           {
             "type": "XP",
@@ -27479,8 +28478,8 @@
             "required_level": 33,
             "requires_all": false,
             "reward": 55,
-            "x": 142,
-            "y": 257
+            "x": 145,
+            "y": 221
           },
           {
             "type": "STEP",
@@ -27495,8 +28494,8 @@
             "required_level": 27,
             "requires_all": false,
             "reward": 0,
-            "x": 207,
-            "y": 257
+            "x": 188,
+            "y": 221
           },
           {
             "type": "STEP",
@@ -27509,8 +28508,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 239,
-            "y": 257
+            "x": 216,
+            "y": 221
           },
           {
             "type": "STEP",
@@ -27523,8 +28522,8 @@
             "required_level": 0,
             "requires_all": false,
             "reward": 0,
-            "x": 276,
-            "y": 277
+            "x": 254,
+            "y": 238
           },
           {
             "type": "STEP",
@@ -27535,8 +28534,8 @@
             "required_level": 5,
             "requires_all": false,
             "reward": 0,
-            "x": 406,
-            "y": 277
+            "x": 393,
+            "y": 238
           },
           {
             "type": "XP",
@@ -27547,12 +28546,12 @@
             "required_level": 50,
             "requires_all": true,
             "reward": 250,
-            "x": 207,
-            "y": 324
+            "x": 188,
+            "y": 283
           }
         ],
         "start_node": 0,
-        "total_cost": 555
+        "total_cost": 435
       },
       "probe_resolved": true,
       "rarity": {
@@ -28851,38 +29850,131 @@
           {
             "desc": {
               "key": "ow.attacks.oarfish.secondary.desc",
-              "plain": "Attaque secondaire à venir, pas encore disponible.",
+              "plain": "Visez un allié dans l'eau à %s blocs : le régalec fonce, s'enroule autour de lui, le soigne et lui rend son air. Il encaisse %s %% des coups à sa place pendant %s s. Re-clic : relâcher.",
               "translations": {
-                "fr_fr": "Attaque secondaire à venir, pas encore disponible."
+                "fr_fr": "Visez un allié dans l'eau à %s blocs : le régalec fonce, s'enroule autour de lui, le soigne et lui rend son air. Il encaisse %s %% des coups à sa place pendant %s s. Re-clic : relâcher."
               }
             },
             "slug": "secondary",
             "title": {
               "key": "ow.attacks.oarfish.secondary.title",
-              "plain": "Attaque à venir",
+              "plain": "Étreinte Gardienne",
               "translations": {
-                "fr_fr": "Attaque à venir"
+                "fr_fr": "Étreinte Gardienne"
               }
             }
           },
           {
             "desc": {
               "key": "ow.attacks.oarfish.ultimate.desc",
-              "plain": "Ultime à venir, encore sans effet. %s victimes requises pour l'armer.",
+              "plain": "Après %s éliminations, le régalec se cabre et soulève un vrai tsunami devant lui. La vague avance seule là où vous regardez, emporte et frappe les ennemis, soigne les alliés puis s'écrase. Recharge %s s.",
               "translations": {
-                "fr_fr": "Ultime à venir, encore sans effet. %s victimes requises pour l'armer."
+                "fr_fr": "Après %s éliminations, le régalec se cabre et soulève un vrai tsunami devant lui. La vague avance seule là où vous regardez, emporte et frappe les ennemis, soigne les alliés puis s'écrase. Recharge %s s."
               }
             },
             "slug": "ultimate",
             "title": {
               "key": "ow.attacks.oarfish.ultimate.title",
-              "plain": "Ultime à venir",
+              "plain": "Tsunami",
               "translations": {
-                "fr_fr": "Ultime à venir"
+                "fr_fr": "Tsunami"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.oarfish.combo.desc",
+              "plain": "Deux coups de tête balayés, l'un à droite puis l'autre à gauche, et un troisième coup en vrille où la crête dorsale tranche comme une lame et repousse loin.",
+              "translations": {
+                "fr_fr": "Deux coups de tête balayés, l'un à droite puis l'autre à gauche, et un troisième coup en vrille où la crête dorsale tranche comme une lame et repousse loin."
+              }
+            },
+            "slug": "combo",
+            "title": {
+              "key": "ow.attacks.oarfish.combo.title",
+              "plain": "Coups de Crête",
+              "translations": {
+                "fr_fr": "Coups de Crête"
+              }
+            }
+          },
+          {
+            "aim": {
+              "key": "ow.attacks.oarfish.coil.aim",
+              "plain": "Étreindre %s",
+              "translations": {
+                "fr_fr": "Étreindre %s"
+              }
+            },
+            "dry": {
+              "key": "ow.attacks.oarfish.coil.dry",
+              "plain": "Hors de l'eau",
+              "translations": {
+                "fr_fr": "Hors de l'eau"
+              }
+            },
+            "slug": "coil",
+            "too_big": {
+              "key": "ow.attacks.oarfish.coil.too_big",
+              "plain": "Trop grand pour l'étreinte",
+              "translations": {
+                "fr_fr": "Trop grand pour l'étreinte"
               }
             }
           }
         ]
+      },
+      "attack_constants": {
+        "COIL_AIM_TOLERANCE": 1.2,
+        "COIL_APPROACH_MAX_TICKS": 40,
+        "COIL_APPROACH_SPEED": 0.75,
+        "COIL_ARRIVE_DISTANCE": 1.6,
+        "COIL_BREAK_DISTANCE": 22.0,
+        "COIL_CENTER_X": 17.4,
+        "COIL_CENTER_Y": 22.0,
+        "COIL_CENTER_Z": -22.5,
+        "COIL_COOLDOWN_TICKS": 500,
+        "COIL_DAMAGE_SHARE": 0.75,
+        "COIL_ENERGY": 30.0,
+        "COIL_FOLLOW_RESPONSE": 0.45,
+        "COIL_HEAL_AMOUNT": 2.0,
+        "COIL_HEAL_INTERVAL": 20,
+        "COIL_HOLD_TICKS": 200,
+        "COIL_MIN_AIM_DISTANCE": 1.5,
+        "COIL_MIN_HEALTH_FRACTION": 0.15,
+        "COIL_ORBIT_DEGREES_PER_TICK": 1.0,
+        "COIL_RANGE": 14.0,
+        "COIL_RELEASE_TICKS": 10,
+        "COIL_WRAP_TICKS": 12,
+        "COMBO_FINISHER_KNOCKBACK": 0.9,
+        "COMBO_FINISHER_TICKS": 30,
+        "COMBO_HEIGHT": 2.4,
+        "COMBO_KNOCKBACK": 0.45,
+        "COMBO_REACH": 2.4,
+        "COMBO_STRIKE_TICKS": 25,
+        "COMBO_TIME_MAX": 26,
+        "COMBO_TIME_TO_HIT": 13,
+        "COMBO_WIDTH": 3.4,
+        "TSUNAMI_CAST_TICK": 14,
+        "TSUNAMI_COOLDOWN_TICKS": 1200,
+        "TSUNAMI_CRASH_DAMAGE": 3.0,
+        "TSUNAMI_CRASH_RADIUS": 6.0,
+        "TSUNAMI_DAMAGE": 5.0,
+        "TSUNAMI_ENERGY": 0.0,
+        "TSUNAMI_HEAL": 6.0,
+        "TSUNAMI_LIFT": 0.12,
+        "TSUNAMI_REGEN_TICKS": 100,
+        "TSUNAMI_SPAWN_DISTANCE": 3.0,
+        "TSUNAMI_TICKS": 28,
+        "WAVE_CARRY": 0.15,
+        "WAVE_COLLAPSE_TICKS": 16,
+        "WAVE_DEPTH": 3.5,
+        "WAVE_HEIGHT": 5.5,
+        "WAVE_LIFETIME_TICKS": 120,
+        "WAVE_REACH_BELOW": 6.0,
+        "WAVE_RISE_TICKS": 16,
+        "WAVE_SPEED": 0.3,
+        "WAVE_WIDTH": 12.0
       },
       "attributes": {
         "minecraft:generic.armor": 0.0,
@@ -29006,6 +30098,36 @@
             "looping": false,
             "name": "DEFINITION",
             "seconds": 1.0
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 1.5
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 0.625
+          },
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 2.0
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 1.4167
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 1.25
           }
         ],
         "layers": [
@@ -29022,6 +30144,10 @@
         "BASE_HEALTH": 28.0,
         "BASE_SPEED": 0.18,
         "BONE_COUNT": 12,
+        "COIL_APPROACH": 1,
+        "COIL_NONE": 0,
+        "COIL_RELEASE": 3,
+        "COIL_WRAPPED": 2,
         "DEFAULT_SKIN_INDEX": 1,
         "ENTITY_COLOR": 8357535,
         "FOOD_WANTED_MAX": 12,
@@ -29088,12 +30214,12 @@
         "walk_speed_blocks_per_second": 3.5999999999999996
       },
       "history": {
-        "created": "2026-12-06T18:54:18.9981737+01:00",
-        "created_date": "2026-12-06",
+        "created": "2026-12-12T20:01:29.8418629+01:00",
+        "created_date": "2026-12-12",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/OarfishEntity.java",
-        "last_modified": "2026-12-06T19:16:08.2228595+01:00",
-        "last_modified_date": "2026-12-06",
-        "size_bytes": 29449
+        "last_modified": "2026-12-12T20:16:00.8896022+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 53712
       },
       "id": "ow:oarfish",
       "loot": {
@@ -29843,34 +30969,34 @@
           {
             "desc": {
               "key": "ow.attacks.jellyfish.secondary.desc",
-              "plain": "Cette carte attend encore son attaque : la méduse n'a pas de clic droit pour le moment.",
+              "plain": "Maintenez le clic droit : un arc file vers le point visé (%s blocs) en drainant l'énergie. Créature étourdie et ralentie, %s%% des dégâts ; redstone allumée, creeper chargé. %s s max, puis %s s de recharge.",
               "translations": {
-                "fr_fr": "Cette carte attend encore son attaque : la méduse n'a pas de clic droit pour le moment."
+                "fr_fr": "Maintenez le clic droit : un arc file vers le point visé (%s blocs) en drainant l'énergie. Créature étourdie et ralentie, %s%% des dégâts ; redstone allumée, creeper chargé. %s s max, puis %s s de recharge."
               }
             },
             "slug": "secondary",
             "title": {
               "key": "ow.attacks.jellyfish.secondary.title",
-              "plain": "Attaque à venir",
+              "plain": "Arc Électrique",
               "translations": {
-                "fr_fr": "Attaque à venir"
+                "fr_fr": "Arc Électrique"
               }
             }
           },
           {
             "desc": {
               "key": "ow.attacks.jellyfish.ultimate.desc",
-              "plain": "Se débloque après %s éliminations. L'ultime de la méduse n'est pas encore prêt.",
+              "plain": "Après %s éliminations, X libère une onde de %s blocs : ennemis étourdis %s s et ralentis %s s, sous-marins coupés %s s. Alliés et tribu épargnés.",
               "translations": {
-                "fr_fr": "Se débloque après %s éliminations. L'ultime de la méduse n'est pas encore prêt."
+                "fr_fr": "Après %s éliminations, X libère une onde de %s blocs : ennemis étourdis %s s et ralentis %s s, sous-marins coupés %s s. Alliés et tribu épargnés."
               }
             },
             "slug": "ultimate",
             "title": {
               "key": "ow.attacks.jellyfish.ultimate.title",
-              "plain": "Ultime à venir",
+              "plain": "Onde de Choc",
               "translations": {
-                "fr_fr": "Ultime à venir"
+                "fr_fr": "Onde de Choc"
               }
             }
           }
@@ -30021,6 +31147,18 @@
         "skin": "JellyfishSkin"
       },
       "constants": {
+        "ARC_CHAIN_FALLOFF": 0.2,
+        "ARC_CHAIN_MAX": 5,
+        "ARC_CHAIN_RANGE": 3.0,
+        "ARC_COOLDOWN_THRESHOLD_TICKS": 20,
+        "ARC_COOLDOWN_TICKS": 140,
+        "ARC_DAMAGE_FACTOR": 0.5,
+        "ARC_ENERGY_RATIO": 0.0075,
+        "ARC_MAX_TICKS": 200,
+        "ARC_MEND_AMOUNT": 1.0,
+        "ARC_MEND_INTERVAL": 10,
+        "ARC_MIN_ENERGY_TICKS": 10,
+        "ARC_RANGE": 6.0,
         "BASE_DAMAGE": 1.5,
         "BASE_HEALTH": 8.0,
         "BASE_SPEED": 0.06,
@@ -30033,6 +31171,10 @@
         "MAX_SOMNOLENCE": 1800,
         "REHYDRATE_TICKS": 30,
         "RIM_HEIGHT": 1.3125,
+        "SHOCKWAVE_JAM_TICKS": 100,
+        "SHOCKWAVE_RADIUS": 8.0,
+        "SHOCKWAVE_SLOW_TICKS": 300,
+        "SHOCKWAVE_STUN_TICKS": 100,
         "SHOCK_TICKS": 12,
         "SOMNOLENCE_LOSS_INTERVAL": 1,
         "SPAWN_CHUNK_ONE_IN": 3,
@@ -30081,7 +31223,7 @@
         "rolling_figure": false,
         "rotation_speed": 0.05,
         "secondary_attack_count": 1,
-        "secondary_cooldown_ticks": 0,
+        "secondary_cooldown_ticks": 140,
         "taming_experience": 35.0,
         "teleports_to_owner": false,
         "temperament": "AGGRESSIVE",
@@ -30096,9 +31238,9 @@
         "created": "2026-12-12T10:26:49.8474524+01:00",
         "created_date": "2026-12-12",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/JellyfishEntity.java",
-        "last_modified": "2026-12-12T10:53:54.2783803+01:00",
+        "last_modified": "2026-12-12T15:03:10.035231+01:00",
         "last_modified_date": "2026-12-12",
-        "size_bytes": 50688
+        "size_bytes": 64679
       },
       "id": "ow:jellyfish",
       "loot": {
@@ -30208,14 +31350,52 @@
             "y": 185
           },
           {
-            "type": "COINS",
+            "type": "ATTACK",
             "children": [],
-            "cost": 15,
+            "cost": 75,
             "exclusive_fork": false,
             "id": 31,
-            "required_level": 41,
+            "passives": [
+              {
+                "description": {
+                  "key": "piste.attack.20.desc",
+                  "plain": "L'Arc soigne peu à peu les alliés visés, sans dégâts ni effets sur les ennemis.",
+                  "translations": {
+                    "fr_fr": "L'Arc soigne peu à peu les alliés visés, sans dégâts ni effets sur les ennemis."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/jellyfish_upgrading_skill_0.png",
+                "id": 20,
+                "name": {
+                  "key": "piste.attack.20.name",
+                  "plain": "Courant Apaisant",
+                  "translations": {
+                    "fr_fr": "Courant Apaisant"
+                  }
+                }
+              },
+              {
+                "description": {
+                  "key": "piste.attack.21.desc",
+                  "plain": "L'Arc rebondit sur 5 créatures à 3 blocs, 20 % plus faible à chaque saut.",
+                  "translations": {
+                    "fr_fr": "L'Arc rebondit sur 5 créatures à 3 blocs, 20 % plus faible à chaque saut."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/jellyfish_upgrading_skill_1.png",
+                "id": 21,
+                "name": {
+                  "key": "piste.attack.21.name",
+                  "plain": "Arc en Chaîne",
+                  "translations": {
+                    "fr_fr": "Arc en Chaîne"
+                  }
+                }
+              }
+            ],
+            "required_level": 38,
             "requires_all": false,
-            "reward": 12,
+            "reward": 0,
             "x": 175,
             "y": 0
           },
@@ -30762,7 +31942,7 @@
           }
         ],
         "start_node": 0,
-        "total_cost": 410
+        "total_cost": 470
       },
       "probe_resolved": true,
       "rarity": {
@@ -32248,17 +33428,17 @@
           {
             "desc": {
               "key": "ow.attacks.orangutan.ultimate.desc",
-              "plain": "Après %s éliminations : il se frappe le torse puis abat ses poings. Une onde de choc fend le sol sur %s blocs devant lui et projette les ennemis en l'air.",
+              "plain": "Ultime à venir, encore verrouillé.",
               "translations": {
-                "fr_fr": "Après %s éliminations : il se frappe le torse puis abat ses poings. Une onde de choc fend le sol sur %s blocs devant lui et projette les ennemis en l'air."
+                "fr_fr": "Ultime à venir, encore verrouillé."
               }
             },
             "slug": "ultimate",
             "title": {
               "key": "ow.attacks.orangutan.ultimate.title",
-              "plain": "Fracas de la Jungle",
+              "plain": "Ultime à venir",
               "translations": {
-                "fr_fr": "Fracas de la Jungle"
+                "fr_fr": "Ultime à venir"
               }
             }
           }
@@ -32271,19 +33451,6 @@
         "COMBO_TIME_MAX": 17,
         "COMBO_TIME_TO_HIT": 9,
         "COMBO_WIDTH": 3.0,
-        "FRACAS_COOLDOWN_TICKS": 1200,
-        "FRACAS_DAMAGE": 1.5,
-        "FRACAS_DURATION_MS": 2600,
-        "FRACAS_HALF_WIDTH_END": 3.6,
-        "FRACAS_HALF_WIDTH_START": 1.0,
-        "FRACAS_IMPACT_TICK": 22,
-        "FRACAS_KILLS_REQUIRED": 5,
-        "FRACAS_LIFT": 0.95,
-        "FRACAS_PUSH": 0.45,
-        "FRACAS_ROWS": 15,
-        "FRACAS_ROW_DELAY": 2,
-        "FRACAS_START": 1.8,
-        "FRACAS_TICKS": 52,
         "GRAB_CATCH_FROM_TICK": 4,
         "GRAB_CATCH_UNTIL_TICK": 8,
         "GRAB_COOLDOWN_TICKS": 200,
@@ -32684,9 +33851,9 @@
         "created": "2026-12-11T17:54:18.2048498+01:00",
         "created_date": "2026-12-11",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/OrangutanEntity.java",
-        "last_modified": "2026-12-11T20:22:06.9559839+01:00",
-        "last_modified_date": "2026-12-11",
-        "size_bytes": 94533
+        "last_modified": "2026-12-12T15:00:27.0531118+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 86703
       },
       "id": "ow:orangutan",
       "loot": {
@@ -33804,9 +34971,9 @@
         "created": "2026-12-08T17:01:53.7713275+01:00",
         "created_date": "2026-12-08",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/MoleEntity.java",
-        "last_modified": "2026-12-08T19:39:03.9964348+01:00",
-        "last_modified_date": "2026-12-08",
-        "size_bytes": 108924
+        "last_modified": "2026-12-12T14:45:31.3791414+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 109031
       },
       "id": "ow:mole",
       "loot": {
@@ -35087,9 +36254,9 @@
         "created": "2026-12-03T21:17:51.740195+01:00",
         "created_date": "2026-12-03",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/HammerheadSharkEntity.java",
-        "last_modified": "2026-12-05T13:47:21.6460948+01:00",
-        "last_modified_date": "2026-12-05",
-        "size_bytes": 57912
+        "last_modified": "2026-12-12T15:10:31.6856612+01:00",
+        "last_modified_date": "2026-12-12",
+        "size_bytes": 56660
       },
       "id": "ow:hammerhead_shark",
       "loot": {
@@ -36055,8 +37222,11 @@
       "SHOULDER_BASH": 13,
       "SLOTH_MOSS_BALL": 60,
       "SLOTH_REWIND": 61,
+      "TARANTULA_HAIR_STORM": 69,
       "TELLURIC_STOMP": 12,
       "TONGUE_VINE": 34,
+      "TOUCAN_LIFT": 70,
+      "TOUCAN_SERENADE": 71,
       "VENOM_FANGS": 9,
       "VULTURE_GUST": 52,
       "VULTURE_SOAR": 51,
@@ -36892,6 +38062,96 @@
             "plain": "Flair des Filons",
             "translations": {
               "fr_fr": "Flair des Filons"
+            }
+          }
+        },
+        {
+          "description": {
+            "key": "piste.attack.20.desc",
+            "plain": "L'Arc soigne peu à peu les alliés visés, sans dégâts ni effets sur les ennemis.",
+            "translations": {
+              "fr_fr": "L'Arc soigne peu à peu les alliés visés, sans dégâts ni effets sur les ennemis."
+            }
+          },
+          "icon": "ow:textures/misc/attacks/jellyfish_upgrading_skill_0.png",
+          "id": 20,
+          "name": {
+            "key": "piste.attack.20.name",
+            "plain": "Courant Apaisant",
+            "translations": {
+              "fr_fr": "Courant Apaisant"
+            }
+          }
+        },
+        {
+          "description": {
+            "key": "piste.attack.21.desc",
+            "plain": "L'Arc rebondit sur 5 créatures à 3 blocs, 20 % plus faible à chaque saut.",
+            "translations": {
+              "fr_fr": "L'Arc rebondit sur 5 créatures à 3 blocs, 20 % plus faible à chaque saut."
+            }
+          },
+          "icon": "ow:textures/misc/attacks/jellyfish_upgrading_skill_1.png",
+          "id": 21,
+          "name": {
+            "key": "piste.attack.21.name",
+            "plain": "Arc en Chaîne",
+            "translations": {
+              "fr_fr": "Arc en Chaîne"
+            }
+          }
+        },
+        {
+          "description": {
+            "key": "piste.attack.22.desc",
+            "plain": "Le pont de votre baleine porte 200 blocs avant de la ralentir, au lieu de 70.",
+            "translations": {
+              "fr_fr": "Le pont de votre baleine porte 200 blocs avant de la ralentir, au lieu de 70."
+            }
+          },
+          "icon": "ow:textures/misc/attacks/whale_upgrading_skill_0.png",
+          "id": 22,
+          "name": {
+            "key": "piste.attack.22.name",
+            "plain": "Grand Pont",
+            "translations": {
+              "fr_fr": "Grand Pont"
+            }
+          }
+        },
+        {
+          "description": {
+            "key": "piste.attack.23.desc",
+            "plain": "L'Envol Tournoyant monte jusqu'à 28 blocs, et le toucan tient le sommet 2 s avant de planer.",
+            "translations": {
+              "fr_fr": "L'Envol Tournoyant monte jusqu'à 28 blocs, et le toucan tient le sommet 2 s avant de planer."
+            }
+          },
+          "icon": "ow:textures/misc/attacks/toucan_upgrading_skill_0.png",
+          "id": 23,
+          "name": {
+            "key": "piste.attack.23.name",
+            "plain": "Colonne Thermique",
+            "translations": {
+              "fr_fr": "Colonne Thermique"
+            }
+          }
+        },
+        {
+          "description": {
+            "key": "piste.attack.24.desc",
+            "plain": "Pendant la transe, tout ennemi qui entre dans le cercle de la Sérénade se met à danser à son tour.",
+            "translations": {
+              "fr_fr": "Pendant la transe, tout ennemi qui entre dans le cercle de la Sérénade se met à danser à son tour."
+            }
+          },
+          "icon": "ow:textures/misc/attacks/toucan_upgrading_skill_1.png",
+          "id": 24,
+          "name": {
+            "key": "piste.attack.24.name",
+            "plain": "Chœur Contagieux",
+            "translations": {
+              "fr_fr": "Chœur Contagieux"
             }
           }
         }
@@ -38717,6 +39977,19 @@
       "translation_key": "item.ow.vulture_spawn_egg"
     },
     {
+      "class": "DeferredSpawnEggItem",
+      "fire_resistant": false,
+      "id": "ow:toucan_spawn_egg",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Œuf d'apparition de toucan"
+      },
+      "path": "toucan_spawn_egg",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.toucan_spawn_egg"
+    },
+    {
       "class": "BlockItem",
       "fire_resistant": false,
       "id": "ow:lavender",
@@ -39221,7 +40494,7 @@
   "meta": {
     "generator": "OW Wiki Data",
     "languages": {
-      "fr_fr": 1621
+      "fr_fr": 1689
     },
     "mod_id": "ow",
     "mod_version": "0.0.1",
@@ -43266,6 +44539,10 @@
           "minecraft:rabbit"
         ],
         "id": "ow:vulture_food"
+      },
+      {
+        "constant": "TOUCAN_FOOD",
+        "id": "ow:toucan_food"
       },
       {
         "constant": "SOMNOLENCE_FOOD",
@@ -48419,7 +49696,7 @@
           ]
         },
         {
-          "archetype": "MARAUDER",
+          "archetype": "ASSASSIN",
           "danger": 1.0,
           "fights_in_arena": true,
           "id": "ow:komodo_dragon",
@@ -48461,6 +49738,18 @@
           "fights_in_arena": true,
           "id": "ow:vulture",
           "path": "vulture",
+          "probe_resolved": true,
+          "terrain_mask": 1,
+          "terrains": [
+            "TERRESTRIAL"
+          ]
+        },
+        {
+          "archetype": "MARAUDER",
+          "danger": 1.0,
+          "fights_in_arena": true,
+          "id": "ow:toucan",
+          "path": "toucan",
           "probe_resolved": true,
           "terrain_mask": 1,
           "terrains": [
@@ -49260,6 +50549,11 @@
           "carries_flag": true,
           "id": "ow:vulture",
           "model": "VultureModel"
+        },
+        {
+          "carries_flag": true,
+          "id": "ow:toucan",
+          "model": "ToucanModel"
         },
         {
           "carries_flag": true,
@@ -53712,6 +55006,19 @@
           "danger": 1.0,
           "id": "ow:vulture",
           "path": "vulture",
+          "value_by_level": {
+            "1": 11.4,
+            "10": 24.0,
+            "25": 45.0,
+            "40": 66.0,
+            "49": 78.6,
+            "50": 255.0
+          }
+        },
+        {
+          "danger": 1.0,
+          "id": "ow:toucan",
+          "path": "toucan",
           "value_by_level": {
             "1": 11.4,
             "10": 24.0,

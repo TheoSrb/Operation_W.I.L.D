@@ -1658,5 +1658,20 @@
   "ow.whale.terrain.10": "Banquisa",
   "ow.whale.voyage.waypoint": "Destino",
   "ow.whale.terrain.11": "Baixios",
-  "ow.whale.voyage.sounding": "A sondar o fundo%s"
+  "ow.whale.voyage.sounding": "A sondar o fundo%s",
+  "entity.ow.toucan": "Tucano",
+  "item.ow.toucan_spawn_egg": "Ovo de geração de tucano",
+  "ow.advancements.tropical_crown.title": "Coroa tropical",
+  "ow.advancements.tropical_crown.description": "Domesticaste um Tucano!",
+  "effect.ow.trance": "Transe",
+  "ow.attacks.toucan.lift.title": "Descolagem em Espiral",
+  "ow.attacks.toucan.lift.desc": "Mantém para carregar: o tucano bate as asas e ergue-te em espiral de %s a %s blocos conforme a carga. No topo, faz-te planar. Recarga: %s s.",
+  "ow.attacks.toucan.serenade.title": "Serenata Tropical",
+  "ow.attacks.toucan.serenade.desc": "O tucano canta: os inimigos a %s blocos dançam durante %s s e deixam de te atacar, a menos que lhes batas. Chefes e jogadores são imunes. Recarga: %s s.",
+  "ow.attacks.toucan.glide.title": "Asas Portadoras",
+  "ow.attacks.toucan.glide.desc": "Salta para o vazio e o tucano faz-te planar. Olha para baixo para picar, Saltar para bater as asas (energia), Agachar para as fechar.",
+  "piste.attack.23.name": "Coluna Térmica",
+  "piste.attack.23.desc": "A Descolagem em Espiral sobe até 28 blocos, e o tucano mantém-se no topo 2 s antes de planar.",
+  "piste.attack.24.name": "Coro Contagiante",
+  "piste.attack.24.desc": "Durante o transe, qualquer inimigo que entre no círculo da Serenata começa também a dançar."
 }

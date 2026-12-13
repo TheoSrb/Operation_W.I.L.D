@@ -72,6 +72,8 @@ IDs d'attaque déjà pris :
  67 → Méduse JELLYFISH_SECONDARY   (Arc Électrique : clic droit maintenu 10 s max vers le point visé à 6 blocs, énergie drainée, 50 % des dégâts ; redstone/creepers ; Piste 38 soin ou chaîne ; 7 s de recharge au-delà d'1 s)
  68 → Méduse JELLYFISH_ULTIMATE    (Onde de Choc : X après 5 kills, onde de 8 blocs, ennemis étourdis 5 s + Lenteur I 15 s, sous-marins coupés 5 s, alliés épargnés)
  69 → Tarentule TARANTULA_HAIR_STORM (Pluie d'Urticants — ultime, touche X, depuis le poignet : poils urticants en pluie devant soi, tribu épargnée ; aiguillé en tête de OWAttackPacket.handle)
+ 70 → Toucan TOUCAN_LIFT (Envol Tournoyant — clic droit maintenu depuis la tête : charge 0,25–1,5 s, soulève le porteur en spirale de 4 à 20 blocs, puis plané)
+ 71 → Toucan TOUCAN_SERENADE (Sérénade Tropicale — ultime, touche X, AUCUN kill requis : cooldown de 90 s ; Transe dansante de 12 s autour du porteur)
 
 ------------------------------------------------------------
 ARCHITECTURE — CLIENT vs SERVEUR

@@ -313,7 +313,7 @@ public class KodiakModel<T extends KodiakEntity> extends OWComboModel<T> impleme
 
         animateCombos(kodiak, ageInTicks, COMBO_ANIMATION_SPEED);
 
-        if (kodiak.isMad() || kodiak.isInFury()) {
+        if (!net.tiew.operationWild.effect.OWTrance.isEntranced(kodiak) && (kodiak.isMad() || kodiak.isInFury())) {
             this.left_eyeBall.xScale = 0;
             this.left_eyeBall.yScale = 0;
             this.left_eyeBall.zScale = 0;

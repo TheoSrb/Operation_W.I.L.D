@@ -1658,5 +1658,20 @@
   "ow.whale.terrain.10": "유빙",
   "ow.whale.voyage.waypoint": "목적지",
   "ow.whale.terrain.11": "여울",
-  "ow.whale.voyage.sounding": "수심 측량 중%s"
+  "ow.whale.voyage.sounding": "수심 측량 중%s",
+  "entity.ow.toucan": "큰부리새",
+  "item.ow.toucan_spawn_egg": "큰부리새 생성 알",
+  "ow.advancements.tropical_crown.title": "열대의 왕관",
+  "ow.advancements.tropical_crown.description": "큰부리새를 길들였습니다!",
+  "effect.ow.trance": "황홀경",
+  "ow.attacks.toucan.lift.title": "회오리 비상",
+  "ow.attacks.toucan.lift.desc": "길게 눌러 충전: 큰부리새가 날갯짓하며 충전량에 따라 %s~%s 블록까지 나선형으로 들어 올립니다. 꼭대기에서는 활공하게 해 줍니다. 재사용 대기시간: %s초.",
+  "ow.attacks.toucan.serenade.title": "열대의 세레나데",
+  "ow.attacks.toucan.serenade.desc": "큰부리새가 노래합니다: %s 블록 안의 적은 %s초 동안 춤추며 공격하지 않습니다. 단, 먼저 때리면 풀립니다. 보스와 플레이어는 면역입니다. 재사용 대기시간: %s초.",
+  "ow.attacks.toucan.glide.title": "떠받치는 날개",
+  "ow.attacks.toucan.glide.desc": "허공으로 떨어지면 큰부리새가 활공하게 해 줍니다. 아래를 보면 급강하, 점프로 날갯짓(에너지), 웅크리기로 날개를 접습니다.",
+  "piste.attack.23.name": "상승 기류",
+  "piste.attack.23.desc": "회오리 비상이 최대 28 블록까지 오르고, 큰부리새가 꼭대기에서 2초 머문 뒤 활공합니다.",
+  "piste.attack.24.name": "전염되는 합창",
+  "piste.attack.24.desc": "황홀경 동안 세레나데 원 안으로 들어온 적도 춤추기 시작합니다."
 }

@@ -374,7 +374,7 @@ public class CrocodileModel<T extends CrocodileEntity> extends OWComboModel<T> i
 
 		animateCombos(crocodile, ageInTicks, COMBO_ANIMATION_SPEED);
 
-		if (crocodile.isMad()) {
+		if (!net.tiew.operationWild.effect.OWTrance.isEntranced(crocodile) && crocodile.isMad()) {
 			this.left_eyeball.xScale = 0;
 			this.left_eyeball.yScale = 0;
 			this.left_eyeball.zScale = 0;

@@ -1669,5 +1669,20 @@
   "ow.whale.terrain.10": "Pack ice",
   "ow.whale.voyage.waypoint": "Destination",
   "ow.whale.terrain.11": "Shoals",
-  "ow.whale.voyage.sounding": "Sounding the depths%s"
+  "ow.whale.voyage.sounding": "Sounding the depths%s",
+  "entity.ow.toucan": "Toucan",
+  "item.ow.toucan_spawn_egg": "Toucan Spawn Egg",
+  "ow.advancements.tropical_crown.title": "Tropical Crown",
+  "ow.advancements.tropical_crown.description": "You tamed a Toucan!",
+  "effect.ow.trance": "Trance",
+  "ow.attacks.toucan.lift.title": "Whirling Takeoff",
+  "ow.attacks.toucan.lift.desc": "Hold to charge: the toucan beats its wings and lifts you in a spiral, %s to %s blocks depending on the charge. At the top, it lets you glide. Cooldown: %s s.",
+  "ow.attacks.toucan.serenade.title": "Tropical Serenade",
+  "ow.attacks.toucan.serenade.desc": "The toucan sings: enemies within %s blocks dance for %s s and stop attacking you, unless you hit them. Bosses and players are immune. Cooldown: %s s.",
+  "ow.attacks.toucan.glide.title": "Lifting Wings",
+  "ow.attacks.toucan.glide.desc": "Drop off a ledge and the toucan glides you down. Look down to dive, Jump to flap (energy), Sneak to fold the wings.",
+  "piste.attack.23.name": "Thermal Column",
+  "piste.attack.23.desc": "Whirling Takeoff climbs up to 28 blocks, and the toucan holds the top for 2 s before gliding.",
+  "piste.attack.24.name": "Contagious Choir",
+  "piste.attack.24.desc": "During the trance, any enemy who steps into the Serenade circle starts dancing too."
 }

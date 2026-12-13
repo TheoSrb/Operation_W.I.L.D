@@ -304,7 +304,7 @@ public class GorillaModel<T extends GorillaEntity> extends OWComboModel<T> {
             return;
         }
 
-        if (gorilla.isMad()) {
+        if (!net.tiew.operationWild.effect.OWTrance.isEntranced(gorilla) && gorilla.isMad()) {
             this.left_eyeBall.xScale = 0;
             this.left_eyeBall.yScale = 0;
             this.left_eyeBall.zScale = 0;

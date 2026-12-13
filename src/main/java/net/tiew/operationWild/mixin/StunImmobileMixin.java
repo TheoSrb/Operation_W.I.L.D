@@ -16,6 +16,6 @@ public abstract class StunImmobileMixin {
 
     @Redirect(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isImmobile()Z"))
     private boolean ow$freezeWhenStunned(LivingEntity self) {
-        return this.isImmobile() || (!(self instanceof Player) && OWStun.isStunned(self));
+        return this.isImmobile() || (!(self instanceof Player) && (OWStun.isStunned(self) || net.tiew.operationWild.effect.OWTrance.isEntranced(self)));
     }
 }

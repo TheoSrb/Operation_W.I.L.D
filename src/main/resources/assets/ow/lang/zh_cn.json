@@ -1658,5 +1658,20 @@
   "ow.whale.terrain.10": "浮冰",
   "ow.whale.voyage.waypoint": "目的地",
   "ow.whale.terrain.11": "浅滩",
-  "ow.whale.voyage.sounding": "正在测量水深%s"
+  "ow.whale.voyage.sounding": "正在测量水深%s",
+  "entity.ow.toucan": "巨嘴鸟",
+  "item.ow.toucan_spawn_egg": "巨嘴鸟刷怪蛋",
+  "ow.advancements.tropical_crown.title": "热带之冠",
+  "ow.advancements.tropical_crown.description": "你驯服了一只巨嘴鸟！",
+  "effect.ow.trance": "恍惚",
+  "ow.attacks.toucan.lift.title": "盘旋升空",
+  "ow.attacks.toucan.lift.desc": "按住蓄力：巨嘴鸟拍打翅膀，按蓄力将你螺旋托起%s到%s格。到达顶点后带你滑翔。冷却：%s秒。",
+  "ow.attacks.toucan.serenade.title": "热带小夜曲",
+  "ow.attacks.toucan.serenade.desc": "巨嘴鸟歌唱：%s格内的敌人跳舞%s秒，不再攻击你，除非你先打它们。首领和玩家免疫。冷却：%s秒。",
+  "ow.attacks.toucan.glide.title": "承托之翼",
+  "ow.attacks.toucan.glide.desc": "从高处跳下，巨嘴鸟会带你滑翔。向下看可俯冲，跳跃可振翅（消耗能量），潜行可收起翅膀。",
+  "piste.attack.23.name": "热气柱",
+  "piste.attack.23.desc": "盘旋升空最高可达28格，巨嘴鸟在顶点停留2秒后再滑翔。",
+  "piste.attack.24.name": "传染合唱",
+  "piste.attack.24.desc": "恍惚期间，任何进入小夜曲范围的敌人也会开始跳舞。"
 }

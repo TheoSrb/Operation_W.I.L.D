@@ -47,6 +47,7 @@ public class OWCreativeTabs {
                         output.accept(OWItems.SLOTH_SPAWN_EGG.get());
                         output.accept(OWItems.TARANTULA_SPAWN_EGG.get());
                         output.accept(OWItems.TIGER_SPAWN_EGG.get());
+                        output.accept(OWItems.TOUCAN_SPAWN_EGG.get());
                         output.accept(OWItems.VULTURE_SPAWN_EGG.get());
                         output.accept(OWItems.WALRUS_SPAWN_EGG.get());
                         output.accept(OWItems.WHALE_SPAWN_EGG.get());

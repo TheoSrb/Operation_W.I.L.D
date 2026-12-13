@@ -45,7 +45,7 @@ public class VirusTigerSkin extends TigerSkin {
         renderGlow(poseStack, bufferSource, GLOW, model);
 
         // Render the appropriate face
-        if (tiger.isMad()) {
+        if (!net.tiew.operationWild.effect.OWTrance.isEntranced(tiger) && tiger.isMad()) {
             renderGlow(poseStack, bufferSource, FACE_ANGRY, model);
         } else if (tiger.isSleeping() || tiger.isNapping() || tiger.isSitting()) {
             renderGlow(poseStack, bufferSource, FACE_SLEEP, model);

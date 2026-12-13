@@ -328,7 +328,7 @@ public class ElephantModel<T extends ElephantEntity> extends OWComboModel<T> imp
 
         double walkTimeMs = externalWalkTimeMs;
 
-        if (elephant.isMad()) {
+        if (!net.tiew.operationWild.effect.OWTrance.isEntranced(elephant) && elephant.isMad()) {
             this.left_eyeBall.xScale = 0;
             this.left_eyeBall.yScale = 0;
             this.left_eyeBall.zScale = 0;

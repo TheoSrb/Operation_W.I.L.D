@@ -48,7 +48,7 @@ public class LionLayer extends RenderLayer<LionEntity, LionModel<LionEntity>> {
             renderOverlay(poseStack, bufferSource, NECKLACE_SPIKES_TEXTURE, false, packedLight);
         }
 
-        if (lion.isMad() || lion.isEmpowered() || lion.isRallied()) {
+        if (!net.tiew.operationWild.effect.OWTrance.isEntranced(lion) && (lion.isMad() || lion.isEmpowered() || lion.isRallied())) {
             boolean isWhite = lion.getVariant() == LionVariant.ALBINO;
             renderOverlay(poseStack, bufferSource, isWhite ? WHITE_ANGRY_EYES_TEXTURE : ANGRY_EYES_TEXTURE, true, packedLight);
         }

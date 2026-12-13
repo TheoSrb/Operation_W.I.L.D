@@ -1669,5 +1669,20 @@
   "ow.whale.terrain.10": "Banquise",
   "ow.whale.voyage.waypoint": "Destination",
   "ow.whale.terrain.11": "Hauts-fonds",
-  "ow.whale.voyage.sounding": "Sondage des fonds%s"
+  "ow.whale.voyage.sounding": "Sondage des fonds%s",
+  "entity.ow.toucan": "Toucan",
+  "item.ow.toucan_spawn_egg": "Œuf d'apparition de toucan",
+  "ow.advancements.tropical_crown.title": "Couronne tropicale",
+  "ow.advancements.tropical_crown.description": "Vous avez apprivoisé un Toucan !",
+  "effect.ow.trance": "Transe",
+  "ow.attacks.toucan.lift.title": "Envol Tournoyant",
+  "ow.attacks.toucan.lift.desc": "Maintenez pour charger : le toucan bat des ailes et vous soulève en spirale de %s à %s blocs selon la charge. Au sommet, il vous fait planer. Recharge : %s s.",
+  "ow.attacks.toucan.serenade.title": "Sérénade Tropicale",
+  "ow.attacks.toucan.serenade.desc": "Le toucan chante : les ennemis à %s blocs dansent %s s et ne vous attaquent plus, sauf si vous les frappez. Boss et joueurs insensibles. Recharge : %s s.",
+  "ow.attacks.toucan.glide.title": "Ailes Portantes",
+  "ow.attacks.toucan.glide.desc": "Tombez dans le vide : le toucan vous fait planer. Regardez en bas pour piquer, Saut pour battre des ailes (énergie), Accroupi pour les replier.",
+  "piste.attack.23.name": "Colonne Thermique",
+  "piste.attack.23.desc": "L'Envol Tournoyant monte jusqu'à 28 blocs, et le toucan tient le sommet 2 s avant de planer.",
+  "piste.attack.24.name": "Chœur Contagieux",
+  "piste.attack.24.desc": "Pendant la transe, tout ennemi qui entre dans le cercle de la Sérénade se met à danser à son tour."
 }

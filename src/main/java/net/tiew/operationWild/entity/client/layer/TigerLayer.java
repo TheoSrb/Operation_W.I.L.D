@@ -48,7 +48,7 @@ public class TigerLayer extends RenderLayer<TigerEntity, TigerModel<TigerEntity>
             renderOverlay(poseStack, multiBufferSource, NECKLACE_SPIKES_TEXTURE, false, packedLight);
         }
 
-        if (tiger.isMad() && !tiger.isEating() && tiger.getVariant() != TigerVariant.SKIN_VIRUS) {
+        if (!net.tiew.operationWild.effect.OWTrance.isEntranced(tiger) && (tiger.isMad() && !tiger.isEating() && tiger.getVariant() != TigerVariant.SKIN_VIRUS)) {
             ResourceLocation angryEyes = tiger.getVariant() == TigerVariant.WHITE ? WHITE_ANGRY_EYES_TEXTURE : DEFAULT_ANGRY_EYES_TEXTURE;
             renderOverlay(poseStack, multiBufferSource, angryEyes, true, packedLight);
         }

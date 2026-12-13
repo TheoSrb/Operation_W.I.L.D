@@ -1658,5 +1658,20 @@
   "ow.whale.terrain.10": "流氷",
   "ow.whale.voyage.waypoint": "目的地",
   "ow.whale.terrain.11": "浅瀬",
-  "ow.whale.voyage.sounding": "水深を測量中%s"
+  "ow.whale.voyage.sounding": "水深を測量中%s",
+  "entity.ow.toucan": "オオハシ",
+  "item.ow.toucan_spawn_egg": "オオハシのスポーンエッグ",
+  "ow.advancements.tropical_crown.title": "熱帯の冠",
+  "ow.advancements.tropical_crown.description": "オオハシを手なずけた！",
+  "effect.ow.trance": "トランス",
+  "ow.attacks.toucan.lift.title": "旋回上昇",
+  "ow.attacks.toucan.lift.desc": "長押しでチャージ：オオハシが羽ばたき、チャージに応じて%s〜%sブロックまで螺旋状に持ち上げる。頂点では滑空させてくれる。クールダウン：%s秒。",
+  "ow.attacks.toucan.serenade.title": "熱帯のセレナーデ",
+  "ow.attacks.toucan.serenade.desc": "オオハシが歌う：%sブロック以内の敵は%s秒間踊り、攻撃してこなくなる（こちらが殴ると解除）。ボスとプレイヤーには効かない。クールダウン：%s秒。",
+  "ow.attacks.toucan.glide.title": "支える翼",
+  "ow.attacks.toucan.glide.desc": "高所から落ちるとオオハシが滑空させてくれる。下を向くと急降下、ジャンプで羽ばたき（エネルギー）、スニークで翼をたたむ。",
+  "piste.attack.23.name": "上昇気流",
+  "piste.attack.23.desc": "旋回上昇が最大28ブロックまで届き、オオハシは頂点で2秒とどまってから滑空する。",
+  "piste.attack.24.name": "伝染する合唱",
+  "piste.attack.24.desc": "トランス中、セレナーデの円に入った敵も踊り始める。"
 }

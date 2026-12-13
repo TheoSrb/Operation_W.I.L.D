@@ -300,6 +300,33 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                 return;
             }
 
+            if (packet.attackId() == OWAttackIds.TOUCAN_LIFT
+                    && entity instanceof net.tiew.operationWild.entity.animals.flying.ToucanEntity lifter) {
+                switch (packet.action()) {
+                    case ACTION_CHARGE_START -> {
+                        entity.markServerChargeStart(packet.attackId());
+                        lifter.startLiftCharge();
+                    }
+                    case ACTION_CHARGE_CANCEL -> {
+                        entity.clearServerChargeStart(packet.attackId());
+                        lifter.cancelLiftCharge();
+                    }
+                    case ACTION_CHARGE_RELEASE -> {
+                        float factor = guardChargedRelease(player, entity, packet,
+                                net.tiew.operationWild.entity.attacks.OWAttacksConstants.Toucan.LIFT_ENERGY,
+                                net.tiew.operationWild.entity.attacks.OWAttacksConstants.Toucan.LIFT_CHARGE_MIN_MS,
+                                net.tiew.operationWild.entity.attacks.OWAttacksConstants.Toucan.LIFT_CHARGE_MAX_MS, true);
+                        if (factor < 0f) {
+                            lifter.cancelLiftCharge();
+                            return;
+                        }
+                        if (!lifter.performLift(factor)) reject(player, entity, packet);
+                    }
+                    default -> { }
+                }
+                return;
+            }
+
             if (packet.attackId() == OWAttackIds.SLOTH_MOSS_BALL && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity slothMoss) {
                 if (packet.action() == ACTION_EXECUTE) slothMoss.useMossBall();
                 return;
@@ -469,6 +496,9 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                         case OWAttackIds.SLOTH_REWIND ->
                                 entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity slothRewind
                                         && slothRewind.activateRewind();
+                        case OWAttackIds.TOUCAN_SERENADE ->
+                                entity instanceof net.tiew.operationWild.entity.animals.flying.ToucanEntity toucanSong
+                                        && toucanSong.activateSerenade();
                         case OWAttackIds.MOLE_ULTIMATE ->
                                 entity instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity moleMounds
                                         && moleMounds.activateMolehills();

@@ -472,6 +472,9 @@ public class OWRendererUtils {
             case "VultureEntity" -> {
                 return "entity.ow.vulture";
             }
+            case "ToucanEntity" -> {
+                return "entity.ow.toucan";
+            }
             case "RhinocerosEntity" -> {
                 return "entity.ow.rhinoceros";
             }

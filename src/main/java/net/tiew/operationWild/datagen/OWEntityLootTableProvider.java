@@ -100,6 +100,7 @@ public class OWEntityLootTableProvider extends EntityLootSubProvider {
         );
         this.add(OWEntityRegistry.SLOTH.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.MOLE.get(), LootTable.lootTable());
+        this.add(OWEntityRegistry.TOUCAN.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.KOMODO_DRAGON.get(), LootTable.lootTable()
                 .withPool(createBasicPool(OWItems.VENOMOUS_GLANDS.get(), 1.0F, 2.0F, true))
         );

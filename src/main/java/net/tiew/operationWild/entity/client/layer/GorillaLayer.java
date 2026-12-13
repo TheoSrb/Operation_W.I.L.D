@@ -32,7 +32,7 @@ public class GorillaLayer extends RenderLayer<GorillaEntity, GorillaModel<Gorill
     public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, GorillaEntity gorilla,
                        float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks,
                        float netHeadYaw, float headPitch) {
-        if (gorilla.isMad()) {
+        if (!net.tiew.operationWild.effect.OWTrance.isEntranced(gorilla) && gorilla.isMad()) {
             renderOverlay(poseStack, bufferSource, ANGRY_EYES_TEXTURE, packedLight);
         }
 

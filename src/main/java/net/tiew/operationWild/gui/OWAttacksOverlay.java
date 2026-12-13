@@ -386,6 +386,17 @@ public class OWAttacksOverlay {
                 }
             }
 
+            if (attack.getId() == OWAttacksHandler.TOUCAN_LIFT_ID
+                    && entity instanceof net.tiew.operationWild.entity.animals.flying.ToucanEntity liftToucan) {
+                if (OWAttackLogic.isToucanLiftCharging() && OWAttackLogic.toucanLiftEntityId() == liftToucan.getId()) {
+                    fillProgress = OWAttackLogic.toucanLiftHoldProgress();
+                    isGlowing = fillProgress >= 1.0f;
+                } else if (liftToucan.isLifting() || net.tiew.operationWild.client.ToucanFlightController.isLifting()) {
+                    fillProgress = 1.0f;
+                    isGlowing = true;
+                }
+            }
+
             if (attack.getId() == OWAttacksHandler.SLOTH_MOSS_BALL_ID
                     && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity mossSloth) {
                 if (mossSloth.getMossCooldown() > 0 && mossSloth.getMossThrowTimer() <= 0) {

@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_toucan": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:toucan"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.tropical_crown.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:toucan_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.tropical_crown.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_toucan"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

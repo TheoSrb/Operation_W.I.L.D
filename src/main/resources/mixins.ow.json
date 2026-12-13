@@ -22,6 +22,7 @@
     "GameRendererPlatformPickMixin",
     "LevelRendererPlatformLightMixin",
     "LevelRendererPlatformAnchorMixin",
+    "LevelRendererPlatformJukeboxMixin",
     "CameraPlatformAnchorMixin",
     "RemotePilotCameraMixin",
     "RemotePilotGameRendererMixin",
@@ -29,7 +30,9 @@
     "RemotePilotLevelRendererMixin",
     "SlothMossFreezeRendererMixin",
     "SonarGlowMixin",
-    "AbyssalVisionLightMixin"
+    "AbyssalVisionLightMixin",
+    "TranceDanceModelMixin",
+    "TranceZombieDanceMixin"
   ],
   "mixins": [
     "StunImmobileMixin",
@@ -42,6 +45,8 @@
     "LevelPlatformScopeMixin",
     "EntityPlatformCollideMixin",
     "EntityPlatformDryDeckMixin",
+    "EntityPlatformBlocksMixin",
+    "LivingEntityPlatformLadderMixin",
     "PlatformPlayerMovementMixin",
     "ServerLevelPlatformMixin",
     "PlayerPlatformReachMixin",

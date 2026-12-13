@@ -764,6 +764,32 @@ public class OWAttacksInformation {
 
         ));
 
+        PROFILES.put(net.tiew.operationWild.entity.animals.flying.ToucanEntity.class, new EntityProfile(
+
+                null,
+
+                new AttackSlot(100, 160, "RMB",
+                        title("ow.attacks.toucan.lift.title"),
+                        e -> desc("ow.attacks.toucan.lift.desc",
+                                val(OWAttacksConstants.Toucan.LIFT_BLOCKS_MIN),
+                                val(OWAttacksConstants.Toucan.LIFT_BLOCKS_MAX),
+                                val(OWAttacksConstants.Toucan.LIFT_COOLDOWN_TICKS / 20))
+                ),
+
+                new AttackSlot(120, 160, "X",
+                        title("ow.attacks.toucan.serenade.title"),
+                        e -> desc("ow.attacks.toucan.serenade.desc",
+                                val((int) OWAttacksConstants.Toucan.SERENADE_RADIUS),
+                                val(OWAttacksConstants.Toucan.TRANCE_TICKS / 20),
+                                val(OWAttacksConstants.Toucan.SERENADE_COOLDOWN_TICKS / 20))
+                ),
+
+                new AttackSlot(-1, -1, "",
+                        title("ow.attacks.toucan.glide.title"),
+                        e -> desc("ow.attacks.toucan.glide.desc"))
+
+        ));
+
         PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.class, new EntityProfile(
 
                 null,

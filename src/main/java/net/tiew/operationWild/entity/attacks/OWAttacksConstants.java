@@ -2028,4 +2028,59 @@ public class OWAttacksConstants {
         public static final int HEEL_IMPACT_TICKS = 18;
 
     }
+
+    public static class Toucan {
+        public static final float LIFT_ENERGY = 40f;
+        public static final int LIFT_COOLDOWN_TICKS = 200;
+        public static final long LIFT_CHARGE_MIN_MS = 250L;
+        public static final long LIFT_CHARGE_MAX_MS = 1500L;
+        public static final int LIFT_BLOCKS_MIN = 4;
+        public static final int LIFT_BLOCKS_MAX = 20;
+        public static final int LIFT_BLOCKS_THERMAL = 28;
+        public static final double LIFT_RISE_SPEED_MIN = 0.48;
+        public static final double LIFT_RISE_SPEED_MAX = 0.8;
+        public static final double LIFT_ARRIVAL_GAIN = 0.22;
+        public static final double LIFT_ARRIVAL_MIN_SPEED = 0.14;
+        public static final int LIFT_RAMP_TICKS = 5;
+        public static final int LIFT_MAX_RISE_TICKS = 70;
+        public static final int LIFT_STUCK_TICKS = 4;
+        public static final int LIFT_HOVER_TICKS = 8;
+        public static final int LIFT_THERMAL_HOVER_TICKS = 40;
+        public static final double LIFT_HOVER_SINK = 0.045;
+        public static final double LIFT_SPIRAL_SPEED = 0.16;
+        public static final float LIFT_SPIRAL_DEGREES_PER_TICK = 18f;
+        public static final double LIFT_HORIZONTAL_DAMPING = 0.82;
+        public static final float LIFT_SPIN_MAX_SPEED = 26f;
+        public static final float LIFT_SPIN_RAMP = 3.2f;
+        public static final int LIFT_SERVER_GRACE_TICKS = 30;
+
+        public static final float SERENADE_ENERGY = 60f;
+        public static final int SERENADE_COOLDOWN_TICKS = 1800;
+        public static final int[] SERENADE_NOTES = {1, 1, 6, 1, 4, 4, 1, 2, 2, 1, -1, -1, 1, 1, 1, 6, 1, 4, 4, 1, 9, 9, 8, 8, 6};
+        public static final int[] SERENADE_STEPS = {1, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 4};
+        public static final int SERENADE_SONG_STEPS = java.util.Arrays.stream(SERENADE_STEPS).sum();
+        public static final int SERENADE_STEP_TICKS_MIN = 4;
+        public static final int SERENADE_STEP_TICKS_MAX = 5;
+        public static final int SERENADE_PITCH_MIN = -1;
+        public static final int SERENADE_PITCH_MAX = 1;
+        public static final int SERENADE_SING_PASSES = 2;
+        public static final int SERENADE_WAVE_TICK = 16;
+        public static final double SERENADE_RADIUS = 10.0;
+        public static final int TRANCE_TICKS = 240;
+        public static final int CHOIR_INTERVAL_TICKS = 10;
+        public static final long SERENADE_DURATION_MS = TRANCE_TICKS * 50L;
+
+        public static final double GLIDE_TRIGGER_FALL = 2.5;
+        public static final double GLIDE_SPEED = 0.32;
+        public static final double GLIDE_ACCELERATION = 0.05;
+        public static final double GLIDE_SINK = 0.07;
+        public static final double GLIDE_DIVE_SINK = 0.32;
+        public static final double GLIDE_DIVE_SPEED_BONUS = 0.14;
+        public static final double GLIDE_SINK_RESPONSE = 0.18;
+        public static final double GLIDE_FLAP_LIFT = 0.42;
+        public static final int GLIDE_FLAP_COOLDOWN_TICKS = 12;
+        public static final float GLIDE_FLAP_ENERGY = 30f;
+        public static final int GLIDE_FALL_GRACE_TICKS = 12;
+        public static final int GLIDE_REPORT_TIMEOUT_TICKS = 40;
+    }
 }
