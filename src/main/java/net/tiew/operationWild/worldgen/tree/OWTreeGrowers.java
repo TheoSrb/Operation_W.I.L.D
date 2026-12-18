@@ -10,4 +10,13 @@ public class OWTreeGrowers {
     public static final TreeGrower REDWOOD = new TreeGrower(OperationWild.MOD_ID + ":redwood",
             Optional.empty(), Optional.of(OWConfiguredFeatures.REDWOOD), Optional.empty());
 
+    public static final TreeGrower EBONY = new TreeGrower(OperationWild.MOD_ID + ":ebony",
+            Optional.of(OWConfiguredFeatures.GIANT_EBONY), Optional.of(OWConfiguredFeatures.EBONY), Optional.empty());
+
+    public static final TreeGrower CYPRESS = new TreeGrower(OperationWild.MOD_ID + ":cypress",
+            Optional.of(OWConfiguredFeatures.GIANT_CYPRESS), Optional.of(OWConfiguredFeatures.CYPRESS), Optional.empty());
+
+    public static final TreeGrower BAOBAB = new TreeGrower(OperationWild.MOD_ID + ":baobab",
+            Optional.of(OWConfiguredFeatures.BAOBAB), Optional.of(OWConfiguredFeatures.YOUNG_BAOBAB), Optional.empty());
+
 }

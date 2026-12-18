@@ -2332,6 +2332,7 @@ public class ClientEvents {
             net.tiew.operationWild.entity.client.render.misc.GiraffeSentinelRenderer.render(event);
             net.tiew.operationWild.entity.client.render.misc.OarfishCoilRenderer.render(event);
             net.tiew.operationWild.entity.client.render.misc.MoleTossAimPreview.render(event);
+            net.tiew.operationWild.entity.client.render.misc.FennecPounceAimPreview.render(event);
             net.tiew.operationWild.entity.client.render.misc.MoleOreSenseRenderer.render(event);
             net.tiew.operationWild.entity.client.render.misc.MoleMoundRenderer.render(event);
             net.tiew.operationWild.entity.client.render.misc.OrangutanQuakeRenderer.render(event);
@@ -2339,6 +2340,7 @@ public class ClientEvents {
         }
 
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
+            net.tiew.operationWild.entity.client.render.misc.FennecHearingRenderer.render(event);
             Minecraft minecraft = Minecraft.getInstance();
             Player player = minecraft.player;
 

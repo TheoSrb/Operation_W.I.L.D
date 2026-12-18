@@ -36,6 +36,60 @@ public class OWItemTagProvider extends ItemTagsProvider {
 
 
 
+        copy(OWTags.Blocks.EBONY_LOGS, OWTags.Items.EBONY_LOGS);
+        tag(ItemTags.LOGS_THAT_BURN).addTag(OWTags.Items.EBONY_LOGS);
+        tag(ItemTags.PLANKS).add(OWBlocks.EBONY_PLANKS.get().asItem());
+        tag(ItemTags.WOODEN_STAIRS).add(OWBlocks.EBONY_STAIRS.get().asItem());
+        tag(ItemTags.WOODEN_SLABS).add(OWBlocks.EBONY_SLAB.get().asItem());
+        tag(ItemTags.WOODEN_FENCES).add(OWBlocks.EBONY_FENCE.get().asItem());
+        tag(ItemTags.FENCE_GATES).add(OWBlocks.EBONY_FENCE_GATE.get().asItem());
+        tag(ItemTags.WOODEN_DOORS).add(OWBlocks.EBONY_DOOR.get().asItem());
+        tag(ItemTags.WOODEN_TRAPDOORS).add(OWBlocks.EBONY_TRAPDOOR.get().asItem());
+        tag(ItemTags.WOODEN_BUTTONS).add(OWBlocks.EBONY_BUTTON.get().asItem());
+        tag(ItemTags.WOODEN_PRESSURE_PLATES).add(OWBlocks.EBONY_PRESSURE_PLATE.get().asItem());
+        tag(ItemTags.LEAVES).add(OWBlocks.EBONY_LEAVES.get().asItem());
+        tag(ItemTags.SAPLINGS).add(OWBlocks.EBONY_SAPLING.get().asItem());
+        tag(ItemTags.SIGNS).add(OWItems.EBONY_SIGN.get());
+        tag(ItemTags.HANGING_SIGNS).add(OWItems.EBONY_HANGING_SIGN.get());
+        tag(ItemTags.BOATS).add(OWItems.EBONY_BOAT.get());
+        tag(ItemTags.CHEST_BOATS).add(OWItems.EBONY_CHEST_BOAT.get());
+        copy(OWTags.Blocks.CYPRESS_LOGS, OWTags.Items.CYPRESS_LOGS);
+        tag(ItemTags.LOGS_THAT_BURN).addTag(OWTags.Items.CYPRESS_LOGS);
+        tag(ItemTags.PLANKS).add(OWBlocks.CYPRESS_PLANKS.get().asItem());
+        tag(ItemTags.WOODEN_STAIRS).add(OWBlocks.CYPRESS_STAIRS.get().asItem());
+        tag(ItemTags.WOODEN_SLABS).add(OWBlocks.CYPRESS_SLAB.get().asItem());
+        tag(ItemTags.WOODEN_FENCES).add(OWBlocks.CYPRESS_FENCE.get().asItem());
+        tag(ItemTags.FENCE_GATES).add(OWBlocks.CYPRESS_FENCE_GATE.get().asItem());
+        tag(ItemTags.WOODEN_DOORS).add(OWBlocks.CYPRESS_DOOR.get().asItem());
+        tag(ItemTags.WOODEN_TRAPDOORS).add(OWBlocks.CYPRESS_TRAPDOOR.get().asItem());
+        tag(ItemTags.WOODEN_BUTTONS).add(OWBlocks.CYPRESS_BUTTON.get().asItem());
+        tag(ItemTags.WOODEN_PRESSURE_PLATES).add(OWBlocks.CYPRESS_PRESSURE_PLATE.get().asItem());
+        tag(ItemTags.LEAVES).add(OWBlocks.CYPRESS_LEAVES.get().asItem());
+        tag(ItemTags.SAPLINGS).add(OWBlocks.CYPRESS_SAPLING.get().asItem());
+        tag(ItemTags.SIGNS).add(OWItems.CYPRESS_SIGN.get());
+        tag(ItemTags.HANGING_SIGNS).add(OWItems.CYPRESS_HANGING_SIGN.get());
+        tag(ItemTags.BOATS).add(OWItems.CYPRESS_BOAT.get());
+        tag(ItemTags.CHEST_BOATS).add(OWItems.CYPRESS_CHEST_BOAT.get());
+        copy(OWTags.Blocks.BAOBAB_LOGS, OWTags.Items.BAOBAB_LOGS);
+        tag(ItemTags.LOGS_THAT_BURN).addTag(OWTags.Items.BAOBAB_LOGS);
+        tag(ItemTags.PLANKS).add(OWBlocks.BAOBAB_PLANKS.get().asItem());
+        tag(ItemTags.WOODEN_STAIRS).add(OWBlocks.BAOBAB_STAIRS.get().asItem());
+        tag(ItemTags.WOODEN_SLABS).add(OWBlocks.BAOBAB_SLAB.get().asItem());
+        tag(ItemTags.WOODEN_FENCES).add(OWBlocks.BAOBAB_FENCE.get().asItem());
+        tag(ItemTags.FENCE_GATES).add(OWBlocks.BAOBAB_FENCE_GATE.get().asItem());
+        tag(ItemTags.WOODEN_DOORS).add(OWBlocks.BAOBAB_DOOR.get().asItem());
+        tag(ItemTags.WOODEN_TRAPDOORS).add(OWBlocks.BAOBAB_TRAPDOOR.get().asItem());
+        tag(ItemTags.WOODEN_BUTTONS).add(OWBlocks.BAOBAB_BUTTON.get().asItem());
+        tag(ItemTags.WOODEN_PRESSURE_PLATES).add(OWBlocks.BAOBAB_PRESSURE_PLATE.get().asItem());
+        tag(ItemTags.LEAVES).add(OWBlocks.BAOBAB_LEAVES.get().asItem());
+        tag(ItemTags.SAPLINGS).add(OWBlocks.BAOBAB_SAPLING.get().asItem());
+        tag(ItemTags.SIGNS).add(OWItems.BAOBAB_SIGN.get());
+        tag(ItemTags.HANGING_SIGNS).add(OWItems.BAOBAB_HANGING_SIGN.get());
+        tag(ItemTags.BOATS).add(OWItems.BAOBAB_BOAT.get());
+        tag(ItemTags.CHEST_BOATS).add(OWItems.BAOBAB_CHEST_BOAT.get());
+
+
+
         tag(ItemTags.ARROWS)
                 .add(OWItems.TRANQUILIZER_ARROW.get())
                 .add(OWItems.VENOMOUS_ARROW.get());
@@ -78,12 +132,14 @@ public class OWItemTagProvider extends ItemTagsProvider {
 
         tag(ItemTags.DURABILITY_ENCHANTABLE)
                 .add(OWItems.PRIMITIVE_SPEAR.get())
+                .add(OWItems.PRIMITIVE_BOOMERANG.get())
                 .add(OWItems.PRIMITIVE_SICKLE.get())
                 .add(OWItems.PRIMITIVE_SLINGSHOT.get())
                 .add(OWItems.MAYA_BLOWPIPE.get())
                 .add(OWItems.REPTILIAN_DAGGER.get());
         tag(ItemTags.WEAPON_ENCHANTABLE)
                 .add(OWItems.PRIMITIVE_SPEAR.get())
+                .add(OWItems.PRIMITIVE_BOOMERANG.get())
                 .add(OWItems.PRIMITIVE_SICKLE.get())
                 .add(OWItems.PRIMITIVE_SLINGSHOT.get())
                 .add(OWItems.MAYA_BLOWPIPE.get())
@@ -252,6 +308,14 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(Items.GLOW_BERRIES)
                 .add(OWItems.SAVAGE_BERRIES.get());
 
+        tag(OWTags.Items.CASSOWARY_FOOD)
+                .add(Items.APPLE)
+                .add(Items.SWEET_BERRIES)
+                .add(Items.GLOW_BERRIES)
+                .add(Items.MELON_SLICE)
+                .add(Items.CHICKEN)
+                .add(Items.RABBIT);
+
         tag(OWTags.Items.KOMODO_DRAGON_FOOD)
                 .add(Items.BEEF)
                 .add(Items.MUTTON)
@@ -374,6 +438,13 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(Items.SWEET_BERRIES)
                 .add(Items.GLOW_BERRIES)
                 .add(Items.MELON_SLICE);
+
+        tag(OWTags.Items.FENNEC_FOOD)
+                .add(Items.SPIDER_EYE)
+                .add(Items.CHICKEN)
+                .add(Items.RABBIT)
+                .add(Items.SWEET_BERRIES)
+                .add(Items.APPLE);
 
         tag(OWTags.Items.MOLE_FOOD)
                 .add(Items.SPIDER_EYE)

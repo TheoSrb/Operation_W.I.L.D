@@ -205,9 +205,11 @@ public class OWTabsRenderer {
             case "JellyfishEntity" -> Minecraft.getInstance().setScreen(new net.tiew.operationWild.screen.entity.skins.JellyfishSkinsScreen());
             case "OrangutanEntity" -> Minecraft.getInstance().setScreen(new net.tiew.operationWild.screen.entity.skins.OrangutanSkinsScreen());
             case "MoleEntity" -> Minecraft.getInstance().setScreen(new net.tiew.operationWild.screen.entity.skins.MoleSkinsScreen());
+            case "FennecEntity" -> Minecraft.getInstance().setScreen(new net.tiew.operationWild.screen.entity.skins.FennecSkinsScreen());
             case "HammerheadSharkEntity" -> Minecraft.getInstance().setScreen(new HammerheadSharkSkinsScreen());
             case "VultureEntity" -> Minecraft.getInstance().setScreen(new VultureSkinsScreen());
             case "KomodoDragonEntity" -> Minecraft.getInstance().setScreen(new KomodoDragonSkinsScreen());
+            case "CassowaryEntity" -> Minecraft.getInstance().setScreen(new net.tiew.operationWild.screen.entity.skins.CassowarySkinsScreen());
             case "RedPandaEntity"  -> Minecraft.getInstance().setScreen(new RedPandaSkinsScreen());
             default -> Minecraft.getInstance().player.sendSystemMessage(
                     Component.translatable("tooltip.noSkins").withStyle(Style.EMPTY).withColor(0xFF0000));

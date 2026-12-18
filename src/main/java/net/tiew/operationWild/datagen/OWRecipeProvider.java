@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.block.OWBlocks;
+import net.tiew.operationWild.core.OWTags;
 import net.tiew.operationWild.item.OWItems;
 
 import java.util.List;
@@ -299,6 +300,13 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .unlockedBy(getHasName(OWItems.KODIAK_COAT.get()), has(OWItems.KODIAK_COAT.get())).save(recipeOutput);
 
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, OWItems.PRIMITIVE_BOOMERANG.get(), 1)
+                .pattern("*F")
+                .pattern(" *")
+                .define('F', OWItems.PLANT_FIBER.get())
+                .define('*', Items.STICK)
+                .unlockedBy(getHasName(OWItems.PLANT_FIBER.get()), has(OWItems.PLANT_FIBER.get())).save(recipeOutput);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, OWItems.PRIMITIVE_SLINGSHOT.get(), 1)
                 .pattern("* *")
                 .pattern("SFS")
@@ -349,6 +357,10 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .pattern(" P ")
                 .pattern("   ")
                 .define('P', OWBlocks.REDWOOD_LOG.get()).unlockedBy(getHasName(OWBlocks.REDWOOD_LOG.get()), has(OWBlocks.REDWOOD_LOG.get())).save(recipeOutput);
+
+        ebonyRecipes(recipeOutput);
+        cypressRecipes(recipeOutput);
+        baobabRecipes(recipeOutput);
 
         stairBuilder(OWBlocks.REDWOOD_STAIRS.get(), Ingredient.of(OWBlocks.REDWOOD_PLANKS)).group("redwood_planks")
                 .unlockedBy("has_redwood_planks", has(OWBlocks.REDWOOD_PLANKS)).save(recipeOutput);
@@ -522,4 +534,70 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
         }
     }
 
+
+    private void ebonyRecipes(RecipeOutput recipeOutput) {
+        String group = "ebony_planks";
+        var planks = OWBlocks.EBONY_PLANKS.get();
+        String hasPlanks = getHasName(planks);
+
+        planksFromLogs(recipeOutput, planks, OWTags.Items.EBONY_LOGS, 4);
+        woodFromLogs(recipeOutput, OWBlocks.EBONY_WOOD.get(), OWBlocks.EBONY_LOG.get());
+        woodFromLogs(recipeOutput, OWBlocks.STRIPPED_EBONY_WOOD.get(), OWBlocks.STRIPPED_EBONY_LOG.get());
+        stairBuilder(OWBlocks.EBONY_STAIRS.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        slab(recipeOutput, RecipeCategory.BUILDING_BLOCKS, OWBlocks.EBONY_SLAB.get(), planks);
+        buttonBuilder(OWBlocks.EBONY_BUTTON.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        pressurePlate(recipeOutput, OWBlocks.EBONY_PRESSURE_PLATE.get(), planks);
+        fenceBuilder(OWBlocks.EBONY_FENCE.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        fenceGateBuilder(OWBlocks.EBONY_FENCE_GATE.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        doorBuilder(OWBlocks.EBONY_DOOR.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        trapdoorBuilder(OWBlocks.EBONY_TRAPDOOR.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        signBuilder(OWItems.EBONY_SIGN.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        hangingSign(recipeOutput, OWItems.EBONY_HANGING_SIGN.get(), OWBlocks.STRIPPED_EBONY_LOG.get());
+        woodenBoat(recipeOutput, OWItems.EBONY_BOAT.get(), planks);
+        chestBoat(recipeOutput, OWItems.EBONY_CHEST_BOAT.get(), OWItems.EBONY_BOAT.get());
+    }
+
+    private void cypressRecipes(RecipeOutput recipeOutput) {
+        String group = "cypress_planks";
+        var planks = OWBlocks.CYPRESS_PLANKS.get();
+        String hasPlanks = getHasName(planks);
+
+        planksFromLogs(recipeOutput, planks, OWTags.Items.CYPRESS_LOGS, 4);
+        woodFromLogs(recipeOutput, OWBlocks.CYPRESS_WOOD.get(), OWBlocks.CYPRESS_LOG.get());
+        woodFromLogs(recipeOutput, OWBlocks.STRIPPED_CYPRESS_WOOD.get(), OWBlocks.STRIPPED_CYPRESS_LOG.get());
+        stairBuilder(OWBlocks.CYPRESS_STAIRS.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        slab(recipeOutput, RecipeCategory.BUILDING_BLOCKS, OWBlocks.CYPRESS_SLAB.get(), planks);
+        buttonBuilder(OWBlocks.CYPRESS_BUTTON.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        pressurePlate(recipeOutput, OWBlocks.CYPRESS_PRESSURE_PLATE.get(), planks);
+        fenceBuilder(OWBlocks.CYPRESS_FENCE.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        fenceGateBuilder(OWBlocks.CYPRESS_FENCE_GATE.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        doorBuilder(OWBlocks.CYPRESS_DOOR.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        trapdoorBuilder(OWBlocks.CYPRESS_TRAPDOOR.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        signBuilder(OWItems.CYPRESS_SIGN.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        hangingSign(recipeOutput, OWItems.CYPRESS_HANGING_SIGN.get(), OWBlocks.STRIPPED_CYPRESS_LOG.get());
+        woodenBoat(recipeOutput, OWItems.CYPRESS_BOAT.get(), planks);
+        chestBoat(recipeOutput, OWItems.CYPRESS_CHEST_BOAT.get(), OWItems.CYPRESS_BOAT.get());
+    }
+
+    private void baobabRecipes(RecipeOutput recipeOutput) {
+        String group = "baobab_planks";
+        var planks = OWBlocks.BAOBAB_PLANKS.get();
+        String hasPlanks = getHasName(planks);
+
+        planksFromLogs(recipeOutput, planks, OWTags.Items.BAOBAB_LOGS, 4);
+        woodFromLogs(recipeOutput, OWBlocks.BAOBAB_WOOD.get(), OWBlocks.BAOBAB_LOG.get());
+        woodFromLogs(recipeOutput, OWBlocks.STRIPPED_BAOBAB_WOOD.get(), OWBlocks.STRIPPED_BAOBAB_LOG.get());
+        stairBuilder(OWBlocks.BAOBAB_STAIRS.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        slab(recipeOutput, RecipeCategory.BUILDING_BLOCKS, OWBlocks.BAOBAB_SLAB.get(), planks);
+        buttonBuilder(OWBlocks.BAOBAB_BUTTON.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        pressurePlate(recipeOutput, OWBlocks.BAOBAB_PRESSURE_PLATE.get(), planks);
+        fenceBuilder(OWBlocks.BAOBAB_FENCE.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        fenceGateBuilder(OWBlocks.BAOBAB_FENCE_GATE.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        doorBuilder(OWBlocks.BAOBAB_DOOR.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        trapdoorBuilder(OWBlocks.BAOBAB_TRAPDOOR.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        signBuilder(OWItems.BAOBAB_SIGN.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        hangingSign(recipeOutput, OWItems.BAOBAB_HANGING_SIGN.get(), OWBlocks.STRIPPED_BAOBAB_LOG.get());
+        woodenBoat(recipeOutput, OWItems.BAOBAB_BOAT.get(), planks);
+        chestBoat(recipeOutput, OWItems.BAOBAB_CHEST_BOAT.get(), OWItems.BAOBAB_BOAT.get());
+    }
 }

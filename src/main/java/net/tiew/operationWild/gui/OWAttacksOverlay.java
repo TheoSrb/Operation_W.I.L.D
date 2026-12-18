@@ -386,6 +386,20 @@ public class OWAttacksOverlay {
                 }
             }
 
+            if (attack.getId() == OWAttacksHandler.FENNEC_POUNCE_ID
+                    && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.FennecEntity pounceFennec) {
+                if (OWAttackLogic.isFennecPounceCharging() && OWAttackLogic.fennecPounceEntityId() == pounceFennec.getId()) {
+                    fillProgress = OWAttackLogic.fennecPounceHoldProgress();
+                    isGlowing = fillProgress >= 1.0f;
+                } else if (pounceFennec.isPouncing()) {
+                    fillProgress = 1.0f;
+                    isGlowing = pounceFennec.getPouncePhase() != net.tiew.operationWild.entity.animals.terrestrial.FennecEntity.POUNCE_RETURN;
+                } else if (pounceFennec.getPounceCooldown() > 0) {
+                    fillProgress = 1.0f - (float) pounceFennec.getPounceCooldown() / OWAttacksConstants.Fennec.POUNCE_COOLDOWN_TICKS;
+                    isGlowing = false;
+                }
+            }
+
             if (attack.getId() == OWAttacksHandler.TOUCAN_LIFT_ID
                     && entity instanceof net.tiew.operationWild.entity.animals.flying.ToucanEntity liftToucan) {
                 if (OWAttackLogic.isToucanLiftCharging() && OWAttackLogic.toucanLiftEntityId() == liftToucan.getId()) {

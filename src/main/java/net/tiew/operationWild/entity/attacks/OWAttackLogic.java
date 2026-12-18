@@ -531,6 +531,7 @@ public class OWAttackLogic {
         OWBountyClient.tick(mc);
         tickDeferredRightPress(mc);
         tickMoleToss(mc);
+        tickFennecPounce(mc);
         tickToucanLift(mc);
         tickJellyfishArc(mc);
 
@@ -2657,6 +2658,73 @@ public class OWAttackLogic {
         PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.MOLE_SECONDARY_ID, OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
     }
 
+    private static long fennecPounceChargeStartMs = -1L;
+    private static int fennecPounceEntityId = -1;
+
+    public static boolean isFennecPounceCharging() {
+        return fennecPounceChargeStartMs >= 0L;
+    }
+
+    public static int fennecPounceEntityId() {
+        return fennecPounceEntityId;
+    }
+
+    public static boolean isFennecPounceArmed() {
+        return isFennecPounceCharging() && System.currentTimeMillis() - fennecPounceChargeStartMs >= OWAttacksConstants.Fennec.POUNCE_CHARGE_MIN_MS;
+    }
+
+    public static float fennecPounceFactor() {
+        if (!isFennecPounceCharging()) return 0f;
+        long held = System.currentTimeMillis() - fennecPounceChargeStartMs;
+        return net.minecraft.util.Mth.clamp((held - OWAttacksConstants.Fennec.POUNCE_CHARGE_MIN_MS)
+                / (float) (OWAttacksConstants.Fennec.POUNCE_CHARGE_MAX_MS - OWAttacksConstants.Fennec.POUNCE_CHARGE_MIN_MS), 0f, 1f);
+    }
+
+    public static float fennecPounceHoldProgress() {
+        if (!isFennecPounceCharging()) return 0f;
+        return net.minecraft.util.Mth.clamp((System.currentTimeMillis() - fennecPounceChargeStartMs)
+                / (float) OWAttacksConstants.Fennec.POUNCE_CHARGE_MAX_MS, 0f, 1f);
+    }
+
+    private static void beginFennecPounce(net.tiew.operationWild.entity.animals.terrestrial.FennecEntity fennec) {
+        int id = OWAttacksHandler.FENNEC_POUNCE_ID;
+        if (!fennec.canStartPounce()) {
+            recordAttackClick(id, true);
+            return;
+        }
+        if (fennec.lacksVitalEnergyFor(OWAttacksConstants.Fennec.POUNCE_ENERGY)) {
+            fennec.canShowVitalEnergyLack = true;
+            recordAttackClick(id, true);
+            return;
+        }
+        fennecPounceChargeStartMs = System.currentTimeMillis();
+        fennecPounceEntityId = fennec.getId();
+        PacketDistributor.sendToServer(new OWAttackPacket(id, OWAttackPacket.ACTION_CHARGE_START, 0f));
+        recordAttackClick(id, false);
+    }
+
+    private static void releaseFennecPounce(net.tiew.operationWild.entity.animals.terrestrial.FennecEntity fennec) {
+        boolean armed = isFennecPounceArmed();
+        float factor = fennecPounceFactor();
+        fennecPounceChargeStartMs = -1L;
+        if (!armed || !fennec.isCarried()) {
+            PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.FENNEC_POUNCE_ID, OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
+            return;
+        }
+        PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.FENNEC_POUNCE_ID, OWAttackPacket.ACTION_CHARGE_RELEASE, factor));
+    }
+
+    private static void tickFennecPounce(Minecraft mc) {
+        if (!isFennecPounceCharging()) return;
+        boolean valid = mc.player != null && mc.level != null && mc.screen == null
+                && mc.level.getEntity(fennecPounceEntityId) instanceof net.tiew.operationWild.entity.animals.terrestrial.FennecEntity fennec
+                && fennec.getVehicle() == mc.player
+                && System.currentTimeMillis() - fennecPounceChargeStartMs < 30_000L;
+        if (valid) return;
+        fennecPounceChargeStartMs = -1L;
+        PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.FENNEC_POUNCE_ID, OWAttackPacket.ACTION_CHARGE_CANCEL, 0f));
+    }
+
     private static long toucanLiftChargeStartMs = -1L;
     private static int toucanLiftEntityId = -1;
 
@@ -3078,6 +3146,37 @@ public class OWAttackLogic {
             if (targetsInteractiveBlock(mc)) return;
 
             if (!isRefusalLocked(OWAttacksHandler.TOUCAN_LIFT_ID)) beginToucanLift(toucan);
+            event.setCanceled(true);
+            return;
+        }
+
+        if (owEntity instanceof net.tiew.operationWild.entity.animals.terrestrial.FennecEntity fennec && (fennec.isCarried() || fennec.isPouncing())) {
+            if (event.getButton() != GLFW.GLFW_MOUSE_BUTTON_RIGHT) return;
+            if (event.getAction() == GLFW.GLFW_RELEASE) {
+                if (fennecPounceChargeStartMs >= 0L) releaseFennecPounce(fennec);
+                return;
+            }
+            if (event.getAction() != GLFW.GLFW_PRESS) return;
+
+            if (fennec.isPouncing()) {
+                boolean recallable = fennec.getPouncePhase() != net.tiew.operationWild.entity.animals.terrestrial.FennecEntity.POUNCE_RETURN;
+                if (recallable) PacketDistributor.sendToServer(new OWAttackPacket(OWAttacksHandler.FENNEC_POUNCE_ID, OWAttackPacket.ACTION_EXECUTE, 0f));
+                recordAttackClick(OWAttacksHandler.FENNEC_POUNCE_ID, !recallable);
+                event.setCanceled(true);
+                return;
+            }
+
+            if (net.tiew.operationWild.event.OWItemUseRestrictions.holdsRightClickItem(mc.player)) return;
+            if (mc.hitResult != null && mc.hitResult.getType() == net.minecraft.world.phys.HitResult.Type.ENTITY) return;
+            if (mc.player.isShiftKeyDown()) {
+                if (!mc.player.getMainHandItem().isEmpty()) return;
+                PacketDistributor.sendToServer(new net.tiew.operationWild.networking.packets.to_server.RedPandaDismountPacket());
+                event.setCanceled(true);
+                return;
+            }
+            if (targetsInteractiveBlock(mc)) return;
+
+            if (!isRefusalLocked(OWAttacksHandler.FENNEC_POUNCE_ID)) beginFennecPounce(fennec);
             event.setCanceled(true);
             return;
         }

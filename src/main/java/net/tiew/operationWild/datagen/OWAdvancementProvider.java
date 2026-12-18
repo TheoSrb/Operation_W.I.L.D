@@ -109,6 +109,8 @@ public class OWAdvancementProvider extends AdvancementProvider {
             AdvancementHolder giraffeTamingAdvancement =
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.GIRAFFE_SPAWN_EGG.get(), OWEntityRegistry.GIRAFFE.get(), "watchtower", AdvancementType.GOAL);
 
+            AdvancementHolder cassowaryTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.CASSOWARY_SPAWN_EGG.get(), OWEntityRegistry.CASSOWARY.get(), "living_dagger", AdvancementType.GOAL);
             AdvancementHolder komodoDragonTamingAdvancement =
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.KOMODO_DRAGON_SPAWN_EGG.get(), OWEntityRegistry.KOMODO_DRAGON.get(), "living_venom", AdvancementType.GOAL);
 
@@ -148,6 +150,9 @@ public class OWAdvancementProvider extends AdvancementProvider {
 
             AdvancementHolder moleTamingAdvancement =
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.MOLE_SPAWN_EGG.get(), OWEntityRegistry.MOLE.get(), "living_shovel", AdvancementType.GOAL);
+
+            AdvancementHolder fennecTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.FENNEC_SPAWN_EGG.get(), OWEntityRegistry.FENNEC.get(), "desert_ears", AdvancementType.GOAL);
 
             AdvancementHolder toucanTamingAdvancement =
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.TOUCAN_SPAWN_EGG.get(), OWEntityRegistry.TOUCAN.get(), "tropical_crown", AdvancementType.GOAL);

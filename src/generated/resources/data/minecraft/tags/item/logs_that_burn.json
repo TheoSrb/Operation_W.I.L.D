@@ -3,6 +3,9 @@
     "ow:redwood_wood",
     "ow:redwood_log",
     "ow:stripped_redwood_log",
-    "ow:stripped_redwood_wood"
+    "ow:stripped_redwood_wood",
+    "#ow:ebony_logs",
+    "#ow:cypress_logs",
+    "#ow:baobab_logs"
   ]
 }

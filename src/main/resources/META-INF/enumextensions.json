@@ -17,6 +17,33 @@
         "class": "net/tiew/operationWild/item/client/SyringeRifleArmPoses",
         "field": "RELOAD"
       }
+    },
+    {
+      "enum": "net/minecraft/world/entity/vehicle/Boat$Type",
+      "name": "OW_EBONY",
+      "constructor": "(Ljava/util/function/Supplier;Ljava/lang/String;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Z)V",
+      "parameters": {
+        "class": "net/tiew/operationWild/entity/vehicle/OWBoatTypes",
+        "field": "EBONY"
+      }
+    },
+    {
+      "enum": "net/minecraft/world/entity/vehicle/Boat$Type",
+      "name": "OW_CYPRESS",
+      "constructor": "(Ljava/util/function/Supplier;Ljava/lang/String;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Z)V",
+      "parameters": {
+        "class": "net/tiew/operationWild/entity/vehicle/OWBoatTypes",
+        "field": "CYPRESS"
+      }
+    },
+    {
+      "enum": "net/minecraft/world/entity/vehicle/Boat$Type",
+      "name": "OW_BAOBAB",
+      "constructor": "(Ljava/util/function/Supplier;Ljava/lang/String;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Z)V",
+      "parameters": {
+        "class": "net/tiew/operationWild/entity/vehicle/OWBoatTypes",
+        "field": "BAOBAB"
+      }
     }
   ]
 }

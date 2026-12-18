@@ -478,6 +478,9 @@ public class OWRendererUtils {
             case "RhinocerosEntity" -> {
                 return "entity.ow.rhinoceros";
             }
+            case "CassowaryEntity" -> {
+                return "entity.ow.cassowary";
+            }
             case "KomodoDragonEntity" -> {
                 return "entity.ow.komodo_dragon";
             }
@@ -513,6 +516,9 @@ public class OWRendererUtils {
             }
             case "OrangutanEntity" -> {
                 return "entity.ow.orangutan";
+            }
+            case "FennecEntity" -> {
+                return "entity.ow.fennec";
             }
             case "MoleEntity" -> {
                 return "entity.ow.mole";

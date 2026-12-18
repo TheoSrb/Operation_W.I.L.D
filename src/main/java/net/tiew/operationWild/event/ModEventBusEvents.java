@@ -25,6 +25,11 @@ public class ModEventBusEvents {
     }
 
     @SubscribeEvent
+    public static void addBlocksToBlockEntityTypes(net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent event) {
+        net.tiew.operationWild.block.OWWoodSetup.addSignBlocks(event);
+    }
+
+    @SubscribeEvent
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(OWEntityRegistry.CROCODILE.get(), CrocodileEntity.createAttributes().build());
         event.put(OWEntityRegistry.ORCA.get(), OrcaEntity.createAttributes().build());
@@ -39,6 +44,7 @@ public class ModEventBusEvents {
         event.put(OWEntityRegistry.PEACOCK.get(), PeacockEntity.createAttributes().build());
         event.put(OWEntityRegistry.GIRAFFE.get(), net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity.createAttributes().build());
         event.put(OWEntityRegistry.KOMODO_DRAGON.get(), net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.createAttributes().build());
+        event.put(OWEntityRegistry.CASSOWARY.get(), net.tiew.operationWild.entity.animals.terrestrial.CassowaryEntity.createAttributes().build());
         event.put(OWEntityRegistry.RHINOCEROS.get(), net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity.createAttributes().build());
         event.put(OWEntityRegistry.WALRUS.get(), net.tiew.operationWild.entity.animals.aquatic.WalrusEntity.createAttributes().build());
         event.put(OWEntityRegistry.MANTA.get(), net.tiew.operationWild.entity.animals.aquatic.MantaEntity.createAttributes().build());
@@ -47,6 +53,7 @@ public class ModEventBusEvents {
         event.put(OWEntityRegistry.SLOTH.get(), net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.createAttributes().build());
         event.put(OWEntityRegistry.ORANGUTAN.get(), net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.createAttributes().build());
         event.put(OWEntityRegistry.MOLE.get(), net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.createAttributes().build());
+        event.put(OWEntityRegistry.FENNEC.get(), net.tiew.operationWild.entity.animals.terrestrial.FennecEntity.createAttributes().build());
         event.put(OWEntityRegistry.HAMMERHEAD_SHARK.get(), net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.createAttributes().build());
         event.put(OWEntityRegistry.VULTURE.get(), net.tiew.operationWild.entity.animals.flying.VultureEntity.createAttributes().build());
         event.put(OWEntityRegistry.TOUCAN.get(), net.tiew.operationWild.entity.animals.flying.ToucanEntity.createAttributes().build());
@@ -59,6 +66,8 @@ public class ModEventBusEvents {
         event.put(OWEntityRegistry.BOA_TAIL_PART.get(), BoaTailPart.bakeAttributes().build());
         event.put(OWEntityRegistry.SEABUG.get(), SeaBugEntity.createAttributes().build());
         event.put(OWEntityRegistry.PLANT_EMPRESS.get(), PlantEmpressEntity.createAttributes().build());
+        event.put(OWEntityRegistry.MORVETH.get(), net.tiew.operationWild.entity.bosses.MorvethEntity.createAttributes().build());
+        event.put(OWEntityRegistry.MAYA_GUARDIAN.get(), net.tiew.operationWild.entity.bosses.MayaGuardianEntity.createAttributes().build());
 
         event.put(OWEntityRegistry.SEABUG_SHARD_0.get(), SeaBugShard0Entity.createAttributes().build());
         event.put(OWEntityRegistry.SEABUG_SHARD_1.get(), SeaBugShard1Entity.createAttributes().build());
@@ -83,11 +92,19 @@ public class ModEventBusEvents {
                 Animal::checkAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
         event.register(OWEntityRegistry.GORILLA.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Animal::checkAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
+        event.register(OWEntityRegistry.TIGER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Animal::checkAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
         event.register(OWEntityRegistry.RED_PANDA.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 RedPandaEntity::checkRedPandaSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
         event.register(OWEntityRegistry.CHAMELEON.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Animal::checkAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
         event.register(OWEntityRegistry.TARANTULA.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Animal::checkAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
+        event.register(OWEntityRegistry.TOUCAN.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Animal::checkAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
+        event.register(OWEntityRegistry.SLOTH.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Animal::checkAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
+        event.register(OWEntityRegistry.ORANGUTAN.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Animal::checkAnimalSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
         event.register(OWEntityRegistry.ORCA.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR,
                 OrcaEntity::checkOrcaSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);

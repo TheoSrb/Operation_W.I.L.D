@@ -48,7 +48,7 @@ public final class WhaleVoyageChart {
     private static final float COAST_PENALTY = 0.75f;
     private static final float FROZEN_COST = 2.5f;
     private static final float SHALLOW_COST = 2.5f;
-    private static final int SAMPLES = 4;
+    public static final int SAMPLES = 4;
     private static final int OPEN_SAMPLES = 10;
     private static final int TYPE_MASK = 0x0F;
     private static final int BLOCK_X = 0x10;
@@ -71,7 +71,8 @@ public final class WhaleVoyageChart {
     public final int originZ;
     public final byte[] cells;
     public int revision;
-    private long[] missing = new long[0];
+    private long[] tileKeys = new long[0];
+    private int[] tileVersions = new int[0];
     private int[] liveIndex = new int[0];
     private byte[] liveValue = new byte[0];
 
@@ -105,34 +106,48 @@ public final class WhaleVoyageChart {
         int maxTileZ = Math.floorDiv(originCellZ + SIZE - 1, tile);
         double focusX = (double) centerChunkX / tile;
         double focusZ = (double) centerChunkZ / tile;
-        List<Long> missing = new ArrayList<>();
+        int count = (maxTileX - minTileX + 1) * (maxTileZ - minTileZ + 1);
+        chart.tileKeys = new long[count];
+        chart.tileVersions = new int[count];
+        int slot = 0;
         for (int tz = minTileZ; tz <= maxTileZ; tz++) {
             for (int tx = minTileX; tx <= maxTileX; tx++) {
                 long key = WhaleChartAtlas.key(tx, tz);
+                int version = atlas.version(key);
                 byte[] known = atlas.get(key);
-                if (known != null) {
-                    chart.copyTile(tx, tz, known);
-                } else {
-                    missing.add(key);
-                    atlas.request(level, key, Math.hypot(tx + 0.5 - focusX, tz + 0.5 - focusZ));
-                }
+                chart.tileKeys[slot] = key;
+                chart.tileVersions[slot++] = known == null ? 0 : version;
+                if (known != null) chart.copyTile(tx, tz, known);
+                atlas.request(level, key, Math.hypot(tx + 0.5 - focusX, tz + 0.5 - focusZ));
             }
         }
-        chart.missing = missing.stream().mapToLong(Long::longValue).toArray();
         int radius = Math.min(HALF, level.getServer().getPlayerList().getViewDistance() + 1);
         int seaLevel = level.getSeaLevel();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         List<Integer> liveIndex = new ArrayList<>();
         List<Byte> liveValue = new ArrayList<>();
-        for (int dz = -radius; dz <= radius; dz++) {
-            for (int dx = -radius; dx <= radius; dx++) {
-                LevelChunk chunk = level.getChunkSource().getChunkNow(centerChunkX + dx, centerChunkZ + dz);
-                if (chunk == null) continue;
-                int index = (HALF + dz) * SIZE + HALF + dx;
-                byte value = sampleLoaded(chunk, pos, (centerChunkX + dx) * CELL, (centerChunkZ + dz) * CELL, seaLevel);
-                cells[index] = value;
-                liveIndex.add(index);
-                liveValue.add(value);
+        java.util.Set<Long> visited = new java.util.HashSet<>();
+        List<int[]> centers = new ArrayList<>();
+        centers.add(new int[]{centerChunkX, centerChunkZ});
+        for (net.minecraft.server.level.ServerPlayer player : level.players()) {
+            centers.add(new int[]{player.getBlockX() >> 4, player.getBlockZ() >> 4});
+        }
+        for (int[] center : centers) {
+            for (int dz = -radius; dz <= radius; dz++) {
+                for (int dx = -radius; dx <= radius; dx++) {
+                    int chunkX = center[0] + dx;
+                    int chunkZ = center[1] + dz;
+                    int i = chunkX - originCellX;
+                    int j = chunkZ - originCellZ;
+                    if (i < 0 || j < 0 || i >= SIZE || j >= SIZE || !visited.add(((long) chunkX << 32) | (chunkZ & 0xFFFFFFFFL))) continue;
+                    LevelChunk chunk = level.getChunkSource().getChunkNow(chunkX, chunkZ);
+                    if (chunk == null) continue;
+                    int index = j * SIZE + i;
+                    byte value = sampleLoaded(chunk, pos, chunkX * CELL, chunkZ * CELL, seaLevel);
+                    cells[index] = value;
+                    liveIndex.add(index);
+                    liveValue.add(value);
+                }
             }
         }
         chart.liveIndex = liveIndex.stream().mapToInt(Integer::intValue).toArray();
@@ -142,25 +157,29 @@ public final class WhaleVoyageChart {
     }
 
     public boolean isSounding() {
-        return this.missing.length > 0;
+        for (int version : this.tileVersions) if (version == 0) return true;
+        return false;
     }
 
     public List<int[]> applyReady(WhaleChartAtlas atlas) {
-        if (this.missing.length == 0) return List.of();
         List<int[]> regions = new ArrayList<>();
-        int kept = 0;
-        for (long key : this.missing) {
+        for (int k = 0; k < this.tileKeys.length; k++) {
+            long key = this.tileKeys[k];
+            int version = atlas.version(key);
+            if (version == this.tileVersions[k]) continue;
             byte[] tile = atlas.get(key);
-            if (tile == null) {
-                this.missing[kept++] = key;
-                continue;
+            if (tile == null) continue;
+            this.tileVersions[k] = version;
+            int[] region = copyTile(WhaleChartAtlas.tileX(key), WhaleChartAtlas.tileZ(key), tile);
+            for (int l = 0; l < this.liveIndex.length; l++) {
+                int index = this.liveIndex[l];
+                int i = index % SIZE;
+                int j = index / SIZE;
+                if (i >= region[0] && j >= region[1] && i < region[0] + region[2] && j < region[1] + region[3]) this.cells[index] = this.liveValue[l];
             }
-            regions.add(copyTile(WhaleChartAtlas.tileX(key), WhaleChartAtlas.tileZ(key), tile));
+            regions.add(region);
         }
-        if (regions.isEmpty()) return regions;
-        this.missing = Arrays.copyOf(this.missing, kept);
-        for (int k = 0; k < this.liveIndex.length; k++) this.cells[this.liveIndex[k]] = this.liveValue[k];
-        this.revision++;
+        if (!regions.isEmpty()) this.revision++;
         return regions;
     }
 
@@ -231,21 +250,33 @@ public final class WhaleVoyageChart {
 
     private static byte sampleLoaded(LevelChunk chunk, BlockPos.MutableBlockPos pos, int cellX, int cellZ, int seaLevel) {
         int step = CELL / SAMPLES;
-        int bestDepth = -1;
-        int iced = 0;
-        int land = 0;
-        int open = 0;
-        boolean[] swim = new boolean[SAMPLES * SAMPLES];
+        int[] depths = new int[SAMPLES * SAMPLES];
         for (int a = 0; a < SAMPLES; a++) {
             for (int b = 0; b < SAMPLES; b++) {
-                int depth = waterDepth(chunk, pos, cellX + step / 2 + a * step, cellZ + step / 2 + b * step);
-                if (depth == ICED) iced++;
-                else if (depth < 0) land++;
-                else bestDepth = Math.max(bestDepth, depth);
-                if (depth >= WHALE_DEPTH) {
-                    swim[b * SAMPLES + a] = true;
-                    open++;
-                }
+                depths[b * SAMPLES + a] = waterDepth(chunk, pos, cellX + step / 2 + a * step, cellZ + step / 2 + b * step);
+            }
+        }
+        int x = cellX + CELL / 2;
+        int z = cellZ + CELL / 2;
+        int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+        Holder<Biome> biome = chunk.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(Math.max(top, seaLevel)), QuartPos.fromBlock(z));
+        return classify(depths, biome.is(Biomes.FROZEN_OCEAN) || biome.is(Biomes.DEEP_FROZEN_OCEAN), classifyBiome(biome, false));
+    }
+
+    static byte classify(int[] depths, boolean frozen, byte land) {
+        int bestDepth = -1;
+        int iced = 0;
+        int dry = 0;
+        int open = 0;
+        boolean[] swim = new boolean[SAMPLES * SAMPLES];
+        for (int k = 0; k < SAMPLES * SAMPLES; k++) {
+            int depth = depths[k];
+            if (depth == ICED) iced++;
+            else if (depth < 0) dry++;
+            else bestDepth = Math.max(bestDepth, depth);
+            if (depth >= WHALE_DEPTH) {
+                swim[k] = true;
+                open++;
             }
         }
         int flags = 0;
@@ -274,18 +305,14 @@ public final class WhaleVoyageChart {
             if (!columnAcross) flags |= BLOCK_Z;
             if ((rowAcross || columnAcross) && !wide) flags |= NARROW;
         }
-        int x = cellX + CELL / 2;
-        int z = cellZ + CELL / 2;
-        int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
-        Holder<Biome> biome = chunk.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(Math.max(top, seaLevel)), QuartPos.fromBlock(z));
         if (bestDepth >= MIN_DEPTH) {
-            if (biome.is(Biomes.FROZEN_OCEAN) || biome.is(Biomes.DEEP_FROZEN_OCEAN)) return (byte) (FROZEN | flags);
+            if (frozen) return (byte) (FROZEN | flags);
             return (byte) ((bestDepth >= DEEP_DEPTH ? DEEP : OCEAN) | flags);
         }
         if (bestDepth >= WHALE_DEPTH) return (byte) (SHALLOW | flags);
-        if (iced > 0 && iced >= land) return ICE;
-        if (bestDepth >= 0 && land < SAMPLES * SAMPLES / 2) return SHOAL;
-        return classifyBiome(biome, false);
+        if (iced > 0 && iced >= dry) return ICE;
+        if (bestDepth >= 0 && dry < SAMPLES * SAMPLES / 2) return SHOAL;
+        return land;
     }
 
     private static final int ICED = -2;

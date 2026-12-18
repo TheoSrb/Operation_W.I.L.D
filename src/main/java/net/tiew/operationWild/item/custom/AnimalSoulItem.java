@@ -4,7 +4,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -15,12 +14,6 @@ import net.tiew.operationWild.component.SoulData;
 
 import java.util.List;
 
-/**
- * Item Âme : porte le {@link SoulData} d'un compagnon mort (capturé génériquement par
- * {@code OWEntity.captureSoul()}). Un clic droit n'ouvre PAS une résurrection instantanée :
- * il ouvre l'Écran de Communion d'où le joueur lance le Rituel de Communion (défense par
- * vagues). Voir {@code ResurrectionRitual}.
- */
 public class AnimalSoulItem extends Item {
 
     public AnimalSoulItem(Properties properties) {
@@ -48,6 +41,7 @@ public class AnimalSoulItem extends Item {
             case "peacock" -> 0x464BC1;
             case "giraffe" -> 0xE0AF7B;
             case "komodo_dragon" -> 0x706964;
+            case "cassowary" -> 0x474C57;
             case "rhinoceros" -> 0x6F7680;
             case "walrus" -> 0x915C48;
             case "vulture" -> 0x694235;
@@ -75,23 +69,10 @@ public class AnimalSoulItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         SoulData data = getSoul(stack);
         if (data.isEmpty()) return InteractionResultHolder.pass(stack);
-
-        // Pendant un rituel en cours, l'Âme n'est pas utilisable (pas d'ouverture d'écran).
-        if (net.tiew.operationWild.gui.ClientRitualState.active) return InteractionResultHolder.pass(stack);
-
-        // L'Amulette de Résurrection doit être portée : sinon, l'item ne fait rien (aucun écran).
-        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
-        boolean wearingAmulet = !chest.isEmpty()
-                && chest.is(net.tiew.operationWild.item.OWItems.RESURRECTION_AMULET.get());
-        if (!wearingAmulet) return InteractionResultHolder.pass(stack);
-
-        // L'écran de communion est purement client : il enverra le StartRitualPacket à la validation.
-        // On passe par un hook client dédié (OWClientHooks) pour ne PAS référencer de classe Screen
-        // directement ici : sinon la vérification du bytecode de cet item ferait planter le serveur dédié.
         if (level.isClientSide) {
-            net.tiew.operationWild.client.OWClientHooks.openRitualCommunion(data);
+            net.tiew.operationWild.client.OWClientHooks.openResurrectionAmulet(data.originalUuid());
         }
-        return InteractionResultHolder.success(stack);
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
     @Override

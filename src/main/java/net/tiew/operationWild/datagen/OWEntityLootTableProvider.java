@@ -100,7 +100,9 @@ public class OWEntityLootTableProvider extends EntityLootSubProvider {
         );
         this.add(OWEntityRegistry.SLOTH.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.MOLE.get(), LootTable.lootTable());
+        this.add(OWEntityRegistry.FENNEC.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.TOUCAN.get(), LootTable.lootTable());
+        this.add(OWEntityRegistry.CASSOWARY.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.KOMODO_DRAGON.get(), LootTable.lootTable()
                 .withPool(createBasicPool(OWItems.VENOMOUS_GLANDS.get(), 1.0F, 2.0F, true))
         );
@@ -125,6 +127,8 @@ public class OWEntityLootTableProvider extends EntityLootSubProvider {
         this.add(OWEntityRegistry.SEABUG_SHARD_1.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.SEABUG_SHARD_2.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.PLANT_EMPRESS.get(), LootTable.lootTable());
+        this.add(OWEntityRegistry.MORVETH.get(), LootTable.lootTable());
+        this.add(OWEntityRegistry.MAYA_GUARDIAN.get(), LootTable.lootTable());
 
     }
 

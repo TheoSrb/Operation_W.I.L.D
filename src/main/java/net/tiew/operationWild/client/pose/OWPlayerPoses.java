@@ -34,6 +34,7 @@ public final class OWPlayerPoses {
             OWGrabbedPoses.KANGAROO,
             OWAirbornePoses.FLIGHT,
             OWSpearThrowPose.INSTANCE,
+            OWBoomerangThrowPose.INSTANCE,
             OWVultureLaunchPose.INSTANCE,
             OWMoleTossPose.INSTANCE,
             OWToucanFlightPoses.LIFT,
@@ -49,6 +50,7 @@ public final class OWPlayerPoses {
             OWShoulderPetPose.INSTANCE);
 
     private static final int SPEAR_THROW = POSES.indexOf(OWSpearThrowPose.INSTANCE);
+    private static final int BOOMERANG_THROW = POSES.indexOf(OWBoomerangThrowPose.INSTANCE);
     private static final int VULTURE_LAUNCH = POSES.indexOf(OWVultureLaunchPose.INSTANCE);
     private static final int MOLE_TOSS = POSES.indexOf(OWMoleTossPose.INSTANCE);
     private static final int FORGET_AFTER_TICKS = 40;
@@ -150,6 +152,8 @@ public final class OWPlayerPoses {
         OWPlayerPoseState state = STATES.get(player.getId());
         if (state == null) return;
         OWSpearThrowPose.INSTANCE.firstPerson(event.getPoseStack(), (OWSpearThrowPose.ThrowData) state.data[SPEAR_THROW],
+                event.getHand(), event.getPartialTick());
+        OWBoomerangThrowPose.INSTANCE.firstPerson(event.getPoseStack(), (OWBoomerangThrowPose.ThrowData) state.data[BOOMERANG_THROW],
                 event.getHand(), event.getPartialTick());
         OWVultureLaunchPose.INSTANCE.firstPerson(event, player, (OWVultureLaunchPose.LaunchData) state.data[VULTURE_LAUNCH]);
         OWMoleTossPose.INSTANCE.firstPerson(event.getPoseStack(), player, (OWMoleTossPose.TossData) state.data[MOLE_TOSS],

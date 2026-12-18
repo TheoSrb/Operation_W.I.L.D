@@ -121,6 +121,10 @@ public class OWAttacksHandler {
     public static final int VULTURE_ULTIMATE_ID = OWAttackIds.VULTURE_ULTIMATE;
     public static final int TOUCAN_LIFT_ID = OWAttackIds.TOUCAN_LIFT;
     public static final int TOUCAN_SERENADE_ID = OWAttackIds.TOUCAN_SERENADE;
+    public static final int FENNEC_POUNCE_ID = OWAttackIds.FENNEC_POUNCE;
+    public static final int FENNEC_HEARING_ID = OWAttackIds.FENNEC_HEARING;
+    public static final int CASSOWARY_SECONDARY_ID = OWAttackIds.CASSOWARY_SECONDARY;
+    public static final int CASSOWARY_ULTIMATE_ID = OWAttackIds.CASSOWARY_ULTIMATE;
 
 
     public static void register(Class<? extends OWEntity> entityClass, OWAttack attack) {
@@ -316,6 +320,15 @@ public class OWAttacksHandler {
         registerCardOrigin(net.tiew.operationWild.entity.animals.flying.ToucanEntity.class, 80, 160);
         register(net.tiew.operationWild.entity.animals.flying.ToucanEntity.class, ToucanAttacks.LIFT);
         register(net.tiew.operationWild.entity.animals.flying.ToucanEntity.class, ToucanAttacks.SERENADE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.terrestrial.FennecEntity.class, 60, 20);
+        register(net.tiew.operationWild.entity.animals.terrestrial.FennecEntity.class, FennecAttacks.POUNCE);
+        register(net.tiew.operationWild.entity.animals.terrestrial.FennecEntity.class, FennecAttacks.HEARING);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.terrestrial.CassowaryEntity.class, 120, 60);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.CassowaryEntity.class, OWAttacksConstants.Cassowary.COMBO_CARD_TIMER);
+        register(net.tiew.operationWild.entity.animals.terrestrial.CassowaryEntity.class, CassowaryAttacks.SECONDARY);
+        register(net.tiew.operationWild.entity.animals.terrestrial.CassowaryEntity.class, CassowaryAttacks.ULTIMATE);
     }
 
     public static List<OWAttack> getAttacks(Class<?> entityClass) {
@@ -763,6 +776,26 @@ public class OWAttacksHandler {
                 .withUltimateDuration(OWAttacksConstants.KomodoDragon.ERUPTION_DURATION_MS);
     }
 
+    public static class CassowaryAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                CASSOWARY_SECONDARY_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                CASSOWARY_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
+    }
+
     public static class RhinocerosAttacks {
 
         public static final OWAttack CHARGE = new OWAttack(
@@ -950,6 +983,26 @@ public class OWAttacksHandler {
                 .withUnlockProgress(entity -> entity instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity mole
                         ? Math.min(1f, (float) mole.getUltimateKillCount() / net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.ULTIMATE_KILLS_REQUIRED) : 0f)
                 .withUltimateDuration(OWAttacksConstants.Mole.MOUNDS_DURATION_MS);
+    }
+
+    public static class FennecAttacks {
+
+        public static final OWAttack POUNCE = new OWAttack(
+                FENNEC_POUNCE_ID,
+                OW_ATTACK_0,
+                OWAttacksConstants.Fennec.POUNCE_ENERGY,
+                entity -> { },
+                OWAttacksConstants.Fennec.POUNCE_COOLDOWN_TICKS
+        );
+
+        public static final OWAttack HEARING = new OWAttack(
+                FENNEC_HEARING_ID,
+                OW_ATTACK_1,
+                OWAttacksConstants.Fennec.HEARING_ENERGY,
+                entity -> { },
+                OWAttacksConstants.Fennec.HEARING_COOLDOWN_TICKS
+        ).withUnlockCondition(entity -> true)
+                .withUltimateDuration(OWAttacksConstants.Fennec.HEARING_DURATION_MS);
     }
 
     public static class OrangutanAttacks {

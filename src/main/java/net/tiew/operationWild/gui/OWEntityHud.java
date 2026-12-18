@@ -180,9 +180,11 @@ public class OWEntityHud {
             case "MoleEntity": return 34;
             case "HammerheadSharkEntity": return 28;
             case "KomodoDragonEntity": return 26;
+            case "CassowaryEntity": return 22;
             case "RhinocerosEntity": return 19;
             case "VultureEntity": return 24;
             case "ToucanEntity": return 23;
+            case "FennecEntity": return 17;
             default: return 0;
         }
     }
@@ -251,6 +253,8 @@ public class OWEntityHud {
             return new EntityIconData(190, 203, 14, 16, -(14 / 2), -8);
         } else if (type == OWEntityRegistry.WALRUS.get()) {
             return new EntityIconData(161, 170, 24, 31, -(24 / 2), -22);
+        } else if (type == OWEntityRegistry.CASSOWARY.get()) {
+            return new EntityIconData(207, 170, 10, 19, -(10 / 2), -10);
         } else if (type == OWEntityRegistry.KOMODO_DRAGON.get()) {
             return new EntityIconData(208, 125, 18, 9, -(18 / 2), 0);
         } else if (type == OWEntityRegistry.WHALE.get()) {
@@ -269,6 +273,8 @@ public class OWEntityHud {
             return new EntityIconData(45, 0, 18, 16, -(18 / 2), -9);
         } else if (type == OWEntityRegistry.MOLE.get()) {
             return new EntityIconData(65, 0, 18, 14, -(18 / 2), -7);
+        } else if (type == OWEntityRegistry.FENNEC.get()) {
+            return new EntityIconData(198, 146, 12, 17, -(12 / 2), -9);
         } else if (type == OWEntityRegistry.COLOSSAL_SQUID.get()) {
             return new EntityIconData(166, 215, 22, 41, -(22 / 2), -32);
         }

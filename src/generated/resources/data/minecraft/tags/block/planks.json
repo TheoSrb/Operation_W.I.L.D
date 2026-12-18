@@ -1,5 +1,8 @@
 {
   "values": [
-    "ow:redwood_planks"
+    "ow:redwood_planks",
+    "ow:ebony_planks",
+    "ow:cypress_planks",
+    "ow:baobab_planks"
   ]
 }

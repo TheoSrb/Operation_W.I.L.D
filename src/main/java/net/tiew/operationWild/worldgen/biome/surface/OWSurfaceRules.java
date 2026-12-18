@@ -2,6 +2,7 @@ package net.tiew.operationWild.worldgen.biome.surface;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Noises;
 import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.tiew.operationWild.block.OWBlocks;
@@ -16,10 +17,17 @@ public class OWSurfaceRules {
     private static final SurfaceRules.RuleSource PODZOL = makeStateRule(Blocks.PODZOL);
     private static final SurfaceRules.RuleSource SAND = makeStateRule(Blocks.SAND);
     private static final SurfaceRules.RuleSource GRAVEL = makeStateRule(Blocks.GRAVEL);
+    private static final SurfaceRules.RuleSource MUD = makeStateRule(Blocks.MUD);
+    private static final SurfaceRules.RuleSource MOSS_BLOCK = makeStateRule(Blocks.MOSS_BLOCK);
+    private static final SurfaceRules.RuleSource WATER = makeStateRule(Blocks.WATER);
+    private static final SurfaceRules.RuleSource COARSE_DIRT = makeStateRule(Blocks.COARSE_DIRT);
 
     public static SurfaceRules.RuleSource makeRules() {
         SurfaceRules.ConditionSource isRedwoodBiome = SurfaceRules.isBiome(OWBiomes.REDWOOD_FOREST_BIOME);
         SurfaceRules.ConditionSource isMineFieldBiome = SurfaceRules.isBiome(OWBiomes.MINE_FIELD_BIOME);
+        SurfaceRules.ConditionSource isRainforestBiome = SurfaceRules.isBiome(OWBiomes.CANOPY_RAINFOREST_BIOME);
+        SurfaceRules.ConditionSource isCypressMarshBiome = SurfaceRules.isBiome(OWBiomes.CYPRESS_MARSH_BIOME);
+        SurfaceRules.ConditionSource isBaobabSavannaBiome = SurfaceRules.isBiome(OWBiomes.BAOBAB_SAVANNA_BIOME);
         SurfaceRules.ConditionSource isAboveWater = SurfaceRules.waterBlockCheck(-1, 0);
         SurfaceRules.ConditionSource isOnFloor = SurfaceRules.ON_FLOOR;
         SurfaceRules.ConditionSource isUnderFloor = SurfaceRules.UNDER_FLOOR;
@@ -41,6 +49,53 @@ public class OWSurfaceRules {
                 )
         );
 
+        SurfaceRules.RuleSource rainforestSurface = SurfaceRules.sequence(
+                SurfaceRules.ifTrue(isOnFloor,
+                        SurfaceRules.sequence(
+                                SurfaceRules.ifTrue(SurfaceRules.not(isAboveWater), MUD),
+                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(OWBiomeUtils.OWNoises.PODZOL_PATCH, 0.35D), PODZOL),
+                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(OWBiomeUtils.OWNoises.ROOTED_PATCH, 0.3D), MOSS_BLOCK),
+                                GRASS_BLOCK
+                        )
+                ),
+                SurfaceRules.ifTrue(isUnderFloor, DIRT)
+        );
+
+        SurfaceRules.ConditionSource marshPuddle = SurfaceRules.noiseCondition(Noises.SWAMP, -0.3D);
+        SurfaceRules.ConditionSource atOrAbove61 = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(61), 0);
+        SurfaceRules.ConditionSource atOrAbove62 = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(62), 0);
+        SurfaceRules.ConditionSource atOrAbove63 = SurfaceRules.yBlockCheck(VerticalAnchor.absolute(63), 0);
+
+        SurfaceRules.RuleSource cypressMarshSurface = SurfaceRules.sequence(
+                SurfaceRules.ifTrue(isOnFloor,
+                        SurfaceRules.sequence(
+                                SurfaceRules.ifTrue(atOrAbove62, SurfaceRules.ifTrue(SurfaceRules.not(atOrAbove63), SurfaceRules.ifTrue(marshPuddle, WATER))),
+                                SurfaceRules.ifTrue(SurfaceRules.not(isAboveWater), MUD),
+                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(OWBiomeUtils.OWNoises.ROOTED_PATCH, 0.3D), MOSS_BLOCK),
+                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(OWBiomeUtils.OWNoises.PODZOL_PATCH, 0.45D), MUD),
+                                GRASS_BLOCK
+                        )
+                ),
+                SurfaceRules.ifTrue(isUnderFloor,
+                        SurfaceRules.sequence(
+                                SurfaceRules.ifTrue(atOrAbove61, SurfaceRules.ifTrue(SurfaceRules.not(atOrAbove62), SurfaceRules.ifTrue(marshPuddle, MUD))),
+                                DIRT
+                        )
+                )
+        );
+
+        SurfaceRules.RuleSource baobabSavannaSurface = SurfaceRules.sequence(
+                SurfaceRules.ifTrue(isOnFloor,
+                        SurfaceRules.sequence(
+                                SurfaceRules.ifTrue(SurfaceRules.not(isAboveWater), DIRT),
+                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(OWBiomeUtils.OWNoises.PODZOL_PATCH, 0.3D), COARSE_DIRT),
+                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(OWBiomeUtils.OWNoises.ROOTED_PATCH, 0.5D), PACKED_MUD),
+                                GRASS_BLOCK
+                        )
+                ),
+                SurfaceRules.ifTrue(isUnderFloor, DIRT)
+        );
+
         SurfaceRules.RuleSource defaultSurface = SurfaceRules.sequence(
                 SurfaceRules.ifTrue(isOnFloor,
                         SurfaceRules.sequence(
@@ -59,6 +114,9 @@ public class OWSurfaceRules {
         return SurfaceRules.sequence(
                 SurfaceRules.ifTrue(isRedwoodBiome, redwoodSurface),
                 SurfaceRules.ifTrue(isMineFieldBiome, mineFieldSurface),
+                SurfaceRules.ifTrue(isRainforestBiome, rainforestSurface),
+                SurfaceRules.ifTrue(isCypressMarshBiome, cypressMarshSurface),
+                SurfaceRules.ifTrue(isBaobabSavannaBiome, baobabSavannaSurface),
                 defaultSurface
         );
     }

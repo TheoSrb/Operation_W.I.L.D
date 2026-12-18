@@ -3,7 +3,8 @@
   "biomes": [
     "minecraft:jungle",
     "minecraft:sparse_jungle",
-    "minecraft:bamboo_jungle"
+    "minecraft:bamboo_jungle",
+    "ow:canopy_rainforest"
   ],
   "spawners": {
     "type": "ow:chameleon",

@@ -33,6 +33,7 @@ public class OWEnchantments {
     public static final ResourceKey<Enchantment> VENOM_PROTECTION = ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "venom_protection"));
     public static final ResourceKey<Enchantment> REPTILIAN_CALAMITY = ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "reptilian_calamity"));
     public static final ResourceKey<Enchantment> PLANT_PROVIDENCE = ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "plant_providence"));
+    public static final ResourceKey<Enchantment> REBOUND = ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "rebound"));
 
     public static final float[] SLIDING_ARMOR_MULTIPLIERS = {
             5.0f, 10.0f, 7.5f, 2.5f
@@ -157,6 +158,15 @@ public class OWEnchantments {
                 .exclusiveWith(enchantments.getOrThrow(EnchantmentTags.DAMAGE_EXCLUSIVE))
                 .withEffect(EnchantmentEffectComponents.POST_ATTACK, EnchantmentTarget.ATTACKER,
                         EnchantmentTarget.VICTIM, new PlantProvidenceEnchantment()));
+
+        register(context, REBOUND, Enchantment.enchantment(Enchantment.definition(
+                HolderSet.direct(items.getOrThrow(OWItems.PRIMITIVE_BOOMERANG.getKey())),
+                4,
+                4,
+                Enchantment.dynamicCost(5, 9),
+                Enchantment.dynamicCost(25, 9),
+                2,
+                EquipmentSlotGroup.MAINHAND)));
 
 
 

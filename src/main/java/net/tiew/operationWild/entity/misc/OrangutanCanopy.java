@@ -458,7 +458,9 @@ public final class OrangutanCanopy {
 
     private boolean canUseCanopy() {
         return !owner.isInWater() && !owner.isInLava() && !owner.isSitting() && !owner.isKnockedOut()
-                && !owner.isSleeping() && owner.isAlive() && !owner.isCanopyLocked();
+                && !owner.isSleeping() && owner.isAlive()
+                && !(mode == LAUNCH ? owner.isCanopyActionLocked() : owner.isCanopyLocked())
+                && !owner.isSliding() && !owner.isSlideMotionActive();
     }
 
     private void absorbCollisions() {
@@ -889,7 +891,7 @@ public final class OrangutanCanopy {
             velocity = Vec3.ZERO;
             return;
         }
-        if (airTicks >= 2 && tryRegrip(rider)) return;
+        if (airTicks >= 2 && !owner.isCombo() && tryRegrip(rider)) return;
 
         Vec3 forward = Vec3.directionFromRotation(0f, rider.getYRot());
         Vec3 right = new Vec3(-forward.z, 0, forward.x);

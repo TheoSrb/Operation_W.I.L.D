@@ -3,6 +3,7 @@
   "biomes": [
     "minecraft:savanna",
     "minecraft:savanna_plateau",
+    "ow:baobab_savanna",
     "minecraft:badlands",
     "minecraft:eroded_badlands",
     "minecraft:desert"

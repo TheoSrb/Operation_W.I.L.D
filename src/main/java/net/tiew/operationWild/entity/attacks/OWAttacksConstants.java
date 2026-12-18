@@ -2083,4 +2083,68 @@ public class OWAttacksConstants {
         public static final int GLIDE_FALL_GRACE_TICKS = 12;
         public static final int GLIDE_REPORT_TIMEOUT_TICKS = 40;
     }
+
+    public static class Fennec {
+        public static final double MELEE_REACH = 0.8;
+        public static final int COMBO_TIME_MAX = 16;
+        public static final int COMBO_TIME_TO_HIT = 11;
+        public static final int FINISHER_TIME_MAX = 22;
+        public static final int FINISHER_TIME_TO_HIT = 17;
+        public static final double COMBO_WIDTH = 1.2;
+        public static final double COMBO_HEIGHT = 1.0;
+        public static final double COMBO_REACH = 0.8;
+        public static final float COMBO_KNOCKBACK = 0.15f;
+        public static final float FINISHER_KNOCKBACK = 0.4f;
+
+        public static final float POUNCE_ENERGY = 20f;
+        public static final int POUNCE_COOLDOWN_TICKS = 120;
+        public static final long POUNCE_CHARGE_MIN_MS = 250L;
+        public static final long POUNCE_CHARGE_MAX_MS = 1000L;
+        public static final int POUNCE_CHARGE_MIN_TICKS = 4;
+        public static final double POUNCE_SPEED_MIN = 0.62;
+        public static final double POUNCE_SPEED_MAX = 1.3;
+        public static final float POUNCE_LIFT_DEGREES = 12f;
+        public static final double POUNCE_GRAVITY = 0.065;
+        public static final double POUNCE_DRAG = 0.99;
+        public static final int POUNCE_MAX_FLIGHT_TICKS = 50;
+        public static final int POUNCE_LATCH_TICKS = 30;
+        public static final int POUNCE_SCRATCH_INTERVAL = 6;
+        public static final float POUNCE_IMPACT_DAMAGE_MIN = 0.4f;
+        public static final float POUNCE_IMPACT_DAMAGE_MAX = 0.8f;
+        public static final float POUNCE_SCRATCH_DAMAGE = 0.15f;
+        public static final int POUNCE_LAND_TICKS = 8;
+        public static final int POUNCE_RETURN_MIN_TICKS = 10;
+        public static final int POUNCE_RETURN_MAX_TICKS = 26;
+        public static final double POUNCE_RETURN_LEASH = 64.0;
+        public static final int POUNCE_BONK_TICKS = 12;
+        public static final double CHAIN_POUNCE_RADIUS = 6.0;
+        public static final int CHAIN_POUNCE_TICKS = 10;
+
+        public static final float HEARING_ENERGY = 40f;
+        public static final int HEARING_COOLDOWN_TICKS = 1800;
+        public static final int HEARING_TICKS = 300;
+        public static final int HEARING_LONG_TICKS = 500;
+        public static final long HEARING_DURATION_MS = HEARING_TICKS * 50L;
+        public static final double HEARING_RADIUS = 48.0;
+        public static final double HEARING_LONG_RADIUS = 64.0;
+        public static final int HEARING_PULSE_TICKS = 30;
+    }
+
+    public static class Cassowary {
+        public static final int COMBO_TIME_MAX = 20;
+        public static final int COMBO_HIT_TICK_1 = 11;
+        public static final int COMBO_HIT_TICK_2 = 10;
+        public static final int LEAP_TIME_MAX = 24;
+        public static final int LEAP_HIT_TICK = 12;
+        public static final int COMBO_CARD_TIMER = LEAP_HIT_TICK + 2;
+        public static final double COMBO_WIDTH = 2.8;
+        public static final double COMBO_HEIGHT = 3.0;
+        public static final double COMBO_REACH = 1.7;
+        public static final float COMBO_KNOCKBACK = 0.7f;
+        public static final float LEAP_KNOCKBACK = 1.6f;
+
+        public static final int RIPPER_SPUR_BLEED_TICKS = 100;
+        public static final int RAPTOR_STRIDE_TICKS = 60;
+        public static final float RAPTOR_STRIDE_SPEED_BONUS = 0.2f;
+    }
 }

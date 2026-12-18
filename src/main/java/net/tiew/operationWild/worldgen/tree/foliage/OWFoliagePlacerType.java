@@ -14,4 +14,13 @@ public class OWFoliagePlacerType {
 
     public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<RedwoodFoliagePlacer>> REDWOOD_FOLIAGE =
             FOLIAGE_PLACERS.register("rewood_foliage", () -> new FoliagePlacerType<>(RedwoodFoliagePlacer.CODEC));
+
+    public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<EbonyFoliagePlacer>> EBONY_FOLIAGE =
+            FOLIAGE_PLACERS.register("ebony_foliage", () -> new FoliagePlacerType<>(EbonyFoliagePlacer.CODEC));
+
+    public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<CypressFoliagePlacer>> CYPRESS_FOLIAGE =
+            FOLIAGE_PLACERS.register("cypress_foliage", () -> new FoliagePlacerType<>(CypressFoliagePlacer.CODEC));
+
+    public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<BaobabFoliagePlacer>> BAOBAB_FOLIAGE =
+            FOLIAGE_PLACERS.register("baobab_foliage", () -> new FoliagePlacerType<>(BaobabFoliagePlacer.CODEC));
 }

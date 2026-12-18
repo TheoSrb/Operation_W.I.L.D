@@ -79,7 +79,7 @@ public class JellyfishEntity extends OWWaterEntity implements IOWEntity, IOWTama
     // ==================================================
 
     public static final double TAMING_EXPERIENCE = 35.0;
-    public static final int MAX_SOMNOLENCE = 1800;
+    public static final int MAX_SOMNOLENCE = 600;
     public static final int SOMNOLENCE_LOSS_INTERVAL = 1;
     public static final int ENTITY_COLOR = 0x84C1D2;
     public static final int DEFAULT_SKIN_INDEX = 0;

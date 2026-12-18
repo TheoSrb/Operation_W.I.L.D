@@ -59,13 +59,20 @@ public class OWBiomeModifiers {
     public static final ResourceKey<BiomeModifier> SPAWN_COLOSSAL_SQUID = registerKey("spawn_colossal_squid");
     public static final ResourceKey<BiomeModifier> SPAWN_MANTA = registerKey("spawn_manta");
     public static final ResourceKey<BiomeModifier> SPAWN_HAMMERHEAD_SHARK = registerKey("spawn_hammerhead_shark");
+    public static final ResourceKey<BiomeModifier> SPAWN_TOUCAN = registerKey("spawn_toucan");
+    public static final ResourceKey<BiomeModifier> SPAWN_SLOTH = registerKey("spawn_sloth");
+    public static final ResourceKey<BiomeModifier> SPAWN_ORANGUTAN = registerKey("spawn_orangutan");
+
+    public static final ArrayList<ResourceKey<Biome>> RAINFOREST_ONLY_BIOMES = new ArrayList<>(
+            List.of(OWBiomes.CANOPY_RAINFOREST_BIOME)
+    );
 
     public static final ArrayList<ResourceKey<Biome>> TIGER_BIOMES = new ArrayList<>(
-            List.of(Biomes.BAMBOO_JUNGLE, Biomes.JUNGLE)
+            List.of(Biomes.BAMBOO_JUNGLE, Biomes.JUNGLE, OWBiomes.CANOPY_RAINFOREST_BIOME)
     );
 
     public static final ArrayList<ResourceKey<Biome>> BOA_BIOMES = new ArrayList<>(
-            List.of(Biomes.JUNGLE, Biomes.MANGROVE_SWAMP, Biomes.SWAMP)
+            List.of(Biomes.JUNGLE, Biomes.MANGROVE_SWAMP, Biomes.SWAMP, OWBiomes.CANOPY_RAINFOREST_BIOME, OWBiomes.CYPRESS_MARSH_BIOME)
     );
 
     public static final ArrayList<ResourceKey<Biome>> PEACOCK_BIOMES = new ArrayList<>(
@@ -77,7 +84,7 @@ public class OWBiomeModifiers {
     );
 
     public static final ArrayList<ResourceKey<Biome>> GIRAFFE_BIOMES = new ArrayList<>(
-            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU)
+            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, OWBiomes.BAOBAB_SAVANNA_BIOME)
     );
 
     public static final ArrayList<ResourceKey<Biome>> CONDOR_BIOMES = new ArrayList<>(
@@ -93,7 +100,7 @@ public class OWBiomeModifiers {
     );
 
     public static final ArrayList<ResourceKey<Biome>> CROCODILE_BIOMES = new ArrayList<>(
-            List.of(Biomes.SWAMP)
+            List.of(Biomes.SWAMP, OWBiomes.CYPRESS_MARSH_BIOME)
     );
 
     public static final ArrayList<ResourceKey<Biome>> KANGAROO_BIOMES = new ArrayList<>(
@@ -101,11 +108,11 @@ public class OWBiomeModifiers {
     );
 
     public static final ArrayList<ResourceKey<Biome>> ELEPHANT_BIOMES = new ArrayList<>(
-            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU)
+            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, OWBiomes.BAOBAB_SAVANNA_BIOME)
     );
 
     public static final ArrayList<ResourceKey<Biome>> GORILLA_BIOMES = new ArrayList<>(
-            List.of(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE)
+            List.of(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, OWBiomes.CANOPY_RAINFOREST_BIOME)
     );
 
     public static final ArrayList<ResourceKey<Biome>> GORILLA_SPARSE_BIOMES = new ArrayList<>(
@@ -117,10 +124,10 @@ public class OWBiomeModifiers {
     );
 
     public static final ArrayList<ResourceKey<Biome>> CHAMELEON_BIOMES = new ArrayList<>(
-            List.of(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE)
+            List.of(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE, OWBiomes.CANOPY_RAINFOREST_BIOME)
     );
     public static final ArrayList<ResourceKey<Biome>> TARANTULA_BIOMES = new ArrayList<>(
-            List.of(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE)
+            List.of(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE, OWBiomes.CANOPY_RAINFOREST_BIOME)
     );
 
     public static final ArrayList<ResourceKey<Biome>> ORCA_BIOMES = new ArrayList<>(
@@ -133,15 +140,15 @@ public class OWBiomeModifiers {
     );
 
     public static final ArrayList<ResourceKey<Biome>> HIPPOPOTAMUS_BIOMES = new ArrayList<>(
-            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU)
+            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, OWBiomes.BAOBAB_SAVANNA_BIOME)
     );
 
     public static final ArrayList<ResourceKey<Biome>> LION_BIOMES = new ArrayList<>(
-            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU)
+            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, OWBiomes.BAOBAB_SAVANNA_BIOME)
     );
 
     public static final ArrayList<ResourceKey<Biome>> RHINOCEROS_BIOMES = new ArrayList<>(
-            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU)
+            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, OWBiomes.BAOBAB_SAVANNA_BIOME)
     );
 
     public static final ArrayList<ResourceKey<Biome>> KOMODO_DRAGON_BIOMES = new ArrayList<>(
@@ -157,7 +164,7 @@ public class OWBiomeModifiers {
     );
 
     public static final ArrayList<ResourceKey<Biome>> VULTURE_BIOMES = new ArrayList<>(
-            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.DESERT)
+            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, OWBiomes.BAOBAB_SAVANNA_BIOME, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.DESERT)
     );
 
     public static final ArrayList<ResourceKey<Biome>> COLOSSAL_SQUID_BIOMES = new ArrayList<>(
@@ -214,6 +221,9 @@ public class OWBiomeModifiers {
             new SpawnRule(SPAWN_COLOSSAL_SQUID, OWEntityRegistry.COLOSSAL_SQUID, COLOSSAL_SQUID_BIOMES, 2, 1, 1, net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity.SPAWN_CHUNK_ONE_IN),
             new SpawnRule(SPAWN_MANTA, OWEntityRegistry.MANTA, MANTA_BIOMES, 3, 1, 2, net.tiew.operationWild.entity.animals.aquatic.MantaEntity.SPAWN_CHUNK_ONE_IN),
             new SpawnRule(SPAWN_HAMMERHEAD_SHARK, OWEntityRegistry.HAMMERHEAD_SHARK, HAMMERHEAD_SHARK_BIOMES, 3, 1, 2, net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.SPAWN_CHUNK_ONE_IN),
+            new SpawnRule(SPAWN_TOUCAN, OWEntityRegistry.TOUCAN, RAINFOREST_ONLY_BIOMES, 30, 1, 3),
+            new SpawnRule(SPAWN_SLOTH, OWEntityRegistry.SLOTH, RAINFOREST_ONLY_BIOMES, 15, 1, 1),
+            new SpawnRule(SPAWN_ORANGUTAN, OWEntityRegistry.ORANGUTAN, RAINFOREST_ONLY_BIOMES, 15, 1, 2),
             new SpawnRule(SPAWN_JELLYFISH, OWEntityRegistry.JELLYFISH, JELLYFISH_BIOMES, 6, 3, 8, net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.SPAWN_CHUNK_ONE_IN));
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {

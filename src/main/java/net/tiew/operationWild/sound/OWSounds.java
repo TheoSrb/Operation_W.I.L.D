@@ -124,6 +124,13 @@ public class OWSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> MOLE_HOP = registerSoundEvent("mole_hop");
     public static final DeferredHolder<SoundEvent, SoundEvent> MOLE_FIND = registerSoundEvent("mole_find");
     public static final DeferredHolder<SoundEvent, SoundEvent> MOLE_TOSS = registerSoundEvent("mole_toss");
+    public static final DeferredHolder<SoundEvent, SoundEvent> FENNEC_AMBIENT = registerSoundEvent("fennec_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> FENNEC_HURT = registerSoundEvent("fennec_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> FENNEC_DEATH = registerSoundEvent("fennec_death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> FENNEC_CLIMB = registerSoundEvent("fennec_climb");
+    public static final DeferredHolder<SoundEvent, SoundEvent> FENNEC_POUNCE = registerSoundEvent("fennec_pounce");
+    public static final DeferredHolder<SoundEvent, SoundEvent> FENNEC_SCRATCH = registerSoundEvent("fennec_scratch");
+    public static final DeferredHolder<SoundEvent, SoundEvent> FENNEC_LISTEN = registerSoundEvent("fennec_listen");
 
     public static final DeferredHolder<SoundEvent, SoundEvent> PEACOCK_IDLE = registerSoundEvent("peacock_idle");
     public static final DeferredHolder<SoundEvent, SoundEvent> PEACOCK_HURT = registerSoundEvent("peacock_hurt");

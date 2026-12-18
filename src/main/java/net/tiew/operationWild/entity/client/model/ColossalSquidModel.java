@@ -176,7 +176,13 @@ public class ColossalSquidModel<T extends ColossalSquidEntity> extends OWComboMo
 		PartDefinition body = ALL.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
 		PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create().texOffs(132, 75).addBox(-7.0F, -7.0F, -7.0F, 14.0F, 14.0F, 13.0F, new CubeDeformation(0.0F))
-		.texOffs(220, 126).addBox(-4.0F, -2.0F, -11.0F, 8.0F, 5.0F, 4.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 1.0F, 0.0F));
+		.texOffs(220, 126).addBox(-4.0F, -2.0F, -11.0F, 8.0F, 5.0F, 4.0F, new CubeDeformation(0.0F))
+		.texOffs(292, 0).addBox(-7.0F, -7.0F, -7.0F, 14.0F, 14.0F, 13.0F, new CubeDeformation(0.25F))
+		.texOffs(394, 0).addBox(-7.0F, 0.0F, -10.0F, 14.0F, 1.0F, 1.0F, new CubeDeformation(0.05F))
+		.texOffs(54, 0).addBox(7.1F, -1.0F, -11.0F, 0.0F, 3.0F, 3.0F, new CubeDeformation(0.01F))
+		.texOffs(54, 0).mirror().addBox(-7.1F, -1.0F, -11.0F, 0.0F, 3.0F, 3.0F, new CubeDeformation(0.01F)).mirror(false)
+		.texOffs(0, 0).addBox(7.3F, -18.0F, -10.0F, 0.0F, 19.0F, 22.0F, new CubeDeformation(0.01F))
+		.texOffs(0, 0).mirror().addBox(-7.3F, -18.0F, -10.0F, 0.0F, 19.0F, 22.0F, new CubeDeformation(0.01F)).mirror(false), PartPose.offset(0.0F, 1.0F, 0.0F));
 
 		PartDefinition left_eye = head.addOrReplaceChild("left_eye", CubeListBuilder.create().texOffs(160, 247).addBox(0.0F, -5.0F, -5.0F, 3.0F, 9.0F, 9.0F, new CubeDeformation(0.0F)), PartPose.offset(7.0F, 0.0F, 0.0F));
 
@@ -186,25 +192,31 @@ public class ColossalSquidModel<T extends ColossalSquidEntity> extends OWComboMo
 
 		PartDefinition right_pupil = right_eye.addOrReplaceChild("right_pupil", CubeListBuilder.create().texOffs(225, 81).mirror().addBox(-1.0F, -3.0F, -3.0F, 1.0F, 5.0F, 5.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(-3.0F, 0.0F, 0.0F));
 
-		PartDefinition front_head = body.addOrReplaceChild("front_head", CubeListBuilder.create().texOffs(0, 75).addBox(-10.0F, -9.0F, 0.0F, 20.0F, 18.0F, 46.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -1.0F, 6.0F));
+		PartDefinition front_head = body.addOrReplaceChild("front_head", CubeListBuilder.create().texOffs(0, 75).addBox(-10.0F, -9.0F, 0.0F, 20.0F, 18.0F, 46.0F, new CubeDeformation(0.0F))
+		.texOffs(347, 0).addBox(-5.0F, -12.0F, 2.0F, 10.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
+		.texOffs(347, 0).addBox(-5.0F, -12.0F, 19.0F, 10.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
+		.texOffs(159, 0).addBox(-10.0F, -9.0F, 0.0F, 20.0F, 18.0F, 46.0F, new CubeDeformation(0.5F)), PartPose.offset(0.0F, -1.0F, 6.0F));
 
 		PartDefinition front_head_fin = front_head.addOrReplaceChild("front_head_fin", CubeListBuilder.create().texOffs(-15, -10).addBox(-22.0F, 0.0F, 0.0F, 44.0F, 0.0F, 85.0F, new CubeDeformation(0.01F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
 		PartDefinition tentacles = body.addOrReplaceChild("tentacles", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-		PartDefinition thick_left_tentacle_0_0 = tentacles.addOrReplaceChild("thick_left_tentacle_0_0", CubeListBuilder.create().texOffs(96, 139).addBox(-1.0F, -2.0F, -15.0F, 2.0F, 4.0F, 15.0F, new CubeDeformation(0.0F)), PartPose.offset(8.0F, -2.0F, -5.0F));
+		PartDefinition thick_left_tentacle_0_0 = tentacles.addOrReplaceChild("thick_left_tentacle_0_0", CubeListBuilder.create().texOffs(96, 139).addBox(-1.0F, -2.0F, -15.0F, 2.0F, 4.0F, 15.0F, new CubeDeformation(0.0F))
+		.texOffs(45, 0).addBox(-1.0F, -2.0F, -4.0F, 2.0F, 4.0F, 2.0F, new CubeDeformation(0.3F)), PartPose.offset(8.0F, -2.0F, -5.0F));
 
 		PartDefinition thick_left_tentacle_0_1 = thick_left_tentacle_0_0.addOrReplaceChild("thick_left_tentacle_0_1", CubeListBuilder.create().texOffs(96, 158).addBox(-1.0F, -2.0F, -15.0F, 2.0F, 4.0F, 15.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, -15.0F));
 
 		PartDefinition thick_left_tentacle_0_2 = thick_left_tentacle_0_1.addOrReplaceChild("thick_left_tentacle_0_2", CubeListBuilder.create().texOffs(96, 139).addBox(-1.0F, -2.0F, -15.0F, 2.0F, 4.0F, 15.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, -15.0F));
 
-		PartDefinition thick_right_tentacle_0_0 = tentacles.addOrReplaceChild("thick_right_tentacle_0_0", CubeListBuilder.create().texOffs(96, 139).mirror().addBox(-1.0F, -2.0F, -15.0F, 2.0F, 4.0F, 15.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(-8.0F, -2.0F, -5.0F));
+		PartDefinition thick_right_tentacle_0_0 = tentacles.addOrReplaceChild("thick_right_tentacle_0_0", CubeListBuilder.create().texOffs(96, 139).mirror().addBox(-1.0F, -2.0F, -15.0F, 2.0F, 4.0F, 15.0F, new CubeDeformation(0.0F)).mirror(false)
+		.texOffs(45, 0).mirror().addBox(-1.0F, -2.0F, -4.0F, 2.0F, 4.0F, 2.0F, new CubeDeformation(0.3F)).mirror(false), PartPose.offset(-8.0F, -2.0F, -5.0F));
 
 		PartDefinition thick_right_tentacle_0_1 = thick_right_tentacle_0_0.addOrReplaceChild("thick_right_tentacle_0_1", CubeListBuilder.create().texOffs(96, 158).mirror().addBox(-1.0F, -2.0F, -15.0F, 2.0F, 4.0F, 15.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 0.0F, -15.0F));
 
 		PartDefinition thick_right_tentacle_0_2 = thick_right_tentacle_0_1.addOrReplaceChild("thick_right_tentacle_0_2", CubeListBuilder.create().texOffs(96, 139).mirror().addBox(-1.0F, -2.0F, -15.0F, 2.0F, 4.0F, 15.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 0.0F, -15.0F));
 
-		PartDefinition left_tentacle_0_0 = tentacles.addOrReplaceChild("left_tentacle_0_0", CubeListBuilder.create().texOffs(170, 215).addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)), PartPose.offset(5.0F, -5.0F, -7.0F));
+		PartDefinition left_tentacle_0_0 = tentacles.addOrReplaceChild("left_tentacle_0_0", CubeListBuilder.create().texOffs(170, 215).addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F))
+		.texOffs(61, 0).addBox(-1.0F, -1.0F, -4.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.5F)), PartPose.offset(5.0F, -5.0F, -7.0F));
 
 		PartDefinition left_tentacle_0_1 = left_tentacle_0_0.addOrReplaceChild("left_tentacle_0_1", CubeListBuilder.create().texOffs(170, 215).addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)), PartPose.offset(0.0F, 0.0F, -14.0F));
 
@@ -212,7 +224,8 @@ public class ColossalSquidModel<T extends ColossalSquidEntity> extends OWComboMo
 
 		PartDefinition left_tentacle_0_3 = left_tentacle_0_2.addOrReplaceChild("left_tentacle_0_3", CubeListBuilder.create().texOffs(170, 215).addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)), PartPose.offset(0.0F, 0.0F, -14.0F));
 
-		PartDefinition right_tentacle_0_0 = tentacles.addOrReplaceChild("right_tentacle_0_0", CubeListBuilder.create().texOffs(170, 215).mirror().addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)).mirror(false), PartPose.offset(-5.0F, -5.0F, -7.0F));
+		PartDefinition right_tentacle_0_0 = tentacles.addOrReplaceChild("right_tentacle_0_0", CubeListBuilder.create().texOffs(170, 215).mirror().addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)).mirror(false)
+		.texOffs(61, 0).mirror().addBox(-1.0F, -1.0F, -4.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.5F)).mirror(false), PartPose.offset(-5.0F, -5.0F, -7.0F));
 
 		PartDefinition right_tentacle_0_1 = right_tentacle_0_0.addOrReplaceChild("right_tentacle_0_1", CubeListBuilder.create().texOffs(170, 215).mirror().addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)).mirror(false), PartPose.offset(0.0F, 0.0F, -14.0F));
 
@@ -220,7 +233,8 @@ public class ColossalSquidModel<T extends ColossalSquidEntity> extends OWComboMo
 
 		PartDefinition right_tentacle_0_3 = right_tentacle_0_2.addOrReplaceChild("right_tentacle_0_3", CubeListBuilder.create().texOffs(170, 215).mirror().addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)).mirror(false), PartPose.offset(0.0F, 0.0F, -14.0F));
 
-		PartDefinition left_tentacle_1_0 = tentacles.addOrReplaceChild("left_tentacle_1_0", CubeListBuilder.create().texOffs(170, 215).addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)), PartPose.offset(6.0F, 3.0F, -7.0F));
+		PartDefinition left_tentacle_1_0 = tentacles.addOrReplaceChild("left_tentacle_1_0", CubeListBuilder.create().texOffs(170, 215).addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F))
+		.texOffs(61, 0).addBox(-1.0F, -1.0F, -4.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.5F)), PartPose.offset(6.0F, 3.0F, -7.0F));
 
 		PartDefinition left_tentacle_1_1 = left_tentacle_1_0.addOrReplaceChild("left_tentacle_1_1", CubeListBuilder.create().texOffs(170, 215).addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)), PartPose.offset(0.0F, 0.0F, -14.0F));
 
@@ -228,7 +242,8 @@ public class ColossalSquidModel<T extends ColossalSquidEntity> extends OWComboMo
 
 		PartDefinition left_tentacle_1_3 = left_tentacle_1_2.addOrReplaceChild("left_tentacle_1_3", CubeListBuilder.create().texOffs(170, 215).addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)), PartPose.offset(0.0F, 0.0F, -14.0F));
 
-		PartDefinition right_tentacle_1_0 = tentacles.addOrReplaceChild("right_tentacle_1_0", CubeListBuilder.create().texOffs(170, 215).mirror().addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)).mirror(false), PartPose.offset(-6.0F, 3.0F, -7.0F));
+		PartDefinition right_tentacle_1_0 = tentacles.addOrReplaceChild("right_tentacle_1_0", CubeListBuilder.create().texOffs(170, 215).mirror().addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)).mirror(false)
+		.texOffs(61, 0).mirror().addBox(-1.0F, -1.0F, -4.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.5F)).mirror(false), PartPose.offset(-6.0F, 3.0F, -7.0F));
 
 		PartDefinition right_tentacle_1_1 = right_tentacle_1_0.addOrReplaceChild("right_tentacle_1_1", CubeListBuilder.create().texOffs(170, 215).mirror().addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)).mirror(false), PartPose.offset(0.0F, 0.0F, -14.0F));
 
@@ -236,7 +251,8 @@ public class ColossalSquidModel<T extends ColossalSquidEntity> extends OWComboMo
 
 		PartDefinition right_tentacle_1_3 = right_tentacle_1_2.addOrReplaceChild("right_tentacle_1_3", CubeListBuilder.create().texOffs(170, 215).mirror().addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)).mirror(false), PartPose.offset(0.0F, 0.0F, -14.0F));
 
-		PartDefinition left_tentacle_2_0 = tentacles.addOrReplaceChild("left_tentacle_2_0", CubeListBuilder.create().texOffs(170, 215).addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)), PartPose.offset(5.0F, 7.0F, -7.0F));
+		PartDefinition left_tentacle_2_0 = tentacles.addOrReplaceChild("left_tentacle_2_0", CubeListBuilder.create().texOffs(170, 215).addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F))
+		.texOffs(61, 0).addBox(-1.0F, -1.0F, -4.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.5F)), PartPose.offset(5.0F, 7.0F, -7.0F));
 
 		PartDefinition left_tentacle_2_1 = left_tentacle_2_0.addOrReplaceChild("left_tentacle_2_1", CubeListBuilder.create().texOffs(170, 215).addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)), PartPose.offset(0.0F, 0.0F, -14.0F));
 
@@ -244,7 +260,8 @@ public class ColossalSquidModel<T extends ColossalSquidEntity> extends OWComboMo
 
 		PartDefinition left_tentacle_2_3 = left_tentacle_2_2.addOrReplaceChild("left_tentacle_2_3", CubeListBuilder.create().texOffs(170, 215).addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)), PartPose.offset(0.0F, 0.0F, -14.0F));
 
-		PartDefinition right_tentacle_2_0 = tentacles.addOrReplaceChild("right_tentacle_2_0", CubeListBuilder.create().texOffs(170, 215).mirror().addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)).mirror(false), PartPose.offset(-5.0F, 7.0F, -7.0F));
+		PartDefinition right_tentacle_2_0 = tentacles.addOrReplaceChild("right_tentacle_2_0", CubeListBuilder.create().texOffs(170, 215).mirror().addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)).mirror(false)
+		.texOffs(61, 0).mirror().addBox(-1.0F, -1.0F, -4.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.5F)).mirror(false), PartPose.offset(-5.0F, 7.0F, -7.0F));
 
 		PartDefinition right_tentacle_2_1 = right_tentacle_2_0.addOrReplaceChild("right_tentacle_2_1", CubeListBuilder.create().texOffs(170, 215).mirror().addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)).mirror(false), PartPose.offset(0.0F, 0.0F, -14.0F));
 
@@ -252,47 +269,63 @@ public class ColossalSquidModel<T extends ColossalSquidEntity> extends OWComboMo
 
 		PartDefinition right_tentacle_2_3 = right_tentacle_2_2.addOrReplaceChild("right_tentacle_2_3", CubeListBuilder.create().texOffs(170, 215).mirror().addBox(-1.0F, -1.0F, -14.0F, 2.0F, 2.0F, 14.0F, new CubeDeformation(0.25F)).mirror(false), PartPose.offset(0.0F, 0.0F, -14.0F));
 
-		PartDefinition long_left_tentacle_0_0 = tentacles.addOrReplaceChild("long_left_tentacle_0_0", CubeListBuilder.create().texOffs(172, 136).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)), PartPose.offset(5.0F, -1.0F, -7.0F));
+		PartDefinition long_left_tentacle_0_0 = tentacles.addOrReplaceChild("long_left_tentacle_0_0", CubeListBuilder.create().texOffs(172, 136).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F))
+		.texOffs(425, 0).addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)), PartPose.offset(5.0F, -1.0F, -7.0F));
 
-		PartDefinition long_left_tentacle_0_1 = long_left_tentacle_0_0.addOrReplaceChild("long_left_tentacle_0_1", CubeListBuilder.create().texOffs(172, 136).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, -17.0F));
+		PartDefinition long_left_tentacle_0_1 = long_left_tentacle_0_0.addOrReplaceChild("long_left_tentacle_0_1", CubeListBuilder.create().texOffs(172, 136).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F))
+		.texOffs(425, 0).addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)), PartPose.offset(0.0F, 0.0F, -17.0F));
 
-		PartDefinition long_left_tentacle_0_2 = long_left_tentacle_0_1.addOrReplaceChild("long_left_tentacle_0_2", CubeListBuilder.create().texOffs(172, 136).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, -17.0F));
+		PartDefinition long_left_tentacle_0_2 = long_left_tentacle_0_1.addOrReplaceChild("long_left_tentacle_0_2", CubeListBuilder.create().texOffs(172, 136).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F))
+		.texOffs(425, 0).addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)), PartPose.offset(0.0F, 0.0F, -17.0F));
 
-		PartDefinition long_left_tentacle_0_3 = long_left_tentacle_0_2.addOrReplaceChild("long_left_tentacle_0_3", CubeListBuilder.create().texOffs(172, 136).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, -17.0F));
+		PartDefinition long_left_tentacle_0_3 = long_left_tentacle_0_2.addOrReplaceChild("long_left_tentacle_0_3", CubeListBuilder.create().texOffs(172, 136).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F))
+		.texOffs(425, 0).addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)), PartPose.offset(0.0F, 0.0F, -17.0F));
 
-		PartDefinition long_left_tentacle_0_4 = long_left_tentacle_0_3.addOrReplaceChild("long_left_tentacle_0_4", CubeListBuilder.create().texOffs(172, 136).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, -17.0F));
+		PartDefinition long_left_tentacle_0_4 = long_left_tentacle_0_3.addOrReplaceChild("long_left_tentacle_0_4", CubeListBuilder.create().texOffs(172, 136).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F))
+		.texOffs(425, 0).addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)), PartPose.offset(0.0F, 0.0F, -17.0F));
 
-		PartDefinition long_left_tentacle_0_5 = long_left_tentacle_0_4.addOrReplaceChild("long_left_tentacle_0_5", CubeListBuilder.create().texOffs(172, 136).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, -17.0F));
+		PartDefinition long_left_tentacle_0_5 = long_left_tentacle_0_4.addOrReplaceChild("long_left_tentacle_0_5", CubeListBuilder.create().texOffs(172, 136).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F))
+		.texOffs(425, 0).addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)), PartPose.offset(0.0F, 0.0F, -17.0F));
 
-		PartDefinition long_left_tentacle_0_6 = long_left_tentacle_0_5.addOrReplaceChild("long_left_tentacle_0_6", CubeListBuilder.create().texOffs(172, 136).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, -17.0F));
+		PartDefinition long_left_tentacle_0_6 = long_left_tentacle_0_5.addOrReplaceChild("long_left_tentacle_0_6", CubeListBuilder.create().texOffs(172, 136).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F))
+		.texOffs(425, 0).addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)), PartPose.offset(0.0F, 0.0F, -17.0F));
 
 		PartDefinition long_left_tentacle_0_7 = long_left_tentacle_0_6.addOrReplaceChild("long_left_tentacle_0_7", CubeListBuilder.create().texOffs(172, 136).addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F))
 		.texOffs(132, 102).addBox(-2.0F, -6.0F, -34.0F, 3.0F, 12.0F, 17.0F, new CubeDeformation(0.0F))
 		.texOffs(0, 139).addBox(-9.0F, -5.0F, -34.0F, 7.0F, 0.0F, 17.0F, new CubeDeformation(0.01F))
 		.texOffs(0, 139).addBox(-9.0F, 5.0F, -34.0F, 7.0F, 0.0F, 17.0F, new CubeDeformation(0.01F))
 		.texOffs(0, 139).addBox(-9.0F, 2.0F, -34.0F, 7.0F, 0.0F, 17.0F, new CubeDeformation(0.01F))
-		.texOffs(0, 139).addBox(-9.0F, -2.0F, -34.0F, 7.0F, 0.0F, 17.0F, new CubeDeformation(0.01F)), PartPose.offset(0.0F, 0.0F, -17.0F));
+		.texOffs(0, 139).addBox(-9.0F, -2.0F, -34.0F, 7.0F, 0.0F, 17.0F, new CubeDeformation(0.01F))
+		.texOffs(425, 0).addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)), PartPose.offset(0.0F, 0.0F, -17.0F));
 
-		PartDefinition long_right_tentacle_0_0 = tentacles.addOrReplaceChild("long_right_tentacle_0_0", CubeListBuilder.create().texOffs(172, 136).mirror().addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(-5.0F, -1.0F, -7.0F));
+		PartDefinition long_right_tentacle_0_0 = tentacles.addOrReplaceChild("long_right_tentacle_0_0", CubeListBuilder.create().texOffs(172, 136).mirror().addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false)
+		.texOffs(425, 0).mirror().addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)).mirror(false), PartPose.offset(-5.0F, -1.0F, -7.0F));
 
-		PartDefinition long_right_tentacle_0_1 = long_right_tentacle_0_0.addOrReplaceChild("long_right_tentacle_0_1", CubeListBuilder.create().texOffs(172, 136).mirror().addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 0.0F, -17.0F));
+		PartDefinition long_right_tentacle_0_1 = long_right_tentacle_0_0.addOrReplaceChild("long_right_tentacle_0_1", CubeListBuilder.create().texOffs(172, 136).mirror().addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false)
+		.texOffs(425, 0).mirror().addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)).mirror(false), PartPose.offset(0.0F, 0.0F, -17.0F));
 
-		PartDefinition long_right_tentacle_0_2 = long_right_tentacle_0_1.addOrReplaceChild("long_right_tentacle_0_2", CubeListBuilder.create().texOffs(172, 136).mirror().addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 0.0F, -17.0F));
+		PartDefinition long_right_tentacle_0_2 = long_right_tentacle_0_1.addOrReplaceChild("long_right_tentacle_0_2", CubeListBuilder.create().texOffs(172, 136).mirror().addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false)
+		.texOffs(425, 0).mirror().addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)).mirror(false), PartPose.offset(0.0F, 0.0F, -17.0F));
 
-		PartDefinition long_right_tentacle_0_3 = long_right_tentacle_0_2.addOrReplaceChild("long_right_tentacle_0_3", CubeListBuilder.create().texOffs(172, 136).mirror().addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 0.0F, -17.0F));
+		PartDefinition long_right_tentacle_0_3 = long_right_tentacle_0_2.addOrReplaceChild("long_right_tentacle_0_3", CubeListBuilder.create().texOffs(172, 136).mirror().addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false)
+		.texOffs(425, 0).mirror().addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)).mirror(false), PartPose.offset(0.0F, 0.0F, -17.0F));
 
-		PartDefinition long_right_tentacle_0_4 = long_right_tentacle_0_3.addOrReplaceChild("long_right_tentacle_0_4", CubeListBuilder.create().texOffs(172, 136).mirror().addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 0.0F, -17.0F));
+		PartDefinition long_right_tentacle_0_4 = long_right_tentacle_0_3.addOrReplaceChild("long_right_tentacle_0_4", CubeListBuilder.create().texOffs(172, 136).mirror().addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false)
+		.texOffs(425, 0).mirror().addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)).mirror(false), PartPose.offset(0.0F, 0.0F, -17.0F));
 
-		PartDefinition long_right_tentacle_0_5 = long_right_tentacle_0_4.addOrReplaceChild("long_right_tentacle_0_5", CubeListBuilder.create().texOffs(172, 136).mirror().addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 0.0F, -17.0F));
+		PartDefinition long_right_tentacle_0_5 = long_right_tentacle_0_4.addOrReplaceChild("long_right_tentacle_0_5", CubeListBuilder.create().texOffs(172, 136).mirror().addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false)
+		.texOffs(425, 0).mirror().addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)).mirror(false), PartPose.offset(0.0F, 0.0F, -17.0F));
 
-		PartDefinition long_right_tentacle_0_6 = long_right_tentacle_0_5.addOrReplaceChild("long_right_tentacle_0_6", CubeListBuilder.create().texOffs(172, 136).mirror().addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 0.0F, -17.0F));
+		PartDefinition long_right_tentacle_0_6 = long_right_tentacle_0_5.addOrReplaceChild("long_right_tentacle_0_6", CubeListBuilder.create().texOffs(172, 136).mirror().addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false)
+		.texOffs(425, 0).mirror().addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)).mirror(false), PartPose.offset(0.0F, 0.0F, -17.0F));
 
 		PartDefinition long_right_tentacle_0_7 = long_right_tentacle_0_6.addOrReplaceChild("long_right_tentacle_0_7", CubeListBuilder.create().texOffs(172, 136).mirror().addBox(-1.0F, -1.0F, -17.0F, 2.0F, 2.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false)
 		.texOffs(132, 102).mirror().addBox(-1.0F, -6.0F, -34.0F, 3.0F, 12.0F, 17.0F, new CubeDeformation(0.0F)).mirror(false)
 		.texOffs(0, 139).mirror().addBox(2.0F, -5.0F, -34.0F, 7.0F, 0.0F, 17.0F, new CubeDeformation(0.01F)).mirror(false)
 		.texOffs(0, 139).mirror().addBox(2.0F, 5.0F, -34.0F, 7.0F, 0.0F, 17.0F, new CubeDeformation(0.01F)).mirror(false)
 		.texOffs(0, 139).mirror().addBox(2.0F, 2.0F, -34.0F, 7.0F, 0.0F, 17.0F, new CubeDeformation(0.01F)).mirror(false)
-		.texOffs(0, 139).mirror().addBox(2.0F, -2.0F, -34.0F, 7.0F, 0.0F, 17.0F, new CubeDeformation(0.01F)).mirror(false), PartPose.offset(0.0F, 0.0F, -17.0F));
+		.texOffs(0, 139).mirror().addBox(2.0F, -2.0F, -34.0F, 7.0F, 0.0F, 17.0F, new CubeDeformation(0.01F)).mirror(false)
+		.texOffs(425, 0).mirror().addBox(-1.0F, -1.0F, -9.5F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.3F)).mirror(false), PartPose.offset(0.0F, 0.0F, -17.0F));
 
 		return LayerDefinition.create(meshdefinition, 512, 512);
 	}

@@ -14,6 +14,15 @@ public class OWTrunkPlacerTypes {
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<RedwoodTrunkPlacer>> REDWOOD_TRUNK_PLACER =
             TRUNK_PLACER.register("pine_trunk_placer", () -> new TrunkPlacerType<>(RedwoodTrunkPlacer.CODEC));
 
+    public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<EbonyTrunkPlacer>> EBONY_TRUNK_PLACER =
+            TRUNK_PLACER.register("ebony_trunk_placer", () -> new TrunkPlacerType<>(EbonyTrunkPlacer.CODEC));
+
+    public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<CypressTrunkPlacer>> CYPRESS_TRUNK_PLACER =
+            TRUNK_PLACER.register("cypress_trunk_placer", () -> new TrunkPlacerType<>(CypressTrunkPlacer.CODEC));
+
+    public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<BaobabTrunkPlacer>> BAOBAB_TRUNK_PLACER =
+            TRUNK_PLACER.register("baobab_trunk_placer", () -> new TrunkPlacerType<>(BaobabTrunkPlacer.CODEC));
+
     public static void register(IEventBus eventBus) {
         TRUNK_PLACER.register(eventBus);
     }

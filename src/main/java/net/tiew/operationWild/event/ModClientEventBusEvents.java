@@ -83,6 +83,7 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(PeacockModel.LAYER_LOCATION, PeacockModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.GiraffeModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.GiraffeModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.KomodoDragonModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.KomodoDragonModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.CassowaryModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.CassowaryModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.RhinocerosModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.RhinocerosModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.WalrusModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.WalrusModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.VultureModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.VultureModel::createBodyLayer);
@@ -96,12 +97,15 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.JellyfishModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.JellyfishModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.OrangutanModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.OrangutanModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MoleModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MoleModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.FennecModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.FennecModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.HammerheadSharkModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.HammerheadSharkModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MantaVortexModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MantaVortexModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.CondorModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.CondorModel::createBodyLayer);
         event.registerLayerDefinition(ColossalSquidModel.LAYER_LOCATION, ColossalSquidModel::createBodyLayer);
         event.registerLayerDefinition(SeaBugModel.LAYER_LOCATION, SeaBugModel::createBodyLayer);
         event.registerLayerDefinition(PlantEmpressModel.LAYER_LOCATION, PlantEmpressModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MorvethModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MorvethModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MayaGuardianModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MayaGuardianModel::createBodyLayer);
 
         event.registerLayerDefinition(CrocodileTailPartModel.LAYER_TAIL1, CrocodileTailPartModel::createTail1Layer);
         event.registerLayerDefinition(CrocodileTailPartModel.LAYER_TAIL2, CrocodileTailPartModel::createTail2Layer);
@@ -141,6 +145,7 @@ public class ModClientEventBusEvents {
         SkinRegistry.HippopotamusSkins.registerAllLayerDefinitions(event);
         SkinRegistry.LionSkins.registerAllLayerDefinitions(event);
         SkinRegistry.KomodoDragonSkins.registerAllLayerDefinitions(event);
+        SkinRegistry.CassowarySkins.registerAllLayerDefinitions(event);
         SkinRegistry.RhinocerosSkins.registerAllLayerDefinitions(event);
         SkinRegistry.WalrusSkins.registerAllLayerDefinitions(event);
         SkinRegistry.MantaSkins.registerAllLayerDefinitions(event);
@@ -149,6 +154,7 @@ public class ModClientEventBusEvents {
         SkinRegistry.JellyfishSkins.registerAllLayerDefinitions(event);
         SkinRegistry.OrangutanSkins.registerAllLayerDefinitions(event);
         SkinRegistry.MoleSkins.registerAllLayerDefinitions(event);
+        SkinRegistry.FennecSkins.registerAllLayerDefinitions(event);
         SkinRegistry.HammerheadSharkSkins.registerAllLayerDefinitions(event);
         SkinRegistry.VultureSkins.registerAllLayerDefinitions(event);
     }

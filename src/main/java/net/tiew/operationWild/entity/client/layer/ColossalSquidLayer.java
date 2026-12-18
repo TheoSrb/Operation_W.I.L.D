@@ -43,7 +43,7 @@ public class ColossalSquidLayer extends RenderLayer<ColossalSquidEntity, Colossa
             renderOverlayWithOpacity(poseStack, multiBufferSource, texture, packedLight, opacity);
         }
 
-        if (squid.isSaddled()) renderOverlay(poseStack, multiBufferSource, SADDLE_TEXTURE, false, packedLight);
+        if (squid.isSaddled()) renderSaddle(poseStack, multiBufferSource, packedLight);
 
         double healthTier = squid.getMaxHealth() / 4;
         if (squid.getHealth() < healthTier) renderOverlay(poseStack, multiBufferSource, BLOODY_STAGE_2_TEXTURE, false, packedLight);
@@ -56,6 +56,12 @@ public class ColossalSquidLayer extends RenderLayer<ColossalSquidEntity, Colossa
         if (!isAvailable(texture)) return;
         VertexConsumer vertexConsumer = bufferSource.getBuffer(glowLayer ? RenderType.eyes(texture) : RenderType.entityCutout(texture));
         this.getParentModel().renderToBuffer(poseStack, vertexConsumer, glowLayer ? 15728640 : packedLight, OverlayTexture.NO_OVERLAY, -1);
+    }
+
+    private void renderSaddle(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
+        if (!isAvailable(SADDLE_TEXTURE)) return;
+        VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(SADDLE_TEXTURE));
+        this.getParentModel().renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, -1);
     }
 
     private static boolean isAvailable(ResourceLocation texture) {

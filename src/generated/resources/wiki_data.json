@@ -253,6 +253,16 @@
       }
     },
     {
+      "constant": "CASSOWARY_TAMED_ADVANCEMENT",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé un Casoar !"
+      },
+      "id": "ow:living_dagger",
+      "title": {
+        "fr_fr": "Poignard Vivant"
+      }
+    },
+    {
       "constant": "ORANGUTAN_TAMED_ADVANCEMENT",
       "description": {
         "fr_fr": "Vous avez apprivoisé un Orang-outan !"
@@ -290,6 +300,16 @@
       "id": "ow:living_shovel",
       "title": {
         "fr_fr": "Pelle vivante"
+      }
+    },
+    {
+      "constant": "FENNEC_TAMED_ADVANCEMENT",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé un Fennec !"
+      },
+      "id": "ow:desert_ears",
+      "title": {
+        "fr_fr": "Oreilles du Désert"
       }
     },
     {
@@ -687,6 +707,606 @@
         "fr_fr": "Trappe en séquoia"
       },
       "translation_key": "block.ow.redwood_trapdoor"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:ebony_log",
+      "names": {
+        "fr_fr": "Bûche d'ébénier"
+      },
+      "translation_key": "block.ow.ebony_log"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:ebony_wood",
+      "names": {
+        "fr_fr": "Bois d'ébénier"
+      },
+      "translation_key": "block.ow.ebony_wood"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:stripped_ebony_log",
+      "names": {
+        "fr_fr": "Bûche d'ébénier écorcée"
+      },
+      "translation_key": "block.ow.stripped_ebony_log"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:stripped_ebony_wood",
+      "names": {
+        "fr_fr": "Bois d'ébénier écorcé"
+      },
+      "translation_key": "block.ow.stripped_ebony_wood"
+    },
+    {
+      "class": "Block",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:ebony_planks",
+      "names": {
+        "fr_fr": "Planches d'ébène"
+      },
+      "translation_key": "block.ow.ebony_planks"
+    },
+    {
+      "class": "LeavesBlock",
+      "explosion_resistance": 0.2,
+      "friction": 0.6,
+      "id": "ow:ebony_leaves",
+      "names": {
+        "fr_fr": "Feuilles d'ébénier"
+      },
+      "translation_key": "block.ow.ebony_leaves"
+    },
+    {
+      "class": "SaplingBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:ebony_sapling",
+      "names": {
+        "fr_fr": "Pousse d'ébénier"
+      },
+      "translation_key": "block.ow.ebony_sapling"
+    },
+    {
+      "class": "FlowerPotBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:potted_ebony_sapling",
+      "names": {
+        "fr_fr": "Pousse d'ébénier en pot"
+      },
+      "translation_key": "block.ow.potted_ebony_sapling"
+    },
+    {
+      "class": "StairBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:ebony_stairs",
+      "names": {
+        "fr_fr": "Escalier en ébène"
+      },
+      "translation_key": "block.ow.ebony_stairs"
+    },
+    {
+      "class": "SlabBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:ebony_slab",
+      "names": {
+        "fr_fr": "Dalle en ébène"
+      },
+      "translation_key": "block.ow.ebony_slab"
+    },
+    {
+      "class": "FenceBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:ebony_fence",
+      "names": {
+        "fr_fr": "Barrière en ébène"
+      },
+      "translation_key": "block.ow.ebony_fence"
+    },
+    {
+      "class": "FenceGateBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:ebony_fence_gate",
+      "names": {
+        "fr_fr": "Portillon en ébène"
+      },
+      "translation_key": "block.ow.ebony_fence_gate"
+    },
+    {
+      "class": "DoorBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:ebony_door",
+      "names": {
+        "fr_fr": "Porte en ébène"
+      },
+      "translation_key": "block.ow.ebony_door"
+    },
+    {
+      "class": "TrapDoorBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:ebony_trapdoor",
+      "names": {
+        "fr_fr": "Trappe en ébène"
+      },
+      "translation_key": "block.ow.ebony_trapdoor"
+    },
+    {
+      "class": "ButtonBlock",
+      "explosion_resistance": 0.5,
+      "friction": 0.6,
+      "id": "ow:ebony_button",
+      "names": {
+        "fr_fr": "Bouton en ébène"
+      },
+      "translation_key": "block.ow.ebony_button"
+    },
+    {
+      "class": "PressurePlateBlock",
+      "explosion_resistance": 0.5,
+      "friction": 0.6,
+      "id": "ow:ebony_pressure_plate",
+      "names": {
+        "fr_fr": "Plaque de pression en ébène"
+      },
+      "translation_key": "block.ow.ebony_pressure_plate"
+    },
+    {
+      "class": "StandingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:ebony_sign",
+      "names": {
+        "fr_fr": "Pancarte en ébène"
+      },
+      "translation_key": "block.ow.ebony_sign"
+    },
+    {
+      "class": "WallSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:ebony_wall_sign",
+      "names": {
+        "fr_fr": "Pancarte en ébène"
+      },
+      "translation_key": "block.ow.ebony_sign"
+    },
+    {
+      "class": "CeilingHangingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:ebony_hanging_sign",
+      "names": {
+        "fr_fr": "Pancarte suspendue en ébène"
+      },
+      "translation_key": "block.ow.ebony_hanging_sign"
+    },
+    {
+      "class": "WallHangingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:ebony_wall_hanging_sign",
+      "names": {
+        "fr_fr": "Pancarte suspendue en ébène"
+      },
+      "translation_key": "block.ow.ebony_hanging_sign"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:cypress_log",
+      "names": {
+        "fr_fr": "Bûche de cyprès"
+      },
+      "translation_key": "block.ow.cypress_log"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:cypress_wood",
+      "names": {
+        "fr_fr": "Bois de cyprès"
+      },
+      "translation_key": "block.ow.cypress_wood"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:stripped_cypress_log",
+      "names": {
+        "fr_fr": "Bûche de cyprès écorcée"
+      },
+      "translation_key": "block.ow.stripped_cypress_log"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:stripped_cypress_wood",
+      "names": {
+        "fr_fr": "Bois de cyprès écorcé"
+      },
+      "translation_key": "block.ow.stripped_cypress_wood"
+    },
+    {
+      "class": "Block",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:cypress_planks",
+      "names": {
+        "fr_fr": "Planches de cyprès"
+      },
+      "translation_key": "block.ow.cypress_planks"
+    },
+    {
+      "class": "LeavesBlock",
+      "explosion_resistance": 0.2,
+      "friction": 0.6,
+      "id": "ow:cypress_leaves",
+      "names": {
+        "fr_fr": "Feuilles de cyprès"
+      },
+      "translation_key": "block.ow.cypress_leaves"
+    },
+    {
+      "class": "SaplingBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:cypress_sapling",
+      "names": {
+        "fr_fr": "Pousse de cyprès"
+      },
+      "translation_key": "block.ow.cypress_sapling"
+    },
+    {
+      "class": "FlowerPotBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:potted_cypress_sapling",
+      "names": {
+        "fr_fr": "Pousse de cyprès en pot"
+      },
+      "translation_key": "block.ow.potted_cypress_sapling"
+    },
+    {
+      "class": "StairBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:cypress_stairs",
+      "names": {
+        "fr_fr": "Escalier en cyprès"
+      },
+      "translation_key": "block.ow.cypress_stairs"
+    },
+    {
+      "class": "SlabBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:cypress_slab",
+      "names": {
+        "fr_fr": "Dalle en cyprès"
+      },
+      "translation_key": "block.ow.cypress_slab"
+    },
+    {
+      "class": "FenceBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:cypress_fence",
+      "names": {
+        "fr_fr": "Barrière en cyprès"
+      },
+      "translation_key": "block.ow.cypress_fence"
+    },
+    {
+      "class": "FenceGateBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:cypress_fence_gate",
+      "names": {
+        "fr_fr": "Portillon en cyprès"
+      },
+      "translation_key": "block.ow.cypress_fence_gate"
+    },
+    {
+      "class": "DoorBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:cypress_door",
+      "names": {
+        "fr_fr": "Porte en cyprès"
+      },
+      "translation_key": "block.ow.cypress_door"
+    },
+    {
+      "class": "TrapDoorBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:cypress_trapdoor",
+      "names": {
+        "fr_fr": "Trappe en cyprès"
+      },
+      "translation_key": "block.ow.cypress_trapdoor"
+    },
+    {
+      "class": "ButtonBlock",
+      "explosion_resistance": 0.5,
+      "friction": 0.6,
+      "id": "ow:cypress_button",
+      "names": {
+        "fr_fr": "Bouton en cyprès"
+      },
+      "translation_key": "block.ow.cypress_button"
+    },
+    {
+      "class": "PressurePlateBlock",
+      "explosion_resistance": 0.5,
+      "friction": 0.6,
+      "id": "ow:cypress_pressure_plate",
+      "names": {
+        "fr_fr": "Plaque de pression en cyprès"
+      },
+      "translation_key": "block.ow.cypress_pressure_plate"
+    },
+    {
+      "class": "StandingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:cypress_sign",
+      "names": {
+        "fr_fr": "Pancarte en cyprès"
+      },
+      "translation_key": "block.ow.cypress_sign"
+    },
+    {
+      "class": "WallSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:cypress_wall_sign",
+      "names": {
+        "fr_fr": "Pancarte en cyprès"
+      },
+      "translation_key": "block.ow.cypress_sign"
+    },
+    {
+      "class": "CeilingHangingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:cypress_hanging_sign",
+      "names": {
+        "fr_fr": "Pancarte suspendue en cyprès"
+      },
+      "translation_key": "block.ow.cypress_hanging_sign"
+    },
+    {
+      "class": "WallHangingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:cypress_wall_hanging_sign",
+      "names": {
+        "fr_fr": "Pancarte suspendue en cyprès"
+      },
+      "translation_key": "block.ow.cypress_hanging_sign"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:baobab_log",
+      "names": {
+        "fr_fr": "Bûche de baobab"
+      },
+      "translation_key": "block.ow.baobab_log"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:baobab_wood",
+      "names": {
+        "fr_fr": "Bois de baobab"
+      },
+      "translation_key": "block.ow.baobab_wood"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:stripped_baobab_log",
+      "names": {
+        "fr_fr": "Bûche de baobab écorcée"
+      },
+      "translation_key": "block.ow.stripped_baobab_log"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:stripped_baobab_wood",
+      "names": {
+        "fr_fr": "Bois de baobab écorcé"
+      },
+      "translation_key": "block.ow.stripped_baobab_wood"
+    },
+    {
+      "class": "Block",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:baobab_planks",
+      "names": {
+        "fr_fr": "Planches de baobab"
+      },
+      "translation_key": "block.ow.baobab_planks"
+    },
+    {
+      "class": "LeavesBlock",
+      "explosion_resistance": 0.2,
+      "friction": 0.6,
+      "id": "ow:baobab_leaves",
+      "names": {
+        "fr_fr": "Feuilles de baobab"
+      },
+      "translation_key": "block.ow.baobab_leaves"
+    },
+    {
+      "class": "SaplingBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:baobab_sapling",
+      "names": {
+        "fr_fr": "Pousse de baobab"
+      },
+      "translation_key": "block.ow.baobab_sapling"
+    },
+    {
+      "class": "FlowerPotBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:potted_baobab_sapling",
+      "names": {
+        "fr_fr": "Pousse de baobab en pot"
+      },
+      "translation_key": "block.ow.potted_baobab_sapling"
+    },
+    {
+      "class": "StairBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:baobab_stairs",
+      "names": {
+        "fr_fr": "Escalier en baobab"
+      },
+      "translation_key": "block.ow.baobab_stairs"
+    },
+    {
+      "class": "SlabBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:baobab_slab",
+      "names": {
+        "fr_fr": "Dalle en baobab"
+      },
+      "translation_key": "block.ow.baobab_slab"
+    },
+    {
+      "class": "FenceBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:baobab_fence",
+      "names": {
+        "fr_fr": "Barrière en baobab"
+      },
+      "translation_key": "block.ow.baobab_fence"
+    },
+    {
+      "class": "FenceGateBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:baobab_fence_gate",
+      "names": {
+        "fr_fr": "Portillon en baobab"
+      },
+      "translation_key": "block.ow.baobab_fence_gate"
+    },
+    {
+      "class": "DoorBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:baobab_door",
+      "names": {
+        "fr_fr": "Porte en baobab"
+      },
+      "translation_key": "block.ow.baobab_door"
+    },
+    {
+      "class": "TrapDoorBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:baobab_trapdoor",
+      "names": {
+        "fr_fr": "Trappe en baobab"
+      },
+      "translation_key": "block.ow.baobab_trapdoor"
+    },
+    {
+      "class": "ButtonBlock",
+      "explosion_resistance": 0.5,
+      "friction": 0.6,
+      "id": "ow:baobab_button",
+      "names": {
+        "fr_fr": "Bouton en baobab"
+      },
+      "translation_key": "block.ow.baobab_button"
+    },
+    {
+      "class": "PressurePlateBlock",
+      "explosion_resistance": 0.5,
+      "friction": 0.6,
+      "id": "ow:baobab_pressure_plate",
+      "names": {
+        "fr_fr": "Plaque de pression en baobab"
+      },
+      "translation_key": "block.ow.baobab_pressure_plate"
+    },
+    {
+      "class": "StandingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:baobab_sign",
+      "names": {
+        "fr_fr": "Pancarte en baobab"
+      },
+      "translation_key": "block.ow.baobab_sign"
+    },
+    {
+      "class": "WallSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:baobab_wall_sign",
+      "names": {
+        "fr_fr": "Pancarte en baobab"
+      },
+      "translation_key": "block.ow.baobab_sign"
+    },
+    {
+      "class": "CeilingHangingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:baobab_hanging_sign",
+      "names": {
+        "fr_fr": "Pancarte suspendue en baobab"
+      },
+      "translation_key": "block.ow.baobab_hanging_sign"
+    },
+    {
+      "class": "WallHangingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:baobab_wall_hanging_sign",
+      "names": {
+        "fr_fr": "Pancarte suspendue en baobab"
+      },
+      "translation_key": "block.ow.baobab_hanging_sign"
     }
   ],
   "bosses": [
@@ -3343,6 +3963,16 @@
             "pool_weight": 209,
             "species_weight": 30,
             "tier": "rare"
+          },
+          {
+            "biome": "ow:canopy_rainforest",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 1.462,
+            "individuals_per_100_chunks": 1.462,
+            "pool_weight": 228,
+            "species_weight": 30,
+            "tier": "rare"
           }
         ],
         "groups_per_100_chunks": 1.595,
@@ -3484,7 +4114,8 @@
         "biome_modifier": "ow:spawn_tiger",
         "biomes": [
           "minecraft:bamboo_jungle",
-          "minecraft:jungle"
+          "minecraft:jungle",
+          "ow:canopy_rainforest"
         ],
         "chunk_one_in": 1,
         "max_count": 1,
@@ -3496,7 +4127,8 @@
           "biome_modifier": "ow:spawn_tiger",
           "biomes": [
             "minecraft:bamboo_jungle",
-            "minecraft:jungle"
+            "minecraft:jungle",
+            "ow:canopy_rainforest"
           ],
           "chunk_one_in": 1,
           "max_count": 1,
@@ -6590,7 +7222,7 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:swamp",
+        "best_biome": "ow:cypress_marsh",
         "biomes": [
           {
             "biome": "minecraft:swamp",
@@ -6601,12 +7233,22 @@
             "pool_weight": 89,
             "species_weight": 14,
             "tier": "rare"
+          },
+          {
+            "biome": "ow:cypress_marsh",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 3.05,
+            "individuals_per_100_chunks": 6.1,
+            "pool_weight": 51,
+            "species_weight": 14,
+            "tier": "uncommon"
           }
         ],
-        "groups_per_100_chunks": 1.748,
-        "individuals_per_100_chunks": 3.496,
+        "groups_per_100_chunks": 3.05,
+        "individuals_per_100_chunks": 6.1,
         "spawns_naturally": true,
-        "tier": "rare"
+        "tier": "uncommon"
       },
       "simple_class": "CrocodileEntity",
       "size": {
@@ -6666,7 +7308,8 @@
       "spawn": {
         "biome_modifier": "ow:spawn_crocodile",
         "biomes": [
-          "minecraft:swamp"
+          "minecraft:swamp",
+          "ow:cypress_marsh"
         ],
         "chunk_one_in": 1,
         "max_count": 3,
@@ -6677,7 +7320,8 @@
         {
           "biome_modifier": "ow:spawn_crocodile",
           "biomes": [
-            "minecraft:swamp"
+            "minecraft:swamp",
+            "ow:cypress_marsh"
           ],
           "chunk_one_in": 1,
           "max_count": 3,
@@ -8181,6 +8825,26 @@
             "pool_weight": 89,
             "species_weight": 25,
             "tier": "uncommon"
+          },
+          {
+            "biome": "ow:canopy_rainforest",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 1.218,
+            "individuals_per_100_chunks": 1.827,
+            "pool_weight": 228,
+            "species_weight": 25,
+            "tier": "rare"
+          },
+          {
+            "biome": "ow:cypress_marsh",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 5.447,
+            "individuals_per_100_chunks": 8.17,
+            "pool_weight": 51,
+            "species_weight": 25,
+            "tier": "uncommon"
           }
         ],
         "groups_per_100_chunks": 7.937,
@@ -8238,7 +8902,9 @@
         "biomes": [
           "minecraft:jungle",
           "minecraft:mangrove_swamp",
-          "minecraft:swamp"
+          "minecraft:swamp",
+          "ow:canopy_rainforest",
+          "ow:cypress_marsh"
         ],
         "chunk_one_in": 1,
         "max_count": 2,
@@ -8251,7 +8917,9 @@
           "biomes": [
             "minecraft:jungle",
             "minecraft:mangrove_swamp",
-            "minecraft:swamp"
+            "minecraft:swamp",
+            "ow:canopy_rainforest",
+            "ow:cypress_marsh"
           ],
           "chunk_one_in": 1,
           "max_count": 2,
@@ -9532,7 +10200,7 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:savanna",
+        "best_biome": "ow:baobab_savanna",
         "biomes": [
           {
             "biome": "minecraft:savanna",
@@ -9553,10 +10221,20 @@
             "pool_weight": 151,
             "species_weight": 8,
             "tier": "very_rare"
+          },
+          {
+            "biome": "ow:baobab_savanna",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.684,
+            "individuals_per_100_chunks": 2.393,
+            "pool_weight": 130,
+            "species_weight": 8,
+            "tier": "very_rare"
           }
         ],
-        "groups_per_100_chunks": 0.658,
-        "individuals_per_100_chunks": 2.305,
+        "groups_per_100_chunks": 0.684,
+        "individuals_per_100_chunks": 2.393,
         "spawns_naturally": true,
         "tier": "very_rare"
       },
@@ -9624,7 +10302,8 @@
         "biome_modifier": "ow:spawn_elephant",
         "biomes": [
           "minecraft:savanna",
-          "minecraft:savanna_plateau"
+          "minecraft:savanna_plateau",
+          "ow:baobab_savanna"
         ],
         "chunk_one_in": 1,
         "max_count": 5,
@@ -9636,7 +10315,8 @@
           "biome_modifier": "ow:spawn_elephant",
           "biomes": [
             "minecraft:savanna",
-            "minecraft:savanna_plateau"
+            "minecraft:savanna_plateau",
+            "ow:baobab_savanna"
           ],
           "chunk_one_in": 1,
           "max_count": 5,
@@ -12687,6 +13367,16 @@
             "pool_weight": 125,
             "species_weight": 25,
             "tier": "rare"
+          },
+          {
+            "biome": "ow:canopy_rainforest",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 1.218,
+            "individuals_per_100_chunks": 1.218,
+            "pool_weight": 228,
+            "species_weight": 25,
+            "tier": "rare"
           }
         ],
         "groups_per_100_chunks": 2.222,
@@ -12784,7 +13474,8 @@
         "biomes": [
           "minecraft:jungle",
           "minecraft:sparse_jungle",
-          "minecraft:bamboo_jungle"
+          "minecraft:bamboo_jungle",
+          "ow:canopy_rainforest"
         ],
         "chunk_one_in": 1,
         "max_count": 1,
@@ -12797,7 +13488,8 @@
           "biomes": [
             "minecraft:jungle",
             "minecraft:sparse_jungle",
-            "minecraft:bamboo_jungle"
+            "minecraft:bamboo_jungle",
+            "ow:canopy_rainforest"
           ],
           "chunk_one_in": 1,
           "max_count": 1,
@@ -13879,6 +14571,16 @@
             "pool_weight": 125,
             "species_weight": 20,
             "tier": "rare"
+          },
+          {
+            "biome": "ow:canopy_rainforest",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.975,
+            "individuals_per_100_chunks": 1.462,
+            "pool_weight": 228,
+            "species_weight": 20,
+            "tier": "rare"
           }
         ],
         "groups_per_100_chunks": 1.778,
@@ -13956,7 +14658,8 @@
         "biomes": [
           "minecraft:jungle",
           "minecraft:sparse_jungle",
-          "minecraft:bamboo_jungle"
+          "minecraft:bamboo_jungle",
+          "ow:canopy_rainforest"
         ],
         "chunk_one_in": 1,
         "max_count": 2,
@@ -13969,7 +14672,8 @@
           "biomes": [
             "minecraft:jungle",
             "minecraft:sparse_jungle",
-            "minecraft:bamboo_jungle"
+            "minecraft:bamboo_jungle",
+            "ow:canopy_rainforest"
           ],
           "chunk_one_in": 1,
           "max_count": 2,
@@ -14506,6 +15210,16 @@
             "pool_weight": 125,
             "species_weight": 22,
             "tier": "rare"
+          },
+          {
+            "biome": "ow:canopy_rainforest",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.877,
+            "individuals_per_100_chunks": 0.877,
+            "pool_weight": 228,
+            "species_weight": 18,
+            "tier": "rare"
           }
         ],
         "groups_per_100_chunks": 1.956,
@@ -14526,7 +15240,8 @@
         "biome_modifier": "ow:spawn_gorilla",
         "biomes": [
           "minecraft:jungle",
-          "minecraft:bamboo_jungle"
+          "minecraft:bamboo_jungle",
+          "ow:canopy_rainforest"
         ],
         "chunk_one_in": 1,
         "max_count": 1,
@@ -14538,7 +15253,8 @@
           "biome_modifier": "ow:spawn_gorilla",
           "biomes": [
             "minecraft:jungle",
-            "minecraft:bamboo_jungle"
+            "minecraft:bamboo_jungle",
+            "ow:canopy_rainforest"
           ],
           "chunk_one_in": 1,
           "max_count": 1,
@@ -15118,7 +15834,7 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:savanna",
+        "best_biome": "ow:baobab_savanna",
         "biomes": [
           {
             "biome": "minecraft:savanna",
@@ -15139,10 +15855,20 @@
             "pool_weight": 151,
             "species_weight": 30,
             "tier": "rare"
+          },
+          {
+            "biome": "ow:baobab_savanna",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 2.564,
+            "individuals_per_100_chunks": 7.692,
+            "pool_weight": 130,
+            "species_weight": 30,
+            "tier": "rare"
           }
         ],
-        "groups_per_100_chunks": 2.469,
-        "individuals_per_100_chunks": 7.407,
+        "groups_per_100_chunks": 2.564,
+        "individuals_per_100_chunks": 7.692,
         "spawns_naturally": true,
         "tier": "rare"
       },
@@ -15159,7 +15885,8 @@
         "biome_modifier": "ow:spawn_hippopotamus",
         "biomes": [
           "minecraft:savanna",
-          "minecraft:savanna_plateau"
+          "minecraft:savanna_plateau",
+          "ow:baobab_savanna"
         ],
         "chunk_one_in": 1,
         "max_count": 4,
@@ -15171,7 +15898,8 @@
           "biome_modifier": "ow:spawn_hippopotamus",
           "biomes": [
             "minecraft:savanna",
-            "minecraft:savanna_plateau"
+            "minecraft:savanna_plateau",
+            "ow:baobab_savanna"
           ],
           "chunk_one_in": 1,
           "max_count": 4,
@@ -15818,7 +16546,7 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:savanna",
+        "best_biome": "ow:baobab_savanna",
         "biomes": [
           {
             "biome": "minecraft:savanna",
@@ -15839,10 +16567,20 @@
             "pool_weight": 151,
             "species_weight": 8,
             "tier": "very_rare"
+          },
+          {
+            "biome": "ow:baobab_savanna",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.684,
+            "individuals_per_100_chunks": 2.051,
+            "pool_weight": 130,
+            "species_weight": 8,
+            "tier": "very_rare"
           }
         ],
-        "groups_per_100_chunks": 0.658,
-        "individuals_per_100_chunks": 1.975,
+        "groups_per_100_chunks": 0.684,
+        "individuals_per_100_chunks": 2.051,
         "spawns_naturally": true,
         "tier": "very_rare"
       },
@@ -15859,7 +16597,8 @@
         "biome_modifier": "ow:spawn_lion",
         "biomes": [
           "minecraft:savanna",
-          "minecraft:savanna_plateau"
+          "minecraft:savanna_plateau",
+          "ow:baobab_savanna"
         ],
         "chunk_one_in": 1,
         "max_count": 4,
@@ -15871,7 +16610,8 @@
           "biome_modifier": "ow:spawn_lion",
           "biomes": [
             "minecraft:savanna",
-            "minecraft:savanna_plateau"
+            "minecraft:savanna_plateau",
+            "ow:baobab_savanna"
           ],
           "chunk_one_in": 1,
           "max_count": 4,
@@ -18596,7 +19336,7 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:savanna",
+        "best_biome": "ow:baobab_savanna",
         "biomes": [
           {
             "biome": "minecraft:savanna",
@@ -18617,10 +19357,20 @@
             "pool_weight": 151,
             "species_weight": 20,
             "tier": "rare"
+          },
+          {
+            "biome": "ow:baobab_savanna",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 1.709,
+            "individuals_per_100_chunks": 5.128,
+            "pool_weight": 130,
+            "species_weight": 20,
+            "tier": "rare"
           }
         ],
-        "groups_per_100_chunks": 1.646,
-        "individuals_per_100_chunks": 4.938,
+        "groups_per_100_chunks": 1.709,
+        "individuals_per_100_chunks": 5.128,
         "spawns_naturally": true,
         "tier": "rare"
       },
@@ -18637,7 +19387,8 @@
         "biome_modifier": "ow:spawn_giraffe",
         "biomes": [
           "minecraft:savanna",
-          "minecraft:savanna_plateau"
+          "minecraft:savanna_plateau",
+          "ow:baobab_savanna"
         ],
         "chunk_one_in": 1,
         "max_count": 4,
@@ -18649,7 +19400,8 @@
           "biome_modifier": "ow:spawn_giraffe",
           "biomes": [
             "minecraft:savanna",
-            "minecraft:savanna_plateau"
+            "minecraft:savanna_plateau",
+            "ow:baobab_savanna"
           ],
           "chunk_one_in": 1,
           "max_count": 4,
@@ -20083,6 +20835,1081 @@
         "cards": [
           {
             "desc": {
+              "key": "ow.attacks.cassowary.combo.desc",
+              "plain": "Votre casoar frappe toutes les %s s : %s dégâts par coup. Deux coups de pied tranchants, puis un bond qui retombe ergot en avant et projette la proie.",
+              "translations": {
+                "fr_fr": "Votre casoar frappe toutes les %s s : %s dégâts par coup. Deux coups de pied tranchants, puis un bond qui retombe ergot en avant et projette la proie."
+              }
+            },
+            "slug": "combo",
+            "title": {
+              "key": "ow.attacks.cassowary.combo.title",
+              "plain": "Griffes de Raptor",
+              "translations": {
+                "fr_fr": "Griffes de Raptor"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.cassowary.secondary.desc",
+              "plain": "Attaque à venir, encore vide.",
+              "translations": {
+                "fr_fr": "Attaque à venir, encore vide."
+              }
+            },
+            "slug": "secondary",
+            "title": {
+              "key": "ow.attacks.cassowary.secondary.title",
+              "plain": "Attaque à venir",
+              "translations": {
+                "fr_fr": "Attaque à venir"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.cassowary.ultimate.desc",
+              "plain": "Ultime à venir, encore verrouillé.",
+              "translations": {
+                "fr_fr": "Ultime à venir, encore verrouillé."
+              }
+            },
+            "slug": "ultimate",
+            "title": {
+              "key": "ow.attacks.cassowary.ultimate.title",
+              "plain": "Ultime à venir",
+              "translations": {
+                "fr_fr": "Ultime à venir"
+              }
+            }
+          }
+        ]
+      },
+      "attack_constants": {
+        "COMBO_CARD_TIMER": 14,
+        "COMBO_HEIGHT": 3.0,
+        "COMBO_HIT_TICK_1": 11,
+        "COMBO_HIT_TICK_2": 10,
+        "COMBO_KNOCKBACK": 0.7,
+        "COMBO_REACH": 1.7,
+        "COMBO_TIME_MAX": 20,
+        "COMBO_WIDTH": 2.8,
+        "LEAP_HIT_TICK": 12,
+        "LEAP_KNOCKBACK": 1.6,
+        "LEAP_TIME_MAX": 24,
+        "RAPTOR_STRIDE_SPEED_BONUS": 0.2,
+        "RAPTOR_STRIDE_TICKS": 60,
+        "RIPPER_SPUR_BLEED_TICKS": 100
+      },
+      "attributes": {
+        "minecraft:generic.armor": 0.0,
+        "minecraft:generic.armor_toughness": 0.0,
+        "minecraft:generic.attack_damage": 8.0,
+        "minecraft:generic.attack_knockback": 0.0,
+        "minecraft:generic.burning_time": 1.0,
+        "minecraft:generic.explosion_knockback_resistance": 0.0,
+        "minecraft:generic.fall_damage_multiplier": 1.0,
+        "minecraft:generic.follow_range": 36.0,
+        "minecraft:generic.gravity": 0.08,
+        "minecraft:generic.jump_strength": 1.0,
+        "minecraft:generic.knockback_resistance": 0.3,
+        "minecraft:generic.max_absorption": 0.0,
+        "minecraft:generic.max_health": 26.0,
+        "minecraft:generic.movement_efficiency": 0.0,
+        "minecraft:generic.movement_speed": 0.2,
+        "minecraft:generic.oxygen_bonus": 0.0,
+        "minecraft:generic.safe_fall_distance": 3.0,
+        "minecraft:generic.scale": 1.0,
+        "minecraft:generic.step_height": 0.6,
+        "minecraft:generic.water_movement_efficiency": 0.0,
+        "neoforge:nametag_distance": 64.0,
+        "neoforge:swim_speed": 1.0
+      },
+      "class": "net.tiew.operationWild.entity.animals.terrestrial.CassowaryEntity",
+      "classification": {
+        "boss": false,
+        "family": "terrestrial",
+        "friendly": true,
+        "hierarchy": [
+          "CassowaryEntity",
+          "OWEntity",
+          "TamableAnimal",
+          "Animal",
+          "AgeableMob",
+          "PathfinderMob",
+          "Mob",
+          "LivingEntity",
+          "Entity",
+          "AttachmentHolder"
+        ],
+        "interfaces": [
+          "IOWEntity",
+          "IOWTamable",
+          "IOWRideable"
+        ],
+        "max_instances_per_chunk": 10,
+        "mob_category": "creature",
+        "persistent": true
+      },
+      "client": {
+        "animations": [
+          {
+            "looping": true,
+            "name": "MISC_IDLE",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "MISC_IDLE_2",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "MISC_BOOM",
+            "seconds": 3.0
+          },
+          {
+            "looping": true,
+            "name": "MOVE_WALK",
+            "seconds": 1.0
+          },
+          {
+            "looping": true,
+            "name": "MOVE_RUN",
+            "seconds": 0.5
+          },
+          {
+            "looping": false,
+            "name": "MOVE_JUMP",
+            "seconds": 0.5833
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_2",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_3",
+            "seconds": 1.5
+          },
+          {
+            "looping": true,
+            "name": "SIT",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_SIT",
+            "seconds": 1.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_SIT_IDLE",
+            "seconds": 1.0
+          },
+          {
+            "looping": true,
+            "name": "NAP",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_NAP",
+            "seconds": 1.5
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_NAP_IDLE",
+            "seconds": 1.5
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_FALL",
+            "seconds": 2.25
+          },
+          {
+            "looping": true,
+            "name": "SEDATED_REST",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_WAKE",
+            "seconds": 2.5
+          },
+          {
+            "looping": true,
+            "name": "SWIM",
+            "seconds": 1.0
+          }
+        ],
+        "layers": [
+          "CassowaryLayer"
+        ],
+        "model": "CassowaryModel",
+        "renderer": "CassowaryRenderer",
+        "skin": "CassowarySkin"
+      },
+      "constants": {
+        "BASE_DAMAGE": 8.0,
+        "BASE_HEALTH": 26.0,
+        "BASE_SPEED": 0.2,
+        "DEFAULT_SKIN_INDEX": 1,
+        "ENTITY_COLOR": 4672599,
+        "FOOD_WANTED_MAX": 12,
+        "FOOD_WANTED_MIN": 7,
+        "MAX_SOMNOLENCE": 1500,
+        "NAP_TRANSITION_TICKS": 30,
+        "SOMNOLENCE_LOSS_INTERVAL": 2,
+        "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 3,
+        "TAMING_EXPERIENCE": 130.0
+      },
+      "cosmetics": [],
+      "gameplay": {
+        "allows_unowned_piloting": false,
+        "archetype": {
+          "damage_multiplier": 1.3,
+          "energy_multiplier": 0.9,
+          "health_multiplier": 0.8,
+          "name": "ASSASSIN",
+          "speed_multiplier": 1.0
+        },
+        "arena_terrain_mask": 1,
+        "bank_max_angle": 34.0,
+        "can_lean": false,
+        "category": {
+          "id": "fighter",
+          "name": "FIGHTER"
+        },
+        "combo_pause_delay": 2,
+        "default_skin_index": 1,
+        "diet": {
+          "name": "OMNIVOROUS",
+          "saturation_multiplier": 0.825
+        },
+        "entity_color": 4672599,
+        "entity_color_hex": "#474C57",
+        "fights_in_arena": true,
+        "follow_owner_speed_factor": 20.0,
+        "initial_variant": 0,
+        "mounted_speed_blocks_per_second": 4.083333333333333,
+        "nap_particle_forward": 1.25,
+        "nap_particle_height": 1.15,
+        "pitch_max_angle": 45.0,
+        "prefers_cooked_meat": false,
+        "prefers_raw_meat": false,
+        "prefers_vegetables": true,
+        "rider_camera_follows_body_tilt": false,
+        "rider_seat_frame_accurate": true,
+        "rolling_figure": false,
+        "rotation_speed": 0.3,
+        "secondary_attack_count": 1,
+        "secondary_cooldown_ticks": 0,
+        "taming_experience": 130.0,
+        "teleports_to_owner": false,
+        "temperament": "AGGRESSIVE",
+        "theoretical_scale": 7.0,
+        "unresolved": [
+          "maxUpStep",
+          "getDefaultGravity"
+        ],
+        "walk_speed_blocks_per_second": 4.0
+      },
+      "history": {
+        "created": "2026-12-18T09:37:39.2395814+01:00",
+        "created_date": "2026-12-18",
+        "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/CassowaryEntity.java",
+        "last_modified": "2026-12-18T13:10:38.8244465+01:00",
+        "last_modified_date": "2026-12-18",
+        "size_bytes": 34457
+      },
+      "id": "ow:cassowary",
+      "loot": {
+        "drops": [],
+        "table": "ow:entities/cassowary",
+        "table_json": {
+          "type": "minecraft:entity"
+        }
+      },
+      "mount": {
+        "base_rider_y_offset": 0.95,
+        "changes_speed_during_combo": false,
+        "combo_speed_multiplier": 3.0,
+        "increases_speed_during_sprint": true,
+        "leaping_vehicle": false,
+        "max_vital_energy": 300.0,
+        "needs_saddle": true,
+        "rideable": true,
+        "rider_anim_y_offset": -0.0,
+        "run_speed_multiplier": 3.5,
+        "saddle_item": "ow:tiger_saddle",
+        "vital_energy_level_gain": 0.5,
+        "vital_energy_recuperation": 1.15,
+        "walk_speed_multiplier": 2.0,
+        "water_speed_divider": 3.0
+      },
+      "names": {
+        "fr_fr": "Casoar"
+      },
+      "path": "cassowary",
+      "piste": {
+        "available": true,
+        "node_count": 42,
+        "nodes": [
+          {
+            "type": "START",
+            "children": [
+              1
+            ],
+            "cost": 0,
+            "exclusive_fork": false,
+            "id": 0,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 185
+          },
+          {
+            "type": "ATTACK",
+            "children": [],
+            "cost": 75,
+            "exclusive_fork": false,
+            "id": 31,
+            "passives": [
+              {
+                "description": {
+                  "key": "piste.attack.27.desc",
+                  "plain": "Le bond du combo fait saigner la cible pendant 5 s.",
+                  "translations": {
+                    "fr_fr": "Le bond du combo fait saigner la cible pendant 5 s."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/cassowary_upgrading_skill_0.png",
+                "id": 27,
+                "name": {
+                  "key": "piste.attack.27.name",
+                  "plain": "Ergot Déchireur",
+                  "translations": {
+                    "fr_fr": "Ergot Déchireur"
+                  }
+                }
+              },
+              {
+                "description": {
+                  "key": "piste.attack.28.desc",
+                  "plain": "Chaque coup du combo qui touche donne +20 % de vitesse en selle pendant 3 s.",
+                  "translations": {
+                    "fr_fr": "Chaque coup du combo qui touche donne +20 % de vitesse en selle pendant 3 s."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/cassowary_upgrading_skill_1.png",
+                "id": 28,
+                "name": {
+                  "key": "piste.attack.28.name",
+                  "plain": "Foulée de Raptor",
+                  "translations": {
+                    "fr_fr": "Foulée de Raptor"
+                  }
+                }
+              }
+            ],
+            "required_level": 40,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 0
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 28,
+            "required_level": 4,
+            "requires_all": false,
+            "reward": 25,
+            "x": 214,
+            "y": 67
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 30,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 138,
+            "y": 87
+          },
+          {
+            "type": "COINS",
+            "children": [
+              30,
+              31
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 16,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 87
+          },
+          {
+            "type": "STEP",
+            "children": [
+              26
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 14,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [
+              14,
+              15,
+              16
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 8,
+            "required_level": 42,
+            "requires_all": false,
+            "reward": 65,
+            "x": 175,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [
+              27,
+              28,
+              29
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 15,
+            "required_level": 48,
+            "requires_all": false,
+            "reward": 6,
+            "x": 214,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 27,
+            "required_level": 50,
+            "requires_all": true,
+            "reward": 250,
+            "x": 280,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 23,
+            "required_level": 34,
+            "requires_all": false,
+            "reward": 12,
+            "x": 87,
+            "y": 173
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 29,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 214,
+            "y": 173
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 26,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 22,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 0,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              22,
+              23
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 12,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 199
+          },
+          {
+            "type": "XP",
+            "children": [
+              12,
+              13
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 7,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 120,
+            "y": 199
+          },
+          {
+            "type": "COINS",
+            "children": [
+              7,
+              8
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 5,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              3
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 2,
+            "required_level": 6,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [
+              2
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 1,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 24,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 249
+          },
+          {
+            "type": "XP",
+            "children": [
+              24,
+              25
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 13,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 120,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 25,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 152,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [
+              5,
+              6
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 4,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 175,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [
+              4
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 3,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 32,
+            "required_level": 13,
+            "requires_all": false,
+            "reward": 4,
+            "x": 65,
+            "y": 264
+          },
+          {
+            "type": "XP",
+            "children": [
+              32,
+              33
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 17,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 104,
+            "y": 264
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 33,
+            "required_level": 26,
+            "requires_all": false,
+            "reward": 5,
+            "x": 138,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 39,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 214,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              39,
+              40
+            ],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 20,
+            "required_level": 33,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 40,
+            "required_level": 36,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              17,
+              18
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 9,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              9,
+              10,
+              11
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 6,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              19,
+              20
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 10,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              37,
+              38
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 19,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 295,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 37,
+            "required_level": 39,
+            "requires_all": false,
+            "reward": 6,
+            "x": 320,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              21
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 11,
+            "required_level": 15,
+            "requires_all": false,
+            "reward": 4,
+            "x": 175,
+            "y": 338
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 34,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 24,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              34,
+              35,
+              36
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 18,
+            "required_level": 19,
+            "requires_all": false,
+            "reward": 45,
+            "x": 104,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 35,
+            "required_level": 24,
+            "requires_all": false,
+            "reward": 60,
+            "x": 138,
+            "y": 374
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 38,
+            "required_level": 44,
+            "requires_all": false,
+            "reward": 6,
+            "x": 295,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              41
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 21,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 175,
+            "y": 389
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 41,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 255,
+            "y": 389
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 25,
+            "exclusive_fork": false,
+            "id": 36,
+            "required_level": 46,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 456
+          }
+        ],
+        "start_node": 0,
+        "total_cost": 470
+      },
+      "probe_resolved": true,
+      "rarity": {
+        "spawns_naturally": false,
+        "tier": "none"
+      },
+      "simple_class": "CassowaryEntity",
+      "size": {
+        "eye_height": 1.7,
+        "fixed": false,
+        "height": 2.0,
+        "theoretical_scale": 7.0,
+        "width": 1.0
+      },
+      "sounds": [],
+      "taming": {
+        "advancement": "ow:living_dagger",
+        "breakout": {
+          "babies_break": false,
+          "below_percent": 80,
+          "level": 2,
+          "level_name": "wood",
+          "respects_mob_griefing": true
+        },
+        "experience": 130.0,
+        "feeding": {
+          "food_wanted_max": 12,
+          "food_wanted_min": 7,
+          "meal_interval_seconds_max": 90.0,
+          "meal_interval_seconds_min": 20.0,
+          "meal_interval_ticks_max": 1800,
+          "meal_interval_ticks_min": 400,
+          "somnolence_meal_interval_seconds_max": 45.0,
+          "somnolence_meal_interval_seconds_min": 10.0,
+          "somnolence_meal_interval_ticks_max": 900,
+          "somnolence_meal_interval_ticks_min": 200
+        },
+        "food_tags": [
+          {
+            "constant": "CASSOWARY_FOOD",
+            "entries": [
+              "minecraft:apple",
+              "minecraft:sweet_berries",
+              "minecraft:glow_berries",
+              "minecraft:melon_slice",
+              "minecraft:chicken",
+              "minecraft:rabbit"
+            ],
+            "id": "ow:cassowary_food"
+          }
+        ],
+        "food_tiers": [
+          {
+            "items_from": "food_tags",
+            "kind": "diet",
+            "portions": 1,
+            "tier": 1
+          },
+          {
+            "item": "minecraft:sweet_berries",
+            "kind": "preferred",
+            "portions": 2,
+            "tier": 2
+          },
+          {
+            "item": "minecraft:glow_berries",
+            "kind": "adored",
+            "portions": 3,
+            "tier": 3
+          }
+        ],
+        "knockout": {
+          "bonus_lost_on_player_hit_only": false,
+          "flee_threshold_percent": 80,
+          "leash_drag_slack_blocks": 3.0,
+          "leash_drag_snap_blocks": 10.0,
+          "max_bonus_points": 5,
+          "meal_announce_seconds": 3.0,
+          "wake_warning_percent": 15
+        },
+        "somnolence": {
+          "decays": true,
+          "full_bar_asleep_seconds": 225.0,
+          "full_bar_awake_seconds": 150.0,
+          "loss_interval_ticks_asleep": 3,
+          "loss_interval_ticks_awake": 2,
+          "loss_per_second_asleep": 6.666666666666667,
+          "loss_per_second_awake": 10.0,
+          "max": 1500,
+          "max_max": 1800,
+          "max_min": 1200,
+          "spread_percent": 20
+        },
+        "tameable": true,
+        "valid_projectiles": [
+          "ow:tranquilizer_arrow",
+          "ow:tranquilizer_wooden_stinger",
+          "ow:slingshot_projectile",
+          "ow:tranquilizer_dart"
+        ]
+      },
+      "textures": [
+        "textures/entity/cassowary/cassowary_default.png",
+        "textures/entity/cassowary/cassowary_saddle.png"
+      ],
+      "tracking": {
+        "client_tracking_range": 5,
+        "fire_immune": false,
+        "loot_table": "ow:entities/cassowary",
+        "serializable": true,
+        "spawns_far_from_player": true,
+        "summonable": true,
+        "update_interval": 3
+      },
+      "traits": {
+        "diver": false,
+        "grabber": false,
+        "neutral_mob": false,
+        "rideable": true,
+        "rideable_jumping": false,
+        "tameable": true,
+        "waypoint": true
+      },
+      "translation_key": "entity.ow.cassowary",
+      "variants": [
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 0,
+          "name": "DEFAULT",
+          "ordinal": 0
+        }
+      ]
+    },
+    {
+      "abilities": {
+        "cards": [
+          {
+            "desc": {
               "key": "ow.attacks.rhinoceros.combo.desc",
               "plain": "Votre rhinocéros frappe toutes les %s s : %s dégâts par coup. Ses coups de corne à droite puis à gauche envoient en l'air, et il se cabre pour un dernier plus haut et plus fort (+%s %% de dégâts).",
               "translations": {
@@ -20480,8 +22307,8 @@
         "bank_max_angle": 25.0,
         "can_lean": true,
         "category": {
-          "id": "fighter",
-          "name": "FIGHTER"
+          "id": "hybrid",
+          "name": "HYBRID"
         },
         "combo_pause_delay": 2,
         "default_skin_index": 1,
@@ -21224,7 +23051,7 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:savanna",
+        "best_biome": "ow:baobab_savanna",
         "biomes": [
           {
             "biome": "minecraft:savanna",
@@ -21245,10 +23072,20 @@
             "pool_weight": 151,
             "species_weight": 6,
             "tier": "very_rare"
+          },
+          {
+            "biome": "ow:baobab_savanna",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.513,
+            "individuals_per_100_chunks": 0.769,
+            "pool_weight": 130,
+            "species_weight": 6,
+            "tier": "very_rare"
           }
         ],
-        "groups_per_100_chunks": 0.494,
-        "individuals_per_100_chunks": 0.741,
+        "groups_per_100_chunks": 0.513,
+        "individuals_per_100_chunks": 0.769,
         "spawns_naturally": true,
         "tier": "very_rare"
       },
@@ -21265,7 +23102,8 @@
         "biome_modifier": "ow:spawn_rhinoceros",
         "biomes": [
           "minecraft:savanna",
-          "minecraft:savanna_plateau"
+          "minecraft:savanna_plateau",
+          "ow:baobab_savanna"
         ],
         "chunk_one_in": 1,
         "max_count": 2,
@@ -21277,7 +23115,8 @@
           "biome_modifier": "ow:spawn_rhinoceros",
           "biomes": [
             "minecraft:savanna",
-            "minecraft:savanna_plateau"
+            "minecraft:savanna_plateau",
+            "ow:baobab_savanna"
           ],
           "chunk_one_in": 1,
           "max_count": 2,
@@ -23706,6 +25545,16 @@
             "pool_weight": 151,
             "species_weight": 6,
             "tier": "very_rare"
+          },
+          {
+            "biome": "ow:baobab_savanna",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.513,
+            "individuals_per_100_chunks": 1.026,
+            "pool_weight": 130,
+            "species_weight": 6,
+            "tier": "very_rare"
           }
         ],
         "groups_per_100_chunks": 6.667,
@@ -23727,6 +25576,7 @@
         "biomes": [
           "minecraft:savanna",
           "minecraft:savanna_plateau",
+          "ow:baobab_savanna",
           "minecraft:badlands",
           "minecraft:eroded_badlands",
           "minecraft:desert"
@@ -23742,6 +25592,7 @@
           "biomes": [
             "minecraft:savanna",
             "minecraft:savanna_plateau",
+            "ow:baobab_savanna",
             "minecraft:badlands",
             "minecraft:eroded_badlands",
             "minecraft:desert"
@@ -24895,8 +26746,23 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "spawns_naturally": false,
-        "tier": "none"
+        "best_biome": "ow:canopy_rainforest",
+        "biomes": [
+          {
+            "biome": "ow:canopy_rainforest",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 1.462,
+            "individuals_per_100_chunks": 2.924,
+            "pool_weight": 228,
+            "species_weight": 30,
+            "tier": "rare"
+          }
+        ],
+        "groups_per_100_chunks": 1.462,
+        "individuals_per_100_chunks": 2.924,
+        "spawns_naturally": true,
+        "tier": "rare"
       },
       "simple_class": "ToucanEntity",
       "size": {
@@ -24907,6 +26773,28 @@
         "width": 0.6
       },
       "sounds": [],
+      "spawn": {
+        "biome_modifier": "ow:spawn_toucan",
+        "biomes": [
+          "ow:canopy_rainforest"
+        ],
+        "chunk_one_in": 1,
+        "max_count": 3,
+        "min_count": 1,
+        "weight": 30
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_toucan",
+          "biomes": [
+            "ow:canopy_rainforest"
+          ],
+          "chunk_one_in": 1,
+          "max_count": 3,
+          "min_count": 1,
+          "weight": 30
+        }
+      ],
       "taming": {
         "advancement": "ow:tropical_crown",
         "breakout": {
@@ -27959,9 +29847,9 @@
         "created": "2026-12-12T22:01:50.3069301+01:00",
         "created_date": "2026-12-12",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/WhaleEntity.java",
-        "last_modified": "2026-12-12T22:19:57.5950059+01:00",
-        "last_modified_date": "2026-12-12",
-        "size_bytes": 73263
+        "last_modified": "2026-12-15T17:01:28.1876187+01:00",
+        "last_modified_date": "2026-12-15",
+        "size_bytes": 73243
       },
       "id": "ow:whale",
       "loot": {
@@ -31179,7 +33067,7 @@
         "CROUCH_BLEND": 0.35,
         "DEFAULT_SKIN_INDEX": 0,
         "ENTITY_COLOR": 8700370,
-        "MAX_SOMNOLENCE": 1800,
+        "MAX_SOMNOLENCE": 600,
         "REHYDRATE_TICKS": 30,
         "RIM_HEIGHT": 1.3125,
         "SHOCKWAVE_JAM_TICKS": 100,
@@ -31249,9 +33137,9 @@
         "created": "2026-12-12T10:26:49.8474524+01:00",
         "created_date": "2026-12-12",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/JellyfishEntity.java",
-        "last_modified": "2026-12-12T15:03:10.035231+01:00",
-        "last_modified_date": "2026-12-12",
-        "size_bytes": 64679
+        "last_modified": "2026-12-18T11:37:03.5181629+01:00",
+        "last_modified_date": "2026-12-18",
+        "size_bytes": 64678
       },
       "id": "ow:jellyfish",
       "loot": {
@@ -32053,15 +33941,15 @@
         },
         "somnolence": {
           "decays": true,
-          "full_bar_asleep_seconds": 180.0,
-          "full_bar_awake_seconds": 90.0,
+          "full_bar_asleep_seconds": 60.0,
+          "full_bar_awake_seconds": 30.0,
           "loss_interval_ticks_asleep": 2,
           "loss_interval_ticks_awake": 1,
           "loss_per_second_asleep": 10.0,
           "loss_per_second_awake": 20.0,
-          "max": 1800,
-          "max_max": 2160,
-          "max_min": 1440,
+          "max": 600,
+          "max_max": 720,
+          "max_min": 480,
           "spread_percent": 20
         },
         "tameable": true,
@@ -33157,8 +35045,23 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "spawns_naturally": false,
-        "tier": "none"
+        "best_biome": "ow:canopy_rainforest",
+        "biomes": [
+          {
+            "biome": "ow:canopy_rainforest",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.731,
+            "individuals_per_100_chunks": 0.731,
+            "pool_weight": 228,
+            "species_weight": 15,
+            "tier": "very_rare"
+          }
+        ],
+        "groups_per_100_chunks": 0.731,
+        "individuals_per_100_chunks": 0.731,
+        "spawns_naturally": true,
+        "tier": "very_rare"
       },
       "simple_class": "SlothEntity",
       "size": {
@@ -33243,6 +35146,28 @@
           "constant": "SLOTH_REWIND_END",
           "id": "ow:sloth_rewind_end",
           "path": "sloth_rewind_end"
+        }
+      ],
+      "spawn": {
+        "biome_modifier": "ow:spawn_sloth",
+        "biomes": [
+          "ow:canopy_rainforest"
+        ],
+        "chunk_one_in": 1,
+        "max_count": 1,
+        "min_count": 1,
+        "weight": 15
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_sloth",
+          "biomes": [
+            "ow:canopy_rainforest"
+          ],
+          "chunk_one_in": 1,
+          "max_count": 1,
+          "min_count": 1,
+          "weight": 15
         }
       ],
       "taming": {
@@ -33862,9 +35787,9 @@
         "created": "2026-12-11T17:54:18.2048498+01:00",
         "created_date": "2026-12-11",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/OrangutanEntity.java",
-        "last_modified": "2026-12-12T15:00:27.0531118+01:00",
-        "last_modified_date": "2026-12-12",
-        "size_bytes": 86703
+        "last_modified": "2026-12-18T09:31:22.2201161+01:00",
+        "last_modified_date": "2026-12-18",
+        "size_bytes": 85377
       },
       "id": "ow:orangutan",
       "loot": {
@@ -34473,8 +36398,23 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "spawns_naturally": false,
-        "tier": "none"
+        "best_biome": "ow:canopy_rainforest",
+        "biomes": [
+          {
+            "biome": "ow:canopy_rainforest",
+            "chunk_one_in": 1,
+            "creature_spawn_probability": 0.1,
+            "groups_per_100_chunks": 0.731,
+            "individuals_per_100_chunks": 1.096,
+            "pool_weight": 228,
+            "species_weight": 15,
+            "tier": "very_rare"
+          }
+        ],
+        "groups_per_100_chunks": 0.731,
+        "individuals_per_100_chunks": 1.096,
+        "spawns_naturally": true,
+        "tier": "very_rare"
       },
       "simple_class": "OrangutanEntity",
       "size": {
@@ -34485,6 +36425,28 @@
         "width": 1.5
       },
       "sounds": [],
+      "spawn": {
+        "biome_modifier": "ow:spawn_orangutan",
+        "biomes": [
+          "ow:canopy_rainforest"
+        ],
+        "chunk_one_in": 1,
+        "max_count": 2,
+        "min_count": 1,
+        "weight": 15
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_orangutan",
+          "biomes": [
+            "ow:canopy_rainforest"
+          ],
+          "chunk_one_in": 1,
+          "max_count": 2,
+          "min_count": 1,
+          "weight": 15
+        }
+      ],
       "taming": {
         "advancement": "ow:lord_of_the_canopy",
         "breakout": {
@@ -35875,6 +37837,1161 @@
         "cards": [
           {
             "desc": {
+              "key": "ow.attacks.fennec.secondary.desc",
+              "plain": "Maintenez pour viser : le fennec bondit de votre nuque sur l'ennemi visé, le griffe plusieurs fois puis revient d'un saut. Recliquez pour le rappeler. Recharge : %s s.",
+              "translations": {
+                "fr_fr": "Maintenez pour viser : le fennec bondit de votre nuque sur l'ennemi visé, le griffe plusieurs fois puis revient d'un saut. Recliquez pour le rappeler. Recharge : %s s."
+              }
+            },
+            "slug": "secondary",
+            "title": {
+              "key": "ow.attacks.fennec.secondary.title",
+              "plain": "Bond du Fennec",
+              "translations": {
+                "fr_fr": "Bond du Fennec"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.fennec.ultimate.desc",
+              "plain": "Le fennec dresse les oreilles : pendant %2$s s, chaque créature et chaque objet au sol dans un rayon de %1$s blocs devient visible à travers les blocs.",
+              "translations": {
+                "fr_fr": "Le fennec dresse les oreilles : pendant %2$s s, chaque créature et chaque objet au sol dans un rayon de %1$s blocs devient visible à travers les blocs."
+              }
+            },
+            "slug": "ultimate",
+            "title": {
+              "key": "ow.attacks.fennec.ultimate.title",
+              "plain": "Ouïe du Désert",
+              "translations": {
+                "fr_fr": "Ouïe du Désert"
+              }
+            }
+          }
+        ]
+      },
+      "attack_constants": {
+        "CHAIN_POUNCE_RADIUS": 6.0,
+        "CHAIN_POUNCE_TICKS": 10,
+        "COMBO_HEIGHT": 1.0,
+        "COMBO_KNOCKBACK": 0.15,
+        "COMBO_REACH": 0.8,
+        "COMBO_TIME_MAX": 16,
+        "COMBO_TIME_TO_HIT": 11,
+        "COMBO_WIDTH": 1.2,
+        "FINISHER_KNOCKBACK": 0.4,
+        "FINISHER_TIME_MAX": 22,
+        "FINISHER_TIME_TO_HIT": 17,
+        "HEARING_COOLDOWN_TICKS": 1800,
+        "HEARING_DURATION_MS": 15000,
+        "HEARING_ENERGY": 40.0,
+        "HEARING_LONG_RADIUS": 64.0,
+        "HEARING_LONG_TICKS": 500,
+        "HEARING_PULSE_TICKS": 30,
+        "HEARING_RADIUS": 48.0,
+        "HEARING_TICKS": 300,
+        "MELEE_REACH": 0.8,
+        "POUNCE_BONK_TICKS": 12,
+        "POUNCE_CHARGE_MAX_MS": 1000,
+        "POUNCE_CHARGE_MIN_MS": 250,
+        "POUNCE_CHARGE_MIN_TICKS": 4,
+        "POUNCE_COOLDOWN_TICKS": 120,
+        "POUNCE_DRAG": 0.99,
+        "POUNCE_ENERGY": 20.0,
+        "POUNCE_GRAVITY": 0.065,
+        "POUNCE_IMPACT_DAMAGE_MAX": 0.8,
+        "POUNCE_IMPACT_DAMAGE_MIN": 0.4,
+        "POUNCE_LAND_TICKS": 8,
+        "POUNCE_LATCH_TICKS": 30,
+        "POUNCE_LIFT_DEGREES": 12.0,
+        "POUNCE_MAX_FLIGHT_TICKS": 50,
+        "POUNCE_RETURN_LEASH": 64.0,
+        "POUNCE_RETURN_MAX_TICKS": 26,
+        "POUNCE_RETURN_MIN_TICKS": 10,
+        "POUNCE_SCRATCH_DAMAGE": 0.15,
+        "POUNCE_SCRATCH_INTERVAL": 6,
+        "POUNCE_SPEED_MAX": 1.3,
+        "POUNCE_SPEED_MIN": 0.62
+      },
+      "attributes": {
+        "minecraft:generic.armor": 0.0,
+        "minecraft:generic.armor_toughness": 0.0,
+        "minecraft:generic.attack_damage": 3.0,
+        "minecraft:generic.attack_knockback": 0.0,
+        "minecraft:generic.burning_time": 1.0,
+        "minecraft:generic.explosion_knockback_resistance": 0.0,
+        "minecraft:generic.fall_damage_multiplier": 1.0,
+        "minecraft:generic.follow_range": 24.0,
+        "minecraft:generic.gravity": 0.08,
+        "minecraft:generic.jump_strength": 0.41999998688697815,
+        "minecraft:generic.knockback_resistance": 0.0,
+        "minecraft:generic.max_absorption": 0.0,
+        "minecraft:generic.max_health": 12.0,
+        "minecraft:generic.movement_efficiency": 0.0,
+        "minecraft:generic.movement_speed": 0.27,
+        "minecraft:generic.oxygen_bonus": 0.0,
+        "minecraft:generic.safe_fall_distance": 3.0,
+        "minecraft:generic.scale": 1.0,
+        "minecraft:generic.step_height": 0.6,
+        "minecraft:generic.water_movement_efficiency": 0.0,
+        "neoforge:nametag_distance": 64.0,
+        "neoforge:swim_speed": 1.0
+      },
+      "class": "net.tiew.operationWild.entity.animals.terrestrial.FennecEntity",
+      "classification": {
+        "boss": false,
+        "family": "terrestrial",
+        "friendly": true,
+        "hierarchy": [
+          "FennecEntity",
+          "OWEntity",
+          "TamableAnimal",
+          "Animal",
+          "AgeableMob",
+          "PathfinderMob",
+          "Mob",
+          "LivingEntity",
+          "Entity",
+          "AttachmentHolder"
+        ],
+        "interfaces": [
+          "IOWEntity",
+          "IOWTamable",
+          "IOWCarriedCompanion"
+        ],
+        "max_instances_per_chunk": 10,
+        "mob_category": "creature",
+        "persistent": true
+      },
+      "client": {
+        "animations": [
+          {
+            "looping": true,
+            "name": "MISC_IDLE",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "MISC_IDLE_2",
+            "seconds": 3.0
+          },
+          {
+            "looping": false,
+            "name": "MISC_TAIL_CHASE",
+            "seconds": 3.5
+          },
+          {
+            "looping": false,
+            "name": "MISC_SCRATCH",
+            "seconds": 3.0
+          },
+          {
+            "looping": false,
+            "name": "MISC_SNEEZE",
+            "seconds": 2.0
+          },
+          {
+            "looping": true,
+            "name": "MOVE_WALK",
+            "seconds": 0.6667
+          },
+          {
+            "looping": true,
+            "name": "MOVE_RUN",
+            "seconds": 0.5
+          },
+          {
+            "looping": true,
+            "name": "SWIM",
+            "seconds": 0.75
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE",
+            "seconds": 1.125
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_2",
+            "seconds": 1.125
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_3",
+            "seconds": 1.5
+          },
+          {
+            "looping": true,
+            "name": "SIT",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_SIT",
+            "seconds": 0.5
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_SIT_IDLE",
+            "seconds": 0.5
+          },
+          {
+            "looping": true,
+            "name": "NAP",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_NAP",
+            "seconds": 0.75
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_NAP_IDLE",
+            "seconds": 0.75
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_FALL",
+            "seconds": 2.0
+          },
+          {
+            "looping": true,
+            "name": "SEDATED_REST",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_WAKE",
+            "seconds": 2.5
+          },
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 0.9167
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 0.7083
+          },
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 0.5
+          },
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 0.5
+          },
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 0.3333
+          },
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 3.0
+          }
+        ],
+        "model": "FennecModel",
+        "renderer": "FennecRenderer",
+        "skin": "FennecSkin"
+      },
+      "constants": {
+        "CARRIED_SCALE": 0.88,
+        "CLIMB_TICKS": 18,
+        "CROUCH_TILT_DEGREES": 22.0,
+        "DEFAULT_SKIN_INDEX": 0,
+        "ENTITY_COLOR": 14270354,
+        "HOP_TICKS": 14,
+        "MAX_SOMNOLENCE": 80,
+        "NECK_YAW_OFFSET": 90.0,
+        "POUNCE_CHARGING": 1,
+        "POUNCE_FLIGHT": 2,
+        "POUNCE_LANDED": 4,
+        "POUNCE_LATCH": 3,
+        "POUNCE_NONE": 0,
+        "POUNCE_RETURN": 5,
+        "SOMNOLENCE_LOSS_INTERVAL": 3,
+        "TAMING_EXPERIENCE": 30.0
+      },
+      "cosmetics": [],
+      "gameplay": {
+        "allows_unowned_piloting": false,
+        "archetype": {
+          "damage_multiplier": 1.0,
+          "energy_multiplier": 1.0,
+          "health_multiplier": 1.0,
+          "name": "NORMAL",
+          "speed_multiplier": 1.0
+        },
+        "arena_terrain_mask": 1,
+        "bank_max_angle": 34.0,
+        "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
+        "combo_pause_delay": 2,
+        "default_skin_index": 0,
+        "diet": {
+          "name": "OMNIVOROUS",
+          "saturation_multiplier": 0.825
+        },
+        "entity_color": 14270354,
+        "entity_color_hex": "#D9BF92",
+        "fights_in_arena": true,
+        "follow_owner_speed_factor": 11.0,
+        "initial_variant": 0,
+        "mounted_speed_blocks_per_second": 5.4,
+        "nap_particle_forward": 0.4,
+        "nap_particle_height": 0.3,
+        "pitch_max_angle": 45.0,
+        "prefers_cooked_meat": false,
+        "prefers_raw_meat": true,
+        "prefers_vegetables": true,
+        "rider_camera_follows_body_tilt": false,
+        "rider_seat_frame_accurate": true,
+        "rolling_figure": false,
+        "rotation_speed": 0.3,
+        "secondary_attack_count": 1,
+        "secondary_cooldown_ticks": 0,
+        "taming_experience": 30.0,
+        "teleports_to_owner": false,
+        "temperament": "PASSIVE",
+        "theoretical_scale": 2.0,
+        "unresolved": [
+          "maxUpStep",
+          "getDefaultGravity"
+        ],
+        "walk_speed_blocks_per_second": 5.4
+      },
+      "history": {
+        "created": "2026-12-18T08:32:11.9313072+01:00",
+        "created_date": "2026-12-18",
+        "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/FennecEntity.java",
+        "last_modified": "2026-12-18T13:10:57.3124465+01:00",
+        "last_modified_date": "2026-12-18",
+        "size_bytes": 69349
+      },
+      "id": "ow:fennec",
+      "loot": {
+        "drops": [],
+        "table": "ow:entities/fennec",
+        "table_json": {
+          "type": "minecraft:entity"
+        }
+      },
+      "mount": {
+        "base_rider_y_offset": 0.6375000178813934,
+        "changes_speed_during_combo": false,
+        "combo_speed_multiplier": 0.0,
+        "increases_speed_during_sprint": false,
+        "leaping_vehicle": false,
+        "max_vital_energy": 200.0,
+        "needs_saddle": false,
+        "rideable": true,
+        "rider_anim_y_offset": 0.0,
+        "run_speed_multiplier": 0.0,
+        "vital_energy_level_gain": 0.5,
+        "vital_energy_recuperation": 0.35,
+        "walk_speed_multiplier": 0.0,
+        "water_speed_divider": 0.0
+      },
+      "names": {
+        "fr_fr": "Fennec"
+      },
+      "path": "fennec",
+      "piste": {
+        "available": true,
+        "node_count": 42,
+        "nodes": [
+          {
+            "type": "START",
+            "children": [
+              1
+            ],
+            "cost": 0,
+            "exclusive_fork": false,
+            "id": 0,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 185
+          },
+          {
+            "type": "ATTACK",
+            "children": [],
+            "cost": 75,
+            "exclusive_fork": false,
+            "id": 31,
+            "passives": [
+              {
+                "description": {
+                  "key": "piste.attack.25.desc",
+                  "plain": "Quand sa proie tombe ou qu'il la lâche, le fennec rebondit une fois sur un autre ennemi à moins de 6 blocs.",
+                  "translations": {
+                    "fr_fr": "Quand sa proie tombe ou qu'il la lâche, le fennec rebondit une fois sur un autre ennemi à moins de 6 blocs."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/fennec_upgrading_skill_0.png",
+                "id": 25,
+                "name": {
+                  "key": "piste.attack.25.name",
+                  "plain": "Rebond en Chaîne",
+                  "translations": {
+                    "fr_fr": "Rebond en Chaîne"
+                  }
+                }
+              },
+              {
+                "description": {
+                  "key": "piste.attack.26.desc",
+                  "plain": "L'Ouïe du Désert dure 25 s au lieu de 15 et porte à 64 blocs au lieu de 48.",
+                  "translations": {
+                    "fr_fr": "L'Ouïe du Désert dure 25 s au lieu de 15 et porte à 64 blocs au lieu de 48."
+                  }
+                },
+                "icon": "ow:textures/misc/attacks/fennec_upgrading_skill_1.png",
+                "id": 26,
+                "name": {
+                  "key": "piste.attack.26.name",
+                  "plain": "Écho Prolongé",
+                  "translations": {
+                    "fr_fr": "Écho Prolongé"
+                  }
+                }
+              }
+            ],
+            "required_level": 40,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 0
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 28,
+            "required_level": 4,
+            "requires_all": false,
+            "reward": 25,
+            "x": 214,
+            "y": 67
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 30,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 138,
+            "y": 87
+          },
+          {
+            "type": "COINS",
+            "children": [
+              30,
+              31
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 16,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 87
+          },
+          {
+            "type": "STEP",
+            "children": [
+              26
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 14,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [
+              14,
+              15,
+              16
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 8,
+            "required_level": 42,
+            "requires_all": false,
+            "reward": 65,
+            "x": 175,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [
+              27,
+              28,
+              29
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 15,
+            "required_level": 48,
+            "requires_all": false,
+            "reward": 6,
+            "x": 214,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 27,
+            "required_level": 50,
+            "requires_all": true,
+            "reward": 250,
+            "x": 280,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 23,
+            "required_level": 34,
+            "requires_all": false,
+            "reward": 12,
+            "x": 87,
+            "y": 173
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 29,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 214,
+            "y": 173
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 26,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 22,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 0,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              22,
+              23
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 12,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 199
+          },
+          {
+            "type": "XP",
+            "children": [
+              12,
+              13
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 7,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 120,
+            "y": 199
+          },
+          {
+            "type": "COINS",
+            "children": [
+              7,
+              8
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 5,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              3
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 2,
+            "required_level": 6,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [
+              2
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 1,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 24,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 249
+          },
+          {
+            "type": "XP",
+            "children": [
+              24,
+              25
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 13,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 120,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 25,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 152,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [
+              5,
+              6
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 4,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 175,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [
+              4
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 3,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 32,
+            "required_level": 13,
+            "requires_all": false,
+            "reward": 4,
+            "x": 65,
+            "y": 264
+          },
+          {
+            "type": "XP",
+            "children": [
+              32,
+              33
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 17,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 104,
+            "y": 264
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 33,
+            "required_level": 26,
+            "requires_all": false,
+            "reward": 5,
+            "x": 138,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 39,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 214,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              39,
+              40
+            ],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 20,
+            "required_level": 33,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 40,
+            "required_level": 36,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              17,
+              18
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 9,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              9,
+              10,
+              11
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 6,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              19,
+              20
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 10,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              37,
+              38
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 19,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 295,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 37,
+            "required_level": 39,
+            "requires_all": false,
+            "reward": 6,
+            "x": 320,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              21
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 11,
+            "required_level": 15,
+            "requires_all": false,
+            "reward": 4,
+            "x": 175,
+            "y": 338
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 34,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 24,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              34,
+              35,
+              36
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 18,
+            "required_level": 19,
+            "requires_all": false,
+            "reward": 45,
+            "x": 104,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 35,
+            "required_level": 24,
+            "requires_all": false,
+            "reward": 60,
+            "x": 138,
+            "y": 374
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 38,
+            "required_level": 44,
+            "requires_all": false,
+            "reward": 6,
+            "x": 295,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              41
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 21,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 175,
+            "y": 389
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 41,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 255,
+            "y": 389
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 25,
+            "exclusive_fork": false,
+            "id": 36,
+            "required_level": 46,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 456
+          }
+        ],
+        "start_node": 0,
+        "total_cost": 470
+      },
+      "probe_resolved": true,
+      "rarity": {
+        "spawns_naturally": false,
+        "tier": "none"
+      },
+      "simple_class": "FennecEntity",
+      "size": {
+        "eye_height": 0.7225,
+        "fixed": false,
+        "height": 0.85,
+        "theoretical_scale": 2.0,
+        "width": 0.7
+      },
+      "sounds": [
+        {
+          "constant": "FENNEC_AMBIENT",
+          "id": "ow:fennec_ambient",
+          "path": "fennec_ambient"
+        },
+        {
+          "constant": "FENNEC_HURT",
+          "id": "ow:fennec_hurt",
+          "path": "fennec_hurt"
+        },
+        {
+          "constant": "FENNEC_DEATH",
+          "id": "ow:fennec_death",
+          "path": "fennec_death"
+        },
+        {
+          "constant": "FENNEC_CLIMB",
+          "id": "ow:fennec_climb",
+          "path": "fennec_climb"
+        },
+        {
+          "constant": "FENNEC_POUNCE",
+          "id": "ow:fennec_pounce",
+          "path": "fennec_pounce"
+        },
+        {
+          "constant": "FENNEC_SCRATCH",
+          "id": "ow:fennec_scratch",
+          "path": "fennec_scratch"
+        },
+        {
+          "constant": "FENNEC_LISTEN",
+          "id": "ow:fennec_listen",
+          "path": "fennec_listen"
+        }
+      ],
+      "taming": {
+        "advancement": "ow:desert_ears",
+        "breakout": {
+          "babies_break": false,
+          "below_percent": 80,
+          "level": -1,
+          "level_name": "none",
+          "respects_mob_griefing": true
+        },
+        "experience": 30.0,
+        "food_tags": [
+          {
+            "constant": "FENNEC_FOOD",
+            "entries": [
+              "minecraft:spider_eye",
+              "minecraft:chicken",
+              "minecraft:rabbit",
+              "minecraft:sweet_berries",
+              "minecraft:apple"
+            ],
+            "id": "ow:fennec_food"
+          }
+        ],
+        "food_tiers": [
+          {
+            "items_from": "food_tags",
+            "kind": "diet",
+            "portions": 1,
+            "tier": 1
+          },
+          {
+            "item": "minecraft:sweet_berries",
+            "kind": "preferred",
+            "portions": 2,
+            "tier": 2
+          },
+          {
+            "item": "minecraft:rabbit",
+            "kind": "adored",
+            "portions": 3,
+            "tier": 3
+          }
+        ],
+        "knockout": {
+          "bonus_lost_on_player_hit_only": false,
+          "flee_threshold_percent": 80,
+          "leash_drag_slack_blocks": 3.0,
+          "leash_drag_snap_blocks": 10.0,
+          "max_bonus_points": 5,
+          "meal_announce_seconds": 3.0,
+          "wake_warning_percent": 15
+        },
+        "somnolence": {
+          "decays": true,
+          "full_bar_asleep_seconds": 24.0,
+          "full_bar_awake_seconds": 12.0,
+          "loss_interval_ticks_asleep": 6,
+          "loss_interval_ticks_awake": 3,
+          "loss_per_second_asleep": 3.3333333333333335,
+          "loss_per_second_awake": 6.666666666666667,
+          "max": 80,
+          "max_max": 96,
+          "max_min": 64,
+          "spread_percent": 20
+        },
+        "tameable": true,
+        "valid_projectiles": [
+          "ow:tranquilizer_arrow",
+          "ow:tranquilizer_wooden_stinger",
+          "ow:slingshot_projectile",
+          "ow:tranquilizer_dart"
+        ]
+      },
+      "textures": [
+        "textures/entity/fennec/fennec_default.png",
+        "textures/entity/fennec/fennec_red.png"
+      ],
+      "tracking": {
+        "client_tracking_range": 5,
+        "fire_immune": false,
+        "loot_table": "ow:entities/fennec",
+        "serializable": true,
+        "spawns_far_from_player": true,
+        "summonable": true,
+        "update_interval": 3
+      },
+      "traits": {
+        "diver": false,
+        "grabber": false,
+        "neutral_mob": false,
+        "rideable": true,
+        "rideable_jumping": false,
+        "tameable": true,
+        "waypoint": true
+      },
+      "translation_key": "entity.ow.fennec",
+      "variants": [
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 0,
+          "name": "DEFAULT",
+          "ordinal": 0
+        },
+        {
+          "cosmetic": false,
+          "deprecated": false,
+          "id": 1,
+          "name": "RED",
+          "ordinal": 1
+        }
+      ]
+    },
+    {
+      "abilities": {
+        "cards": [
+          {
+            "desc": {
               "key": "ow.attacks.hammerhead_shark.combo.desc",
               "plain": "Faites mordre votre requin-marteau toutes les %s s : %s dégâts par coup. Le troisième coup fait saigner.",
               "translations": {
@@ -37181,6 +40298,8 @@
       "ABYSSAL_GRAB": 28,
       "ATTACK_JUMP": 1,
       "BIG_MOUTH": 8,
+      "CASSOWARY_SECONDARY": 74,
+      "CASSOWARY_ULTIMATE": 75,
       "CHEST_BEAT": 21,
       "CLAN_CALL": 24,
       "CONDOR_STORM": 38,
@@ -37192,6 +40311,8 @@
       "EARTHQUAKE": 14,
       "FEAST": 18,
       "FEATHER_VOLLEY": 32,
+      "FENNEC_HEARING": 73,
+      "FENNEC_POUNCE": 72,
       "GIRAFFE_BLESSING": 40,
       "GIRAFFE_SENTINEL": 41,
       "HAMMERHEAD_CONTRACT": 56,
@@ -38165,6 +41286,78 @@
               "fr_fr": "Chœur Contagieux"
             }
           }
+        },
+        {
+          "description": {
+            "key": "piste.attack.25.desc",
+            "plain": "Quand sa proie tombe ou qu'il la lâche, le fennec rebondit une fois sur un autre ennemi à moins de 6 blocs.",
+            "translations": {
+              "fr_fr": "Quand sa proie tombe ou qu'il la lâche, le fennec rebondit une fois sur un autre ennemi à moins de 6 blocs."
+            }
+          },
+          "icon": "ow:textures/misc/attacks/fennec_upgrading_skill_0.png",
+          "id": 25,
+          "name": {
+            "key": "piste.attack.25.name",
+            "plain": "Rebond en Chaîne",
+            "translations": {
+              "fr_fr": "Rebond en Chaîne"
+            }
+          }
+        },
+        {
+          "description": {
+            "key": "piste.attack.26.desc",
+            "plain": "L'Ouïe du Désert dure 25 s au lieu de 15 et porte à 64 blocs au lieu de 48.",
+            "translations": {
+              "fr_fr": "L'Ouïe du Désert dure 25 s au lieu de 15 et porte à 64 blocs au lieu de 48."
+            }
+          },
+          "icon": "ow:textures/misc/attacks/fennec_upgrading_skill_1.png",
+          "id": 26,
+          "name": {
+            "key": "piste.attack.26.name",
+            "plain": "Écho Prolongé",
+            "translations": {
+              "fr_fr": "Écho Prolongé"
+            }
+          }
+        },
+        {
+          "description": {
+            "key": "piste.attack.27.desc",
+            "plain": "Le bond du combo fait saigner la cible pendant 5 s.",
+            "translations": {
+              "fr_fr": "Le bond du combo fait saigner la cible pendant 5 s."
+            }
+          },
+          "icon": "ow:textures/misc/attacks/cassowary_upgrading_skill_0.png",
+          "id": 27,
+          "name": {
+            "key": "piste.attack.27.name",
+            "plain": "Ergot Déchireur",
+            "translations": {
+              "fr_fr": "Ergot Déchireur"
+            }
+          }
+        },
+        {
+          "description": {
+            "key": "piste.attack.28.desc",
+            "plain": "Chaque coup du combo qui touche donne +20 % de vitesse en selle pendant 3 s.",
+            "translations": {
+              "fr_fr": "Chaque coup du combo qui touche donne +20 % de vitesse en selle pendant 3 s."
+            }
+          },
+          "icon": "ow:textures/misc/attacks/cassowary_upgrading_skill_1.png",
+          "id": 28,
+          "name": {
+            "key": "piste.attack.28.name",
+            "plain": "Foulée de Raptor",
+            "translations": {
+              "fr_fr": "Foulée de Raptor"
+            }
+          }
         }
       ]
     },
@@ -39013,7 +42206,7 @@
         "material": "ow:resurrection_amulet",
         "slot": "chest"
       },
-      "class": "OWArmorItem",
+      "class": "ResurrectionAmuletItem",
       "fire_resistant": false,
       "id": "ow:resurrection_amulet",
       "max_damage": 33,
@@ -39105,6 +42298,19 @@
       "path": "primitive_spear",
       "rarity": "COMMON",
       "translation_key": "item.ow.primitive_spear"
+    },
+    {
+      "class": "PrimitiveBoomerangItem",
+      "fire_resistant": false,
+      "id": "ow:primitive_boomerang",
+      "max_damage": 211,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Boomerang primitif"
+      },
+      "path": "primitive_boomerang",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.primitive_boomerang"
     },
     {
       "class": "PrimitiveSlingshotItem",
@@ -39925,6 +43131,19 @@
     {
       "class": "DeferredSpawnEggItem",
       "fire_resistant": false,
+      "id": "ow:fennec_spawn_egg",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Œuf d'apparition de fennec"
+      },
+      "path": "fennec_spawn_egg",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.fennec_spawn_egg"
+    },
+    {
+      "class": "DeferredSpawnEggItem",
+      "fire_resistant": false,
       "id": "ow:hammerhead_shark_spawn_egg",
       "max_damage": 0,
       "max_stack_size": 64,
@@ -39934,6 +43153,19 @@
       "path": "hammerhead_shark_spawn_egg",
       "rarity": "COMMON",
       "translation_key": "item.ow.hammerhead_shark_spawn_egg"
+    },
+    {
+      "class": "DeferredSpawnEggItem",
+      "fire_resistant": false,
+      "id": "ow:cassowary_spawn_egg",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Oeuf d'apparition de casoar"
+      },
+      "path": "cassowary_spawn_egg",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.cassowary_spawn_egg"
     },
     {
       "class": "DeferredSpawnEggItem",
@@ -39999,6 +43231,162 @@
       "path": "toucan_spawn_egg",
       "rarity": "COMMON",
       "translation_key": "item.ow.toucan_spawn_egg"
+    },
+    {
+      "class": "SignItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_sign",
+      "max_damage": 0,
+      "max_stack_size": 16,
+      "names": {
+        "fr_fr": "Pancarte en ébène"
+      },
+      "path": "ebony_sign",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.ebony_sign"
+    },
+    {
+      "class": "HangingSignItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_hanging_sign",
+      "max_damage": 0,
+      "max_stack_size": 16,
+      "names": {
+        "fr_fr": "Pancarte suspendue en ébène"
+      },
+      "path": "ebony_hanging_sign",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.ebony_hanging_sign"
+    },
+    {
+      "class": "BoatItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_boat",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bateau en ébène"
+      },
+      "path": "ebony_boat",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.ebony_boat"
+    },
+    {
+      "class": "BoatItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_chest_boat",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bateau en ébène avec coffre"
+      },
+      "path": "ebony_chest_boat",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.ebony_chest_boat"
+    },
+    {
+      "class": "SignItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_sign",
+      "max_damage": 0,
+      "max_stack_size": 16,
+      "names": {
+        "fr_fr": "Pancarte en cyprès"
+      },
+      "path": "cypress_sign",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.cypress_sign"
+    },
+    {
+      "class": "HangingSignItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_hanging_sign",
+      "max_damage": 0,
+      "max_stack_size": 16,
+      "names": {
+        "fr_fr": "Pancarte suspendue en cyprès"
+      },
+      "path": "cypress_hanging_sign",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.cypress_hanging_sign"
+    },
+    {
+      "class": "BoatItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_boat",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bateau en cyprès"
+      },
+      "path": "cypress_boat",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.cypress_boat"
+    },
+    {
+      "class": "BoatItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_chest_boat",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bateau en cyprès avec coffre"
+      },
+      "path": "cypress_chest_boat",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.cypress_chest_boat"
+    },
+    {
+      "class": "SignItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_sign",
+      "max_damage": 0,
+      "max_stack_size": 16,
+      "names": {
+        "fr_fr": "Pancarte en baobab"
+      },
+      "path": "baobab_sign",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.baobab_sign"
+    },
+    {
+      "class": "HangingSignItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_hanging_sign",
+      "max_damage": 0,
+      "max_stack_size": 16,
+      "names": {
+        "fr_fr": "Pancarte suspendue en baobab"
+      },
+      "path": "baobab_hanging_sign",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.baobab_hanging_sign"
+    },
+    {
+      "class": "BoatItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_boat",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bateau en baobab"
+      },
+      "path": "baobab_boat",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.baobab_boat"
+    },
+    {
+      "class": "BoatItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_chest_boat",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bateau en baobab avec coffre"
+      },
+      "path": "baobab_chest_boat",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.baobab_chest_boat"
     },
     {
       "class": "BlockItem",
@@ -40500,12 +43888,597 @@
       "path": "redwood_trapdoor",
       "rarity": "COMMON",
       "translation_key": "block.ow.redwood_trapdoor"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_log",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bûche d'ébénier"
+      },
+      "path": "ebony_log",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.ebony_log"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_wood",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bois d'ébénier"
+      },
+      "path": "ebony_wood",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.ebony_wood"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:stripped_ebony_log",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bûche d'ébénier écorcée"
+      },
+      "path": "stripped_ebony_log",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.stripped_ebony_log"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:stripped_ebony_wood",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bois d'ébénier écorcé"
+      },
+      "path": "stripped_ebony_wood",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.stripped_ebony_wood"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_planks",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Planches d'ébène"
+      },
+      "path": "ebony_planks",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.ebony_planks"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_leaves",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Feuilles d'ébénier"
+      },
+      "path": "ebony_leaves",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.ebony_leaves"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_sapling",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Pousse d'ébénier"
+      },
+      "path": "ebony_sapling",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.ebony_sapling"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_stairs",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Escalier en ébène"
+      },
+      "path": "ebony_stairs",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.ebony_stairs"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_slab",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Dalle en ébène"
+      },
+      "path": "ebony_slab",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.ebony_slab"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_fence",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Barrière en ébène"
+      },
+      "path": "ebony_fence",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.ebony_fence"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_fence_gate",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Portillon en ébène"
+      },
+      "path": "ebony_fence_gate",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.ebony_fence_gate"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_door",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Porte en ébène"
+      },
+      "path": "ebony_door",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.ebony_door"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_trapdoor",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Trappe en ébène"
+      },
+      "path": "ebony_trapdoor",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.ebony_trapdoor"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_button",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bouton en ébène"
+      },
+      "path": "ebony_button",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.ebony_button"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:ebony_pressure_plate",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Plaque de pression en ébène"
+      },
+      "path": "ebony_pressure_plate",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.ebony_pressure_plate"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_log",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bûche de cyprès"
+      },
+      "path": "cypress_log",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.cypress_log"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_wood",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bois de cyprès"
+      },
+      "path": "cypress_wood",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.cypress_wood"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:stripped_cypress_log",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bûche de cyprès écorcée"
+      },
+      "path": "stripped_cypress_log",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.stripped_cypress_log"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:stripped_cypress_wood",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bois de cyprès écorcé"
+      },
+      "path": "stripped_cypress_wood",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.stripped_cypress_wood"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_planks",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Planches de cyprès"
+      },
+      "path": "cypress_planks",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.cypress_planks"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_leaves",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Feuilles de cyprès"
+      },
+      "path": "cypress_leaves",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.cypress_leaves"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_sapling",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Pousse de cyprès"
+      },
+      "path": "cypress_sapling",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.cypress_sapling"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_stairs",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Escalier en cyprès"
+      },
+      "path": "cypress_stairs",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.cypress_stairs"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_slab",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Dalle en cyprès"
+      },
+      "path": "cypress_slab",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.cypress_slab"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_fence",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Barrière en cyprès"
+      },
+      "path": "cypress_fence",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.cypress_fence"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_fence_gate",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Portillon en cyprès"
+      },
+      "path": "cypress_fence_gate",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.cypress_fence_gate"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_door",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Porte en cyprès"
+      },
+      "path": "cypress_door",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.cypress_door"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_trapdoor",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Trappe en cyprès"
+      },
+      "path": "cypress_trapdoor",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.cypress_trapdoor"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_button",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bouton en cyprès"
+      },
+      "path": "cypress_button",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.cypress_button"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:cypress_pressure_plate",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Plaque de pression en cyprès"
+      },
+      "path": "cypress_pressure_plate",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.cypress_pressure_plate"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_log",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bûche de baobab"
+      },
+      "path": "baobab_log",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.baobab_log"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_wood",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bois de baobab"
+      },
+      "path": "baobab_wood",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.baobab_wood"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:stripped_baobab_log",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bûche de baobab écorcée"
+      },
+      "path": "stripped_baobab_log",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.stripped_baobab_log"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:stripped_baobab_wood",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bois de baobab écorcé"
+      },
+      "path": "stripped_baobab_wood",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.stripped_baobab_wood"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_planks",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Planches de baobab"
+      },
+      "path": "baobab_planks",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.baobab_planks"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_leaves",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Feuilles de baobab"
+      },
+      "path": "baobab_leaves",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.baobab_leaves"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_sapling",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Pousse de baobab"
+      },
+      "path": "baobab_sapling",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.baobab_sapling"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_stairs",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Escalier en baobab"
+      },
+      "path": "baobab_stairs",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.baobab_stairs"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_slab",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Dalle en baobab"
+      },
+      "path": "baobab_slab",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.baobab_slab"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_fence",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Barrière en baobab"
+      },
+      "path": "baobab_fence",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.baobab_fence"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_fence_gate",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Portillon en baobab"
+      },
+      "path": "baobab_fence_gate",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.baobab_fence_gate"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_door",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Porte en baobab"
+      },
+      "path": "baobab_door",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.baobab_door"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_trapdoor",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Trappe en baobab"
+      },
+      "path": "baobab_trapdoor",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.baobab_trapdoor"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_button",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bouton en baobab"
+      },
+      "path": "baobab_button",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.baobab_button"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:baobab_pressure_plate",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Plaque de pression en baobab"
+      },
+      "path": "baobab_pressure_plate",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.baobab_pressure_plate"
     }
   ],
   "meta": {
     "generator": "OW Wiki Data",
     "languages": {
-      "fr_fr": 1686
+      "fr_fr": 1863
     },
     "mod_id": "ow",
     "mod_version": "0.0.1",
@@ -40538,6 +44511,398 @@
       },
       "result": "minecraft:acacia_planks",
       "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:baobab_boat",
+      "ingredients": [
+        "ow:baobab_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "boat",
+        "key": {
+          "#": {
+            "item": "ow:baobab_planks"
+          }
+        },
+        "pattern": [
+          "# #",
+          "###"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:baobab_boat"
+        }
+      },
+      "result": "ow:baobab_boat",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Bateau en baobab"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:baobab_button",
+      "ingredients": [
+        "ow:baobab_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "redstone",
+        "group": "baobab_planks",
+        "ingredients": [
+          {
+            "item": "ow:baobab_planks"
+          }
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:baobab_button"
+        }
+      },
+      "result": "ow:baobab_button",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:baobab_chest_boat",
+      "ingredients": [
+        "minecraft:chest",
+        "ow:baobab_boat"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "group": "chest_boat",
+        "ingredients": [
+          {
+            "item": "minecraft:chest"
+          },
+          {
+            "item": "ow:baobab_boat"
+          }
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:baobab_chest_boat"
+        }
+      },
+      "result": "ow:baobab_chest_boat",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Bateau en baobab avec coffre"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:baobab_door",
+      "ingredients": [
+        "ow:baobab_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "baobab_planks",
+        "key": {
+          "#": {
+            "item": "ow:baobab_planks"
+          }
+        },
+        "pattern": [
+          "##",
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:baobab_door"
+        }
+      },
+      "result": "ow:baobab_door",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:baobab_fence",
+      "ingredients": [
+        "minecraft:stick",
+        "ow:baobab_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "baobab_planks",
+        "key": {
+          "#": {
+            "item": "minecraft:stick"
+          },
+          "W": {
+            "item": "ow:baobab_planks"
+          }
+        },
+        "pattern": [
+          "W#W",
+          "W#W"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:baobab_fence"
+        }
+      },
+      "result": "ow:baobab_fence",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:baobab_fence_gate",
+      "ingredients": [
+        "minecraft:stick",
+        "ow:baobab_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "baobab_planks",
+        "key": {
+          "#": {
+            "item": "minecraft:stick"
+          },
+          "W": {
+            "item": "ow:baobab_planks"
+          }
+        },
+        "pattern": [
+          "#W#",
+          "#W#"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:baobab_fence_gate"
+        }
+      },
+      "result": "ow:baobab_fence_gate",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:baobab_hanging_sign",
+      "ingredients": [
+        "ow:stripped_baobab_log",
+        "minecraft:chain"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "hanging_sign",
+        "key": {
+          "#": {
+            "item": "ow:stripped_baobab_log"
+          },
+          "X": {
+            "item": "minecraft:chain"
+          }
+        },
+        "pattern": [
+          "X X",
+          "###",
+          "###"
+        ],
+        "result": {
+          "count": 6,
+          "id": "ow:baobab_hanging_sign"
+        }
+      },
+      "result": "ow:baobab_hanging_sign",
+      "result_count": 6
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:baobab_planks",
+      "ingredients": [
+        "ow:baobab_logs"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "building",
+        "group": "planks",
+        "ingredients": [
+          {
+            "tag": "ow:baobab_logs"
+          }
+        ],
+        "result": {
+          "count": 4,
+          "id": "ow:baobab_planks"
+        }
+      },
+      "result": "ow:baobab_planks",
+      "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:baobab_pressure_plate",
+      "ingredients": [
+        "ow:baobab_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "key": {
+          "#": {
+            "item": "ow:baobab_planks"
+          }
+        },
+        "pattern": [
+          "##"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:baobab_pressure_plate"
+        }
+      },
+      "result": "ow:baobab_pressure_plate",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:baobab_sign",
+      "ingredients": [
+        "ow:baobab_planks",
+        "minecraft:stick"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "baobab_planks",
+        "key": {
+          "#": {
+            "item": "ow:baobab_planks"
+          },
+          "X": {
+            "item": "minecraft:stick"
+          }
+        },
+        "pattern": [
+          "###",
+          "###",
+          " X "
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:baobab_sign"
+        }
+      },
+      "result": "ow:baobab_sign",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:baobab_slab",
+      "ingredients": [
+        "ow:baobab_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "key": {
+          "#": {
+            "item": "ow:baobab_planks"
+          }
+        },
+        "pattern": [
+          "###"
+        ],
+        "result": {
+          "count": 6,
+          "id": "ow:baobab_slab"
+        }
+      },
+      "result": "ow:baobab_slab",
+      "result_count": 6
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:baobab_stairs",
+      "ingredients": [
+        "ow:baobab_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "baobab_planks",
+        "key": {
+          "#": {
+            "item": "ow:baobab_planks"
+          }
+        },
+        "pattern": [
+          "#  ",
+          "## ",
+          "###"
+        ],
+        "result": {
+          "count": 4,
+          "id": "ow:baobab_stairs"
+        }
+      },
+      "result": "ow:baobab_stairs",
+      "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:baobab_trapdoor",
+      "ingredients": [
+        "ow:baobab_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "baobab_planks",
+        "key": {
+          "#": {
+            "item": "ow:baobab_planks"
+          }
+        },
+        "pattern": [
+          "###",
+          "###"
+        ],
+        "result": {
+          "count": 2,
+          "id": "ow:baobab_trapdoor"
+        }
+      },
+      "result": "ow:baobab_trapdoor",
+      "result_count": 2
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:baobab_wood",
+      "ingredients": [
+        "ow:baobab_log"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "bark",
+        "key": {
+          "#": {
+            "item": "ow:baobab_log"
+          }
+        },
+        "pattern": [
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:baobab_wood"
+        }
+      },
+      "result": "ow:baobab_wood",
+      "result_count": 3
     },
     {
       "type": "minecraft:crafting_shaped",
@@ -41441,6 +45806,398 @@
     },
     {
       "type": "minecraft:crafting_shaped",
+      "id": "ow:cypress_boat",
+      "ingredients": [
+        "ow:cypress_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "boat",
+        "key": {
+          "#": {
+            "item": "ow:cypress_planks"
+          }
+        },
+        "pattern": [
+          "# #",
+          "###"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:cypress_boat"
+        }
+      },
+      "result": "ow:cypress_boat",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Bateau en cyprès"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:cypress_button",
+      "ingredients": [
+        "ow:cypress_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "redstone",
+        "group": "cypress_planks",
+        "ingredients": [
+          {
+            "item": "ow:cypress_planks"
+          }
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:cypress_button"
+        }
+      },
+      "result": "ow:cypress_button",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:cypress_chest_boat",
+      "ingredients": [
+        "minecraft:chest",
+        "ow:cypress_boat"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "group": "chest_boat",
+        "ingredients": [
+          {
+            "item": "minecraft:chest"
+          },
+          {
+            "item": "ow:cypress_boat"
+          }
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:cypress_chest_boat"
+        }
+      },
+      "result": "ow:cypress_chest_boat",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Bateau en cyprès avec coffre"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:cypress_door",
+      "ingredients": [
+        "ow:cypress_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "cypress_planks",
+        "key": {
+          "#": {
+            "item": "ow:cypress_planks"
+          }
+        },
+        "pattern": [
+          "##",
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:cypress_door"
+        }
+      },
+      "result": "ow:cypress_door",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:cypress_fence",
+      "ingredients": [
+        "minecraft:stick",
+        "ow:cypress_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "cypress_planks",
+        "key": {
+          "#": {
+            "item": "minecraft:stick"
+          },
+          "W": {
+            "item": "ow:cypress_planks"
+          }
+        },
+        "pattern": [
+          "W#W",
+          "W#W"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:cypress_fence"
+        }
+      },
+      "result": "ow:cypress_fence",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:cypress_fence_gate",
+      "ingredients": [
+        "minecraft:stick",
+        "ow:cypress_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "cypress_planks",
+        "key": {
+          "#": {
+            "item": "minecraft:stick"
+          },
+          "W": {
+            "item": "ow:cypress_planks"
+          }
+        },
+        "pattern": [
+          "#W#",
+          "#W#"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:cypress_fence_gate"
+        }
+      },
+      "result": "ow:cypress_fence_gate",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:cypress_hanging_sign",
+      "ingredients": [
+        "ow:stripped_cypress_log",
+        "minecraft:chain"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "hanging_sign",
+        "key": {
+          "#": {
+            "item": "ow:stripped_cypress_log"
+          },
+          "X": {
+            "item": "minecraft:chain"
+          }
+        },
+        "pattern": [
+          "X X",
+          "###",
+          "###"
+        ],
+        "result": {
+          "count": 6,
+          "id": "ow:cypress_hanging_sign"
+        }
+      },
+      "result": "ow:cypress_hanging_sign",
+      "result_count": 6
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:cypress_planks",
+      "ingredients": [
+        "ow:cypress_logs"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "building",
+        "group": "planks",
+        "ingredients": [
+          {
+            "tag": "ow:cypress_logs"
+          }
+        ],
+        "result": {
+          "count": 4,
+          "id": "ow:cypress_planks"
+        }
+      },
+      "result": "ow:cypress_planks",
+      "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:cypress_pressure_plate",
+      "ingredients": [
+        "ow:cypress_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "key": {
+          "#": {
+            "item": "ow:cypress_planks"
+          }
+        },
+        "pattern": [
+          "##"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:cypress_pressure_plate"
+        }
+      },
+      "result": "ow:cypress_pressure_plate",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:cypress_sign",
+      "ingredients": [
+        "ow:cypress_planks",
+        "minecraft:stick"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "cypress_planks",
+        "key": {
+          "#": {
+            "item": "ow:cypress_planks"
+          },
+          "X": {
+            "item": "minecraft:stick"
+          }
+        },
+        "pattern": [
+          "###",
+          "###",
+          " X "
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:cypress_sign"
+        }
+      },
+      "result": "ow:cypress_sign",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:cypress_slab",
+      "ingredients": [
+        "ow:cypress_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "key": {
+          "#": {
+            "item": "ow:cypress_planks"
+          }
+        },
+        "pattern": [
+          "###"
+        ],
+        "result": {
+          "count": 6,
+          "id": "ow:cypress_slab"
+        }
+      },
+      "result": "ow:cypress_slab",
+      "result_count": 6
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:cypress_stairs",
+      "ingredients": [
+        "ow:cypress_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "cypress_planks",
+        "key": {
+          "#": {
+            "item": "ow:cypress_planks"
+          }
+        },
+        "pattern": [
+          "#  ",
+          "## ",
+          "###"
+        ],
+        "result": {
+          "count": 4,
+          "id": "ow:cypress_stairs"
+        }
+      },
+      "result": "ow:cypress_stairs",
+      "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:cypress_trapdoor",
+      "ingredients": [
+        "ow:cypress_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "cypress_planks",
+        "key": {
+          "#": {
+            "item": "ow:cypress_planks"
+          }
+        },
+        "pattern": [
+          "###",
+          "###"
+        ],
+        "result": {
+          "count": 2,
+          "id": "ow:cypress_trapdoor"
+        }
+      },
+      "result": "ow:cypress_trapdoor",
+      "result_count": 2
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:cypress_wood",
+      "ingredients": [
+        "ow:cypress_log"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "bark",
+        "key": {
+          "#": {
+            "item": "ow:cypress_log"
+          }
+        },
+        "pattern": [
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:cypress_wood"
+        }
+      },
+      "result": "ow:cypress_wood",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
       "id": "ow:dark_oak_planks_from_scarified_log",
       "ingredients": [
         "ow:scarified_dark_oak_log"
@@ -41465,6 +46222,398 @@
       },
       "result": "minecraft:dark_oak_planks",
       "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:ebony_boat",
+      "ingredients": [
+        "ow:ebony_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "boat",
+        "key": {
+          "#": {
+            "item": "ow:ebony_planks"
+          }
+        },
+        "pattern": [
+          "# #",
+          "###"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:ebony_boat"
+        }
+      },
+      "result": "ow:ebony_boat",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Bateau en ébène"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:ebony_button",
+      "ingredients": [
+        "ow:ebony_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "redstone",
+        "group": "ebony_planks",
+        "ingredients": [
+          {
+            "item": "ow:ebony_planks"
+          }
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:ebony_button"
+        }
+      },
+      "result": "ow:ebony_button",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:ebony_chest_boat",
+      "ingredients": [
+        "minecraft:chest",
+        "ow:ebony_boat"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "group": "chest_boat",
+        "ingredients": [
+          {
+            "item": "minecraft:chest"
+          },
+          {
+            "item": "ow:ebony_boat"
+          }
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:ebony_chest_boat"
+        }
+      },
+      "result": "ow:ebony_chest_boat",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Bateau en ébène avec coffre"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:ebony_door",
+      "ingredients": [
+        "ow:ebony_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "ebony_planks",
+        "key": {
+          "#": {
+            "item": "ow:ebony_planks"
+          }
+        },
+        "pattern": [
+          "##",
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:ebony_door"
+        }
+      },
+      "result": "ow:ebony_door",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:ebony_fence",
+      "ingredients": [
+        "minecraft:stick",
+        "ow:ebony_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "ebony_planks",
+        "key": {
+          "#": {
+            "item": "minecraft:stick"
+          },
+          "W": {
+            "item": "ow:ebony_planks"
+          }
+        },
+        "pattern": [
+          "W#W",
+          "W#W"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:ebony_fence"
+        }
+      },
+      "result": "ow:ebony_fence",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:ebony_fence_gate",
+      "ingredients": [
+        "minecraft:stick",
+        "ow:ebony_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "ebony_planks",
+        "key": {
+          "#": {
+            "item": "minecraft:stick"
+          },
+          "W": {
+            "item": "ow:ebony_planks"
+          }
+        },
+        "pattern": [
+          "#W#",
+          "#W#"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:ebony_fence_gate"
+        }
+      },
+      "result": "ow:ebony_fence_gate",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:ebony_hanging_sign",
+      "ingredients": [
+        "ow:stripped_ebony_log",
+        "minecraft:chain"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "hanging_sign",
+        "key": {
+          "#": {
+            "item": "ow:stripped_ebony_log"
+          },
+          "X": {
+            "item": "minecraft:chain"
+          }
+        },
+        "pattern": [
+          "X X",
+          "###",
+          "###"
+        ],
+        "result": {
+          "count": 6,
+          "id": "ow:ebony_hanging_sign"
+        }
+      },
+      "result": "ow:ebony_hanging_sign",
+      "result_count": 6
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:ebony_planks",
+      "ingredients": [
+        "ow:ebony_logs"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "building",
+        "group": "planks",
+        "ingredients": [
+          {
+            "tag": "ow:ebony_logs"
+          }
+        ],
+        "result": {
+          "count": 4,
+          "id": "ow:ebony_planks"
+        }
+      },
+      "result": "ow:ebony_planks",
+      "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:ebony_pressure_plate",
+      "ingredients": [
+        "ow:ebony_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "key": {
+          "#": {
+            "item": "ow:ebony_planks"
+          }
+        },
+        "pattern": [
+          "##"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:ebony_pressure_plate"
+        }
+      },
+      "result": "ow:ebony_pressure_plate",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:ebony_sign",
+      "ingredients": [
+        "ow:ebony_planks",
+        "minecraft:stick"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "ebony_planks",
+        "key": {
+          "#": {
+            "item": "ow:ebony_planks"
+          },
+          "X": {
+            "item": "minecraft:stick"
+          }
+        },
+        "pattern": [
+          "###",
+          "###",
+          " X "
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:ebony_sign"
+        }
+      },
+      "result": "ow:ebony_sign",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:ebony_slab",
+      "ingredients": [
+        "ow:ebony_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "key": {
+          "#": {
+            "item": "ow:ebony_planks"
+          }
+        },
+        "pattern": [
+          "###"
+        ],
+        "result": {
+          "count": 6,
+          "id": "ow:ebony_slab"
+        }
+      },
+      "result": "ow:ebony_slab",
+      "result_count": 6
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:ebony_stairs",
+      "ingredients": [
+        "ow:ebony_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "ebony_planks",
+        "key": {
+          "#": {
+            "item": "ow:ebony_planks"
+          }
+        },
+        "pattern": [
+          "#  ",
+          "## ",
+          "###"
+        ],
+        "result": {
+          "count": 4,
+          "id": "ow:ebony_stairs"
+        }
+      },
+      "result": "ow:ebony_stairs",
+      "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:ebony_trapdoor",
+      "ingredients": [
+        "ow:ebony_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "ebony_planks",
+        "key": {
+          "#": {
+            "item": "ow:ebony_planks"
+          }
+        },
+        "pattern": [
+          "###",
+          "###"
+        ],
+        "result": {
+          "count": 2,
+          "id": "ow:ebony_trapdoor"
+        }
+      },
+      "result": "ow:ebony_trapdoor",
+      "result_count": 2
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:ebony_wood",
+      "ingredients": [
+        "ow:ebony_log"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "bark",
+        "key": {
+          "#": {
+            "item": "ow:ebony_log"
+          }
+        },
+        "pattern": [
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:ebony_wood"
+        }
+      },
+      "result": "ow:ebony_wood",
+      "result_count": 3
     },
     {
       "type": "minecraft:crafting_shaped",
@@ -41900,6 +47049,39 @@
       },
       "result": "minecraft:oak_planks",
       "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:primitive_boomerang",
+      "ingredients": [
+        "minecraft:stick",
+        "ow:plant_fiber"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "*": {
+            "item": "minecraft:stick"
+          },
+          "F": {
+            "item": "ow:plant_fiber"
+          }
+        },
+        "pattern": [
+          "*F",
+          " *"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:primitive_boomerang"
+        }
+      },
+      "result": "ow:primitive_boomerang",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Boomerang primitif"
+      }
     },
     {
       "type": "minecraft:crafting_shaped",
@@ -42525,6 +47707,87 @@
       },
       "result": "minecraft:spruce_planks",
       "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:stripped_baobab_wood",
+      "ingredients": [
+        "ow:stripped_baobab_log"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "bark",
+        "key": {
+          "#": {
+            "item": "ow:stripped_baobab_log"
+          }
+        },
+        "pattern": [
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:stripped_baobab_wood"
+        }
+      },
+      "result": "ow:stripped_baobab_wood",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:stripped_cypress_wood",
+      "ingredients": [
+        "ow:stripped_cypress_log"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "bark",
+        "key": {
+          "#": {
+            "item": "ow:stripped_cypress_log"
+          }
+        },
+        "pattern": [
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:stripped_cypress_wood"
+        }
+      },
+      "result": "ow:stripped_cypress_wood",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:stripped_ebony_wood",
+      "ingredients": [
+        "ow:stripped_ebony_log"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "bark",
+        "key": {
+          "#": {
+            "item": "ow:stripped_ebony_log"
+          }
+        },
+        "pattern": [
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:stripped_ebony_wood"
+        }
+      },
+      "result": "ow:stripped_ebony_wood",
+      "result_count": 3
     },
     {
       "type": "minecraft:crafting_shaped",
@@ -43586,6 +48849,41 @@
       "path": "mole_toss"
     },
     {
+      "constant": "FENNEC_AMBIENT",
+      "id": "ow:fennec_ambient",
+      "path": "fennec_ambient"
+    },
+    {
+      "constant": "FENNEC_HURT",
+      "id": "ow:fennec_hurt",
+      "path": "fennec_hurt"
+    },
+    {
+      "constant": "FENNEC_DEATH",
+      "id": "ow:fennec_death",
+      "path": "fennec_death"
+    },
+    {
+      "constant": "FENNEC_CLIMB",
+      "id": "ow:fennec_climb",
+      "path": "fennec_climb"
+    },
+    {
+      "constant": "FENNEC_POUNCE",
+      "id": "ow:fennec_pounce",
+      "path": "fennec_pounce"
+    },
+    {
+      "constant": "FENNEC_SCRATCH",
+      "id": "ow:fennec_scratch",
+      "path": "fennec_scratch"
+    },
+    {
+      "constant": "FENNEC_LISTEN",
+      "id": "ow:fennec_listen",
+      "path": "fennec_listen"
+    },
+    {
       "constant": "PEACOCK_IDLE",
       "id": "ow:peacock_idle",
       "path": "peacock_idle"
@@ -44106,6 +49404,36 @@
           "minecraft:ender_chest"
         ],
         "id": "ow:beast_toughness/obsidian"
+      },
+      {
+        "constant": "EBONY_LOGS",
+        "entries": [
+          "ow:ebony_log",
+          "ow:ebony_wood",
+          "ow:stripped_ebony_log",
+          "ow:stripped_ebony_wood"
+        ],
+        "id": "ow:ebony_logs"
+      },
+      {
+        "constant": "CYPRESS_LOGS",
+        "entries": [
+          "ow:cypress_log",
+          "ow:cypress_wood",
+          "ow:stripped_cypress_log",
+          "ow:stripped_cypress_wood"
+        ],
+        "id": "ow:cypress_logs"
+      },
+      {
+        "constant": "BAOBAB_LOGS",
+        "entries": [
+          "ow:baobab_log",
+          "ow:baobab_wood",
+          "ow:stripped_baobab_log",
+          "ow:stripped_baobab_wood"
+        ],
+        "id": "ow:baobab_logs"
       }
     ],
     "entity_types": [
@@ -44186,6 +49514,36 @@
           "ow:peacock_egg"
         ],
         "id": "ow:ow_eggs"
+      },
+      {
+        "constant": "EBONY_LOGS",
+        "entries": [
+          "ow:ebony_log",
+          "ow:ebony_wood",
+          "ow:stripped_ebony_log",
+          "ow:stripped_ebony_wood"
+        ],
+        "id": "ow:ebony_logs"
+      },
+      {
+        "constant": "CYPRESS_LOGS",
+        "entries": [
+          "ow:cypress_log",
+          "ow:cypress_wood",
+          "ow:stripped_cypress_log",
+          "ow:stripped_cypress_wood"
+        ],
+        "id": "ow:cypress_logs"
+      },
+      {
+        "constant": "BAOBAB_LOGS",
+        "entries": [
+          "ow:baobab_log",
+          "ow:baobab_wood",
+          "ow:stripped_baobab_log",
+          "ow:stripped_baobab_wood"
+        ],
+        "id": "ow:baobab_logs"
       },
       {
         "constant": "KODIAK_FOOD",
@@ -44311,6 +49669,17 @@
           "minecraft:chicken"
         ],
         "id": "ow:mole_food"
+      },
+      {
+        "constant": "FENNEC_FOOD",
+        "entries": [
+          "minecraft:spider_eye",
+          "minecraft:chicken",
+          "minecraft:rabbit",
+          "minecraft:sweet_berries",
+          "minecraft:apple"
+        ],
+        "id": "ow:fennec_food"
       },
       {
         "constant": "MOLE_COMMON_FINDS",
@@ -44459,6 +49828,18 @@
           "minecraft:rotten_flesh"
         ],
         "id": "ow:komodo_dragon_food"
+      },
+      {
+        "constant": "CASSOWARY_FOOD",
+        "entries": [
+          "minecraft:apple",
+          "minecraft:sweet_berries",
+          "minecraft:glow_berries",
+          "minecraft:melon_slice",
+          "minecraft:chicken",
+          "minecraft:rabbit"
+        ],
+        "id": "ow:cassowary_food"
       },
       {
         "constant": "RHINOCEROS_FOOD",
@@ -49725,6 +55106,18 @@
           ]
         },
         {
+          "archetype": "ASSASSIN",
+          "danger": 1.0,
+          "fights_in_arena": true,
+          "id": "ow:cassowary",
+          "path": "cassowary",
+          "probe_resolved": true,
+          "terrain_mask": 1,
+          "terrains": [
+            "TERRESTRIAL"
+          ]
+        },
+        {
           "archetype": "BERSERKER",
           "danger": 1.0,
           "fights_in_arena": true,
@@ -49875,6 +55268,18 @@
           "fights_in_arena": true,
           "id": "ow:mole",
           "path": "mole",
+          "probe_resolved": true,
+          "terrain_mask": 1,
+          "terrains": [
+            "TERRESTRIAL"
+          ]
+        },
+        {
+          "archetype": "NORMAL",
+          "danger": 1.0,
+          "fights_in_arena": true,
+          "id": "ow:fennec",
+          "path": "fennec",
           "probe_resolved": true,
           "terrain_mask": 1,
           "terrains": [
@@ -50554,6 +55959,11 @@
         },
         {
           "carries_flag": true,
+          "id": "ow:cassowary",
+          "model": "CassowaryModel"
+        },
+        {
+          "carries_flag": true,
           "id": "ow:rhinoceros",
           "model": "RhinocerosModel"
         },
@@ -50616,6 +56026,11 @@
           "carries_flag": false,
           "id": "ow:mole",
           "model": "MoleModel"
+        },
+        {
+          "carries_flag": false,
+          "id": "ow:fennec",
+          "model": "FennecModel"
         },
         {
           "carries_flag": false,
@@ -54995,6 +60410,19 @@
         },
         {
           "danger": 1.0,
+          "id": "ow:cassowary",
+          "path": "cassowary",
+          "value_by_level": {
+            "1": 11.4,
+            "10": 24.0,
+            "25": 45.0,
+            "40": 66.0,
+            "49": 78.6,
+            "50": 255.0
+          }
+        },
+        {
+          "danger": 1.0,
           "id": "ow:rhinoceros",
           "path": "rhinoceros",
           "value_by_level": {
@@ -55164,6 +60592,19 @@
         },
         {
           "danger": 1.0,
+          "id": "ow:fennec",
+          "path": "fennec",
+          "value_by_level": {
+            "1": 11.4,
+            "10": 24.0,
+            "25": 45.0,
+            "40": 66.0,
+            "49": 78.6,
+            "50": 255.0
+          }
+        },
+        {
+          "danger": 1.0,
           "id": "ow:hammerhead_shark",
           "path": "hammerhead_shark",
           "value_by_level": {
@@ -55277,6 +60718,21 @@
         "registry": "minecraft:worldgen/biome"
       },
       {
+        "constant": "CANOPY_RAINFOREST_BIOME",
+        "id": "ow:canopy_rainforest",
+        "registry": "minecraft:worldgen/biome"
+      },
+      {
+        "constant": "CYPRESS_MARSH_BIOME",
+        "id": "ow:cypress_marsh",
+        "registry": "minecraft:worldgen/biome"
+      },
+      {
+        "constant": "BAOBAB_SAVANNA_BIOME",
+        "id": "ow:baobab_savanna",
+        "registry": "minecraft:worldgen/biome"
+      },
+      {
         "constant": "ARENA_AQUATIC_BIOME",
         "id": "ow:arena_aquatic",
         "registry": "minecraft:worldgen/biome"
@@ -55313,7 +60769,8 @@
         "biome_modifier": "ow:spawn_tiger",
         "biomes": [
           "minecraft:bamboo_jungle",
-          "minecraft:jungle"
+          "minecraft:jungle",
+          "ow:canopy_rainforest"
         ],
         "chunk_one_in": 1,
         "entity": "ow:tiger",
@@ -55335,7 +60792,8 @@
       {
         "biome_modifier": "ow:spawn_crocodile",
         "biomes": [
-          "minecraft:swamp"
+          "minecraft:swamp",
+          "ow:cypress_marsh"
         ],
         "chunk_one_in": 1,
         "entity": "ow:crocodile",
@@ -55348,7 +60806,9 @@
         "biomes": [
           "minecraft:jungle",
           "minecraft:mangrove_swamp",
-          "minecraft:swamp"
+          "minecraft:swamp",
+          "ow:canopy_rainforest",
+          "ow:cypress_marsh"
         ],
         "chunk_one_in": 1,
         "entity": "ow:boa",
@@ -55371,7 +60831,8 @@
         "biome_modifier": "ow:spawn_elephant",
         "biomes": [
           "minecraft:savanna",
-          "minecraft:savanna_plateau"
+          "minecraft:savanna_plateau",
+          "ow:baobab_savanna"
         ],
         "chunk_one_in": 1,
         "entity": "ow:elephant",
@@ -55383,7 +60844,8 @@
         "biome_modifier": "ow:spawn_gorilla",
         "biomes": [
           "minecraft:jungle",
-          "minecraft:bamboo_jungle"
+          "minecraft:bamboo_jungle",
+          "ow:canopy_rainforest"
         ],
         "chunk_one_in": 1,
         "entity": "ow:gorilla",
@@ -55418,7 +60880,8 @@
         "biomes": [
           "minecraft:jungle",
           "minecraft:sparse_jungle",
-          "minecraft:bamboo_jungle"
+          "minecraft:bamboo_jungle",
+          "ow:canopy_rainforest"
         ],
         "chunk_one_in": 1,
         "entity": "ow:chameleon",
@@ -55431,7 +60894,8 @@
         "biomes": [
           "minecraft:jungle",
           "minecraft:sparse_jungle",
-          "minecraft:bamboo_jungle"
+          "minecraft:bamboo_jungle",
+          "ow:canopy_rainforest"
         ],
         "chunk_one_in": 1,
         "entity": "ow:tarantula",
@@ -55455,7 +60919,8 @@
         "biome_modifier": "ow:spawn_hippopotamus",
         "biomes": [
           "minecraft:savanna",
-          "minecraft:savanna_plateau"
+          "minecraft:savanna_plateau",
+          "ow:baobab_savanna"
         ],
         "chunk_one_in": 1,
         "entity": "ow:hippopotamus",
@@ -55505,7 +60970,8 @@
         "biome_modifier": "ow:spawn_giraffe",
         "biomes": [
           "minecraft:savanna",
-          "minecraft:savanna_plateau"
+          "minecraft:savanna_plateau",
+          "ow:baobab_savanna"
         ],
         "chunk_one_in": 1,
         "entity": "ow:giraffe",
@@ -55534,7 +61000,8 @@
         "biome_modifier": "ow:spawn_lion",
         "biomes": [
           "minecraft:savanna",
-          "minecraft:savanna_plateau"
+          "minecraft:savanna_plateau",
+          "ow:baobab_savanna"
         ],
         "chunk_one_in": 1,
         "entity": "ow:lion",
@@ -55546,7 +61013,8 @@
         "biome_modifier": "ow:spawn_rhinoceros",
         "biomes": [
           "minecraft:savanna",
-          "minecraft:savanna_plateau"
+          "minecraft:savanna_plateau",
+          "ow:baobab_savanna"
         ],
         "chunk_one_in": 1,
         "entity": "ow:rhinoceros",
@@ -55594,6 +61062,7 @@
         "biomes": [
           "minecraft:savanna",
           "minecraft:savanna_plateau",
+          "ow:baobab_savanna",
           "minecraft:badlands",
           "minecraft:eroded_badlands",
           "minecraft:desert"
@@ -55640,6 +61109,39 @@
         "max_count": 2,
         "min_count": 1,
         "weight": 3
+      },
+      {
+        "biome_modifier": "ow:spawn_toucan",
+        "biomes": [
+          "ow:canopy_rainforest"
+        ],
+        "chunk_one_in": 1,
+        "entity": "ow:toucan",
+        "max_count": 3,
+        "min_count": 1,
+        "weight": 30
+      },
+      {
+        "biome_modifier": "ow:spawn_sloth",
+        "biomes": [
+          "ow:canopy_rainforest"
+        ],
+        "chunk_one_in": 1,
+        "entity": "ow:sloth",
+        "max_count": 1,
+        "min_count": 1,
+        "weight": 15
+      },
+      {
+        "biome_modifier": "ow:spawn_orangutan",
+        "biomes": [
+          "ow:canopy_rainforest"
+        ],
+        "chunk_one_in": 1,
+        "entity": "ow:orangutan",
+        "max_count": 2,
+        "min_count": 1,
+        "weight": 15
       },
       {
         "biome_modifier": "ow:spawn_jellyfish",

@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
+import terrablender.api.ModifiedVanillaOverworldBuilder;
 import terrablender.api.Region;
 import terrablender.api.RegionType;
 
@@ -15,6 +16,7 @@ import java.util.function.Consumer;
 public class OWOverworldRegion extends Region {
 
     private static final float UNREACHABLE_CLIMATE = 10f;
+    private static final long FLAT_WEIRDNESS = Climate.quantizeCoord(0.26666668F);
     public OWOverworldRegion(ResourceLocation name, int weight) {
         super(name, RegionType.OVERWORLD, weight);
     }
@@ -32,7 +34,19 @@ public class OWOverworldRegion extends Region {
             // dans les zones les plus extrêmes de l'océan profond, naturellement éloignées de toute terre.
             // DEEP_OCEAN (tempéré) est exclu car il peut border des biomes terrestres mixtes.
             modifiedVanillaOverworldBuilder.replaceBiome(Biomes.DEEP_COLD_OCEAN, OWBiomes.MINE_FIELD_BIOME);
+            modifiedVanillaOverworldBuilder.replaceBiome(Biomes.JUNGLE, OWBiomes.CANOPY_RAINFOREST_BIOME);
+            modifiedVanillaOverworldBuilder.replaceBiome(Biomes.SAVANNA, OWBiomes.BAOBAB_SAVANNA_BIOME);
+            for (Pair<Climate.ParameterPoint, ResourceKey<Biome>> pair : new ModifiedVanillaOverworldBuilder().build()) {
+                Climate.ParameterPoint point = pair.getFirst();
+                if (pair.getSecond() == Biomes.SWAMP && isFlat(point)) {
+                    modifiedVanillaOverworldBuilder.replaceBiome(point, OWBiomes.CYPRESS_MARSH_BIOME);
+                }
+            }
         });
+    }
+
+    private static boolean isFlat(Climate.ParameterPoint point) {
+        return point.weirdness().min() >= -FLAT_WEIRDNESS && point.weirdness().max() <= FLAT_WEIRDNESS;
     }
 
     private void addBiome(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper,

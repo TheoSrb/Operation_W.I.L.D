@@ -63,6 +63,7 @@ public class OWNetworkHandler {
         registrar.playToServer(DeleteOWTeamPacket.TYPE, DeleteOWTeamPacket.STREAM_CODEC, DeleteOWTeamPacket::handle);
         registrar.playToServer(CreateOWTeamWithParamsPacket.TYPE, CreateOWTeamWithParamsPacket.STREAM_CODEC, CreateOWTeamWithParamsPacket::handle);
         registrar.playToServer(StartRitualPacket.TYPE, StartRitualPacket.STREAM_CODEC, StartRitualPacket::handle);
+        registrar.playToServer(AbandonRitualPacket.TYPE, AbandonRitualPacket.STREAM_CODEC, AbandonRitualPacket::handle);
         registrar.playToServer(OWPisteAdvancePacket.TYPE, OWPisteAdvancePacket.STREAM_CODEC, OWPisteAdvancePacket::handle);
         registrar.playToServer(ToggleWaypointPacket.TYPE, ToggleWaypointPacket.STREAM_CODEC, ToggleWaypointPacket::handle);
         registrar.playToServer(PlatformActionPacket.TYPE, PlatformActionPacket.STREAM_CODEC, PlatformActionPacket::handle);
@@ -136,6 +137,7 @@ public class OWNetworkHandler {
         registrar.playToClient(OWEntityAlreadyInTeamPacket.TYPE, OWEntityAlreadyInTeamPacket.STREAM_CODEC, OWEntityAlreadyInTeamPacket::handle);
         registrar.playToClient(MessageHurtMultipart.TYPE, MessageHurtMultipart.STREAM_CODEC, MessageHurtMultipart::handle);
         registrar.playToClient(RitualSyncPacket.TYPE, RitualSyncPacket.STREAM_CODEC, RitualSyncPacket::handle);
+        registrar.playToClient(RitualStartResultPacket.TYPE, RitualStartResultPacket.STREAM_CODEC, RitualStartResultPacket::handle);
         registrar.playToClient(OWLevelUpPacket.TYPE, OWLevelUpPacket.STREAM_CODEC, OWLevelUpPacket::handle);
         registrar.playToClient(OWCoinsSyncPacket.TYPE, OWCoinsSyncPacket.STREAM_CODEC, OWCoinsSyncPacket::handle);
         registrar.playToClient(OWTamingXpSyncPacket.TYPE, OWTamingXpSyncPacket.STREAM_CODEC, OWTamingXpSyncPacket::handle);

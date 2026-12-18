@@ -74,6 +74,10 @@ IDs d'attaque déjà pris :
  69 → Tarentule TARANTULA_HAIR_STORM (Pluie d'Urticants — ultime, touche X, depuis le poignet : poils urticants en pluie devant soi, tribu épargnée ; aiguillé en tête de OWAttackPacket.handle)
  70 → Toucan TOUCAN_LIFT (Envol Tournoyant — clic droit maintenu depuis la tête : charge 0,25–1,5 s, soulève le porteur en spirale de 4 à 20 blocs, puis plané)
  71 → Toucan TOUCAN_SERENADE (Sérénade Tropicale — ultime, touche X, AUCUN kill requis : cooldown de 90 s ; Transe dansante de 12 s autour du porteur)
+ 72 → Fennec FENNEC_POUNCE (Bond du Fennec — clic droit maintenu depuis la nuque : charge 0,25–1 s, bondit sur l'ennemi visé, le griffe puis revient ; reclic = rappel)
+ 73 → Fennec FENNEC_HEARING (Ouïe du Désert — ultime, touche X, AUCUN kill requis : cooldown de 90 s ; entités et objets vus à travers les blocs 15 s à 48 blocs)
+ 74 → Casoar CASSOWARY_SECONDARY (carte de clic droit conservée, inerte : attaque à venir)
+ 75 → Casoar CASSOWARY_ULTIMATE (carte d'ultime conservée, inerte et verrouillée : ultime à venir)
 
 ------------------------------------------------------------
 ARCHITECTURE — CLIENT vs SERVEUR

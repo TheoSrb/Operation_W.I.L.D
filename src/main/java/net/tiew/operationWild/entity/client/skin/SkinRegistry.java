@@ -12,6 +12,7 @@ import net.tiew.operationWild.entity.variants.HippopotamusVariant;
 import net.tiew.operationWild.entity.variants.KangarooVariant;
 import net.tiew.operationWild.entity.variants.KodiakVariant;
 import net.tiew.operationWild.entity.variants.KomodoDragonVariant;
+import net.tiew.operationWild.entity.variants.CassowaryVariant;
 import net.tiew.operationWild.entity.variants.RhinocerosVariant;
 import net.tiew.operationWild.entity.variants.OrangutanVariant;
 import net.tiew.operationWild.entity.variants.MantaVariant;
@@ -19,6 +20,7 @@ import net.tiew.operationWild.entity.variants.OarfishVariant;
 import net.tiew.operationWild.entity.variants.SlothVariant;
 import net.tiew.operationWild.entity.variants.JellyfishVariant;
 import net.tiew.operationWild.entity.variants.MoleVariant;
+import net.tiew.operationWild.entity.variants.FennecVariant;
 import net.tiew.operationWild.entity.variants.HammerheadSharkVariant;
 import net.tiew.operationWild.entity.variants.WalrusVariant;
 import net.tiew.operationWild.entity.variants.VultureVariant;
@@ -122,6 +124,37 @@ public final class SkinRegistry {
 
         public static KomodoDragonSkin get(KomodoDragonVariant variant) {
             return REGISTRY.getOrDefault(variant, REGISTRY.get(KomodoDragonVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class CassowarySkins {
+
+        private static final Map<CassowaryVariant, CassowarySkin> REGISTRY = new EnumMap<>(CassowaryVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/cassowary/" + path);
+        }
+
+        static {
+            register(CassowaryVariant.DEFAULT, CassowarySkin.base(tex("cassowary_default.png")));
+        }
+
+        public static void register(CassowaryVariant variant, CassowarySkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static CassowarySkin get(CassowaryVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(CassowaryVariant.DEFAULT));
         }
 
         public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -384,6 +417,38 @@ public final class SkinRegistry {
 
         public static MoleSkin get(MoleVariant variant) {
             return REGISTRY.getOrDefault(variant, REGISTRY.get(MoleVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class FennecSkins {
+
+        private static final Map<FennecVariant, FennecSkin> REGISTRY = new EnumMap<>(FennecVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/fennec/" + path);
+        }
+
+        static {
+            register(FennecVariant.DEFAULT, FennecSkin.base(tex("fennec_default.png")));
+            register(FennecVariant.RED, FennecSkin.base(tex("fennec_red.png")));
+        }
+
+        public static void register(FennecVariant variant, FennecSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static FennecSkin get(FennecVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(FennecVariant.DEFAULT));
         }
 
         public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {

@@ -28,7 +28,8 @@ public class OWEnchantmentTagProvider extends EnchantmentTagsProvider {
                 .addOptional(OWEnchantments.FAWNS_PROTECTION.location())
                 .addOptional(OWEnchantments.VENOM_PROTECTION.location())
                 .addOptional(OWEnchantments.REPTILIAN_CALAMITY.location())
-                .addOptional(OWEnchantments.PLANT_PROVIDENCE.location());
+                .addOptional(OWEnchantments.PLANT_PROVIDENCE.location())
+                .addOptional(OWEnchantments.REBOUND.location());
 
     }
 }

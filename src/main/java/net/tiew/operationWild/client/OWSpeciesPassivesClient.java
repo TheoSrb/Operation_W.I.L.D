@@ -127,6 +127,8 @@ public final class OWSpeciesPassivesClient {
 
     private static final List<Integer> giraffeAllies = new ArrayList<>();
     private static final Map<Integer, Float> giraffeShownRatio = new HashMap<>();
+    private static final Map<Integer, Float> giraffeBadgeShift = new HashMap<>();
+    private static long giraffeBadgeNanos;
 
     private static final Map<Integer, Long> scentItems = new HashMap<>();
     private static final Map<Item, Integer> scentColors = new HashMap<>();
@@ -159,6 +161,7 @@ public final class OWSpeciesPassivesClient {
         damageNumbers.clear();
         giraffeAllies.clear();
         giraffeShownRatio.clear();
+        giraffeBadgeShift.clear();
         scentItems.clear();
         abyssalVision = 0f;
     }
@@ -293,6 +296,7 @@ public final class OWSpeciesPassivesClient {
         giraffeAllies.clear();
         if (giraffe == null) {
             giraffeShownRatio.clear();
+            giraffeBadgeShift.clear();
             return;
         }
         double radius = OWSpeciesPassives.GIRAFFE_RADIUS;
@@ -305,6 +309,7 @@ public final class OWSpeciesPassivesClient {
             giraffeAllies.add(ally.getId());
         }
         giraffeShownRatio.keySet().retainAll(giraffeAllies);
+        giraffeBadgeShift.keySet().retainAll(giraffeAllies);
     }
 
     private static boolean isGiraffeAlly(LivingEntity entity, Player player, GiraffeEntity giraffe) {
@@ -463,7 +468,7 @@ public final class OWSpeciesPassivesClient {
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
-            PROJECTION.set(RenderSystem.getProjectionMatrix());
+            PROJECTION.set(event.getProjectionMatrix());
             return;
         }
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
@@ -628,50 +633,69 @@ public final class OWSpeciesPassivesClient {
         return angles;
     }
 
+    private static final float BADGE_GAP = BADGE_SIZE + 1f;
+    private static final float BADGE_SHIFT_RATE = 14f;
+    private static final int BADGE_SPREAD_PASSES = 10;
+
+    private record BadgeSlot(LivingEntity ally, float rawX, float rawY, float alpha, float[] target) {}
+
     private static void renderAllyBadges(Minecraft mc, GuiGraphics gui, Camera camera, Matrix4f projView, float partial) {
         if (giraffeAllies.isEmpty()) return;
         int width = gui.guiWidth();
         int height = gui.guiHeight();
-        List<float[]> placed = new ArrayList<>();
         Vec3 cam = camera.getPosition();
         gui.flush();
 
-        List<LivingEntity> allies = new ArrayList<>();
-        for (int id : giraffeAllies) {
-            if (mc.level.getEntity(id) instanceof LivingEntity ally && ally.isAlive()) allies.add(ally);
-        }
-        allies.sort((a, b) -> Double.compare(b.position().distanceToSqr(cam), a.position().distanceToSqr(cam)));
+        long now = System.nanoTime();
+        float dt = giraffeBadgeNanos == 0L ? 0f : Mth.clamp((now - giraffeBadgeNanos) / 1.0E9f, 0f, 0.1f);
+        giraffeBadgeNanos = now;
+        float follow = 1f - (float) Math.exp(-BADGE_SHIFT_RATE * dt);
 
-        for (LivingEntity ally : allies) {
-            Vec3 feet = ally.getPosition(partial);
-            Vec3 anchor = feet.add(0, ally.getBbHeight() + 0.2, 0);
+        List<BadgeSlot> slots = new ArrayList<>();
+        for (int id : giraffeAllies) {
+            if (!(mc.level.getEntity(id) instanceof LivingEntity ally) || !ally.isAlive()) continue;
+            Vec3 anchor = ally.getPosition(partial).add(0, ally.getBbHeight() + 0.2, 0);
             float[] screen = project(projView, camera, anchor, width, height);
             if (screen == null) continue;
-
-            double distance = anchor.distanceTo(cam);
-            float alpha = Mth.clamp((float) (OWSpeciesPassives.GIRAFFE_RADIUS - distance) / 8f, 0f, 1f);
+            float alpha = Mth.clamp((float) (OWSpeciesPassives.GIRAFFE_RADIUS - anchor.distanceTo(cam)) / 8f, 0f, 1f);
             if (alpha <= 0.02f) continue;
+            float rawX = screen[0] - BADGE_SIZE / 2f;
+            float rawY = screen[1] - BADGE_SIZE;
+            slots.add(new BadgeSlot(ally, rawX, rawY, alpha, new float[]{rawX}));
+        }
+        if (slots.isEmpty()) return;
+
+        slots.sort((a, b) -> a.rawX() != b.rawX() ? Float.compare(a.rawX(), b.rawX()) : Integer.compare(a.ally().getId(), b.ally().getId()));
+        for (int pass = 0; pass < BADGE_SPREAD_PASSES; pass++) {
+            for (int i = 0; i < slots.size(); i++) {
+                BadgeSlot left = slots.get(i);
+                for (int j = i + 1; j < slots.size(); j++) {
+                    BadgeSlot right = slots.get(j);
+                    float vertical = Mth.clamp((BADGE_GAP - Math.abs(right.rawY() - left.rawY())) / 4f, 0f, 1f);
+                    if (vertical <= 0f) continue;
+                    float overlap = BADGE_GAP - (right.target()[0] - left.target()[0]);
+                    if (overlap <= 0f) continue;
+                    float push = overlap * vertical * 0.5f;
+                    left.target()[0] -= push;
+                    right.target()[0] += push;
+                }
+            }
+        }
+
+        slots.sort((a, b) -> Double.compare(b.ally().position().distanceToSqr(cam), a.ally().position().distanceToSqr(cam)));
+        for (BadgeSlot slot : slots) {
+            LivingEntity ally = slot.ally();
+            float wanted = slot.target()[0] - slot.rawX();
+            Float previous = giraffeBadgeShift.get(ally.getId());
+            float shift = previous == null ? wanted : previous + (wanted - previous) * follow;
+            giraffeBadgeShift.put(ally.getId(), shift);
 
             float ratio = ally.getMaxHealth() > 0 ? Mth.clamp(ally.getHealth() / ally.getMaxHealth(), 0f, 1f) : 0f;
             float shown = giraffeShownRatio.getOrDefault(ally.getId(), ratio);
-            shown += (ratio - shown) * 0.18f;
+            shown += (ratio - shown) * Math.min(1f, 10f * dt);
             giraffeShownRatio.put(ally.getId(), shown);
 
-            float x = screen[0] - BADGE_SIZE / 2f;
-            float y = screen[1] - BADGE_SIZE;
-            for (int pass = 0; pass < 6; pass++) {
-                boolean moved = false;
-                for (float[] other : placed) {
-                    if (Math.abs(other[0] - x) < BADGE_SIZE + 1 && Math.abs(other[1] - y) < BADGE_SIZE + 1) {
-                        x = x >= other[0] ? other[0] + BADGE_SIZE + 1 : other[0] - BADGE_SIZE - 1;
-                        moved = true;
-                    }
-                }
-                if (!moved) break;
-            }
-            placed.add(new float[]{x, y});
-
-            drawBadge(gui, ally, x, y, shown, ratio, alpha);
+            drawBadge(gui, ally, slot.rawX() + shift, slot.rawY(), shown, ratio, slot.alpha());
         }
     }
 

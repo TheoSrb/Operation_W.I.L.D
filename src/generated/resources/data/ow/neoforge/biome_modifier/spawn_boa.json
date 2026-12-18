@@ -3,7 +3,9 @@
   "biomes": [
     "minecraft:jungle",
     "minecraft:mangrove_swamp",
-    "minecraft:swamp"
+    "minecraft:swamp",
+    "ow:canopy_rainforest",
+    "ow:cypress_marsh"
   ],
   "spawners": {
     "type": "ow:boa",

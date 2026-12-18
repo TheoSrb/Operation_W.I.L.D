@@ -1,5 +1,8 @@
 {
   "values": [
-    "ow:redwood_fence_gate"
+    "ow:redwood_fence_gate",
+    "ow:ebony_fence_gate",
+    "ow:cypress_fence_gate",
+    "ow:baobab_fence_gate"
   ]
 }

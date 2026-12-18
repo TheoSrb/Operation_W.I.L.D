@@ -790,6 +790,49 @@ public class OWAttacksInformation {
 
         ));
 
+        PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.CassowaryEntity.class, new EntityProfile(
+
+                new AttackSlot(120, 60, "LMB",
+                        title("ow.attacks.cassowary.combo.title"),
+                        e -> desc("ow.attacks.cassowary.combo.desc",
+                                val("0.7"), val(e.getDamageToClient() / 3))
+                ),
+
+                new AttackSlot(140, 60, "RMB",
+                        title("ow.attacks.cassowary.secondary.title"),
+                        e -> desc("ow.attacks.cassowary.secondary.desc")
+                ),
+
+                new AttackSlot(160, 60, "X",
+                        title("ow.attacks.cassowary.ultimate.title"),
+                        e -> desc("ow.attacks.cassowary.ultimate.desc")
+                ),
+
+                null
+
+        ));
+
+        PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.FennecEntity.class, new EntityProfile(
+
+                null,
+
+                new AttackSlot(80, 20, "RMB",
+                        title("ow.attacks.fennec.secondary.title"),
+                        e -> desc("ow.attacks.fennec.secondary.desc",
+                                val(OWAttacksConstants.Fennec.POUNCE_COOLDOWN_TICKS / 20))
+                ),
+
+                new AttackSlot(100, 20, "X",
+                        title("ow.attacks.fennec.ultimate.title"),
+                        e -> desc("ow.attacks.fennec.ultimate.desc",
+                                val((int) OWAttacksConstants.Fennec.HEARING_RADIUS),
+                                val(OWAttacksConstants.Fennec.HEARING_TICKS / 20))
+                ),
+
+                null
+
+        ));
+
         PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.class, new EntityProfile(
 
                 null,

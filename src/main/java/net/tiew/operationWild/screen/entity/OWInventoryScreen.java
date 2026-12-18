@@ -175,6 +175,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             case "TigerEntity" -> entityScale = 22;
             case "CrocodileEntity" -> entityScale = 18;
             case "KomodoDragonEntity" -> entityScale = 18;
+            case "CassowaryEntity" -> entityScale = 20;
             case "RhinocerosEntity" -> entityScale = 15;
             case "WalrusEntity" -> entityScale = 16;
             case "VultureEntity" -> entityScale = 26;
@@ -190,6 +191,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             case "SlothEntity" -> entityScale = 30;
             case "OrangutanEntity" -> entityScale = 19;
             case "MoleEntity" -> entityScale = 48;
+            case "FennecEntity" -> entityScale = 30;
             case "GorillaEntity" -> entityScale = 20;
             case "HippopotamusEntity" -> entityScale = 16;
             case "LionEntity" -> entityScale = 20;
@@ -350,6 +352,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
         net.tiew.operationWild.entity.client.model.TarantulaModel.RENDER_AS_GROUNDED = true;
         net.tiew.operationWild.entity.client.model.SlothModel.RENDER_AS_GROUNDED = true;
         net.tiew.operationWild.entity.client.model.MoleModel.RENDER_AS_GROUNDED = true;
+        net.tiew.operationWild.entity.client.model.FennecModel.RENDER_AS_GROUNDED = true;
         net.tiew.operationWild.entity.client.model.JellyfishModel.RENDER_AS_GROUNDED = true;
         net.tiew.operationWild.entity.client.model.ToucanModel.RENDER_AS_GROUNDED = true;
         try {
@@ -362,6 +365,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             net.tiew.operationWild.entity.client.model.TarantulaModel.RENDER_AS_GROUNDED = false;
             net.tiew.operationWild.entity.client.model.SlothModel.RENDER_AS_GROUNDED = false;
             net.tiew.operationWild.entity.client.model.MoleModel.RENDER_AS_GROUNDED = false;
+            net.tiew.operationWild.entity.client.model.FennecModel.RENDER_AS_GROUNDED = false;
             net.tiew.operationWild.entity.client.model.JellyfishModel.RENDER_AS_GROUNDED = false;
             net.tiew.operationWild.entity.client.model.ToucanModel.RENDER_AS_GROUNDED = false;
         }
@@ -509,6 +513,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
                 return 240;
             case "TigerEntity":
             case "GiraffeEntity":
+            case "CassowaryEntity":
                 return 240;
             case "BoaEntity":
                 return 224;

@@ -1,5 +1,8 @@
 {
   "values": [
-    "ow:redwood_leaves"
+    "ow:redwood_leaves",
+    "ow:ebony_leaves",
+    "ow:cypress_leaves",
+    "ow:baobab_leaves"
   ]
 }

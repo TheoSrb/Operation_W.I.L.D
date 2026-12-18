@@ -9,20 +9,17 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.gui.ClientRitualState;
 
-/** Synchronise l'état du Rituel de Communion vers le propriétaire, pour le HUD (jauges + vague). */
-public record RitualSyncPacket(boolean active, float materialization, float stability,
-                               int currentWave, int totalWaves, int phase) implements CustomPacketPayload {
+public record RitualSyncPacket(boolean active, int phase, int wave, int totalWaves, int remaining) implements CustomPacketPayload {
 
     public static final CustomPacketPayload.Type<RitualSyncPacket> TYPE =
             new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "ritual_sync"));
 
     public static final StreamCodec<FriendlyByteBuf, RitualSyncPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.BOOL, RitualSyncPacket::active,
-            ByteBufCodecs.FLOAT, RitualSyncPacket::materialization,
-            ByteBufCodecs.FLOAT, RitualSyncPacket::stability,
-            ByteBufCodecs.VAR_INT, RitualSyncPacket::currentWave,
-            ByteBufCodecs.VAR_INT, RitualSyncPacket::totalWaves,
             ByteBufCodecs.VAR_INT, RitualSyncPacket::phase,
+            ByteBufCodecs.VAR_INT, RitualSyncPacket::wave,
+            ByteBufCodecs.VAR_INT, RitualSyncPacket::totalWaves,
+            ByteBufCodecs.VAR_INT, RitualSyncPacket::remaining,
             RitualSyncPacket::new
     );
 

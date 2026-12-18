@@ -3067,6 +3067,14 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         return false;
     }
 
+    protected boolean keepsRunInertia() {
+        return false;
+    }
+
+    protected float acceleratedRunSpeed() {
+        return ((this.getSpeed() / 3) * ((this.vehicleRunSpeedMultiplier() * (0.5f + ((float) (Math.min(100, getAcceleration())) / 100))) / 2) * 1.75f);
+    }
+
     protected void afterRiddenTick(Player player, float yawOBefore, float yawBefore, float bodyBefore) {
     }
 
@@ -3170,16 +3178,16 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         } else if (idle) {
             target = 0f;
         } else if (isRunning()) {
-            if (canIncreasesSpeedDuringSprint()) {
-                return ((this.getSpeed() / 3) * ((this.vehicleRunSpeedMultiplier() * (0.5f + ((float) (Math.min(100, getAcceleration())) / 100))) / 2) * 1.75f);
+            if (canIncreasesSpeedDuringSprint() && !keepsRunInertia()) {
+                return acceleratedRunSpeed();
             }
-            target = this.getSpeed() * (vehicleRunSpeedMultiplier() / 1.75f);
+            target = canIncreasesSpeedDuringSprint() ? acceleratedRunSpeed() : this.getSpeed() * (vehicleRunSpeedMultiplier() / 1.75f);
         } else {
             target = (this.getSpeed() / 3) * (vehicleWalkSpeedMultiplier() / 2);
         }
 
         targetSpeed = target;
-        if (canIncreasesSpeedDuringSprint()) {
+        if (canIncreasesSpeedDuringSprint() && !keepsRunInertia()) {
             currentSpeed = target;
             return currentSpeed;
         }
@@ -3570,6 +3578,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         Entity directEntity = damageSource.getDirectEntity();
         boolean sedative = directEntity instanceof TranquilizerArrow || directEntity instanceof SlingshotProjectile
                 || directEntity instanceof TranquilizerWoodenStinger || directEntity instanceof TranquilizerDart;
+        if (this.isRitualThrall()) sedative = false;
         if (sedative && !this.getValidTamingProjectiles().contains(directEntity.getType())) {
             if (!this.level().isClientSide()) this.shatterTamingProjectile(directEntity, damageSource);
             return false;
@@ -5815,8 +5824,13 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         }
     }
 
+    public boolean isRitualThrall() {
+        return this.getPersistentData().hasUUID(net.tiew.operationWild.entity.resurrection.OWResurrectionRitual.TAG_RITUAL);
+    }
+
     public void setTame(boolean tame, Player player) {
         if (this.level().isClientSide()) return;
+        if (tame && this.isRitualThrall()) return;
         if (!tame) {
             this.entityData.set(DATA_FLAGS_ID, (byte) (this.entityData.get(DATA_FLAGS_ID) & -5));
             return;
@@ -5843,6 +5857,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
 
     public void setTameForAbsentOwner(UUID ownerId) {
         if (this.level().isClientSide()) return;
+        if (this.isRitualThrall()) return;
         String ownerName = null;
         net.minecraft.server.MinecraftServer server = this.getServer();
         if (server != null && server.getProfileCache() != null) {

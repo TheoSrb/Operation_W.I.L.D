@@ -32,6 +32,7 @@ public class OWDataGenerators {
                 ), lookupProvider));
 
         generator.addProvider(event.includeServer(), new OWRecipeProvider(packOutput, lookupProvider));
+        generator.addProvider(event.includeServer(), new OWDataMapProvider(packOutput, lookupProvider));
 
         generator.addProvider(event.includeClient(), new OWItemModelProvider(packOutput, existingFileHelper));
         generator.addProvider(event.includeServer(), new OWDatapackEntries(packOutput, lookupProvider));

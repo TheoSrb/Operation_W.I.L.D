@@ -117,14 +117,4 @@ public record SoulData(
     public boolean hasTeam() {
         return this.teamTag != null && !this.teamTag.isEmpty();
     }
-
-    /** Coût en niveaux d'XP du rituel, croissant avec le niveau du compagnon. */
-    public int xpLevelCost() {
-        return 5 + this.level / 3;
-    }
-
-    /** Nombre de vagues de monstres à repousser, de ~3 (niv. 1) à ~10 (niv. 50). */
-    public int waveCount() {
-        return Math.min(10, 3 + this.level / 7);
-    }
 }

@@ -10,7 +10,6 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
@@ -23,14 +22,10 @@ import java.util.List;
 
 public final class MoleTossAimPreview {
 
-    private static final float[] PATH = {1f, 1f, 1f};
+    private static final float[] DOTS = {1f, 0.93f, 0.72f};
     private static final float[] OUTLINE = {0f, 0f, 0f};
+    private static final float DOTS_ALPHA = 0.85f;
 
-    private static final double CAMERA_SKIP = 1.1;
-    private static final double FADE_IN = 1.4;
-    private static final double SUBSTEP = 0.18;
-    private static final float PATH_WIDTH = 0.012f;
-    private static final float PATH_ALPHA = 0.45f;
     private static final float[] FILL = {1f, 1f, 1f};
     private static final float OUTLINE_ALPHA = 0.85f;
     private static final float FILL_ALPHA = 0.14f;
@@ -62,6 +57,8 @@ public final class MoleTossAimPreview {
         Vec3 cam = event.getCamera().getPosition();
         Matrix4f matrix = event.getPoseStack().last().pose();
 
+        OWAimDots.draw(event, flight.path(), DOTS, strength * DOTS_ALPHA);
+
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
@@ -69,7 +66,6 @@ public final class MoleTossAimPreview {
         RenderSystem.disableCull();
 
         BufferBuilder visible = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-        drawPath(visible, matrix, cam, flight.path(), strength * PATH_ALPHA);
         drawCells(visible, matrix, cam, cells, OUTLINE, strength * OUTLINE_ALPHA, strength * FILL_ALPHA);
         upload(visible);
 
@@ -87,39 +83,6 @@ public final class MoleTossAimPreview {
     private static void upload(BufferBuilder buffer) {
         MeshData mesh = buffer.build();
         if (mesh != null) BufferUploader.drawWithShader(mesh);
-    }
-
-    private static void drawPath(BufferBuilder buffer, Matrix4f matrix, Vec3 cam, List<Vec3> points, float strength) {
-        double travelled = 0;
-        double total = 0;
-        for (int i = 1; i < points.size(); i++) total += points.get(i).distanceTo(points.get(i - 1));
-        Vec3 previous = null;
-        Vec3 previousSide = null;
-        float previousAlpha = 0f;
-
-        for (int i = 1; i < points.size(); i++) {
-            Vec3 a = points.get(i - 1);
-            Vec3 b = points.get(i);
-            double length = a.distanceTo(b);
-            int steps = Math.max(1, Mth.ceil(length / SUBSTEP));
-            Vec3 direction = b.subtract(a).normalize();
-            for (int s = 1; s <= steps; s++) {
-                Vec3 point = a.lerp(b, s / (double) steps);
-                double at = travelled + length * s / steps;
-                if (at < CAMERA_SKIP) continue;
-                float fadeIn = (float) Mth.clamp((at - CAMERA_SKIP) / FADE_IN, 0.0, 1.0);
-                float fadeOut = (float) Mth.clamp((total - at) / 0.6 + 0.35, 0.0, 1.0);
-                float alpha = strength * fadeIn * fadeOut;
-                Vec3 side = direction.cross(cam.subtract(point));
-                if (side.lengthSqr() < 1.0e-6) side = new Vec3(1, 0, 0);
-                side = side.normalize().scale(PATH_WIDTH);
-                if (previous != null) quad(buffer, matrix, cam, previous, previousSide, point, side, PATH, previousAlpha, alpha);
-                previous = point;
-                previousSide = side;
-                previousAlpha = alpha;
-            }
-            travelled += length;
-        }
     }
 
     private static void drawCells(BufferBuilder buffer, Matrix4f matrix, Vec3 cam, List<MoleToss.Cell> cells,

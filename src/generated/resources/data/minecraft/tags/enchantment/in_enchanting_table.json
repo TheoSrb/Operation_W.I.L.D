@@ -31,6 +31,10 @@
     {
       "id": "ow:plant_providence",
       "required": false
+    },
+    {
+      "id": "ow:rebound",
+      "required": false
     }
   ]
 }

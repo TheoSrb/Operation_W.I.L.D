@@ -1535,6 +1535,7 @@ public final class OWArenaManager {
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.RED_PANDA.get(),  // HEALER, terre
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.LION.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.KOMODO_DRAGON.get(),
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.CASSOWARY.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.RHINOCEROS.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.WALRUS.get(),    // TANK, terre et eau
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.VULTURE.get(),
@@ -1550,6 +1551,7 @@ public final class OWArenaManager {
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.SLOTH.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.ORANGUTAN.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.MOLE.get(),
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.FENNEC.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.HAMMERHEAD_SHARK.get(),
             };
 

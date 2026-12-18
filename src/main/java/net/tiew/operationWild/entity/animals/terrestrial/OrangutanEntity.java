@@ -48,6 +48,7 @@ import net.tiew.operationWild.effect.OWEffects;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.entity.OWSaddleShield;
+import net.tiew.operationWild.entity.OWSlideProfile;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
 import net.tiew.operationWild.entity.breakout.OWBreakLevel;
 import net.tiew.operationWild.entity.config.IOWEntity;
@@ -1358,7 +1359,24 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
 
     @Override
     public boolean canStartCombo() {
-        return super.canStartCombo() && this.getCanopyMode() == OrangutanCanopy.NONE;
+        int mode = this.getCanopyMode();
+        return super.canStartCombo() && (mode == OrangutanCanopy.NONE || mode == OrangutanCanopy.LAUNCH);
+    }
+
+    @Override
+    public OWSlideProfile slideProfile() {
+        return OWSlideProfile.DEFAULT;
+    }
+
+    @Override
+    protected boolean canSlideNow() {
+        return super.canSlideNow() && this.getCanopyMode() == OrangutanCanopy.NONE
+                && this.getGrabPhase() == GRAB_NONE && this.getLeapState() == LEAP_NONE;
+    }
+
+    @Override
+    protected SoundEvent slideVoice() {
+        return SoundEvents.PANDA_AGGRESSIVE_AMBIENT;
     }
 
     private boolean isLocalCanopyPilot() {
@@ -1507,7 +1525,11 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
     }
 
     public boolean isCanopyLocked() {
-        return this.isCombo() || this.getGrabPhase() != GRAB_NONE
+        return this.isCombo() || isCanopyActionLocked();
+    }
+
+    public boolean isCanopyActionLocked() {
+        return this.getGrabPhase() != GRAB_NONE
                 || this.getLeapState() == LEAP_CHARGING || this.getLeapState() == LEAP_DIVE || this.getLeapState() == LEAP_IMPACT;
     }
 

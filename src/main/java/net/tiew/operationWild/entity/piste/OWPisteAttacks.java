@@ -45,6 +45,10 @@ public final class OWPisteAttacks {
         register(22, "piste.attack.22.name", "piste.attack.22.desc", "textures/misc/attacks/whale_upgrading_skill_0.png");
         register(23, "piste.attack.23.name", "piste.attack.23.desc", "textures/misc/attacks/toucan_upgrading_skill_0.png");
         register(24, "piste.attack.24.name", "piste.attack.24.desc", "textures/misc/attacks/toucan_upgrading_skill_1.png");
+        register(25, "piste.attack.25.name", "piste.attack.25.desc", "textures/misc/attacks/fennec_upgrading_skill_0.png");
+        register(26, "piste.attack.26.name", "piste.attack.26.desc", "textures/misc/attacks/fennec_upgrading_skill_1.png");
+        register(27, "piste.attack.27.name", "piste.attack.27.desc", "textures/misc/attacks/cassowary_upgrading_skill_0.png");
+        register(28, "piste.attack.28.name", "piste.attack.28.desc", "textures/misc/attacks/cassowary_upgrading_skill_1.png");
     }
 
     private static void register(int id, String nameKey, String descKey, String iconPath) {

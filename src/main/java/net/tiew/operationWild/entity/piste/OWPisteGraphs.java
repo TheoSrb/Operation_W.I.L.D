@@ -30,6 +30,8 @@ public final class OWPisteGraphs {
         BY_SPECIES.put("MoleEntity", buildKodiak(net.tiew.operationWild.entity.attacks.OWPistePassives.WIDE_GALLERY, net.tiew.operationWild.entity.attacks.OWPistePassives.ORE_SENSE, 42));
         BY_SPECIES.put("VultureEntity", buildKodiak(net.tiew.operationWild.entity.attacks.OWPistePassives.FAR_LINK, net.tiew.operationWild.entity.attacks.OWPistePassives.VULTURE_PENDING, 47));
         BY_SPECIES.put("ToucanEntity", buildKodiak(net.tiew.operationWild.entity.attacks.OWPistePassives.THERMAL_COLUMN, net.tiew.operationWild.entity.attacks.OWPistePassives.CONTAGIOUS_CHOIR, 40));
+        BY_SPECIES.put("CassowaryEntity", buildKodiak(net.tiew.operationWild.entity.attacks.OWPistePassives.RIPPER_SPUR, net.tiew.operationWild.entity.attacks.OWPistePassives.RAPTOR_STRIDE, 40));
+        BY_SPECIES.put("FennecEntity", buildKodiak(net.tiew.operationWild.entity.attacks.OWPistePassives.CHAIN_POUNCE, net.tiew.operationWild.entity.attacks.OWPistePassives.LONG_ECHO, 40));
         BY_SPECIES.put("BoaEntity", buildBoa());
         BY_SPECIES.put("RedPandaEntity", buildRedPanda());
         BY_SPECIES.put("PeacockEntity", buildPeacock());

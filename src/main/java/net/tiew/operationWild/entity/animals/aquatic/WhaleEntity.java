@@ -1270,7 +1270,8 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
     }
 
     private void tickVoyageChart(ServerLevel level) {
-        if (this.voyageChart == null || !this.voyageChart.isSounding() || this.tickCount % 4 != 0) return;
+        if (this.voyageChart == null || this.tickCount % 5 != 0) return;
+        boolean wasSounding = this.voyageChart.isSounding();
         WhaleChartAtlas atlas = WhaleChartAtlas.of(level);
         List<int[]> regions = this.voyageChart.applyReady(atlas);
         if (regions.isEmpty()) return;
@@ -1278,7 +1279,7 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
         ServerPlayer viewer = this.voyageChartViewer == null ? null : level.getServer().getPlayerList().getPlayer(this.voyageChartViewer);
         if (viewer == null) return;
         sendVoyageChartRegions(viewer, regions);
-        if (!this.voyageChart.isSounding()) sendVoyageChartPacket(viewer, true);
+        if (wasSounding && !this.voyageChart.isSounding()) sendVoyageChartPacket(viewer, true);
     }
 
     private void sendVoyageChartRegions(ServerPlayer player, List<int[]> regions) {

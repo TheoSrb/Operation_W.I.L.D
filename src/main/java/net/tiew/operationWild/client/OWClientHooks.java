@@ -9,7 +9,7 @@ import net.tiew.operationWild.component.SoulData;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.event.ClientEvents;
 import net.tiew.operationWild.screen.entity.OWTeamsInterface;
-import net.tiew.operationWild.screen.entity.RitualCommunionScreen;
+import net.tiew.operationWild.screen.resurrection.ResurrectionAmuletScreen;
 
 /**
  * Actions purement client déclenchées depuis du code commun (items, entités). Regrouper ici les
@@ -104,9 +104,17 @@ public final class OWClientHooks {
                 new net.tiew.operationWild.networking.packets.to_server.OWSlidePacket(start));
     }
 
-    /** Ouvre l'Écran de Communion pour lancer le Rituel de Résurrection. */
-    public static void openRitualCommunion(SoulData data) {
-        Minecraft.getInstance().setScreen(new RitualCommunionScreen(data));
+    public static void openResurrectionAmulet(java.util.UUID preselectedSoul) {
+        Minecraft.getInstance().setScreen(new ResurrectionAmuletScreen(preselectedSoul));
+    }
+
+    public static void onRitualStartResult(boolean success, String denialKey) {
+        if (Minecraft.getInstance().screen instanceof ResurrectionAmuletScreen screen) {
+            screen.onServerResult(success, denialKey);
+        } else if (!success && Minecraft.getInstance().player != null) {
+            Minecraft.getInstance().player.displayClientMessage(
+                    net.minecraft.network.chat.Component.translatable(denialKey).withStyle(net.minecraft.ChatFormatting.RED), true);
+        }
     }
 
     /** Marque le carnet comme notifié côté client. */

@@ -22,6 +22,7 @@ public class OWCreativeTabs {
                     .displayItems(((itemDisplayParameters, output) -> {
 
                         output.accept(OWItems.BOA_SPAWN_EGG.get());
+                        output.accept(OWItems.CASSOWARY_SPAWN_EGG.get());
                         output.accept(OWItems.CHAMELEON_SPAWN_EGG.get());
                         output.accept(OWItems.COLOSSAL_SQUID_SPAWN_EGG.get());
                         output.accept(OWItems.CONDOR_SPAWN_EGG.get());
@@ -38,6 +39,7 @@ public class OWCreativeTabs {
                         output.accept(OWItems.LION_SPAWN_EGG.get());
                         output.accept(OWItems.MANTA_SPAWN_EGG.get());
                         output.accept(OWItems.MOLE_SPAWN_EGG.get());
+                        output.accept(OWItems.FENNEC_SPAWN_EGG.get());
                         output.accept(OWItems.OARFISH_SPAWN_EGG.get());
                         output.accept(OWItems.ORANGUTAN_SPAWN_EGG.get());
                         output.accept(OWItems.ORCA_SPAWN_EGG.get());
@@ -83,6 +85,7 @@ public class OWCreativeTabs {
                         output.accept(OWItems.PRIMITIVE_SICKLE.get());
                         output.accept(OWItems.PRIMITIVE_SLINGSHOT.get());
                         output.accept(OWItems.PRIMITIVE_SPEAR.get());
+                        output.accept(OWItems.PRIMITIVE_BOOMERANG.get());
                         output.accept(OWItems.REPTILIAN_DAGGER.get());
                         output.accept(OWItems.CAMOUFLAGE_HELMET.get());
                         output.accept(OWItems.CAMOUFLAGE_CHESTPLATE.get());
@@ -161,6 +164,64 @@ public class OWCreativeTabs {
                         output.accept(OWBlocks.REDWOOD_BUTTON.get());
                         output.accept(OWBlocks.REDWOOD_LEAVES.get());
                         output.accept(OWBlocks.REDWOOD_SAPLING.get());
+
+                        output.accept(OWBlocks.EBONY_LOG.get());
+                        output.accept(OWBlocks.EBONY_WOOD.get());
+                        output.accept(OWBlocks.STRIPPED_EBONY_LOG.get());
+                        output.accept(OWBlocks.STRIPPED_EBONY_WOOD.get());
+                        output.accept(OWBlocks.EBONY_PLANKS.get());
+                        output.accept(OWBlocks.EBONY_STAIRS.get());
+                        output.accept(OWBlocks.EBONY_SLAB.get());
+                        output.accept(OWBlocks.EBONY_FENCE.get());
+                        output.accept(OWBlocks.EBONY_FENCE_GATE.get());
+                        output.accept(OWBlocks.EBONY_DOOR.get());
+                        output.accept(OWBlocks.EBONY_TRAPDOOR.get());
+                        output.accept(OWBlocks.EBONY_PRESSURE_PLATE.get());
+                        output.accept(OWBlocks.EBONY_BUTTON.get());
+                        output.accept(OWItems.EBONY_SIGN.get());
+                        output.accept(OWItems.EBONY_HANGING_SIGN.get());
+                        output.accept(OWItems.EBONY_BOAT.get());
+                        output.accept(OWItems.EBONY_CHEST_BOAT.get());
+                        output.accept(OWBlocks.EBONY_LEAVES.get());
+                        output.accept(OWBlocks.EBONY_SAPLING.get());
+                        output.accept(OWBlocks.CYPRESS_LOG.get());
+                        output.accept(OWBlocks.CYPRESS_WOOD.get());
+                        output.accept(OWBlocks.STRIPPED_CYPRESS_LOG.get());
+                        output.accept(OWBlocks.STRIPPED_CYPRESS_WOOD.get());
+                        output.accept(OWBlocks.CYPRESS_PLANKS.get());
+                        output.accept(OWBlocks.CYPRESS_STAIRS.get());
+                        output.accept(OWBlocks.CYPRESS_SLAB.get());
+                        output.accept(OWBlocks.CYPRESS_FENCE.get());
+                        output.accept(OWBlocks.CYPRESS_FENCE_GATE.get());
+                        output.accept(OWBlocks.CYPRESS_DOOR.get());
+                        output.accept(OWBlocks.CYPRESS_TRAPDOOR.get());
+                        output.accept(OWBlocks.CYPRESS_PRESSURE_PLATE.get());
+                        output.accept(OWBlocks.CYPRESS_BUTTON.get());
+                        output.accept(OWItems.CYPRESS_SIGN.get());
+                        output.accept(OWItems.CYPRESS_HANGING_SIGN.get());
+                        output.accept(OWItems.CYPRESS_BOAT.get());
+                        output.accept(OWItems.CYPRESS_CHEST_BOAT.get());
+                        output.accept(OWBlocks.CYPRESS_LEAVES.get());
+                        output.accept(OWBlocks.CYPRESS_SAPLING.get());
+                        output.accept(OWBlocks.BAOBAB_LOG.get());
+                        output.accept(OWBlocks.BAOBAB_WOOD.get());
+                        output.accept(OWBlocks.STRIPPED_BAOBAB_LOG.get());
+                        output.accept(OWBlocks.STRIPPED_BAOBAB_WOOD.get());
+                        output.accept(OWBlocks.BAOBAB_PLANKS.get());
+                        output.accept(OWBlocks.BAOBAB_STAIRS.get());
+                        output.accept(OWBlocks.BAOBAB_SLAB.get());
+                        output.accept(OWBlocks.BAOBAB_FENCE.get());
+                        output.accept(OWBlocks.BAOBAB_FENCE_GATE.get());
+                        output.accept(OWBlocks.BAOBAB_DOOR.get());
+                        output.accept(OWBlocks.BAOBAB_TRAPDOOR.get());
+                        output.accept(OWBlocks.BAOBAB_PRESSURE_PLATE.get());
+                        output.accept(OWBlocks.BAOBAB_BUTTON.get());
+                        output.accept(OWItems.BAOBAB_SIGN.get());
+                        output.accept(OWItems.BAOBAB_HANGING_SIGN.get());
+                        output.accept(OWItems.BAOBAB_BOAT.get());
+                        output.accept(OWItems.BAOBAB_CHEST_BOAT.get());
+                        output.accept(OWBlocks.BAOBAB_LEAVES.get());
+                        output.accept(OWBlocks.BAOBAB_SAPLING.get());
 
                         output.accept(OWBlocks.BEAR_TRAP.get());
 

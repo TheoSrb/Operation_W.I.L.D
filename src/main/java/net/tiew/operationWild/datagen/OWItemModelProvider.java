@@ -77,6 +77,7 @@ public class OWItemModelProvider extends ItemModelProvider {
         handheldItem(OWItems.PLATINUM_PLATED_RUBY_SWORD);
 
         handheldItem(OWItems.PRIMITIVE_SLINGSHOT);
+        handheldItem(OWItems.PRIMITIVE_BOOMERANG);
         handheldItem(OWItems.PRIMITIVE_SICKLE);
         handheldItem(OWItems.MAYA_BLOWPIPE);
         rifleItem(OWItems.SYRINGE_RIFLE, "primitive_syringe_rifle");
@@ -185,10 +186,12 @@ public class OWItemModelProvider extends ItemModelProvider {
         withExistingParent(OWItems.SLOTH_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.ORANGUTAN_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.MOLE_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(OWItems.FENNEC_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.HAMMERHEAD_SHARK_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.VULTURE_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.TOUCAN_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.KOMODO_DRAGON_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(OWItems.CASSOWARY_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.COLOSSAL_SQUID_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
 
 
@@ -196,6 +199,31 @@ public class OWItemModelProvider extends ItemModelProvider {
         buttonItem(OWBlocks.REDWOOD_BUTTON, OWBlocks.REDWOOD_PLANKS);
         fenceItem(OWBlocks.REDWOOD_FENCE, OWBlocks.REDWOOD_PLANKS);
         basicItem(OWBlocks.REDWOOD_DOOR.asItem());
+
+        saplingItem(OWBlocks.EBONY_SAPLING);
+        buttonItem(OWBlocks.EBONY_BUTTON, OWBlocks.EBONY_PLANKS);
+        fenceItem(OWBlocks.EBONY_FENCE, OWBlocks.EBONY_PLANKS);
+        basicItem(OWBlocks.EBONY_DOOR.asItem());
+        basicItem(OWItems.EBONY_SIGN.get());
+        basicItem(OWItems.EBONY_HANGING_SIGN.get());
+        basicItem(OWItems.EBONY_BOAT.get());
+        basicItem(OWItems.EBONY_CHEST_BOAT.get());
+        saplingItem(OWBlocks.CYPRESS_SAPLING);
+        buttonItem(OWBlocks.CYPRESS_BUTTON, OWBlocks.CYPRESS_PLANKS);
+        fenceItem(OWBlocks.CYPRESS_FENCE, OWBlocks.CYPRESS_PLANKS);
+        basicItem(OWBlocks.CYPRESS_DOOR.asItem());
+        basicItem(OWItems.CYPRESS_SIGN.get());
+        basicItem(OWItems.CYPRESS_HANGING_SIGN.get());
+        basicItem(OWItems.CYPRESS_BOAT.get());
+        basicItem(OWItems.CYPRESS_CHEST_BOAT.get());
+        saplingItem(OWBlocks.BAOBAB_SAPLING);
+        buttonItem(OWBlocks.BAOBAB_BUTTON, OWBlocks.BAOBAB_PLANKS);
+        fenceItem(OWBlocks.BAOBAB_FENCE, OWBlocks.BAOBAB_PLANKS);
+        basicItem(OWBlocks.BAOBAB_DOOR.asItem());
+        basicItem(OWItems.BAOBAB_SIGN.get());
+        basicItem(OWItems.BAOBAB_HANGING_SIGN.get());
+        basicItem(OWItems.BAOBAB_BOAT.get());
+        basicItem(OWItems.BAOBAB_CHEST_BOAT.get());
 
     }
 

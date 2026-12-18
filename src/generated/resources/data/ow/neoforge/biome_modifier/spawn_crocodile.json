@@ -1,6 +1,9 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": "minecraft:swamp",
+  "biomes": [
+    "minecraft:swamp",
+    "ow:cypress_marsh"
+  ],
   "spawners": {
     "type": "ow:crocodile",
     "maxCount": 3,

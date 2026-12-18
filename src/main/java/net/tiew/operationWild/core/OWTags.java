@@ -43,6 +43,10 @@ public class OWTags {
         public static final TagKey<Block> BEAST_TOUGHNESS_METAL = tag("beast_toughness/metal");
         public static final TagKey<Block> BEAST_TOUGHNESS_OBSIDIAN = tag("beast_toughness/obsidian");
 
+        public static final TagKey<Block> EBONY_LOGS = tag("ebony_logs");
+        public static final TagKey<Block> CYPRESS_LOGS = tag("cypress_logs");
+        public static final TagKey<Block> BAOBAB_LOGS = tag("baobab_logs");
+
 
 
 
@@ -64,6 +68,10 @@ public class OWTags {
 
         public static final TagKey<Item> OW_EGGS = tag("ow_eggs");
 
+        public static final TagKey<Item> EBONY_LOGS = tag("ebony_logs");
+        public static final TagKey<Item> CYPRESS_LOGS = tag("cypress_logs");
+        public static final TagKey<Item> BAOBAB_LOGS = tag("baobab_logs");
+
 
         public static final TagKey<Item> KODIAK_FOOD = tag("kodiak_food");
         public static final TagKey<Item> KODIAK_DANGEROUS_FOOD = tag("kodiak_dangerous_food");
@@ -80,6 +88,7 @@ public class OWTags {
         public static final TagKey<Item> SLOTH_FOOD = tag("sloth_food");
         public static final TagKey<Item> SLOTH_MOSS_AMMO = tag("sloth_moss_ammo");
         public static final TagKey<Item> MOLE_FOOD = tag("mole_food");
+        public static final TagKey<Item> FENNEC_FOOD = tag("fennec_food");
         public static final TagKey<Item> MOLE_COMMON_FINDS = tag("mole_common_finds");
         public static final TagKey<Item> MOLE_RARE_FINDS = tag("mole_rare_finds");
         public static final TagKey<Item> MOLE_PRECIOUS_FINDS = tag("mole_precious_finds");
@@ -100,6 +109,7 @@ public class OWTags {
         public static final TagKey<Item> WHALE_FOOD = tag("whale_food");
 
         public static final TagKey<Item> KOMODO_DRAGON_FOOD = tag("komodo_dragon_food");
+        public static final TagKey<Item> CASSOWARY_FOOD = tag("cassowary_food");
 
         public static final TagKey<Item> RHINOCEROS_FOOD = tag("rhinoceros_food");
         public static final TagKey<Item> ORANGUTAN_FOOD = tag("orangutan_food");

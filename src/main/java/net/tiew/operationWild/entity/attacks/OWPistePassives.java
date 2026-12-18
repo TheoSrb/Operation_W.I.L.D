@@ -46,6 +46,10 @@ public final class OWPistePassives {
     public static final int GREAT_DECK = 22;
     public static final int THERMAL_COLUMN = 23;
     public static final int CONTAGIOUS_CHOIR = 24;
+    public static final int CHAIN_POUNCE = 25;
+    public static final int LONG_ECHO = 26;
+    public static final int RIPPER_SPUR = 27;
+    public static final int RAPTOR_STRIDE = 28;
 
     public static final int GREAT_DECK_BLOCK_LIMIT = 200;
 

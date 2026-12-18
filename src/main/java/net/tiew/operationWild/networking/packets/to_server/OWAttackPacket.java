@@ -250,6 +250,17 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                 return;
             }
 
+            if (packet.attackId() == OWAttackIds.FENNEC_POUNCE && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.FennecEntity pounceFennec) {
+                switch (packet.action()) {
+                    case ACTION_CHARGE_START -> pounceFennec.startPounceCharge(player);
+                    case ACTION_CHARGE_CANCEL -> pounceFennec.cancelPounceCharge();
+                    case ACTION_CHARGE_RELEASE -> pounceFennec.releasePounce(player, packet.value());
+                    case ACTION_EXECUTE -> pounceFennec.recallPounce();
+                    default -> { }
+                }
+                return;
+            }
+
             if (packet.attackId() == OWAttackIds.MOLE_SECONDARY && entity instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity tossMole) {
                 switch (packet.action()) {
                     case ACTION_CHARGE_START -> tossMole.startTossCharge(player);
@@ -499,6 +510,9 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                         case OWAttackIds.TOUCAN_SERENADE ->
                                 entity instanceof net.tiew.operationWild.entity.animals.flying.ToucanEntity toucanSong
                                         && toucanSong.activateSerenade();
+                        case OWAttackIds.FENNEC_HEARING ->
+                                entity instanceof net.tiew.operationWild.entity.animals.terrestrial.FennecEntity hearingFennec
+                                        && hearingFennec.activateHearing();
                         case OWAttackIds.MOLE_ULTIMATE ->
                                 entity instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity moleMounds
                                         && moleMounds.activateMolehills();
@@ -520,7 +534,8 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                         case OWAttackIds.WHALE_ULTIMATE ->
                                 entity instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity voyagingWhale
                                         && voyagingWhale.startVoyage(player);
-                        case OWAttackIds.ORANGUTAN_ULTIMATE, OWAttackIds.VULTURE_ULTIMATE -> false;
+                        case OWAttackIds.ORANGUTAN_ULTIMATE, OWAttackIds.VULTURE_ULTIMATE,
+                             OWAttackIds.CASSOWARY_SECONDARY, OWAttackIds.CASSOWARY_ULTIMATE -> false;
                         default -> true;
                     };
 

@@ -53,6 +53,14 @@ public class OrangutanModel<T extends OrangutanEntity> extends OWComboModel<T> i
     private static final double MOUTH_ITEM_FORWARD = -0.50D;
     private static final float MOUTH_ITEM_SCALE = 0.9f;
     private static final float RIDER_UPRIGHT_FACTOR = 0.75f;
+    private static final float SLIDE_DROP = 4.0f;
+    private static final float SLIDE_LEAN_BACK = -0.26f;
+    private static final float SLIDE_BANK = 0.28f;
+    private static final float SLIDE_DRIFT = 0.18f;
+    private static final float SLIDE_ARM_LIFT = -1.15f;
+    private static final float SLIDE_ARM_DRAG = -0.55f;
+    private static final float SLIDE_LEG_FORWARD = -1.05f;
+    private static final float SLIDE_SWAY_RATE = 0.28f;
     private static final OWSedationAnimationSet SEDATION = new OWSedationAnimationSet(OrangutanAnimations.SEDATED_FALL, OrangutanAnimations.SEDATED_REST, OrangutanAnimations.SEDATED_WAKE);
     private static final Vector3f ANIM_VECTOR = new Vector3f();
 
@@ -289,6 +297,9 @@ public class OrangutanModel<T extends OrangutanEntity> extends OWComboModel<T> i
         float canopyWeight = Mth.clamp(climb + hang + leap + mantle, 0f, 1f);
         this.riderUpright = Mth.clamp(climb + hang + mantle, 0f, 1f) * RIDER_UPRIGHT_FACTOR;
 
+        float slideWeight = slideSmooth(orangutan.slideBlend(partialTick)) * (1f - canopyWeight);
+        limbSwingAmount *= 1f - slideWeight;
+
         float swim = swimWeight(orangutan, ageInTicks) * (1f - canopyWeight);
         float land = (1f - swimWeight(orangutan, ageInTicks)) * (1f - canopyWeight);
         this.animateWeighted(orangutan.idleAnimationState, OrangutanAnimations.MISC_IDLE, ageInTicks, 1.0f, land);
@@ -312,7 +323,47 @@ public class OrangutanModel<T extends OrangutanEntity> extends OWComboModel<T> i
 
         animateSwim(orangutan, OrangutanAnimations.SWIM, ageInTicks, swim);
         animateCanopy(orangutan, ageInTicks, partialTick, climb, hang, leap, mantle, mantleMs);
+        applySlide(orangutan, ageInTicks, partialTick, slideWeight);
         animateAttacks(orangutan, ageInTicks);
+    }
+
+    private void applySlide(T orangutan, float ageInTicks, float pt, float weight) {
+        if (weight <= 0.001f) return;
+
+        float speed = orangutan.slideSpeedFactor(pt);
+        float steer = Mth.clamp(orangutan.slideSteer(pt), -1f, 1f);
+        float impact = orangutan.slideImpact(pt);
+        float sway = (float) Math.sin(ageInTicks * SLIDE_SWAY_RATE) * (0.4f + 0.6f * speed);
+        float drift = (float) Math.sin(ageInTicks * SLIDE_SWAY_RATE * 0.6f + 1.1f) * speed;
+
+        this.ALL.y += (SLIDE_DROP + impact * 1.6f) * weight;
+        this.ALL.xRot += (SLIDE_LEAN_BACK - impact * 0.08f - speed * 0.04f) * weight;
+        this.ALL.zRot += (-steer * SLIDE_BANK + sway * 0.03f) * weight;
+        this.ALL.yRot += (steer * SLIDE_DRIFT + drift * 0.04f) * weight;
+
+        this.body.xRot += (-0.10f + impact * 0.10f) * weight;
+        this.body.zRot += (-steer * 0.08f + sway * 0.02f) * weight;
+
+        this.head.xRot += (0.38f + speed * 0.04f - impact * 0.10f) * weight;
+        this.head.yRot -= (steer * 0.14f + drift * 0.05f) * weight;
+
+        float rightInner = Mth.clamp(0.5f + 0.5f * steer, 0f, 1f);
+        float leftInner = 1f - rightInner;
+
+        this.right_arm.xRot += (Mth.lerp(rightInner, SLIDE_ARM_LIFT, SLIDE_ARM_DRAG) - sway * 0.06f + impact * 0.3f) * weight;
+        this.left_arm.xRot += (Mth.lerp(leftInner, SLIDE_ARM_LIFT, SLIDE_ARM_DRAG) + sway * 0.06f + impact * 0.3f) * weight;
+        this.right_arm.zRot += (0.18f + 0.55f * (1f - rightInner)) * weight;
+        this.left_arm.zRot -= (0.18f + 0.55f * (1f - leftInner)) * weight;
+
+        this.left_leg.xRot += (SLIDE_LEG_FORWARD + sway * 0.04f) * weight;
+        this.right_leg.xRot += (SLIDE_LEG_FORWARD - sway * 0.04f) * weight;
+        this.left_leg.zRot -= (0.22f + steer * 0.06f) * weight;
+        this.right_leg.zRot += (0.22f - steer * 0.06f) * weight;
+    }
+
+    private static float slideSmooth(float t) {
+        t = Mth.clamp(t, 0f, 1f);
+        return t * t * (3f - 2f * t);
     }
 
     private void animateAttacks(T orangutan, float ageInTicks) {
