@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "ow:block/ebony_planks",
+    "side": "ow:block/ebony_planks",
+    "top": "ow:block/ebony_planks"
+  }
+}

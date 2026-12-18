@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "ow:block/baobab_slab"
+    },
+    "type=double": {
+      "model": "ow:block/baobab_planks"
+    },
+    "type=top": {
+      "model": "ow:block/baobab_slab_top"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "type": "minecraft:tree",
+  "config": {
+    "decorators": [
+      {
+        "type": "minecraft:alter_ground",
+        "provider": {
+          "type": "minecraft:weighted_state_provider",
+          "entries": [
+            {
+              "data": {
+                "Name": "minecraft:coarse_dirt"
+              },
+              "weight": 3
+            },
+            {
+              "data": {
+                "Name": "minecraft:rooted_dirt"
+              },
+              "weight": 1
+            },
+            {
+              "data": {
+                "Name": "minecraft:grass_block",
+                "Properties": {
+                  "snowy": "false"
+                }
+              },
+              "weight": 2
+            }
+          ]
+        }
+      }
+    ],
+    "dirt_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dirt"
+      }
+    },
+    "foliage_placer": {
+      "type": "ow:baobab_foliage",
+      "height": 2,
+      "offset": 1,
+      "radius": 3
+    },
+    "foliage_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "ow:baobab_leaves",
+        "Properties": {
+          "distance": "7",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      }
+    },
+    "force_dirt": false,
+    "ignore_vines": true,
+    "minimum_size": {
+      "type": "minecraft:two_layers_feature_size",
+      "limit": 1,
+      "lower_size": 2,
+      "upper_size": 2
+    },
+    "trunk_placer": {
+      "type": "ow:baobab_trunk_placer",
+      "base_height": 16,
+      "branch_count": 6,
+      "branch_length": 5,
+      "bulge": 1.2,
+      "height_rand_a": 4,
+      "height_rand_b": 3,
+      "trunk_width": 3
+    },
+    "trunk_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "ow:baobab_log",
+        "Properties": {
+          "axis": "y"
+        }
+      }
+    }
+  }
+}

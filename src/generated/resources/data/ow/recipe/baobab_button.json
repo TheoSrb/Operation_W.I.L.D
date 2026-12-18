@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "baobab_planks",
+  "ingredients": [
+    {
+      "item": "ow:baobab_planks"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:baobab_button"
+  }
+}

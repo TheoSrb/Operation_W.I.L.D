@@ -1,0 +1,8 @@
+{
+  "values": [
+    "ow:cypress_log",
+    "ow:cypress_wood",
+    "ow:stripped_cypress_log",
+    "ow:stripped_cypress_wood"
+  ]
+}

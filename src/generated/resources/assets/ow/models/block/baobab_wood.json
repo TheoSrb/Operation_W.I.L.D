@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "ow:block/baobab_log",
+    "side": "ow:block/baobab_log"
+  }
+}

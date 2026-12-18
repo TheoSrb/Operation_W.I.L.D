@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_fennec": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:fennec"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.desert_ears.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:fennec_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.desert_ears.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_fennec"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

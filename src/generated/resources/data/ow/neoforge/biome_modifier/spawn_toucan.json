@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:canopy_rainforest",
+  "spawners": {
+    "type": "ow:toucan",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 30
+  }
+}

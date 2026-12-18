@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "ow:block/stripped_cypress_log",
+    "side": "ow:block/stripped_cypress_log"
+  }
+}

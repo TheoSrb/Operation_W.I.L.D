@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "cypress_planks",
+  "key": {
+    "#": {
+      "item": "ow:cypress_planks"
+    }
+  },
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 2,
+    "id": "ow:cypress_trapdoor"
+  }
+}
