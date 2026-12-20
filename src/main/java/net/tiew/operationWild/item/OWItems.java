@@ -273,6 +273,32 @@ public class OWItems {
             () -> new BoatItem(false, net.tiew.operationWild.entity.vehicle.OWBoatTypes.BAOBAB.getValue(), new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> BAOBAB_CHEST_BOAT = ITEMS.register("baobab_chest_boat",
             () -> new BoatItem(true, net.tiew.operationWild.entity.vehicle.OWBoatTypes.BAOBAB.getValue(), new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> PINE_SIGN = ITEMS.register("pine_sign",
+            () -> new SignItem(new Item.Properties().stacksTo(16), OWBlocks.PINE_SIGN.get(), OWBlocks.PINE_WALL_SIGN.get()));
+    public static final DeferredHolder<Item, Item> PINE_HANGING_SIGN = ITEMS.register("pine_hanging_sign",
+            () -> new HangingSignItem(OWBlocks.PINE_HANGING_SIGN.get(), OWBlocks.PINE_WALL_HANGING_SIGN.get(), new Item.Properties().stacksTo(16)));
+    public static final DeferredHolder<Item, Item> PINE_BOAT = ITEMS.register("pine_boat",
+            () -> new BoatItem(false, net.tiew.operationWild.entity.vehicle.OWBoatTypes.PINE.getValue(), new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> PINE_CHEST_BOAT = ITEMS.register("pine_chest_boat",
+            () -> new BoatItem(true, net.tiew.operationWild.entity.vehicle.OWBoatTypes.PINE.getValue(), new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> PALM_SIGN = ITEMS.register("palm_sign",
+            () -> new SignItem(new Item.Properties().stacksTo(16), OWBlocks.PALM_SIGN.get(), OWBlocks.PALM_WALL_SIGN.get()));
+    public static final DeferredHolder<Item, Item> PALM_HANGING_SIGN = ITEMS.register("palm_hanging_sign",
+            () -> new HangingSignItem(OWBlocks.PALM_HANGING_SIGN.get(), OWBlocks.PALM_WALL_HANGING_SIGN.get(), new Item.Properties().stacksTo(16)));
+    public static final DeferredHolder<Item, Item> PALM_BOAT = ITEMS.register("palm_boat",
+            () -> new BoatItem(false, net.tiew.operationWild.entity.vehicle.OWBoatTypes.PALM.getValue(), new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> PALM_CHEST_BOAT = ITEMS.register("palm_chest_boat",
+            () -> new BoatItem(true, net.tiew.operationWild.entity.vehicle.OWBoatTypes.PALM.getValue(), new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> DATES = ITEMS.register("dates",
+            () -> new ItemNameBlockItem(OWBlocks.DATE_CLUSTER.get(), new Item.Properties().food(OWFoodsProperties.DATES)));
+    public static final DeferredHolder<Item, Item> WILLOW_SIGN = ITEMS.register("willow_sign",
+            () -> new SignItem(new Item.Properties().stacksTo(16), OWBlocks.WILLOW_SIGN.get(), OWBlocks.WILLOW_WALL_SIGN.get()));
+    public static final DeferredHolder<Item, Item> WILLOW_HANGING_SIGN = ITEMS.register("willow_hanging_sign",
+            () -> new HangingSignItem(OWBlocks.WILLOW_HANGING_SIGN.get(), OWBlocks.WILLOW_WALL_HANGING_SIGN.get(), new Item.Properties().stacksTo(16)));
+    public static final DeferredHolder<Item, Item> WILLOW_BOAT = ITEMS.register("willow_boat",
+            () -> new BoatItem(false, net.tiew.operationWild.entity.vehicle.OWBoatTypes.WILLOW.getValue(), new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> WILLOW_CHEST_BOAT = ITEMS.register("willow_chest_boat",
+            () -> new BoatItem(true, net.tiew.operationWild.entity.vehicle.OWBoatTypes.WILLOW.getValue(), new Item.Properties().stacksTo(1)));
 
 
     public static void register(IEventBus eventBus) { ITEMS.register(eventBus);}

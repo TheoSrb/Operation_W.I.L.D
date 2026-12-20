@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "ow:block/pine_slab"
+    },
+    "type=double": {
+      "model": "ow:block/pine_planks"
+    },
+    "type=top": {
+      "model": "ow:block/pine_slab_top"
+    }
+  }
+}

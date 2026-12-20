@@ -282,6 +282,9 @@ public class OperationWild {
             event.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(net.tiew.operationWild.block.OWWoodTypes.EBONY));
             event.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(net.tiew.operationWild.block.OWWoodTypes.CYPRESS));
             event.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(net.tiew.operationWild.block.OWWoodTypes.BAOBAB));
+            event.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(net.tiew.operationWild.block.OWWoodTypes.PINE));
+            event.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(net.tiew.operationWild.block.OWWoodTypes.PALM));
+            event.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(net.tiew.operationWild.block.OWWoodTypes.WILLOW));
             EntityRenderers.register(OWEntityRegistry.CROCODILE.get(), CrocodileRenderer::new);
             EntityRenderers.register(OWEntityRegistry.KODIAK.get(), KodiakRenderer::new);
             EntityRenderers.register(OWEntityRegistry.KANGAROO.get(), KangarooRenderer::new);

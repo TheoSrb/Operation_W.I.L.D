@@ -19,4 +19,13 @@ public class OWTreeGrowers {
     public static final TreeGrower BAOBAB = new TreeGrower(OperationWild.MOD_ID + ":baobab",
             Optional.of(OWConfiguredFeatures.BAOBAB), Optional.of(OWConfiguredFeatures.YOUNG_BAOBAB), Optional.empty());
 
+    public static final TreeGrower PINE = new TreeGrower(OperationWild.MOD_ID + ":pine",
+            Optional.of(OWConfiguredFeatures.GIANT_PINE), Optional.of(OWConfiguredFeatures.PINE), Optional.empty());
+
+    public static final TreeGrower PALM = new TreeGrower(OperationWild.MOD_ID + ":palm",
+            Optional.of(OWConfiguredFeatures.PALM_CLUSTER), Optional.of(OWConfiguredFeatures.PALM), Optional.empty());
+
+    public static final TreeGrower WILLOW = new TreeGrower(OperationWild.MOD_ID + ":willow",
+            Optional.of(OWConfiguredFeatures.GREAT_WILLOW), Optional.of(OWConfiguredFeatures.WILLOW), Optional.empty());
+
 }

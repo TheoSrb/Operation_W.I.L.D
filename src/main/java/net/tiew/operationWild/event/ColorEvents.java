@@ -24,12 +24,12 @@ public class ColorEvents {
                 return BiomeColors.getAverageFoliageColor(world, pos);
             }
             return FoliageColor.getDefaultColor();
-        }, OWBlocks.REDWOOD_LEAVES.get(), OWBlocks.EBONY_LEAVES.get(), OWBlocks.CYPRESS_LEAVES.get(), OWBlocks.BAOBAB_LEAVES.get());
+        }, OWBlocks.REDWOOD_LEAVES.get(), OWBlocks.EBONY_LEAVES.get(), OWBlocks.CYPRESS_LEAVES.get(), OWBlocks.BAOBAB_LEAVES.get(), OWBlocks.PINE_LEAVES.get(), OWBlocks.PALM_LEAVES.get(), OWBlocks.WILLOW_LEAVES.get());
     }
 
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tintIndex) -> {
             return FoliageColor.getDefaultColor();
-        }, OWBlocks.REDWOOD_LEAVES.get(), OWBlocks.EBONY_LEAVES.get(), OWBlocks.CYPRESS_LEAVES.get(), OWBlocks.BAOBAB_LEAVES.get());
+        }, OWBlocks.REDWOOD_LEAVES.get(), OWBlocks.EBONY_LEAVES.get(), OWBlocks.CYPRESS_LEAVES.get(), OWBlocks.BAOBAB_LEAVES.get(), OWBlocks.PINE_LEAVES.get(), OWBlocks.PALM_LEAVES.get(), OWBlocks.WILLOW_LEAVES.get());
     }
 }

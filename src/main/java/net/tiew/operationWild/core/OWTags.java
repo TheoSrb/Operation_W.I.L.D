@@ -46,6 +46,9 @@ public class OWTags {
         public static final TagKey<Block> EBONY_LOGS = tag("ebony_logs");
         public static final TagKey<Block> CYPRESS_LOGS = tag("cypress_logs");
         public static final TagKey<Block> BAOBAB_LOGS = tag("baobab_logs");
+        public static final TagKey<Block> PINE_LOGS = tag("pine_logs");
+        public static final TagKey<Block> PALM_LOGS = tag("palm_logs");
+        public static final TagKey<Block> WILLOW_LOGS = tag("willow_logs");
 
 
 
@@ -71,6 +74,9 @@ public class OWTags {
         public static final TagKey<Item> EBONY_LOGS = tag("ebony_logs");
         public static final TagKey<Item> CYPRESS_LOGS = tag("cypress_logs");
         public static final TagKey<Item> BAOBAB_LOGS = tag("baobab_logs");
+        public static final TagKey<Item> PINE_LOGS = tag("pine_logs");
+        public static final TagKey<Item> PALM_LOGS = tag("palm_logs");
+        public static final TagKey<Item> WILLOW_LOGS = tag("willow_logs");
 
 
         public static final TagKey<Item> KODIAK_FOOD = tag("kodiak_food");

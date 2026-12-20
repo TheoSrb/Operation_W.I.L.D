@@ -1,5 +1,6 @@
 package net.tiew.operationWild.datagen;
 
+import net.tiew.operationWild.block.custom.DateClusterBlock;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -123,6 +124,72 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
         this.add(OWBlocks.BAOBAB_SLAB.get(), block -> createSlabItemTable(OWBlocks.BAOBAB_SLAB.get()));
         this.add(OWBlocks.BAOBAB_DOOR.get(), block -> createDoorTable(OWBlocks.BAOBAB_DOOR.get()));
         this.add(OWBlocks.BAOBAB_LEAVES.get(), block -> createLeavesDrops(block, OWBlocks.BAOBAB_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        dropSelf(OWBlocks.PINE_LOG.get());
+        dropSelf(OWBlocks.PINE_WOOD.get());
+        dropSelf(OWBlocks.STRIPPED_PINE_LOG.get());
+        dropSelf(OWBlocks.STRIPPED_PINE_WOOD.get());
+        dropSelf(OWBlocks.PINE_PLANKS.get());
+        dropSelf(OWBlocks.PINE_SAPLING.get());
+        dropPottedContents(OWBlocks.POTTED_PINE_SAPLING.get());
+        dropSelf(OWBlocks.PINE_STAIRS.get());
+        dropSelf(OWBlocks.PINE_PRESSURE_PLATE.get());
+        dropSelf(OWBlocks.PINE_BUTTON.get());
+        dropSelf(OWBlocks.PINE_FENCE.get());
+        dropSelf(OWBlocks.PINE_FENCE_GATE.get());
+        dropSelf(OWBlocks.PINE_TRAPDOOR.get());
+        dropOther(OWBlocks.PINE_SIGN.get(), OWItems.PINE_SIGN.get());
+        dropOther(OWBlocks.PINE_WALL_SIGN.get(), OWItems.PINE_SIGN.get());
+        dropOther(OWBlocks.PINE_HANGING_SIGN.get(), OWItems.PINE_HANGING_SIGN.get());
+        dropOther(OWBlocks.PINE_WALL_HANGING_SIGN.get(), OWItems.PINE_HANGING_SIGN.get());
+        this.add(OWBlocks.PINE_SLAB.get(), block -> createSlabItemTable(OWBlocks.PINE_SLAB.get()));
+        this.add(OWBlocks.PINE_DOOR.get(), block -> createDoorTable(OWBlocks.PINE_DOOR.get()));
+        this.add(OWBlocks.PINE_LEAVES.get(), block -> createLeavesDrops(block, OWBlocks.PINE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        dropSelf(OWBlocks.PALM_LOG.get());
+        dropSelf(OWBlocks.PALM_WOOD.get());
+        dropSelf(OWBlocks.STRIPPED_PALM_LOG.get());
+        dropSelf(OWBlocks.STRIPPED_PALM_WOOD.get());
+        dropSelf(OWBlocks.PALM_PLANKS.get());
+        dropSelf(OWBlocks.PALM_SAPLING.get());
+        dropPottedContents(OWBlocks.POTTED_PALM_SAPLING.get());
+        dropSelf(OWBlocks.PALM_STAIRS.get());
+        dropSelf(OWBlocks.PALM_PRESSURE_PLATE.get());
+        dropSelf(OWBlocks.PALM_BUTTON.get());
+        dropSelf(OWBlocks.PALM_FENCE.get());
+        dropSelf(OWBlocks.PALM_FENCE_GATE.get());
+        dropSelf(OWBlocks.PALM_TRAPDOOR.get());
+        dropOther(OWBlocks.PALM_SIGN.get(), OWItems.PALM_SIGN.get());
+        dropOther(OWBlocks.PALM_WALL_SIGN.get(), OWItems.PALM_SIGN.get());
+        dropOther(OWBlocks.PALM_HANGING_SIGN.get(), OWItems.PALM_HANGING_SIGN.get());
+        dropOther(OWBlocks.PALM_WALL_HANGING_SIGN.get(), OWItems.PALM_HANGING_SIGN.get());
+        this.add(OWBlocks.PALM_SLAB.get(), block -> createSlabItemTable(OWBlocks.PALM_SLAB.get()));
+        this.add(OWBlocks.PALM_DOOR.get(), block -> createDoorTable(OWBlocks.PALM_DOOR.get()));
+        this.add(OWBlocks.PALM_LEAVES.get(), block -> createLeavesDrops(block, OWBlocks.PALM_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        this.add(OWBlocks.DATE_CLUSTER.get(), block -> this.applyExplosionDecay(block, LootTable.lootTable()
+                .withPool(LootPool.lootPool().add(LootItem.lootTableItem(OWItems.DATES.get())))
+                .withPool(LootPool.lootPool().when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(OWBlocks.DATE_CLUSTER.get())
+                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DateClusterBlock.AGE, DateClusterBlock.MAX_AGE)))
+                        .add(LootItem.lootTableItem(OWItems.DATES.get()))
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))));
+        dropSelf(OWBlocks.WILLOW_LOG.get());
+        dropSelf(OWBlocks.WILLOW_WOOD.get());
+        dropSelf(OWBlocks.STRIPPED_WILLOW_LOG.get());
+        dropSelf(OWBlocks.STRIPPED_WILLOW_WOOD.get());
+        dropSelf(OWBlocks.WILLOW_PLANKS.get());
+        dropSelf(OWBlocks.WILLOW_SAPLING.get());
+        dropPottedContents(OWBlocks.POTTED_WILLOW_SAPLING.get());
+        dropSelf(OWBlocks.WILLOW_STAIRS.get());
+        dropSelf(OWBlocks.WILLOW_PRESSURE_PLATE.get());
+        dropSelf(OWBlocks.WILLOW_BUTTON.get());
+        dropSelf(OWBlocks.WILLOW_FENCE.get());
+        dropSelf(OWBlocks.WILLOW_FENCE_GATE.get());
+        dropSelf(OWBlocks.WILLOW_TRAPDOOR.get());
+        dropOther(OWBlocks.WILLOW_SIGN.get(), OWItems.WILLOW_SIGN.get());
+        dropOther(OWBlocks.WILLOW_WALL_SIGN.get(), OWItems.WILLOW_SIGN.get());
+        dropOther(OWBlocks.WILLOW_HANGING_SIGN.get(), OWItems.WILLOW_HANGING_SIGN.get());
+        dropOther(OWBlocks.WILLOW_WALL_HANGING_SIGN.get(), OWItems.WILLOW_HANGING_SIGN.get());
+        this.add(OWBlocks.WILLOW_SLAB.get(), block -> createSlabItemTable(OWBlocks.WILLOW_SLAB.get()));
+        this.add(OWBlocks.WILLOW_DOOR.get(), block -> createDoorTable(OWBlocks.WILLOW_DOOR.get()));
+        this.add(OWBlocks.WILLOW_LEAVES.get(), block -> createLeavesDrops(block, OWBlocks.WILLOW_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
 
         this.add(OWBlocks.SCARIFIED_OAK_LOG.get(), block -> createMultipleOreDrops(OWBlocks.SCARIFIED_OAK_LOG.get(), Item.byBlock(Blocks.OAK_LOG), 1, 1));
@@ -148,7 +215,9 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
 
 
         dropSelf(OWBlocks.LAVENDER.get());
+        this.add(OWBlocks.REED.get(), block -> createSinglePropConditionTable(block, net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));
         dropSelf(OWBlocks.CAMELLIA.get());
+        dropSelf(OWBlocks.ABYSS_BULBS.get());
         this.add(OWBlocks.POTTED_LAVENDER.get(), createPotFlowerItemTable(OWBlocks.LAVENDER.get()));
         this.add(OWBlocks.POTTED_CAMELLIA.get(), createPotFlowerItemTable(OWBlocks.CAMELLIA.get()));
 

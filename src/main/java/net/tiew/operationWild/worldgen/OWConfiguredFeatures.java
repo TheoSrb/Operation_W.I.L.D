@@ -43,10 +43,16 @@ import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.feature.treedecorators.AlterGroundDecorator;
+import net.minecraft.world.level.levelgen.feature.treedecorators.BeehiveDecorator;
+import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.treedecorators.LeaveVineDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TrunkVineDecorator;
 
 import java.util.List;
+import net.minecraft.core.Vec3i;
+import net.minecraft.world.level.material.Fluids;
+import net.tiew.operationWild.worldgen.tree.trunk.WillowTrunkPlacer;
+import net.tiew.operationWild.worldgen.tree.foliage.WillowFoliagePlacer;
 
 public class OWConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> JADE_ORE = registerKey("jade_ore");
@@ -67,6 +73,23 @@ public class OWConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> BAOBAB = registerKey("baobab");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_BAOBAB = registerKey("giant_baobab");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TERMITE_MOUND = registerKey("termite_mound");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PINE = registerKey("pine");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GIANT_PINE = registerKey("giant_pine");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PALM = registerKey("palm");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PALM_CLUSTER = registerKey("palm_cluster");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> KARST_PILLAR = registerKey("karst_pillar");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LAVENDER_PATCH = registerKey("lavender_patch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LAVENDER_FIELDS_BIRCH = registerKey("lavender_fields_birch");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LAVENDER_FIELDS_OAK = registerKey("lavender_fields_oak");
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILLOW = registerKey("willow");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GREAT_WILLOW = registerKey("great_willow");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> POLLARD_WILLOW = registerKey("pollard_willow");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FLOODPLAIN_REED = registerKey("floodplain_reed");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FLOODPLAIN_FLOWERS = registerKey("floodplain_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_BULBS = registerKey("abyss_bulbs");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_KELP = registerKey("abyss_kelp");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_SEAGRASS = registerKey("abyss_seagrass");
 
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         RuleTest stoneReplaceable = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
@@ -93,6 +116,11 @@ public class OWConfiguredFeatures {
         createEbonyTrees(context);
         createCypressMarsh(context);
         createBaobabSavanna(context);
+        createKarstSpires(context);
+        createOasis(context);
+        createLavenderFields(context);
+        createFloodplain(context);
+        createBioluminescentAbyss(context);
 
         register(context, RAINFOREST_MOSS_CARPET, Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.MOSS_CARPET)),
@@ -195,6 +223,132 @@ public class OWConfiguredFeatures {
                 .build());
 
         register(context, TERMITE_MOUND, OWFeatures.TERMITE_MOUND.get(), NoneFeatureConfiguration.INSTANCE);
+    }
+
+    private static void createKarstSpires(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+        register(context, PINE, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(OWBlocks.PINE_LOG.get()),
+                new net.tiew.operationWild.worldgen.tree.trunk.PineTrunkPlacer(9, 3, 1, 1, 2, 4, 4),
+                BlockStateProvider.simple(OWBlocks.PINE_LEAVES.get()),
+                new net.tiew.operationWild.worldgen.tree.foliage.PineFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0)),
+                new TwoLayersFeatureSize(1, 0, 1))
+                .ignoreVines()
+                .build());
+
+        register(context, GIANT_PINE, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(OWBlocks.PINE_LOG.get()),
+                new net.tiew.operationWild.worldgen.tree.trunk.PineTrunkPlacer(12, 4, 2, 2, 3, 6, 5),
+                BlockStateProvider.simple(OWBlocks.PINE_LEAVES.get()),
+                new net.tiew.operationWild.worldgen.tree.foliage.PineFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0)),
+                new TwoLayersFeatureSize(1, 1, 2))
+                .ignoreVines()
+                .build());
+
+        register(context, KARST_PILLAR, OWFeatures.KARST_PILLAR.get(), NoneFeatureConfiguration.INSTANCE);
+    }
+
+    private static void createBioluminescentAbyss(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+        register(context, ABYSS_BULBS, Feature.BLOCK_COLUMN, new BlockColumnConfiguration(List.of(
+                BlockColumnConfiguration.layer(UniformInt.of(1, 3), BlockStateProvider.simple(OWBlocks.ABYSS_BULBS.get()))),
+                Direction.DOWN, BlockPredicate.matchesBlocks(Blocks.WATER), false));
+        register(context, ABYSS_KELP, Feature.BLOCK_COLUMN, new BlockColumnConfiguration(List.of(
+                BlockColumnConfiguration.layer(UniformInt.of(10, 34), BlockStateProvider.simple(Blocks.KELP_PLANT)),
+                BlockColumnConfiguration.layer(ConstantInt.of(1), BlockStateProvider.simple(Blocks.KELP))),
+                Direction.UP, BlockPredicate.matchesBlocks(Blocks.WATER), true));
+        register(context, ABYSS_SEAGRASS, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.SEAGRASS)));
+    }
+
+    private static void createLavenderFields(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+        register(context, LAVENDER_PATCH, Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(BlockStateProvider.simple(OWBlocks.LAVENDER.get())),
+                List.of(Blocks.GRASS_BLOCK)));
+
+        register(context, LAVENDER_FIELDS_BIRCH, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.BIRCH_LOG),
+                new StraightTrunkPlacer(4, 1, 0),
+                BlockStateProvider.simple(Blocks.BIRCH_LEAVES),
+                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+                new TwoLayersFeatureSize(1, 0, 1))
+                .decorators(List.of(new BeehiveDecorator(0.05F)))
+                .ignoreVines()
+                .build());
+
+        register(context, LAVENDER_FIELDS_OAK, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(Blocks.OAK_LOG),
+                new StraightTrunkPlacer(4, 2, 0),
+                BlockStateProvider.simple(Blocks.OAK_LEAVES),
+                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
+                new TwoLayersFeatureSize(1, 0, 1))
+                .decorators(List.of(new BeehiveDecorator(0.05F)))
+                .ignoreVines()
+                .build());
+    }
+
+    private static void createFloodplain(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+        register(context, WILLOW, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(OWBlocks.WILLOW_LOG.get()),
+                new WillowTrunkPlacer(7, 2, 2, 1, 4, 4, false),
+                BlockStateProvider.simple(OWBlocks.WILLOW_LEAVES.get()),
+                new WillowFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), 2),
+                new TwoLayersFeatureSize(1, 0, 1))
+                .ignoreVines()
+                .build());
+
+        register(context, GREAT_WILLOW, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(OWBlocks.WILLOW_LOG.get()),
+                new WillowTrunkPlacer(11, 3, 2, 2, 6, 6, false),
+                BlockStateProvider.simple(OWBlocks.WILLOW_LEAVES.get()),
+                new WillowFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), 2),
+                new TwoLayersFeatureSize(1, 1, 2))
+                .decorators(List.of(
+                        new AlterGroundDecorator(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                                .add(Blocks.MUD.defaultBlockState(), 2)
+                                .add(Blocks.ROOTED_DIRT.defaultBlockState(), 2)
+                                .add(Blocks.COARSE_DIRT.defaultBlockState(), 1)))))
+                .ignoreVines()
+                .build());
+
+        register(context, POLLARD_WILLOW, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(OWBlocks.WILLOW_LOG.get()),
+                new WillowTrunkPlacer(3, 1, 0, 1, 0, 1, true),
+                BlockStateProvider.simple(OWBlocks.WILLOW_LEAVES.get()),
+                new WillowFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 4),
+                new TwoLayersFeatureSize(1, 0, 1))
+                .ignoreVines()
+                .build());
+
+        register(context, FLOODPLAIN_REED, Feature.RANDOM_PATCH, new RandomPatchConfiguration(96, 5, 1,
+                PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(OWBlocks.REED.get())),
+                        BlockPredicate.allOf(
+                                BlockPredicate.anyOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.matchesFluids(Fluids.WATER)),
+                                BlockPredicate.wouldSurvive(OWBlocks.REED.get().defaultBlockState(), Vec3i.ZERO)))));
+
+        register(context, FLOODPLAIN_FLOWERS, Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                        .add(Blocks.CORNFLOWER.defaultBlockState(), 3)
+                        .add(Blocks.ALLIUM.defaultBlockState(), 2)
+                        .add(Blocks.OXEYE_DAISY.defaultBlockState(), 1))),
+                List.of(Blocks.GRASS_BLOCK)));
+    }
+
+    private static void createOasis(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+        register(context, PALM, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(OWBlocks.PALM_LOG.get()),
+                new net.tiew.operationWild.worldgen.tree.trunk.PalmTrunkPlacer(7, 4, 3, 1, 4),
+                BlockStateProvider.simple(OWBlocks.PALM_LEAVES.get()),
+                new net.tiew.operationWild.worldgen.tree.foliage.PalmFoliagePlacer(net.minecraft.util.valueproviders.UniformInt.of(3, 4), ConstantInt.of(0), 0.35F, 0.85F),
+                new TwoLayersFeatureSize(1, 0, 1))
+                .ignoreVines()
+                .build());
+
+        register(context, PALM_CLUSTER, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(OWBlocks.PALM_LOG.get()),
+                new net.tiew.operationWild.worldgen.tree.trunk.PalmTrunkPlacer(9, 4, 2, 3, 4),
+                BlockStateProvider.simple(OWBlocks.PALM_LEAVES.get()),
+                new net.tiew.operationWild.worldgen.tree.foliage.PalmFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), 0.3F, 0.85F),
+                new TwoLayersFeatureSize(1, 1, 2))
+                .ignoreVines()
+                .build());
     }
 
     public static ResourceKey<ConfiguredFeature<?, ?>> registerKey(String name) {

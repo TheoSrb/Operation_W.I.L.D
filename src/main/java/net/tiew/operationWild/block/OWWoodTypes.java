@@ -11,4 +11,10 @@ public class OWWoodTypes {
     public static final WoodType CYPRESS = WoodType.register(new WoodType(OperationWild.MOD_ID + ":cypress", CYPRESS_SET));
     public static final BlockSetType BAOBAB_SET = BlockSetType.register(new BlockSetType(OperationWild.MOD_ID + ":baobab"));
     public static final WoodType BAOBAB = WoodType.register(new WoodType(OperationWild.MOD_ID + ":baobab", BAOBAB_SET));
+    public static final BlockSetType PINE_SET = BlockSetType.register(new BlockSetType(OperationWild.MOD_ID + ":pine"));
+    public static final WoodType PINE = WoodType.register(new WoodType(OperationWild.MOD_ID + ":pine", PINE_SET));
+    public static final BlockSetType PALM_SET = BlockSetType.register(new BlockSetType(OperationWild.MOD_ID + ":palm"));
+    public static final WoodType PALM = WoodType.register(new WoodType(OperationWild.MOD_ID + ":palm", PALM_SET));
+    public static final BlockSetType WILLOW_SET = BlockSetType.register(new BlockSetType(OperationWild.MOD_ID + ":willow"));
+    public static final WoodType WILLOW = WoodType.register(new WoodType(OperationWild.MOD_ID + ":willow", WILLOW_SET));
 }

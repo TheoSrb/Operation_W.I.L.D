@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "pine_planks",
+  "ingredients": [
+    {
+      "item": "ow:pine_planks"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:pine_button"
+  }
+}

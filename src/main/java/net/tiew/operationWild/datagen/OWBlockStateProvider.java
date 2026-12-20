@@ -1,5 +1,6 @@
 package net.tiew.operationWild.datagen;
 
+import net.tiew.operationWild.block.custom.DateClusterBlock;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -15,6 +16,9 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.block.OWBlocks;
 import net.tiew.operationWild.block.custom.SavageBerryBushBlock;
+import net.tiew.operationWild.block.custom.ReedBlock;
+import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 import java.util.function.Function;
 
@@ -32,10 +36,15 @@ public class OWBlockStateProvider extends BlockStateProvider {
         blockWithItem(OWBlocks.RUBY_ORE);
         blockWithItem(OWBlocks.DEEPSLATE_RUBY_ORE);
 
+        ModelFile reedBottom = models().cross("reed_bottom", modLoc("block/reed_bottom")).renderType("cutout");
+        ModelFile reedTop = models().cross("reed_top", modLoc("block/reed_top")).renderType("cutout");
+        getVariantBuilder(OWBlocks.REED.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER ? reedTop : reedBottom).build(), ReedBlock.WATERLOGGED);
         simpleBlockWithItem(OWBlocks.LAVENDER.get(), models().cross(blockTexture(OWBlocks.LAVENDER.get()).getPath(), blockTexture(OWBlocks.LAVENDER.get())).renderType("cutout"));
         simpleBlockWithItem(OWBlocks.CAMELLIA.get(), models().cross(blockTexture(OWBlocks.CAMELLIA.get()).getPath(), blockTexture(OWBlocks.CAMELLIA.get())).renderType("cutout"));
         simpleBlockWithItem(OWBlocks.POTTED_LAVENDER.get(), models().singleTexture("potted_lavender", ResourceLocation.fromNamespaceAndPath("minecraft", "flower_pot_cross"), "plant", blockTexture(OWBlocks.LAVENDER.get())).renderType("cutout"));
         simpleBlockWithItem(OWBlocks.POTTED_CAMELLIA.get(), models().singleTexture("potted_camellia", ResourceLocation.fromNamespaceAndPath("minecraft", "flower_pot_cross"), "plant", blockTexture(OWBlocks.CAMELLIA.get())).renderType("cutout"));
+
+        simpleBlock(OWBlocks.ABYSS_BULBS.get(), models().cross("abyss_bulbs", blockTexture(OWBlocks.ABYSS_BULBS.get())).renderType("cutout"));
 
         makeBush(((SavageBerryBushBlock) OWBlocks.SAVAGE_BERRY_BUSH.get()), "savage_berry_bush_stage", "savage_berry_bush_stage");
 
@@ -74,6 +83,9 @@ public class OWBlockStateProvider extends BlockStateProvider {
         ebonyBlocks();
         cypressBlocks();
         baobabBlocks();
+        pineBlocks();
+        palmBlocks();
+        willowBlocks();
     }
 
     private void ebonyBlocks() {
@@ -182,6 +194,118 @@ public class OWBlockStateProvider extends BlockStateProvider {
         blockItem(OWBlocks.BAOBAB_PRESSURE_PLATE);
         blockItem(OWBlocks.BAOBAB_FENCE_GATE);
         blockItem(OWBlocks.BAOBAB_TRAPDOOR, "_bottom");
+    }
+
+    private void pineBlocks() {
+        ResourceLocation planks = blockTexture(OWBlocks.PINE_PLANKS.get());
+        ResourceLocation strippedLog = blockTexture(OWBlocks.STRIPPED_PINE_LOG.get());
+
+        logBlock((RotatedPillarBlock) OWBlocks.PINE_LOG.get());
+        axisBlock((RotatedPillarBlock) OWBlocks.PINE_WOOD.get(), blockTexture(OWBlocks.PINE_LOG.get()), blockTexture(OWBlocks.PINE_LOG.get()));
+        axisBlock((RotatedPillarBlock) OWBlocks.STRIPPED_PINE_LOG.get(), strippedLog, modLoc("block/stripped_pine_log_top"));
+        axisBlock((RotatedPillarBlock) OWBlocks.STRIPPED_PINE_WOOD.get(), strippedLog, strippedLog);
+        blockWithItem(OWBlocks.PINE_PLANKS);
+        saplingBlock(OWBlocks.PINE_SAPLING);
+        simpleBlock(OWBlocks.POTTED_PINE_SAPLING.get(), models().singleTexture("potted_pine_sapling", mcLoc("flower_pot_cross"), "plant", blockTexture(OWBlocks.PINE_SAPLING.get())).renderType("cutout"));
+        leavesBlock(OWBlocks.PINE_LEAVES);
+        stairsBlock(OWBlocks.PINE_STAIRS.get(), planks);
+        slabBlock(OWBlocks.PINE_SLAB.get(), planks, planks);
+        buttonBlock(OWBlocks.PINE_BUTTON.get(), planks);
+        pressurePlateBlock(OWBlocks.PINE_PRESSURE_PLATE.get(), planks);
+        fenceBlock(OWBlocks.PINE_FENCE.get(), planks);
+        fenceGateBlock(OWBlocks.PINE_FENCE_GATE.get(), planks);
+        doorBlockWithRenderType(OWBlocks.PINE_DOOR.get(), modLoc("block/pine_door_bottom"), modLoc("block/pine_door_top"), "cutout");
+        trapdoorBlockWithRenderType(OWBlocks.PINE_TRAPDOOR.get(), modLoc("block/pine_trapdoor"), true, "cutout");
+        signBlock(OWBlocks.PINE_SIGN.get(), OWBlocks.PINE_WALL_SIGN.get(), planks);
+        ModelFile hangingSign = models().sign("pine_hanging_sign", strippedLog);
+        simpleBlock(OWBlocks.PINE_HANGING_SIGN.get(), hangingSign);
+        simpleBlock(OWBlocks.PINE_WALL_HANGING_SIGN.get(), hangingSign);
+
+        blockItem(OWBlocks.PINE_LOG);
+        blockItem(OWBlocks.PINE_WOOD);
+        blockItem(OWBlocks.STRIPPED_PINE_LOG);
+        blockItem(OWBlocks.STRIPPED_PINE_WOOD);
+        blockItem(OWBlocks.PINE_STAIRS);
+        blockItem(OWBlocks.PINE_SLAB);
+        blockItem(OWBlocks.PINE_PRESSURE_PLATE);
+        blockItem(OWBlocks.PINE_FENCE_GATE);
+        blockItem(OWBlocks.PINE_TRAPDOOR, "_bottom");
+    }
+
+    private void palmBlocks() {
+        ResourceLocation planks = blockTexture(OWBlocks.PALM_PLANKS.get());
+        ResourceLocation strippedLog = blockTexture(OWBlocks.STRIPPED_PALM_LOG.get());
+
+        logBlock((RotatedPillarBlock) OWBlocks.PALM_LOG.get());
+        axisBlock((RotatedPillarBlock) OWBlocks.PALM_WOOD.get(), blockTexture(OWBlocks.PALM_LOG.get()), blockTexture(OWBlocks.PALM_LOG.get()));
+        axisBlock((RotatedPillarBlock) OWBlocks.STRIPPED_PALM_LOG.get(), strippedLog, modLoc("block/stripped_palm_log_top"));
+        axisBlock((RotatedPillarBlock) OWBlocks.STRIPPED_PALM_WOOD.get(), strippedLog, strippedLog);
+        blockWithItem(OWBlocks.PALM_PLANKS);
+        saplingBlock(OWBlocks.PALM_SAPLING);
+        simpleBlock(OWBlocks.POTTED_PALM_SAPLING.get(), models().singleTexture("potted_palm_sapling", mcLoc("flower_pot_cross"), "plant", blockTexture(OWBlocks.PALM_SAPLING.get())).renderType("cutout"));
+        leavesBlock(OWBlocks.PALM_LEAVES);
+        stairsBlock(OWBlocks.PALM_STAIRS.get(), planks);
+        slabBlock(OWBlocks.PALM_SLAB.get(), planks, planks);
+        buttonBlock(OWBlocks.PALM_BUTTON.get(), planks);
+        pressurePlateBlock(OWBlocks.PALM_PRESSURE_PLATE.get(), planks);
+        fenceBlock(OWBlocks.PALM_FENCE.get(), planks);
+        fenceGateBlock(OWBlocks.PALM_FENCE_GATE.get(), planks);
+        doorBlockWithRenderType(OWBlocks.PALM_DOOR.get(), modLoc("block/palm_door_bottom"), modLoc("block/palm_door_top"), "cutout");
+        trapdoorBlockWithRenderType(OWBlocks.PALM_TRAPDOOR.get(), modLoc("block/palm_trapdoor"), true, "cutout");
+        signBlock(OWBlocks.PALM_SIGN.get(), OWBlocks.PALM_WALL_SIGN.get(), planks);
+        ModelFile hangingSign = models().sign("palm_hanging_sign", strippedLog);
+        simpleBlock(OWBlocks.PALM_HANGING_SIGN.get(), hangingSign);
+        simpleBlock(OWBlocks.PALM_WALL_HANGING_SIGN.get(), hangingSign);
+
+        blockItem(OWBlocks.PALM_LOG);
+        blockItem(OWBlocks.PALM_WOOD);
+        blockItem(OWBlocks.STRIPPED_PALM_LOG);
+        blockItem(OWBlocks.STRIPPED_PALM_WOOD);
+        blockItem(OWBlocks.PALM_STAIRS);
+        blockItem(OWBlocks.PALM_SLAB);
+        blockItem(OWBlocks.PALM_PRESSURE_PLATE);
+        blockItem(OWBlocks.PALM_FENCE_GATE);
+        blockItem(OWBlocks.PALM_TRAPDOOR, "_bottom");
+        getVariantBuilder(OWBlocks.DATE_CLUSTER.get()).forAllStates(state -> {
+            int age = state.getValue(DateClusterBlock.AGE);
+            return ConfiguredModel.builder().modelFile(models().cross("date_cluster_stage" + age, modLoc("block/date_cluster_stage" + age)).renderType("cutout")).build();
+        });
+    }
+
+    private void willowBlocks() {
+        ResourceLocation planks = blockTexture(OWBlocks.WILLOW_PLANKS.get());
+        ResourceLocation strippedLog = blockTexture(OWBlocks.STRIPPED_WILLOW_LOG.get());
+
+        logBlock((RotatedPillarBlock) OWBlocks.WILLOW_LOG.get());
+        axisBlock((RotatedPillarBlock) OWBlocks.WILLOW_WOOD.get(), blockTexture(OWBlocks.WILLOW_LOG.get()), blockTexture(OWBlocks.WILLOW_LOG.get()));
+        axisBlock((RotatedPillarBlock) OWBlocks.STRIPPED_WILLOW_LOG.get(), strippedLog, modLoc("block/stripped_willow_log_top"));
+        axisBlock((RotatedPillarBlock) OWBlocks.STRIPPED_WILLOW_WOOD.get(), strippedLog, strippedLog);
+        blockWithItem(OWBlocks.WILLOW_PLANKS);
+        saplingBlock(OWBlocks.WILLOW_SAPLING);
+        simpleBlock(OWBlocks.POTTED_WILLOW_SAPLING.get(), models().singleTexture("potted_willow_sapling", mcLoc("flower_pot_cross"), "plant", blockTexture(OWBlocks.WILLOW_SAPLING.get())).renderType("cutout"));
+        leavesBlock(OWBlocks.WILLOW_LEAVES);
+        stairsBlock(OWBlocks.WILLOW_STAIRS.get(), planks);
+        slabBlock(OWBlocks.WILLOW_SLAB.get(), planks, planks);
+        buttonBlock(OWBlocks.WILLOW_BUTTON.get(), planks);
+        pressurePlateBlock(OWBlocks.WILLOW_PRESSURE_PLATE.get(), planks);
+        fenceBlock(OWBlocks.WILLOW_FENCE.get(), planks);
+        fenceGateBlock(OWBlocks.WILLOW_FENCE_GATE.get(), planks);
+        doorBlockWithRenderType(OWBlocks.WILLOW_DOOR.get(), modLoc("block/willow_door_bottom"), modLoc("block/willow_door_top"), "cutout");
+        trapdoorBlockWithRenderType(OWBlocks.WILLOW_TRAPDOOR.get(), modLoc("block/willow_trapdoor"), true, "cutout");
+        signBlock(OWBlocks.WILLOW_SIGN.get(), OWBlocks.WILLOW_WALL_SIGN.get(), planks);
+        ModelFile hangingSign = models().sign("willow_hanging_sign", strippedLog);
+        simpleBlock(OWBlocks.WILLOW_HANGING_SIGN.get(), hangingSign);
+        simpleBlock(OWBlocks.WILLOW_WALL_HANGING_SIGN.get(), hangingSign);
+
+        blockItem(OWBlocks.WILLOW_LOG);
+        blockItem(OWBlocks.WILLOW_WOOD);
+        blockItem(OWBlocks.STRIPPED_WILLOW_LOG);
+        blockItem(OWBlocks.STRIPPED_WILLOW_WOOD);
+        blockItem(OWBlocks.WILLOW_STAIRS);
+        blockItem(OWBlocks.WILLOW_SLAB);
+        blockItem(OWBlocks.WILLOW_PRESSURE_PLATE);
+        blockItem(OWBlocks.WILLOW_FENCE_GATE);
+        blockItem(OWBlocks.WILLOW_TRAPDOOR, "_bottom");
     }
 
 

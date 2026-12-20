@@ -32,6 +32,12 @@ public class OWFogEvents {
     private static final float AQUA_NEAR  = -6f;
     private static final float AQUA_FAR   = 62f;
 
+    private static final float ABYSS_RED   = 1f / 255f;
+    private static final float ABYSS_GREEN = 3f / 255f;
+    private static final float ABYSS_BLUE  = 4f / 255f;
+    private static final float ABYSS_NEAR  = -4f;
+    private static final float ABYSS_FAR   = 18f;
+
     private static final float AQUA_AIR_NEAR = 12f;
     private static final float AQUA_AIR_FAR  = 96f;
 
@@ -40,6 +46,7 @@ public class OWFogEvents {
     private static float blendFactor = 0f;
     private static float arenaBlend  = 0f;
     private static float aquaBlend   = 0f;
+    private static float abyssBlend  = 0f;
     private static long  lastNanos   = 0L;
 
     private static float deltaSeconds() {
@@ -80,6 +87,15 @@ public class OWFogEvents {
         // La teinte verte est celle du colisée terrestre : l'aire engloutie a la sienne, en bleu.
         arenaBlend = advance(arenaBlend, !underwater && inArena(entity) && !inAqua, dt);
         aquaBlend = advance(aquaBlend, inAqua, dt);
+        boolean inAbyss = entity != null && entity.level().getBiome(event.getCamera().getBlockPosition()).is(OWBiomes.BIOLUMINESCENT_ABYSS_BIOME);
+        abyssBlend = advance(abyssBlend, underwater && inAbyss, dt);
+
+        if (abyssBlend > 0f && underwater) {
+            event.setRed(lerp(event.getRed(), ABYSS_RED, abyssBlend));
+            event.setGreen(lerp(event.getGreen(), ABYSS_GREEN, abyssBlend));
+            event.setBlue(lerp(event.getBlue(), ABYSS_BLUE, abyssBlend));
+            return;
+        }
 
         if (arenaBlend > 0f && !underwater) {
             event.setRed(lerp(event.getRed(), ARENA_RED, arenaBlend));
@@ -103,6 +119,13 @@ public class OWFogEvents {
     @SubscribeEvent
     public static void onRenderFog(ViewportEvent.RenderFog event) {
         FogType fluid = event.getCamera().getFluidInCamera();
+
+        if (abyssBlend > 0f && fluid == FogType.WATER) {
+            event.setNearPlaneDistance(lerp(event.getNearPlaneDistance(), ABYSS_NEAR, abyssBlend));
+            event.setFarPlaneDistance(lerp(event.getFarPlaneDistance(), ABYSS_FAR, abyssBlend));
+            event.setCanceled(true);
+            return;
+        }
 
         if (aquaBlend > 0f) {
             if (fluid == FogType.WATER) {

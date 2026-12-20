@@ -52,6 +52,18 @@ public class OWFlammableRotatedPillarBlock extends RotatedPillarBlock {
                 return OWBlocks.STRIPPED_BAOBAB_LOG.get().defaultBlockState().setValue(AXIS, state.getValue(AXIS));
             } else if (state.is(OWBlocks.BAOBAB_WOOD.get())) {
                 return OWBlocks.STRIPPED_BAOBAB_WOOD.get().defaultBlockState().setValue(AXIS, state.getValue(AXIS));
+            } else if (state.is(OWBlocks.PINE_LOG.get())) {
+                return OWBlocks.STRIPPED_PINE_LOG.get().defaultBlockState().setValue(AXIS, state.getValue(AXIS));
+            } else if (state.is(OWBlocks.PINE_WOOD.get())) {
+                return OWBlocks.STRIPPED_PINE_WOOD.get().defaultBlockState().setValue(AXIS, state.getValue(AXIS));
+            } else if (state.is(OWBlocks.PALM_LOG.get())) {
+                return OWBlocks.STRIPPED_PALM_LOG.get().defaultBlockState().setValue(AXIS, state.getValue(AXIS));
+            } else if (state.is(OWBlocks.PALM_WOOD.get())) {
+                return OWBlocks.STRIPPED_PALM_WOOD.get().defaultBlockState().setValue(AXIS, state.getValue(AXIS));
+            } else if (state.is(OWBlocks.WILLOW_LOG.get())) {
+                return OWBlocks.STRIPPED_WILLOW_LOG.get().defaultBlockState().setValue(AXIS, state.getValue(AXIS));
+            } else if (state.is(OWBlocks.WILLOW_WOOD.get())) {
+                return OWBlocks.STRIPPED_WILLOW_WOOD.get().defaultBlockState().setValue(AXIS, state.getValue(AXIS));
             }
         }
         return super.getToolModifiedState(state, context, itemAbility, simulate);

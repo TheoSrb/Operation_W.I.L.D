@@ -123,6 +123,72 @@ public class OWBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.WALL_SIGNS).add(OWBlocks.BAOBAB_WALL_SIGN.get());
         tag(BlockTags.CEILING_HANGING_SIGNS).add(OWBlocks.BAOBAB_HANGING_SIGN.get());
         tag(BlockTags.WALL_HANGING_SIGNS).add(OWBlocks.BAOBAB_WALL_HANGING_SIGN.get());
+        tag(OWTags.Blocks.PINE_LOGS)
+                .add(OWBlocks.PINE_LOG.get())
+                .add(OWBlocks.PINE_WOOD.get())
+                .add(OWBlocks.STRIPPED_PINE_LOG.get())
+                .add(OWBlocks.STRIPPED_PINE_WOOD.get());
+        tag(BlockTags.LOGS_THAT_BURN).addTag(OWTags.Blocks.PINE_LOGS);
+        tag(BlockTags.PLANKS).add(OWBlocks.PINE_PLANKS.get());
+        tag(BlockTags.WOODEN_STAIRS).add(OWBlocks.PINE_STAIRS.get());
+        tag(BlockTags.WOODEN_SLABS).add(OWBlocks.PINE_SLAB.get());
+        tag(BlockTags.WOODEN_FENCES).add(OWBlocks.PINE_FENCE.get());
+        tag(BlockTags.FENCE_GATES).add(OWBlocks.PINE_FENCE_GATE.get());
+        tag(BlockTags.WOODEN_DOORS).add(OWBlocks.PINE_DOOR.get());
+        tag(BlockTags.WOODEN_TRAPDOORS).add(OWBlocks.PINE_TRAPDOOR.get());
+        tag(BlockTags.WOODEN_BUTTONS).add(OWBlocks.PINE_BUTTON.get());
+        tag(BlockTags.WOODEN_PRESSURE_PLATES).add(OWBlocks.PINE_PRESSURE_PLATE.get());
+        tag(BlockTags.LEAVES).add(OWBlocks.PINE_LEAVES.get());
+        tag(BlockTags.SAPLINGS).add(OWBlocks.PINE_SAPLING.get());
+        tag(BlockTags.FLOWER_POTS).add(OWBlocks.POTTED_PINE_SAPLING.get());
+        tag(BlockTags.STANDING_SIGNS).add(OWBlocks.PINE_SIGN.get());
+        tag(BlockTags.WALL_SIGNS).add(OWBlocks.PINE_WALL_SIGN.get());
+        tag(BlockTags.CEILING_HANGING_SIGNS).add(OWBlocks.PINE_HANGING_SIGN.get());
+        tag(BlockTags.WALL_HANGING_SIGNS).add(OWBlocks.PINE_WALL_HANGING_SIGN.get());
+        tag(OWTags.Blocks.PALM_LOGS)
+                .add(OWBlocks.PALM_LOG.get())
+                .add(OWBlocks.PALM_WOOD.get())
+                .add(OWBlocks.STRIPPED_PALM_LOG.get())
+                .add(OWBlocks.STRIPPED_PALM_WOOD.get());
+        tag(BlockTags.LOGS_THAT_BURN).addTag(OWTags.Blocks.PALM_LOGS);
+        tag(BlockTags.PLANKS).add(OWBlocks.PALM_PLANKS.get());
+        tag(BlockTags.WOODEN_STAIRS).add(OWBlocks.PALM_STAIRS.get());
+        tag(BlockTags.WOODEN_SLABS).add(OWBlocks.PALM_SLAB.get());
+        tag(BlockTags.WOODEN_FENCES).add(OWBlocks.PALM_FENCE.get());
+        tag(BlockTags.FENCE_GATES).add(OWBlocks.PALM_FENCE_GATE.get());
+        tag(BlockTags.WOODEN_DOORS).add(OWBlocks.PALM_DOOR.get());
+        tag(BlockTags.WOODEN_TRAPDOORS).add(OWBlocks.PALM_TRAPDOOR.get());
+        tag(BlockTags.WOODEN_BUTTONS).add(OWBlocks.PALM_BUTTON.get());
+        tag(BlockTags.WOODEN_PRESSURE_PLATES).add(OWBlocks.PALM_PRESSURE_PLATE.get());
+        tag(BlockTags.LEAVES).add(OWBlocks.PALM_LEAVES.get());
+        tag(BlockTags.SAPLINGS).add(OWBlocks.PALM_SAPLING.get());
+        tag(BlockTags.FLOWER_POTS).add(OWBlocks.POTTED_PALM_SAPLING.get());
+        tag(BlockTags.STANDING_SIGNS).add(OWBlocks.PALM_SIGN.get());
+        tag(BlockTags.WALL_SIGNS).add(OWBlocks.PALM_WALL_SIGN.get());
+        tag(BlockTags.CEILING_HANGING_SIGNS).add(OWBlocks.PALM_HANGING_SIGN.get());
+        tag(BlockTags.WALL_HANGING_SIGNS).add(OWBlocks.PALM_WALL_HANGING_SIGN.get());
+        tag(OWTags.Blocks.WILLOW_LOGS)
+                .add(OWBlocks.WILLOW_LOG.get())
+                .add(OWBlocks.WILLOW_WOOD.get())
+                .add(OWBlocks.STRIPPED_WILLOW_LOG.get())
+                .add(OWBlocks.STRIPPED_WILLOW_WOOD.get());
+        tag(BlockTags.LOGS_THAT_BURN).addTag(OWTags.Blocks.WILLOW_LOGS);
+        tag(BlockTags.PLANKS).add(OWBlocks.WILLOW_PLANKS.get());
+        tag(BlockTags.WOODEN_STAIRS).add(OWBlocks.WILLOW_STAIRS.get());
+        tag(BlockTags.WOODEN_SLABS).add(OWBlocks.WILLOW_SLAB.get());
+        tag(BlockTags.WOODEN_FENCES).add(OWBlocks.WILLOW_FENCE.get());
+        tag(BlockTags.FENCE_GATES).add(OWBlocks.WILLOW_FENCE_GATE.get());
+        tag(BlockTags.WOODEN_DOORS).add(OWBlocks.WILLOW_DOOR.get());
+        tag(BlockTags.WOODEN_TRAPDOORS).add(OWBlocks.WILLOW_TRAPDOOR.get());
+        tag(BlockTags.WOODEN_BUTTONS).add(OWBlocks.WILLOW_BUTTON.get());
+        tag(BlockTags.WOODEN_PRESSURE_PLATES).add(OWBlocks.WILLOW_PRESSURE_PLATE.get());
+        tag(BlockTags.LEAVES).add(OWBlocks.WILLOW_LEAVES.get());
+        tag(BlockTags.SAPLINGS).add(OWBlocks.WILLOW_SAPLING.get());
+        tag(BlockTags.FLOWER_POTS).add(OWBlocks.POTTED_WILLOW_SAPLING.get());
+        tag(BlockTags.STANDING_SIGNS).add(OWBlocks.WILLOW_SIGN.get());
+        tag(BlockTags.WALL_SIGNS).add(OWBlocks.WILLOW_WALL_SIGN.get());
+        tag(BlockTags.CEILING_HANGING_SIGNS).add(OWBlocks.WILLOW_HANGING_SIGN.get());
+        tag(BlockTags.WALL_HANGING_SIGNS).add(OWBlocks.WILLOW_WALL_HANGING_SIGN.get());
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .addTag(OWTags.Blocks.EBONY_LOGS)
                 .add(OWBlocks.EBONY_PLANKS.get())
@@ -171,6 +237,55 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(OWBlocks.BAOBAB_HANGING_SIGN.get())
                 .add(OWBlocks.BAOBAB_WALL_HANGING_SIGN.get());
         tag(BlockTags.MINEABLE_WITH_HOE).add(OWBlocks.BAOBAB_LEAVES.get());
+        tag(BlockTags.MINEABLE_WITH_AXE)
+                .addTag(OWTags.Blocks.PINE_LOGS)
+                .add(OWBlocks.PINE_PLANKS.get())
+                .add(OWBlocks.PINE_STAIRS.get())
+                .add(OWBlocks.PINE_SLAB.get())
+                .add(OWBlocks.PINE_FENCE.get())
+                .add(OWBlocks.PINE_FENCE_GATE.get())
+                .add(OWBlocks.PINE_DOOR.get())
+                .add(OWBlocks.PINE_TRAPDOOR.get())
+                .add(OWBlocks.PINE_BUTTON.get())
+                .add(OWBlocks.PINE_PRESSURE_PLATE.get())
+                .add(OWBlocks.PINE_SIGN.get())
+                .add(OWBlocks.PINE_WALL_SIGN.get())
+                .add(OWBlocks.PINE_HANGING_SIGN.get())
+                .add(OWBlocks.PINE_WALL_HANGING_SIGN.get())
+                .addTag(OWTags.Blocks.PALM_LOGS)
+                .add(OWBlocks.PALM_PLANKS.get())
+                .add(OWBlocks.PALM_STAIRS.get())
+                .add(OWBlocks.PALM_SLAB.get())
+                .add(OWBlocks.PALM_FENCE.get())
+                .add(OWBlocks.PALM_FENCE_GATE.get())
+                .add(OWBlocks.PALM_DOOR.get())
+                .add(OWBlocks.PALM_TRAPDOOR.get())
+                .add(OWBlocks.PALM_BUTTON.get())
+                .add(OWBlocks.PALM_PRESSURE_PLATE.get())
+                .add(OWBlocks.PALM_SIGN.get())
+                .add(OWBlocks.PALM_WALL_SIGN.get())
+                .add(OWBlocks.PALM_HANGING_SIGN.get())
+                .add(OWBlocks.PALM_WALL_HANGING_SIGN.get());
+        tag(BlockTags.MINEABLE_WITH_HOE).add(OWBlocks.PINE_LEAVES.get());
+        tag(BlockTags.MINEABLE_WITH_HOE).add(OWBlocks.PALM_LEAVES.get());
+        tag(BlockTags.MINEABLE_WITH_AXE)
+                .addTag(OWTags.Blocks.WILLOW_LOGS)
+                .add(OWBlocks.WILLOW_PLANKS.get())
+                .add(OWBlocks.WILLOW_STAIRS.get())
+                .add(OWBlocks.WILLOW_SLAB.get())
+                .add(OWBlocks.WILLOW_FENCE.get())
+                .add(OWBlocks.WILLOW_FENCE_GATE.get())
+                .add(OWBlocks.WILLOW_DOOR.get())
+                .add(OWBlocks.WILLOW_TRAPDOOR.get())
+                .add(OWBlocks.WILLOW_BUTTON.get())
+                .add(OWBlocks.WILLOW_PRESSURE_PLATE.get())
+                .add(OWBlocks.WILLOW_SIGN.get())
+                .add(OWBlocks.WILLOW_WALL_SIGN.get())
+                .add(OWBlocks.WILLOW_HANGING_SIGN.get())
+                .add(OWBlocks.WILLOW_WALL_HANGING_SIGN.get());
+        tag(BlockTags.MINEABLE_WITH_HOE).add(OWBlocks.WILLOW_LEAVES.get());
+        tag(BlockTags.REPLACEABLE_BY_TREES).add(OWBlocks.REED.get());
+        tag(BlockTags.SWORD_EFFICIENT).add(OWBlocks.REED.get());
 
 
         tag(BlockTags.FLOWERS)

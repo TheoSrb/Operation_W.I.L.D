@@ -3,6 +3,12 @@
   "values": [
     "ow:canopy_rainforest",
     "ow:cypress_marsh",
-    "ow:baobab_savanna"
+    "ow:baobab_savanna",
+    "ow:lavender_fields",
+    "ow:karst_spires",
+    "ow:volcanic_archipelago",
+    "ow:bioluminescent_abyss",
+    "ow:floodplain",
+    "ow:oasis"
   ]
 }

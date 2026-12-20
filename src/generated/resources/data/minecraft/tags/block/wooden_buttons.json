@@ -2,6 +2,9 @@
   "values": [
     "ow:ebony_button",
     "ow:cypress_button",
-    "ow:baobab_button"
+    "ow:baobab_button",
+    "ow:pine_button",
+    "ow:palm_button",
+    "ow:willow_button"
   ]
 }

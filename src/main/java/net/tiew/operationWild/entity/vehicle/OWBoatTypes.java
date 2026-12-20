@@ -35,6 +35,27 @@ public class OWBoatTypes {
             item("baobab_chest_boat"),
             (Supplier<Item>) () -> Items.STICK,
             false);
+    public static final EnumProxy<Boat.Type> PINE = new EnumProxy<>(Boat.Type.class,
+            block("pine_planks"),
+            NAMESPACE + ":pine",
+            item("pine_boat"),
+            item("pine_chest_boat"),
+            (Supplier<Item>) () -> Items.STICK,
+            false);
+    public static final EnumProxy<Boat.Type> PALM = new EnumProxy<>(Boat.Type.class,
+            block("palm_planks"),
+            NAMESPACE + ":palm",
+            item("palm_boat"),
+            item("palm_chest_boat"),
+            (Supplier<Item>) () -> Items.STICK,
+            false);
+    public static final EnumProxy<Boat.Type> WILLOW = new EnumProxy<>(Boat.Type.class,
+            block("willow_planks"),
+            NAMESPACE + ":willow",
+            item("willow_boat"),
+            item("willow_chest_boat"),
+            (Supplier<Item>) () -> Items.STICK,
+            false);
 
     private static Supplier<Block> block(String path) {
         return () -> BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(NAMESPACE, path));

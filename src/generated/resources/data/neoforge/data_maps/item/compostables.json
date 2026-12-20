@@ -12,10 +12,34 @@
     "ow:cypress_sapling": {
       "chance": 0.3
     },
+    "ow:dates": {
+      "chance": 0.3
+    },
     "ow:ebony_leaves": {
       "chance": 0.3
     },
     "ow:ebony_sapling": {
+      "chance": 0.3
+    },
+    "ow:palm_leaves": {
+      "chance": 0.3
+    },
+    "ow:palm_sapling": {
+      "chance": 0.3
+    },
+    "ow:pine_leaves": {
+      "chance": 0.3
+    },
+    "ow:pine_sapling": {
+      "chance": 0.3
+    },
+    "ow:reed": {
+      "chance": 0.5
+    },
+    "ow:willow_leaves": {
+      "chance": 0.3
+    },
+    "ow:willow_sapling": {
       "chance": 0.3
     }
   }

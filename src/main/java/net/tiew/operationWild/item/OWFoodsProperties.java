@@ -31,4 +31,5 @@ public class OWFoodsProperties {
     public static final FoodProperties COOKED_RHINOCEROS = new FoodProperties.Builder().nutrition(9).saturationModifier(0.9f).build();
 
     public static final FoodProperties SAVAGE_BERRIES = new FoodProperties.Builder().nutrition(2).saturationModifier(0.15f).build();
+    public static final FoodProperties DATES = new FoodProperties.Builder().nutrition(3).saturationModifier(0.5f).fast().build();
 }

@@ -6,6 +6,9 @@
     "ow:stripped_redwood_wood",
     "#ow:ebony_logs",
     "#ow:cypress_logs",
-    "#ow:baobab_logs"
+    "#ow:baobab_logs",
+    "#ow:pine_logs",
+    "#ow:palm_logs",
+    "#ow:willow_logs"
   ]
 }

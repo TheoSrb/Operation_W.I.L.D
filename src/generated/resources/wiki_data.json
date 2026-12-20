@@ -345,6 +345,26 @@
       "translation_key": "block.ow.camellia"
     },
     {
+      "class": "AbyssBulbsBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:abyss_bulbs",
+      "names": {
+        "fr_fr": "Bulbes abyssaux"
+      },
+      "translation_key": "block.ow.abyss_bulbs"
+    },
+    {
+      "class": "ReedBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:reed",
+      "names": {
+        "fr_fr": "Roseau"
+      },
+      "translation_key": "block.ow.reed"
+    },
+    {
       "class": "FlowerPotBlock",
       "explosion_resistance": 0.0,
       "friction": 0.6,
@@ -1307,6 +1327,616 @@
         "fr_fr": "Pancarte suspendue en baobab"
       },
       "translation_key": "block.ow.baobab_hanging_sign"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:pine_log",
+      "names": {
+        "fr_fr": "Bûche de pin"
+      },
+      "translation_key": "block.ow.pine_log"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:pine_wood",
+      "names": {
+        "fr_fr": "Bois de pin"
+      },
+      "translation_key": "block.ow.pine_wood"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:stripped_pine_log",
+      "names": {
+        "fr_fr": "Bûche de pin écorcée"
+      },
+      "translation_key": "block.ow.stripped_pine_log"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:stripped_pine_wood",
+      "names": {
+        "fr_fr": "Bois de pin écorcé"
+      },
+      "translation_key": "block.ow.stripped_pine_wood"
+    },
+    {
+      "class": "Block",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:pine_planks",
+      "names": {
+        "fr_fr": "Planches de pin"
+      },
+      "translation_key": "block.ow.pine_planks"
+    },
+    {
+      "class": "LeavesBlock",
+      "explosion_resistance": 0.2,
+      "friction": 0.6,
+      "id": "ow:pine_leaves",
+      "names": {
+        "fr_fr": "Feuilles de pin"
+      },
+      "translation_key": "block.ow.pine_leaves"
+    },
+    {
+      "class": "SaplingBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:pine_sapling",
+      "names": {
+        "fr_fr": "Pousse de pin"
+      },
+      "translation_key": "block.ow.pine_sapling"
+    },
+    {
+      "class": "FlowerPotBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:potted_pine_sapling",
+      "names": {
+        "fr_fr": "Pousse de pin en pot"
+      },
+      "translation_key": "block.ow.potted_pine_sapling"
+    },
+    {
+      "class": "StairBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:pine_stairs",
+      "names": {
+        "fr_fr": "Escalier en pin"
+      },
+      "translation_key": "block.ow.pine_stairs"
+    },
+    {
+      "class": "SlabBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:pine_slab",
+      "names": {
+        "fr_fr": "Dalle en pin"
+      },
+      "translation_key": "block.ow.pine_slab"
+    },
+    {
+      "class": "FenceBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:pine_fence",
+      "names": {
+        "fr_fr": "Barrière en pin"
+      },
+      "translation_key": "block.ow.pine_fence"
+    },
+    {
+      "class": "FenceGateBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:pine_fence_gate",
+      "names": {
+        "fr_fr": "Portillon en pin"
+      },
+      "translation_key": "block.ow.pine_fence_gate"
+    },
+    {
+      "class": "DoorBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:pine_door",
+      "names": {
+        "fr_fr": "Porte en pin"
+      },
+      "translation_key": "block.ow.pine_door"
+    },
+    {
+      "class": "TrapDoorBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:pine_trapdoor",
+      "names": {
+        "fr_fr": "Trappe en pin"
+      },
+      "translation_key": "block.ow.pine_trapdoor"
+    },
+    {
+      "class": "ButtonBlock",
+      "explosion_resistance": 0.5,
+      "friction": 0.6,
+      "id": "ow:pine_button",
+      "names": {
+        "fr_fr": "Bouton en pin"
+      },
+      "translation_key": "block.ow.pine_button"
+    },
+    {
+      "class": "PressurePlateBlock",
+      "explosion_resistance": 0.5,
+      "friction": 0.6,
+      "id": "ow:pine_pressure_plate",
+      "names": {
+        "fr_fr": "Plaque de pression en pin"
+      },
+      "translation_key": "block.ow.pine_pressure_plate"
+    },
+    {
+      "class": "StandingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:pine_sign",
+      "names": {
+        "fr_fr": "Pancarte en pin"
+      },
+      "translation_key": "block.ow.pine_sign"
+    },
+    {
+      "class": "WallSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:pine_wall_sign",
+      "names": {
+        "fr_fr": "Pancarte en pin"
+      },
+      "translation_key": "block.ow.pine_sign"
+    },
+    {
+      "class": "CeilingHangingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:pine_hanging_sign",
+      "names": {
+        "fr_fr": "Pancarte suspendue en pin"
+      },
+      "translation_key": "block.ow.pine_hanging_sign"
+    },
+    {
+      "class": "WallHangingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:pine_wall_hanging_sign",
+      "names": {
+        "fr_fr": "Pancarte suspendue en pin"
+      },
+      "translation_key": "block.ow.pine_hanging_sign"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:palm_log",
+      "names": {
+        "fr_fr": "Bûche de palmier"
+      },
+      "translation_key": "block.ow.palm_log"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:palm_wood",
+      "names": {
+        "fr_fr": "Bois de palmier"
+      },
+      "translation_key": "block.ow.palm_wood"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:stripped_palm_log",
+      "names": {
+        "fr_fr": "Bûche de palmier écorcée"
+      },
+      "translation_key": "block.ow.stripped_palm_log"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:stripped_palm_wood",
+      "names": {
+        "fr_fr": "Bois de palmier écorcé"
+      },
+      "translation_key": "block.ow.stripped_palm_wood"
+    },
+    {
+      "class": "Block",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:palm_planks",
+      "names": {
+        "fr_fr": "Planches de palmier"
+      },
+      "translation_key": "block.ow.palm_planks"
+    },
+    {
+      "class": "LeavesBlock",
+      "explosion_resistance": 0.2,
+      "friction": 0.6,
+      "id": "ow:palm_leaves",
+      "names": {
+        "fr_fr": "Palmes"
+      },
+      "translation_key": "block.ow.palm_leaves"
+    },
+    {
+      "class": "PalmSaplingBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:palm_sapling",
+      "names": {
+        "fr_fr": "Pousse de palmier"
+      },
+      "translation_key": "block.ow.palm_sapling"
+    },
+    {
+      "class": "FlowerPotBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:potted_palm_sapling",
+      "names": {
+        "fr_fr": "Pousse de palmier en pot"
+      },
+      "translation_key": "block.ow.potted_palm_sapling"
+    },
+    {
+      "class": "StairBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:palm_stairs",
+      "names": {
+        "fr_fr": "Escalier en palmier"
+      },
+      "translation_key": "block.ow.palm_stairs"
+    },
+    {
+      "class": "SlabBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:palm_slab",
+      "names": {
+        "fr_fr": "Dalle en palmier"
+      },
+      "translation_key": "block.ow.palm_slab"
+    },
+    {
+      "class": "FenceBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:palm_fence",
+      "names": {
+        "fr_fr": "Barrière en palmier"
+      },
+      "translation_key": "block.ow.palm_fence"
+    },
+    {
+      "class": "FenceGateBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:palm_fence_gate",
+      "names": {
+        "fr_fr": "Portillon en palmier"
+      },
+      "translation_key": "block.ow.palm_fence_gate"
+    },
+    {
+      "class": "DoorBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:palm_door",
+      "names": {
+        "fr_fr": "Porte en palmier"
+      },
+      "translation_key": "block.ow.palm_door"
+    },
+    {
+      "class": "TrapDoorBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:palm_trapdoor",
+      "names": {
+        "fr_fr": "Trappe en palmier"
+      },
+      "translation_key": "block.ow.palm_trapdoor"
+    },
+    {
+      "class": "ButtonBlock",
+      "explosion_resistance": 0.5,
+      "friction": 0.6,
+      "id": "ow:palm_button",
+      "names": {
+        "fr_fr": "Bouton en palmier"
+      },
+      "translation_key": "block.ow.palm_button"
+    },
+    {
+      "class": "PressurePlateBlock",
+      "explosion_resistance": 0.5,
+      "friction": 0.6,
+      "id": "ow:palm_pressure_plate",
+      "names": {
+        "fr_fr": "Plaque de pression en palmier"
+      },
+      "translation_key": "block.ow.palm_pressure_plate"
+    },
+    {
+      "class": "StandingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:palm_sign",
+      "names": {
+        "fr_fr": "Pancarte en palmier"
+      },
+      "translation_key": "block.ow.palm_sign"
+    },
+    {
+      "class": "WallSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:palm_wall_sign",
+      "names": {
+        "fr_fr": "Pancarte en palmier"
+      },
+      "translation_key": "block.ow.palm_sign"
+    },
+    {
+      "class": "CeilingHangingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:palm_hanging_sign",
+      "names": {
+        "fr_fr": "Pancarte suspendue en palmier"
+      },
+      "translation_key": "block.ow.palm_hanging_sign"
+    },
+    {
+      "class": "WallHangingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:palm_wall_hanging_sign",
+      "names": {
+        "fr_fr": "Pancarte suspendue en palmier"
+      },
+      "translation_key": "block.ow.palm_hanging_sign"
+    },
+    {
+      "class": "DateClusterBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:date_cluster",
+      "names": {
+        "fr_fr": "Régime de dattes"
+      },
+      "translation_key": "block.ow.date_cluster"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:willow_log",
+      "names": {
+        "fr_fr": "Bûche de saule"
+      },
+      "translation_key": "block.ow.willow_log"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:willow_wood",
+      "names": {
+        "fr_fr": "Bois de saule"
+      },
+      "translation_key": "block.ow.willow_wood"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:stripped_willow_log",
+      "names": {
+        "fr_fr": "Bûche de saule écorcée"
+      },
+      "translation_key": "block.ow.stripped_willow_log"
+    },
+    {
+      "class": "OWFlammableRotatedPillarBlock",
+      "explosion_resistance": 2.0,
+      "friction": 0.6,
+      "id": "ow:stripped_willow_wood",
+      "names": {
+        "fr_fr": "Bois de saule écorcé"
+      },
+      "translation_key": "block.ow.stripped_willow_wood"
+    },
+    {
+      "class": "Block",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:willow_planks",
+      "names": {
+        "fr_fr": "Planches de saule"
+      },
+      "translation_key": "block.ow.willow_planks"
+    },
+    {
+      "class": "LeavesBlock",
+      "explosion_resistance": 0.2,
+      "friction": 0.6,
+      "id": "ow:willow_leaves",
+      "names": {
+        "fr_fr": "Feuilles de saule"
+      },
+      "translation_key": "block.ow.willow_leaves"
+    },
+    {
+      "class": "SaplingBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:willow_sapling",
+      "names": {
+        "fr_fr": "Pousse de saule"
+      },
+      "translation_key": "block.ow.willow_sapling"
+    },
+    {
+      "class": "FlowerPotBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:potted_willow_sapling",
+      "names": {
+        "fr_fr": "Pousse de saule en pot"
+      },
+      "translation_key": "block.ow.potted_willow_sapling"
+    },
+    {
+      "class": "StairBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:willow_stairs",
+      "names": {
+        "fr_fr": "Escalier en saule"
+      },
+      "translation_key": "block.ow.willow_stairs"
+    },
+    {
+      "class": "SlabBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:willow_slab",
+      "names": {
+        "fr_fr": "Dalle en saule"
+      },
+      "translation_key": "block.ow.willow_slab"
+    },
+    {
+      "class": "FenceBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:willow_fence",
+      "names": {
+        "fr_fr": "Barrière en saule"
+      },
+      "translation_key": "block.ow.willow_fence"
+    },
+    {
+      "class": "FenceGateBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:willow_fence_gate",
+      "names": {
+        "fr_fr": "Portillon en saule"
+      },
+      "translation_key": "block.ow.willow_fence_gate"
+    },
+    {
+      "class": "DoorBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:willow_door",
+      "names": {
+        "fr_fr": "Porte en saule"
+      },
+      "translation_key": "block.ow.willow_door"
+    },
+    {
+      "class": "TrapDoorBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:willow_trapdoor",
+      "names": {
+        "fr_fr": "Trappe en saule"
+      },
+      "translation_key": "block.ow.willow_trapdoor"
+    },
+    {
+      "class": "ButtonBlock",
+      "explosion_resistance": 0.5,
+      "friction": 0.6,
+      "id": "ow:willow_button",
+      "names": {
+        "fr_fr": "Bouton en saule"
+      },
+      "translation_key": "block.ow.willow_button"
+    },
+    {
+      "class": "PressurePlateBlock",
+      "explosion_resistance": 0.5,
+      "friction": 0.6,
+      "id": "ow:willow_pressure_plate",
+      "names": {
+        "fr_fr": "Plaque de pression en saule"
+      },
+      "translation_key": "block.ow.willow_pressure_plate"
+    },
+    {
+      "class": "StandingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:willow_sign",
+      "names": {
+        "fr_fr": "Pancarte en saule"
+      },
+      "translation_key": "block.ow.willow_sign"
+    },
+    {
+      "class": "WallSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:willow_wall_sign",
+      "names": {
+        "fr_fr": "Pancarte en saule"
+      },
+      "translation_key": "block.ow.willow_sign"
+    },
+    {
+      "class": "CeilingHangingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:willow_hanging_sign",
+      "names": {
+        "fr_fr": "Pancarte suspendue en saule"
+      },
+      "translation_key": "block.ow.willow_hanging_sign"
+    },
+    {
+      "class": "WallHangingSignBlock",
+      "explosion_resistance": 1.0,
+      "friction": 0.6,
+      "id": "ow:willow_wall_hanging_sign",
+      "names": {
+        "fr_fr": "Pancarte suspendue en saule"
+      },
+      "translation_key": "block.ow.willow_hanging_sign"
     }
   ],
   "bosses": [
@@ -3942,43 +4572,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:jungle",
-        "biomes": [
-          {
-            "biome": "minecraft:bamboo_jungle",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.918,
-            "individuals_per_100_chunks": 0.918,
-            "pool_weight": 363,
-            "species_weight": 30,
-            "tier": "rare"
-          },
-          {
-            "biome": "minecraft:jungle",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.595,
-            "individuals_per_100_chunks": 1.595,
-            "pool_weight": 209,
-            "species_weight": 30,
-            "tier": "rare"
-          },
-          {
-            "biome": "ow:canopy_rainforest",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.462,
-            "individuals_per_100_chunks": 1.462,
-            "pool_weight": 228,
-            "species_weight": 30,
-            "tier": "rare"
-          }
-        ],
-        "groups_per_100_chunks": 1.595,
-        "individuals_per_100_chunks": 1.595,
-        "spawns_naturally": true,
-        "tier": "rare"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "TigerEntity",
       "size": {
@@ -4108,32 +4703,6 @@
           "constant": "TIGER_SNORE_3_VIRUS",
           "id": "ow:tiger_snore_3_virus",
           "path": "tiger_snore_3_virus"
-        }
-      ],
-      "spawn": {
-        "biome_modifier": "ow:spawn_tiger",
-        "biomes": [
-          "minecraft:bamboo_jungle",
-          "minecraft:jungle",
-          "ow:canopy_rainforest"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 30
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_tiger",
-          "biomes": [
-            "minecraft:bamboo_jungle",
-            "minecraft:jungle",
-            "ow:canopy_rainforest"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 1,
-          "min_count": 1,
-          "weight": 30
         }
       ],
       "taming": {
@@ -5797,23 +6366,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "ow:redwood_forest",
-        "biomes": [
-          {
-            "biome": "ow:redwood_forest",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 6.173,
-            "individuals_per_100_chunks": 6.173,
-            "pool_weight": 90,
-            "species_weight": 50,
-            "tier": "uncommon"
-          }
-        ],
-        "groups_per_100_chunks": 6.173,
-        "individuals_per_100_chunks": 6.173,
-        "spawns_naturally": true,
-        "tier": "uncommon"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "KodiakEntity",
       "size": {
@@ -5873,28 +6427,6 @@
           "constant": "KODIAK_SNIFF_3",
           "id": "ow:kodiak_sniff_3",
           "path": "kodiak_sniff_3"
-        }
-      ],
-      "spawn": {
-        "biome_modifier": "ow:spawn_kodiak",
-        "biomes": [
-          "ow:redwood_forest"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 35
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_kodiak",
-          "biomes": [
-            "ow:redwood_forest"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 1,
-          "min_count": 1,
-          "weight": 35
         }
       ],
       "taming": {
@@ -7222,33 +7754,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "ow:cypress_marsh",
-        "biomes": [
-          {
-            "biome": "minecraft:swamp",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.748,
-            "individuals_per_100_chunks": 3.496,
-            "pool_weight": 89,
-            "species_weight": 14,
-            "tier": "rare"
-          },
-          {
-            "biome": "ow:cypress_marsh",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 3.05,
-            "individuals_per_100_chunks": 6.1,
-            "pool_weight": 51,
-            "species_weight": 14,
-            "tier": "uncommon"
-          }
-        ],
-        "groups_per_100_chunks": 3.05,
-        "individuals_per_100_chunks": 6.1,
-        "spawns_naturally": true,
-        "tier": "uncommon"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "CrocodileEntity",
       "size": {
@@ -7303,30 +7810,6 @@
           "constant": "CROCODILE_DEATH",
           "id": "ow:crocodile_death",
           "path": "crocodile_death"
-        }
-      ],
-      "spawn": {
-        "biome_modifier": "ow:spawn_crocodile",
-        "biomes": [
-          "minecraft:swamp",
-          "ow:cypress_marsh"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 3,
-        "min_count": 1,
-        "weight": 14
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_crocodile",
-          "biomes": [
-            "minecraft:swamp",
-            "ow:cypress_marsh"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 3,
-          "min_count": 1,
-          "weight": 14
         }
       ],
       "taming": {
@@ -8794,63 +9277,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:mangrove_swamp",
-        "biomes": [
-          {
-            "biome": "minecraft:jungle",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.329,
-            "individuals_per_100_chunks": 1.994,
-            "pool_weight": 209,
-            "species_weight": 25,
-            "tier": "rare"
-          },
-          {
-            "biome": "minecraft:mangrove_swamp",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 7.937,
-            "individuals_per_100_chunks": 11.905,
-            "pool_weight": 35,
-            "species_weight": 25,
-            "tier": "uncommon"
-          },
-          {
-            "biome": "minecraft:swamp",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 3.121,
-            "individuals_per_100_chunks": 4.682,
-            "pool_weight": 89,
-            "species_weight": 25,
-            "tier": "uncommon"
-          },
-          {
-            "biome": "ow:canopy_rainforest",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.218,
-            "individuals_per_100_chunks": 1.827,
-            "pool_weight": 228,
-            "species_weight": 25,
-            "tier": "rare"
-          },
-          {
-            "biome": "ow:cypress_marsh",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 5.447,
-            "individuals_per_100_chunks": 8.17,
-            "pool_weight": 51,
-            "species_weight": 25,
-            "tier": "uncommon"
-          }
-        ],
-        "groups_per_100_chunks": 7.937,
-        "individuals_per_100_chunks": 11.905,
-        "spawns_naturally": true,
-        "tier": "uncommon"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "BoaEntity",
       "size": {
@@ -8895,36 +9323,6 @@
           "constant": "BOA_SLITHER",
           "id": "ow:boa_slither",
           "path": "boa_slither"
-        }
-      ],
-      "spawn": {
-        "biome_modifier": "ow:spawn_boa",
-        "biomes": [
-          "minecraft:jungle",
-          "minecraft:mangrove_swamp",
-          "minecraft:swamp",
-          "ow:canopy_rainforest",
-          "ow:cypress_marsh"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 25
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_boa",
-          "biomes": [
-            "minecraft:jungle",
-            "minecraft:mangrove_swamp",
-            "minecraft:swamp",
-            "ow:canopy_rainforest",
-            "ow:cypress_marsh"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 2,
-          "min_count": 1,
-          "weight": 25
         }
       ],
       "taming": {
@@ -9536,33 +9934,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:deep_cold_ocean",
-        "biomes": [
-          {
-            "biome": "minecraft:deep_cold_ocean",
-            "chunk_one_in": 24,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.463,
-            "individuals_per_100_chunks": 0.926,
-            "pool_weight": 10,
-            "species_weight": 10,
-            "tier": "very_rare"
-          },
-          {
-            "biome": "minecraft:deep_frozen_ocean",
-            "chunk_one_in": 24,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.421,
-            "individuals_per_100_chunks": 0.842,
-            "pool_weight": 11,
-            "species_weight": 10,
-            "tier": "very_rare"
-          }
-        ],
-        "groups_per_100_chunks": 0.463,
-        "individuals_per_100_chunks": 0.926,
-        "spawns_naturally": true,
-        "tier": "very_rare"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "OrcaEntity",
       "size": {
@@ -9573,30 +9946,6 @@
         "width": 2.2
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_orca",
-        "biomes": [
-          "minecraft:deep_cold_ocean",
-          "minecraft:deep_frozen_ocean"
-        ],
-        "chunk_one_in": 24,
-        "max_count": 3,
-        "min_count": 1,
-        "weight": 10
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_orca",
-          "biomes": [
-            "minecraft:deep_cold_ocean",
-            "minecraft:deep_frozen_ocean"
-          ],
-          "chunk_one_in": 24,
-          "max_count": 3,
-          "min_count": 1,
-          "weight": 10
-        }
-      ],
       "taming": {
         "advancement": "ow:deep_shadow",
         "breakout": {
@@ -10200,43 +10549,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "ow:baobab_savanna",
-        "biomes": [
-          {
-            "biome": "minecraft:savanna",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.658,
-            "individuals_per_100_chunks": 2.305,
-            "pool_weight": 135,
-            "species_weight": 8,
-            "tier": "very_rare"
-          },
-          {
-            "biome": "minecraft:savanna_plateau",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.589,
-            "individuals_per_100_chunks": 2.06,
-            "pool_weight": 151,
-            "species_weight": 8,
-            "tier": "very_rare"
-          },
-          {
-            "biome": "ow:baobab_savanna",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.684,
-            "individuals_per_100_chunks": 2.393,
-            "pool_weight": 130,
-            "species_weight": 8,
-            "tier": "very_rare"
-          }
-        ],
-        "groups_per_100_chunks": 0.684,
-        "individuals_per_100_chunks": 2.393,
-        "spawns_naturally": true,
-        "tier": "very_rare"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "ElephantEntity",
       "size": {
@@ -10296,32 +10610,6 @@
           "constant": "ELEPHANT_CALL",
           "id": "ow:elephant_call",
           "path": "elephant_call"
-        }
-      ],
-      "spawn": {
-        "biome_modifier": "ow:spawn_elephant",
-        "biomes": [
-          "minecraft:savanna",
-          "minecraft:savanna_plateau",
-          "ow:baobab_savanna"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 5,
-        "min_count": 2,
-        "weight": 8
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_elephant",
-          "biomes": [
-            "minecraft:savanna",
-            "minecraft:savanna_plateau",
-            "ow:baobab_savanna"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 5,
-          "min_count": 2,
-          "weight": 8
         }
       ],
       "taming": {
@@ -11041,23 +11329,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:wooded_badlands",
-        "biomes": [
-          {
-            "biome": "minecraft:wooded_badlands",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.04,
-            "groups_per_100_chunks": 1.389,
-            "individuals_per_100_chunks": 4.861,
-            "pool_weight": 12,
-            "species_weight": 4,
-            "tier": "rare"
-          }
-        ],
-        "groups_per_100_chunks": 1.389,
-        "individuals_per_100_chunks": 4.861,
-        "spawns_naturally": true,
-        "tier": "rare"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "KangarooEntity",
       "size": {
@@ -11068,28 +11341,6 @@
         "width": 1.6
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_kangaroo",
-        "biomes": [
-          "minecraft:wooded_badlands"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 5,
-        "min_count": 2,
-        "weight": 4
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_kangaroo",
-          "biomes": [
-            "minecraft:wooded_badlands"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 5,
-          "min_count": 2,
-          "weight": 4
-        }
-      ],
       "taming": {
         "advancement": "ow:wild_meow",
         "breakout": {
@@ -12150,23 +12401,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:bamboo_jungle",
-        "biomes": [
-          {
-            "biome": "minecraft:bamboo_jungle",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 3.061,
-            "individuals_per_100_chunks": 3.061,
-            "pool_weight": 363,
-            "species_weight": 100,
-            "tier": "uncommon"
-          }
-        ],
-        "groups_per_100_chunks": 3.061,
-        "individuals_per_100_chunks": 3.061,
-        "spawns_naturally": true,
-        "tier": "uncommon"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "RedPandaEntity",
       "size": {
@@ -12177,28 +12413,6 @@
         "width": 0.8
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_red_panda",
-        "biomes": [
-          "minecraft:bamboo_jungle"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 100
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_red_panda",
-          "biomes": [
-            "minecraft:bamboo_jungle"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 1,
-          "min_count": 1,
-          "weight": 100
-        }
-      ],
       "taming": {
         "advancement": "ow:little_fire_fox",
         "breakout": {
@@ -13336,53 +13550,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:sparse_jungle",
-        "biomes": [
-          {
-            "biome": "minecraft:bamboo_jungle",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.765,
-            "individuals_per_100_chunks": 0.765,
-            "pool_weight": 363,
-            "species_weight": 25,
-            "tier": "rare"
-          },
-          {
-            "biome": "minecraft:jungle",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.329,
-            "individuals_per_100_chunks": 1.329,
-            "pool_weight": 209,
-            "species_weight": 25,
-            "tier": "rare"
-          },
-          {
-            "biome": "minecraft:sparse_jungle",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 2.222,
-            "individuals_per_100_chunks": 2.222,
-            "pool_weight": 125,
-            "species_weight": 25,
-            "tier": "rare"
-          },
-          {
-            "biome": "ow:canopy_rainforest",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.218,
-            "individuals_per_100_chunks": 1.218,
-            "pool_weight": 228,
-            "species_weight": 25,
-            "tier": "rare"
-          }
-        ],
-        "groups_per_100_chunks": 2.222,
-        "individuals_per_100_chunks": 2.222,
-        "spawns_naturally": true,
-        "tier": "rare"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "ChameleonEntity",
       "size": {
@@ -13467,34 +13636,6 @@
           "constant": "CHAMELEON_CAMOUFLAGE_BREAK",
           "id": "ow:chameleon_camouflage_break",
           "path": "chameleon_camouflage_break"
-        }
-      ],
-      "spawn": {
-        "biome_modifier": "ow:spawn_chameleon",
-        "biomes": [
-          "minecraft:jungle",
-          "minecraft:sparse_jungle",
-          "minecraft:bamboo_jungle",
-          "ow:canopy_rainforest"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 25
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_chameleon",
-          "biomes": [
-            "minecraft:jungle",
-            "minecraft:sparse_jungle",
-            "minecraft:bamboo_jungle",
-            "ow:canopy_rainforest"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 1,
-          "min_count": 1,
-          "weight": 25
         }
       ],
       "taming": {
@@ -14540,53 +14681,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:sparse_jungle",
-        "biomes": [
-          {
-            "biome": "minecraft:bamboo_jungle",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.612,
-            "individuals_per_100_chunks": 0.918,
-            "pool_weight": 363,
-            "species_weight": 20,
-            "tier": "very_rare"
-          },
-          {
-            "biome": "minecraft:jungle",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.063,
-            "individuals_per_100_chunks": 1.595,
-            "pool_weight": 209,
-            "species_weight": 20,
-            "tier": "rare"
-          },
-          {
-            "biome": "minecraft:sparse_jungle",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.778,
-            "individuals_per_100_chunks": 2.667,
-            "pool_weight": 125,
-            "species_weight": 20,
-            "tier": "rare"
-          },
-          {
-            "biome": "ow:canopy_rainforest",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.975,
-            "individuals_per_100_chunks": 1.462,
-            "pool_weight": 228,
-            "species_weight": 20,
-            "tier": "rare"
-          }
-        ],
-        "groups_per_100_chunks": 1.778,
-        "individuals_per_100_chunks": 2.667,
-        "spawns_naturally": true,
-        "tier": "rare"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "TarantulaEntity",
       "size": {
@@ -14651,34 +14747,6 @@
           "constant": "TARANTULA_EAT",
           "id": "ow:tarantula_eat",
           "path": "tarantula_eat"
-        }
-      ],
-      "spawn": {
-        "biome_modifier": "ow:spawn_tarantula",
-        "biomes": [
-          "minecraft:jungle",
-          "minecraft:sparse_jungle",
-          "minecraft:bamboo_jungle",
-          "ow:canopy_rainforest"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 20
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_tarantula",
-          "biomes": [
-            "minecraft:jungle",
-            "minecraft:sparse_jungle",
-            "minecraft:bamboo_jungle",
-            "ow:canopy_rainforest"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 2,
-          "min_count": 1,
-          "weight": 20
         }
       ],
       "taming": {
@@ -15179,53 +15247,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:sparse_jungle",
-        "biomes": [
-          {
-            "biome": "minecraft:bamboo_jungle",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.551,
-            "individuals_per_100_chunks": 0.551,
-            "pool_weight": 363,
-            "species_weight": 18,
-            "tier": "very_rare"
-          },
-          {
-            "biome": "minecraft:jungle",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.957,
-            "individuals_per_100_chunks": 0.957,
-            "pool_weight": 209,
-            "species_weight": 18,
-            "tier": "rare"
-          },
-          {
-            "biome": "minecraft:sparse_jungle",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.956,
-            "individuals_per_100_chunks": 2.933,
-            "pool_weight": 125,
-            "species_weight": 22,
-            "tier": "rare"
-          },
-          {
-            "biome": "ow:canopy_rainforest",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.877,
-            "individuals_per_100_chunks": 0.877,
-            "pool_weight": 228,
-            "species_weight": 18,
-            "tier": "rare"
-          }
-        ],
-        "groups_per_100_chunks": 1.956,
-        "individuals_per_100_chunks": 2.933,
-        "spawns_naturally": true,
-        "tier": "rare"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "GorillaEntity",
       "size": {
@@ -15236,42 +15259,6 @@
         "width": 1.5
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_gorilla",
-        "biomes": [
-          "minecraft:jungle",
-          "minecraft:bamboo_jungle",
-          "ow:canopy_rainforest"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 18
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_gorilla",
-          "biomes": [
-            "minecraft:jungle",
-            "minecraft:bamboo_jungle",
-            "ow:canopy_rainforest"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 1,
-          "min_count": 1,
-          "weight": 18
-        },
-        {
-          "biome_modifier": "ow:spawn_gorilla_sparse",
-          "biomes": [
-            "minecraft:sparse_jungle"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 2,
-          "min_count": 1,
-          "weight": 22
-        }
-      ],
       "taming": {
         "advancement": "ow:silverback",
         "breakout": {
@@ -15834,43 +15821,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "ow:baobab_savanna",
-        "biomes": [
-          {
-            "biome": "minecraft:savanna",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 2.469,
-            "individuals_per_100_chunks": 7.407,
-            "pool_weight": 135,
-            "species_weight": 30,
-            "tier": "rare"
-          },
-          {
-            "biome": "minecraft:savanna_plateau",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 2.208,
-            "individuals_per_100_chunks": 6.623,
-            "pool_weight": 151,
-            "species_weight": 30,
-            "tier": "rare"
-          },
-          {
-            "biome": "ow:baobab_savanna",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 2.564,
-            "individuals_per_100_chunks": 7.692,
-            "pool_weight": 130,
-            "species_weight": 30,
-            "tier": "rare"
-          }
-        ],
-        "groups_per_100_chunks": 2.564,
-        "individuals_per_100_chunks": 7.692,
-        "spawns_naturally": true,
-        "tier": "rare"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "HippopotamusEntity",
       "size": {
@@ -15881,32 +15833,6 @@
         "width": 1.8
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_hippopotamus",
-        "biomes": [
-          "minecraft:savanna",
-          "minecraft:savanna_plateau",
-          "ow:baobab_savanna"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 4,
-        "min_count": 2,
-        "weight": 30
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_hippopotamus",
-          "biomes": [
-            "minecraft:savanna",
-            "minecraft:savanna_plateau",
-            "ow:baobab_savanna"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 4,
-          "min_count": 2,
-          "weight": 30
-        }
-      ],
       "taming": {
         "advancement": "ow:river_giant",
         "breakout": {
@@ -16546,43 +16472,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "ow:baobab_savanna",
-        "biomes": [
-          {
-            "biome": "minecraft:savanna",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.658,
-            "individuals_per_100_chunks": 1.975,
-            "pool_weight": 135,
-            "species_weight": 8,
-            "tier": "very_rare"
-          },
-          {
-            "biome": "minecraft:savanna_plateau",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.589,
-            "individuals_per_100_chunks": 1.766,
-            "pool_weight": 151,
-            "species_weight": 8,
-            "tier": "very_rare"
-          },
-          {
-            "biome": "ow:baobab_savanna",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.684,
-            "individuals_per_100_chunks": 2.051,
-            "pool_weight": 130,
-            "species_weight": 8,
-            "tier": "very_rare"
-          }
-        ],
-        "groups_per_100_chunks": 0.684,
-        "individuals_per_100_chunks": 2.051,
-        "spawns_naturally": true,
-        "tier": "very_rare"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "LionEntity",
       "size": {
@@ -16593,32 +16484,6 @@
         "width": 1.3
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_lion",
-        "biomes": [
-          "minecraft:savanna",
-          "minecraft:savanna_plateau",
-          "ow:baobab_savanna"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 4,
-        "min_count": 2,
-        "weight": 8
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_lion",
-          "biomes": [
-            "minecraft:savanna",
-            "minecraft:savanna_plateau",
-            "ow:baobab_savanna"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 4,
-          "min_count": 2,
-          "weight": 8
-        }
-      ],
       "taming": {
         "advancement": "ow:king_of_the_savanna",
         "breakout": {
@@ -17986,43 +17851,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:cherry_grove",
-        "biomes": [
-          {
-            "biome": "minecraft:cherry_grove",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 3.175,
-            "individuals_per_100_chunks": 9.524,
-            "pool_weight": 7,
-            "species_weight": 2,
-            "tier": "uncommon"
-          },
-          {
-            "biome": "minecraft:flower_forest",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 2.058,
-            "individuals_per_100_chunks": 6.173,
-            "pool_weight": 54,
-            "species_weight": 10,
-            "tier": "rare"
-          },
-          {
-            "biome": "minecraft:meadow",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.17,
-            "individuals_per_100_chunks": 3.509,
-            "pool_weight": 19,
-            "species_weight": 2,
-            "tier": "rare"
-          }
-        ],
-        "groups_per_100_chunks": 3.175,
-        "individuals_per_100_chunks": 9.524,
-        "spawns_naturally": true,
-        "tier": "uncommon"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "PeacockEntity",
       "size": {
@@ -18062,39 +17892,6 @@
           "constant": "PEACOCK_FAN",
           "id": "ow:peacock_fan",
           "path": "peacock_fan"
-        }
-      ],
-      "spawn": {
-        "biome_modifier": "ow:spawn_peacock",
-        "biomes": [
-          "minecraft:flower_forest"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 4,
-        "min_count": 2,
-        "weight": 10
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_peacock",
-          "biomes": [
-            "minecraft:flower_forest"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 4,
-          "min_count": 2,
-          "weight": 10
-        },
-        {
-          "biome_modifier": "ow:spawn_peacock_meadow",
-          "biomes": [
-            "minecraft:meadow",
-            "minecraft:cherry_grove"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 4,
-          "min_count": 2,
-          "weight": 2
         }
       ],
       "taming": {
@@ -19336,43 +19133,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "ow:baobab_savanna",
-        "biomes": [
-          {
-            "biome": "minecraft:savanna",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.646,
-            "individuals_per_100_chunks": 4.938,
-            "pool_weight": 135,
-            "species_weight": 20,
-            "tier": "rare"
-          },
-          {
-            "biome": "minecraft:savanna_plateau",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.472,
-            "individuals_per_100_chunks": 4.415,
-            "pool_weight": 151,
-            "species_weight": 20,
-            "tier": "rare"
-          },
-          {
-            "biome": "ow:baobab_savanna",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.709,
-            "individuals_per_100_chunks": 5.128,
-            "pool_weight": 130,
-            "species_weight": 20,
-            "tier": "rare"
-          }
-        ],
-        "groups_per_100_chunks": 1.709,
-        "individuals_per_100_chunks": 5.128,
-        "spawns_naturally": true,
-        "tier": "rare"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "GiraffeEntity",
       "size": {
@@ -19383,32 +19145,6 @@
         "width": 1.6
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_giraffe",
-        "biomes": [
-          "minecraft:savanna",
-          "minecraft:savanna_plateau",
-          "ow:baobab_savanna"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 4,
-        "min_count": 2,
-        "weight": 20
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_giraffe",
-          "biomes": [
-            "minecraft:savanna",
-            "minecraft:savanna_plateau",
-            "ow:baobab_savanna"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 4,
-          "min_count": 2,
-          "weight": 20
-        }
-      ],
       "taming": {
         "advancement": "ow:watchtower",
         "breakout": {
@@ -20613,43 +20349,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:beach",
-        "biomes": [
-          {
-            "biome": "minecraft:beach",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 3.175,
-            "individuals_per_100_chunks": 3.175,
-            "pool_weight": 7,
-            "species_weight": 2,
-            "tier": "uncommon"
-          },
-          {
-            "biome": "minecraft:savanna",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.412,
-            "individuals_per_100_chunks": 0.617,
-            "pool_weight": 135,
-            "species_weight": 5,
-            "tier": "very_rare"
-          },
-          {
-            "biome": "minecraft:savanna_plateau",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.368,
-            "individuals_per_100_chunks": 0.552,
-            "pool_weight": 151,
-            "species_weight": 5,
-            "tier": "very_rare"
-          }
-        ],
-        "groups_per_100_chunks": 3.175,
-        "individuals_per_100_chunks": 3.175,
-        "spawns_naturally": true,
-        "tier": "uncommon"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "KomodoDragonEntity",
       "size": {
@@ -20660,40 +20361,6 @@
         "width": 1.5
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_komodo_dragon",
-        "biomes": [
-          "minecraft:savanna",
-          "minecraft:savanna_plateau"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 5
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_komodo_dragon",
-          "biomes": [
-            "minecraft:savanna",
-            "minecraft:savanna_plateau"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 2,
-          "min_count": 1,
-          "weight": 5
-        },
-        {
-          "biome_modifier": "ow:spawn_komodo_dragon_beach",
-          "biomes": [
-            "minecraft:beach"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 1,
-          "min_count": 1,
-          "weight": 2
-        }
-      ],
       "taming": {
         "advancement": "ow:living_venom",
         "breakout": {
@@ -23051,43 +22718,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "ow:baobab_savanna",
-        "biomes": [
-          {
-            "biome": "minecraft:savanna",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.494,
-            "individuals_per_100_chunks": 0.741,
-            "pool_weight": 135,
-            "species_weight": 6,
-            "tier": "very_rare"
-          },
-          {
-            "biome": "minecraft:savanna_plateau",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.442,
-            "individuals_per_100_chunks": 0.662,
-            "pool_weight": 151,
-            "species_weight": 6,
-            "tier": "very_rare"
-          },
-          {
-            "biome": "ow:baobab_savanna",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.513,
-            "individuals_per_100_chunks": 0.769,
-            "pool_weight": 130,
-            "species_weight": 6,
-            "tier": "very_rare"
-          }
-        ],
-        "groups_per_100_chunks": 0.513,
-        "individuals_per_100_chunks": 0.769,
-        "spawns_naturally": true,
-        "tier": "very_rare"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "RhinocerosEntity",
       "size": {
@@ -23098,32 +22730,6 @@
         "width": 1.9
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_rhinoceros",
-        "biomes": [
-          "minecraft:savanna",
-          "minecraft:savanna_plateau",
-          "ow:baobab_savanna"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 6
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_rhinoceros",
-          "biomes": [
-            "minecraft:savanna",
-            "minecraft:savanna_plateau",
-            "ow:baobab_savanna"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 2,
-          "min_count": 1,
-          "weight": 6
-        }
-      ],
       "taming": {
         "advancement": "ow:living_ram",
         "breakout": {
@@ -24285,33 +23891,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:snowy_beach",
-        "biomes": [
-          {
-            "biome": "minecraft:frozen_ocean",
-            "chunk_one_in": 3,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 2.778,
-            "individuals_per_100_chunks": 8.333,
-            "pool_weight": 4,
-            "species_weight": 3,
-            "tier": "rare"
-          },
-          {
-            "biome": "minecraft:snowy_beach",
-            "chunk_one_in": 3,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 3.704,
-            "individuals_per_100_chunks": 11.111,
-            "pool_weight": 3,
-            "species_weight": 3,
-            "tier": "uncommon"
-          }
-        ],
-        "groups_per_100_chunks": 3.704,
-        "individuals_per_100_chunks": 11.111,
-        "spawns_naturally": true,
-        "tier": "uncommon"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "WalrusEntity",
       "size": {
@@ -24322,30 +23903,6 @@
         "width": 1.8
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_walrus",
-        "biomes": [
-          "minecraft:snowy_beach",
-          "minecraft:frozen_ocean"
-        ],
-        "chunk_one_in": 3,
-        "max_count": 4,
-        "min_count": 2,
-        "weight": 3
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_walrus",
-          "biomes": [
-            "minecraft:snowy_beach",
-            "minecraft:frozen_ocean"
-          ],
-          "chunk_one_in": 3,
-          "max_count": 4,
-          "min_count": 2,
-          "weight": 3
-        }
-      ],
       "taming": {
         "advancement": "ow:large_teeth",
         "breakout": {
@@ -25494,73 +25051,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:desert",
-        "biomes": [
-          {
-            "biome": "minecraft:badlands",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.03,
-            "groups_per_100_chunks": 1.546,
-            "individuals_per_100_chunks": 3.093,
-            "pool_weight": 12,
-            "species_weight": 6,
-            "tier": "rare"
-          },
-          {
-            "biome": "minecraft:desert",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 6.667,
-            "individuals_per_100_chunks": 13.333,
-            "pool_weight": 10,
-            "species_weight": 6,
-            "tier": "uncommon"
-          },
-          {
-            "biome": "minecraft:eroded_badlands",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.03,
-            "groups_per_100_chunks": 1.546,
-            "individuals_per_100_chunks": 3.093,
-            "pool_weight": 12,
-            "species_weight": 6,
-            "tier": "rare"
-          },
-          {
-            "biome": "minecraft:savanna",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.494,
-            "individuals_per_100_chunks": 0.988,
-            "pool_weight": 135,
-            "species_weight": 6,
-            "tier": "very_rare"
-          },
-          {
-            "biome": "minecraft:savanna_plateau",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.442,
-            "individuals_per_100_chunks": 0.883,
-            "pool_weight": 151,
-            "species_weight": 6,
-            "tier": "very_rare"
-          },
-          {
-            "biome": "ow:baobab_savanna",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.513,
-            "individuals_per_100_chunks": 1.026,
-            "pool_weight": 130,
-            "species_weight": 6,
-            "tier": "very_rare"
-          }
-        ],
-        "groups_per_100_chunks": 6.667,
-        "individuals_per_100_chunks": 13.333,
-        "spawns_naturally": true,
-        "tier": "uncommon"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "VultureEntity",
       "size": {
@@ -25571,38 +25063,6 @@
         "width": 0.7
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_vulture",
-        "biomes": [
-          "minecraft:savanna",
-          "minecraft:savanna_plateau",
-          "ow:baobab_savanna",
-          "minecraft:badlands",
-          "minecraft:eroded_badlands",
-          "minecraft:desert"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 3,
-        "min_count": 1,
-        "weight": 6
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_vulture",
-          "biomes": [
-            "minecraft:savanna",
-            "minecraft:savanna_plateau",
-            "ow:baobab_savanna",
-            "minecraft:badlands",
-            "minecraft:eroded_badlands",
-            "minecraft:desert"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 3,
-          "min_count": 1,
-          "weight": 6
-        }
-      ],
       "taming": {
         "advancement": "ow:eyes_in_the_sky",
         "breakout": {
@@ -26746,23 +26206,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "ow:canopy_rainforest",
-        "biomes": [
-          {
-            "biome": "ow:canopy_rainforest",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 1.462,
-            "individuals_per_100_chunks": 2.924,
-            "pool_weight": 228,
-            "species_weight": 30,
-            "tier": "rare"
-          }
-        ],
-        "groups_per_100_chunks": 1.462,
-        "individuals_per_100_chunks": 2.924,
-        "spawns_naturally": true,
-        "tier": "rare"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "ToucanEntity",
       "size": {
@@ -26773,28 +26218,6 @@
         "width": 0.6
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_toucan",
-        "biomes": [
-          "ow:canopy_rainforest"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 3,
-        "min_count": 1,
-        "weight": 30
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_toucan",
-          "biomes": [
-            "ow:canopy_rainforest"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 3,
-          "min_count": 1,
-          "weight": 30
-        }
-      ],
       "taming": {
         "advancement": "ow:tropical_crown",
         "breakout": {
@@ -28033,63 +27456,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "minecraft:stony_peaks",
-        "biomes": [
-          {
-            "biome": "minecraft:jagged_peaks",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 7.843,
-            "individuals_per_100_chunks": 11.765,
-            "pool_weight": 17,
-            "species_weight": 12,
-            "tier": "uncommon"
-          },
-          {
-            "biome": "minecraft:meadow",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 7.018,
-            "individuals_per_100_chunks": 10.526,
-            "pool_weight": 19,
-            "species_weight": 12,
-            "tier": "uncommon"
-          },
-          {
-            "biome": "minecraft:stony_peaks",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 11.111,
-            "individuals_per_100_chunks": 16.667,
-            "pool_weight": 12,
-            "species_weight": 12,
-            "tier": "common"
-          },
-          {
-            "biome": "minecraft:windswept_gravelly_hills",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 2.339,
-            "individuals_per_100_chunks": 3.509,
-            "pool_weight": 57,
-            "species_weight": 12,
-            "tier": "rare"
-          },
-          {
-            "biome": "minecraft:windswept_hills",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 2.339,
-            "individuals_per_100_chunks": 3.509,
-            "pool_weight": 57,
-            "species_weight": 12,
-            "tier": "rare"
-          }
-        ],
-        "groups_per_100_chunks": 11.111,
-        "individuals_per_100_chunks": 16.667,
-        "spawns_naturally": true,
-        "tier": "common"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "CondorEntity",
       "size": {
@@ -28100,36 +27468,6 @@
         "width": 1.5
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_condor",
-        "biomes": [
-          "minecraft:jagged_peaks",
-          "minecraft:stony_peaks",
-          "minecraft:windswept_hills",
-          "minecraft:windswept_gravelly_hills",
-          "minecraft:meadow"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 12
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_condor",
-          "biomes": [
-            "minecraft:jagged_peaks",
-            "minecraft:stony_peaks",
-            "minecraft:windswept_hills",
-            "minecraft:windswept_gravelly_hills",
-            "minecraft:meadow"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 2,
-          "min_count": 1,
-          "weight": 12
-        }
-      ],
       "taming": {
         "advancement": "ow:lord_of_the_peaks",
         "breakout": {
@@ -29365,28 +28703,6 @@
         "width": 2.6
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_colossal_squid",
-        "biomes": [
-          "minecraft:deep_cold_ocean"
-        ],
-        "chunk_one_in": 24,
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 2
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_colossal_squid",
-          "biomes": [
-            "minecraft:deep_cold_ocean"
-          ],
-          "chunk_one_in": 24,
-          "max_count": 1,
-          "min_count": 1,
-          "weight": 2
-        }
-      ],
       "taming": {
         "advancement": "ow:abyssal_terror",
         "breakout": {
@@ -30466,40 +29782,6 @@
         "width": 2.6
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_whale",
-        "biomes": [
-          "minecraft:ocean",
-          "minecraft:deep_ocean",
-          "minecraft:cold_ocean",
-          "minecraft:deep_cold_ocean",
-          "minecraft:lukewarm_ocean",
-          "minecraft:deep_lukewarm_ocean",
-          "minecraft:warm_ocean"
-        ],
-        "chunk_one_in": 32,
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 3
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_whale",
-          "biomes": [
-            "minecraft:ocean",
-            "minecraft:deep_ocean",
-            "minecraft:cold_ocean",
-            "minecraft:deep_cold_ocean",
-            "minecraft:lukewarm_ocean",
-            "minecraft:deep_lukewarm_ocean",
-            "minecraft:warm_ocean"
-          ],
-          "chunk_one_in": 32,
-          "max_count": 1,
-          "min_count": 1,
-          "weight": 3
-        }
-      ],
       "taming": {
         "advancement": "ow:ocean_giant",
         "breakout": {
@@ -31583,32 +30865,6 @@
         "width": 2.0
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_manta",
-        "biomes": [
-          "minecraft:lukewarm_ocean",
-          "minecraft:deep_lukewarm_ocean",
-          "minecraft:warm_ocean"
-        ],
-        "chunk_one_in": 10,
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 3
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_manta",
-          "biomes": [
-            "minecraft:lukewarm_ocean",
-            "minecraft:deep_lukewarm_ocean",
-            "minecraft:warm_ocean"
-          ],
-          "chunk_one_in": 10,
-          "max_count": 2,
-          "min_count": 1,
-          "weight": 3
-        }
-      ],
       "taming": {
         "advancement": "ow:ocean_beauty",
         "breakout": {
@@ -32056,6 +31312,7 @@
         "SEGMENT_COUNT": 6,
         "SOMNOLENCE_LOSS_INTERVAL": 2,
         "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 4,
+        "SPAWN_CHUNK_ONE_IN": 2,
         "TAIL_DRIFT_LEVELS": 6,
         "TAMING_EXPERIENCE": 110.0,
         "ULTIMATE_KILLS_REQUIRED": 5
@@ -32116,9 +31373,9 @@
         "created": "2026-12-12T20:01:29.8418629+01:00",
         "created_date": "2026-12-12",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/OarfishEntity.java",
-        "last_modified": "2026-12-12T20:16:00.8896022+01:00",
-        "last_modified_date": "2026-12-12",
-        "size_bytes": 53712
+        "last_modified": "2026-12-19T14:25:50.4587614+01:00",
+        "last_modified_date": "2026-12-19",
+        "size_bytes": 54337
       },
       "id": "ow:oarfish",
       "loot": {
@@ -33863,32 +33120,6 @@
           "path": "jellyfish_electrified"
         }
       ],
-      "spawn": {
-        "biome_modifier": "ow:spawn_jellyfish",
-        "biomes": [
-          "minecraft:warm_ocean",
-          "minecraft:lukewarm_ocean",
-          "minecraft:deep_lukewarm_ocean"
-        ],
-        "chunk_one_in": 3,
-        "max_count": 8,
-        "min_count": 3,
-        "weight": 6
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_jellyfish",
-          "biomes": [
-            "minecraft:warm_ocean",
-            "minecraft:lukewarm_ocean",
-            "minecraft:deep_lukewarm_ocean"
-          ],
-          "chunk_one_in": 3,
-          "max_count": 8,
-          "min_count": 3,
-          "weight": 6
-        }
-      ],
       "taming": {
         "advancement": "ow:living_current",
         "breakout": {
@@ -35045,23 +34276,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "ow:canopy_rainforest",
-        "biomes": [
-          {
-            "biome": "ow:canopy_rainforest",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.731,
-            "individuals_per_100_chunks": 0.731,
-            "pool_weight": 228,
-            "species_weight": 15,
-            "tier": "very_rare"
-          }
-        ],
-        "groups_per_100_chunks": 0.731,
-        "individuals_per_100_chunks": 0.731,
-        "spawns_naturally": true,
-        "tier": "very_rare"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "SlothEntity",
       "size": {
@@ -35146,28 +34362,6 @@
           "constant": "SLOTH_REWIND_END",
           "id": "ow:sloth_rewind_end",
           "path": "sloth_rewind_end"
-        }
-      ],
-      "spawn": {
-        "biome_modifier": "ow:spawn_sloth",
-        "biomes": [
-          "ow:canopy_rainforest"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 15
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_sloth",
-          "biomes": [
-            "ow:canopy_rainforest"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 1,
-          "min_count": 1,
-          "weight": 15
         }
       ],
       "taming": {
@@ -36398,23 +35592,8 @@
       },
       "probe_resolved": true,
       "rarity": {
-        "best_biome": "ow:canopy_rainforest",
-        "biomes": [
-          {
-            "biome": "ow:canopy_rainforest",
-            "chunk_one_in": 1,
-            "creature_spawn_probability": 0.1,
-            "groups_per_100_chunks": 0.731,
-            "individuals_per_100_chunks": 1.096,
-            "pool_weight": 228,
-            "species_weight": 15,
-            "tier": "very_rare"
-          }
-        ],
-        "groups_per_100_chunks": 0.731,
-        "individuals_per_100_chunks": 1.096,
-        "spawns_naturally": true,
-        "tier": "very_rare"
+        "spawns_naturally": false,
+        "tier": "none"
       },
       "simple_class": "OrangutanEntity",
       "size": {
@@ -36425,28 +35604,6 @@
         "width": 1.5
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_orangutan",
-        "biomes": [
-          "ow:canopy_rainforest"
-        ],
-        "chunk_one_in": 1,
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 15
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_orangutan",
-          "biomes": [
-            "ow:canopy_rainforest"
-          ],
-          "chunk_one_in": 1,
-          "max_count": 2,
-          "min_count": 1,
-          "weight": 15
-        }
-      ],
       "taming": {
         "advancement": "ow:lord_of_the_canopy",
         "breakout": {
@@ -40081,32 +39238,6 @@
         "width": 1.9
       },
       "sounds": [],
-      "spawn": {
-        "biome_modifier": "ow:spawn_hammerhead_shark",
-        "biomes": [
-          "minecraft:lukewarm_ocean",
-          "minecraft:deep_lukewarm_ocean",
-          "minecraft:warm_ocean"
-        ],
-        "chunk_one_in": 12,
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 3
-      },
-      "spawns": [
-        {
-          "biome_modifier": "ow:spawn_hammerhead_shark",
-          "biomes": [
-            "minecraft:lukewarm_ocean",
-            "minecraft:deep_lukewarm_ocean",
-            "minecraft:warm_ocean"
-          ],
-          "chunk_one_in": 12,
-          "max_count": 2,
-          "min_count": 1,
-          "weight": 3
-        }
-      ],
       "taming": {
         "advancement": "ow:bounty_hunter",
         "breakout": {
@@ -43389,6 +42520,181 @@
       "translation_key": "item.ow.baobab_chest_boat"
     },
     {
+      "class": "SignItem",
+      "fire_resistant": false,
+      "id": "ow:pine_sign",
+      "max_damage": 0,
+      "max_stack_size": 16,
+      "names": {
+        "fr_fr": "Pancarte en pin"
+      },
+      "path": "pine_sign",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pine_sign"
+    },
+    {
+      "class": "HangingSignItem",
+      "fire_resistant": false,
+      "id": "ow:pine_hanging_sign",
+      "max_damage": 0,
+      "max_stack_size": 16,
+      "names": {
+        "fr_fr": "Pancarte suspendue en pin"
+      },
+      "path": "pine_hanging_sign",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pine_hanging_sign"
+    },
+    {
+      "class": "BoatItem",
+      "fire_resistant": false,
+      "id": "ow:pine_boat",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bateau en pin"
+      },
+      "path": "pine_boat",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.pine_boat"
+    },
+    {
+      "class": "BoatItem",
+      "fire_resistant": false,
+      "id": "ow:pine_chest_boat",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bateau en pin avec coffre"
+      },
+      "path": "pine_chest_boat",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.pine_chest_boat"
+    },
+    {
+      "class": "SignItem",
+      "fire_resistant": false,
+      "id": "ow:palm_sign",
+      "max_damage": 0,
+      "max_stack_size": 16,
+      "names": {
+        "fr_fr": "Pancarte en palmier"
+      },
+      "path": "palm_sign",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.palm_sign"
+    },
+    {
+      "class": "HangingSignItem",
+      "fire_resistant": false,
+      "id": "ow:palm_hanging_sign",
+      "max_damage": 0,
+      "max_stack_size": 16,
+      "names": {
+        "fr_fr": "Pancarte suspendue en palmier"
+      },
+      "path": "palm_hanging_sign",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.palm_hanging_sign"
+    },
+    {
+      "class": "BoatItem",
+      "fire_resistant": false,
+      "id": "ow:palm_boat",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bateau en palmier"
+      },
+      "path": "palm_boat",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.palm_boat"
+    },
+    {
+      "class": "BoatItem",
+      "fire_resistant": false,
+      "id": "ow:palm_chest_boat",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bateau en palmier avec coffre"
+      },
+      "path": "palm_chest_boat",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.palm_chest_boat"
+    },
+    {
+      "class": "ItemNameBlockItem",
+      "fire_resistant": false,
+      "food": {
+        "can_always_eat": false,
+        "eat_seconds": 0.8,
+        "nutrition": 3,
+        "saturation": 3.0
+      },
+      "id": "ow:dates",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Dattes"
+      },
+      "path": "dates",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.dates"
+    },
+    {
+      "class": "SignItem",
+      "fire_resistant": false,
+      "id": "ow:willow_sign",
+      "max_damage": 0,
+      "max_stack_size": 16,
+      "names": {
+        "fr_fr": "Pancarte en saule"
+      },
+      "path": "willow_sign",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.willow_sign"
+    },
+    {
+      "class": "HangingSignItem",
+      "fire_resistant": false,
+      "id": "ow:willow_hanging_sign",
+      "max_damage": 0,
+      "max_stack_size": 16,
+      "names": {
+        "fr_fr": "Pancarte suspendue en saule"
+      },
+      "path": "willow_hanging_sign",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.willow_hanging_sign"
+    },
+    {
+      "class": "BoatItem",
+      "fire_resistant": false,
+      "id": "ow:willow_boat",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bateau en saule"
+      },
+      "path": "willow_boat",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.willow_boat"
+    },
+    {
+      "class": "BoatItem",
+      "fire_resistant": false,
+      "id": "ow:willow_chest_boat",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bateau en saule avec coffre"
+      },
+      "path": "willow_chest_boat",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.willow_chest_boat"
+    },
+    {
       "class": "BlockItem",
       "fire_resistant": false,
       "id": "ow:lavender",
@@ -43413,6 +42719,32 @@
       "path": "camellia",
       "rarity": "COMMON",
       "translation_key": "block.ow.camellia"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:abyss_bulbs",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bulbes abyssaux"
+      },
+      "path": "abyss_bulbs",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.abyss_bulbs"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:reed",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Roseau"
+      },
+      "path": "reed",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.reed"
     },
     {
       "class": "BlockItem",
@@ -44473,12 +43805,597 @@
       "path": "baobab_pressure_plate",
       "rarity": "COMMON",
       "translation_key": "block.ow.baobab_pressure_plate"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:pine_log",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bûche de pin"
+      },
+      "path": "pine_log",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pine_log"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:pine_wood",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bois de pin"
+      },
+      "path": "pine_wood",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pine_wood"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:stripped_pine_log",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bûche de pin écorcée"
+      },
+      "path": "stripped_pine_log",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.stripped_pine_log"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:stripped_pine_wood",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bois de pin écorcé"
+      },
+      "path": "stripped_pine_wood",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.stripped_pine_wood"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:pine_planks",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Planches de pin"
+      },
+      "path": "pine_planks",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pine_planks"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:pine_leaves",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Feuilles de pin"
+      },
+      "path": "pine_leaves",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pine_leaves"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:pine_sapling",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Pousse de pin"
+      },
+      "path": "pine_sapling",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pine_sapling"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:pine_stairs",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Escalier en pin"
+      },
+      "path": "pine_stairs",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pine_stairs"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:pine_slab",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Dalle en pin"
+      },
+      "path": "pine_slab",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pine_slab"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:pine_fence",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Barrière en pin"
+      },
+      "path": "pine_fence",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pine_fence"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:pine_fence_gate",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Portillon en pin"
+      },
+      "path": "pine_fence_gate",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pine_fence_gate"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:pine_door",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Porte en pin"
+      },
+      "path": "pine_door",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pine_door"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:pine_trapdoor",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Trappe en pin"
+      },
+      "path": "pine_trapdoor",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pine_trapdoor"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:pine_button",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bouton en pin"
+      },
+      "path": "pine_button",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pine_button"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:pine_pressure_plate",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Plaque de pression en pin"
+      },
+      "path": "pine_pressure_plate",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pine_pressure_plate"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:palm_log",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bûche de palmier"
+      },
+      "path": "palm_log",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.palm_log"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:palm_wood",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bois de palmier"
+      },
+      "path": "palm_wood",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.palm_wood"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:stripped_palm_log",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bûche de palmier écorcée"
+      },
+      "path": "stripped_palm_log",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.stripped_palm_log"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:stripped_palm_wood",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bois de palmier écorcé"
+      },
+      "path": "stripped_palm_wood",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.stripped_palm_wood"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:palm_planks",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Planches de palmier"
+      },
+      "path": "palm_planks",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.palm_planks"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:palm_leaves",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Palmes"
+      },
+      "path": "palm_leaves",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.palm_leaves"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:palm_sapling",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Pousse de palmier"
+      },
+      "path": "palm_sapling",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.palm_sapling"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:palm_stairs",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Escalier en palmier"
+      },
+      "path": "palm_stairs",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.palm_stairs"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:palm_slab",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Dalle en palmier"
+      },
+      "path": "palm_slab",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.palm_slab"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:palm_fence",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Barrière en palmier"
+      },
+      "path": "palm_fence",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.palm_fence"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:palm_fence_gate",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Portillon en palmier"
+      },
+      "path": "palm_fence_gate",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.palm_fence_gate"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:palm_door",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Porte en palmier"
+      },
+      "path": "palm_door",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.palm_door"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:palm_trapdoor",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Trappe en palmier"
+      },
+      "path": "palm_trapdoor",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.palm_trapdoor"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:palm_button",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bouton en palmier"
+      },
+      "path": "palm_button",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.palm_button"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:palm_pressure_plate",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Plaque de pression en palmier"
+      },
+      "path": "palm_pressure_plate",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.palm_pressure_plate"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:willow_log",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bûche de saule"
+      },
+      "path": "willow_log",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.willow_log"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:willow_wood",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bois de saule"
+      },
+      "path": "willow_wood",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.willow_wood"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:stripped_willow_log",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bûche de saule écorcée"
+      },
+      "path": "stripped_willow_log",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.stripped_willow_log"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:stripped_willow_wood",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bois de saule écorcé"
+      },
+      "path": "stripped_willow_wood",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.stripped_willow_wood"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:willow_planks",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Planches de saule"
+      },
+      "path": "willow_planks",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.willow_planks"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:willow_leaves",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Feuilles de saule"
+      },
+      "path": "willow_leaves",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.willow_leaves"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:willow_sapling",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Pousse de saule"
+      },
+      "path": "willow_sapling",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.willow_sapling"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:willow_stairs",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Escalier en saule"
+      },
+      "path": "willow_stairs",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.willow_stairs"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:willow_slab",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Dalle en saule"
+      },
+      "path": "willow_slab",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.willow_slab"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:willow_fence",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Barrière en saule"
+      },
+      "path": "willow_fence",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.willow_fence"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:willow_fence_gate",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Portillon en saule"
+      },
+      "path": "willow_fence_gate",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.willow_fence_gate"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:willow_door",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Porte en saule"
+      },
+      "path": "willow_door",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.willow_door"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:willow_trapdoor",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Trappe en saule"
+      },
+      "path": "willow_trapdoor",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.willow_trapdoor"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:willow_button",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bouton en saule"
+      },
+      "path": "willow_button",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.willow_button"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:willow_pressure_plate",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Plaque de pression en saule"
+      },
+      "path": "willow_pressure_plate",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.willow_pressure_plate"
     }
   ],
   "meta": {
     "generator": "OW Wiki Data",
     "languages": {
-      "fr_fr": 1863
+      "fr_fr": 1933
     },
     "mod_id": "ow",
     "mod_version": "0.0.1",
@@ -47052,6 +46969,790 @@
     },
     {
       "type": "minecraft:crafting_shaped",
+      "id": "ow:palm_boat",
+      "ingredients": [
+        "ow:palm_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "boat",
+        "key": {
+          "#": {
+            "item": "ow:palm_planks"
+          }
+        },
+        "pattern": [
+          "# #",
+          "###"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:palm_boat"
+        }
+      },
+      "result": "ow:palm_boat",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Bateau en palmier"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:palm_button",
+      "ingredients": [
+        "ow:palm_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "redstone",
+        "group": "palm_planks",
+        "ingredients": [
+          {
+            "item": "ow:palm_planks"
+          }
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:palm_button"
+        }
+      },
+      "result": "ow:palm_button",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:palm_chest_boat",
+      "ingredients": [
+        "minecraft:chest",
+        "ow:palm_boat"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "group": "chest_boat",
+        "ingredients": [
+          {
+            "item": "minecraft:chest"
+          },
+          {
+            "item": "ow:palm_boat"
+          }
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:palm_chest_boat"
+        }
+      },
+      "result": "ow:palm_chest_boat",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Bateau en palmier avec coffre"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:palm_door",
+      "ingredients": [
+        "ow:palm_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "palm_planks",
+        "key": {
+          "#": {
+            "item": "ow:palm_planks"
+          }
+        },
+        "pattern": [
+          "##",
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:palm_door"
+        }
+      },
+      "result": "ow:palm_door",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:palm_fence",
+      "ingredients": [
+        "minecraft:stick",
+        "ow:palm_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "palm_planks",
+        "key": {
+          "#": {
+            "item": "minecraft:stick"
+          },
+          "W": {
+            "item": "ow:palm_planks"
+          }
+        },
+        "pattern": [
+          "W#W",
+          "W#W"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:palm_fence"
+        }
+      },
+      "result": "ow:palm_fence",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:palm_fence_gate",
+      "ingredients": [
+        "minecraft:stick",
+        "ow:palm_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "palm_planks",
+        "key": {
+          "#": {
+            "item": "minecraft:stick"
+          },
+          "W": {
+            "item": "ow:palm_planks"
+          }
+        },
+        "pattern": [
+          "#W#",
+          "#W#"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:palm_fence_gate"
+        }
+      },
+      "result": "ow:palm_fence_gate",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:palm_hanging_sign",
+      "ingredients": [
+        "ow:stripped_palm_log",
+        "minecraft:chain"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "hanging_sign",
+        "key": {
+          "#": {
+            "item": "ow:stripped_palm_log"
+          },
+          "X": {
+            "item": "minecraft:chain"
+          }
+        },
+        "pattern": [
+          "X X",
+          "###",
+          "###"
+        ],
+        "result": {
+          "count": 6,
+          "id": "ow:palm_hanging_sign"
+        }
+      },
+      "result": "ow:palm_hanging_sign",
+      "result_count": 6
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:palm_planks",
+      "ingredients": [
+        "ow:palm_logs"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "building",
+        "group": "planks",
+        "ingredients": [
+          {
+            "tag": "ow:palm_logs"
+          }
+        ],
+        "result": {
+          "count": 4,
+          "id": "ow:palm_planks"
+        }
+      },
+      "result": "ow:palm_planks",
+      "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:palm_pressure_plate",
+      "ingredients": [
+        "ow:palm_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "key": {
+          "#": {
+            "item": "ow:palm_planks"
+          }
+        },
+        "pattern": [
+          "##"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:palm_pressure_plate"
+        }
+      },
+      "result": "ow:palm_pressure_plate",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:palm_sign",
+      "ingredients": [
+        "ow:palm_planks",
+        "minecraft:stick"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "palm_planks",
+        "key": {
+          "#": {
+            "item": "ow:palm_planks"
+          },
+          "X": {
+            "item": "minecraft:stick"
+          }
+        },
+        "pattern": [
+          "###",
+          "###",
+          " X "
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:palm_sign"
+        }
+      },
+      "result": "ow:palm_sign",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:palm_slab",
+      "ingredients": [
+        "ow:palm_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "key": {
+          "#": {
+            "item": "ow:palm_planks"
+          }
+        },
+        "pattern": [
+          "###"
+        ],
+        "result": {
+          "count": 6,
+          "id": "ow:palm_slab"
+        }
+      },
+      "result": "ow:palm_slab",
+      "result_count": 6
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:palm_stairs",
+      "ingredients": [
+        "ow:palm_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "palm_planks",
+        "key": {
+          "#": {
+            "item": "ow:palm_planks"
+          }
+        },
+        "pattern": [
+          "#  ",
+          "## ",
+          "###"
+        ],
+        "result": {
+          "count": 4,
+          "id": "ow:palm_stairs"
+        }
+      },
+      "result": "ow:palm_stairs",
+      "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:palm_trapdoor",
+      "ingredients": [
+        "ow:palm_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "palm_planks",
+        "key": {
+          "#": {
+            "item": "ow:palm_planks"
+          }
+        },
+        "pattern": [
+          "###",
+          "###"
+        ],
+        "result": {
+          "count": 2,
+          "id": "ow:palm_trapdoor"
+        }
+      },
+      "result": "ow:palm_trapdoor",
+      "result_count": 2
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:palm_wood",
+      "ingredients": [
+        "ow:palm_log"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "bark",
+        "key": {
+          "#": {
+            "item": "ow:palm_log"
+          }
+        },
+        "pattern": [
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:palm_wood"
+        }
+      },
+      "result": "ow:palm_wood",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:pine_boat",
+      "ingredients": [
+        "ow:pine_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "boat",
+        "key": {
+          "#": {
+            "item": "ow:pine_planks"
+          }
+        },
+        "pattern": [
+          "# #",
+          "###"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:pine_boat"
+        }
+      },
+      "result": "ow:pine_boat",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Bateau en pin"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:pine_button",
+      "ingredients": [
+        "ow:pine_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "redstone",
+        "group": "pine_planks",
+        "ingredients": [
+          {
+            "item": "ow:pine_planks"
+          }
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:pine_button"
+        }
+      },
+      "result": "ow:pine_button",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:pine_chest_boat",
+      "ingredients": [
+        "minecraft:chest",
+        "ow:pine_boat"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "group": "chest_boat",
+        "ingredients": [
+          {
+            "item": "minecraft:chest"
+          },
+          {
+            "item": "ow:pine_boat"
+          }
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:pine_chest_boat"
+        }
+      },
+      "result": "ow:pine_chest_boat",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Bateau en pin avec coffre"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:pine_door",
+      "ingredients": [
+        "ow:pine_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "pine_planks",
+        "key": {
+          "#": {
+            "item": "ow:pine_planks"
+          }
+        },
+        "pattern": [
+          "##",
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:pine_door"
+        }
+      },
+      "result": "ow:pine_door",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:pine_fence",
+      "ingredients": [
+        "minecraft:stick",
+        "ow:pine_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "pine_planks",
+        "key": {
+          "#": {
+            "item": "minecraft:stick"
+          },
+          "W": {
+            "item": "ow:pine_planks"
+          }
+        },
+        "pattern": [
+          "W#W",
+          "W#W"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:pine_fence"
+        }
+      },
+      "result": "ow:pine_fence",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:pine_fence_gate",
+      "ingredients": [
+        "minecraft:stick",
+        "ow:pine_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "pine_planks",
+        "key": {
+          "#": {
+            "item": "minecraft:stick"
+          },
+          "W": {
+            "item": "ow:pine_planks"
+          }
+        },
+        "pattern": [
+          "#W#",
+          "#W#"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:pine_fence_gate"
+        }
+      },
+      "result": "ow:pine_fence_gate",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:pine_hanging_sign",
+      "ingredients": [
+        "ow:stripped_pine_log",
+        "minecraft:chain"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "hanging_sign",
+        "key": {
+          "#": {
+            "item": "ow:stripped_pine_log"
+          },
+          "X": {
+            "item": "minecraft:chain"
+          }
+        },
+        "pattern": [
+          "X X",
+          "###",
+          "###"
+        ],
+        "result": {
+          "count": 6,
+          "id": "ow:pine_hanging_sign"
+        }
+      },
+      "result": "ow:pine_hanging_sign",
+      "result_count": 6
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:pine_planks",
+      "ingredients": [
+        "ow:pine_logs"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "building",
+        "group": "planks",
+        "ingredients": [
+          {
+            "tag": "ow:pine_logs"
+          }
+        ],
+        "result": {
+          "count": 4,
+          "id": "ow:pine_planks"
+        }
+      },
+      "result": "ow:pine_planks",
+      "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:pine_pressure_plate",
+      "ingredients": [
+        "ow:pine_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "key": {
+          "#": {
+            "item": "ow:pine_planks"
+          }
+        },
+        "pattern": [
+          "##"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:pine_pressure_plate"
+        }
+      },
+      "result": "ow:pine_pressure_plate",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:pine_sign",
+      "ingredients": [
+        "ow:pine_planks",
+        "minecraft:stick"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "pine_planks",
+        "key": {
+          "#": {
+            "item": "ow:pine_planks"
+          },
+          "X": {
+            "item": "minecraft:stick"
+          }
+        },
+        "pattern": [
+          "###",
+          "###",
+          " X "
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:pine_sign"
+        }
+      },
+      "result": "ow:pine_sign",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:pine_slab",
+      "ingredients": [
+        "ow:pine_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "key": {
+          "#": {
+            "item": "ow:pine_planks"
+          }
+        },
+        "pattern": [
+          "###"
+        ],
+        "result": {
+          "count": 6,
+          "id": "ow:pine_slab"
+        }
+      },
+      "result": "ow:pine_slab",
+      "result_count": 6
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:pine_stairs",
+      "ingredients": [
+        "ow:pine_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "pine_planks",
+        "key": {
+          "#": {
+            "item": "ow:pine_planks"
+          }
+        },
+        "pattern": [
+          "#  ",
+          "## ",
+          "###"
+        ],
+        "result": {
+          "count": 4,
+          "id": "ow:pine_stairs"
+        }
+      },
+      "result": "ow:pine_stairs",
+      "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:pine_trapdoor",
+      "ingredients": [
+        "ow:pine_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "pine_planks",
+        "key": {
+          "#": {
+            "item": "ow:pine_planks"
+          }
+        },
+        "pattern": [
+          "###",
+          "###"
+        ],
+        "result": {
+          "count": 2,
+          "id": "ow:pine_trapdoor"
+        }
+      },
+      "result": "ow:pine_trapdoor",
+      "result_count": 2
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:pine_wood",
+      "ingredients": [
+        "ow:pine_log"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "bark",
+        "key": {
+          "#": {
+            "item": "ow:pine_log"
+          }
+        },
+        "pattern": [
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:pine_wood"
+        }
+      },
+      "result": "ow:pine_wood",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
       "id": "ow:primitive_boomerang",
       "ingredients": [
         "minecraft:stick",
@@ -47791,6 +48492,87 @@
     },
     {
       "type": "minecraft:crafting_shaped",
+      "id": "ow:stripped_palm_wood",
+      "ingredients": [
+        "ow:stripped_palm_log"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "bark",
+        "key": {
+          "#": {
+            "item": "ow:stripped_palm_log"
+          }
+        },
+        "pattern": [
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:stripped_palm_wood"
+        }
+      },
+      "result": "ow:stripped_palm_wood",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:stripped_pine_wood",
+      "ingredients": [
+        "ow:stripped_pine_log"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "bark",
+        "key": {
+          "#": {
+            "item": "ow:stripped_pine_log"
+          }
+        },
+        "pattern": [
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:stripped_pine_wood"
+        }
+      },
+      "result": "ow:stripped_pine_wood",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:stripped_willow_wood",
+      "ingredients": [
+        "ow:stripped_willow_log"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "bark",
+        "key": {
+          "#": {
+            "item": "ow:stripped_willow_log"
+          }
+        },
+        "pattern": [
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:stripped_willow_wood"
+        }
+      },
+      "result": "ow:stripped_willow_wood",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
       "id": "ow:teddy_bear",
       "ingredients": [
         "ow:kodiak_coat"
@@ -47955,6 +48737,398 @@
       "result_names": {
         "fr_fr": "Dent envenimée"
       }
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:willow_boat",
+      "ingredients": [
+        "ow:willow_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "boat",
+        "key": {
+          "#": {
+            "item": "ow:willow_planks"
+          }
+        },
+        "pattern": [
+          "# #",
+          "###"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:willow_boat"
+        }
+      },
+      "result": "ow:willow_boat",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Bateau en saule"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:willow_button",
+      "ingredients": [
+        "ow:willow_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "redstone",
+        "group": "willow_planks",
+        "ingredients": [
+          {
+            "item": "ow:willow_planks"
+          }
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:willow_button"
+        }
+      },
+      "result": "ow:willow_button",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:willow_chest_boat",
+      "ingredients": [
+        "minecraft:chest",
+        "ow:willow_boat"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "group": "chest_boat",
+        "ingredients": [
+          {
+            "item": "minecraft:chest"
+          },
+          {
+            "item": "ow:willow_boat"
+          }
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:willow_chest_boat"
+        }
+      },
+      "result": "ow:willow_chest_boat",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Bateau en saule avec coffre"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:willow_door",
+      "ingredients": [
+        "ow:willow_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "willow_planks",
+        "key": {
+          "#": {
+            "item": "ow:willow_planks"
+          }
+        },
+        "pattern": [
+          "##",
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:willow_door"
+        }
+      },
+      "result": "ow:willow_door",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:willow_fence",
+      "ingredients": [
+        "minecraft:stick",
+        "ow:willow_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "willow_planks",
+        "key": {
+          "#": {
+            "item": "minecraft:stick"
+          },
+          "W": {
+            "item": "ow:willow_planks"
+          }
+        },
+        "pattern": [
+          "W#W",
+          "W#W"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:willow_fence"
+        }
+      },
+      "result": "ow:willow_fence",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:willow_fence_gate",
+      "ingredients": [
+        "minecraft:stick",
+        "ow:willow_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "willow_planks",
+        "key": {
+          "#": {
+            "item": "minecraft:stick"
+          },
+          "W": {
+            "item": "ow:willow_planks"
+          }
+        },
+        "pattern": [
+          "#W#",
+          "#W#"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:willow_fence_gate"
+        }
+      },
+      "result": "ow:willow_fence_gate",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:willow_hanging_sign",
+      "ingredients": [
+        "ow:stripped_willow_log",
+        "minecraft:chain"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "hanging_sign",
+        "key": {
+          "#": {
+            "item": "ow:stripped_willow_log"
+          },
+          "X": {
+            "item": "minecraft:chain"
+          }
+        },
+        "pattern": [
+          "X X",
+          "###",
+          "###"
+        ],
+        "result": {
+          "count": 6,
+          "id": "ow:willow_hanging_sign"
+        }
+      },
+      "result": "ow:willow_hanging_sign",
+      "result_count": 6
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:willow_planks",
+      "ingredients": [
+        "ow:willow_logs"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "building",
+        "group": "planks",
+        "ingredients": [
+          {
+            "tag": "ow:willow_logs"
+          }
+        ],
+        "result": {
+          "count": 4,
+          "id": "ow:willow_planks"
+        }
+      },
+      "result": "ow:willow_planks",
+      "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:willow_pressure_plate",
+      "ingredients": [
+        "ow:willow_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "key": {
+          "#": {
+            "item": "ow:willow_planks"
+          }
+        },
+        "pattern": [
+          "##"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:willow_pressure_plate"
+        }
+      },
+      "result": "ow:willow_pressure_plate",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:willow_sign",
+      "ingredients": [
+        "ow:willow_planks",
+        "minecraft:stick"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "willow_planks",
+        "key": {
+          "#": {
+            "item": "ow:willow_planks"
+          },
+          "X": {
+            "item": "minecraft:stick"
+          }
+        },
+        "pattern": [
+          "###",
+          "###",
+          " X "
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:willow_sign"
+        }
+      },
+      "result": "ow:willow_sign",
+      "result_count": 3
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:willow_slab",
+      "ingredients": [
+        "ow:willow_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "key": {
+          "#": {
+            "item": "ow:willow_planks"
+          }
+        },
+        "pattern": [
+          "###"
+        ],
+        "result": {
+          "count": 6,
+          "id": "ow:willow_slab"
+        }
+      },
+      "result": "ow:willow_slab",
+      "result_count": 6
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:willow_stairs",
+      "ingredients": [
+        "ow:willow_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "willow_planks",
+        "key": {
+          "#": {
+            "item": "ow:willow_planks"
+          }
+        },
+        "pattern": [
+          "#  ",
+          "## ",
+          "###"
+        ],
+        "result": {
+          "count": 4,
+          "id": "ow:willow_stairs"
+        }
+      },
+      "result": "ow:willow_stairs",
+      "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:willow_trapdoor",
+      "ingredients": [
+        "ow:willow_planks"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "redstone",
+        "group": "willow_planks",
+        "key": {
+          "#": {
+            "item": "ow:willow_planks"
+          }
+        },
+        "pattern": [
+          "###",
+          "###"
+        ],
+        "result": {
+          "count": 2,
+          "id": "ow:willow_trapdoor"
+        }
+      },
+      "result": "ow:willow_trapdoor",
+      "result_count": 2
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:willow_wood",
+      "ingredients": [
+        "ow:willow_log"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "group": "bark",
+        "key": {
+          "#": {
+            "item": "ow:willow_log"
+          }
+        },
+        "pattern": [
+          "##",
+          "##"
+        ],
+        "result": {
+          "count": 3,
+          "id": "ow:willow_wood"
+        }
+      },
+      "result": "ow:willow_wood",
+      "result_count": 3
     },
     {
       "type": "minecraft:crafting_shaped",
@@ -49434,6 +50608,36 @@
           "ow:stripped_baobab_wood"
         ],
         "id": "ow:baobab_logs"
+      },
+      {
+        "constant": "PINE_LOGS",
+        "entries": [
+          "ow:pine_log",
+          "ow:pine_wood",
+          "ow:stripped_pine_log",
+          "ow:stripped_pine_wood"
+        ],
+        "id": "ow:pine_logs"
+      },
+      {
+        "constant": "PALM_LOGS",
+        "entries": [
+          "ow:palm_log",
+          "ow:palm_wood",
+          "ow:stripped_palm_log",
+          "ow:stripped_palm_wood"
+        ],
+        "id": "ow:palm_logs"
+      },
+      {
+        "constant": "WILLOW_LOGS",
+        "entries": [
+          "ow:willow_log",
+          "ow:willow_wood",
+          "ow:stripped_willow_log",
+          "ow:stripped_willow_wood"
+        ],
+        "id": "ow:willow_logs"
       }
     ],
     "entity_types": [
@@ -49544,6 +50748,36 @@
           "ow:stripped_baobab_wood"
         ],
         "id": "ow:baobab_logs"
+      },
+      {
+        "constant": "PINE_LOGS",
+        "entries": [
+          "ow:pine_log",
+          "ow:pine_wood",
+          "ow:stripped_pine_log",
+          "ow:stripped_pine_wood"
+        ],
+        "id": "ow:pine_logs"
+      },
+      {
+        "constant": "PALM_LOGS",
+        "entries": [
+          "ow:palm_log",
+          "ow:palm_wood",
+          "ow:stripped_palm_log",
+          "ow:stripped_palm_wood"
+        ],
+        "id": "ow:palm_logs"
+      },
+      {
+        "constant": "WILLOW_LOGS",
+        "entries": [
+          "ow:willow_log",
+          "ow:willow_wood",
+          "ow:stripped_willow_log",
+          "ow:stripped_willow_wood"
+        ],
+        "id": "ow:willow_logs"
       },
       {
         "constant": "KODIAK_FOOD",
@@ -60733,6 +61967,36 @@
         "registry": "minecraft:worldgen/biome"
       },
       {
+        "constant": "FLOODPLAIN_BIOME",
+        "id": "ow:floodplain",
+        "registry": "minecraft:worldgen/biome"
+      },
+      {
+        "constant": "LAVENDER_FIELDS_BIOME",
+        "id": "ow:lavender_fields",
+        "registry": "minecraft:worldgen/biome"
+      },
+      {
+        "constant": "KARST_SPIRES_BIOME",
+        "id": "ow:karst_spires",
+        "registry": "minecraft:worldgen/biome"
+      },
+      {
+        "constant": "VOLCANIC_ARCHIPELAGO_BIOME",
+        "id": "ow:volcanic_archipelago",
+        "registry": "minecraft:worldgen/biome"
+      },
+      {
+        "constant": "OASIS_BIOME",
+        "id": "ow:oasis",
+        "registry": "minecraft:worldgen/biome"
+      },
+      {
+        "constant": "BIOLUMINESCENT_ABYSS_BIOME",
+        "id": "ow:bioluminescent_abyss",
+        "registry": "minecraft:worldgen/biome"
+      },
+      {
         "constant": "ARENA_AQUATIC_BIOME",
         "id": "ow:arena_aquatic",
         "registry": "minecraft:worldgen/biome"
@@ -60764,398 +62028,6 @@
         }
       ]
     },
-    "spawns": [
-      {
-        "biome_modifier": "ow:spawn_tiger",
-        "biomes": [
-          "minecraft:bamboo_jungle",
-          "minecraft:jungle",
-          "ow:canopy_rainforest"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:tiger",
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 30
-      },
-      {
-        "biome_modifier": "ow:spawn_kodiak",
-        "biomes": [
-          "ow:redwood_forest"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:kodiak",
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 35
-      },
-      {
-        "biome_modifier": "ow:spawn_crocodile",
-        "biomes": [
-          "minecraft:swamp",
-          "ow:cypress_marsh"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:crocodile",
-        "max_count": 3,
-        "min_count": 1,
-        "weight": 14
-      },
-      {
-        "biome_modifier": "ow:spawn_boa",
-        "biomes": [
-          "minecraft:jungle",
-          "minecraft:mangrove_swamp",
-          "minecraft:swamp",
-          "ow:canopy_rainforest",
-          "ow:cypress_marsh"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:boa",
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 25
-      },
-      {
-        "biome_modifier": "ow:spawn_kangaroo",
-        "biomes": [
-          "minecraft:wooded_badlands"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:kangaroo",
-        "max_count": 5,
-        "min_count": 2,
-        "weight": 4
-      },
-      {
-        "biome_modifier": "ow:spawn_elephant",
-        "biomes": [
-          "minecraft:savanna",
-          "minecraft:savanna_plateau",
-          "ow:baobab_savanna"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:elephant",
-        "max_count": 5,
-        "min_count": 2,
-        "weight": 8
-      },
-      {
-        "biome_modifier": "ow:spawn_gorilla",
-        "biomes": [
-          "minecraft:jungle",
-          "minecraft:bamboo_jungle",
-          "ow:canopy_rainforest"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:gorilla",
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 18
-      },
-      {
-        "biome_modifier": "ow:spawn_gorilla_sparse",
-        "biomes": [
-          "minecraft:sparse_jungle"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:gorilla",
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 22
-      },
-      {
-        "biome_modifier": "ow:spawn_red_panda",
-        "biomes": [
-          "minecraft:bamboo_jungle"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:red_panda",
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 100
-      },
-      {
-        "biome_modifier": "ow:spawn_chameleon",
-        "biomes": [
-          "minecraft:jungle",
-          "minecraft:sparse_jungle",
-          "minecraft:bamboo_jungle",
-          "ow:canopy_rainforest"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:chameleon",
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 25
-      },
-      {
-        "biome_modifier": "ow:spawn_tarantula",
-        "biomes": [
-          "minecraft:jungle",
-          "minecraft:sparse_jungle",
-          "minecraft:bamboo_jungle",
-          "ow:canopy_rainforest"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:tarantula",
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 20
-      },
-      {
-        "biome_modifier": "ow:spawn_orca",
-        "biomes": [
-          "minecraft:deep_cold_ocean",
-          "minecraft:deep_frozen_ocean"
-        ],
-        "chunk_one_in": 24,
-        "entity": "ow:orca",
-        "max_count": 3,
-        "min_count": 1,
-        "weight": 10
-      },
-      {
-        "biome_modifier": "ow:spawn_hippopotamus",
-        "biomes": [
-          "minecraft:savanna",
-          "minecraft:savanna_plateau",
-          "ow:baobab_savanna"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:hippopotamus",
-        "max_count": 4,
-        "min_count": 2,
-        "weight": 30
-      },
-      {
-        "biome_modifier": "ow:spawn_peacock",
-        "biomes": [
-          "minecraft:flower_forest"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:peacock",
-        "max_count": 4,
-        "min_count": 2,
-        "weight": 10
-      },
-      {
-        "biome_modifier": "ow:spawn_peacock_meadow",
-        "biomes": [
-          "minecraft:meadow",
-          "minecraft:cherry_grove"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:peacock",
-        "max_count": 4,
-        "min_count": 2,
-        "weight": 2
-      },
-      {
-        "biome_modifier": "ow:spawn_condor",
-        "biomes": [
-          "minecraft:jagged_peaks",
-          "minecraft:stony_peaks",
-          "minecraft:windswept_hills",
-          "minecraft:windswept_gravelly_hills",
-          "minecraft:meadow"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:condor",
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 12
-      },
-      {
-        "biome_modifier": "ow:spawn_giraffe",
-        "biomes": [
-          "minecraft:savanna",
-          "minecraft:savanna_plateau",
-          "ow:baobab_savanna"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:giraffe",
-        "max_count": 4,
-        "min_count": 2,
-        "weight": 20
-      },
-      {
-        "biome_modifier": "ow:spawn_whale",
-        "biomes": [
-          "minecraft:ocean",
-          "minecraft:deep_ocean",
-          "minecraft:cold_ocean",
-          "minecraft:deep_cold_ocean",
-          "minecraft:lukewarm_ocean",
-          "minecraft:deep_lukewarm_ocean",
-          "minecraft:warm_ocean"
-        ],
-        "chunk_one_in": 32,
-        "entity": "ow:whale",
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 3
-      },
-      {
-        "biome_modifier": "ow:spawn_lion",
-        "biomes": [
-          "minecraft:savanna",
-          "minecraft:savanna_plateau",
-          "ow:baobab_savanna"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:lion",
-        "max_count": 4,
-        "min_count": 2,
-        "weight": 8
-      },
-      {
-        "biome_modifier": "ow:spawn_rhinoceros",
-        "biomes": [
-          "minecraft:savanna",
-          "minecraft:savanna_plateau",
-          "ow:baobab_savanna"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:rhinoceros",
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 6
-      },
-      {
-        "biome_modifier": "ow:spawn_komodo_dragon",
-        "biomes": [
-          "minecraft:savanna",
-          "minecraft:savanna_plateau"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:komodo_dragon",
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 5
-      },
-      {
-        "biome_modifier": "ow:spawn_komodo_dragon_beach",
-        "biomes": [
-          "minecraft:beach"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:komodo_dragon",
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 2
-      },
-      {
-        "biome_modifier": "ow:spawn_walrus",
-        "biomes": [
-          "minecraft:snowy_beach",
-          "minecraft:frozen_ocean"
-        ],
-        "chunk_one_in": 3,
-        "entity": "ow:walrus",
-        "max_count": 4,
-        "min_count": 2,
-        "weight": 3
-      },
-      {
-        "biome_modifier": "ow:spawn_vulture",
-        "biomes": [
-          "minecraft:savanna",
-          "minecraft:savanna_plateau",
-          "ow:baobab_savanna",
-          "minecraft:badlands",
-          "minecraft:eroded_badlands",
-          "minecraft:desert"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:vulture",
-        "max_count": 3,
-        "min_count": 1,
-        "weight": 6
-      },
-      {
-        "biome_modifier": "ow:spawn_colossal_squid",
-        "biomes": [
-          "minecraft:deep_cold_ocean"
-        ],
-        "chunk_one_in": 24,
-        "entity": "ow:colossal_squid",
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 2
-      },
-      {
-        "biome_modifier": "ow:spawn_manta",
-        "biomes": [
-          "minecraft:lukewarm_ocean",
-          "minecraft:deep_lukewarm_ocean",
-          "minecraft:warm_ocean"
-        ],
-        "chunk_one_in": 10,
-        "entity": "ow:manta",
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 3
-      },
-      {
-        "biome_modifier": "ow:spawn_hammerhead_shark",
-        "biomes": [
-          "minecraft:lukewarm_ocean",
-          "minecraft:deep_lukewarm_ocean",
-          "minecraft:warm_ocean"
-        ],
-        "chunk_one_in": 12,
-        "entity": "ow:hammerhead_shark",
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 3
-      },
-      {
-        "biome_modifier": "ow:spawn_toucan",
-        "biomes": [
-          "ow:canopy_rainforest"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:toucan",
-        "max_count": 3,
-        "min_count": 1,
-        "weight": 30
-      },
-      {
-        "biome_modifier": "ow:spawn_sloth",
-        "biomes": [
-          "ow:canopy_rainforest"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:sloth",
-        "max_count": 1,
-        "min_count": 1,
-        "weight": 15
-      },
-      {
-        "biome_modifier": "ow:spawn_orangutan",
-        "biomes": [
-          "ow:canopy_rainforest"
-        ],
-        "chunk_one_in": 1,
-        "entity": "ow:orangutan",
-        "max_count": 2,
-        "min_count": 1,
-        "weight": 15
-      },
-      {
-        "biome_modifier": "ow:spawn_jellyfish",
-        "biomes": [
-          "minecraft:warm_ocean",
-          "minecraft:lukewarm_ocean",
-          "minecraft:deep_lukewarm_ocean"
-        ],
-        "chunk_one_in": 3,
-        "entity": "ow:jellyfish",
-        "max_count": 8,
-        "min_count": 3,
-        "weight": 6
-      }
-    ]
+    "spawns": []
   }
 }

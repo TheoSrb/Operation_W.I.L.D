@@ -1,5 +1,6 @@
 package net.tiew.operationWild.datagen;
 
+import net.tiew.operationWild.item.OWItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -30,6 +31,15 @@ public class OWDataMapProvider extends DataMapProvider {
         this.builder(NeoForgeDataMaps.COMPOSTABLES)
                 .add(itemKey(OWBlocks.BAOBAB_SAPLING), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.BAOBAB_LEAVES), new Compostable(0.3F), false);
+        this.builder(NeoForgeDataMaps.COMPOSTABLES)
+                .add(itemKey(OWBlocks.PINE_SAPLING), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.PINE_LEAVES), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.PALM_SAPLING), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.PALM_LEAVES), new Compostable(0.3F), false)
+                .add(ResourceKey.create(Registries.ITEM, OWItems.DATES.getId()), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.WILLOW_SAPLING), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.WILLOW_LEAVES), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.REED), new Compostable(0.5F), false);
     }
 
     private static ResourceKey<Item> itemKey(DeferredBlock<?> block) {

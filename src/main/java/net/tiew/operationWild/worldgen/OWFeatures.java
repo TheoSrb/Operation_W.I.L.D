@@ -25,6 +25,10 @@ public class OWFeatures {
     public static final DeferredHolder<Feature<?>, OWTermiteMoundFeature> TERMITE_MOUND =
             FEATURES.register("termite_mound", () -> new OWTermiteMoundFeature(NoneFeatureConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWKarstPillarFeature> KARST_PILLAR =
+            FEATURES.register("karst_pillar", () -> new net.tiew.operationWild.worldgen.feature.OWKarstPillarFeature(NoneFeatureConfiguration.CODEC));
+
+
     public static void register(IEventBus eventBus) {
         FEATURES.register(eventBus);
     }

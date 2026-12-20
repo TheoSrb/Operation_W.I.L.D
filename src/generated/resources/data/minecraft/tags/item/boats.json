@@ -2,6 +2,9 @@
   "values": [
     "ow:ebony_boat",
     "ow:cypress_boat",
-    "ow:baobab_boat"
+    "ow:baobab_boat",
+    "ow:pine_boat",
+    "ow:palm_boat",
+    "ow:willow_boat"
   ]
 }

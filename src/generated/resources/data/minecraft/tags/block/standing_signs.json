@@ -2,6 +2,9 @@
   "values": [
     "ow:ebony_sign",
     "ow:cypress_sign",
-    "ow:baobab_sign"
+    "ow:baobab_sign",
+    "ow:pine_sign",
+    "ow:palm_sign",
+    "ow:willow_sign"
   ]
 }

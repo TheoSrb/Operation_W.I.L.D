@@ -160,6 +160,8 @@ public class OWItemModelProvider extends ItemModelProvider {
 
         simpleBlockItemBlockTexture(OWBlocks.CAMELLIA);
         simpleBlockItemBlockTexture(OWBlocks.LAVENDER);
+        withExistingParent("reed", mcLoc("item/generated")).texture("layer0", modLoc("block/reed_top"));
+        simpleBlockItemBlockTexture(OWBlocks.ABYSS_BULBS);
 
         withExistingParent(OWItems.KODIAK_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.KANGAROO_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
@@ -224,6 +226,31 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.BAOBAB_HANGING_SIGN.get());
         basicItem(OWItems.BAOBAB_BOAT.get());
         basicItem(OWItems.BAOBAB_CHEST_BOAT.get());
+        saplingItem(OWBlocks.PINE_SAPLING);
+        buttonItem(OWBlocks.PINE_BUTTON, OWBlocks.PINE_PLANKS);
+        fenceItem(OWBlocks.PINE_FENCE, OWBlocks.PINE_PLANKS);
+        basicItem(OWBlocks.PINE_DOOR.asItem());
+        basicItem(OWItems.PINE_SIGN.get());
+        basicItem(OWItems.PINE_HANGING_SIGN.get());
+        basicItem(OWItems.PINE_BOAT.get());
+        basicItem(OWItems.PINE_CHEST_BOAT.get());
+        saplingItem(OWBlocks.PALM_SAPLING);
+        buttonItem(OWBlocks.PALM_BUTTON, OWBlocks.PALM_PLANKS);
+        fenceItem(OWBlocks.PALM_FENCE, OWBlocks.PALM_PLANKS);
+        basicItem(OWBlocks.PALM_DOOR.asItem());
+        basicItem(OWItems.PALM_SIGN.get());
+        basicItem(OWItems.PALM_HANGING_SIGN.get());
+        basicItem(OWItems.PALM_BOAT.get());
+        basicItem(OWItems.PALM_CHEST_BOAT.get());
+        basicItem(OWItems.DATES.get());
+        saplingItem(OWBlocks.WILLOW_SAPLING);
+        buttonItem(OWBlocks.WILLOW_BUTTON, OWBlocks.WILLOW_PLANKS);
+        fenceItem(OWBlocks.WILLOW_FENCE, OWBlocks.WILLOW_PLANKS);
+        basicItem(OWBlocks.WILLOW_DOOR.asItem());
+        basicItem(OWItems.WILLOW_SIGN.get());
+        basicItem(OWItems.WILLOW_HANGING_SIGN.get());
+        basicItem(OWItems.WILLOW_BOAT.get());
+        basicItem(OWItems.WILLOW_CHEST_BOAT.get());
 
     }
 

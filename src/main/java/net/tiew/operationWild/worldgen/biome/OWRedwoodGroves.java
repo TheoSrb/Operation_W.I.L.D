@@ -41,8 +41,8 @@ public final class OWRedwoodGroves {
     private final Set<Holder<Biome>> seeds;
     private final Set<Holder<Biome>> hosts;
     private final Map<Long, Boolean> activeCells = new ConcurrentHashMap<>();
-    @Nullable
-    private volatile Climate.Sampler boundSampler;
+    private final OWSamplerFingerprint fingerprint = new OWSamplerFingerprint();
+    private volatile long boundPrint = Long.MIN_VALUE;
     private volatile long salt;
 
     private OWRedwoodGroves(Holder<Biome> redwood, Set<Holder<Biome>> seeds, Set<Holder<Biome>> hosts) {
@@ -71,13 +71,14 @@ public final class OWRedwoodGroves {
     }
 
     private void bind(Climate.Sampler sampler) {
-        if (boundSampler == sampler) return;
+        long print = fingerprint.of(sampler);
+        if (boundPrint == print) return;
         synchronized (this) {
-            if (boundSampler == sampler) return;
+            if (boundPrint == print) return;
             Climate.TargetPoint probe = sampler.sample(QuartPos.fromBlock(CELL * 7), 0, QuartPos.fromBlock(-CELL * 5));
             salt = probe.temperature() * 31L + probe.humidity() * 17L + probe.weirdness();
             activeCells.clear();
-            boundSampler = sampler;
+            boundPrint = print;
         }
     }
 

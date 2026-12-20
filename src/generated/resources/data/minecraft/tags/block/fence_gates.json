@@ -3,6 +3,9 @@
     "ow:redwood_fence_gate",
     "ow:ebony_fence_gate",
     "ow:cypress_fence_gate",
-    "ow:baobab_fence_gate"
+    "ow:baobab_fence_gate",
+    "ow:pine_fence_gate",
+    "ow:palm_fence_gate",
+    "ow:willow_fence_gate"
   ]
 }

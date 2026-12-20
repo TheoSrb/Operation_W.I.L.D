@@ -1,4 +1,5 @@
-// 1.21	2026-12-18T19:55:42.7382802	Item Models: ow
+// 1.21	2026-12-19T19:21:18.9757905	Item Models: ow
+f709e735888d5cfb93145628a7b65f65ab0d9a37 assets/ow/models/item/abyss_bulbs.json
 515a36edd6deee455fe5fe3630bc0752e57c7fa7 assets/ow/models/item/animal_soul.json
 be57b20d617991ca03624ab9aec5d31c51931262 assets/ow/models/item/baobab_boat.json
 bf46c06c3a7970eb3e3ef16a3732fec2b59d1267 assets/ow/models/item/baobab_button.json
@@ -85,6 +86,7 @@ d7de79dbaaa6148fa18e05d1e1ae55bd1458075d assets/ow/models/item/cypress_door.json
 720e6a39cb55c8f66427a1b3f8a8272911ec92a9 assets/ow/models/item/cypress_hanging_sign.json
 fcfce47f83ef107c93526bf837b262164c4cc17a assets/ow/models/item/cypress_sapling.json
 76d8cf7919dd1d0d73f90f8663d9fca0e1641fd6 assets/ow/models/item/cypress_sign.json
+618d38c262648fe435ce2f5e5a0dcbca2ccb5e37 assets/ow/models/item/dates.json
 5f054e75122d8383d3266731911d0a45bc3de970 assets/ow/models/item/ebony_boat.json
 0a6ea76d95bcc489d348217f8da3dba3c3dc5cfa assets/ow/models/item/ebony_button.json
 77c3c7efb6ecb3a76c94e5be2ab5138aad1ff5f4 assets/ow/models/item/ebony_chest_boat.json
@@ -173,9 +175,25 @@ b9f588931c962f38b673267ebbdff7855ca20e4c assets/ow/models/item/kodiak_coat.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/ow/models/item/orangutan_spawn_egg.json
 220164ed5f5e6a5a9070f4a11e57284b68661eff assets/ow/models/item/orca_saddle.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/ow/models/item/orca_spawn_egg.json
+c2f1c1f6e4e06689723b530009cf5ecf25c2515d assets/ow/models/item/palm_boat.json
+c7858adb32a4a0caa6ab7ed27ab0f268f4aad78a assets/ow/models/item/palm_button.json
+10bc337311cc9ee5dc75dd2a875b9463e8ec8736 assets/ow/models/item/palm_chest_boat.json
+4ad2ca00e4e442dfc7c958e7c889cc758d57b11c assets/ow/models/item/palm_door.json
+41cdd0714e61612b8677b488e84f5d38b86c319a assets/ow/models/item/palm_fence.json
+fd42c20e1b821895f0178d954374cea30038dc6e assets/ow/models/item/palm_hanging_sign.json
+e2133757b698af1fc9d10518b3b5b9b1a6b54654 assets/ow/models/item/palm_sapling.json
+05743ba7619e5ac6d840ee8ed979bb03210eb16f assets/ow/models/item/palm_sign.json
 c34229071fd3f458d89fa76967dc053a6067157c assets/ow/models/item/peacock_feather.json
 60f003eb2bc19731a164bc15351d2a92713c95ae assets/ow/models/item/peacock_saddle.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/ow/models/item/peacock_spawn_egg.json
+8fa3aa249193748eecd81cb836e7f710f6dfd800 assets/ow/models/item/pine_boat.json
+e651809fb747e092fa10b26b6d062b0668104724 assets/ow/models/item/pine_button.json
+c9d77a8471c712af0cd0be1ee99e7352f25b6b32 assets/ow/models/item/pine_chest_boat.json
+33a62b8259e5b1ddf1683b78cb2700f4ff2a145c assets/ow/models/item/pine_door.json
+9de546bd1abae035e1c967af24039d9395915b82 assets/ow/models/item/pine_fence.json
+d1278d2b69bcccbbbb626eaa9d45e72ea08a5598 assets/ow/models/item/pine_hanging_sign.json
+082dc44bb2780fe04a2372b3d1b28d19c4abea81 assets/ow/models/item/pine_sapling.json
+1eb0ed8ef2d269c1d0645fc5bc54f74742d53454 assets/ow/models/item/pine_sign.json
 5302aff3131faaebb0b99040becc4ed29fcd77c2 assets/ow/models/item/plant_empress_music_disc.json
 d53db43b06849e3d4cce48e9095252433924ac17 assets/ow/models/item/plant_fiber.json
 5966d2d5f7628d375962654d62b04f3746b4d121 assets/ow/models/item/platinum_ingot.json
@@ -198,6 +216,7 @@ a0c5c188425c3c48f55d201cdae78eb09bfd06fa assets/ow/models/item/redwood_door.json
 9aa3bab87987422c483a80cae585666e0d0844c6 assets/ow/models/item/redwood_fence.json
 a06b7748240f480d16517763adb53ece457177e0 assets/ow/models/item/redwood_sapling.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/ow/models/item/red_panda_spawn_egg.json
+2355e4ff1c58b47680b4f09c2ed4575cd28d8a6c assets/ow/models/item/reed.json
 bd8f7b7a53f9356b8969b1d6a69aa7b9d23a7da8 assets/ow/models/item/reptilian_dagger.json
 ee8d54ec9f8a802cde3d7d78d136d04b77375713 assets/ow/models/item/reptilian_dagger_held.json
 631fe6de1f6f37fd26ed721962a2adde65852b56 assets/ow/models/item/resurrection_amulet.json
@@ -233,4 +252,12 @@ c44ba10e0d12d7cf41d01a2320a8e156f93f401c assets/ow/models/item/venomous_tooth.js
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/ow/models/item/walrus_spawn_egg.json
 599eb2be07bb40648c737d2ffbe565f9946c02da assets/ow/models/item/whale_platform.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/ow/models/item/whale_spawn_egg.json
+9e845a0e6e57d11655772468a81a6949d47d3f46 assets/ow/models/item/willow_boat.json
+817edac5044d61ac1a0a92f3659620090f76716b assets/ow/models/item/willow_button.json
+755b750243b30618f9b5ef6b3d8906dde91ba647 assets/ow/models/item/willow_chest_boat.json
+f046510be85bbd77ae85df7073ec497742fdd7d2 assets/ow/models/item/willow_door.json
+77e14d98354e9dc1fad67089872259d7fdfe787a assets/ow/models/item/willow_fence.json
+51fc8ffca99aeb6fd295b6f4f17018b0de2d14eb assets/ow/models/item/willow_hanging_sign.json
+9f10a6f60a8889d533ab2049322ca3a5d60b149d assets/ow/models/item/willow_sapling.json
+8184dcab4d2c07ba9e43934f0608676afd9c1425 assets/ow/models/item/willow_sign.json
 570ab83c80bd52c25812d9ad71be20f7f09e54a8 assets/ow/models/item/wooden_stinger.json

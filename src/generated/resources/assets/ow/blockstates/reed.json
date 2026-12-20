@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "ow:block/reed_bottom"
+    },
+    "half=upper": {
+      "model": "ow:block/reed_top"
+    }
+  }
+}

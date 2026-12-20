@@ -3,6 +3,9 @@
     "ow:redwood_leaves",
     "ow:ebony_leaves",
     "ow:cypress_leaves",
-    "ow:baobab_leaves"
+    "ow:baobab_leaves",
+    "ow:pine_leaves",
+    "ow:palm_leaves",
+    "ow:willow_leaves"
   ]
 }

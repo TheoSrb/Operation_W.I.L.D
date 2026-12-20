@@ -361,6 +361,9 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
         ebonyRecipes(recipeOutput);
         cypressRecipes(recipeOutput);
         baobabRecipes(recipeOutput);
+        pineRecipes(recipeOutput);
+        palmRecipes(recipeOutput);
+        willowRecipes(recipeOutput);
 
         stairBuilder(OWBlocks.REDWOOD_STAIRS.get(), Ingredient.of(OWBlocks.REDWOOD_PLANKS)).group("redwood_planks")
                 .unlockedBy("has_redwood_planks", has(OWBlocks.REDWOOD_PLANKS)).save(recipeOutput);
@@ -599,5 +602,71 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
         hangingSign(recipeOutput, OWItems.BAOBAB_HANGING_SIGN.get(), OWBlocks.STRIPPED_BAOBAB_LOG.get());
         woodenBoat(recipeOutput, OWItems.BAOBAB_BOAT.get(), planks);
         chestBoat(recipeOutput, OWItems.BAOBAB_CHEST_BOAT.get(), OWItems.BAOBAB_BOAT.get());
+    }
+
+    private void pineRecipes(RecipeOutput recipeOutput) {
+        String group = "pine_planks";
+        var planks = OWBlocks.PINE_PLANKS.get();
+        String hasPlanks = getHasName(planks);
+
+        planksFromLogs(recipeOutput, planks, OWTags.Items.PINE_LOGS, 4);
+        woodFromLogs(recipeOutput, OWBlocks.PINE_WOOD.get(), OWBlocks.PINE_LOG.get());
+        woodFromLogs(recipeOutput, OWBlocks.STRIPPED_PINE_WOOD.get(), OWBlocks.STRIPPED_PINE_LOG.get());
+        stairBuilder(OWBlocks.PINE_STAIRS.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        slab(recipeOutput, RecipeCategory.BUILDING_BLOCKS, OWBlocks.PINE_SLAB.get(), planks);
+        buttonBuilder(OWBlocks.PINE_BUTTON.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        pressurePlate(recipeOutput, OWBlocks.PINE_PRESSURE_PLATE.get(), planks);
+        fenceBuilder(OWBlocks.PINE_FENCE.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        fenceGateBuilder(OWBlocks.PINE_FENCE_GATE.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        doorBuilder(OWBlocks.PINE_DOOR.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        trapdoorBuilder(OWBlocks.PINE_TRAPDOOR.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        signBuilder(OWItems.PINE_SIGN.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        hangingSign(recipeOutput, OWItems.PINE_HANGING_SIGN.get(), OWBlocks.STRIPPED_PINE_LOG.get());
+        woodenBoat(recipeOutput, OWItems.PINE_BOAT.get(), planks);
+        chestBoat(recipeOutput, OWItems.PINE_CHEST_BOAT.get(), OWItems.PINE_BOAT.get());
+    }
+
+    private void palmRecipes(RecipeOutput recipeOutput) {
+        String group = "palm_planks";
+        var planks = OWBlocks.PALM_PLANKS.get();
+        String hasPlanks = getHasName(planks);
+
+        planksFromLogs(recipeOutput, planks, OWTags.Items.PALM_LOGS, 4);
+        woodFromLogs(recipeOutput, OWBlocks.PALM_WOOD.get(), OWBlocks.PALM_LOG.get());
+        woodFromLogs(recipeOutput, OWBlocks.STRIPPED_PALM_WOOD.get(), OWBlocks.STRIPPED_PALM_LOG.get());
+        stairBuilder(OWBlocks.PALM_STAIRS.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        slab(recipeOutput, RecipeCategory.BUILDING_BLOCKS, OWBlocks.PALM_SLAB.get(), planks);
+        buttonBuilder(OWBlocks.PALM_BUTTON.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        pressurePlate(recipeOutput, OWBlocks.PALM_PRESSURE_PLATE.get(), planks);
+        fenceBuilder(OWBlocks.PALM_FENCE.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        fenceGateBuilder(OWBlocks.PALM_FENCE_GATE.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        doorBuilder(OWBlocks.PALM_DOOR.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        trapdoorBuilder(OWBlocks.PALM_TRAPDOOR.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        signBuilder(OWItems.PALM_SIGN.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        hangingSign(recipeOutput, OWItems.PALM_HANGING_SIGN.get(), OWBlocks.STRIPPED_PALM_LOG.get());
+        woodenBoat(recipeOutput, OWItems.PALM_BOAT.get(), planks);
+        chestBoat(recipeOutput, OWItems.PALM_CHEST_BOAT.get(), OWItems.PALM_BOAT.get());
+    }
+
+    private void willowRecipes(RecipeOutput recipeOutput) {
+        String group = "willow_planks";
+        var planks = OWBlocks.WILLOW_PLANKS.get();
+        String hasPlanks = getHasName(planks);
+
+        planksFromLogs(recipeOutput, planks, OWTags.Items.WILLOW_LOGS, 4);
+        woodFromLogs(recipeOutput, OWBlocks.WILLOW_WOOD.get(), OWBlocks.WILLOW_LOG.get());
+        woodFromLogs(recipeOutput, OWBlocks.STRIPPED_WILLOW_WOOD.get(), OWBlocks.STRIPPED_WILLOW_LOG.get());
+        stairBuilder(OWBlocks.WILLOW_STAIRS.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        slab(recipeOutput, RecipeCategory.BUILDING_BLOCKS, OWBlocks.WILLOW_SLAB.get(), planks);
+        buttonBuilder(OWBlocks.WILLOW_BUTTON.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        pressurePlate(recipeOutput, OWBlocks.WILLOW_PRESSURE_PLATE.get(), planks);
+        fenceBuilder(OWBlocks.WILLOW_FENCE.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        fenceGateBuilder(OWBlocks.WILLOW_FENCE_GATE.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        doorBuilder(OWBlocks.WILLOW_DOOR.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        trapdoorBuilder(OWBlocks.WILLOW_TRAPDOOR.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        signBuilder(OWItems.WILLOW_SIGN.get(), Ingredient.of(planks)).group(group).unlockedBy(hasPlanks, has(planks)).save(recipeOutput);
+        hangingSign(recipeOutput, OWItems.WILLOW_HANGING_SIGN.get(), OWBlocks.STRIPPED_WILLOW_LOG.get());
+        woodenBoat(recipeOutput, OWItems.WILLOW_BOAT.get(), planks);
+        chestBoat(recipeOutput, OWItems.WILLOW_CHEST_BOAT.get(), OWItems.WILLOW_BOAT.get());
     }
 }

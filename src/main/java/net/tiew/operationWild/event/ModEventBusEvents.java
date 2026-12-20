@@ -136,5 +136,7 @@ public class ModEventBusEvents {
                 net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity::checkHammerheadSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
         event.register(OWEntityRegistry.JELLYFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR,
                 net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity::checkJellyfishSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
+        event.register(OWEntityRegistry.OARFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR,
+                net.tiew.operationWild.entity.animals.aquatic.OarfishEntity::checkOarfishSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
     }
 }

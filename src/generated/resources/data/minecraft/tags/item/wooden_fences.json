@@ -2,6 +2,9 @@
   "values": [
     "ow:ebony_fence",
     "ow:cypress_fence",
-    "ow:baobab_fence"
+    "ow:baobab_fence",
+    "ow:pine_fence",
+    "ow:palm_fence",
+    "ow:willow_fence"
   ]
 }

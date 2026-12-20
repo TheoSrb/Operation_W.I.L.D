@@ -2,6 +2,9 @@
   "values": [
     "ow:ebony_pressure_plate",
     "ow:cypress_pressure_plate",
-    "ow:baobab_pressure_plate"
+    "ow:baobab_pressure_plate",
+    "ow:pine_pressure_plate",
+    "ow:palm_pressure_plate",
+    "ow:willow_pressure_plate"
   ]
 }

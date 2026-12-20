@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "ow:cypress_marsh",
-    "ow:baobab_savanna"
+    "ow:baobab_savanna",
+    "ow:lavender_fields",
+    "ow:karst_spires",
+    "ow:floodplain",
+    "ow:oasis"
   ]
 }

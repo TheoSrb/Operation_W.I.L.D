@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "palm_planks",
+  "ingredients": [
+    {
+      "item": "ow:palm_planks"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:palm_button"
+  }
+}

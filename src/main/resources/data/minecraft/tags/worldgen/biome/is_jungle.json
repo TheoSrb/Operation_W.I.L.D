@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "ow:canopy_rainforest"
+    "ow:canopy_rainforest",
+    "ow:karst_spires"
   ]
 }

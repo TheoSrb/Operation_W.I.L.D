@@ -2,6 +2,9 @@
   "values": [
     "ow:ebony_trapdoor",
     "ow:cypress_trapdoor",
-    "ow:baobab_trapdoor"
+    "ow:baobab_trapdoor",
+    "ow:pine_trapdoor",
+    "ow:palm_trapdoor",
+    "ow:willow_trapdoor"
   ]
 }

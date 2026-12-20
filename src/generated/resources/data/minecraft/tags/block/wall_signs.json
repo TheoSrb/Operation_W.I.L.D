@@ -2,6 +2,9 @@
   "values": [
     "ow:ebony_wall_sign",
     "ow:cypress_wall_sign",
-    "ow:baobab_wall_sign"
+    "ow:baobab_wall_sign",
+    "ow:pine_wall_sign",
+    "ow:palm_wall_sign",
+    "ow:willow_wall_sign"
   ]
 }

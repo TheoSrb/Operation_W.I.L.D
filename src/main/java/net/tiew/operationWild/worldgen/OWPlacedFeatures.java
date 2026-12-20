@@ -17,6 +17,7 @@ import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.block.OWBlocks;
 import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.data.worldgen.features.VegetationFeatures;
+import net.minecraft.data.worldgen.features.AquaticFeatures;
 
 import java.util.List;
 
@@ -47,15 +48,72 @@ public class OWPlacedFeatures {
     public static final ResourceKey<PlacedFeature> GIANT_BAOBAB_PLACED = registerKey("giant_baobab_placed");
     public static final ResourceKey<PlacedFeature> SAVANNA_ACACIA_PLACED = registerKey("savanna_acacia_placed");
     public static final ResourceKey<PlacedFeature> TERMITE_MOUND_PLACED = registerKey("termite_mound_placed");
+    public static final ResourceKey<PlacedFeature> KARST_PILLAR_PLACED = registerKey("karst_pillar_placed");
+    public static final ResourceKey<PlacedFeature> KARST_PINE_PLACED = registerKey("karst_pine_placed");
+    public static final ResourceKey<PlacedFeature> OASIS_PALM_PLACED = registerKey("oasis_palm_placed");
+    public static final ResourceKey<PlacedFeature> OASIS_PALM_CLUSTER_PLACED = registerKey("oasis_palm_cluster_placed");
+    public static final ResourceKey<PlacedFeature> OASIS_SAND_PALM_PLACED = registerKey("oasis_sand_palm_placed");
+    public static final ResourceKey<PlacedFeature> OASIS_GRASS_PLACED = registerKey("oasis_grass_placed");
+    public static final ResourceKey<PlacedFeature> OASIS_TALL_GRASS_PLACED = registerKey("oasis_tall_grass_placed");
+    public static final ResourceKey<PlacedFeature> OASIS_SUGAR_CANE_PLACED = registerKey("oasis_sugar_cane_placed");
+    public static final ResourceKey<PlacedFeature> OASIS_DEAD_BUSH_PLACED = registerKey("oasis_dead_bush_placed");
+    public static final ResourceKey<PlacedFeature> OASIS_CACTUS_PLACED = registerKey("oasis_cactus_placed");
+    public static final ResourceKey<PlacedFeature> OASIS_SEAGRASS_PLACED = registerKey("oasis_seagrass_placed");
+    public static final ResourceKey<PlacedFeature> KARST_JUNGLE_TREE_PLACED = registerKey("karst_jungle_tree_placed");
+    public static final ResourceKey<PlacedFeature> KARST_BUSH_PLACED = registerKey("karst_bush_placed");
+    public static final ResourceKey<PlacedFeature> KARST_BAMBOO_PLACED = registerKey("karst_bamboo_placed");
+    public static final ResourceKey<PlacedFeature> KARST_GRASS_PLACED = registerKey("karst_grass_placed");
+    public static final ResourceKey<PlacedFeature> KARST_LARGE_FERN_PLACED = registerKey("karst_large_fern_placed");
+    public static final ResourceKey<PlacedFeature> KARST_LILY_PAD_PLACED = registerKey("karst_lily_pad_placed");
+    public static final ResourceKey<PlacedFeature> KARST_SEAGRASS_PLACED = registerKey("karst_seagrass_placed");
     public static final ResourceKey<PlacedFeature> BAOBAB_SAVANNA_GRASS_PLACED = registerKey("baobab_savanna_grass_placed");
     public static final ResourceKey<PlacedFeature> BAOBAB_SAVANNA_TALL_GRASS_PLACED = registerKey("baobab_savanna_tall_grass_placed");
     public static final ResourceKey<PlacedFeature> BAOBAB_SAVANNA_DEAD_BUSH_PLACED = registerKey("baobab_savanna_dead_bush_placed");
+    public static final ResourceKey<PlacedFeature> WILLOW_GROVE_PLACED = registerKey("willow_grove_placed");
+    public static final ResourceKey<PlacedFeature> GREAT_WILLOW_PLACED = registerKey("great_willow_placed");
+    public static final ResourceKey<PlacedFeature> LONE_WILLOW_PLACED = registerKey("lone_willow_placed");
+    public static final ResourceKey<PlacedFeature> POLLARD_WILLOW_PLACED = registerKey("pollard_willow_placed");
+    public static final ResourceKey<PlacedFeature> FLOODPLAIN_OAK_PLACED = registerKey("floodplain_oak_placed");
+    public static final ResourceKey<PlacedFeature> FLOODPLAIN_REED_WATER_PLACED = registerKey("floodplain_reed_water_placed");
+    public static final ResourceKey<PlacedFeature> FLOODPLAIN_REED_LAND_PLACED = registerKey("floodplain_reed_land_placed");
+    public static final ResourceKey<PlacedFeature> FLOODPLAIN_LILY_PAD_PLACED = registerKey("floodplain_lily_pad_placed");
+    public static final ResourceKey<PlacedFeature> FLOODPLAIN_SEAGRASS_PLACED = registerKey("floodplain_seagrass_placed");
+    public static final ResourceKey<PlacedFeature> FLOODPLAIN_GRASS_PLACED = registerKey("floodplain_grass_placed");
+    public static final ResourceKey<PlacedFeature> FLOODPLAIN_TALL_GRASS_PLACED = registerKey("floodplain_tall_grass_placed");
+    public static final ResourceKey<PlacedFeature> FLOODPLAIN_FLOWERS_PLACED = registerKey("floodplain_flowers_placed");
+    public static final ResourceKey<PlacedFeature> LAVENDER_FIELDS_OAK_PLACED = registerKey("lavender_fields_oak_placed");
+    public static final ResourceKey<PlacedFeature> LAVENDER_FIELDS_BIRCH_PLACED = registerKey("lavender_fields_birch_placed");
+    public static final ResourceKey<PlacedFeature> LAVENDER_PATCH_PLACED = registerKey("lavender_patch_placed");
+    public static final ResourceKey<PlacedFeature> LAVENDER_FIELDS_GRASS_PLACED = registerKey("lavender_fields_grass_placed");
+    public static final ResourceKey<PlacedFeature> LAVENDER_FIELDS_TALL_GRASS_PLACED = registerKey("lavender_fields_tall_grass_placed");
+
+    public static final ResourceKey<PlacedFeature> ARCHIPELAGO_OAK_PLACED = registerKey("archipelago_oak_placed");
+    public static final ResourceKey<PlacedFeature> ARCHIPELAGO_JUNGLE_TREE_PLACED = registerKey("archipelago_jungle_tree_placed");
+    public static final ResourceKey<PlacedFeature> ARCHIPELAGO_ACACIA_PLACED = registerKey("archipelago_acacia_placed");
+    public static final ResourceKey<PlacedFeature> ARCHIPELAGO_BUSH_PLACED = registerKey("archipelago_bush_placed");
+    public static final ResourceKey<PlacedFeature> ARCHIPELAGO_GRASS_PLACED = registerKey("archipelago_grass_placed");
+    public static final ResourceKey<PlacedFeature> ARCHIPELAGO_TALL_GRASS_PLACED = registerKey("archipelago_tall_grass_placed");
+    public static final ResourceKey<PlacedFeature> ARCHIPELAGO_DEAD_BUSH_PLACED = registerKey("archipelago_dead_bush_placed");
+    public static final ResourceKey<PlacedFeature> ARCHIPELAGO_CACTUS_PLACED = registerKey("archipelago_cactus_placed");
+    public static final ResourceKey<PlacedFeature> ARCHIPELAGO_CORAL_PLACED = registerKey("archipelago_coral_placed");
+    public static final ResourceKey<PlacedFeature> ARCHIPELAGO_SEAGRASS_PLACED = registerKey("archipelago_seagrass_placed");
+    public static final ResourceKey<PlacedFeature> ARCHIPELAGO_SEA_PICKLE_PLACED = registerKey("archipelago_sea_pickle_placed");
+
+    public static final ResourceKey<PlacedFeature> ABYSS_BULBS_PLACED = registerKey("abyss_bulbs_placed");
+    public static final ResourceKey<PlacedFeature> ABYSS_KELP_PLACED = registerKey("abyss_kelp_placed");
+    public static final ResourceKey<PlacedFeature> ABYSS_SEAGRASS_PLACED = registerKey("abyss_seagrass_placed");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
         var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
         registerRainforest(context);
         registerCypressMarsh(context);
         registerBaobabSavanna(context);
+        registerKarstSpires(context);
+        registerOasis(context);
+        registerLavenderFields(context);
+        registerFloodplain(context);
+        registerVolcanicArchipelago(context);
+        registerBioluminescentAbyss(context);
 
         register(context, JADE_ORE_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.JADE_ORE),
                 OWOrePlacement.commonOrePlacement(8, HeightRangePlacement.triangle(VerticalAnchor.absolute(-30), VerticalAnchor.absolute(40))));
@@ -153,6 +211,210 @@ public class OWPlacedFeatures {
                 groundPlacement(4));
         register(context, BAOBAB_SAVANNA_DEAD_BUSH_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_DEAD_BUSH),
                 groundPlacement(1));
+    }
+
+    private static void registerKarstSpires(BootstrapContext<PlacedFeature> context) {
+        var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
+
+        register(context, KARST_PILLAR_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.KARST_PILLAR),
+                List.of(PlacementUtils.countExtra(0, 0.5F, 1),
+                        HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG), BiomeFilter.biome()));
+        register(context, KARST_PINE_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.PINE),
+                karstTreePlacement(RarityFilter.onAverageOnceEvery(3), OWBlocks.PINE_SAPLING.get()));
+        register(context, KARST_JUNGLE_TREE_PLACED, configuredFeatures.getOrThrow(TreeFeatures.JUNGLE_TREE_NO_VINE),
+                karstTreePlacement(PlacementUtils.countExtra(0, 0.5F, 1), Blocks.JUNGLE_SAPLING));
+        register(context, KARST_BUSH_PLACED, configuredFeatures.getOrThrow(TreeFeatures.JUNGLE_BUSH),
+                karstTreePlacement(PlacementUtils.countExtra(3, 0.5F, 2), Blocks.JUNGLE_SAPLING));
+        register(context, KARST_BAMBOO_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.BAMBOO_SOME_PODZOL),
+                List.of(NoiseBasedCountPlacement.of(40, 24.0D, -0.45D), InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(0),
+                        HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), BiomeFilter.biome()));
+        register(context, KARST_GRASS_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_GRASS_JUNGLE),
+                groundPlacement(14));
+        register(context, KARST_LARGE_FERN_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
+                groundPlacement(3));
+        register(context, KARST_LILY_PAD_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_WATERLILY),
+                waterSurfacePlacement(3));
+        register(context, KARST_SEAGRASS_PLACED, configuredFeatures.getOrThrow(net.minecraft.data.worldgen.features.AquaticFeatures.SEAGRASS_SHORT),
+                List.of(InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG),
+                        CountPlacement.of(40), BiomeFilter.biome()));
+    }
+
+    private static void registerOasis(BootstrapContext<PlacedFeature> context) {
+        var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
+        BlockPredicate onGrass = BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), Blocks.GRASS_BLOCK, Blocks.MOSS_BLOCK);
+        BlockPredicate onSand = BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), Blocks.SAND);
+
+        register(context, OASIS_PALM_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.PALM),
+                archipelagoTreePlacement(CountPlacement.of(14), onGrass, OWBlocks.PALM_SAPLING.get()));
+        register(context, OASIS_PALM_CLUSTER_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.PALM_CLUSTER),
+                archipelagoTreePlacement(PlacementUtils.countExtra(1, 0.5F, 1), onGrass, OWBlocks.PALM_SAPLING.get()));
+        register(context, OASIS_SAND_PALM_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.PALM),
+                archipelagoTreePlacement(CountPlacement.of(1), onSand, OWBlocks.PALM_SAPLING.get()));
+        register(context, OASIS_GRASS_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_GRASS),
+                groundPlacement(12));
+        register(context, OASIS_TALL_GRASS_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_TALL_GRASS),
+                groundPlacement(3));
+        register(context, OASIS_SUGAR_CANE_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_SUGAR_CANE),
+                groundPlacement(10));
+        register(context, OASIS_DEAD_BUSH_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_DEAD_BUSH),
+                groundPlacement(2));
+        register(context, OASIS_CACTUS_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_CACTUS),
+                List.of(RarityFilter.onAverageOnceEvery(4), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), BiomeFilter.biome()));
+        register(context, OASIS_SEAGRASS_PLACED, configuredFeatures.getOrThrow(net.minecraft.data.worldgen.features.AquaticFeatures.SEAGRASS_SHORT),
+                List.of(InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG),
+                        CountPlacement.of(24), BiomeFilter.biome()));
+    }
+
+    private static void registerVolcanicArchipelago(BootstrapContext<PlacedFeature> context) {
+        var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
+        BlockPredicate onGrass = BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), Blocks.GRASS_BLOCK);
+        BlockPredicate onGrassOrMoss = BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), Blocks.GRASS_BLOCK, Blocks.MOSS_BLOCK);
+
+        register(context, ARCHIPELAGO_OAK_PLACED, configuredFeatures.getOrThrow(TreeFeatures.OAK),
+                archipelagoTreePlacement(PlacementUtils.countExtra(4, 0.5F, 2), onGrass, Blocks.OAK_SAPLING));
+        register(context, ARCHIPELAGO_JUNGLE_TREE_PLACED, configuredFeatures.getOrThrow(TreeFeatures.JUNGLE_TREE_NO_VINE),
+                archipelagoTreePlacement(PlacementUtils.countExtra(2, 0.5F, 1), onGrass, Blocks.JUNGLE_SAPLING));
+        register(context, ARCHIPELAGO_ACACIA_PLACED, configuredFeatures.getOrThrow(TreeFeatures.ACACIA),
+                archipelagoTreePlacement(RarityFilter.onAverageOnceEvery(2), onGrass, Blocks.ACACIA_SAPLING));
+        register(context, ARCHIPELAGO_BUSH_PLACED, configuredFeatures.getOrThrow(TreeFeatures.JUNGLE_BUSH),
+                archipelagoTreePlacement(CountPlacement.of(10), onGrassOrMoss, Blocks.JUNGLE_SAPLING));
+        register(context, ARCHIPELAGO_GRASS_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_GRASS),
+                groundPlacement(8));
+        register(context, ARCHIPELAGO_TALL_GRASS_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_TALL_GRASS),
+                groundPlacement(1));
+        register(context, ARCHIPELAGO_DEAD_BUSH_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_DEAD_BUSH),
+                groundPlacement(2));
+        register(context, ARCHIPELAGO_CACTUS_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_CACTUS),
+                List.of(RarityFilter.onAverageOnceEvery(3), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), BiomeFilter.biome()));
+        register(context, ARCHIPELAGO_CORAL_PLACED, configuredFeatures.getOrThrow(net.minecraft.data.worldgen.features.AquaticFeatures.WARM_OCEAN_VEGETATION),
+                List.of(NoiseBasedCountPlacement.of(12, 400.0D, 0.0D), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome()));
+        register(context, ARCHIPELAGO_SEAGRASS_PLACED, configuredFeatures.getOrThrow(net.minecraft.data.worldgen.features.AquaticFeatures.SEAGRASS_SHORT),
+                List.of(InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG),
+                        CountPlacement.of(32), BiomeFilter.biome()));
+        register(context, ARCHIPELAGO_SEA_PICKLE_PLACED, configuredFeatures.getOrThrow(net.minecraft.data.worldgen.features.AquaticFeatures.SEA_PICKLE),
+                List.of(RarityFilter.onAverageOnceEvery(16), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome()));
+    }
+
+    private static List<PlacementModifier> archipelagoTreePlacement(PlacementModifier count, BlockPredicate ground, net.minecraft.world.level.block.Block sapling) {
+        return List.of(
+                count,
+                InSquarePlacement.spread(),
+                SurfaceWaterDepthFilter.forMaxDepth(0),
+                HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                BlockPredicateFilter.forPredicate(ground),
+                PlacementUtils.filteredByBlockSurvival(sapling),
+                BiomeFilter.biome());
+    }
+
+    private static List<PlacementModifier> karstTreePlacement(PlacementModifier count, net.minecraft.world.level.block.Block sapling) {
+        return List.of(
+                count,
+                InSquarePlacement.spread(),
+                SurfaceWaterDepthFilter.forMaxDepth(0),
+                HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                PlacementUtils.filteredByBlockSurvival(sapling),
+                BiomeFilter.biome());
+    }
+
+    private static void registerBioluminescentAbyss(BootstrapContext<PlacedFeature> context) {
+        var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
+        register(context, ABYSS_KELP_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_KELP), abyssFloorPlacement(5));
+        register(context, ABYSS_BULBS_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_BULBS), List.of(
+                CountPlacement.of(4),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.uniform(VerticalAnchor.absolute(-50), VerticalAnchor.absolute(-4)),
+                EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.solid(), BlockPredicate.matchesBlocks(Blocks.WATER), 32),
+                RandomOffsetPlacement.vertical(net.minecraft.util.valueproviders.ConstantInt.of(-1)),
+                BiomeFilter.biome()));
+        register(context, ABYSS_SEAGRASS_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_SEAGRASS), abyssFloorPlacement(18));
+    }
+
+    private static List<PlacementModifier> abyssFloorPlacement(int count) {
+        return List.of(
+                CountPlacement.of(count),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.uniform(VerticalAnchor.absolute(-60), VerticalAnchor.absolute(-12)),
+                EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.matchesBlocks(Blocks.WATER), 32),
+                RandomOffsetPlacement.vertical(net.minecraft.util.valueproviders.ConstantInt.of(1)),
+                BiomeFilter.biome());
+    }
+
+    private static void registerLavenderFields(BootstrapContext<PlacedFeature> context) {
+        var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
+
+        register(context, LAVENDER_FIELDS_OAK_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.LAVENDER_FIELDS_OAK),
+                lavenderTreePlacement(RarityFilter.onAverageOnceEvery(2), Blocks.OAK_SAPLING));
+        register(context, LAVENDER_FIELDS_BIRCH_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.LAVENDER_FIELDS_BIRCH),
+                lavenderTreePlacement(RarityFilter.onAverageOnceEvery(3), Blocks.BIRCH_SAPLING));
+
+        register(context, LAVENDER_PATCH_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.LAVENDER_PATCH),
+                groundPlacement(24));
+        register(context, LAVENDER_FIELDS_GRASS_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_GRASS),
+                groundPlacement(5));
+        register(context, LAVENDER_FIELDS_TALL_GRASS_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_TALL_GRASS),
+                groundPlacement(1));
+    }
+
+    private static void registerFloodplain(BootstrapContext<PlacedFeature> context) {
+        var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
+
+        register(context, GREAT_WILLOW_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.GREAT_WILLOW),
+                willowPlacement(NoiseBasedCountPlacement.of(3, 48.0D, -0.5D), OWBlocks.WILLOW_SAPLING.get()));
+        register(context, WILLOW_GROVE_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.WILLOW),
+                willowPlacement(NoiseBasedCountPlacement.of(12, 48.0D, -0.35D), OWBlocks.WILLOW_SAPLING.get()));
+        register(context, LONE_WILLOW_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.WILLOW),
+                willowPlacement(RarityFilter.onAverageOnceEvery(3), OWBlocks.WILLOW_SAPLING.get()));
+        register(context, POLLARD_WILLOW_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.POLLARD_WILLOW),
+                willowPlacement(RarityFilter.onAverageOnceEvery(6), OWBlocks.WILLOW_SAPLING.get()));
+        register(context, FLOODPLAIN_OAK_PLACED, configuredFeatures.getOrThrow(TreeFeatures.OAK),
+                willowPlacement(RarityFilter.onAverageOnceEvery(5), Blocks.OAK_SAPLING));
+
+        register(context, FLOODPLAIN_REED_WATER_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.FLOODPLAIN_REED),
+                List.of(CountPlacement.of(10), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG),
+                        SurfaceWaterDepthFilter.forMaxDepth(2),
+                        BlockPredicateFilter.forPredicate(BlockPredicate.matchesFluids(net.minecraft.world.level.material.Fluids.WATER)),
+                        BiomeFilter.biome()));
+        register(context, FLOODPLAIN_REED_LAND_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.FLOODPLAIN_REED),
+                List.of(RarityFilter.onAverageOnceEvery(3), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                        BiomeFilter.biome()));
+        register(context, FLOODPLAIN_LILY_PAD_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_WATERLILY),
+                waterSurfacePlacement(8));
+        register(context, FLOODPLAIN_SEAGRASS_PLACED, configuredFeatures.getOrThrow(AquaticFeatures.SEAGRASS_SHORT),
+                List.of(CountPlacement.of(16), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG),
+                        BiomeFilter.biome()));
+        register(context, FLOODPLAIN_GRASS_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_GRASS),
+                groundPlacement(12));
+        register(context, FLOODPLAIN_TALL_GRASS_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_TALL_GRASS),
+                groundPlacement(4));
+        register(context, FLOODPLAIN_FLOWERS_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.FLOODPLAIN_FLOWERS),
+                List.of(RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                        BiomeFilter.biome()));
+    }
+
+    private static List<PlacementModifier> willowPlacement(PlacementModifier count, net.minecraft.world.level.block.Block sapling) {
+        return List.of(
+                count,
+                InSquarePlacement.spread(),
+                SurfaceWaterDepthFilter.forMaxDepth(0),
+                HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                PlacementUtils.filteredByBlockSurvival(sapling),
+                BiomeFilter.biome());
+    }
+
+    private static List<PlacementModifier> lavenderTreePlacement(PlacementModifier rarity, net.minecraft.world.level.block.Block sapling) {
+        return List.of(
+                rarity,
+                InSquarePlacement.spread(),
+                SurfaceWaterDepthFilter.forMaxDepth(0),
+                HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                PlacementUtils.filteredByBlockSurvival(sapling),
+                BiomeFilter.biome());
     }
 
     private static List<PlacementModifier> savannaTreePlacement(PlacementModifier count) {

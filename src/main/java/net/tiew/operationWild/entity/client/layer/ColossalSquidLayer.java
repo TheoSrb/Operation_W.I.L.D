@@ -23,6 +23,7 @@ public class ColossalSquidLayer extends RenderLayer<ColossalSquidEntity, Colossa
     private static final ResourceLocation BLOODY_STAGE_0_TEXTURE = tex("colossal_squid_bloody_stage_0.png");
     private static final ResourceLocation BLOODY_STAGE_1_TEXTURE = tex("colossal_squid_bloody_stage_1.png");
     private static final ResourceLocation BLOODY_STAGE_2_TEXTURE = tex("colossal_squid_bloody_stage_2.png");
+    private static final ResourceLocation EYES_DEFAULT = tex("colossal_squid_eyes_default.png");
 
     public ColossalSquidLayer(ColossalSquidRenderer renderer) {
         super(renderer);
@@ -42,6 +43,8 @@ public class ColossalSquidLayer extends RenderLayer<ColossalSquidEntity, Colossa
             ResourceLocation texture = SkinRegistry.ColossalSquidSkins.get(squid.getVariant()).getTexture();
             renderOverlayWithOpacity(poseStack, multiBufferSource, texture, packedLight, opacity);
         }
+
+        renderOverlay(poseStack, multiBufferSource, EYES_DEFAULT, true, packedLight);
 
         if (squid.isSaddled()) renderSaddle(poseStack, multiBufferSource, packedLight);
 
