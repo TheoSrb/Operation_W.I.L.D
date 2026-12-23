@@ -1,5 +1,6 @@
 package net.tiew.operationWild.worldgen;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
@@ -8,14 +9,19 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.tiew.operationWild.OperationWild;
+import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.worldgen.biome.OWBiomes;
 
 import java.util.ArrayList;
@@ -23,185 +29,113 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public class OWBiomeModifiers {
-    public static final ResourceKey<BiomeModifier> ADD_DEEP_TRENCH_TO_OCEAN = registerKey("add_deep_trench_to_ocean");
     public static final ResourceKey<BiomeModifier> ADD_JADE_ORE = registerKey("add_jade_ore");
     public static final ResourceKey<BiomeModifier> ADD_RUBY_ORE = registerKey("add_ruby_ore");
 
     public static final ResourceKey<BiomeModifier> ADD_SAVAGE_BERRY_BUSH = registerKey("add_savage_berry_bush");
 
-    public static final ResourceKey<BiomeModifier> SPAWN_TIGER = registerKey("spawn_tiger");
-    public static final ResourceKey<BiomeModifier> SPAWN_BOA = registerKey("spawn_boa");
-    public static final ResourceKey<BiomeModifier> SPAWN_PEACOCK = registerKey("spawn_peacock");
-    public static final ResourceKey<BiomeModifier> SPAWN_PEACOCK_MEADOW = registerKey("spawn_peacock_meadow");
-    public static final ResourceKey<BiomeModifier> SPAWN_JELLYFISH = registerKey("spawn_jellyfish");
-    public static final ResourceKey<BiomeModifier> SPAWN_KODIAK = registerKey("spawn_kodiak");
-    public static final ResourceKey<BiomeModifier> SPAWN_CROCODILE = registerKey("spawn_crocodile");
-    public static final ResourceKey<BiomeModifier> SPAWN_KANGAROO = registerKey("spawn_kangaroo");
-    public static final ResourceKey<BiomeModifier> SPAWN_ELEPHANT = registerKey("spawn_elephant");
-    public static final ResourceKey<BiomeModifier> SPAWN_GORILLA = registerKey("spawn_gorilla");
-    public static final ResourceKey<BiomeModifier> SPAWN_GORILLA_SPARSE = registerKey("spawn_gorilla_sparse");
-    public static final ResourceKey<BiomeModifier> SPAWN_RED_PANDA = registerKey("spawn_red_panda");
-    public static final ResourceKey<BiomeModifier> SPAWN_CHAMELEON = registerKey("spawn_chameleon");
-    public static final ResourceKey<BiomeModifier> SPAWN_TARANTULA = registerKey("spawn_tarantula");
-    public static final ResourceKey<BiomeModifier> SPAWN_ORCA = registerKey("spawn_orca");
-    public static final ResourceKey<BiomeModifier> SPAWN_HIPPOPOTAMUS = registerKey("spawn_hippopotamus");
-    public static final ResourceKey<BiomeModifier> SPAWN_CONDOR = registerKey("spawn_condor");
-    public static final ResourceKey<BiomeModifier> SPAWN_GIRAFFE = registerKey("spawn_giraffe");
-    public static final ResourceKey<BiomeModifier> SPAWN_WHALE = registerKey("spawn_whale");
-    public static final ResourceKey<BiomeModifier> SPAWN_LION = registerKey("spawn_lion");
-    public static final ResourceKey<BiomeModifier> SPAWN_RHINOCEROS = registerKey("spawn_rhinoceros");
-    public static final ResourceKey<BiomeModifier> SPAWN_KOMODO_DRAGON = registerKey("spawn_komodo_dragon");
-    public static final ResourceKey<BiomeModifier> SPAWN_WALRUS = registerKey("spawn_walrus");
-    public static final ResourceKey<BiomeModifier> SPAWN_VULTURE = registerKey("spawn_vulture");
-    public static final ResourceKey<BiomeModifier> SPAWN_COLOSSAL_SQUID = registerKey("spawn_colossal_squid");
-    public static final ResourceKey<BiomeModifier> SPAWN_OARFISH = registerKey("spawn_oarfish");
-    public static final ResourceKey<BiomeModifier> SPAWN_MANTA = registerKey("spawn_manta");
-    public static final ResourceKey<BiomeModifier> SPAWN_HAMMERHEAD_SHARK = registerKey("spawn_hammerhead_shark");
-    public static final ResourceKey<BiomeModifier> SPAWN_TOUCAN = registerKey("spawn_toucan");
-    public static final ResourceKey<BiomeModifier> SPAWN_SLOTH = registerKey("spawn_sloth");
-    public static final ResourceKey<BiomeModifier> SPAWN_ORANGUTAN = registerKey("spawn_orangutan");
-
-    public static final ArrayList<ResourceKey<Biome>> RAINFOREST_ONLY_BIOMES = new ArrayList<>(
-            List.of(OWBiomes.CANOPY_RAINFOREST_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> TIGER_BIOMES = new ArrayList<>(
-            List.of(Biomes.BAMBOO_JUNGLE, Biomes.JUNGLE, OWBiomes.CANOPY_RAINFOREST_BIOME, OWBiomes.KARST_SPIRES_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> BOA_BIOMES = new ArrayList<>(
-            List.of(Biomes.JUNGLE, Biomes.MANGROVE_SWAMP, Biomes.SWAMP, OWBiomes.CANOPY_RAINFOREST_BIOME, OWBiomes.CYPRESS_MARSH_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> PEACOCK_BIOMES = new ArrayList<>(
-            List.of(Biomes.FLOWER_FOREST)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> PEACOCK_MEADOW_BIOMES = new ArrayList<>(
-            List.of(Biomes.MEADOW, Biomes.CHERRY_GROVE)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> GIRAFFE_BIOMES = new ArrayList<>(
-            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, OWBiomes.BAOBAB_SAVANNA_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> CONDOR_BIOMES = new ArrayList<>(
-            List.of(Biomes.JAGGED_PEAKS, Biomes.STONY_PEAKS, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.MEADOW)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> JELLYFISH_BIOMES = new ArrayList<>(
-            List.of(Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, OWBiomes.BIOLUMINESCENT_ABYSS_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> KODIAK_BIOMES = new ArrayList<>(
-            List.of(OWBiomes.REDWOOD_FOREST_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> CROCODILE_BIOMES = new ArrayList<>(
-            List.of(Biomes.SWAMP, OWBiomes.CYPRESS_MARSH_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> KANGAROO_BIOMES = new ArrayList<>(
-            List.of(Biomes.WOODED_BADLANDS)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> ELEPHANT_BIOMES = new ArrayList<>(
-            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, OWBiomes.BAOBAB_SAVANNA_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> GORILLA_BIOMES = new ArrayList<>(
-            List.of(Biomes.JUNGLE, Biomes.BAMBOO_JUNGLE, OWBiomes.CANOPY_RAINFOREST_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> GORILLA_SPARSE_BIOMES = new ArrayList<>(
-            List.of(Biomes.SPARSE_JUNGLE)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> RED_PANDA_BIOMES = new ArrayList<>(
-            List.of(Biomes.BAMBOO_JUNGLE, OWBiomes.KARST_SPIRES_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> CHAMELEON_BIOMES = new ArrayList<>(
-            List.of(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE, OWBiomes.CANOPY_RAINFOREST_BIOME)
-    );
-    public static final ArrayList<ResourceKey<Biome>> TARANTULA_BIOMES = new ArrayList<>(
-            List.of(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE, OWBiomes.CANOPY_RAINFOREST_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> ORCA_BIOMES = new ArrayList<>(
-            List.of(Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_FROZEN_OCEAN)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> WHALE_BIOMES = new ArrayList<>(
-            List.of(Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN,
-                    Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> HIPPOPOTAMUS_BIOMES = new ArrayList<>(
-            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, OWBiomes.BAOBAB_SAVANNA_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> LION_BIOMES = new ArrayList<>(
-            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, OWBiomes.BAOBAB_SAVANNA_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> RHINOCEROS_BIOMES = new ArrayList<>(
-            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, OWBiomes.BAOBAB_SAVANNA_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> KOMODO_DRAGON_BIOMES = new ArrayList<>(
-            List.of(OWBiomes.VOLCANIC_ARCHIPELAGO_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> WALRUS_BIOMES = new ArrayList<>(
-            List.of(Biomes.SNOWY_BEACH, Biomes.FROZEN_OCEAN)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> VULTURE_BIOMES = new ArrayList<>(
-            List.of(Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, OWBiomes.BAOBAB_SAVANNA_BIOME, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.DESERT, OWBiomes.VOLCANIC_ARCHIPELAGO_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> COLOSSAL_SQUID_BIOMES = new ArrayList<>(
-            List.of(Biomes.DEEP_COLD_OCEAN, OWBiomes.BIOLUMINESCENT_ABYSS_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> OARFISH_BIOMES = new ArrayList<>(
-            List.of(OWBiomes.BIOLUMINESCENT_ABYSS_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> MANTA_BIOMES = new ArrayList<>(
-            List.of(Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN, OWBiomes.VOLCANIC_ARCHIPELAGO_BIOME)
-    );
-
-    public static final ArrayList<ResourceKey<Biome>> HAMMERHEAD_SHARK_BIOMES = new ArrayList<>(
-            List.of(Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN, OWBiomes.VOLCANIC_ARCHIPELAGO_BIOME)
-    );
-
     public record SpawnRule(ResourceKey<BiomeModifier> modifier,
-                           Supplier<? extends EntityType<?>> entity,
-                           ArrayList<ResourceKey<Biome>> biomes,
-                           int weight,
-                           int minCount,
-                           int maxCount,
-                           int chunkOneIn) {
-
-        public SpawnRule(ResourceKey<BiomeModifier> modifier, Supplier<? extends EntityType<?>> entity,
-                         ArrayList<ResourceKey<Biome>> biomes, int weight, int minCount, int maxCount) {
-            this(modifier, entity, biomes, weight, minCount, maxCount, 1);
-        }
+                            Supplier<? extends EntityType<?>> entity,
+                            List<ResourceKey<Biome>> biomes,
+                            OWSpawnRarity rarity,
+                            int weight,
+                            int chunkOneIn,
+                            int minCount,
+                            int maxCount) {
     }
 
-    public static final List<SpawnRule> SPAWN_RULES = List.of();
+    @SafeVarargs
+    private static SpawnRule rule(String name, Supplier<? extends EntityType<?>> entity, OWSpawnRarity rarity, int weight, int chunkOneIn,
+                                  int minCount, int maxCount, ResourceKey<Biome>... biomes) {
+        return new SpawnRule(registerKey(name), entity, List.of(biomes), rarity, weight, chunkOneIn, minCount, maxCount);
+    }
+
+    public static final List<SpawnRule> SPAWN_RULES = List.of(
+            rule("spawn_boa_1", OWEntityRegistry.BOA, OWSpawnRarity.RARE, 8, 15, 1, 1, Biomes.MANGROVE_SWAMP),
+            rule("spawn_boa_2", OWEntityRegistry.BOA, OWSpawnRarity.MODERATE, 2, 2, 1, 1, OWBiomes.CYPRESS_MARSH_BIOME),
+            rule("spawn_chameleon_1", OWEntityRegistry.CHAMELEON, OWSpawnRarity.MODERATE, 8, 1, 1, 1, Biomes.JUNGLE),
+            rule("spawn_chameleon_2", OWEntityRegistry.CHAMELEON, OWSpawnRarity.MODERATE, 5, 1, 1, 1, Biomes.SPARSE_JUNGLE),
+            rule("spawn_cassowary", OWEntityRegistry.CASSOWARY, OWSpawnRarity.MODERATE, 5, 1, 2, 4, Biomes.SPARSE_JUNGLE),
+            rule("spawn_condor", OWEntityRegistry.CONDOR, OWSpawnRarity.COMMON, 8, 1, 1, 3, OWBiomes.KARST_SPIRES_BIOME),
+            rule("spawn_condor_2", OWEntityRegistry.CONDOR, OWSpawnRarity.MODERATE, 4, 2, 1, 2, OWBiomes.ALPINE_FOREST_BIOME),
+            rule("spawn_crocodile_1", OWEntityRegistry.CROCODILE, OWSpawnRarity.RARE, 14, 7, 1, 3, Biomes.SWAMP),
+            rule("spawn_crocodile_2", OWEntityRegistry.CROCODILE, OWSpawnRarity.RARE, 2, 4, 1, 3, OWBiomes.CYPRESS_MARSH_BIOME),
+            rule("spawn_crocodile_3", OWEntityRegistry.CROCODILE, OWSpawnRarity.RARE, 5, 4, 1, 3, OWBiomes.FLOODPLAIN_BIOME),
+            rule("spawn_komodo_dragon", OWEntityRegistry.KOMODO_DRAGON, OWSpawnRarity.MODERATE, 6, 9, 1, 3, OWBiomes.VOLCANIC_ARCHIPELAGO_BIOME),
+            rule("spawn_elephant_1", OWEntityRegistry.ELEPHANT, OWSpawnRarity.RARE, 8, 4, 2, 4, Biomes.SAVANNA),
+            rule("spawn_elephant_2", OWEntityRegistry.ELEPHANT, OWSpawnRarity.RARE, 7, 3, 2, 4, Biomes.SAVANNA_PLATEAU),
+            rule("spawn_fennec_desert", OWEntityRegistry.FENNEC, OWSpawnRarity.VERY_RARE, 1, 17, 1, 1, Biomes.DESERT),
+            rule("spawn_fennec_oasis", OWEntityRegistry.FENNEC, OWSpawnRarity.MODERATE, 6, 7, 1, 2, OWBiomes.OASIS_BIOME),
+            rule("spawn_giraffe", OWEntityRegistry.GIRAFFE, OWSpawnRarity.MODERATE, 8, 2, 3, 5, OWBiomes.BAOBAB_SAVANNA_BIOME),
+            rule("spawn_gorilla", OWEntityRegistry.GORILLA, OWSpawnRarity.MODERATE, 8, 1, 1, 2, Biomes.JUNGLE),
+            rule("spawn_hippopotamus", OWEntityRegistry.HIPPOPOTAMUS, OWSpawnRarity.MODERATE, 2, 1, 2, 3, OWBiomes.FLOODPLAIN_BIOME),
+            rule("spawn_kangaroo", OWEntityRegistry.KANGAROO, OWSpawnRarity.COMMON, 10, 2, 2, 3, Biomes.BADLANDS),
+            rule("spawn_kodiak", OWEntityRegistry.KODIAK, OWSpawnRarity.RARE, 8, 5, 1, 1, OWBiomes.REDWOOD_FOREST_BIOME),
+            rule("spawn_kodiak_2", OWEntityRegistry.KODIAK, OWSpawnRarity.RARE, 2, 2, 1, 1, OWBiomes.ALPINE_FOREST_BIOME),
+            rule("spawn_lion", OWEntityRegistry.LION, OWSpawnRarity.RARE, 5, 10, 3, 5, OWBiomes.TEMPERATE_PRAIRIE_BIOME),
+            rule("spawn_walrus_1", OWEntityRegistry.WALRUS, OWSpawnRarity.MODERATE, 2, 11, 2, 4, Biomes.FROZEN_OCEAN),
+            rule("spawn_walrus_2", OWEntityRegistry.WALRUS, OWSpawnRarity.MODERATE, 3, 10, 2, 4, Biomes.DEEP_FROZEN_OCEAN),
+            rule("spawn_orangutan", OWEntityRegistry.ORANGUTAN, OWSpawnRarity.RARE, 5, 2, 1, 1, OWBiomes.CANOPY_RAINFOREST_BIOME),
+            rule("spawn_orca_1", OWEntityRegistry.ORCA, OWSpawnRarity.VERY_RARE, 1, 85, 1, 2, Biomes.DEEP_COLD_OCEAN),
+            rule("spawn_orca_2", OWEntityRegistry.ORCA, OWSpawnRarity.VERY_RARE, 1, 17, 1, 2, Biomes.DEEP_FROZEN_OCEAN),
+            rule("spawn_red_panda_1", OWEntityRegistry.RED_PANDA, OWSpawnRarity.MODERATE, 5, 1, 1, 1, OWBiomes.CANOPY_RAINFOREST_BIOME),
+            rule("spawn_red_panda_2", OWEntityRegistry.RED_PANDA, OWSpawnRarity.MODERATE, 8, 1, 1, 1, Biomes.JUNGLE),
+            rule("spawn_red_panda_3", OWEntityRegistry.RED_PANDA, OWSpawnRarity.MODERATE, 13, 1, 1, 1, Biomes.BAMBOO_JUNGLE),
+            rule("spawn_peacock_1", OWEntityRegistry.PEACOCK, OWSpawnRarity.MODERATE, 11, 4, 1, 3, OWBiomes.LAVENDER_FIELDS_BIOME),
+            rule("spawn_peacock_2", OWEntityRegistry.PEACOCK, OWSpawnRarity.RARE, 2, 5, 1, 3, Biomes.CHERRY_GROVE),
+            rule("spawn_sloth_1", OWEntityRegistry.SLOTH, OWSpawnRarity.RARE, 4, 1, 1, 1, Biomes.JUNGLE),
+            rule("spawn_sloth_2", OWEntityRegistry.SLOTH, OWSpawnRarity.RARE, 5, 2, 1, 1, OWBiomes.CANOPY_RAINFOREST_BIOME),
+            rule("spawn_rhinoceros_1", OWEntityRegistry.RHINOCEROS, OWSpawnRarity.MODERATE, 4, 1, 2, 4, Biomes.SAVANNA),
+            rule("spawn_rhinoceros_2", OWEntityRegistry.RHINOCEROS, OWSpawnRarity.RARE, 2, 1, 2, 4, OWBiomes.BAOBAB_SAVANNA_BIOME),
+            rule("spawn_tarantula_1", OWEntityRegistry.TARANTULA, OWSpawnRarity.RARE, 4, 1, 1, 1, Biomes.JUNGLE),
+            rule("spawn_tarantula_2", OWEntityRegistry.TARANTULA, OWSpawnRarity.RARE, 7, 3, 1, 1, Biomes.SPARSE_JUNGLE),
+            rule("spawn_tarantula_3", OWEntityRegistry.TARANTULA, OWSpawnRarity.RARE, 6, 1, 1, 1, Biomes.BAMBOO_JUNGLE),
+            rule("spawn_tarantula_4", OWEntityRegistry.TARANTULA, OWSpawnRarity.RARE, 10, 4, 1, 1, OWBiomes.CANOPY_RAINFOREST_BIOME),
+            rule("spawn_mole_1", OWEntityRegistry.MOLE, OWSpawnRarity.MODERATE, 3, 1, 1, 1, Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.FOREST, Biomes.FLOWER_FOREST, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_FOREST, OWBiomes.REDWOOD_FOREST_BIOME),
+            rule("spawn_mole_2", OWEntityRegistry.MOLE, OWSpawnRarity.MODERATE, 9, 3, 1, 1, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.DARK_FOREST),
+            rule("spawn_mole_3", OWEntityRegistry.MOLE, OWSpawnRarity.MODERATE, 4, 1, 1, 1, Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.SAVANNA, Biomes.SWAMP, OWBiomes.BAOBAB_SAVANNA_BIOME),
+            rule("spawn_mole_4", OWEntityRegistry.MOLE, OWSpawnRarity.MODERATE, 6, 9, 1, 1, Biomes.MEADOW),
+            rule("spawn_mole_5", OWEntityRegistry.MOLE, OWSpawnRarity.MODERATE, 6, 7, 1, 1, Biomes.CHERRY_GROVE),
+            rule("spawn_mole_6", OWEntityRegistry.MOLE, OWSpawnRarity.MODERATE, 5, 1, 1, 1, Biomes.SAVANNA_PLATEAU, Biomes.SPARSE_JUNGLE, OWBiomes.CANOPY_RAINFOREST_BIOME),
+            rule("spawn_mole_7", OWEntityRegistry.MOLE, OWSpawnRarity.MODERATE, 7, 2, 1, 1, Biomes.WINDSWEPT_SAVANNA),
+            rule("spawn_mole_8", OWEntityRegistry.MOLE, OWSpawnRarity.MODERATE, 8, 1, 1, 1, Biomes.JUNGLE),
+            rule("spawn_mole_9", OWEntityRegistry.MOLE, OWSpawnRarity.MODERATE, 13, 1, 1, 1, Biomes.BAMBOO_JUNGLE),
+            rule("spawn_mole_10", OWEntityRegistry.MOLE, OWSpawnRarity.MODERATE, 11, 4, 1, 1, OWBiomes.LAVENDER_FIELDS_BIOME),
+            rule("spawn_mole_11", OWEntityRegistry.MOLE, OWSpawnRarity.MODERATE, 1, 1, 1, 1, OWBiomes.TEMPERATE_PRAIRIE_BIOME),
+            rule("spawn_mole_12", OWEntityRegistry.MOLE, OWSpawnRarity.MODERATE, 4, 2, 1, 1, OWBiomes.FLOODPLAIN_BIOME),
+            rule("spawn_mole_13", OWEntityRegistry.MOLE, OWSpawnRarity.MODERATE, 12, 3, 1, 1, OWBiomes.KARST_SPIRES_BIOME),
+            rule("spawn_mole_14", OWEntityRegistry.MOLE, OWSpawnRarity.MODERATE, 4, 2, 1, 1, OWBiomes.ALPINE_FOREST_BIOME),
+            rule("spawn_tiger_1", OWEntityRegistry.TIGER, OWSpawnRarity.RARE, 4, 1, 1, 1, Biomes.JUNGLE),
+            rule("spawn_tiger_2", OWEntityRegistry.TIGER, OWSpawnRarity.VERY_RARE, 10, 4, 1, 1, Biomes.BAMBOO_JUNGLE),
+            rule("spawn_toucan", OWEntityRegistry.TOUCAN, OWSpawnRarity.MODERATE, 5, 1, 1, 1, OWBiomes.CANOPY_RAINFOREST_BIOME),
+            rule("spawn_vulture_1", OWEntityRegistry.VULTURE, OWSpawnRarity.RARE, 7, 5, 1, 3, Biomes.BADLANDS, Biomes.ERODED_BADLANDS),
+            rule("spawn_vulture_2", OWEntityRegistry.VULTURE, OWSpawnRarity.RARE, 10, 7, 1, 3, Biomes.WOODED_BADLANDS),
+            rule("spawn_whale", OWEntityRegistry.WHALE, OWSpawnRarity.RARE, 3, 12, 1, 3, Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_FROZEN_OCEAN),
+            rule("spawn_colossal_squid", OWEntityRegistry.COLOSSAL_SQUID, OWSpawnRarity.RARE, 3, 24, 1, 1, OWBiomes.BIOLOGICAL_ABYSS_BIOME),
+            rule("spawn_jellyfish", OWEntityRegistry.JELLYFISH, OWSpawnRarity.COMMON, 6, 3, 3, 6, Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN),
+            rule("spawn_oarfish", OWEntityRegistry.OARFISH, OWSpawnRarity.MODERATE, 4, 6, 1, 1, OWBiomes.SCARLET_OCEAN_BIOME),
+            rule("spawn_manta", OWEntityRegistry.MANTA, OWSpawnRarity.COMMON, 6, 3, 1, 2, Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN),
+            rule("spawn_hammerhead_shark", OWEntityRegistry.HAMMERHEAD_SHARK, OWSpawnRarity.RARE, 3, 12, 1, 1, Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_COLD_OCEAN));
+
+    public static boolean passesChunkFilter(EntityType<?> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos) {
+        if (spawnType != MobSpawnType.NATURAL && spawnType != MobSpawnType.CHUNK_GENERATION) return true;
+        Holder<Biome> biome = level.getBiome(pos);
+        for (SpawnRule rule : SPAWN_RULES) {
+            if (rule.entity().get() != type) continue;
+            for (ResourceKey<Biome> key : rule.biomes()) {
+                if (!biome.is(key)) continue;
+                if (rule.chunkOneIn() <= 1) return true;
+                ChunkPos chunk = new ChunkPos(pos);
+                long salt = rule.modifier().location().toString().hashCode();
+                return WorldgenRandom.seedSlimeChunk(chunk.x, chunk.z, level.getLevel().getSeed(), salt).nextInt(rule.chunkOneIn()) == 0;
+            }
+        }
+        return true;
+    }
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
         var placedFeature = context.lookup(Registries.PLACED_FEATURE);
         var biomes = context.lookup(Registries.BIOME);
-
-        // Le DEEP_COLD_OCEAN adjacent au Mine Field doit aussi creuser pour éviter les coutures de chunk
-        context.register(ADD_DEEP_TRENCH_TO_OCEAN, new BiomeModifiers.AddFeaturesBiomeModifier(
-                HolderSet.direct(biomes.getOrThrow(Biomes.DEEP_COLD_OCEAN)),
-                HolderSet.direct(placedFeature.getOrThrow(OWPlacedFeatures.DEEP_TRENCH_PLACED)),
-                GenerationStep.Decoration.LOCAL_MODIFICATIONS));
 
         context.register(ADD_JADE_ORE, new BiomeModifiers.AddFeaturesBiomeModifier(
                 //HolderSet.direct(biomes.getOrThrow(Biomes.PLAINS), biomes.getOrThrow(Biomes.JUNGLE)),
@@ -214,7 +148,7 @@ public class OWBiomeModifiers {
 
 
         for (SpawnRule rule : SPAWN_RULES) {
-            spawnEntity(context, rule.modifier(), rule.biomes(), rule.entity(), rule.weight(), rule.minCount(), rule.maxCount());
+            spawnEntity(context, rule);
         }
 
 
@@ -225,13 +159,13 @@ public class OWBiomeModifiers {
                 GenerationStep.Decoration.VEGETAL_DECORATION));
     }
 
-    public static void spawnEntity(BootstrapContext<BiomeModifier> context, ResourceKey<BiomeModifier> SPAWN_ENTITY, ArrayList<ResourceKey<Biome>> ENTITY_BIOMES, Supplier<? extends EntityType<?>> entitySupplier, int weight, int minCount, int maxCount) {
+    private static void spawnEntity(BootstrapContext<BiomeModifier> context, SpawnRule rule) {
         var biomes = context.lookup(Registries.BIOME);
         List<Holder<Biome>> biomeHolders = new ArrayList<>();
-        for (ResourceKey<Biome> biomeKey : ENTITY_BIOMES) biomeHolders.add(biomes.getOrThrow(biomeKey));
-        context.register(SPAWN_ENTITY, new BiomeModifiers.AddSpawnsBiomeModifier(
+        for (ResourceKey<Biome> biomeKey : rule.biomes()) biomeHolders.add(biomes.getOrThrow(biomeKey));
+        context.register(rule.modifier(), new BiomeModifiers.AddSpawnsBiomeModifier(
                 HolderSet.direct(biomeHolders),
-                List.of(new MobSpawnSettings.SpawnerData(entitySupplier.get(), weight, minCount, maxCount))));
+                List.of(new MobSpawnSettings.SpawnerData(rule.entity().get(), rule.weight(), rule.minCount(), rule.maxCount()))));
     }
 
     private static ResourceKey<BiomeModifier> registerKey(String name) {

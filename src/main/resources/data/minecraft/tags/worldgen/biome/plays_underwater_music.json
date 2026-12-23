@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "ow:volcanic_archipelago",
-    "ow:bioluminescent_abyss"
+    "ow:biological_abyss",
+    "ow:rocky_abyss",
+    "ow:scarlet_ocean"
   ]
 }

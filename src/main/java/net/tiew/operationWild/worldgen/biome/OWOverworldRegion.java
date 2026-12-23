@@ -20,6 +20,8 @@ public class OWOverworldRegion extends Region {
     private static final long LAVENDER_MAX_WEIRDNESS = Climate.quantizeCoord(0.4F);
     private static final long FLAT_WEIRDNESS = Climate.quantizeCoord(0.26666668F);
     private static final long FLOODPLAIN_MIN_EROSION = Climate.quantizeCoord(0.05F);
+    private static final long SAVANNA_WET_HUMIDITY = Climate.quantizeCoord(-0.35F);
+    private static final long PRAIRIE_MIN_HUMIDITY = Climate.quantizeCoord(-0.16F);
     private static final float KARST_MIN_CONTINENTALNESS = -0.42F;
     private static final float KARST_MIN_HUMIDITY = 0.3F;
     private static final float ARCHIPELAGO_MIN_CONTINENTALNESS = -0.4F;
@@ -37,14 +39,13 @@ public class OWOverworldRegion extends Region {
                 OWBiomes.REDWOOD_FOREST_BIOME);
         this.addBiome(mapper, Climate.parameters(unreachable, unreachable, unreachable, unreachable, unreachable, unreachable, 0f),
                 OWBiomes.OASIS_BIOME);
+        this.addBiome(mapper, Climate.parameters(unreachable, unreachable, unreachable, unreachable, unreachable, unreachable, 0f),
+                OWBiomes.ALPINE_FOREST_BIOME);
+        this.addBiome(mapper, Climate.parameters(unreachable, unreachable, unreachable, unreachable, unreachable, unreachable, 0f),
+                OWBiomes.SCARLET_OCEAN_BIOME);
 
         ModifiedVanillaOverworldBuilder modifiedVanillaOverworldBuilder = new ModifiedVanillaOverworldBuilder();
-        // Mine Field : remplace uniquement les variantes froides/gelées — elles apparaissent
-        // dans les zones les plus extrêmes de l'océan profond, naturellement éloignées de toute terre.
-        // DEEP_OCEAN (tempéré) est exclu car il peut border des biomes terrestres mixtes.
-        modifiedVanillaOverworldBuilder.replaceBiome(Biomes.DEEP_COLD_OCEAN, OWBiomes.MINE_FIELD_BIOME);
         modifiedVanillaOverworldBuilder.replaceBiome(Biomes.JUNGLE, OWBiomes.CANOPY_RAINFOREST_BIOME);
-        modifiedVanillaOverworldBuilder.replaceBiome(Biomes.SAVANNA, OWBiomes.BAOBAB_SAVANNA_BIOME);
         for (Pair<Climate.ParameterPoint, ResourceKey<Biome>> pair : new ModifiedVanillaOverworldBuilder().build()) {
             Climate.ParameterPoint point = pair.getFirst();
             if (pair.getSecond() == Biomes.SUNFLOWER_PLAINS && point.erosion().min() >= LAVENDER_MIN_EROSION
@@ -54,6 +55,10 @@ public class OWOverworldRegion extends Region {
             if (pair.getSecond() == Biomes.PLAINS && isFlat(point) && point.erosion().min() >= FLOODPLAIN_MIN_EROSION) {
                 modifiedVanillaOverworldBuilder.replaceBiome(point, OWBiomes.FLOODPLAIN_BIOME);
             }
+            if (pair.getSecond() == Biomes.SAVANNA) {
+                modifiedVanillaOverworldBuilder.replaceBiome(point, point.humidity().min() >= SAVANNA_WET_HUMIDITY
+                        ? OWBiomes.TEMPERATE_PRAIRIE_BIOME : OWBiomes.BAOBAB_SAVANNA_BIOME);
+            }
             if (pair.getSecond() == Biomes.SWAMP && isFlat(point)) {
                 modifiedVanillaOverworldBuilder.replaceBiome(point, OWBiomes.CYPRESS_MARSH_BIOME);
             }
@@ -61,13 +66,17 @@ public class OWOverworldRegion extends Region {
         for (Pair<Climate.ParameterPoint, ResourceKey<Biome>> pair : modifiedVanillaOverworldBuilder.build()) {
             if (pair.getSecond() == Biomes.LUKEWARM_OCEAN) {
                 this.splitCoastalLagoon(mapper, pair.getFirst(), pair.getSecond());
+            } else if (pair.getSecond() == OWBiomes.TEMPERATE_PRAIRIE_BIOME) {
+                this.splitPrairie(mapper, pair.getFirst());
             } else if (pair.getSecond() == Biomes.WARM_OCEAN) {
                 this.splitArchipelago(mapper, pair.getFirst(), pair.getSecond());
             } else {
                 mapper.accept(pair);
             }
         }
-        this.addBiome(mapper, OWAbyssClimate.point(), OWBiomes.BIOLUMINESCENT_ABYSS_BIOME);
+        for (OWAbyssClimate.Kind kind : OWAbyssClimate.Kind.values()) {
+            this.addBiome(mapper, OWAbyssClimate.point(kind), kind.key());
+        }
     }
 
     private void splitCoastalLagoon(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper, Climate.ParameterPoint point, ResourceKey<Biome> biome) {
@@ -87,6 +96,17 @@ public class OWOverworldRegion extends Region {
         }
         if (humidity.min() < hMin) {
             mapper.accept(Pair.of(with(point, new Climate.Parameter(cMin, cMax), new Climate.Parameter(humidity.min(), hMin)), biome));
+        }
+    }
+
+    private void splitPrairie(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper, Climate.ParameterPoint point) {
+        Climate.Parameter humidity = point.humidity();
+        long split = Math.max(humidity.min(), Math.min(humidity.max(), PRAIRIE_MIN_HUMIDITY));
+        if (split > humidity.min()) {
+            mapper.accept(Pair.of(with(point, point.continentalness(), new Climate.Parameter(humidity.min(), split)), OWBiomes.BAOBAB_SAVANNA_BIOME));
+        }
+        if (split < humidity.max()) {
+            mapper.accept(Pair.of(with(point, point.continentalness(), new Climate.Parameter(split, humidity.max())), OWBiomes.TEMPERATE_PRAIRIE_BIOME));
         }
     }
 

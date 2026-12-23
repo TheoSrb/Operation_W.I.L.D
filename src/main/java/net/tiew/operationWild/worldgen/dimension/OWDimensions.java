@@ -25,4 +25,7 @@ public final class OWDimensions {
     /** Clé du niveau (dimension) d'arène, à passer à {@code MinecraftServer#getLevel}. */
     public static final ResourceKey<Level> ARENA = ResourceKey.create(
             Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "arena"));
+
+    public static final ResourceKey<Level> EXPEDITION = ResourceKey.create(
+            Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "expedition"));
 }

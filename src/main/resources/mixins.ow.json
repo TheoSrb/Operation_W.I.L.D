@@ -31,8 +31,18 @@
     "SlothMossFreezeRendererMixin",
     "SonarGlowMixin",
     "AbyssalVisionLightMixin",
+    "ScarletHorizonMixin",
     "TranceDanceModelMixin",
-    "TranceZombieDanceMixin"
+    "TranceZombieDanceMixin",
+    "SubmarineLightEntityMixin",
+    "SubmarineLightBlockEntityMixin",
+    "SubmarineLightParticleMixin",
+    "SubmarineLightLevelMixin",
+    "SubmarineLightDepthMixin",
+    "CinematicCameraMixin",
+    "CinematicGameRendererMixin",
+    "CinematicMouseMixin",
+    "CinematicToastMixin"
   ],
   "mixins": [
     "StunImmobileMixin",
@@ -43,9 +53,12 @@
     "MultiNoiseBiomeSourceMixin",
     "NoiseChunkGeneratorSmoothingMixin",
     "NoiseChunkGeneratorKarstLagoonMixin",
+    "NoiseChunkGeneratorAlpineMixin",
     "NoiseChunkGeneratorAbyssMixin",
     "NoiseChunkGeneratorArchipelagoMixin",
     "NoiseChunkGeneratorOasisMixin",
+    "WorldGenerationContextMixin",
+    "StructurePiecesBuilderMixin",
     "MimicrySprintParticleMixin",
     "LevelPlatformScopeMixin",
     "EntityPlatformCollideMixin",
@@ -71,6 +84,10 @@
     "SlothRewindWalkStateMixin",
     "SlothRewindWalkMixin",
     "SlothMossFreezeMobMixin",
-    "DeathMessageSpeciesMixin"
+    "DeathMessageSpeciesMixin",
+    "MinecraftServerExpeditionMixin",
+    "MinecraftServerCloseLoopMixin",
+    "PlayerExpeditionKeepInventoryMixin",
+    "ServerPlayerExpeditionKeepInventoryMixin"
   ]
 }

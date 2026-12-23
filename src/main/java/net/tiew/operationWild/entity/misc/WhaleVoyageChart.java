@@ -332,7 +332,7 @@ public final class WhaleVoyageChart {
     private static byte classifyBiome(Holder<Biome> biome, boolean waterFromBiome) {
         if (waterFromBiome) {
             if (biome.is(Biomes.FROZEN_OCEAN) || biome.is(Biomes.DEEP_FROZEN_OCEAN)) return FROZEN;
-            if (biome.is(BiomeTags.IS_DEEP_OCEAN)) return DEEP;
+            if (biome.is(BiomeTags.IS_DEEP_OCEAN) || biome.is(net.tiew.operationWild.worldgen.biome.OWBiomes.SCARLET_OCEAN_BIOME)) return DEEP;
             if (biome.is(BiomeTags.IS_OCEAN)) return OCEAN;
             if (biome.is(BiomeTags.IS_RIVER)) return SHALLOW;
         }

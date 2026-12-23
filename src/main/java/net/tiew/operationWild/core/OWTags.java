@@ -43,10 +43,12 @@ public class OWTags {
         public static final TagKey<Block> BEAST_TOUGHNESS_METAL = tag("beast_toughness/metal");
         public static final TagKey<Block> BEAST_TOUGHNESS_OBSIDIAN = tag("beast_toughness/obsidian");
 
+        public static final TagKey<Block> REDWOOD_LOGS = tag("redwood_logs");
         public static final TagKey<Block> EBONY_LOGS = tag("ebony_logs");
         public static final TagKey<Block> CYPRESS_LOGS = tag("cypress_logs");
         public static final TagKey<Block> BAOBAB_LOGS = tag("baobab_logs");
         public static final TagKey<Block> PINE_LOGS = tag("pine_logs");
+        public static final TagKey<Block> LARCH_LOGS = tag("larch_logs");
         public static final TagKey<Block> PALM_LOGS = tag("palm_logs");
         public static final TagKey<Block> WILLOW_LOGS = tag("willow_logs");
 
@@ -71,10 +73,12 @@ public class OWTags {
 
         public static final TagKey<Item> OW_EGGS = tag("ow_eggs");
 
+        public static final TagKey<Item> REDWOOD_LOGS = tag("redwood_logs");
         public static final TagKey<Item> EBONY_LOGS = tag("ebony_logs");
         public static final TagKey<Item> CYPRESS_LOGS = tag("cypress_logs");
         public static final TagKey<Item> BAOBAB_LOGS = tag("baobab_logs");
         public static final TagKey<Item> PINE_LOGS = tag("pine_logs");
+        public static final TagKey<Item> LARCH_LOGS = tag("larch_logs");
         public static final TagKey<Item> PALM_LOGS = tag("palm_logs");
         public static final TagKey<Item> WILLOW_LOGS = tag("willow_logs");
 

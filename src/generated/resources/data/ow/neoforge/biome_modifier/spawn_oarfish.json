@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:scarlet_ocean",
+  "spawners": {
+    "type": "ow:oarfish",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 4
+  }
+}

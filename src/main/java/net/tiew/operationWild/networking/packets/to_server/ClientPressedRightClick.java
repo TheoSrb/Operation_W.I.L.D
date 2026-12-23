@@ -9,7 +9,6 @@ import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.OWEntity;
-import net.tiew.operationWild.entity.misc.SeaBugEntity;
 
 public record ClientPressedRightClick() implements CustomPacketPayload {
 
@@ -31,10 +30,8 @@ public record ClientPressedRightClick() implements CustomPacketPayload {
 
                 if (entity != null) {
                     if (entity instanceof OWEntity owEntities) {
-                        if (owEntities instanceof SeaBugEntity seaBug) {
-                            if (seaBug.level().getRawBrightness(seaBug.blockPosition(), 0) <= 3 && !seaBug.isOff()) {
-                                seaBug.setLightOn(!seaBug.isLightOn());
-                            }
+                        if (owEntities instanceof net.tiew.operationWild.entity.misc.Submarine submarine && submarine.getControllingPassenger() == player) {
+                            submarine.toggleLightsByPilot();
                         }
                     }
                 }

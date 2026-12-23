@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:floodplain",
+  "spawners": {
+    "type": "ow:hippopotamus",
+    "maxCount": 3,
+    "minCount": 2,
+    "weight": 2
+  }
+}

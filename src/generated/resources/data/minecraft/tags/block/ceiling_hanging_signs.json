@@ -1,9 +1,11 @@
 {
   "values": [
+    "ow:redwood_hanging_sign",
     "ow:ebony_hanging_sign",
     "ow:cypress_hanging_sign",
     "ow:baobab_hanging_sign",
     "ow:pine_hanging_sign",
+    "ow:larch_hanging_sign",
     "ow:palm_hanging_sign",
     "ow:willow_hanging_sign"
   ]

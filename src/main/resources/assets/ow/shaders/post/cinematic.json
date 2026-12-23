@@ -1,0 +1,25 @@
+{
+  "targets": [
+    "swap"
+  ],
+  "passes": [
+    {
+      "name": "ow:cinematic_lens",
+      "intarget": "minecraft:main",
+      "outtarget": "swap",
+      "use_linear_filter": true,
+      "auxtargets": [
+        {
+          "name": "DepthSampler",
+          "id": "minecraft:main:depth"
+        }
+      ]
+    },
+    {
+      "name": "ow:cinematic_grade",
+      "intarget": "swap",
+      "outtarget": "minecraft:main",
+      "use_linear_filter": true
+    }
+  ]
+}

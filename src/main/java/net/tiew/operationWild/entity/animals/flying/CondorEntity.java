@@ -1407,11 +1407,13 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         return data;
     }
 
+    private static final int SPAWN_MIN_HEIGHT_ABOVE_SEA = 20;
+
     public static boolean checkCondorSpawnRules(EntityType<? extends Animal> type, LevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        BlockPos below = pos.below();
-        BlockState ground = level.getBlockState(below);
-        if (!ground.isFaceSturdy(level, below, Direction.UP) || !ground.getFluidState().isEmpty()) return false;
-        return isBrightEnoughToSpawn(level, pos) && level.canSeeSky(pos);
+        BlockState perch = level.getBlockState(pos.below());
+        if (!perch.is(net.minecraft.tags.BlockTags.LEAVES) && !perch.is(net.minecraft.tags.BlockTags.LOGS)) return false;
+        if (!level.getFluidState(pos).isEmpty() || !level.canSeeSky(pos)) return false;
+        return pos.getY() >= level.getSeaLevel() + SPAWN_MIN_HEIGHT_ABOVE_SEA;
     }
 
     private CondorVariant chooseCondorVariant() {

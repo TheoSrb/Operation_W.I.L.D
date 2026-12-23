@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:karst_spires",
+  "spawners": {
+    "type": "ow:mole",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 12
+  }
+}

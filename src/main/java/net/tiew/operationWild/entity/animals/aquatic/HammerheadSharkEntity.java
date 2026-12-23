@@ -1347,12 +1347,10 @@ public class HammerheadSharkEntity extends OWWaterEntity implements IOWEntity, I
         }
     }
 
-    public static final int SPAWN_CHUNK_ONE_IN = 12;
     private static final int SPAWN_MIN_DEPTH = 5;
-    private static final long SPAWN_CHUNK_SALT = 264019837L;
 
     public static boolean checkHammerheadSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.Animal> type, net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.entity.MobSpawnType spawnType, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource random) {
-        return isOpenWaterSpawn(level, pos, SPAWN_MIN_DEPTH, SPAWN_CHUNK_ONE_IN, SPAWN_CHUNK_SALT);
+        return isOpenWaterSpawn(level, pos, SPAWN_MIN_DEPTH);
     }
 
     @Override

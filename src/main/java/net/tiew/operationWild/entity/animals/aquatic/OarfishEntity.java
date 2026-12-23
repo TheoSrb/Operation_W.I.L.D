@@ -442,7 +442,7 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
 
     @Override
     public int getMaxDepth() {
-        return this.isTame() ? 40 : 20;
+        return this.isTame() ? 75 : 60;
     }
 
     @Override
@@ -1264,12 +1264,10 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
         return 5;
     }
 
-    public static final int SPAWN_CHUNK_ONE_IN = 2;
     private static final int SPAWN_MIN_DEPTH = 4;
-    private static final long SPAWN_CHUNK_SALT = 518230961L;
 
     public static boolean checkOarfishSpawnRules(EntityType<? extends Animal> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, net.minecraft.util.RandomSource random) {
-        return isOpenWaterSpawn(level, pos, SPAWN_MIN_DEPTH, SPAWN_CHUNK_ONE_IN, SPAWN_CHUNK_SALT);
+        return isOpenWaterSpawn(level, pos, SPAWN_MIN_DEPTH);
     }
 
     @Override

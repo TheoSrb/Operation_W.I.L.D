@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:temperate_prairie",
+  "spawners": {
+    "type": "ow:mole",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 1
+  }
+}

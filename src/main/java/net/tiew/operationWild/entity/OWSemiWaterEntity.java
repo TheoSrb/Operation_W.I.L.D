@@ -497,7 +497,7 @@ public abstract class OWSemiWaterEntity extends OWEntity implements net.tiew.ope
         if (!hasTarget && pathPoint == null) {
             depthChangeTimer++;
             if (depthChangeTimer >= DEPTH_CHANGE_INTERVAL) {
-                int maxDepthLimit = Math.max((int)(this.level().getSeaLevel() - getMaxDepth()), -64);
+                int maxDepthLimit = Math.max((int)(this.level().getSeaLevel() - getMaxDepth()), this.level().getMinBuildHeight());
                 int surfaceLevel = (int)this.level().getSeaLevel();
                 float safeMinY = Math.max(maxDepthLimit, (float)this.getY() - 5f);
                 float safeMaxY = Math.min(surfaceLevel, (float)this.getY() + 5f);
@@ -714,5 +714,10 @@ public abstract class OWSemiWaterEntity extends OWEntity implements net.tiew.ope
     @Override
     protected double riddenAscendSpeed() {
         return 0.0D;
+    }
+
+    @Override
+    public boolean checkSpawnObstruction(net.minecraft.world.level.LevelReader level) {
+        return level.isUnobstructed(this);
     }
 }

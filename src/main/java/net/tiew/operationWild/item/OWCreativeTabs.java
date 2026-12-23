@@ -162,6 +162,10 @@ public class OWCreativeTabs {
                         output.accept(OWBlocks.REDWOOD_TRAPDOOR.get());
                         output.accept(OWBlocks.REDWOOD_PRESSURE_PLATE.get());
                         output.accept(OWBlocks.REDWOOD_BUTTON.get());
+                        output.accept(OWItems.REDWOOD_SIGN.get());
+                        output.accept(OWItems.REDWOOD_HANGING_SIGN.get());
+                        output.accept(OWItems.REDWOOD_BOAT.get());
+                        output.accept(OWItems.REDWOOD_CHEST_BOAT.get());
                         output.accept(OWBlocks.REDWOOD_LEAVES.get());
                         output.accept(OWBlocks.REDWOOD_SAPLING.get());
 
@@ -241,6 +245,25 @@ public class OWCreativeTabs {
                         output.accept(OWItems.PINE_CHEST_BOAT.get());
                         output.accept(OWBlocks.PINE_LEAVES.get());
                         output.accept(OWBlocks.PINE_SAPLING.get());
+                        output.accept(OWBlocks.LARCH_LOG.get());
+                        output.accept(OWBlocks.LARCH_WOOD.get());
+                        output.accept(OWBlocks.STRIPPED_LARCH_LOG.get());
+                        output.accept(OWBlocks.STRIPPED_LARCH_WOOD.get());
+                        output.accept(OWBlocks.LARCH_PLANKS.get());
+                        output.accept(OWBlocks.LARCH_STAIRS.get());
+                        output.accept(OWBlocks.LARCH_SLAB.get());
+                        output.accept(OWBlocks.LARCH_FENCE.get());
+                        output.accept(OWBlocks.LARCH_FENCE_GATE.get());
+                        output.accept(OWBlocks.LARCH_DOOR.get());
+                        output.accept(OWBlocks.LARCH_TRAPDOOR.get());
+                        output.accept(OWBlocks.LARCH_PRESSURE_PLATE.get());
+                        output.accept(OWBlocks.LARCH_BUTTON.get());
+                        output.accept(OWItems.LARCH_SIGN.get());
+                        output.accept(OWItems.LARCH_HANGING_SIGN.get());
+                        output.accept(OWItems.LARCH_BOAT.get());
+                        output.accept(OWItems.LARCH_CHEST_BOAT.get());
+                        output.accept(OWBlocks.LARCH_LEAVES.get());
+                        output.accept(OWBlocks.LARCH_SAPLING.get());
                         output.accept(OWBlocks.PALM_LOG.get());
                         output.accept(OWBlocks.PALM_WOOD.get());
                         output.accept(OWBlocks.STRIPPED_PALM_LOG.get());
@@ -296,7 +319,9 @@ public class OWCreativeTabs {
                         output.accept(OWBlocks.LAVENDER.get());
                         output.accept(OWBlocks.REED.get());
                         output.accept(OWBlocks.CAMELLIA.get());
-                        output.accept(OWBlocks.ABYSS_BULBS.get());
+                        output.accept(OWBlocks.GLOWING_KELP.get());
+                        output.accept(OWBlocks.RED_ALGAE.get());
+                        output.accept(OWBlocks.PURPLE_ALGAE.get());
                         output.accept(OWBlocks.PEACOCK_EGG.get());
                         output.accept(OWBlocks.TEDDY_BEAR.get());
                         output.accept(OWBlocks.ANIMAL_CARCASS.get());

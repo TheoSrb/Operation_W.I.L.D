@@ -1,5 +1,4 @@
-// 1.21	2026-12-19T19:21:18.9792568	Loot Tables
-3ef9789f762baa83d83c9a21976a52722b351ea8 data/ow/loot_table/blocks/abyss_bulbs.json
+// 1.21	2026-12-23T21:13:38.3182912	Loot Tables
 39411953e31428b0099044fec99043fae3ff3335 data/ow/loot_table/blocks/animal_carcass.json
 ee6d669483fd7fd0639b55976c64096e706cb8e4 data/ow/loot_table/blocks/baobab_button.json
 04b6f14ffd9f6802d9ab1f237c41328764653f6a data/ow/loot_table/blocks/baobab_door.json
@@ -52,7 +51,23 @@ feb1b40a3435972ce6351d51211080c54aeafee3 data/ow/loot_table/blocks/ebony_sign.js
 4076fbafb513122fd4b77803a745a62cd6013495 data/ow/loot_table/blocks/ebony_stairs.json
 d68a5ec13df7d5848738c7193b87e120c5a6ad08 data/ow/loot_table/blocks/ebony_trapdoor.json
 762ef9076a6abea7c763949188163437fe9a4fd1 data/ow/loot_table/blocks/ebony_wood.json
+b2e1db540863d639833e9228642595ca889beff6 data/ow/loot_table/blocks/glowing_kelp.json
 bd866344effa488fde0a0635a9ea55425b493f5d data/ow/loot_table/blocks/jade_ore.json
+8f4e6a39490debb22ecbc7777a27d32e7e5659d5 data/ow/loot_table/blocks/larch_button.json
+e6ebb5808bb80b448262de52856f94bc592efe98 data/ow/loot_table/blocks/larch_door.json
+2386721d81cbcf677bfebd89963d55746650085e data/ow/loot_table/blocks/larch_fence.json
+c5909c945108869d211cf15d2ad74dadf466ea35 data/ow/loot_table/blocks/larch_fence_gate.json
+6caf67e56e57b3161cb5528df27e71b8480b4419 data/ow/loot_table/blocks/larch_hanging_sign.json
+42cd5446ce71c01e515f2831470e90e84d99cbc6 data/ow/loot_table/blocks/larch_leaves.json
+3a3549831867d44455b792a3f5b2a42357cd6ab0 data/ow/loot_table/blocks/larch_log.json
+aa7c124fe574d5f93e5b1bc1e42f1cfefeaabe80 data/ow/loot_table/blocks/larch_planks.json
+9769aa955bf2dd6680177c90a23f2587dc7663cb data/ow/loot_table/blocks/larch_pressure_plate.json
+aebd32a5bfe7471bb5351913c43b6d68e36de276 data/ow/loot_table/blocks/larch_sapling.json
+79c06e8367c8e2eafff2d8dbe78be04169d531d4 data/ow/loot_table/blocks/larch_sign.json
+d0b784f8ea85974bc186cfe754fb8edf39e3d0f3 data/ow/loot_table/blocks/larch_slab.json
+12b61a3aee5c38c2dc081fd54fdcb03d568fb7c4 data/ow/loot_table/blocks/larch_stairs.json
+db4212240140454dbcd1cc8d0f5fff691ac0f3cc data/ow/loot_table/blocks/larch_trapdoor.json
+15fc35fc8cc1449b9b0d432035c16ebd34231405 data/ow/loot_table/blocks/larch_wood.json
 89d10d9f29a2364dfaac3519c5beedeb4a189a20 data/ow/loot_table/blocks/lavender.json
 86ca0c3208280e76f5dd11f0e9112c54070b41eb data/ow/loot_table/blocks/marked_mud.json
 a017ada560d1ef13dff0b99780299c1051dfade2 data/ow/loot_table/blocks/palm_button.json
@@ -90,23 +105,29 @@ e0a8e0c9238ef5b6c2349a78b659e3ea53339dbb data/ow/loot_table/blocks/pine_stairs.j
 f153345ba251e42d4f98c012380b83a543500022 data/ow/loot_table/blocks/potted_camellia.json
 e3b89bc119578268de1339df2f183b7c4a086e1a data/ow/loot_table/blocks/potted_cypress_sapling.json
 be03be115423f9d9dbd1b714bfa3a8b00ecc8bff data/ow/loot_table/blocks/potted_ebony_sapling.json
+2033a3e854d92d219b2833932b24796d71fcc642 data/ow/loot_table/blocks/potted_larch_sapling.json
 fa4b923c43bc9c7ea4fd7eded1bd12a288098520 data/ow/loot_table/blocks/potted_lavender.json
 6f530383dda241079b4256bb89dec66a79d5918a data/ow/loot_table/blocks/potted_palm_sapling.json
 afc5c1dd066452dc9ece973872de6ce9d90602f5 data/ow/loot_table/blocks/potted_pine_sapling.json
+8f9504cbb934f48ae53fd3ab09b5adaf0536743a data/ow/loot_table/blocks/potted_redwood_sapling.json
 bc32e9f4e56393ee1f93823ce7b7997cd52f8f0e data/ow/loot_table/blocks/potted_willow_sapling.json
+347970f6bd33e46fff97e96b72d5241d89e1c469 data/ow/loot_table/blocks/purple_algae.json
 8c0f01def7b6dbd6c6f30d3839d7c55f3ac7cbc3 data/ow/loot_table/blocks/redwood_button.json
 b3d17ce2c8e0ce6f2713c918df871267df16a176 data/ow/loot_table/blocks/redwood_door.json
 cca896d27af0d277d24aac68a552c2eae3744fa2 data/ow/loot_table/blocks/redwood_fence.json
 9a261c3f2fd5488e9dc53b5d97d1e860d04dfffd data/ow/loot_table/blocks/redwood_fence_gate.json
+fe3160d89f522bf1d82442e7351a9d2b1b1d2597 data/ow/loot_table/blocks/redwood_hanging_sign.json
 78dbee0790816b48babe2f541cfa110d0b350b62 data/ow/loot_table/blocks/redwood_leaves.json
 2b3c29d6706f08277f0bcc14ddaa9af6841bdb8a data/ow/loot_table/blocks/redwood_log.json
 fa6c2261141bf829d8cf1fa9c0d5e8144b1acc38 data/ow/loot_table/blocks/redwood_planks.json
 63e148a88487585b16b442d119055acf8f698651 data/ow/loot_table/blocks/redwood_pressure_plate.json
 a871e727b6a3ad94afe00ffdf98ed6097ae0af68 data/ow/loot_table/blocks/redwood_sapling.json
+7e326df0489fd50d4e437d329e7d59ba94252c87 data/ow/loot_table/blocks/redwood_sign.json
 769e81914a8897b94407683a6007391ac4f421e9 data/ow/loot_table/blocks/redwood_slab.json
 36b29f074b9831ec7018d1052672b2d08e9db195 data/ow/loot_table/blocks/redwood_stairs.json
 3534d744dbb91bffda56658bfb2c239ef9e57a42 data/ow/loot_table/blocks/redwood_trapdoor.json
 dce70c0a011beac70637804e6c1ed25655694fe2 data/ow/loot_table/blocks/redwood_wood.json
+8d3bf80c3ac060f60749913fe01172e29dc0c14d data/ow/loot_table/blocks/red_algae.json
 4f7590463836d4f3b218dd4d287220fd5526936d data/ow/loot_table/blocks/reed.json
 c2d8ddfdd0e44e1f9aa7a13afb1e9ee6a44f4b0e data/ow/loot_table/blocks/ruby_ore.json
 56a3837ed440459bf403d62eb411e013c2f9975f data/ow/loot_table/blocks/saddler.json
@@ -125,6 +146,8 @@ c9ac2f066f9454585811c7c7a4f3d170bb3face0 data/ow/loot_table/blocks/stripped_baob
 23e4506e2d2610d32fdfc22aeb6623794e1dc6ca data/ow/loot_table/blocks/stripped_cypress_wood.json
 02f7c35a5e8cb5c39c2487f5c073c081876852ce data/ow/loot_table/blocks/stripped_ebony_log.json
 e6ccdce47539028e7b5bd8a2ff949564121e2c3d data/ow/loot_table/blocks/stripped_ebony_wood.json
+0426cbe1b5a35b0dccdcecf7bbcd7ddf2e345656 data/ow/loot_table/blocks/stripped_larch_log.json
+b4e80d6c8b14a690aaea323308e6791366ae22be data/ow/loot_table/blocks/stripped_larch_wood.json
 28d920e2e7cd0e62b51be2136eedf8a1e87e4067 data/ow/loot_table/blocks/stripped_palm_log.json
 1daf6d9d2645bec943e55043083734e80da2823c data/ow/loot_table/blocks/stripped_palm_wood.json
 7d3a05ac41e9163c6ba6eeac31122c32837e9f85 data/ow/loot_table/blocks/stripped_pine_log.json
@@ -133,6 +156,8 @@ e6ccdce47539028e7b5bd8a2ff949564121e2c3d data/ow/loot_table/blocks/stripped_ebon
 1c457b93eaec97aedfd1ae2c58459efc4b40e1b1 data/ow/loot_table/blocks/stripped_redwood_wood.json
 6e79054996509eaa29ffff93ed8bf65a1f03befc data/ow/loot_table/blocks/stripped_willow_log.json
 9107738fa747fbea460741c350c380c29cd46e50 data/ow/loot_table/blocks/stripped_willow_wood.json
+c76de78b4d528793a53b2f91397c8b589c28c2da data/ow/loot_table/blocks/tall_purple_algae.json
+0f6ae7a6ede76c3b4443541fc030b85063b0fa0e data/ow/loot_table/blocks/tall_red_algae.json
 13d7679ab22070b0d9b56beb22aa65670ebd584c data/ow/loot_table/blocks/teddy_bear.json
 4f241b90e1af212f30f1775079378533375ac40b data/ow/loot_table/blocks/willow_button.json
 8bf06f910511250c281b6e31a253383862162c77 data/ow/loot_table/blocks/willow_door.json
@@ -191,6 +216,8 @@ f57f3773458f05cce755ed7d40523663a1cc00a8 data/ow/loot_table/entities/orca.json
 d5c54b99a44c09e946b9fae89c9dd591b276777e data/ow/loot_table/entities/seabug_shard_0.json
 cabe4742023d54715447bac71ffbca3813bb261e data/ow/loot_table/entities/seabug_shard_1.json
 220dce711573da97d4a664fa414f85891940e5fb data/ow/loot_table/entities/seabug_shard_2.json
+f4a3c984a91c0c6554b1dfa54b7c682d7ec41fba data/ow/loot_table/entities/seacrawler.json
+2fa6f973cd132b07cb410caa763c1677d2d89b45 data/ow/loot_table/entities/seawraith.json
 f19d3f890999d93832d8ede4d6310ceaf1eb1fb2 data/ow/loot_table/entities/sloth.json
 c1edab15aa01dc7a224ed0fb45e8dc02066ab2e9 data/ow/loot_table/entities/tarantula.json
 4fbe76e7eacb8358a1ddbd2ba186ceff3a61bd7a data/ow/loot_table/entities/tiger.json

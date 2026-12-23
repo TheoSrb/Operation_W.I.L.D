@@ -56,6 +56,9 @@ public class OWKeysBinding {
     public static final String OW_TRIBE_MENU_KEY = "key.ow.tribe_menu";
     public static final KeyMapping OW_TRIBE_MENU = new KeyMapping(OW_TRIBE_MENU_KEY, KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_T, OW_CATEGORY);
 
+    public static final String OW_STORY_QUESTS_KEY = "key.ow.story_quests";
+    public static final KeyMapping OW_STORY_QUESTS = new KeyMapping(OW_STORY_QUESTS_KEY, KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, OW_CATEGORY);
+
     /**
      * Renoncement aux didacticiels.
      *
@@ -69,4 +72,7 @@ public class OWKeysBinding {
 
     public static final String OW_SHOULDER_CAMERA_KEY = "key.ow.shoulder_camera";
     public static final KeyMapping OW_SHOULDER_CAMERA = new KeyMapping(OW_SHOULDER_CAMERA_KEY, KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, OW_CATEGORY);
+
+    public static final KeyMapping OW_CINEMATIC_ADD = new KeyMapping("key.ow.cinematic_add", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, OW_CATEGORY);
+    public static final KeyMapping OW_CINEMATIC_PLAY = new KeyMapping("key.ow.cinematic_play", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, OW_CATEGORY);
 }

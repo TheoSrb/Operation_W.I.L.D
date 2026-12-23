@@ -99,7 +99,6 @@ public class RedPandaEntity extends OWEntity implements IOWEntity, IOWTamable, n
     public static final int FOOD_WANTED_MAX = 6;
     private static final int SPAWN_MIN_CLING_HEIGHT = 3;
     private static final int SPAWN_COLUMN_SCAN = 24;
-    private static final int SPAWN_TREE_NATURAL_ONE_IN = 6;
     private static final int SPAWN_FALL_GRACE_TICKS = 100;
     public static final int ENTITY_COLOR = 0xec8925;
 
@@ -1780,9 +1779,8 @@ public class RedPandaEntity extends OWEntity implements IOWEntity, IOWTamable, n
     }
 
     public static boolean checkRedPandaSpawnRules(EntityType<? extends Animal> type, LevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        if (!level.getFluidState(pos).isEmpty() || !isBrightEnoughToSpawn(level, pos)) return false;
-        if (isGroundSpawn(level, pos)) return true;
-        if (spawnType == MobSpawnType.NATURAL && random.nextInt(SPAWN_TREE_NATURAL_ONE_IN) != 0) return false;
+        if (!level.getFluidState(pos).isEmpty()) return false;
+        if (net.tiew.operationWild.entity.OWSpawnConditions.onTreeBranch(level, pos, SPAWN_MIN_CLING_HEIGHT)) return true;
         return findSpawnColumn(level, pos) != null;
     }
 

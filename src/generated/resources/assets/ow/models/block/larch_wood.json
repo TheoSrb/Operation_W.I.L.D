@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "ow:block/larch_log",
+    "side": "ow:block/larch_log"
+  }
+}

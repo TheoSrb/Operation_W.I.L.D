@@ -100,7 +100,6 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
     public static final int ENTITY_COLOR = 0x495160;
     public static final int DEFAULT_SKIN_INDEX = 1;
     public static final int MAX_PASSENGERS = 5;
-    public static final int SPAWN_CHUNK_ONE_IN = 32;
 
     public static final double BASE_HEALTH = 120.0;
     public static final double BASE_DAMAGE = 10.0;
@@ -165,14 +164,14 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
     private static final int AIR_GAIN_IN_WATER = 4;
     private static final int DRY_OUT_DAMAGE_INTERVAL = 20;
     private static final float DRY_OUT_DAMAGE = 2f;
-    private static final int SPAWN_MIN_DEPTH = 10;
+    private static final int SPAWN_MIN_DEPTH = 5;
+    private static final int SPAWN_MAX_DEPTH = 15;
     public static final int TAIL_DRIFT_LEVELS = 3;
     private static final float TAIL_DRIFT_HOLD = 1.4f;
     private static final float TAIL_DRIFT_STIFF = 0.2f;
     private static final float TAIL_DRIFT_DAMP = 0.52f;
     private static final float TAIL_DRIFT_MAX_ANGLE = 0.65f;
     private static final float TAIL_DRIFT_MAX_STEP = 0.2f;
-    private static final long SPAWN_CHUNK_SALT = 928374615L;
 
     private static final EntityDataAccessor<Integer> DATA_INITIAL_VARIANT = SynchedEntityData.defineId(WhaleEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SIPHON_PHASE = SynchedEntityData.defineId(WhaleEntity.class, EntityDataSerializers.INT);
@@ -1060,14 +1059,8 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
     }
 
     public static boolean checkWhaleSpawnRules(EntityType<? extends Animal> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        ChunkPos chunk = new ChunkPos(pos);
-        if (WorldgenRandom.seedSlimeChunk(chunk.x, chunk.z, level.getLevel().getSeed(), SPAWN_CHUNK_SALT).nextInt(SPAWN_CHUNK_ONE_IN) != 0) {
-            return false;
-        }
-        for (int depth = 0; depth <= SPAWN_MIN_DEPTH; depth++) {
-            if (!level.getFluidState(pos.above(depth)).is(FluidTags.WATER)) return false;
-        }
-        return true;
+        int depth = net.tiew.operationWild.entity.OWSpawnConditions.waterAbove(level, pos, SPAWN_MAX_DEPTH + 1);
+        return depth >= SPAWN_MIN_DEPTH && depth <= SPAWN_MAX_DEPTH;
     }
 
     @Override

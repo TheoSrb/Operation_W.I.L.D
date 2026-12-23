@@ -1,15 +1,11 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "P": {
-      "item": "ow:redwood_log"
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "ow:redwood_logs"
     }
-  },
-  "pattern": [
-    "   ",
-    " P ",
-    "   "
   ],
   "result": {
     "count": 4,

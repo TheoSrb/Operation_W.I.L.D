@@ -6,7 +6,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.tiew.operationWild.client.HippopotamusRiderBalance;
 import net.tiew.operationWild.client.pose.OWPlayerPoses;
-import net.tiew.operationWild.entity.misc.SeaBugEntity;
 import net.tiew.operationWild.item.OWItems;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -24,9 +23,10 @@ public class PlayerModelRotationMixin {
         PlayerModel<?> model = (PlayerModel<?>) (Object) this;
 
         if (mc.player != null && mc.player == p_103395_
-                && mc.player.getVehicle() instanceof SeaBugEntity seaBug && !seaBug.isOff()) {
-            model.head.xRot += (float) Math.toRadians(-seaBug.getLastPlayerPitch());
-            model.hat.xRot += (float) Math.toRadians(-seaBug.getLastPlayerPitch());
+                && mc.player.getVehicle() instanceof net.tiew.operationWild.entity.misc.Submarine seaBug && !seaBug.isOff()
+                && seaBug.getSteering() == net.tiew.operationWild.entity.misc.Submarine.Steering.MOUSE) {
+            model.head.xRot += (float) Math.toRadians(-seaBug.getXRot());
+            model.hat.xRot += (float) Math.toRadians(-seaBug.getXRot());
         }
 
         if (!(p_103395_ instanceof Player renderedPlayer)) return;

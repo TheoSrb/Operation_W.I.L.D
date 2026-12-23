@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:canopy_rainforest",
+  "spawners": {
+    "type": "ow:sloth",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 5
+  }
+}

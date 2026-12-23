@@ -161,7 +161,6 @@ public class OWItemModelProvider extends ItemModelProvider {
         simpleBlockItemBlockTexture(OWBlocks.CAMELLIA);
         simpleBlockItemBlockTexture(OWBlocks.LAVENDER);
         withExistingParent("reed", mcLoc("item/generated")).texture("layer0", modLoc("block/reed_top"));
-        simpleBlockItemBlockTexture(OWBlocks.ABYSS_BULBS);
 
         withExistingParent(OWItems.KODIAK_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.KANGAROO_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
@@ -200,7 +199,14 @@ public class OWItemModelProvider extends ItemModelProvider {
         saplingItem(OWBlocks.REDWOOD_SAPLING);
         buttonItem(OWBlocks.REDWOOD_BUTTON, OWBlocks.REDWOOD_PLANKS);
         fenceItem(OWBlocks.REDWOOD_FENCE, OWBlocks.REDWOOD_PLANKS);
+        basicItem(OWBlocks.GLOWING_KELP.get().asItem());
+        basicItem(OWBlocks.RED_ALGAE.get().asItem());
+        basicItem(OWBlocks.PURPLE_ALGAE.get().asItem());
         basicItem(OWBlocks.REDWOOD_DOOR.asItem());
+        basicItem(OWItems.REDWOOD_SIGN.get());
+        basicItem(OWItems.REDWOOD_HANGING_SIGN.get());
+        basicItem(OWItems.REDWOOD_BOAT.get());
+        basicItem(OWItems.REDWOOD_CHEST_BOAT.get());
 
         saplingItem(OWBlocks.EBONY_SAPLING);
         buttonItem(OWBlocks.EBONY_BUTTON, OWBlocks.EBONY_PLANKS);
@@ -234,6 +240,14 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.PINE_HANGING_SIGN.get());
         basicItem(OWItems.PINE_BOAT.get());
         basicItem(OWItems.PINE_CHEST_BOAT.get());
+        saplingItem(OWBlocks.LARCH_SAPLING);
+        buttonItem(OWBlocks.LARCH_BUTTON, OWBlocks.LARCH_PLANKS);
+        fenceItem(OWBlocks.LARCH_FENCE, OWBlocks.LARCH_PLANKS);
+        basicItem(OWBlocks.LARCH_DOOR.asItem());
+        basicItem(OWItems.LARCH_SIGN.get());
+        basicItem(OWItems.LARCH_HANGING_SIGN.get());
+        basicItem(OWItems.LARCH_BOAT.get());
+        basicItem(OWItems.LARCH_CHEST_BOAT.get());
         saplingItem(OWBlocks.PALM_SAPLING);
         buttonItem(OWBlocks.PALM_BUTTON, OWBlocks.PALM_PLANKS);
         fenceItem(OWBlocks.PALM_FENCE, OWBlocks.PALM_PLANKS);

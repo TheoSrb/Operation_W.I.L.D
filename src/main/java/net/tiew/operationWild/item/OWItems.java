@@ -45,7 +45,7 @@ public class OWItems {
     public static final DeferredHolder<Item, Item> SEABUG_HULL = ITEMS.register("seabug_hull", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredHolder<Item, Item> SEABUG_PORTHOLE = ITEMS.register("seabug_porthole", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
-    public static final DeferredHolder<Item, Item> SEABUG = ITEMS.register("seabug", () -> new SeaBugItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+    public static final DeferredHolder<Item, Item> SEABUG = ITEMS.register("seabug", () -> new net.tiew.operationWild.item.custom.SubmarineItem(() -> net.tiew.operationWild.entity.OWEntityRegistry.SEABUG.get(), new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
 
 
@@ -281,6 +281,14 @@ public class OWItems {
             () -> new BoatItem(false, net.tiew.operationWild.entity.vehicle.OWBoatTypes.PINE.getValue(), new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> PINE_CHEST_BOAT = ITEMS.register("pine_chest_boat",
             () -> new BoatItem(true, net.tiew.operationWild.entity.vehicle.OWBoatTypes.PINE.getValue(), new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> LARCH_SIGN = ITEMS.register("larch_sign",
+            () -> new SignItem(new Item.Properties().stacksTo(16), OWBlocks.LARCH_SIGN.get(), OWBlocks.LARCH_WALL_SIGN.get()));
+    public static final DeferredHolder<Item, Item> LARCH_HANGING_SIGN = ITEMS.register("larch_hanging_sign",
+            () -> new HangingSignItem(OWBlocks.LARCH_HANGING_SIGN.get(), OWBlocks.LARCH_WALL_HANGING_SIGN.get(), new Item.Properties().stacksTo(16)));
+    public static final DeferredHolder<Item, Item> LARCH_BOAT = ITEMS.register("larch_boat",
+            () -> new BoatItem(false, net.tiew.operationWild.entity.vehicle.OWBoatTypes.LARCH.getValue(), new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> LARCH_CHEST_BOAT = ITEMS.register("larch_chest_boat",
+            () -> new BoatItem(true, net.tiew.operationWild.entity.vehicle.OWBoatTypes.LARCH.getValue(), new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> PALM_SIGN = ITEMS.register("palm_sign",
             () -> new SignItem(new Item.Properties().stacksTo(16), OWBlocks.PALM_SIGN.get(), OWBlocks.PALM_WALL_SIGN.get()));
     public static final DeferredHolder<Item, Item> PALM_HANGING_SIGN = ITEMS.register("palm_hanging_sign",
@@ -291,6 +299,14 @@ public class OWItems {
             () -> new BoatItem(true, net.tiew.operationWild.entity.vehicle.OWBoatTypes.PALM.getValue(), new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> DATES = ITEMS.register("dates",
             () -> new ItemNameBlockItem(OWBlocks.DATE_CLUSTER.get(), new Item.Properties().food(OWFoodsProperties.DATES)));
+    public static final DeferredHolder<Item, Item> REDWOOD_SIGN = ITEMS.register("redwood_sign",
+            () -> new SignItem(new Item.Properties().stacksTo(16), OWBlocks.REDWOOD_SIGN.get(), OWBlocks.REDWOOD_WALL_SIGN.get()));
+    public static final DeferredHolder<Item, Item> REDWOOD_HANGING_SIGN = ITEMS.register("redwood_hanging_sign",
+            () -> new HangingSignItem(OWBlocks.REDWOOD_HANGING_SIGN.get(), OWBlocks.REDWOOD_WALL_HANGING_SIGN.get(), new Item.Properties().stacksTo(16)));
+    public static final DeferredHolder<Item, Item> REDWOOD_BOAT = ITEMS.register("redwood_boat",
+            () -> new BoatItem(false, net.tiew.operationWild.entity.vehicle.OWBoatTypes.REDWOOD.getValue(), new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> REDWOOD_CHEST_BOAT = ITEMS.register("redwood_chest_boat",
+            () -> new BoatItem(true, net.tiew.operationWild.entity.vehicle.OWBoatTypes.REDWOOD.getValue(), new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> WILLOW_SIGN = ITEMS.register("willow_sign",
             () -> new SignItem(new Item.Properties().stacksTo(16), OWBlocks.WILLOW_SIGN.get(), OWBlocks.WILLOW_WALL_SIGN.get()));
     public static final DeferredHolder<Item, Item> WILLOW_HANGING_SIGN = ITEMS.register("willow_hanging_sign",

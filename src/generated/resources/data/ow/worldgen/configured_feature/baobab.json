@@ -35,12 +35,12 @@
     },
     "trunk_placer": {
       "type": "ow:baobab_trunk_placer",
-      "base_height": 10,
+      "base_height": 8,
       "branch_count": 5,
-      "branch_length": 3,
-      "bulge": 0.8,
-      "height_rand_a": 3,
-      "height_rand_b": 2,
+      "branch_length": 4,
+      "bulge": 1.8,
+      "height_rand_a": 2,
+      "height_rand_b": 1,
       "trunk_width": 2
     },
     "trunk_provider": {

@@ -22,6 +22,9 @@ public class OWTreeGrowers {
     public static final TreeGrower PINE = new TreeGrower(OperationWild.MOD_ID + ":pine",
             Optional.of(OWConfiguredFeatures.GIANT_PINE), Optional.of(OWConfiguredFeatures.PINE), Optional.empty());
 
+    public static final TreeGrower LARCH = new TreeGrower(OperationWild.MOD_ID + ":larch",
+            Optional.of(OWConfiguredFeatures.GIANT_LARCH), Optional.of(OWConfiguredFeatures.LARCH), Optional.empty());
+
     public static final TreeGrower PALM = new TreeGrower(OperationWild.MOD_ID + ":palm",
             Optional.of(OWConfiguredFeatures.PALM_CLUSTER), Optional.of(OWConfiguredFeatures.PALM), Optional.empty());
 

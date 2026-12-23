@@ -1,9 +1,11 @@
 {
   "values": [
+    "ow:redwood_boat",
     "ow:ebony_boat",
     "ow:cypress_boat",
     "ow:baobab_boat",
     "ow:pine_boat",
+    "ow:larch_boat",
     "ow:palm_boat",
     "ow:willow_boat"
   ]

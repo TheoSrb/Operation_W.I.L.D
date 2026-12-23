@@ -12,7 +12,7 @@ import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.client.animation.SeaBugAnimations;
 import net.tiew.operationWild.entity.misc.SeaBugEntity;
 
-public class SeaBugModel<T extends SeaBugEntity> extends HierarchicalModel<T> {
+public class SeaBugModel<T extends SeaBugEntity> extends HierarchicalModel<T> implements SubmarineModel {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "seabug_default"), "main");
 
 	private final ModelPart ALL;
@@ -52,6 +52,10 @@ public class SeaBugModel<T extends SeaBugEntity> extends HierarchicalModel<T> {
 		PartDefinition front_screw = ALL.addOrReplaceChild("front_screw", CubeListBuilder.create().texOffs(86, 131).addBox(-7.0F, -7.0F, 0.0F, 14.0F, 14.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 3.0F, -22.0F));
 		PartDefinition back_screw = ALL.addOrReplaceChild("back_screw", CubeListBuilder.create().texOffs(93, 96).addBox(-12.0F, -12.0F, -2.0F, 24.0F, 24.0F, 0.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 4.0F, 24.0F));
 		return LayerDefinition.create(meshdefinition, 256, 256);
+    }
+
+    @Override
+    public void setPropeller(float angle) {
     }
 
     @Override

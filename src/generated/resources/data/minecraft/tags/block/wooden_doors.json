@@ -1,9 +1,11 @@
 {
   "values": [
+    "ow:redwood_door",
     "ow:ebony_door",
     "ow:cypress_door",
     "ow:baobab_door",
     "ow:pine_door",
+    "ow:larch_door",
     "ow:palm_door",
     "ow:willow_door"
   ]

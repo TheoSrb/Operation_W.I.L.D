@@ -16,6 +16,9 @@ public class OWWoodSetup {
 
     public static void commonSetup() {
         FireBlock fire = (FireBlock) Blocks.FIRE;
+        flammable(fire, 5, 5, OWBlocks.REDWOOD_LOG.get(), OWBlocks.REDWOOD_WOOD.get(), OWBlocks.STRIPPED_REDWOOD_LOG.get(), OWBlocks.STRIPPED_REDWOOD_WOOD.get());
+        flammable(fire, 5, 20, OWBlocks.REDWOOD_PLANKS.get(), OWBlocks.REDWOOD_STAIRS.get(), OWBlocks.REDWOOD_SLAB.get(), OWBlocks.REDWOOD_FENCE.get(), OWBlocks.REDWOOD_FENCE_GATE.get());
+        flammable(fire, 30, 60, OWBlocks.REDWOOD_LEAVES.get());
         flammable(fire, 5, 5, OWBlocks.EBONY_LOG.get(), OWBlocks.EBONY_WOOD.get(), OWBlocks.STRIPPED_EBONY_LOG.get(), OWBlocks.STRIPPED_EBONY_WOOD.get());
         flammable(fire, 5, 20, OWBlocks.EBONY_PLANKS.get(), OWBlocks.EBONY_STAIRS.get(), OWBlocks.EBONY_SLAB.get(), OWBlocks.EBONY_FENCE.get(), OWBlocks.EBONY_FENCE_GATE.get());
         flammable(fire, 30, 60, OWBlocks.EBONY_LEAVES.get());
@@ -28,6 +31,9 @@ public class OWWoodSetup {
         flammable(fire, 5, 5, OWBlocks.PINE_LOG.get(), OWBlocks.PINE_WOOD.get(), OWBlocks.STRIPPED_PINE_LOG.get(), OWBlocks.STRIPPED_PINE_WOOD.get());
         flammable(fire, 5, 20, OWBlocks.PINE_PLANKS.get(), OWBlocks.PINE_STAIRS.get(), OWBlocks.PINE_SLAB.get(), OWBlocks.PINE_FENCE.get(), OWBlocks.PINE_FENCE_GATE.get());
         flammable(fire, 30, 60, OWBlocks.PINE_LEAVES.get());
+        flammable(fire, 5, 5, OWBlocks.LARCH_LOG.get(), OWBlocks.LARCH_WOOD.get(), OWBlocks.STRIPPED_LARCH_LOG.get(), OWBlocks.STRIPPED_LARCH_WOOD.get());
+        flammable(fire, 5, 20, OWBlocks.LARCH_PLANKS.get(), OWBlocks.LARCH_STAIRS.get(), OWBlocks.LARCH_SLAB.get(), OWBlocks.LARCH_FENCE.get(), OWBlocks.LARCH_FENCE_GATE.get());
+        flammable(fire, 30, 60, OWBlocks.LARCH_LEAVES.get());
         flammable(fire, 5, 5, OWBlocks.PALM_LOG.get(), OWBlocks.PALM_WOOD.get(), OWBlocks.STRIPPED_PALM_LOG.get(), OWBlocks.STRIPPED_PALM_WOOD.get());
         flammable(fire, 5, 20, OWBlocks.PALM_PLANKS.get(), OWBlocks.PALM_STAIRS.get(), OWBlocks.PALM_SLAB.get(), OWBlocks.PALM_FENCE.get(), OWBlocks.PALM_FENCE_GATE.get());
         flammable(fire, 30, 60, OWBlocks.PALM_LEAVES.get());
@@ -35,13 +41,18 @@ public class OWWoodSetup {
         flammable(fire, 5, 20, OWBlocks.WILLOW_PLANKS.get(), OWBlocks.WILLOW_STAIRS.get(), OWBlocks.WILLOW_SLAB.get(), OWBlocks.WILLOW_FENCE.get(), OWBlocks.WILLOW_FENCE_GATE.get());
         flammable(fire, 30, 60, OWBlocks.WILLOW_LEAVES.get());
 
+        ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(OWBlocks.REDWOOD_SAPLING.getId(), OWBlocks.POTTED_REDWOOD_SAPLING);
         ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(OWBlocks.EBONY_SAPLING.getId(), OWBlocks.POTTED_EBONY_SAPLING);
         ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(OWBlocks.CYPRESS_SAPLING.getId(), OWBlocks.POTTED_CYPRESS_SAPLING);
         ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(OWBlocks.BAOBAB_SAPLING.getId(), OWBlocks.POTTED_BAOBAB_SAPLING);
         ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(OWBlocks.PINE_SAPLING.getId(), OWBlocks.POTTED_PINE_SAPLING);
+        ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(OWBlocks.LARCH_SAPLING.getId(), OWBlocks.POTTED_LARCH_SAPLING);
         ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(OWBlocks.PALM_SAPLING.getId(), OWBlocks.POTTED_PALM_SAPLING);
         ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(OWBlocks.WILLOW_SAPLING.getId(), OWBlocks.POTTED_WILLOW_SAPLING);
 
+        Boat.Type redwood = OWBoatTypes.REDWOOD.getValue();
+        DispenserBlock.registerBehavior(OWItems.REDWOOD_BOAT.get(), new BoatDispenseItemBehavior(redwood));
+        DispenserBlock.registerBehavior(OWItems.REDWOOD_CHEST_BOAT.get(), new BoatDispenseItemBehavior(redwood, true));
         Boat.Type ebony = OWBoatTypes.EBONY.getValue();
         DispenserBlock.registerBehavior(OWItems.EBONY_BOAT.get(), new BoatDispenseItemBehavior(ebony));
         DispenserBlock.registerBehavior(OWItems.EBONY_CHEST_BOAT.get(), new BoatDispenseItemBehavior(ebony, true));
@@ -54,6 +65,9 @@ public class OWWoodSetup {
         Boat.Type pine = OWBoatTypes.PINE.getValue();
         DispenserBlock.registerBehavior(OWItems.PINE_BOAT.get(), new BoatDispenseItemBehavior(pine));
         DispenserBlock.registerBehavior(OWItems.PINE_CHEST_BOAT.get(), new BoatDispenseItemBehavior(pine, true));
+        Boat.Type larch = OWBoatTypes.LARCH.getValue();
+        DispenserBlock.registerBehavior(OWItems.LARCH_BOAT.get(), new BoatDispenseItemBehavior(larch));
+        DispenserBlock.registerBehavior(OWItems.LARCH_CHEST_BOAT.get(), new BoatDispenseItemBehavior(larch, true));
         Boat.Type palm = OWBoatTypes.PALM.getValue();
         DispenserBlock.registerBehavior(OWItems.PALM_BOAT.get(), new BoatDispenseItemBehavior(palm));
         DispenserBlock.registerBehavior(OWItems.PALM_CHEST_BOAT.get(), new BoatDispenseItemBehavior(palm, true));
@@ -63,6 +77,8 @@ public class OWWoodSetup {
     }
 
     public static void addSignBlocks(BlockEntityTypeAddBlocksEvent event) {
+        event.modify(BlockEntityType.SIGN, OWBlocks.REDWOOD_SIGN.get(), OWBlocks.REDWOOD_WALL_SIGN.get());
+        event.modify(BlockEntityType.HANGING_SIGN, OWBlocks.REDWOOD_HANGING_SIGN.get(), OWBlocks.REDWOOD_WALL_HANGING_SIGN.get());
         event.modify(BlockEntityType.SIGN, OWBlocks.EBONY_SIGN.get(), OWBlocks.EBONY_WALL_SIGN.get());
         event.modify(BlockEntityType.HANGING_SIGN, OWBlocks.EBONY_HANGING_SIGN.get(), OWBlocks.EBONY_WALL_HANGING_SIGN.get());
         event.modify(BlockEntityType.SIGN, OWBlocks.CYPRESS_SIGN.get(), OWBlocks.CYPRESS_WALL_SIGN.get());
@@ -71,6 +87,8 @@ public class OWWoodSetup {
         event.modify(BlockEntityType.HANGING_SIGN, OWBlocks.BAOBAB_HANGING_SIGN.get(), OWBlocks.BAOBAB_WALL_HANGING_SIGN.get());
         event.modify(BlockEntityType.SIGN, OWBlocks.PINE_SIGN.get(), OWBlocks.PINE_WALL_SIGN.get());
         event.modify(BlockEntityType.HANGING_SIGN, OWBlocks.PINE_HANGING_SIGN.get(), OWBlocks.PINE_WALL_HANGING_SIGN.get());
+        event.modify(BlockEntityType.SIGN, OWBlocks.LARCH_SIGN.get(), OWBlocks.LARCH_WALL_SIGN.get());
+        event.modify(BlockEntityType.HANGING_SIGN, OWBlocks.LARCH_HANGING_SIGN.get(), OWBlocks.LARCH_WALL_HANGING_SIGN.get());
         event.modify(BlockEntityType.SIGN, OWBlocks.PALM_SIGN.get(), OWBlocks.PALM_WALL_SIGN.get());
         event.modify(BlockEntityType.HANGING_SIGN, OWBlocks.PALM_HANGING_SIGN.get(), OWBlocks.PALM_WALL_HANGING_SIGN.get());
         event.modify(BlockEntityType.SIGN, OWBlocks.WILLOW_SIGN.get(), OWBlocks.WILLOW_WALL_SIGN.get());

@@ -1,9 +1,11 @@
 {
   "values": [
+    "ow:redwood_slab",
     "ow:ebony_slab",
     "ow:cypress_slab",
     "ow:baobab_slab",
     "ow:pine_slab",
+    "ow:larch_slab",
     "ow:palm_slab",
     "ow:willow_slab"
   ]

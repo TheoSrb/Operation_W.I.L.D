@@ -23,18 +23,22 @@ public class OWSurfaceRules {
     private static final SurfaceRules.RuleSource COARSE_DIRT = makeStateRule(Blocks.COARSE_DIRT);
     private static final SurfaceRules.RuleSource CLAY = makeStateRule(Blocks.CLAY);
     private static final SurfaceRules.RuleSource SANDSTONE = makeStateRule(Blocks.SANDSTONE);
+    private static final SurfaceRules.RuleSource RED_SAND = makeStateRule(Blocks.RED_SAND);
+    private static final SurfaceRules.RuleSource RED_SANDSTONE = makeStateRule(Blocks.RED_SANDSTONE);
+    private static final SurfaceRules.RuleSource TERRACOTTA = makeStateRule(Blocks.TERRACOTTA);
 
     public static SurfaceRules.RuleSource makeRules() {
         SurfaceRules.ConditionSource isRedwoodBiome = SurfaceRules.isBiome(OWBiomes.REDWOOD_FOREST_BIOME);
-        SurfaceRules.ConditionSource isMineFieldBiome = SurfaceRules.isBiome(OWBiomes.MINE_FIELD_BIOME);
         SurfaceRules.ConditionSource isRainforestBiome = SurfaceRules.isBiome(OWBiomes.CANOPY_RAINFOREST_BIOME);
         SurfaceRules.ConditionSource isCypressMarshBiome = SurfaceRules.isBiome(OWBiomes.CYPRESS_MARSH_BIOME);
         SurfaceRules.ConditionSource isBaobabSavannaBiome = SurfaceRules.isBiome(OWBiomes.BAOBAB_SAVANNA_BIOME);
         SurfaceRules.ConditionSource isLavenderFieldsBiome = SurfaceRules.isBiome(OWBiomes.LAVENDER_FIELDS_BIOME);
+        SurfaceRules.ConditionSource isTemperatePrairieBiome = SurfaceRules.isBiome(OWBiomes.TEMPERATE_PRAIRIE_BIOME);
         SurfaceRules.ConditionSource isFloodplainBiome = SurfaceRules.isBiome(OWBiomes.FLOODPLAIN_BIOME);
         SurfaceRules.ConditionSource isVolcanicArchipelagoBiome = SurfaceRules.isBiome(OWBiomes.VOLCANIC_ARCHIPELAGO_BIOME);
         SurfaceRules.ConditionSource isOasisBiome = SurfaceRules.isBiome(OWBiomes.OASIS_BIOME);
         SurfaceRules.ConditionSource isKarstSpiresBiome = SurfaceRules.isBiome(OWBiomes.KARST_SPIRES_BIOME);
+        SurfaceRules.ConditionSource isAlpineForestBiome = SurfaceRules.isBiome(OWBiomes.ALPINE_FOREST_BIOME);
         SurfaceRules.ConditionSource isAboveWater = SurfaceRules.waterBlockCheck(-1, 0);
         SurfaceRules.ConditionSource isOnFloor = SurfaceRules.ON_FLOOR;
         SurfaceRules.ConditionSource isUnderFloor = SurfaceRules.UNDER_FLOOR;
@@ -113,6 +117,17 @@ public class OWSurfaceRules {
                 SurfaceRules.ifTrue(isUnderFloor, DIRT)
         );
 
+        SurfaceRules.RuleSource temperatePrairieSurface = SurfaceRules.sequence(
+                SurfaceRules.ifTrue(isOnFloor,
+                        SurfaceRules.sequence(
+                                SurfaceRules.ifTrue(SurfaceRules.not(isAboveWater), MUD),
+                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(OWBiomeUtils.OWNoises.PODZOL_PATCH, 0.55D), COARSE_DIRT),
+                                GRASS_BLOCK
+                        )
+                ),
+                SurfaceRules.ifTrue(isUnderFloor, DIRT)
+        );
+
         SurfaceRules.RuleSource karstSpiresSurface = SurfaceRules.sequence(
                 SurfaceRules.ifTrue(isOnFloor,
                         SurfaceRules.sequence(
@@ -135,6 +150,23 @@ public class OWSurfaceRules {
                                         SurfaceRules.ifTrue(SurfaceRules.noiseCondition(OWBiomeUtils.OWNoises.ROOTED_PATCH, 0.55D), GRAVEL)),
                                 SAND)),
                 SurfaceRules.ifTrue(isUnderFloor, SANDSTONE)
+        );
+
+        SurfaceRules.RuleSource scarletOceanSurface = SurfaceRules.sequence(
+                SurfaceRules.ifTrue(isOnFloor, SAND),
+                SurfaceRules.ifTrue(isUnderFloor, SANDSTONE)
+        );
+
+        SurfaceRules.RuleSource alpineForestSurface = SurfaceRules.sequence(
+                SurfaceRules.ifTrue(isOnFloor,
+                        SurfaceRules.sequence(
+                                SurfaceRules.ifTrue(SurfaceRules.not(isAboveWater), GRAVEL),
+                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(OWBiomeUtils.OWNoises.PODZOL_PATCH, 0.35D), PODZOL),
+                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(OWBiomeUtils.OWNoises.ROOTED_PATCH, 0.5D), MOSS_BLOCK),
+                                GRASS_BLOCK
+                        )
+                ),
+                SurfaceRules.ifTrue(isUnderFloor, DIRT)
         );
 
         SurfaceRules.RuleSource oasisSurface = SurfaceRules.sequence(
@@ -175,21 +207,18 @@ public class OWSurfaceRules {
                 )
         );
 
-        SurfaceRules.RuleSource mineFieldSurface = SurfaceRules.sequence(
-                SurfaceRules.ifTrue(isOnFloor, SAND),
-                SurfaceRules.ifTrue(isUnderFloor, GRAVEL)
-        );
-
         return SurfaceRules.sequence(
                 SurfaceRules.ifTrue(isRedwoodBiome, redwoodSurface),
-                SurfaceRules.ifTrue(isMineFieldBiome, mineFieldSurface),
                 SurfaceRules.ifTrue(isRainforestBiome, rainforestSurface),
                 SurfaceRules.ifTrue(isCypressMarshBiome, cypressMarshSurface),
                 SurfaceRules.ifTrue(isBaobabSavannaBiome, baobabSavannaSurface),
                 SurfaceRules.ifTrue(isLavenderFieldsBiome, lavenderFieldsSurface),
+                SurfaceRules.ifTrue(isTemperatePrairieBiome, temperatePrairieSurface),
                 SurfaceRules.ifTrue(isFloodplainBiome, floodplainSurface),
                 SurfaceRules.ifTrue(isKarstSpiresBiome, karstSpiresSurface),
                 SurfaceRules.ifTrue(isVolcanicArchipelagoBiome, volcanicArchipelagoSurface),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(OWBiomes.SCARLET_OCEAN_BIOME), scarletOceanSurface),
+                SurfaceRules.ifTrue(isAlpineForestBiome, alpineForestSurface),
                 SurfaceRules.ifTrue(isOasisBiome, oasisSurface),
                 defaultSurface
         );

@@ -25,6 +25,9 @@ public class OWBiomeUtils {
         public static final ResourceKey<NormalNoise.NoiseParameters> ABYSS_CHAMBER = createKey("abyss_chamber");
         public static final ResourceKey<NormalNoise.NoiseParameters> ABYSS_RIFT = createKey("abyss_rift");
         public static final ResourceKey<NormalNoise.NoiseParameters> ABYSS_RIFT_GATE = createKey("abyss_rift_gate");
+        public static final ResourceKey<NormalNoise.NoiseParameters> ABYSS_WARP_A = createKey("abyss_warp_a");
+        public static final ResourceKey<NormalNoise.NoiseParameters> ABYSS_WARP_B = createKey("abyss_warp_b");
+        public static final ResourceKey<NormalNoise.NoiseParameters> ABYSS_LEDGE = createKey("abyss_ledge");
         public static final ResourceKey<NormalNoise.NoiseParameters> FLOODPLAIN_CHANNEL = createKey("floodplain_channel");
         public static final ResourceKey<NormalNoise.NoiseParameters> FLOODPLAIN_POND = createKey("floodplain_pond");
         public static final ResourceKey<NormalNoise.NoiseParameters> FLOODPLAIN_BANK = createKey("floodplain_bank");

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:volcanic_archipelago",
+  "spawners": {
+    "type": "ow:komodo_dragon",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 6
+  }
+}

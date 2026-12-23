@@ -26,11 +26,17 @@ public class OWTrunkPlacerTypes {
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<PineTrunkPlacer>> PINE_TRUNK_PLACER =
             TRUNK_PLACER.register("crooked_pine_trunk_placer", () -> new TrunkPlacerType<>(PineTrunkPlacer.CODEC));
 
+    public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<LarchTrunkPlacer>> LARCH_TRUNK_PLACER =
+            TRUNK_PLACER.register("larch_trunk_placer", () -> new TrunkPlacerType<>(LarchTrunkPlacer.CODEC));
+
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<PalmTrunkPlacer>> PALM_TRUNK_PLACER =
             TRUNK_PLACER.register("palm_trunk_placer", () -> new TrunkPlacerType<>(PalmTrunkPlacer.CODEC));
 
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<WillowTrunkPlacer>> WILLOW_TRUNK_PLACER =
             TRUNK_PLACER.register("willow_trunk_placer", () -> new TrunkPlacerType<>(WillowTrunkPlacer.CODEC));
+
+    public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<ParasolTrunkPlacer>> PARASOL_TRUNK_PLACER =
+            TRUNK_PLACER.register("parasol_trunk_placer", () -> new TrunkPlacerType<>(ParasolTrunkPlacer.CODEC));
 
     public static void register(IEventBus eventBus) {
         TRUNK_PLACER.register(eventBus);

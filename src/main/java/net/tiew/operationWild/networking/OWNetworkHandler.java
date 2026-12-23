@@ -36,6 +36,7 @@ public class OWNetworkHandler {
         registrar.playToServer(LevelUpOWInventoryPacket.TYPE, LevelUpOWInventoryPacket.STREAM_CODEC, LevelUpOWInventoryPacket::handle);
         registrar.playToServer(OWRunningPacket.TYPE, OWRunningPacket.STREAM_CODEC, OWRunningPacket::handle);
         registrar.playToServer(OWSlidePacket.TYPE, OWSlidePacket.STREAM_CODEC, OWSlidePacket::handle);
+        registrar.playToServer(SeaTitanPunchPacket.TYPE, SeaTitanPunchPacket.STREAM_CODEC, SeaTitanPunchPacket::handle);
         registrar.playToServer(OWGlidePacket.TYPE, OWGlidePacket.STREAM_CODEC, OWGlidePacket::handle);
         registrar.playToServer(net.tiew.operationWild.networking.packets.to_server.OrangutanCanopyPacket.TYPE, net.tiew.operationWild.networking.packets.to_server.OrangutanCanopyPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_server.OrangutanCanopyPacket::handle);
         registrar.playToServer(OWFlightPacket.TYPE, OWFlightPacket.STREAM_CODEC, OWFlightPacket::handle);
@@ -94,6 +95,9 @@ public class OWNetworkHandler {
         registrar.playToServer(ConfirmArenaFightersPacket.TYPE, ConfirmArenaFightersPacket.STREAM_CODEC, ConfirmArenaFightersPacket::handle);
         registrar.playToServer(CancelArenaPacket.TYPE, CancelArenaPacket.STREAM_CODEC, CancelArenaPacket::handle);
 
+        registrar.playToServer(StoryQuestActionPacket.TYPE, StoryQuestActionPacket.STREAM_CODEC, StoryQuestActionPacket::handle);
+        registrar.playToServer(net.tiew.operationWild.networking.packets.to_server.StoryQuestDepartPacket.TYPE, net.tiew.operationWild.networking.packets.to_server.StoryQuestDepartPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_server.StoryQuestDepartPacket::handle);
+
         // To Client packets
         registrar.playToClient(OWEntityUtilsToClient.TYPE, OWEntityUtilsToClient.STREAM_CODEC, OWEntityUtilsToClient::handle);
         registrar.playToClient(OWQuestProgressToClient.TYPE, OWQuestProgressToClient.STREAM_CODEC, OWQuestProgressToClient::handle);
@@ -144,6 +148,9 @@ public class OWNetworkHandler {
         registrar.playToClient(OWXpGainPacket.TYPE, OWXpGainPacket.STREAM_CODEC, OWXpGainPacket::handle);
         registrar.playToClient(OWIndicationPacket.TYPE, OWIndicationPacket.STREAM_CODEC, OWIndicationPacket::handle);
         registrar.playToClient(SyncWaypointsPacket.TYPE, SyncWaypointsPacket.STREAM_CODEC, SyncWaypointsPacket::handle);
+        registrar.playToServer(CinematicStatePacket.TYPE, CinematicStatePacket.STREAM_CODEC, CinematicStatePacket::handle);
+        registrar.playToClient(PlayCinematicPacket.TYPE, PlayCinematicPacket.STREAM_CODEC, PlayCinematicPacket::handle);
+        registrar.playToClient(StopCinematicPacket.TYPE, StopCinematicPacket.STREAM_CODEC, StopCinematicPacket::handle);
         registrar.playToClient(PlatformSyncPacket.TYPE, PlatformSyncPacket.STREAM_CODEC, PlatformSyncPacket::handle);
         registrar.playToClient(PlatformOccupantsPacket.TYPE, PlatformOccupantsPacket.STREAM_CODEC, PlatformOccupantsPacket::handle);
 
@@ -157,6 +164,8 @@ public class OWNetworkHandler {
         registrar.playToClient(SyncChampionsPacket.TYPE, SyncChampionsPacket.STREAM_CODEC, SyncChampionsPacket::handle);
         registrar.playToClient(ArenaClashPacket.TYPE, ArenaClashPacket.STREAM_CODEC, ArenaClashPacket::handle);
         registrar.playToClient(ArenaVictoryPacket.TYPE, ArenaVictoryPacket.STREAM_CODEC, ArenaVictoryPacket::handle);
+        registrar.playToClient(SyncStoryQuestsPacket.TYPE, SyncStoryQuestsPacket.STREAM_CODEC, SyncStoryQuestsPacket::handle);
+        registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.SyncExpeditionCrewPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.SyncExpeditionCrewPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.SyncExpeditionCrewPacket::handle);
     }
 
     public static void sendToServer(CustomPacketPayload packet) {

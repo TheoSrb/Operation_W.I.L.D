@@ -1548,12 +1548,10 @@ public class MantaEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
         }
     }
 
-    public static final int SPAWN_CHUNK_ONE_IN = 10;
     private static final int SPAWN_MIN_DEPTH = 4;
-    private static final long SPAWN_CHUNK_SALT = 518273649L;
 
     public static boolean checkMantaSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.Animal> type, net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.entity.MobSpawnType spawnType, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource random) {
-        return isOpenWaterSpawn(level, pos, SPAWN_MIN_DEPTH, SPAWN_CHUNK_ONE_IN, SPAWN_CHUNK_SALT);
+        return isOpenWaterSpawn(level, pos, SPAWN_MIN_DEPTH);
     }
 
     @Override

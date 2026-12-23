@@ -40,21 +40,28 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(Blocks.SOUL_SAND)
                 .add(Blocks.SOUL_SOIL);
 
-        tag(BlockTags.LOGS_THAT_BURN)
+        tag(OWTags.Blocks.REDWOOD_LOGS)
                 .add(OWBlocks.REDWOOD_LOG.get())
                 .add(OWBlocks.REDWOOD_WOOD.get())
                 .add(OWBlocks.STRIPPED_REDWOOD_LOG.get())
                 .add(OWBlocks.STRIPPED_REDWOOD_WOOD.get());
-
-
-        tag(BlockTags.FENCES)
-                .add(OWBlocks.REDWOOD_FENCE.get());
-        tag(BlockTags.FENCE_GATES)
-                .add(OWBlocks.REDWOOD_FENCE_GATE.get());
-        tag(BlockTags.LEAVES)
-                .add(OWBlocks.REDWOOD_LEAVES.get());
-        tag(BlockTags.PLANKS)
-                .add(OWBlocks.REDWOOD_PLANKS.get());
+        tag(BlockTags.LOGS_THAT_BURN).addTag(OWTags.Blocks.REDWOOD_LOGS);
+        tag(BlockTags.PLANKS).add(OWBlocks.REDWOOD_PLANKS.get());
+        tag(BlockTags.WOODEN_STAIRS).add(OWBlocks.REDWOOD_STAIRS.get());
+        tag(BlockTags.WOODEN_SLABS).add(OWBlocks.REDWOOD_SLAB.get());
+        tag(BlockTags.WOODEN_FENCES).add(OWBlocks.REDWOOD_FENCE.get());
+        tag(BlockTags.FENCE_GATES).add(OWBlocks.REDWOOD_FENCE_GATE.get());
+        tag(BlockTags.WOODEN_DOORS).add(OWBlocks.REDWOOD_DOOR.get());
+        tag(BlockTags.WOODEN_TRAPDOORS).add(OWBlocks.REDWOOD_TRAPDOOR.get());
+        tag(BlockTags.WOODEN_BUTTONS).add(OWBlocks.REDWOOD_BUTTON.get());
+        tag(BlockTags.WOODEN_PRESSURE_PLATES).add(OWBlocks.REDWOOD_PRESSURE_PLATE.get());
+        tag(BlockTags.LEAVES).add(OWBlocks.REDWOOD_LEAVES.get());
+        tag(BlockTags.SAPLINGS).add(OWBlocks.REDWOOD_SAPLING.get());
+        tag(BlockTags.FLOWER_POTS).add(OWBlocks.POTTED_REDWOOD_SAPLING.get());
+        tag(BlockTags.STANDING_SIGNS).add(OWBlocks.REDWOOD_SIGN.get());
+        tag(BlockTags.WALL_SIGNS).add(OWBlocks.REDWOOD_WALL_SIGN.get());
+        tag(BlockTags.CEILING_HANGING_SIGNS).add(OWBlocks.REDWOOD_HANGING_SIGN.get());
+        tag(BlockTags.WALL_HANGING_SIGNS).add(OWBlocks.REDWOOD_WALL_HANGING_SIGN.get());
 
 
         tag(OWTags.Blocks.EBONY_LOGS)
@@ -145,6 +152,28 @@ public class OWBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.WALL_SIGNS).add(OWBlocks.PINE_WALL_SIGN.get());
         tag(BlockTags.CEILING_HANGING_SIGNS).add(OWBlocks.PINE_HANGING_SIGN.get());
         tag(BlockTags.WALL_HANGING_SIGNS).add(OWBlocks.PINE_WALL_HANGING_SIGN.get());
+        tag(OWTags.Blocks.LARCH_LOGS)
+                .add(OWBlocks.LARCH_LOG.get())
+                .add(OWBlocks.LARCH_WOOD.get())
+                .add(OWBlocks.STRIPPED_LARCH_LOG.get())
+                .add(OWBlocks.STRIPPED_LARCH_WOOD.get());
+        tag(BlockTags.LOGS_THAT_BURN).addTag(OWTags.Blocks.LARCH_LOGS);
+        tag(BlockTags.PLANKS).add(OWBlocks.LARCH_PLANKS.get());
+        tag(BlockTags.WOODEN_STAIRS).add(OWBlocks.LARCH_STAIRS.get());
+        tag(BlockTags.WOODEN_SLABS).add(OWBlocks.LARCH_SLAB.get());
+        tag(BlockTags.WOODEN_FENCES).add(OWBlocks.LARCH_FENCE.get());
+        tag(BlockTags.FENCE_GATES).add(OWBlocks.LARCH_FENCE_GATE.get());
+        tag(BlockTags.WOODEN_DOORS).add(OWBlocks.LARCH_DOOR.get());
+        tag(BlockTags.WOODEN_TRAPDOORS).add(OWBlocks.LARCH_TRAPDOOR.get());
+        tag(BlockTags.WOODEN_BUTTONS).add(OWBlocks.LARCH_BUTTON.get());
+        tag(BlockTags.WOODEN_PRESSURE_PLATES).add(OWBlocks.LARCH_PRESSURE_PLATE.get());
+        tag(BlockTags.LEAVES).add(OWBlocks.LARCH_LEAVES.get());
+        tag(BlockTags.SAPLINGS).add(OWBlocks.LARCH_SAPLING.get());
+        tag(BlockTags.FLOWER_POTS).add(OWBlocks.POTTED_LARCH_SAPLING.get());
+        tag(BlockTags.STANDING_SIGNS).add(OWBlocks.LARCH_SIGN.get());
+        tag(BlockTags.WALL_SIGNS).add(OWBlocks.LARCH_WALL_SIGN.get());
+        tag(BlockTags.CEILING_HANGING_SIGNS).add(OWBlocks.LARCH_HANGING_SIGN.get());
+        tag(BlockTags.WALL_HANGING_SIGNS).add(OWBlocks.LARCH_WALL_HANGING_SIGN.get());
         tag(OWTags.Blocks.PALM_LOGS)
                 .add(OWBlocks.PALM_LOG.get())
                 .add(OWBlocks.PALM_WOOD.get())
@@ -252,6 +281,20 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(OWBlocks.PINE_WALL_SIGN.get())
                 .add(OWBlocks.PINE_HANGING_SIGN.get())
                 .add(OWBlocks.PINE_WALL_HANGING_SIGN.get())
+                .addTag(OWTags.Blocks.LARCH_LOGS)
+                .add(OWBlocks.LARCH_PLANKS.get())
+                .add(OWBlocks.LARCH_STAIRS.get())
+                .add(OWBlocks.LARCH_SLAB.get())
+                .add(OWBlocks.LARCH_FENCE.get())
+                .add(OWBlocks.LARCH_FENCE_GATE.get())
+                .add(OWBlocks.LARCH_DOOR.get())
+                .add(OWBlocks.LARCH_TRAPDOOR.get())
+                .add(OWBlocks.LARCH_BUTTON.get())
+                .add(OWBlocks.LARCH_PRESSURE_PLATE.get())
+                .add(OWBlocks.LARCH_SIGN.get())
+                .add(OWBlocks.LARCH_WALL_SIGN.get())
+                .add(OWBlocks.LARCH_HANGING_SIGN.get())
+                .add(OWBlocks.LARCH_WALL_HANGING_SIGN.get())
                 .addTag(OWTags.Blocks.PALM_LOGS)
                 .add(OWBlocks.PALM_PLANKS.get())
                 .add(OWBlocks.PALM_STAIRS.get())
@@ -267,6 +310,7 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(OWBlocks.PALM_HANGING_SIGN.get())
                 .add(OWBlocks.PALM_WALL_HANGING_SIGN.get());
         tag(BlockTags.MINEABLE_WITH_HOE).add(OWBlocks.PINE_LEAVES.get());
+        tag(BlockTags.MINEABLE_WITH_HOE).add(OWBlocks.LARCH_LEAVES.get());
         tag(BlockTags.MINEABLE_WITH_HOE).add(OWBlocks.PALM_LEAVES.get());
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .addTag(OWTags.Blocks.WILLOW_LOGS)
@@ -284,6 +328,7 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(OWBlocks.WILLOW_HANGING_SIGN.get())
                 .add(OWBlocks.WILLOW_WALL_HANGING_SIGN.get());
         tag(BlockTags.MINEABLE_WITH_HOE).add(OWBlocks.WILLOW_LEAVES.get());
+        tag(BlockTags.MINEABLE_WITH_HOE).add(OWBlocks.REDWOOD_LEAVES.get());
         tag(BlockTags.REPLACEABLE_BY_TREES).add(OWBlocks.REED.get());
         tag(BlockTags.SWORD_EFFICIENT).add(OWBlocks.REED.get());
 
@@ -313,7 +358,20 @@ public class OWBlockTagProvider extends BlockTagsProvider {
 
 
         tag(BlockTags.MINEABLE_WITH_AXE)
-                .add(OWBlocks.REDWOOD_LOG.get())
+                .addTag(OWTags.Blocks.REDWOOD_LOGS)
+                .add(OWBlocks.REDWOOD_PLANKS.get())
+                .add(OWBlocks.REDWOOD_STAIRS.get())
+                .add(OWBlocks.REDWOOD_SLAB.get())
+                .add(OWBlocks.REDWOOD_FENCE.get())
+                .add(OWBlocks.REDWOOD_FENCE_GATE.get())
+                .add(OWBlocks.REDWOOD_DOOR.get())
+                .add(OWBlocks.REDWOOD_TRAPDOOR.get())
+                .add(OWBlocks.REDWOOD_BUTTON.get())
+                .add(OWBlocks.REDWOOD_PRESSURE_PLATE.get())
+                .add(OWBlocks.REDWOOD_SIGN.get())
+                .add(OWBlocks.REDWOOD_WALL_SIGN.get())
+                .add(OWBlocks.REDWOOD_HANGING_SIGN.get())
+                .add(OWBlocks.REDWOOD_WALL_HANGING_SIGN.get())
                 .add(OWBlocks.SCARIFIED_ACACIA_LOG.get())
                 .add(OWBlocks.SCARIFIED_BIRCH_LOG.get())
                 .add(OWBlocks.SCARIFIED_CHERRY_LOG.get())

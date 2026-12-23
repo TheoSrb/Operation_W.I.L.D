@@ -1,9 +1,11 @@
 {
   "values": [
+    "ow:redwood_sapling",
     "ow:ebony_sapling",
     "ow:cypress_sapling",
     "ow:baobab_sapling",
     "ow:pine_sapling",
+    "ow:larch_sapling",
     "ow:palm_sapling",
     "ow:willow_sapling"
   ]

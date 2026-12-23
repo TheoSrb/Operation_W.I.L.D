@@ -1130,36 +1130,18 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         return super.finalizeSpawn(levelAccessor, difficultyInstance, mobSpawnType, spawnGroupData);
     }
 
+    private static final int SPAWN_MAX_LAKE_DEPTH = 6;
+    private static final int SPAWN_MAX_MARSH_DEPTH = 3;
+
     public static boolean checkCrocodileSpawnRules(EntityType<? extends Animal> animal, LevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        BlockState blockBelow = level.getBlockState(pos.below());
-        Block blockType = blockBelow.getBlock();
-
-        boolean validBlock = blockType == Blocks.MUD || blockType == Blocks.GRASS_BLOCK || blockType == Blocks.WATER;
-
-        if (!validBlock) {
-            return false;
+        if (!net.tiew.operationWild.entity.OWSpawnConditions.onSturdyGround(level, pos)) return false;
+        if (level.getBiome(pos).is(net.tiew.operationWild.worldgen.biome.OWBiomes.FLOODPLAIN_BIOME)) {
+            int depth = net.tiew.operationWild.entity.OWSpawnConditions.waterAbove(level, pos, SPAWN_MAX_LAKE_DEPTH + 1);
+            return depth >= 1 && depth <= SPAWN_MAX_LAKE_DEPTH;
         }
-
-        boolean waterNearby = false;
-        int searchRadius = 16;
-
-        for (int x = -searchRadius; x <= searchRadius; x++) {
-            for (int y = -4; y <= 4; y++) {
-                for (int z = -searchRadius; z <= searchRadius; z++) {
-                    BlockPos checkPos = pos.offset(x, y, z);
-                    BlockState state = level.getBlockState(checkPos);
-
-                    if (state.getBlock() == Blocks.WATER) {
-                        waterNearby = true;
-                        break;
-                    }
-                }
-                if (waterNearby) break;
-            }
-            if (waterNearby) break;
-        }
-
-        return waterNearby;
+        int depth = net.tiew.operationWild.entity.OWSpawnConditions.waterAbove(level, pos, SPAWN_MAX_MARSH_DEPTH + 1);
+        if (depth >= 0) return depth <= SPAWN_MAX_MARSH_DEPTH;
+        return net.tiew.operationWild.entity.OWSpawnConditions.waterNearby(level, pos, 1);
     }
 
     private void markMudWithFootprints() {

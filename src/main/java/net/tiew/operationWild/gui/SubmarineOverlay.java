@@ -1,47 +1,40 @@
 package net.tiew.operationWild.gui;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.tiew.operationWild.OperationWild;
-import net.tiew.operationWild.entity.OWEntity;
-import net.tiew.operationWild.entity.misc.SeaBugEntity;
+import net.tiew.operationWild.entity.misc.Submarine;
 
 public class SubmarineOverlay {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/gui/seabug_gui.png");
 
-    public static void render(GuiGraphics guiGraphics, int screenWidth, int screenHeight) {
-        Player rider = Minecraft.getInstance().player;
+    public static void render(GuiGraphics graphics, int screenWidth, int screenHeight) {
+        Minecraft mc = Minecraft.getInstance();
+        Player rider = mc.player;
+        if (rider == null || mc.options.hideGui || !(rider.getVehicle() instanceof Submarine submarine)) return;
 
-        if (rider != null) {
-            LivingEntity entity = (LivingEntity) rider.getVehicle();
-            if (entity != null) {
-                if (entity instanceof OWEntity owEntity) {
-                    if (owEntity instanceof SeaBugEntity seabug) {
-                        int actualDepth = (int) (seabug.level().getSeaLevel() - seabug.getY());
-                        boolean isTooDeep = actualDepth >= SeaBugEntity.MAX_DEPTH;
+        Font font = mc.font;
+        int depth = Math.max(0, submarine.getDepth());
+        int maxDepth = submarine.getMaxDepth();
+        boolean tooDeep = depth >= maxDepth;
 
-                        guiGraphics.drawString(Minecraft.getInstance().font, String.valueOf(actualDepth) + "m", (screenWidth / 2) - 23, 9, isTooDeep ? 0xf3c83b : 0xFFFFFF);
-                        guiGraphics.drawString(Minecraft.getInstance().font, String.valueOf(SeaBugEntity.MAX_DEPTH), (screenWidth / 2) + 12, 9, 0xf3c83b);
-                        guiGraphics.blit(TEXTURE, (screenWidth / 2) - 23, 20, 40, 52, 46, 7);
+        graphics.drawString(font, depth + "m", screenWidth / 2 - 23, 9, tooDeep ? 0xF3C83B : 0xFFFFFF);
+        graphics.drawString(font, String.valueOf(maxDepth), screenWidth / 2 + 12, 9, 0xF3C83B);
+        graphics.blit(TEXTURE, screenWidth / 2 - 23, 20, 40, 52, 46, 7);
 
+        int panelX = screenWidth / 2 - 50;
+        int panelY = screenHeight - 49;
+        graphics.blit(TEXTURE, panelX, panelY, 0, 0, 101, 43);
+        graphics.drawString(font, String.valueOf((int) submarine.getHealth()), panelX + 32, panelY + 16, 0xFFFFFF);
+        graphics.drawString(font, String.valueOf((int) submarine.getDisplayedEnergy()), panelX + 76, panelY + 16, 0xFFFFFF);
 
-                        guiGraphics.blit(TEXTURE, (screenWidth / 2) - 50, 200, 0, 0, 101, 43);
-                        guiGraphics.drawString(Minecraft.getInstance().font, String.valueOf((int) (seabug.getHealth())), (screenWidth / 2) - 18, 216, 0xFFFFFF);
-                        guiGraphics.drawString(Minecraft.getInstance().font, String.valueOf((int) (seabug.getDisplayedEnergy())), (screenWidth / 2) + 26, 216, 0xFFFFFF);
+        int healthBar = (int) (9 * (submarine.getHealth() / submarine.getMaxHealth()));
+        graphics.blit(TEXTURE, panelX + 18, panelY + 19 - healthBar, 1, 72 + 9 - healthBar, 9, healthBar);
 
-                        int healthBarHeight = (int) (9 * (seabug.getHealth() / (float) seabug.getMaxHealth()));
-                        guiGraphics.blit(TEXTURE, ((screenWidth / 2) - 50) + 18, (200) + 10 + 9 - healthBarHeight, 1, 72 + 9 - healthBarHeight, 9, healthBarHeight);
-
-                        int energyBarHeight = (int) (24 * (seabug.getDisplayedEnergy() / 100.0f));
-                        int energyYOffset = 24 - energyBarHeight;
-                        guiGraphics.blit(TEXTURE, ((screenWidth / 2) - 50) + 56, (200) + 9 + energyYOffset, 0, 42 + energyYOffset, 18, energyBarHeight);
-                    }
-                }
-            }
-        }
+        int energyBar = (int) (24 * (submarine.getDisplayedEnergy() / 100.0f));
+        graphics.blit(TEXTURE, panelX + 56, panelY + 9 + 24 - energyBar, 0, 42 + 24 - energyBar, 18, energyBar);
     }
-
 }

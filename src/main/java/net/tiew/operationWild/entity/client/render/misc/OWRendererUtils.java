@@ -557,6 +557,7 @@ public class OWRendererUtils {
     }
 
     public static void displayLevelAboveEntity(OWEntity entity, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, EntityRenderDispatcher entityRenderDispatcher, double upOffset) {
+        if (net.tiew.operationWild.client.cinematic.OWCinematicPlayer.hidesHud()) return;
         int textColor = 0xdfdfdf;
         int levelColor = entity.getLevel() >= 50 ? 0xdd9847 : entity.getLevelPoints() > 0 ? 0xb8e45a : 0xFFFFFF;
 
@@ -601,6 +602,7 @@ public class OWRendererUtils {
     }
 
     public static void displayResurrectionTimeEntity(OWEntity entity, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, EntityRenderDispatcher entityRenderDispatcher, int opacity, float yOffsetMultiplier) {
+        if (net.tiew.operationWild.client.cinematic.OWCinematicPlayer.hidesHud()) return;
         ResourceLocation barTexture = INFO_BARS;
         Minecraft minecraft = Minecraft.getInstance();
         Font font = minecraft.font;
@@ -732,6 +734,7 @@ public class OWRendererUtils {
     }
 
     public static void displayImageAboveEntity(ResourceLocation image, float positionX, float positionY, float elementScale, float imageScale, float rightOffset, float upOffset, OWEntity entity, PoseStack poseStack, MultiBufferSource buffer, int packedLight, boolean followCamera) {
+        if (net.tiew.operationWild.client.cinematic.OWCinematicPlayer.hidesHud()) return;
         Minecraft minecraft = Minecraft.getInstance();
         Font font = minecraft.font;
         Component tooltip = Component.translatable("tooltip.lvl");
@@ -765,6 +768,7 @@ public class OWRendererUtils {
     }
 
     public static void displayImageAboveEntity(ResourceLocation image, float positionX, float positionY, float elementScaleX, float elementScaleY, float imageScale, float scale, float rightOffset, float upOffset, float zOffset, OWEntity entity, PoseStack poseStack, MultiBufferSource buffer, int packedLight, boolean followCamera) {
+        if (net.tiew.operationWild.client.cinematic.OWCinematicPlayer.hidesHud()) return;
         Minecraft minecraft = Minecraft.getInstance();
         Font font = minecraft.font;
         Component tooltip = Component.translatable("tooltip.lvl");
@@ -798,6 +802,7 @@ public class OWRendererUtils {
     }
 
     public static void displayOwnerAboveEntity(OWEntity entity, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, EntityRenderDispatcher entityRenderDispatcher, double upOffset) {
+        if (net.tiew.operationWild.client.cinematic.OWCinematicPlayer.hidesHud()) return;
         if (entity.getOwnerUUID() == null) return;
 
         String ownerName;
@@ -831,6 +836,7 @@ public class OWRendererUtils {
     }
 
     public static void displayTimeLeftBeforeBabyTaskAboveEntity(OWEntity entity, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, EntityRenderDispatcher entityRenderDispatcher, double offsetY) {
+        if (net.tiew.operationWild.client.cinematic.OWCinematicPlayer.hidesHud()) return;
         int textColor = 0xdfdfdf;
         int valueColor = 0xFFFFFF;
 
@@ -909,6 +915,7 @@ public class OWRendererUtils {
     public static void displayTeamBannerAboveEntity(OWEntity entity, PoseStack poseStack,
             MultiBufferSource bufferSource, int packedLight,
             EntityRenderDispatcher entityRenderDispatcher, double upOffset) {
+        if (net.tiew.operationWild.client.cinematic.OWCinematicPlayer.hidesHud()) return;
         if (entity.currentTeam == null) return;
 
         OWTeam team = entity.currentTeam;
@@ -1406,6 +1413,7 @@ public class OWRendererUtils {
     }
 
     public static void createInformationImage(OWEntity entity, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, double offsetX, double offsetY, double offsetZ, float offsetYMultiplier, int distanceToShow) {
+        if (net.tiew.operationWild.client.cinematic.OWCinematicPlayer.hidesHud()) return;
         Player player = Minecraft.getInstance().player;
         UUID boaId = entity.getUUID();
         EntityInfoState infoState = entityInfoStates.computeIfAbsent(boaId, id -> new EntityInfoState());

@@ -2902,7 +2902,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
 
     @Override
     public @Nullable AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-        return this instanceof SeaBugEntity ? new SeaBugInventoryMenu(id, inventory, this.itemStackHandlerSeaBug) : new OWInventoryMenu(id, inventory, this.itemStackHandler);
+        return this instanceof Submarine ? new SeaBugInventoryMenu(id, inventory, this.itemStackHandlerSeaBug) : new OWInventoryMenu(id, inventory, this.itemStackHandler);
     }
 
     protected void resetRiddenSpeed() {
@@ -5538,6 +5538,11 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     }
 
     @Override
+    public boolean checkSpawnRules(net.minecraft.world.level.LevelAccessor level, MobSpawnType spawnType) {
+        return true;
+    }
+
+    @Override
     public boolean canBeLeashed() {
         return super.canBeLeashed();
     }
@@ -6093,7 +6098,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelAccessor, DifficultyInstance difficultyInstance, MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData) {
         setMaxSleepingBarTo((int) OWUtils.determinateMinAndMax(maxSleepBar, SOMNOLENCE_SPREAD_PERCENT));
-        if (!(this instanceof SeaBugEntity)) {
+        if (!(this instanceof Submarine)) {
 
             boolean isBoa = this instanceof BoaEntity;
             float[] scales = new float[]{0.95f, 1.05f};

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:lavender_fields",
+  "spawners": {
+    "type": "ow:peacock",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 11
+  }
+}

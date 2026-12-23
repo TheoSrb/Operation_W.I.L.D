@@ -164,6 +164,7 @@ public final class OWWikiCatalogSection {
             JsonObject entry = new JsonObject();
             entry.addProperty("biome_modifier", rule.modifier().location().toString());
             entry.addProperty("entity", BuiltInRegistries.ENTITY_TYPE.getKey(rule.entity().get()).toString());
+            entry.addProperty("rarity", rule.rarity().id());
             entry.addProperty("weight", rule.weight());
             entry.addProperty("min_count", rule.minCount());
             entry.addProperty("max_count", rule.maxCount());

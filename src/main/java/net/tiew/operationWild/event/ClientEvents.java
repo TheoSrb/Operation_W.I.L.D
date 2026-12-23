@@ -13,7 +13,6 @@ import net.tiew.operationWild.entity.behavior.OWFearHandler;
 import net.tiew.operationWild.entity.IOWWaypointEntity;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.client.MousePositionSaver;
-import net.tiew.operationWild.entity.misc.SeaBugEntity;
 import net.tiew.operationWild.entity.misc.Submarine;
 import net.tiew.operationWild.entity.variants.CrocodileVariant;
 import net.tiew.operationWild.entity.variants.KodiakVariant;
@@ -183,6 +182,8 @@ public class ClientEvents {
             if (ridingEntity instanceof Submarine) {
                 if (rightButtonIsPressed && canUseRightClick(minecraft)) {
                     OWNetworkHandler.sendToServer(new ClientPressedRightClick());
+                } else if (leftButtonIsPressed && minecraft.screen == null && ridingEntity instanceof net.tiew.operationWild.entity.misc.SeaTitanEntity) {
+                    OWNetworkHandler.sendToServer(new net.tiew.operationWild.networking.packets.to_server.SeaTitanPunchPacket());
                 }
             } else if (ridingEntity instanceof OWEntity entity && entity.isAlive() && entity.isRideEquipped()) {
                 if (entity instanceof CrocodileEntity crocodile && crocodile.crocodileBehaviorHandler.isReadyForTaming() && !crocodile.isTame()) {
@@ -206,6 +207,7 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void onKeyInput(InputEvent.Key event) {
+        if (net.tiew.operationWild.client.cinematic.OWCinematicPlayer.isLocked()) return;
         Minecraft minecraft = Minecraft.getInstance();
 
         // Dans une gueule d'orque, aucun écran du mod ne s'ouvre. Le joueur y est passager de la
@@ -249,6 +251,12 @@ public class ClientEvents {
                 && !OWIndicationOverlay.isActive()) {
             OWNetworkHandler.sendToServer(new net.tiew.operationWild.networking.packets.to_server.OpenTribeMenuPacket());
             minecraft.setScreen(new net.tiew.operationWild.screen.tribe.OWTribeMenuScreen());
+        }
+        if (minecraft.player != null && OWKeysBinding.OW_STORY_QUESTS.isDown()
+                && event.getAction() == GLFW.GLFW_PRESS
+                && minecraft.screen == null
+                && !OWIndicationOverlay.isActive()) {
+            minecraft.setScreen(new net.tiew.operationWild.screen.quests.OWStoryQuestScreen());
         }
     }
 
@@ -511,7 +519,6 @@ public class ClientEvents {
         event.setRoll(event.getRoll() + shakeRoll);
     }
 
-    private static final double SEABUG_HULL_PIVOT = 1.7;
     private static final double SQUID_GAZE_SEARCH = 32.0;
     private static final float SQUID_GAZE_PULL_SPEED = 0.15f;
     private static final float SQUID_SCARE_PULL_SPEED = 0.7f;
@@ -986,7 +993,7 @@ public class ClientEvents {
         boolean canShowAttacksInformation = OWAttacksInformation.shouldRender();
         boolean questsAreUpdated = targetedEntity instanceof OWEntity owEntity && owEntity.questsAreUpdated()
                 && !(targetedEntity instanceof KangarooEntity questKangaroo && questKangaroo.getDrownVictim() == player);
-        boolean renderSeabug = targetedEntity instanceof SeaBugEntity;
+        boolean renderSeabug = targetedEntity instanceof Submarine;
         boolean renderKodiak = targetedEntity instanceof KodiakEntity;
         boolean renderCrocodile = targetedEntity instanceof CrocodileEntity;
 
@@ -1149,29 +1156,6 @@ public class ClientEvents {
         currentVenomBlur = null;
         maxEffectDuration = 0;
         setBlurPercentage(0);
-    }
-
-    public static boolean blinkSubmarineShader = false;
-    private static int blinkTimer = 0;
-    private static boolean blinkShaderOn = false;
-
-    public static void tickBlinkShader(ResourceLocation shader) {
-        if (blinkTimer <= 0) {
-            blinkShaderOn = !blinkShaderOn;
-            blinkTimer = 4 + (int) (Math.random() * 17);
-            if (blinkShaderOn) {
-                Minecraft.getInstance().gameRenderer.loadEffect(shader);
-            } else {
-                Minecraft.getInstance().gameRenderer.shutdownEffect();
-            }
-        }
-        blinkTimer--;
-    }
-
-    public static void stopBlinkShader() {
-        blinkTimer = 0;
-        blinkShaderOn = false;
-        Minecraft.getInstance().gameRenderer.shutdownEffect();
     }
 
     public static float getWaterPressure(int waterDepth) {
@@ -1441,13 +1425,15 @@ public class ClientEvents {
             player.xRotO = 0f;
         }
 
-        if (owVehicle instanceof SeaBugEntity seaBug) {
+        if (owVehicle instanceof Submarine && owVehicle.riderBoneMatrix() != null) {
+            poseStack.pushPose();
+            poseStack.mulPose(riderBodyRotation(player, owVehicle, event.getPartialTick()));
+        } else if (owVehicle instanceof Submarine seaBug) {
             poseStack.pushPose();
             float seaBugTick = event.getPartialTick();
             float seaBugYaw = seaBug.getViewYRot(seaBugTick);
-            float seaBugPitch = seaBug.isOff() ? 0f
-                    : seaBug.getControllingPassenger() == player ? seaBug.getViewXRot(seaBugTick) : seaBug.getLastPlayerPitch();
-            pivotPoint = seaBug.getPosition(seaBugTick).add(0, SEABUG_HULL_PIVOT, 0)
+            float seaBugPitch = seaBug.isOff() || seaBug.isHullUpright() ? 0f : seaBug.getViewXRot(seaBugTick);
+            pivotPoint = seaBug.getPosition(seaBugTick).add(0, seaBug.getHullPivotHeight(), 0)
                     .subtract(player.getPosition(seaBugTick))
                     .yRot(seaBugYaw * Mth.DEG_TO_RAD);
 
@@ -1673,7 +1659,7 @@ public class ClientEvents {
         float xRot;
         float innerYaw = 0f;
 
-        if (vehicle instanceof SeaBugEntity) {
+        if (vehicle instanceof Submarine) {
             return null;
         } else if (vehicle instanceof CrocodileEntity crocodile) {
             if (player == crocodile.getGrabbedTarget()) return null;
@@ -1782,7 +1768,9 @@ public class ClientEvents {
                 }
             }
 
-            if (rootVehicle instanceof KodiakEntity kodiak) {
+            if (rootVehicle instanceof net.tiew.operationWild.entity.misc.SeaTitanEntity titan) {
+                net.tiew.operationWild.entity.misc.SeaTitanCockpit.swayCamera(event, titan, intensity);
+            } else if (rootVehicle instanceof KodiakEntity kodiak) {
                 event.setRoll((float) (event.getRoll() + (kodiak.bodyZRotCamera / (kodiak.isRunning() ? 3 : 2)) * intensity));
                 event.setPitch((float) (event.getPitch() + (kodiak.bodyXRotCamera / (kodiak.isRunning() ? 3 : 2)) * intensity));
             } else if (rootVehicle instanceof TigerEntity tiger) {
@@ -1855,8 +1843,6 @@ public class ClientEvents {
 
     private static final Set<Integer> shadowStrikeHiddenRiders = new HashSet<>();
 
-    private static boolean hasProcessedThisFrame = false;
-    private static int shaderLoadCooldown = 0;
     private static final Matrix4f cachedProj = new Matrix4f();
     private static final Map<UUID, WaypointState> waypointStates = new LinkedHashMap<>();
     private static final Map<UUID, Integer> currentEntityIds = new HashMap<>();
@@ -2318,7 +2304,6 @@ public class ClientEvents {
     @SubscribeEvent
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
-            hasProcessedThisFrame = false;
             cachedProj.set(RenderSystem.getProjectionMatrix());
         }
 
@@ -2350,43 +2335,10 @@ public class ClientEvents {
                         || (vehicle instanceof LivingEntity le && le.hasEffect(OWEffects.VENOM_EFFECT.getDelegate()));
                 boolean shouldApplyBlur = hasVenom && minecraft.screen == null;
 
-                PostChain currentEffect = minecraft.gameRenderer.currentEffect();
-                boolean isSubmarineEffect = currentEffect != null
-                        && currentEffect.getName().equals("ow:shaders/post/submarine_light.json");
-
-                if (!isSubmarineEffect) {
-                    if (shouldApplyBlur) {
-                        applyMinecraftBlurShader(player);
-                    } else {
-                        if (blurPercentage > 0 || currentVenomBlur != null) removeMinecraftBlurShader();
-                    }
-                }
-
-                boolean isOurEffect = currentEffect != null
-                        && currentEffect.getName().equals("ow:shaders/post/submarine_light.json");
-
-                boolean shouldActivate = shouldActivateSubmarineEffect(player)
-                        && (!blinkSubmarineShader || blinkShaderOn);
-
-                if (minecraft.screen == null && shouldActivate) {
-                    if (currentEffect == null && shaderLoadCooldown <= 0) {
-                        try {
-                            minecraft.gameRenderer.loadEffect(ResourceLocation.parse("ow:shaders/post/submarine_light.json"));
-                            if (minecraft.gameRenderer.currentEffect() == null) {
-                                shaderLoadCooldown = 12000;
-                            }
-                        } catch (Exception e) {
-                            shaderLoadCooldown = 12000;
-                        }
-                    } else if (isOurEffect && !hasProcessedThisFrame) {
-                        if (vehicle instanceof Submarine submarine) {
-                            pushSubmarineShaderUniforms(currentEffect, submarine);
-                        }
-                        currentEffect.process(minecraft.getTimer().getGameTimeDeltaPartialTick(true));
-                        hasProcessedThisFrame = true;
-                    }
-                } else if (isOurEffect) {
-                    minecraft.gameRenderer.shutdownEffect();
+                if (shouldApplyBlur) {
+                    applyMinecraftBlurShader(player);
+                } else if (blurPercentage > 0 || currentVenomBlur != null) {
+                    removeMinecraftBlurShader();
                 }
             }
         }
@@ -2612,67 +2564,8 @@ public class ClientEvents {
         }
     }
 
-    @OnlyIn(Dist.CLIENT)
-    private static void pushSubmarineShaderUniforms(PostChain chain, Submarine submarine) {
-        try {
-            Field passesField = chain.getClass().getDeclaredField("passes");
-            passesField.setAccessible(true);
-            List<?> passes = (List<?>) passesField.get(chain);
-            float[] color = submarine.getShaderLightColor();
-            for (Object pass : passes) {
-                Object effect = findShaderEffectInPass(pass);
-                if (effect == null) continue;
-                applyUniform1f(effect, "LightSeparation", submarine.getShaderLightSeparation());
-                applyUniform1f(effect, "LightY", submarine.getShaderLightY());
-                applyUniform1f(effect, "SpotRadius", submarine.getShaderSpotRadius());
-                applyUniform1f(effect, "ContrastPow", submarine.getShaderContrastPow());
-                applyUniform1f(effect, "AdditiveStrength", submarine.getShaderAdditiveStrength());
-                applyUniform1f(effect, "MultiplicativeStrength", submarine.getShaderMultiplicativeStrength());
-                applyUniform1f(effect, "ShadowFactor", submarine.getShaderShadowFactor());
-                applyUniform3f(effect, "LightColor", color[0], color[1], color[2]);
-                applyUniform1f(effect, "SingleBeam", submarine.isSingleBeam() ? 1.0f : 0.0f);
-            }
-        } catch (Exception ignored) {
-        }
-    }
-
-    private static Object findShaderEffectInPass(Object pass) {
-        for (Field f : pass.getClass().getDeclaredFields()) {
-            try {
-                f.setAccessible(true);
-                Object val = f.get(pass);
-                if (val != null) {
-                    val.getClass().getMethod("safeGetUniform", String.class);
-                    return val;
-                }
-            } catch (Exception ignored) {
-            }
-        }
-        return null;
-    }
-
-    private static void applyUniform1f(Object effect, String name, float value) {
-        try {
-            Method get = effect.getClass().getMethod("safeGetUniform", String.class);
-            Object u = get.invoke(effect, name);
-            if (u != null) u.getClass().getMethod("set", float.class).invoke(u, value);
-        } catch (Exception ignored) {
-        }
-    }
-
-    private static void applyUniform3f(Object effect, String name, float r, float g, float b) {
-        try {
-            Method get = effect.getClass().getMethod("safeGetUniform", String.class);
-            Object u = get.invoke(effect, name);
-            if (u != null) u.getClass().getMethod("set", float.class, float.class, float.class).invoke(u, r, g, b);
-        } catch (Exception ignored) {
-        }
-    }
-
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Pre event) {
-        hasProcessedThisFrame = false;
-        if (shaderLoadCooldown > 0) shaderLoadCooldown--;
 
         OWFeedingEffects.tick(Minecraft.getInstance());
 
@@ -2682,16 +2575,6 @@ public class ClientEvents {
         OWArenaClashOverlay.holdPlayerStill();
         OWArenaVictoryOverlay.holdPlayerStill();
 
-        if (blinkSubmarineShader) {
-            if (blinkTimer <= 0) {
-                blinkShaderOn = !blinkShaderOn;
-                blinkTimer = 4 + (int) (Math.random() * 17);
-            }
-            blinkTimer--;
-        } else {
-            blinkTimer = 0;
-            blinkShaderOn = false;
-        }
         OWAttacksInformation.tick();
         tickSlideInput();
         net.tiew.operationWild.networking.packets.to_client.RiderLaunchPacket.guardFlight(Minecraft.getInstance().player);
@@ -2820,10 +2703,6 @@ public class ClientEvents {
             if (!(cur instanceof LivingEntity le) || !croc.canPrimalDiveTarget(le))
                 OWAttackLogic.crocTargetEntityId = -1;
         }
-    }
-
-    private static boolean shouldActivateSubmarineEffect(Player player) {
-        return Minecraft.getInstance().options.getCameraType().isFirstPerson() && player.getVehicle() instanceof Submarine submarine && submarine.isLightOn() && submarine.isInWater() && player.isInWater() && !submarine.isOff();
     }
 
     // --- Cache du surlignage de passif ---

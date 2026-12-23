@@ -1,5 +1,6 @@
 package net.tiew.operationWild.block;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -41,6 +42,7 @@ public class OWBlocks {
     }
 
     public static void register(IEventBus eventBus) {
+        BLOCKS.addAlias(ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "submarine_light"), ResourceLocation.withDefaultNamespace("water"));
         BLOCKS.register(eventBus);
     }
 
@@ -65,7 +67,12 @@ public class OWBlocks {
     public static final DeferredBlock<Block> LAVENDER = registerBlock("lavender", () -> new FlowerBlock(MobEffects.NIGHT_VISION, 5.0F, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<Block> CAMELLIA = registerBlock("camellia", () -> new FlowerBlock(MobEffects.NIGHT_VISION, 5.0F, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
 
-    public static final DeferredBlock<Block> ABYSS_BULBS = registerBlock("abyss_bulbs", () -> new AbyssBulbsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).instabreak().noCollission().noOcclusion().lightLevel(s -> 7).emissiveRendering((s, l, p) -> true).hasPostProcess((s, l, p) -> true).sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<Block> GLOWING_KELP = registerBlock("glowing_kelp", () -> new GlowingKelpBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WATER).instabreak().noCollission().noOcclusion().lightLevel(s -> s.getValue(GlowingKelpBlock.BULBS) && !s.getValue(GlowingKelpBlock.TIP) ? 10 : 0).sound(SoundType.WET_GRASS).pushReaction(PushReaction.DESTROY)));
+
+    public static final DeferredBlock<Block> RED_ALGAE = registerBlock("red_algae", () -> new OWAlgaeBlock(() -> OWBlocks.TALL_RED_ALGAE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.SEAGRASS).offsetType(BlockBehaviour.OffsetType.XZ)));
+    public static final DeferredBlock<Block> TALL_RED_ALGAE = BLOCKS.register("tall_red_algae", () -> new OWTallAlgaeBlock(RED_ALGAE, BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_SEAGRASS).offsetType(BlockBehaviour.OffsetType.XZ)));
+    public static final DeferredBlock<Block> PURPLE_ALGAE = registerBlock("purple_algae", () -> new OWAlgaeBlock(() -> OWBlocks.TALL_PURPLE_ALGAE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.SEAGRASS).offsetType(BlockBehaviour.OffsetType.XZ)));
+    public static final DeferredBlock<Block> TALL_PURPLE_ALGAE = BLOCKS.register("tall_purple_algae", () -> new OWTallAlgaeBlock(PURPLE_ALGAE, BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_SEAGRASS).offsetType(BlockBehaviour.OffsetType.XZ)));
 
     public static final DeferredBlock<Block> REED = registerBlock("reed", () -> new ReedBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<Block> POTTED_LAVENDER = registerBlock("potted_lavender", () -> flowerPot(LAVENDER.get()));
@@ -108,40 +115,26 @@ public class OWBlocks {
     public static final DeferredBlock<Block> SCARIFIED_JUNGLE_LOG = registerBlock("scarified_jungle_log", () -> new ScarifiedWoodLogBlock(BlockBehaviour.Properties.of().mapColor((state) -> state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? MapColor.WOOD : MapColor.PODZOL).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava()));
 
 
-    public static final DeferredBlock<Block> REDWOOD_LOG = registerBlock("redwood_log", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG).strength(3f)));
-    public static final DeferredBlock<Block> REDWOOD_WOOD = registerBlock("redwood_wood", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD).strength(3f)));
-
-    public static final DeferredBlock<Block> STRIPPED_REDWOOD_LOG = registerBlock("stripped_redwood_log", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_LOG).strength(3f)));
-    public static final DeferredBlock<Block> STRIPPED_REDWOOD_WOOD = registerBlock("stripped_redwood_wood", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_WOOD).strength(3f)));
-
-    public static final DeferredBlock<Block> REDWOOD_PLANKS = registerBlock("redwood_planks",
-            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)) {
-                @Override
-                public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-                    return true;
-                }
-
-                @Override
-                public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-                    return 20;
-                }
-
-                @Override
-                public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-                    return 5;
-                }
-            });
-
+    public static final DeferredBlock<Block> REDWOOD_LOG = registerBlock("redwood_log", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_LOG).strength(3f).mapColor(state -> state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? MapColor.COLOR_RED : MapColor.TERRACOTTA_BROWN)));
+    public static final DeferredBlock<Block> REDWOOD_WOOD = registerBlock("redwood_wood", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_WOOD).strength(3f).mapColor(MapColor.TERRACOTTA_BROWN)));
+    public static final DeferredBlock<Block> STRIPPED_REDWOOD_LOG = registerBlock("stripped_redwood_log", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_MANGROVE_LOG).strength(3f).mapColor(MapColor.COLOR_RED)));
+    public static final DeferredBlock<Block> STRIPPED_REDWOOD_WOOD = registerBlock("stripped_redwood_wood", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_MANGROVE_WOOD).strength(3f).mapColor(MapColor.COLOR_RED)));
+    public static final DeferredBlock<Block> REDWOOD_PLANKS = registerBlock("redwood_planks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_PLANKS).mapColor(MapColor.COLOR_RED)));
     public static final DeferredBlock<Block> REDWOOD_LEAVES = registerBlock("redwood_leaves", () -> leaves(SoundType.GRASS));
     public static final DeferredBlock<Block> REDWOOD_SAPLING = registerBlock("redwood_sapling", () -> new SaplingBlock(OWTreeGrowers.REDWOOD, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
-    public static final DeferredBlock<StairBlock> REDWOOD_STAIRS = registerBlock("redwood_stairs", () -> new StairBlock(OWBlocks.REDWOOD_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops().sound(SoundType.WOOD)));
-    public static final DeferredBlock<SlabBlock> REDWOOD_SLAB = registerBlock("redwood_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops().sound(SoundType.WOOD)));
-    public static final DeferredBlock<PressurePlateBlock> REDWOOD_PRESSURE_PLATE = registerBlock("redwood_pressure_plate", () -> new PressurePlateBlock(BlockSetType.MANGROVE, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops().sound(SoundType.WOOD)));
-    public static final DeferredBlock<ButtonBlock> REDWOOD_BUTTON = registerBlock("redwood_button", () -> new ButtonBlock(BlockSetType.OAK, 5, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops().noCollission().sound(SoundType.WOOD)));
-    public static final DeferredBlock<FenceBlock> REDWOOD_FENCE = registerBlock("redwood_fence", () -> new FenceBlock(BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops().sound(SoundType.WOOD)));
-    public static final DeferredBlock<FenceGateBlock> REDWOOD_FENCE_GATE = registerBlock("redwood_fence_gate", () -> new FenceGateBlock(WoodType.MANGROVE, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops().sound(SoundType.WOOD)));
-    public static final DeferredBlock<DoorBlock> REDWOOD_DOOR = registerBlock("redwood_door", () -> new DoorBlock(BlockSetType.MANGROVE, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops().noOcclusion().sound(SoundType.WOOD)));
-    public static final DeferredBlock<TrapDoorBlock> REDWOOD_TRAPDOOR = registerBlock("redwood_trapdoor", () -> new TrapDoorBlock(BlockSetType.MANGROVE, BlockBehaviour.Properties.of().strength(2f).requiresCorrectToolForDrops().noOcclusion().sound(SoundType.WOOD)));
+    public static final DeferredBlock<Block> POTTED_REDWOOD_SAPLING = BLOCKS.register("potted_redwood_sapling", () -> flowerPot(REDWOOD_SAPLING.get()));
+    public static final DeferredBlock<StairBlock> REDWOOD_STAIRS = registerBlock("redwood_stairs", () -> new StairBlock(REDWOOD_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_STAIRS).mapColor(MapColor.COLOR_RED)));
+    public static final DeferredBlock<SlabBlock> REDWOOD_SLAB = registerBlock("redwood_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_SLAB).mapColor(MapColor.COLOR_RED)));
+    public static final DeferredBlock<FenceBlock> REDWOOD_FENCE = registerBlock("redwood_fence", () -> new FenceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_FENCE).mapColor(MapColor.COLOR_RED)));
+    public static final DeferredBlock<FenceGateBlock> REDWOOD_FENCE_GATE = registerBlock("redwood_fence_gate", () -> new FenceGateBlock(OWWoodTypes.REDWOOD, BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_FENCE_GATE).mapColor(MapColor.COLOR_RED)));
+    public static final DeferredBlock<DoorBlock> REDWOOD_DOOR = registerBlock("redwood_door", () -> new DoorBlock(OWWoodTypes.REDWOOD_SET, BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_DOOR).mapColor(MapColor.COLOR_RED)));
+    public static final DeferredBlock<TrapDoorBlock> REDWOOD_TRAPDOOR = registerBlock("redwood_trapdoor", () -> new TrapDoorBlock(OWWoodTypes.REDWOOD_SET, BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_TRAPDOOR).mapColor(MapColor.COLOR_RED)));
+    public static final DeferredBlock<ButtonBlock> REDWOOD_BUTTON = registerBlock("redwood_button", () -> new ButtonBlock(OWWoodTypes.REDWOOD_SET, 30, BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_BUTTON)));
+    public static final DeferredBlock<PressurePlateBlock> REDWOOD_PRESSURE_PLATE = registerBlock("redwood_pressure_plate", () -> new PressurePlateBlock(OWWoodTypes.REDWOOD_SET, BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_PRESSURE_PLATE).mapColor(MapColor.COLOR_RED)));
+    public static final DeferredBlock<StandingSignBlock> REDWOOD_SIGN = BLOCKS.register("redwood_sign", () -> new StandingSignBlock(OWWoodTypes.REDWOOD, BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_SIGN).mapColor(MapColor.COLOR_RED)));
+    public static final DeferredBlock<WallSignBlock> REDWOOD_WALL_SIGN = BLOCKS.register("redwood_wall_sign", () -> new WallSignBlock(OWWoodTypes.REDWOOD, BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_WALL_SIGN).mapColor(MapColor.COLOR_RED).dropsLike(REDWOOD_SIGN.get())));
+    public static final DeferredBlock<CeilingHangingSignBlock> REDWOOD_HANGING_SIGN = BLOCKS.register("redwood_hanging_sign", () -> new CeilingHangingSignBlock(OWWoodTypes.REDWOOD, BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_HANGING_SIGN).mapColor(MapColor.COLOR_RED)));
+    public static final DeferredBlock<WallHangingSignBlock> REDWOOD_WALL_HANGING_SIGN = BLOCKS.register("redwood_wall_hanging_sign", () -> new WallHangingSignBlock(OWWoodTypes.REDWOOD, BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_WALL_HANGING_SIGN).mapColor(MapColor.COLOR_RED).dropsLike(REDWOOD_HANGING_SIGN.get())));
 
 
     public static final DeferredBlock<Block> EBONY_LOG = registerBlock("ebony_log", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_LOG).mapColor(state -> state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? MapColor.TERRACOTTA_BROWN : MapColor.COLOR_GRAY)));
@@ -224,6 +217,26 @@ public class OWBlocks {
     public static final DeferredBlock<WallSignBlock> PINE_WALL_SIGN = BLOCKS.register("pine_wall_sign", () -> new WallSignBlock(OWWoodTypes.PINE, BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_WALL_SIGN).mapColor(MapColor.SAND).dropsLike(PINE_SIGN.get())));
     public static final DeferredBlock<CeilingHangingSignBlock> PINE_HANGING_SIGN = BLOCKS.register("pine_hanging_sign", () -> new CeilingHangingSignBlock(OWWoodTypes.PINE, BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_HANGING_SIGN).mapColor(MapColor.SAND)));
     public static final DeferredBlock<WallHangingSignBlock> PINE_WALL_HANGING_SIGN = BLOCKS.register("pine_wall_hanging_sign", () -> new WallHangingSignBlock(OWWoodTypes.PINE, BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_WALL_HANGING_SIGN).mapColor(MapColor.SAND).dropsLike(PINE_HANGING_SIGN.get())));
+    public static final DeferredBlock<Block> LARCH_LOG = registerBlock("larch_log", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_LOG).mapColor(state -> state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? MapColor.SAND : MapColor.TERRACOTTA_BROWN)));
+    public static final DeferredBlock<Block> LARCH_WOOD = registerBlock("larch_wood", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_WOOD).mapColor(MapColor.TERRACOTTA_BROWN)));
+    public static final DeferredBlock<Block> STRIPPED_LARCH_LOG = registerBlock("stripped_larch_log", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_DARK_OAK_LOG).mapColor(MapColor.SAND)));
+    public static final DeferredBlock<Block> STRIPPED_LARCH_WOOD = registerBlock("stripped_larch_wood", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_DARK_OAK_WOOD).mapColor(MapColor.SAND)));
+    public static final DeferredBlock<Block> LARCH_PLANKS = registerBlock("larch_planks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_PLANKS).mapColor(MapColor.SAND)));
+    public static final DeferredBlock<Block> LARCH_LEAVES = registerBlock("larch_leaves", () -> leaves(SoundType.GRASS));
+    public static final DeferredBlock<Block> LARCH_SAPLING = registerBlock("larch_sapling", () -> new SaplingBlock(OWTreeGrowers.LARCH, BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_SAPLING)));
+    public static final DeferredBlock<Block> POTTED_LARCH_SAPLING = BLOCKS.register("potted_larch_sapling", () -> flowerPot(LARCH_SAPLING.get()));
+    public static final DeferredBlock<StairBlock> LARCH_STAIRS = registerBlock("larch_stairs", () -> new StairBlock(LARCH_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_STAIRS).mapColor(MapColor.SAND)));
+    public static final DeferredBlock<SlabBlock> LARCH_SLAB = registerBlock("larch_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_SLAB).mapColor(MapColor.SAND)));
+    public static final DeferredBlock<FenceBlock> LARCH_FENCE = registerBlock("larch_fence", () -> new FenceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_FENCE).mapColor(MapColor.SAND)));
+    public static final DeferredBlock<FenceGateBlock> LARCH_FENCE_GATE = registerBlock("larch_fence_gate", () -> new FenceGateBlock(OWWoodTypes.LARCH, BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_FENCE_GATE).mapColor(MapColor.SAND)));
+    public static final DeferredBlock<DoorBlock> LARCH_DOOR = registerBlock("larch_door", () -> new DoorBlock(OWWoodTypes.LARCH_SET, BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_DOOR).mapColor(MapColor.SAND)));
+    public static final DeferredBlock<TrapDoorBlock> LARCH_TRAPDOOR = registerBlock("larch_trapdoor", () -> new TrapDoorBlock(OWWoodTypes.LARCH_SET, BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_TRAPDOOR).mapColor(MapColor.SAND)));
+    public static final DeferredBlock<ButtonBlock> LARCH_BUTTON = registerBlock("larch_button", () -> new ButtonBlock(OWWoodTypes.LARCH_SET, 30, BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_BUTTON)));
+    public static final DeferredBlock<PressurePlateBlock> LARCH_PRESSURE_PLATE = registerBlock("larch_pressure_plate", () -> new PressurePlateBlock(OWWoodTypes.LARCH_SET, BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_PRESSURE_PLATE).mapColor(MapColor.SAND)));
+    public static final DeferredBlock<StandingSignBlock> LARCH_SIGN = BLOCKS.register("larch_sign", () -> new StandingSignBlock(OWWoodTypes.LARCH, BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_SIGN).mapColor(MapColor.SAND)));
+    public static final DeferredBlock<WallSignBlock> LARCH_WALL_SIGN = BLOCKS.register("larch_wall_sign", () -> new WallSignBlock(OWWoodTypes.LARCH, BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_WALL_SIGN).mapColor(MapColor.SAND).dropsLike(LARCH_SIGN.get())));
+    public static final DeferredBlock<CeilingHangingSignBlock> LARCH_HANGING_SIGN = BLOCKS.register("larch_hanging_sign", () -> new CeilingHangingSignBlock(OWWoodTypes.LARCH, BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_HANGING_SIGN).mapColor(MapColor.SAND)));
+    public static final DeferredBlock<WallHangingSignBlock> LARCH_WALL_HANGING_SIGN = BLOCKS.register("larch_wall_hanging_sign", () -> new WallHangingSignBlock(OWWoodTypes.LARCH, BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_WALL_HANGING_SIGN).mapColor(MapColor.SAND).dropsLike(LARCH_HANGING_SIGN.get())));
     public static final DeferredBlock<Block> PALM_LOG = registerBlock("palm_log", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_LOG).mapColor(state -> state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? MapColor.WOOL : MapColor.TERRACOTTA_LIGHT_GRAY)));
     public static final DeferredBlock<Block> PALM_WOOD = registerBlock("palm_wood", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_WOOD).mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)));
     public static final DeferredBlock<Block> STRIPPED_PALM_LOG = registerBlock("stripped_palm_log", () -> new OWFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_DARK_OAK_LOG).mapColor(MapColor.WOOL)));

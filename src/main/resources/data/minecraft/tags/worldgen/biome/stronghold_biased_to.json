@@ -4,6 +4,9 @@
     "ow:baobab_savanna",
     "ow:lavender_fields",
     "ow:karst_spires",
-    "ow:floodplain"
+    "ow:floodplain",
+    "ow:temperate_prairie",
+    "ow:redwood_forest",
+    "ow:alpine_forest"
   ]
 }

@@ -2525,11 +2525,28 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
         function.accept(passenger, this.getX() + seatOffset.x, this.getY() + baseY + animY, this.getZ() + seatOffset.z);
     }
 
+    public static class PrideGroupData extends net.minecraft.world.entity.AgeableMob.AgeableMobGroupData {
+        private boolean maleClaimed;
+
+        public PrideGroupData() {
+            super(false);
+        }
+
+        public boolean claimMale() {
+            if (maleClaimed) return false;
+            maleClaimed = true;
+            return true;
+        }
+    }
+
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelAccessor, DifficultyInstance difficultyInstance, MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData) {
-        SpawnGroupData data = super.finalizeSpawn(levelAccessor, difficultyInstance, mobSpawnType, spawnGroupData);
+        boolean wild = mobSpawnType == MobSpawnType.NATURAL || mobSpawnType == MobSpawnType.CHUNK_GENERATION;
+        SpawnGroupData data = super.finalizeSpawn(levelAccessor, difficultyInstance, mobSpawnType,
+                wild && spawnGroupData == null ? new PrideGroupData() : spawnGroupData);
         if (mobSpawnType != MobSpawnType.BREEDING) {
-            this.setGender(this.random.nextInt(MALE_ONE_IN) == 0 ? 1 : 0);
+            boolean male = data instanceof PrideGroupData pride ? pride.claimMale() : this.random.nextInt(MALE_ONE_IN) == 0;
+            this.setGender(male ? 1 : 0);
             if (this.isFemale()) this.setScale(this.getScale() * FEMALE_SCALE);
             applySexAttributes();
 

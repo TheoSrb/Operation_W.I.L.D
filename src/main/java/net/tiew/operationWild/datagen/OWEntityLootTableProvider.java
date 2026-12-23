@@ -123,6 +123,9 @@ public class OWEntityLootTableProvider extends EntityLootSubProvider {
         );
 
         this.add(OWEntityRegistry.SEABUG.get(), LootTable.lootTable());
+        this.add(OWEntityRegistry.SEAWRAITH.get(), LootTable.lootTable());
+        this.add(OWEntityRegistry.SEACRAWLER.get(), LootTable.lootTable());
+        this.add(OWEntityRegistry.SEATITAN.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.SEABUG_SHARD_0.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.SEABUG_SHARD_1.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.SEABUG_SHARD_2.get(), LootTable.lootTable());

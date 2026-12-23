@@ -629,6 +629,15 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
         return true;
     }
 
+    public void beginSpawnFlight(int airTicks) {
+        this.entityData.set(FLIGHT_STATE, FLIGHT_GLIDE);
+        this.fellFromFlight = false;
+        this.resetFallDistance();
+        wildYaw = this.getYRot();
+        wildSpeed = wildGlideSpeed();
+        keepAirborne(airTicks);
+    }
+
     public void requestWildLanding(@Nullable Vec3 spot) {
         landingRequested = true;
         airTaskTicks = 0;

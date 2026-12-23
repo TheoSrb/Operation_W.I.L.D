@@ -1559,18 +1559,12 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
         }
     }
 
-    public static final int SPAWN_CHUNK_ONE_IN = 3;
-    private static final long SPAWN_CHUNK_SALT = 402918377L;
 
     public static boolean checkWalrusSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.Animal> type, net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.entity.MobSpawnType spawnType, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource random) {
-        net.minecraft.world.level.ChunkPos chunk = new net.minecraft.world.level.ChunkPos(pos);
-        if (net.minecraft.world.level.levelgen.WorldgenRandom.seedSlimeChunk(chunk.x, chunk.z, level.getLevel().getSeed(), SPAWN_CHUNK_SALT).nextInt(SPAWN_CHUNK_ONE_IN) != 0) return false;
         net.minecraft.core.BlockPos below = pos.below();
         net.minecraft.world.level.block.state.BlockState ground = level.getBlockState(below);
-        boolean shore = ground.is(net.minecraft.tags.BlockTags.SAND) || ground.is(net.minecraft.tags.BlockTags.ICE)
-                || ground.is(net.minecraft.world.level.block.Blocks.SNOW_BLOCK) || ground.is(net.minecraft.world.level.block.Blocks.GRAVEL)
-                || ground.is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK) || ground.is(net.minecraft.world.level.block.Blocks.STONE);
-        if (!shore || !ground.isFaceSturdy(level, below, net.minecraft.core.Direction.UP)) return false;
+        boolean ice = ground.is(net.minecraft.tags.BlockTags.ICE) || ground.is(net.minecraft.world.level.block.Blocks.SNOW_BLOCK);
+        if (!ice || !ground.isFaceSturdy(level, below, net.minecraft.core.Direction.UP)) return false;
         return level.getFluidState(pos).isEmpty() && isBrightEnoughToSpawn(level, pos);
     }
 

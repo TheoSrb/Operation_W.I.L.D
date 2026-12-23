@@ -1162,6 +1162,8 @@ public class OWAttacksConstants {
         public static final float NIBBLE_ESCAPE_PROGRESS = 0.85f;
         public static final double STRUGGLE_SEARCH_RADIUS = 48.0;
         public static final double SEABUG_DETECT_RANGE = 28.0;
+        public static final double LIGHT_LURE_RANGE = 80.0;
+        public static final double SILENT_LIGHT_LURE_RANGE = 25.0;
         public static final double SEABUG_TURN_RANGE = 12.0;
         public static final double SEABUG_SEIZE_REACH = 5.0;
         public static final int SEABUG_LUNGE_MAX_TICKS = 200;

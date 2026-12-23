@@ -448,11 +448,7 @@ public abstract class OWWaterEntity extends OWEntity implements net.tiew.operati
         return level.isUnobstructed(this);
     }
 
-    public static boolean isOpenWaterSpawn(net.minecraft.world.level.ServerLevelAccessor level, BlockPos pos, int minDepth, int chunkOneIn, long salt) {
-        net.minecraft.world.level.ChunkPos chunk = new net.minecraft.world.level.ChunkPos(pos);
-        if (chunkOneIn > 1 && net.minecraft.world.level.levelgen.WorldgenRandom.seedSlimeChunk(chunk.x, chunk.z, level.getLevel().getSeed(), salt).nextInt(chunkOneIn) != 0) {
-            return false;
-        }
+    public static boolean isOpenWaterSpawn(net.minecraft.world.level.ServerLevelAccessor level, BlockPos pos, int minDepth) {
         for (int depth = 0; depth <= minDepth; depth++) {
             if (!level.getFluidState(pos.above(depth)).is(FluidTags.WATER)) return false;
         }

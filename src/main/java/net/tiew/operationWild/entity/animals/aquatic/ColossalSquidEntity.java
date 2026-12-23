@@ -328,6 +328,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         this.goalSelector.addGoal(1, new net.tiew.operationWild.entity.goals.colossal_squid.ColossalSquidSeabugAmbushGoal(this));
         this.goalSelector.addGoal(1, new ColossalSquidWildGrabGoal(this));
         this.goalSelector.addGoal(2, new OWAttackGoal(this, this.getSpeed() * 11f, 20, 5, false));
+        this.goalSelector.addGoal(3, new net.tiew.operationWild.entity.goals.colossal_squid.ColossalSquidLightLureGoal(this));
         this.goalSelector.addGoal(4, new ColossalSquidWanderGoal(this));
     }
 
@@ -1488,7 +1489,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
     public boolean canGrab(LivingEntity candidate) {
         if (candidate == this || !candidate.isAlive() || candidate.isSpectator()) return false;
         if (candidate instanceof net.tiew.operationWild.entity.animals.terrestrial.IHurtableMultipart) return false;
-        if (candidate instanceof net.tiew.operationWild.entity.misc.SeaBugEntity) return false;
+        if (candidate instanceof net.tiew.operationWild.entity.misc.Submarine) return false;
         if (this.hasPassenger(candidate) || candidate.isPassenger()) return false;
         if (candidate instanceof Player player && (player.isCreative() || player.isSpectator())) return false;
         if (candidate instanceof IOWTamable tamable && tamable.getTheoreticalScale() >= this.getTheoreticalScale()) return false;
@@ -2475,12 +2476,10 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         return 20;
     }
 
-    public static final int SPAWN_CHUNK_ONE_IN = 24;
-    private static final int SPAWN_MIN_DEPTH = 16;
-    private static final long SPAWN_CHUNK_SALT = 731946205L;
+    private static final int SPAWN_MIN_DEPTH = 6;
 
     public static boolean checkColossalSquidSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.Animal> type, net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.entity.MobSpawnType spawnType, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource random) {
-        return isOpenWaterSpawn(level, pos, SPAWN_MIN_DEPTH, SPAWN_CHUNK_ONE_IN, SPAWN_CHUNK_SALT);
+        return isOpenWaterSpawn(level, pos, SPAWN_MIN_DEPTH);
     }
 
     @Override

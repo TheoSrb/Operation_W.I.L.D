@@ -3,6 +3,9 @@ package net.tiew.operationWild.datagen;
 import net.tiew.operationWild.block.custom.DateClusterBlock;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.core.Direction;
+import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
+import net.neoforged.neoforge.client.model.generators.ModelBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -17,6 +20,7 @@ import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.block.OWBlocks;
 import net.tiew.operationWild.block.custom.SavageBerryBushBlock;
 import net.tiew.operationWild.block.custom.ReedBlock;
+import net.tiew.operationWild.block.custom.GlowingKelpBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
@@ -44,7 +48,9 @@ public class OWBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(OWBlocks.POTTED_LAVENDER.get(), models().singleTexture("potted_lavender", ResourceLocation.fromNamespaceAndPath("minecraft", "flower_pot_cross"), "plant", blockTexture(OWBlocks.LAVENDER.get())).renderType("cutout"));
         simpleBlockWithItem(OWBlocks.POTTED_CAMELLIA.get(), models().singleTexture("potted_camellia", ResourceLocation.fromNamespaceAndPath("minecraft", "flower_pot_cross"), "plant", blockTexture(OWBlocks.CAMELLIA.get())).renderType("cutout"));
 
-        simpleBlock(OWBlocks.ABYSS_BULBS.get(), models().cross("abyss_bulbs", blockTexture(OWBlocks.ABYSS_BULBS.get())).renderType("cutout"));
+        glowingKelp();
+        algae("red", OWBlocks.RED_ALGAE.get(), OWBlocks.TALL_RED_ALGAE.get());
+        algae("purple", OWBlocks.PURPLE_ALGAE.get(), OWBlocks.TALL_PURPLE_ALGAE.get());
 
         makeBush(((SavageBerryBushBlock) OWBlocks.SAVAGE_BERRY_BUSH.get()), "savage_berry_bush_stage", "savage_berry_bush_stage");
 
@@ -60,6 +66,7 @@ public class OWBlockStateProvider extends BlockStateProvider {
         axisBlock(((RotatedPillarBlock) OWBlocks.STRIPPED_REDWOOD_WOOD.get()), blockTexture(OWBlocks.STRIPPED_REDWOOD_LOG.get()), blockTexture(OWBlocks.STRIPPED_REDWOOD_LOG.get()));
         blockWithItem(OWBlocks.REDWOOD_PLANKS);
         saplingBlock(OWBlocks.REDWOOD_SAPLING);
+        simpleBlock(OWBlocks.POTTED_REDWOOD_SAPLING.get(), models().singleTexture("potted_redwood_sapling", mcLoc("flower_pot_cross"), "plant", blockTexture(OWBlocks.REDWOOD_SAPLING.get())).renderType("cutout"));
         leavesBlock(OWBlocks.REDWOOD_LEAVES);
         stairsBlock(OWBlocks.REDWOOD_STAIRS.get(), blockTexture(OWBlocks.REDWOOD_PLANKS.get()));
         slabBlock(OWBlocks.REDWOOD_SLAB.get(), blockTexture(OWBlocks.REDWOOD_PLANKS.get()), blockTexture(OWBlocks.REDWOOD_PLANKS.get()));
@@ -69,6 +76,10 @@ public class OWBlockStateProvider extends BlockStateProvider {
         fenceGateBlock(OWBlocks.REDWOOD_FENCE_GATE.get(), blockTexture(OWBlocks.REDWOOD_PLANKS.get()));
         doorBlockWithRenderType(OWBlocks.REDWOOD_DOOR.get(), modLoc("block/redwood_door_bottom"), modLoc("block/redwood_door_top"), "cutout");
         trapdoorBlockWithRenderType(OWBlocks.REDWOOD_TRAPDOOR.get(), modLoc("block/redwood_trapdoor"), true, "cutout");
+        signBlock(OWBlocks.REDWOOD_SIGN.get(), OWBlocks.REDWOOD_WALL_SIGN.get(), blockTexture(OWBlocks.REDWOOD_PLANKS.get()));
+        ModelFile redwoodHangingSign = models().sign("redwood_hanging_sign", blockTexture(OWBlocks.STRIPPED_REDWOOD_LOG.get()));
+        simpleBlock(OWBlocks.REDWOOD_HANGING_SIGN.get(), redwoodHangingSign);
+        simpleBlock(OWBlocks.REDWOOD_WALL_HANGING_SIGN.get(), redwoodHangingSign);
 
         blockItem(OWBlocks.REDWOOD_LOG);
         blockItem(OWBlocks.REDWOOD_WOOD);
@@ -84,6 +95,7 @@ public class OWBlockStateProvider extends BlockStateProvider {
         cypressBlocks();
         baobabBlocks();
         pineBlocks();
+        larchBlocks();
         palmBlocks();
         willowBlocks();
     }
@@ -232,6 +244,42 @@ public class OWBlockStateProvider extends BlockStateProvider {
         blockItem(OWBlocks.PINE_TRAPDOOR, "_bottom");
     }
 
+    private void larchBlocks() {
+        ResourceLocation planks = blockTexture(OWBlocks.LARCH_PLANKS.get());
+        ResourceLocation strippedLog = blockTexture(OWBlocks.STRIPPED_LARCH_LOG.get());
+
+        logBlock((RotatedPillarBlock) OWBlocks.LARCH_LOG.get());
+        axisBlock((RotatedPillarBlock) OWBlocks.LARCH_WOOD.get(), blockTexture(OWBlocks.LARCH_LOG.get()), blockTexture(OWBlocks.LARCH_LOG.get()));
+        axisBlock((RotatedPillarBlock) OWBlocks.STRIPPED_LARCH_LOG.get(), strippedLog, modLoc("block/stripped_larch_log_top"));
+        axisBlock((RotatedPillarBlock) OWBlocks.STRIPPED_LARCH_WOOD.get(), strippedLog, strippedLog);
+        blockWithItem(OWBlocks.LARCH_PLANKS);
+        saplingBlock(OWBlocks.LARCH_SAPLING);
+        simpleBlock(OWBlocks.POTTED_LARCH_SAPLING.get(), models().singleTexture("potted_larch_sapling", mcLoc("flower_pot_cross"), "plant", blockTexture(OWBlocks.LARCH_SAPLING.get())).renderType("cutout"));
+        leavesBlock(OWBlocks.LARCH_LEAVES);
+        stairsBlock(OWBlocks.LARCH_STAIRS.get(), planks);
+        slabBlock(OWBlocks.LARCH_SLAB.get(), planks, planks);
+        buttonBlock(OWBlocks.LARCH_BUTTON.get(), planks);
+        pressurePlateBlock(OWBlocks.LARCH_PRESSURE_PLATE.get(), planks);
+        fenceBlock(OWBlocks.LARCH_FENCE.get(), planks);
+        fenceGateBlock(OWBlocks.LARCH_FENCE_GATE.get(), planks);
+        doorBlockWithRenderType(OWBlocks.LARCH_DOOR.get(), modLoc("block/larch_door_bottom"), modLoc("block/larch_door_top"), "cutout");
+        trapdoorBlockWithRenderType(OWBlocks.LARCH_TRAPDOOR.get(), modLoc("block/larch_trapdoor"), true, "cutout");
+        signBlock(OWBlocks.LARCH_SIGN.get(), OWBlocks.LARCH_WALL_SIGN.get(), planks);
+        ModelFile hangingSign = models().sign("larch_hanging_sign", strippedLog);
+        simpleBlock(OWBlocks.LARCH_HANGING_SIGN.get(), hangingSign);
+        simpleBlock(OWBlocks.LARCH_WALL_HANGING_SIGN.get(), hangingSign);
+
+        blockItem(OWBlocks.LARCH_LOG);
+        blockItem(OWBlocks.LARCH_WOOD);
+        blockItem(OWBlocks.STRIPPED_LARCH_LOG);
+        blockItem(OWBlocks.STRIPPED_LARCH_WOOD);
+        blockItem(OWBlocks.LARCH_STAIRS);
+        blockItem(OWBlocks.LARCH_SLAB);
+        blockItem(OWBlocks.LARCH_PRESSURE_PLATE);
+        blockItem(OWBlocks.LARCH_FENCE_GATE);
+        blockItem(OWBlocks.LARCH_TRAPDOOR, "_bottom");
+    }
+
     private void palmBlocks() {
         ResourceLocation planks = blockTexture(OWBlocks.PALM_PLANKS.get());
         ResourceLocation strippedLog = blockTexture(OWBlocks.STRIPPED_PALM_LOG.get());
@@ -308,6 +356,47 @@ public class OWBlockStateProvider extends BlockStateProvider {
         blockItem(OWBlocks.WILLOW_TRAPDOOR, "_bottom");
     }
 
+
+    private void algae(String color, Block small, Block tall) {
+        simpleBlock(small, algaeModel(color + "_algae"));
+        ModelFile bottom = algaeModel("tall_" + color + "_algae_bottom");
+        ModelFile top = algaeModel("tall_" + color + "_algae_top");
+        getVariantBuilder(tall).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(net.minecraft.world.level.block.TallSeagrassBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER ? bottom : top).build());
+    }
+
+    private ModelFile algaeModel(String name) {
+        return models().singleTexture(name, mcLoc("block/template_seagrass"), "texture", modLoc("block/" + name)).renderType("cutout");
+    }
+
+    private void glowingKelp() {
+        ResourceLocation plant = ResourceLocation.withDefaultNamespace("block/kelp_plant");
+        BlockModelBuilder model = models().getBuilder("glowing_kelp").ao(false).renderType("cutout")
+                .texture("particle", modLoc("block/glowing_kelp")).texture("plant", plant).texture("bulbs", modLoc("block/glowing_kelp"))
+                .texture("glow", modLoc("block/glowing_kelp_glow"));
+        crossPlanes(model, "#plant", false);
+        crossPlanes(model, "#bulbs", false);
+        crossPlanes(model, "#glow", true);
+        ModelFile stem = models().cross("glowing_kelp_stem", ResourceLocation.withDefaultNamespace("block/kelp_plant")).renderType("cutout");
+        ModelFile tip = models().cross("glowing_kelp_tip", ResourceLocation.withDefaultNamespace("block/kelp")).renderType("cutout");
+        getVariantBuilder(OWBlocks.GLOWING_KELP.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(GlowingKelpBlock.TIP) ? tip : state.getValue(GlowingKelpBlock.BULBS) ? model : stem).build(), GlowingKelpBlock.WATERLOGGED);
+    }
+
+    private static void crossPlanes(BlockModelBuilder model, String texture, boolean glowing) {
+        ModelBuilder<BlockModelBuilder>.ElementBuilder first = model.element().from(0.8F, 0.0F, 8.0F).to(15.2F, 16.0F, 8.0F).shade(false);
+        first.rotation().origin(8.0F, 8.0F, 8.0F).axis(Direction.Axis.Y).angle(45.0F).rescale(true).end();
+        first.face(Direction.NORTH).uvs(0, 0, 16, 16).texture(texture).end();
+        first.face(Direction.SOUTH).uvs(0, 0, 16, 16).texture(texture).end();
+        ModelBuilder<BlockModelBuilder>.ElementBuilder second = model.element().from(8.0F, 0.0F, 0.8F).to(8.0F, 16.0F, 15.2F).shade(false);
+        second.rotation().origin(8.0F, 8.0F, 8.0F).axis(Direction.Axis.Y).angle(45.0F).rescale(true).end();
+        second.face(Direction.WEST).uvs(0, 0, 16, 16).texture(texture).end();
+        second.face(Direction.EAST).uvs(0, 0, 16, 16).texture(texture).end();
+        if (glowing) {
+            first.emissivity(15, 15);
+            second.emissivity(15, 15);
+        }
+    }
 
     private void blockItem(DeferredBlock<?> deferredBlock) {
         simpleBlockItem(deferredBlock.get(), new ModelFile.UncheckedModelFile("ow:block/" + deferredBlock.getId().getPath()));

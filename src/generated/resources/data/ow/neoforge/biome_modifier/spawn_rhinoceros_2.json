@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:baobab_savanna",
+  "spawners": {
+    "type": "ow:rhinoceros",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 2
+  }
+}

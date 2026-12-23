@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:alpine_forest",
+  "spawners": {
+    "type": "ow:condor",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 4
+  }
+}

@@ -1525,6 +1525,26 @@ public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWT
         return age > Vulture.GUST_TICKS + 2 ? -1f : (age + partialTick) / 20f;
     }
 
+    private static final int SPAWN_SKY_MIN_LIFT = 16;
+    private static final int SPAWN_SKY_MAX_LIFT = 32;
+    private static final int SPAWN_SKY_AIR_TICKS = 600;
+
+    private void liftIntoSky(ServerLevelAccessor level) {
+        int lift = SPAWN_SKY_MIN_LIFT + this.random.nextInt(SPAWN_SKY_MAX_LIFT - SPAWN_SKY_MIN_LIFT + 1);
+        for (int y = lift; y >= SPAWN_SKY_MIN_LIFT / 2; y--) {
+            net.minecraft.world.phys.AABB box = this.getBoundingBox().move(0, y, 0);
+            if (this.getY() + y >= level.getMaxBuildHeight() - 2) continue;
+            if (!level.noCollision(this, box) || level.containsAnyLiquid(box)) continue;
+            this.moveTo(this.getX(), this.getY() + y, this.getZ(), this.getYRot(), 0f);
+            this.beginSpawnFlight(SPAWN_SKY_AIR_TICKS);
+            return;
+        }
+    }
+
+    public static boolean checkVultureSpawnRules(EntityType<? extends net.minecraft.world.entity.animal.Animal> type, net.minecraft.world.level.LevelAccessor level, MobSpawnType spawnType, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource random) {
+        return net.tiew.operationWild.entity.OWSpawnConditions.openGround(level, pos) && level.canSeeSky(pos);
+    }
+
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelAccessor, DifficultyInstance difficultyInstance, MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData) {
         SpawnGroupData data = super.finalizeSpawn(levelAccessor, difficultyInstance, mobSpawnType, spawnGroupData);
@@ -1538,6 +1558,7 @@ public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWT
             this.setVariant(chooseVultureVariant());
             this.setInitialVariant(this.getVariant());
         }
+        if (mobSpawnType == MobSpawnType.NATURAL || mobSpawnType == MobSpawnType.CHUNK_GENERATION) liftIntoSky(levelAccessor);
         this.foodWanted = FOOD_WANTED_MIN + this.random.nextInt(FOOD_WANTED_MAX - FOOD_WANTED_MIN + 1);
         return data;
     }

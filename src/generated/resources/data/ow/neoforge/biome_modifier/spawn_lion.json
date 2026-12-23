@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:temperate_prairie",
+  "spawners": {
+    "type": "ow:lion",
+    "maxCount": 5,
+    "minCount": 3,
+    "weight": 5
+  }
+}

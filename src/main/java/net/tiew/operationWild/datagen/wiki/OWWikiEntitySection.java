@@ -619,6 +619,7 @@ public final class OWWikiEntitySection {
     private static JsonObject spawnRule(OWBiomeModifiers.SpawnRule rule) {
         JsonObject spawn = new JsonObject();
         spawn.addProperty("biome_modifier", rule.modifier().location().toString());
+        spawn.addProperty("rarity", rule.rarity().id());
         spawn.addProperty("weight", rule.weight());
         spawn.addProperty("min_count", rule.minCount());
         spawn.addProperty("max_count", rule.maxCount());

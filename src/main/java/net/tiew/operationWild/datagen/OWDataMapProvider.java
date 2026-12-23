@@ -23,6 +23,9 @@ public class OWDataMapProvider extends DataMapProvider {
     @Override
     protected void gather() {
         this.builder(NeoForgeDataMaps.COMPOSTABLES)
+                .add(itemKey(OWBlocks.REDWOOD_SAPLING), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.REDWOOD_LEAVES), new Compostable(0.3F), false);
+        this.builder(NeoForgeDataMaps.COMPOSTABLES)
                 .add(itemKey(OWBlocks.EBONY_SAPLING), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.EBONY_LEAVES), new Compostable(0.3F), false);
         this.builder(NeoForgeDataMaps.COMPOSTABLES)
@@ -34,11 +37,15 @@ public class OWDataMapProvider extends DataMapProvider {
         this.builder(NeoForgeDataMaps.COMPOSTABLES)
                 .add(itemKey(OWBlocks.PINE_SAPLING), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.PINE_LEAVES), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.LARCH_SAPLING), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.LARCH_LEAVES), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.PALM_SAPLING), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.PALM_LEAVES), new Compostable(0.3F), false)
                 .add(ResourceKey.create(Registries.ITEM, OWItems.DATES.getId()), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.WILLOW_SAPLING), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.WILLOW_LEAVES), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.RED_ALGAE), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.PURPLE_ALGAE), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.REED), new Compostable(0.5F), false);
     }
 

@@ -73,9 +73,7 @@ public final class OWBiomeMinimumSize {
         bind(sampler);
         int cellX = Math.floorDiv(quartX, CELL_QUARTS);
         int cellZ = Math.floorDiv(quartZ, CELL_QUARTS);
-        if (isTarget) {
-            return near(keptCells, cellX, cellZ, KEEP_RADIUS, rawBiomes) ? target : fallback;
-        }
+        if (isTarget) return near(keptCells, cellX, cellZ, KEEP_RADIUS, rawBiomes) ? target : fallback;
         return near(grownCells, cellX, cellZ, GROW_RADIUS, rawBiomes) ? target : biome;
     }
 

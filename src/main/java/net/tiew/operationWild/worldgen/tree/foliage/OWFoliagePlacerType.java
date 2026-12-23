@@ -27,9 +27,15 @@ public class OWFoliagePlacerType {
     public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<PineFoliagePlacer>> PINE_FOLIAGE =
             FOLIAGE_PLACERS.register("pine_foliage", () -> new FoliagePlacerType<>(PineFoliagePlacer.CODEC));
 
+    public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<LarchFoliagePlacer>> LARCH_FOLIAGE =
+            FOLIAGE_PLACERS.register("larch_foliage", () -> new FoliagePlacerType<>(LarchFoliagePlacer.CODEC));
+
     public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<PalmFoliagePlacer>> PALM_FOLIAGE =
             FOLIAGE_PLACERS.register("palm_foliage", () -> new FoliagePlacerType<>(PalmFoliagePlacer.CODEC));
 
     public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<WillowFoliagePlacer>> WILLOW_FOLIAGE =
             FOLIAGE_PLACERS.register("willow_foliage", () -> new FoliagePlacerType<>(WillowFoliagePlacer.CODEC));
+
+    public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<ParasolFoliagePlacer>> PARASOL_FOLIAGE =
+            FOLIAGE_PLACERS.register("parasol_foliage", () -> new FoliagePlacerType<>(ParasolFoliagePlacer.CODEC));
 }

@@ -2289,6 +2289,7 @@ public class OWAttackLogic {
 
     @SubscribeEvent
     public static void onKeyInput(InputEvent.Key event) {
+        if (net.tiew.operationWild.client.cinematic.OWCinematicPlayer.isLocked()) return;
         if (event.getAction() != GLFW.GLFW_PRESS) return;
 
         Minecraft mc = Minecraft.getInstance();

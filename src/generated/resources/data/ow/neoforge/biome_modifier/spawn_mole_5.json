@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "minecraft:cherry_grove",
+  "spawners": {
+    "type": "ow:mole",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 6
+  }
+}

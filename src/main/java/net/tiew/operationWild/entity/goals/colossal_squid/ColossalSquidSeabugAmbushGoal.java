@@ -90,11 +90,16 @@ public class ColossalSquidSeabugAmbushGoal extends Goal {
     private SeaBugEntity findPrey() {
         double range = OWAttacksConstants.ColossalSquid.SEABUG_DETECT_RANGE * this.squid.getScale();
         return this.squid.level().getEntitiesOfClass(SeaBugEntity.class, this.squid.getBoundingBox().inflate(range),
-                        seabug -> seabug.isAlive() && seabug.isInWater() && !seabug.isPassenger() && this.squid.distanceTo(seabug) <= range)
+                        seabug -> seabug.isAlive() && seabug.isInWater() && !seabug.isPassenger() && this.squid.distanceTo(seabug) <= noticeRange(seabug, range))
                 .stream()
                 .min(Comparator.comparingInt((SeaBugEntity seabug) -> seabug.getFirstPassenger() instanceof Player ? 0 : 1)
                         .thenComparingDouble(this.squid::distanceToSqr))
                 .orElse(null);
+    }
+
+    private static double noticeRange(SeaBugEntity seabug, double range) {
+        boolean discreet = !seabug.isLightOn() || seabug.isLightSilent();
+        return discreet ? Math.min(range, OWAttacksConstants.ColossalSquid.SILENT_LIGHT_LURE_RANGE) : range;
     }
 
     private double floorBelow() {

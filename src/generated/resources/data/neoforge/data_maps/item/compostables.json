@@ -21,6 +21,12 @@
     "ow:ebony_sapling": {
       "chance": 0.3
     },
+    "ow:larch_leaves": {
+      "chance": 0.3
+    },
+    "ow:larch_sapling": {
+      "chance": 0.3
+    },
     "ow:palm_leaves": {
       "chance": 0.3
     },
@@ -31,6 +37,18 @@
       "chance": 0.3
     },
     "ow:pine_sapling": {
+      "chance": 0.3
+    },
+    "ow:purple_algae": {
+      "chance": 0.3
+    },
+    "ow:red_algae": {
+      "chance": 0.3
+    },
+    "ow:redwood_leaves": {
+      "chance": 0.3
+    },
+    "ow:redwood_sapling": {
       "chance": 0.3
     },
     "ow:reed": {

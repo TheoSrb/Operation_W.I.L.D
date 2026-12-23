@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:floodplain",
+  "spawners": {
+    "type": "ow:crocodile",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 5
+  }
+}

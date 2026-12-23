@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "ow:volcanic_archipelago"
+    "ow:volcanic_archipelago",
+    "ow:scarlet_ocean"
   ]
 }

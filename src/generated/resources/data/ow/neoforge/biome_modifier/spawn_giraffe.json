@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:baobab_savanna",
+  "spawners": {
+    "type": "ow:giraffe",
+    "maxCount": 5,
+    "minCount": 3,
+    "weight": 8
+  }
+}

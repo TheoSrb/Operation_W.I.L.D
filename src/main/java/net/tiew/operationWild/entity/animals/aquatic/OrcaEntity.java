@@ -80,9 +80,7 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
     public static final int SOMNOLENCE_LOSS_INTERVAL_ASLEEP = 2;
     public static final int FOOD_WANTED_MIN = 6;
     public static final int FOOD_WANTED_MAX = 10;
-    private static final int SPAWN_MIN_DEPTH = 8;
-    public static final int SPAWN_CHUNK_ONE_IN = 24;
-    private static final long SPAWN_CHUNK_SALT = 412837190L;
+    private static final int SPAWN_MIN_DEPTH = 15;
 
     private static final float MAX_VITAL_ENERGY = 315f;
 
@@ -2342,14 +2340,7 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
     }
 
     public static boolean checkOrcaSpawnRules(EntityType<? extends Animal> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        ChunkPos chunk = new ChunkPos(pos);
-        if (WorldgenRandom.seedSlimeChunk(chunk.x, chunk.z, level.getLevel().getSeed(), SPAWN_CHUNK_SALT).nextInt(SPAWN_CHUNK_ONE_IN) != 0) {
-            return false;
-        }
-        for (int depth = 0; depth <= SPAWN_MIN_DEPTH; depth++) {
-            if (!level.getFluidState(pos.above(depth)).is(FluidTags.WATER)) return false;
-        }
-        return true;
+        return net.tiew.operationWild.entity.OWSpawnConditions.waterAbove(level, pos, SPAWN_MIN_DEPTH) >= SPAWN_MIN_DEPTH;
     }
 
     @Override

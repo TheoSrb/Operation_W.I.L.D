@@ -26,13 +26,23 @@ public class OWItemTagProvider extends ItemTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
 
-        tag(ItemTags.PLANKS)
-                .add(OWBlocks.REDWOOD_PLANKS.get().asItem());
-        tag(ItemTags.LOGS_THAT_BURN)
-                .add(OWBlocks.REDWOOD_WOOD.get().asItem())
-                .add(OWBlocks.REDWOOD_LOG.get().asItem())
-                .add(OWBlocks.STRIPPED_REDWOOD_LOG.get().asItem())
-                .add(OWBlocks.STRIPPED_REDWOOD_WOOD.get().asItem());
+        copy(OWTags.Blocks.REDWOOD_LOGS, OWTags.Items.REDWOOD_LOGS);
+        tag(ItemTags.LOGS_THAT_BURN).addTag(OWTags.Items.REDWOOD_LOGS);
+        tag(ItemTags.PLANKS).add(OWBlocks.REDWOOD_PLANKS.get().asItem());
+        tag(ItemTags.WOODEN_STAIRS).add(OWBlocks.REDWOOD_STAIRS.get().asItem());
+        tag(ItemTags.WOODEN_SLABS).add(OWBlocks.REDWOOD_SLAB.get().asItem());
+        tag(ItemTags.WOODEN_FENCES).add(OWBlocks.REDWOOD_FENCE.get().asItem());
+        tag(ItemTags.FENCE_GATES).add(OWBlocks.REDWOOD_FENCE_GATE.get().asItem());
+        tag(ItemTags.WOODEN_DOORS).add(OWBlocks.REDWOOD_DOOR.get().asItem());
+        tag(ItemTags.WOODEN_TRAPDOORS).add(OWBlocks.REDWOOD_TRAPDOOR.get().asItem());
+        tag(ItemTags.WOODEN_BUTTONS).add(OWBlocks.REDWOOD_BUTTON.get().asItem());
+        tag(ItemTags.WOODEN_PRESSURE_PLATES).add(OWBlocks.REDWOOD_PRESSURE_PLATE.get().asItem());
+        tag(ItemTags.LEAVES).add(OWBlocks.REDWOOD_LEAVES.get().asItem());
+        tag(ItemTags.SAPLINGS).add(OWBlocks.REDWOOD_SAPLING.get().asItem());
+        tag(ItemTags.SIGNS).add(OWItems.REDWOOD_SIGN.get());
+        tag(ItemTags.HANGING_SIGNS).add(OWItems.REDWOOD_HANGING_SIGN.get());
+        tag(ItemTags.BOATS).add(OWItems.REDWOOD_BOAT.get());
+        tag(ItemTags.CHEST_BOATS).add(OWItems.REDWOOD_CHEST_BOAT.get());
 
 
 
@@ -104,6 +114,23 @@ public class OWItemTagProvider extends ItemTagsProvider {
         tag(ItemTags.HANGING_SIGNS).add(OWItems.PINE_HANGING_SIGN.get());
         tag(ItemTags.BOATS).add(OWItems.PINE_BOAT.get());
         tag(ItemTags.CHEST_BOATS).add(OWItems.PINE_CHEST_BOAT.get());
+        copy(OWTags.Blocks.LARCH_LOGS, OWTags.Items.LARCH_LOGS);
+        tag(ItemTags.LOGS_THAT_BURN).addTag(OWTags.Items.LARCH_LOGS);
+        tag(ItemTags.PLANKS).add(OWBlocks.LARCH_PLANKS.get().asItem());
+        tag(ItemTags.WOODEN_STAIRS).add(OWBlocks.LARCH_STAIRS.get().asItem());
+        tag(ItemTags.WOODEN_SLABS).add(OWBlocks.LARCH_SLAB.get().asItem());
+        tag(ItemTags.WOODEN_FENCES).add(OWBlocks.LARCH_FENCE.get().asItem());
+        tag(ItemTags.FENCE_GATES).add(OWBlocks.LARCH_FENCE_GATE.get().asItem());
+        tag(ItemTags.WOODEN_DOORS).add(OWBlocks.LARCH_DOOR.get().asItem());
+        tag(ItemTags.WOODEN_TRAPDOORS).add(OWBlocks.LARCH_TRAPDOOR.get().asItem());
+        tag(ItemTags.WOODEN_BUTTONS).add(OWBlocks.LARCH_BUTTON.get().asItem());
+        tag(ItemTags.WOODEN_PRESSURE_PLATES).add(OWBlocks.LARCH_PRESSURE_PLATE.get().asItem());
+        tag(ItemTags.LEAVES).add(OWBlocks.LARCH_LEAVES.get().asItem());
+        tag(ItemTags.SAPLINGS).add(OWBlocks.LARCH_SAPLING.get().asItem());
+        tag(ItemTags.SIGNS).add(OWItems.LARCH_SIGN.get());
+        tag(ItemTags.HANGING_SIGNS).add(OWItems.LARCH_HANGING_SIGN.get());
+        tag(ItemTags.BOATS).add(OWItems.LARCH_BOAT.get());
+        tag(ItemTags.CHEST_BOATS).add(OWItems.LARCH_CHEST_BOAT.get());
         copy(OWTags.Blocks.PALM_LOGS, OWTags.Items.PALM_LOGS);
         tag(ItemTags.LOGS_THAT_BURN).addTag(OWTags.Items.PALM_LOGS);
         tag(ItemTags.PLANKS).add(OWBlocks.PALM_PLANKS.get().asItem());
@@ -325,6 +352,8 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(Items.LILY_PAD)
                 .add(Items.KELP)
                 .add(Items.SEAGRASS)
+                .add(OWBlocks.RED_ALGAE.get().asItem())
+                .add(OWBlocks.PURPLE_ALGAE.get().asItem())
                 .add(Items.CARROT)
                 .add(Items.BEETROOT)
                 .add(Items.PUMPKIN)

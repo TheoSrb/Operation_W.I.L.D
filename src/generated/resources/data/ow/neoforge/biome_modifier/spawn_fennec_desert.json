@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "minecraft:desert",
+  "spawners": {
+    "type": "ow:fennec",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 1
+  }
+}

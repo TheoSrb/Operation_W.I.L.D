@@ -1,6 +1,7 @@
 package net.tiew.operationWild.worldgen.biome;
 
 import net.minecraft.client.sounds.MusicManager;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.biome.AmbientAdditionsSettings;
 import net.minecraft.world.level.biome.AmbientParticleSettings;
@@ -26,17 +27,20 @@ import net.tiew.operationWild.worldgen.OWPlacedFeatures;
 
 public class OWBiomes {
     public static final ResourceKey<Biome> REDWOOD_FOREST_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "redwood_forest"));
-    public static final ResourceKey<Biome> MINE_FIELD_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "mine_field"));
     public static final ResourceKey<Biome> ARENA_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "arena"));
     public static final ResourceKey<Biome> CANOPY_RAINFOREST_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "canopy_rainforest"));
     public static final ResourceKey<Biome> CYPRESS_MARSH_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "cypress_marsh"));
     public static final ResourceKey<Biome> BAOBAB_SAVANNA_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "baobab_savanna"));
     public static final ResourceKey<Biome> FLOODPLAIN_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "floodplain"));
     public static final ResourceKey<Biome> LAVENDER_FIELDS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "lavender_fields"));
+    public static final ResourceKey<Biome> TEMPERATE_PRAIRIE_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "temperate_prairie"));
     public static final ResourceKey<Biome> KARST_SPIRES_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "karst_spires"));
     public static final ResourceKey<Biome> VOLCANIC_ARCHIPELAGO_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "volcanic_archipelago"));
+    public static final ResourceKey<Biome> ALPINE_FOREST_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "alpine_forest"));
     public static final ResourceKey<Biome> OASIS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "oasis"));
-    public static final ResourceKey<Biome> BIOLUMINESCENT_ABYSS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "bioluminescent_abyss"));
+    public static final ResourceKey<Biome> BIOLOGICAL_ABYSS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "biological_abyss"));
+    public static final ResourceKey<Biome> ROCKY_ABYSS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "rocky_abyss"));
+    public static final ResourceKey<Biome> SCARLET_OCEAN_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "scarlet_ocean"));
     public static final ResourceKey<Biome> ARENA_AQUATIC_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "arena_aquatic"));
 
 
@@ -50,16 +54,19 @@ public class OWBiomes {
 
     public static void bootstrap(BootstrapContext<Biome> context) {
         context.register(REDWOOD_FOREST_BIOME, redwoodBiome(context));
-        context.register(MINE_FIELD_BIOME, mineFieldBiome(context));
         context.register(CANOPY_RAINFOREST_BIOME, canopyRainforestBiome(context));
         context.register(CYPRESS_MARSH_BIOME, cypressMarshBiome(context));
         context.register(BAOBAB_SAVANNA_BIOME, baobabSavannaBiome(context));
         context.register(LAVENDER_FIELDS_BIOME, lavenderFieldsBiome(context));
+        context.register(TEMPERATE_PRAIRIE_BIOME, temperatePrairieBiome(context));
         context.register(FLOODPLAIN_BIOME, floodplainBiome(context));
         context.register(KARST_SPIRES_BIOME, karstSpiresBiome(context));
         context.register(VOLCANIC_ARCHIPELAGO_BIOME, volcanicArchipelagoBiome(context));
+        context.register(ALPINE_FOREST_BIOME, alpineForestBiome(context));
         context.register(OASIS_BIOME, oasisBiome(context));
-        context.register(BIOLUMINESCENT_ABYSS_BIOME, bioluminescentAbyssBiome(context));
+        context.register(BIOLOGICAL_ABYSS_BIOME, biologicalAbyssBiome(context));
+        context.register(ROCKY_ABYSS_BIOME, rockyAbyssBiome(context));
+        context.register(SCARLET_OCEAN_BIOME, scarletOceanBiome(context));
         context.register(ARENA_BIOME, arenaBiome(context));
         context.register(ARENA_AQUATIC_BIOME, arenaAquaticBiome(context));
     }
@@ -253,7 +260,7 @@ public class OWBiomes {
                         .skyColor(OWBiomeUtils.calculateSkyColor(2.0f))
                         .fogColor(0xDCD3B4)
                         .grassColorOverride(0xC9B24A)
-                        .foliageColorOverride(0x8FA03C)
+                        .foliageColorOverride(0x62702F)
                         .ambientParticle(new AmbientParticleSettings(ParticleTypes.WHITE_ASH, 0.002f))
                         .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
                         .build())
@@ -298,6 +305,46 @@ public class OWBiomes {
                         .foliageColorOverride(0xCBA2FF)
                         .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_MEADOW))
+                        .build())
+                .build();
+    }
+
+    public static Biome temperatePrairieBiome(BootstrapContext<Biome> context) {
+        MobSpawnSettings.Builder spawnBuilder = new MobSpawnSettings.Builder();
+        spawnBuilder.addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.HORSE, 6, 2, 6));
+        spawnBuilder.addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.DONKEY, 1, 1, 3));
+        spawnBuilder.addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.RABBIT, 4, 2, 3));
+        BiomeDefaultFeatures.commonSpawns(spawnBuilder);
+
+        BiomeGenerationSettings.Builder biomeBuilder =
+                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
+
+        globalOverworldGeneration(biomeBuilder);
+        BiomeDefaultFeatures.addDefaultOres(biomeBuilder);
+        BiomeDefaultFeatures.addDefaultSoftDisks(biomeBuilder);
+
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.PRAIRIE_ACACIA_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.PRAIRIE_BUSH_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.PRAIRIE_TALL_GRASS_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.PRAIRIE_GRASS_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.PRAIRIE_DEAD_BUSH_PLACED);
+        BiomeDefaultFeatures.addDefaultMushrooms(biomeBuilder);
+        BiomeDefaultFeatures.addDefaultExtraVegetation(biomeBuilder);
+
+        return new Biome.BiomeBuilder()
+                .hasPrecipitation(true)
+                .temperature(1.0f)
+                .downfall(0.3f)
+                .generationSettings(biomeBuilder.build())
+                .mobSpawnSettings(spawnBuilder.build())
+                .specialEffects(new BiomeSpecialEffects.Builder()
+                        .waterColor(0x3F76E4)
+                        .waterFogColor(0x050533)
+                        .skyColor(OWBiomeUtils.calculateSkyColor(1.0f))
+                        .fogColor(0xE2D8BC)
+                        .grassColorOverride(0xD8A94A)
+                        .foliageColorOverride(0x6E8F3A)
+                        .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
                         .build())
                 .build();
     }
@@ -446,14 +493,84 @@ public class OWBiomes {
                 .build();
     }
 
-    public static Biome bioluminescentAbyssBiome(BootstrapContext<Biome> context) {
+    public static Biome alpineForestBiome(BootstrapContext<Biome> context) {
         MobSpawnSettings.Builder spawnBuilder = new MobSpawnSettings.Builder();
-        spawnBuilder.addSpawn(MobCategory.UNDERGROUND_WATER_CREATURE, new MobSpawnSettings.SpawnerData(EntityType.GLOW_SQUID, 12, 2, 4));
-        spawnBuilder.addSpawn(MobCategory.WATER_AMBIENT, new MobSpawnSettings.SpawnerData(EntityType.COD, 6, 3, 6));
+        spawnBuilder.addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.WOLF, 8, 2, 4));
+        spawnBuilder.addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.RABBIT, 4, 2, 3));
+        spawnBuilder.addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.FOX, 8, 2, 4));
+        BiomeDefaultFeatures.commonSpawns(spawnBuilder);
 
         BiomeGenerationSettings.Builder biomeBuilder =
                 new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
 
+        globalOverworldGeneration(biomeBuilder);
+        BiomeDefaultFeatures.addDefaultOres(biomeBuilder);
+        BiomeDefaultFeatures.addDefaultSoftDisks(biomeBuilder);
+
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ALPINE_GIANT_LARCH_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ALPINE_LARCH_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ALPINE_FALLEN_LOG_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ALPINE_GRASS_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ALPINE_LARGE_FERN_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ALPINE_BERRY_BUSH_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ALPINE_MOSS_CARPET_PLACED);
+        BiomeDefaultFeatures.addDefaultMushrooms(biomeBuilder);
+        BiomeDefaultFeatures.addDefaultExtraVegetation(biomeBuilder);
+        BiomeDefaultFeatures.addExtraEmeralds(biomeBuilder);
+        BiomeDefaultFeatures.addInfestedStone(biomeBuilder);
+
+        return new Biome.BiomeBuilder()
+                .hasPrecipitation(true)
+                .temperature(0.55f)
+                .downfall(0.8f)
+                .generationSettings(biomeBuilder.build())
+                .mobSpawnSettings(spawnBuilder.build())
+                .specialEffects(new BiomeSpecialEffects.Builder()
+                        .waterColor(0x3F76E4)
+                        .waterFogColor(0x050533)
+                        .skyColor(OWBiomeUtils.calculateSkyColor(0.55f))
+                        .fogColor(0xC0D8FF)
+                        .grassColorOverride(0x74BE4E)
+                        .foliageColorOverride(0x94E25A)
+                        .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+                        .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST))
+                        .build())
+                .build();
+    }
+
+    public static boolean isAbyss(Holder<Biome> biome) {
+        return biome.is(BIOLOGICAL_ABYSS_BIOME) || biome.is(ROCKY_ABYSS_BIOME);
+    }
+
+    public static Biome biologicalAbyssBiome(BootstrapContext<Biome> context) {
+        MobSpawnSettings.Builder spawnBuilder = new MobSpawnSettings.Builder();
+
+        BiomeGenerationSettings.Builder biomeBuilder = abyssGeneration(context);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_KELP_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ALGAE_MEADOW_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_SEAGRASS_PLACED);
+
+        return abyssBiome(biomeBuilder, spawnBuilder, 0x14452E, 0x06160E,
+                new AmbientParticleSettings(ParticleTypes.UNDERWATER, 0.012f));
+    }
+
+    public static Biome rockyAbyssBiome(BootstrapContext<Biome> context) {
+        MobSpawnSettings.Builder spawnBuilder = new MobSpawnSettings.Builder();
+
+        BiomeGenerationSettings.Builder biomeBuilder = abyssGeneration(context);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_DEEPSLATE_BOULDER_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_TUFF_BOULDER_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_LICHEN_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ROCKY_ABYSS_SEAGRASS_PLACED);
+
+        return abyssBiome(biomeBuilder, spawnBuilder, 0x14285A, 0x040A1C,
+                new AmbientParticleSettings(ParticleTypes.UNDERWATER, 0.012f));
+    }
+
+    private static BiomeGenerationSettings.Builder abyssGeneration(BootstrapContext<Biome> context) {
+        BiomeGenerationSettings.Builder biomeBuilder =
+                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
+        biomeBuilder.addFeature(GenerationStep.Decoration.RAW_GENERATION, OWPlacedFeatures.ABYSS_DETACHED_ROCK_PLACED);
         biomeBuilder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, net.minecraft.data.worldgen.placement.OrePlacements.ORE_DIRT);
         biomeBuilder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, net.minecraft.data.worldgen.placement.OrePlacements.ORE_GRAVEL);
         biomeBuilder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, net.minecraft.data.worldgen.placement.OrePlacements.ORE_GRANITE_UPPER);
@@ -464,11 +581,11 @@ public class OWBiomes {
         biomeBuilder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, net.minecraft.data.worldgen.placement.OrePlacements.ORE_ANDESITE_LOWER);
         biomeBuilder.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, net.minecraft.data.worldgen.placement.OrePlacements.ORE_TUFF);
         BiomeDefaultFeatures.addDefaultOres(biomeBuilder);
+        return biomeBuilder;
+    }
 
-        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_KELP_PLACED);
-        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_BULBS_PLACED);
-        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_SEAGRASS_PLACED);
-
+    private static Biome abyssBiome(BiomeGenerationSettings.Builder biomeBuilder, MobSpawnSettings.Builder spawnBuilder,
+                                    int waterColor, int waterFogColor, AmbientParticleSettings particles) {
         return new Biome.BiomeBuilder()
                 .hasPrecipitation(false)
                 .temperature(0.5f)
@@ -476,11 +593,11 @@ public class OWBiomes {
                 .generationSettings(biomeBuilder.build())
                 .mobSpawnSettings(spawnBuilder.build())
                 .specialEffects(new BiomeSpecialEffects.Builder()
-                        .waterColor(0x0A2329)
-                        .waterFogColor(0x010505)
+                        .waterColor(waterColor)
+                        .waterFogColor(waterFogColor)
                         .skyColor(OWBiomeUtils.calculateSkyColor(0.5f))
                         .fogColor(0x020607)
-                        .ambientParticle(new AmbientParticleSettings(ParticleTypes.UNDERWATER, 0.012f))
+                        .ambientParticle(particles)
                         .ambientMoodSound(new AmbientMoodSettings(SoundEvents.AMBIENT_SOUL_SAND_VALLEY_MOOD, 3000, 8, 2.0D))
                         .ambientAdditionsSound(new AmbientAdditionsSettings(SoundEvents.AMBIENT_SOUL_SAND_VALLEY_ADDITIONS, 0.006D))
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_DEEP_DARK))
@@ -534,6 +651,42 @@ public class OWBiomes {
                 .build();
     }
 
+    public static Biome scarletOceanBiome(BootstrapContext<Biome> context) {
+        MobSpawnSettings.Builder spawnBuilder = new MobSpawnSettings.Builder();
+        spawnBuilder.addSpawn(MobCategory.WATER_CREATURE, new MobSpawnSettings.SpawnerData(EntityType.SQUID, 4, 1, 3));
+        spawnBuilder.addSpawn(MobCategory.WATER_AMBIENT, new MobSpawnSettings.SpawnerData(EntityType.TROPICAL_FISH, 20, 5, 8));
+        spawnBuilder.addSpawn(MobCategory.WATER_AMBIENT, new MobSpawnSettings.SpawnerData(EntityType.COD, 10, 3, 6));
+        BiomeDefaultFeatures.commonSpawns(spawnBuilder);
+
+        BiomeGenerationSettings.Builder biomeBuilder =
+                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
+
+        BiomeDefaultFeatures.addDefaultMonsterRoom(biomeBuilder);
+        BiomeDefaultFeatures.addDefaultUndergroundVariety(biomeBuilder);
+        BiomeDefaultFeatures.addDefaultOres(biomeBuilder);
+
+        biomeBuilder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, OWPlacedFeatures.SCARLET_SKELETON_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, OWPlacedFeatures.SCARLET_VENT_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, OWPlacedFeatures.SCARLET_ROCK_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.SCARLET_MEADOW_PLACED);
+
+        return new Biome.BiomeBuilder()
+                .hasPrecipitation(true)
+                .temperature(0.5f)
+                .downfall(0.5f)
+                .generationSettings(biomeBuilder.build())
+                .mobSpawnSettings(spawnBuilder.build())
+                .specialEffects(new BiomeSpecialEffects.Builder()
+                        .waterColor(0x48C3E0)
+                        .waterFogColor(0x2E7F93)
+                        .skyColor(OWBiomeUtils.calculateSkyColor(0.5f))
+                        .fogColor(0xC0D8FF)
+                        .ambientParticle(new AmbientParticleSettings(ParticleTypes.UNDERWATER, 0.006f))
+                        .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+                        .build())
+                .build();
+    }
+
     public static Biome volcanicArchipelagoBiome(BootstrapContext<Biome> context) {
         MobSpawnSettings.Builder spawnBuilder = new MobSpawnSettings.Builder();
         BiomeDefaultFeatures.warmOceanSpawns(spawnBuilder, 10, 4);
@@ -575,40 +728,6 @@ public class OWBiomes {
                         .foliageColorOverride(0x5E9E32)
                         .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_DESERT))
-                        .build())
-                .build();
-    }
-
-    public static Biome mineFieldBiome(BootstrapContext<Biome> context) {
-        MobSpawnSettings.Builder spawnBuilder = new MobSpawnSettings.Builder();
-        spawnBuilder.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(EntityType.DROWNED, 5, 1, 1));
-        spawnBuilder.addSpawn(MobCategory.WATER_AMBIENT, new MobSpawnSettings.SpawnerData(EntityType.COD, 15, 3, 6));
-        spawnBuilder.addSpawn(MobCategory.WATER_AMBIENT, new MobSpawnSettings.SpawnerData(EntityType.SALMON, 10, 1, 3));
-        BiomeDefaultFeatures.commonSpawns(spawnBuilder);
-
-        BiomeGenerationSettings.Builder biomeBuilder =
-                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
-
-        BiomeDefaultFeatures.addDefaultCarversAndLakes(biomeBuilder);
-        BiomeDefaultFeatures.addDefaultMonsterRoom(biomeBuilder);
-        BiomeDefaultFeatures.addDefaultOres(biomeBuilder);
-        BiomeDefaultFeatures.addDefaultSoftDisks(biomeBuilder);
-        BiomeDefaultFeatures.addDefaultSprings(biomeBuilder);
-        BiomeDefaultFeatures.addDefaultSeagrass(biomeBuilder);
-        biomeBuilder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, OWPlacedFeatures.DEEP_TRENCH_PLACED);
-
-        return new Biome.BiomeBuilder()
-                .hasPrecipitation(true)
-                .downfall(0.5f)
-                .temperature(0.4f)
-                .generationSettings(biomeBuilder.build())
-                .mobSpawnSettings(spawnBuilder.build())
-                .specialEffects((new BiomeSpecialEffects.Builder())
-                        .waterColor(0x2640B3)
-                        .waterFogColor(0x030912)
-                        .skyColor(OWBiomeUtils.calculateSkyColor(0.4f))
-                        .fogColor(12638463)
-                        .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
                         .build())
                 .build();
     }

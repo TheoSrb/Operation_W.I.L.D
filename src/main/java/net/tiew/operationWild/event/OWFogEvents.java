@@ -1,6 +1,9 @@
 package net.tiew.operationWild.event;
 
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.FogRenderer;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.material.FogType;
 import net.neoforged.api.distmarker.Dist;
@@ -8,17 +11,12 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.tiew.operationWild.OperationWild;
+import net.tiew.operationWild.worldgen.biome.OWAbyssClimate;
 import net.tiew.operationWild.worldgen.biome.OWBiomes;
 import net.tiew.operationWild.worldgen.dimension.OWDimensions;
 
 @EventBusSubscriber(modid = OperationWild.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
 public class OWFogEvents {
-
-    private static final float FOG_RED   = 18f / 255f;
-    private static final float FOG_GREEN = 32f / 255f;
-    private static final float FOG_BLUE  = 62f / 255f;
-    private static final float FOG_NEAR  = 0f;
-    private static final float FOG_FAR   = 25f;
 
     private static final float ARENA_RED   = 52f / 255f;
     private static final float ARENA_GREEN = 92f / 255f;
@@ -32,21 +30,33 @@ public class OWFogEvents {
     private static final float AQUA_NEAR  = -6f;
     private static final float AQUA_FAR   = 62f;
 
-    private static final float ABYSS_RED   = 1f / 255f;
-    private static final float ABYSS_GREEN = 3f / 255f;
-    private static final float ABYSS_BLUE  = 4f / 255f;
-    private static final float ABYSS_NEAR  = -4f;
-    private static final float ABYSS_FAR   = 18f;
+    private static final float[][] ABYSS_COLORS = {
+            {6f / 255f, 22f / 255f, 14f / 255f},
+            {4f / 255f, 10f / 255f, 30f / 255f}
+    };
+    private static final float ABYSS_TINT_RATE = 1.2f;
+    private static final float[] abyssColor = ABYSS_COLORS[0].clone();
+    private static final float ABYSS_NEAR  = -6f;
+    private static final float ABYSS_FAR   = 44f;
+
+    private static final float SCARLET_RED   = 40f / 255f;
+    private static final float SCARLET_GREEN = 104f / 255f;
+    private static final float SCARLET_BLUE  = 130f / 255f;
+    private static final float SCARLET_NEAR  = -4f;
+    private static final float SCARLET_FAR   = 96f;
+    private static final float SCARLET_DEPTH = 64f;
+    private static final float SCARLET_LIGHT = 0.26f;
 
     private static final float AQUA_AIR_NEAR = 12f;
     private static final float AQUA_AIR_FAR  = 96f;
 
     private static final float BLEND_DURATION = 2.0f; // secondes pour transition complète
 
-    private static float blendFactor = 0f;
     private static float arenaBlend  = 0f;
     private static float aquaBlend   = 0f;
     private static float abyssBlend  = 0f;
+    private static float scarletBlend = 0f;
+    private static float scarletDaylight = 1f;
     private static long  lastNanos   = 0L;
 
     private static float deltaSeconds() {
@@ -65,6 +75,14 @@ public class OWFogEvents {
         return a + (b - a) * t;
     }
 
+    public static boolean isInScarletWater() {
+        return scarletBlend > 0f;
+    }
+
+    public static float scarletLight() {
+        return SCARLET_LIGHT * scarletBlend * scarletDaylight;
+    }
+
     private static boolean inArena(Entity entity) {
         return entity != null && entity.level().dimension().equals(OWDimensions.ARENA);
     }
@@ -79,21 +97,35 @@ public class OWFogEvents {
     public static void onComputeFogColor(ViewportEvent.ComputeFogColor event) {
         boolean underwater = event.getCamera().getFluidInCamera() == FogType.WATER;
         Entity entity = event.getCamera().getEntity();
-        boolean inBiome = entity != null && entity.level().getBiome(entity.blockPosition()).is(OWBiomes.MINE_FIELD_BIOME);
         boolean inAqua = inAquaticArena(entity);
 
         float dt = deltaSeconds();
-        blendFactor = advance(blendFactor, underwater && inBiome, dt);
         // La teinte verte est celle du colisée terrestre : l'aire engloutie a la sienne, en bleu.
         arenaBlend = advance(arenaBlend, !underwater && inArena(entity) && !inAqua, dt);
         aquaBlend = advance(aquaBlend, inAqua, dt);
-        boolean inAbyss = entity != null && entity.level().getBiome(event.getCamera().getBlockPosition()).is(OWBiomes.BIOLUMINESCENT_ABYSS_BIOME);
+        Holder<Biome> cameraBiome = entity == null ? null : entity.level().getBiome(event.getCamera().getBlockPosition());
+        boolean inAbyss = cameraBiome != null && OWBiomes.isAbyss(cameraBiome);
+        if (inAbyss) {
+            float[] target = ABYSS_COLORS[OWAbyssClimate.kindOf(cameraBiome).ordinal()];
+            float step = abyssBlend <= 0f ? 1f : Math.min(1f, dt * ABYSS_TINT_RATE);
+            for (int i = 0; i < 3; i++) abyssColor[i] = lerp(abyssColor[i], target[i], step);
+        }
         abyssBlend = advance(abyssBlend, underwater && inAbyss, dt);
 
-        if (abyssBlend > 0f && underwater) {
-            event.setRed(lerp(event.getRed(), ABYSS_RED, abyssBlend));
-            event.setGreen(lerp(event.getGreen(), ABYSS_GREEN, abyssBlend));
-            event.setBlue(lerp(event.getBlue(), ABYSS_BLUE, abyssBlend));
+        scarletBlend = advance(scarletBlend, underwater && cameraBiome != null && cameraBiome.is(OWBiomes.SCARLET_OCEAN_BIOME), dt);
+        if (scarletBlend > 0f && underwater && entity != null && entity.level() instanceof ClientLevel level) {
+            scarletDaylight = Math.clamp(lerp(0.12f, 1f, (level.getSkyDarken(1f) - 0.2f) / 0.8f), 0.12f, 1f);
+            float depth = Math.clamp((float) (level.getSeaLevel() - event.getCamera().getPosition().y) / SCARLET_DEPTH, 0f, 1f);
+            float shade = scarletDaylight * lerp(1.2f, 0.72f, depth);
+            event.setRed(lerp(event.getRed(), SCARLET_RED * shade, scarletBlend));
+            event.setGreen(lerp(event.getGreen(), SCARLET_GREEN * shade, scarletBlend));
+            event.setBlue(lerp(event.getBlue(), SCARLET_BLUE * shade, scarletBlend));
+        }
+
+        if (abyssBlend > 0f && underwater && entity != null) {
+            event.setRed(lerp(event.getRed(), abyssColor[0], abyssBlend));
+            event.setGreen(lerp(event.getGreen(), abyssColor[1], abyssBlend));
+            event.setBlue(lerp(event.getBlue(), abyssColor[2], abyssBlend));
             return;
         }
 
@@ -108,12 +140,6 @@ public class OWFogEvents {
             event.setGreen(lerp(event.getGreen(), AQUA_GREEN, aquaBlend));
             event.setBlue(lerp(event.getBlue(), AQUA_BLUE, aquaBlend));
         }
-
-        if (blendFactor <= 0f || !underwater) return;
-
-        event.setRed(lerp(event.getRed(), FOG_RED, blendFactor));
-        event.setGreen(lerp(event.getGreen(), FOG_GREEN, blendFactor));
-        event.setBlue(lerp(event.getBlue(), FOG_BLUE, blendFactor));
     }
 
     @SubscribeEvent
@@ -123,6 +149,14 @@ public class OWFogEvents {
         if (abyssBlend > 0f && fluid == FogType.WATER) {
             event.setNearPlaneDistance(lerp(event.getNearPlaneDistance(), ABYSS_NEAR, abyssBlend));
             event.setFarPlaneDistance(lerp(event.getFarPlaneDistance(), ABYSS_FAR, abyssBlend));
+            event.setCanceled(true);
+            return;
+        }
+
+        if (scarletBlend > 0f && fluid == FogType.WATER) {
+            float far = Math.min(SCARLET_FAR, event.getRenderer().getRenderDistance());
+            event.setNearPlaneDistance(lerp(event.getNearPlaneDistance(), SCARLET_NEAR, scarletBlend));
+            event.setFarPlaneDistance(lerp(event.getFarPlaneDistance(), far, scarletBlend));
             event.setCanceled(true);
             return;
         }
@@ -137,13 +171,6 @@ public class OWFogEvents {
                 event.setFarPlaneDistance(lerp(event.getFarPlaneDistance(), AQUA_AIR_FAR, aquaBlend));
                 event.setCanceled(true);
             }
-            return;
-        }
-
-        if (blendFactor > 0f && fluid == FogType.WATER) {
-            event.setNearPlaneDistance(lerp(event.getNearPlaneDistance(), FOG_NEAR, blendFactor));
-            event.setFarPlaneDistance(lerp(event.getFarPlaneDistance(), FOG_FAR, blendFactor));
-            event.setCanceled(true);
             return;
         }
 

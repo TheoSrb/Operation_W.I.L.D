@@ -9,19 +9,19 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
-import net.tiew.operationWild.entity.misc.SeaBugEntity;
+import net.tiew.operationWild.entity.misc.Submarine;
 import net.tiew.operationWild.item.OWItems;
 import net.tiew.operationWild.screen.OWMenuRegister;
 import net.tiew.operationWild.sound.OWSounds;
 
 public class SeaBugInventoryMenu extends AbstractContainerMenu {
 
-    private SeaBugEntity seaBug;
+    private Submarine seaBug;
 
     public SeaBugInventoryMenu(int containerId, Inventory playerInventory, IItemHandler dataInventory) {
         super(OWMenuRegister.SEABUG_INVENTORY_MENU.get(), containerId);
-        if (!(playerInventory.player.getRootVehicle() instanceof SeaBugEntity)) return;
-        seaBug = (SeaBugEntity) playerInventory.player.getRootVehicle();
+        if (!(playerInventory.player.getRootVehicle() instanceof Submarine submarine)) return;
+        seaBug = submarine;
 
 
         this.addSlot(new SlotItemHandler(dataInventory, 0, 8, 63) {

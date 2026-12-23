@@ -1,9 +1,11 @@
 {
   "values": [
+    "ow:redwood_chest_boat",
     "ow:ebony_chest_boat",
     "ow:cypress_chest_boat",
     "ow:baobab_chest_boat",
     "ow:pine_chest_boat",
+    "ow:larch_chest_boat",
     "ow:palm_chest_boat",
     "ow:willow_chest_boat"
   ]

@@ -272,6 +272,8 @@ public class OperationWild {
         OWCommands.WipeTribesCommand.register(event.getDispatcher());
         OWCommands.RebuildArenaCommand.register(event.getDispatcher());
         OWCommands.ExportArenaCommand.register(event.getDispatcher());
+        net.tiew.operationWild.quests.story.OWStoryQuestCommand.register(event.getDispatcher());
+        net.tiew.operationWild.cinematic.OWCinematicCommand.register(event.getDispatcher());
     }
 
     @EventBusSubscriber(modid = MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -279,10 +281,12 @@ public class OperationWild {
 
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
+            event.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(net.tiew.operationWild.block.OWWoodTypes.REDWOOD));
             event.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(net.tiew.operationWild.block.OWWoodTypes.EBONY));
             event.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(net.tiew.operationWild.block.OWWoodTypes.CYPRESS));
             event.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(net.tiew.operationWild.block.OWWoodTypes.BAOBAB));
             event.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(net.tiew.operationWild.block.OWWoodTypes.PINE));
+            event.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(net.tiew.operationWild.block.OWWoodTypes.LARCH));
             event.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(net.tiew.operationWild.block.OWWoodTypes.PALM));
             event.enqueueWork(() -> net.minecraft.client.renderer.Sheets.addWoodType(net.tiew.operationWild.block.OWWoodTypes.WILLOW));
             EntityRenderers.register(OWEntityRegistry.CROCODILE.get(), CrocodileRenderer::new);
@@ -331,6 +335,9 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.HEAL_SNACK.get(), net.tiew.operationWild.entity.client.render.HealSnackRenderer::new);
             EntityRenderers.register(OWEntityRegistry.FEAST_PILE.get(), net.tiew.operationWild.entity.client.render.FeastPileRenderer::new);
             EntityRenderers.register(OWEntityRegistry.SEABUG.get(), SeaBugRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.SEAWRAITH.get(), net.tiew.operationWild.entity.client.render.SeaWraithRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.SEACRAWLER.get(), net.tiew.operationWild.entity.client.render.SeaCrawlerRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.SEATITAN.get(), net.tiew.operationWild.entity.client.render.SeaTitanRenderer::new);
             EntityRenderers.register(OWEntityRegistry.PLANT_EMPRESS.get(), PlantEmpressRenderer::new);
             EntityRenderers.register(OWEntityRegistry.MORVETH.get(), net.tiew.operationWild.entity.client.render.MorvethRenderer::new);
             EntityRenderers.register(OWEntityRegistry.MAYA_GUARDIAN.get(), net.tiew.operationWild.entity.client.render.MayaGuardianRenderer::new);

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:oasis",
+  "spawners": {
+    "type": "ow:fennec",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 6
+  }
+}

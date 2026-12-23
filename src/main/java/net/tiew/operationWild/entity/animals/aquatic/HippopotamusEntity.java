@@ -94,9 +94,7 @@ public class HippopotamusEntity extends OWSemiWaterEntity implements IOWEntity, 
     public static final int SEDATION_WAKE_TICKS = 48;
     public static final int FOOD_WANTED_MIN = 10;
     public static final int FOOD_WANTED_MAX = 16;
-    private static final int SPAWN_WATER_RADIUS = 12;
-    private static final int SPAWN_WATER_DEPTH = 3;
-    private static final int SPAWN_WATER_MIN_BLOCKS = 24;
+    private static final int SPAWN_MAX_WATER_DEPTH = 3;
     public static final int ENTITY_COLOR = 0x675250;
     public static final int DEFAULT_SKIN_INDEX = 1;
 
@@ -1427,25 +1425,8 @@ public class HippopotamusEntity extends OWSemiWaterEntity implements IOWEntity, 
     }
 
     public static boolean checkHippopotamusSpawnRules(EntityType<? extends Animal> type, LevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        BlockState below = level.getBlockState(pos.below());
-        boolean ground = below.is(BlockTags.ANIMALS_SPAWNABLE_ON) || below.is(BlockTags.SAND) || below.is(Blocks.MUD)
-                || below.is(Blocks.COARSE_DIRT) || below.is(Blocks.DIRT);
-        if (!ground || !isBrightEnoughToSpawn(level, pos)) return false;
-
-        int water = 0;
-        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-        for (int dx = -SPAWN_WATER_RADIUS; dx <= SPAWN_WATER_RADIUS; dx++) {
-            for (int dz = -SPAWN_WATER_RADIUS; dz <= SPAWN_WATER_RADIUS; dz++) {
-                for (int dy = -SPAWN_WATER_DEPTH; dy <= 1; dy++) {
-                    cursor.setWithOffset(pos, dx, dy, dz);
-                    if (level.getFluidState(cursor).isSourceOfType(Fluids.WATER)
-                            && ++water >= SPAWN_WATER_MIN_BLOCKS) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
+        int depth = net.tiew.operationWild.entity.OWSpawnConditions.waterAbove(level, pos, SPAWN_MAX_WATER_DEPTH + 1);
+        return depth >= 0 && depth <= SPAWN_MAX_WATER_DEPTH && net.tiew.operationWild.entity.OWSpawnConditions.onSturdyGround(level, pos);
     }
 
     private void tickClientVisuals() {

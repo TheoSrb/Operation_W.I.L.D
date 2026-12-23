@@ -1347,17 +1347,31 @@ public class JellyfishEntity extends OWWaterEntity implements IOWEntity, IOWTama
             this.setVariant(variant);
             this.setInitialVariant(variant);
         }
+        if ((mobSpawnType == MobSpawnType.NATURAL || mobSpawnType == MobSpawnType.CHUNK_GENERATION)
+                && data instanceof net.minecraft.world.entity.AgeableMob.AgeableMobGroupData group) {
+            scatterSpawnHeight(levelAccessor, group.getGroupSize() - 1);
+        }
         this.foodWanted = FOOD_WANTED_MIN + this.random.nextInt(FOOD_WANTED_MAX - FOOD_WANTED_MIN + 1);
         return data;
     }
 
     public static boolean checkJellyfishSpawnRules(EntityType<? extends Animal> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, net.minecraft.util.RandomSource random) {
-        return isOpenWaterSpawn(level, pos, SPAWN_MIN_DEPTH, SPAWN_CHUNK_ONE_IN, SPAWN_CHUNK_SALT);
+        return isOpenWaterSpawn(level, pos, SPAWN_MIN_DEPTH);
     }
 
-    public static final int SPAWN_CHUNK_ONE_IN = 3;
     private static final int SPAWN_MIN_DEPTH = 3;
-    private static final long SPAWN_CHUNK_SALT = 731904652L;
+    private static final int[] SPAWN_HEIGHT_OFFSETS = {0, 2, -2, 1, -1};
+
+    private void scatterSpawnHeight(ServerLevelAccessor level, int memberIndex) {
+        int offset = SPAWN_HEIGHT_OFFSETS[Math.floorMod(memberIndex, SPAWN_HEIGHT_OFFSETS.length)];
+        if (offset == 0) return;
+        BlockPos target = this.blockPosition().above(offset);
+        if (!level.getFluidState(target).is(net.minecraft.tags.FluidTags.WATER)
+                || !level.getFluidState(target.above()).is(net.minecraft.tags.FluidTags.WATER)) {
+            return;
+        }
+        this.moveTo(this.getX(), this.getY() + offset, this.getZ(), this.getYRot(), this.getXRot());
+    }
 
     @Override
     public boolean checkSpawnRules(net.minecraft.world.level.LevelAccessor level, MobSpawnType spawnType) {

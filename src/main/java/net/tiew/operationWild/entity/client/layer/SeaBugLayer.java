@@ -26,8 +26,8 @@ public class SeaBugLayer extends RenderLayer<SeaBugEntity, SeaBugModel<SeaBugEnt
 
     @Override
     public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight, SeaBugEntity seaBug, float v, float v1, float v2, float v3, float v4, float v5) {
-        if (seaBug.isLightOn()) {
-            renderOverlay(poseStack, multiBufferSource, LIGHTS, true, packedLight);
+        if (net.tiew.operationWild.entity.client.render.submarine.SubmarineBeamRenderer.intensity(seaBug, v2) > 0.0f) {
+            renderOverlayWithColor(poseStack, multiBufferSource, LIGHTS, true, packedLight, seaBug.getLightColor(v2));
         }
 
         float opacity = 1 - (seaBug.getHealth() / seaBug.getMaxHealth());

@@ -25,7 +25,7 @@ public class BaobabTrunkPlacer extends TrunkPlacer {
     public static final MapCodec<BaobabTrunkPlacer> CODEC = RecordCodecBuilder.mapCodec(instance ->
             trunkPlacerParts(instance)
                     .and(Codec.intRange(1, 3).fieldOf("trunk_width").forGetter(placer -> placer.trunkWidth))
-                    .and(Codec.floatRange(0.0F, 2.0F).fieldOf("bulge").forGetter(placer -> placer.bulge))
+                    .and(Codec.floatRange(0.0F, 3.0F).fieldOf("bulge").forGetter(placer -> placer.bulge))
                     .and(Codec.intRange(1, 8).fieldOf("branch_count").forGetter(placer -> placer.branchCount))
                     .and(Codec.intRange(1, 8).fieldOf("branch_length").forGetter(placer -> placer.branchLength))
                     .apply(instance, BaobabTrunkPlacer::new));
@@ -57,8 +57,8 @@ public class BaobabTrunkPlacer extends TrunkPlacer {
         Set<BlockPos> trunk = new HashSet<>();
         float center = (this.trunkWidth - 1) * 0.5F;
         float core = this.trunkWidth * 0.5F;
-        float swellTop = 0.45F + random.nextFloat() * 0.15F;
-        float neck = 0.8F + random.nextFloat() * 0.1F;
+        float swellTop = 0.55F + random.nextFloat() * 0.15F;
+        float neck = 0.88F + random.nextFloat() * 0.07F;
         int reach = Mth.ceil(core + this.bulge + 0.7F);
 
         for (int dx = 0; dx < this.trunkWidth; dx++) {

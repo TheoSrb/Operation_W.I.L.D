@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:forest",
+    "minecraft:flower_forest",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_forest",
+    "ow:redwood_forest"
+  ],
+  "spawners": {
+    "type": "ow:mole",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 3
+  }
+}

@@ -1,9 +1,11 @@
 {
   "values": [
+    "ow:redwood_stairs",
     "ow:ebony_stairs",
     "ow:cypress_stairs",
     "ow:baobab_stairs",
     "ow:pine_stairs",
+    "ow:larch_stairs",
     "ow:palm_stairs",
     "ow:willow_stairs"
   ]

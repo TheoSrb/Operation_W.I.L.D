@@ -7,8 +7,13 @@
     "ow:lavender_fields",
     "ow:karst_spires",
     "ow:volcanic_archipelago",
-    "ow:bioluminescent_abyss",
+    "ow:biological_abyss",
+    "ow:rocky_abyss",
     "ow:floodplain",
-    "ow:oasis"
+    "ow:oasis",
+    "ow:temperate_prairie",
+    "ow:redwood_forest",
+    "ow:alpine_forest",
+    "ow:scarlet_ocean"
   ]
 }

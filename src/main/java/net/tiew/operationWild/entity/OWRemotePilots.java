@@ -6,6 +6,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
+import net.tiew.operationWild.cinematic.OWCinematicViews;
 import net.tiew.operationWild.entity.animals.flying.VultureEntity;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants.Vulture;
 import org.jetbrains.annotations.Nullable;
@@ -61,16 +62,22 @@ public final class OWRemotePilots {
     }
 
     public static Vec3 viewPosition(Player player) {
+        Vec3 cinematic = OWCinematicViews.of(player);
+        if (cinematic != null) return cinematic;
         VultureEntity vulture = pilotedBy(player);
         return vulture == null ? player.position() : vulture.position();
     }
 
     public static BlockPos viewBlock(Player player) {
+        Vec3 cinematic = OWCinematicViews.of(player);
+        if (cinematic != null) return BlockPos.containing(cinematic);
         VultureEntity vulture = pilotedBy(player);
         return vulture == null ? player.blockPosition() : vulture.blockPosition();
     }
 
     public static ChunkPos viewCenter(ServerPlayer player, int viewDistance) {
+        Vec3 cinematic = OWCinematicViews.of(player);
+        if (cinematic != null) return new ChunkPos(BlockPos.containing(cinematic));
         ChunkPos body = player.chunkPosition();
         VultureEntity vulture = pilotedBy(player);
         if (vulture == null) return body;

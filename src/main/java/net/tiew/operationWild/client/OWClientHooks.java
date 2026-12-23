@@ -26,6 +26,14 @@ public final class OWClientHooks {
 
     private OWClientHooks() {}
 
+    public static void playCinematic(net.tiew.operationWild.networking.packets.to_client.PlayCinematicPacket packet) {
+        net.tiew.operationWild.client.cinematic.OWCinematicPlayer.request(packet);
+    }
+
+    public static void stopCinematic() {
+        net.tiew.operationWild.client.cinematic.OWCinematicPlayer.stop();
+    }
+
     /**
      * La touche de saut est-elle tenue ? Lue sur les options plutôt que sur {@code LivingEntity#jumping},
      * qui est protégé et donc hors de portée depuis la monture — c'est le cavalier qu'on interroge,

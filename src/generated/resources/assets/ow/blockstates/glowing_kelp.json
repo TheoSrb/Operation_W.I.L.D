@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "bulbs=false,tip=false": {
+      "model": "ow:block/glowing_kelp_stem"
+    },
+    "bulbs=false,tip=true": {
+      "model": "ow:block/glowing_kelp_tip"
+    },
+    "bulbs=true,tip=false": {
+      "model": "ow:block/glowing_kelp"
+    },
+    "bulbs=true,tip=true": {
+      "model": "ow:block/glowing_kelp_tip"
+    }
+  }
+}

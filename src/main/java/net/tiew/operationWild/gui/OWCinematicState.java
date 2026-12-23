@@ -42,7 +42,8 @@ public final class OWCinematicState {
 
     /** Vrai si l'une des cinématiques d'arène occupe l'écran. */
     public static boolean anyPlaying() {
-        return chestOpeningActive()
+        return net.tiew.operationWild.client.cinematic.OWCinematicPlayer.hidesHud()
+                || chestOpeningActive()
                 || OWArenaClashOverlay.isPlaying()
                 || OWArenaVictoryOverlay.isPlaying();
     }

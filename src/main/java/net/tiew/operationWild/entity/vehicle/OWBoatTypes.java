@@ -13,6 +13,14 @@ import java.util.function.Supplier;
 public class OWBoatTypes {
     private static final String NAMESPACE = "ow";
 
+    public static final EnumProxy<Boat.Type> REDWOOD = new EnumProxy<>(Boat.Type.class,
+            block("redwood_planks"),
+            NAMESPACE + ":redwood",
+            item("redwood_boat"),
+            item("redwood_chest_boat"),
+            (Supplier<Item>) () -> Items.STICK,
+            false);
+
     public static final EnumProxy<Boat.Type> EBONY = new EnumProxy<>(Boat.Type.class,
             block("ebony_planks"),
             NAMESPACE + ":ebony",
@@ -40,6 +48,13 @@ public class OWBoatTypes {
             NAMESPACE + ":pine",
             item("pine_boat"),
             item("pine_chest_boat"),
+            (Supplier<Item>) () -> Items.STICK,
+            false);
+    public static final EnumProxy<Boat.Type> LARCH = new EnumProxy<>(Boat.Type.class,
+            block("larch_planks"),
+            NAMESPACE + ":larch",
+            item("larch_boat"),
+            item("larch_chest_boat"),
             (Supplier<Item>) () -> Items.STICK,
             false);
     public static final EnumProxy<Boat.Type> PALM = new EnumProxy<>(Boat.Type.class,

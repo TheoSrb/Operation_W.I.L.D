@@ -10,6 +10,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.ticks.ScheduledTick;
+import net.tiew.operationWild.worldgen.OWWorldDepth;
 
 import javax.annotation.Nullable;
 import java.util.LinkedHashMap;
@@ -18,8 +19,8 @@ import java.util.Map;
 public final class OWPlatformSpace {
 
     private static final int MIN_Y = -2048;
-    private static final int MAX_Y = -128;
-    public static final int VOID_Y = (MIN_Y + MAX_Y) / 2;
+    private static final int MAX_Y = OWWorldDepth.MIN_Y - 64;
+    public static final int VOID_Y = -1088;
     private static final int STRIDE = 2048;
     private static final int MARGIN = STRIDE / 2;
     private static final int IDS_PER_ROW = 14000;

@@ -1,13 +1,11 @@
 {
   "values": [
-    "ow:redwood_log",
-    "ow:redwood_wood",
-    "ow:stripped_redwood_log",
-    "ow:stripped_redwood_wood",
+    "#ow:redwood_logs",
     "#ow:ebony_logs",
     "#ow:cypress_logs",
     "#ow:baobab_logs",
     "#ow:pine_logs",
+    "#ow:larch_logs",
     "#ow:palm_logs",
     "#ow:willow_logs"
   ]

@@ -10,19 +10,19 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.tiew.operationWild.OperationWild;
-import net.tiew.operationWild.entity.misc.SeaBugEntity;
+import net.tiew.operationWild.entity.misc.Submarine;
 import net.tiew.operationWild.item.OWItems;
 
 @OnlyIn(Dist.CLIENT)
 public class SeaBugInventoryScreen extends AbstractContainerScreen<SeaBugInventoryMenu> {
     private static final ResourceLocation SEABUG_INVENTORY_LOCATION = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/gui/seabug_inventory_gui.png");
-    private final SeaBugEntity seaBug;
+    private final Submarine seaBug;
     private float xMouse;
     private float yMouse;
 
     public SeaBugInventoryScreen(SeaBugInventoryMenu menu, Inventory inventory, Component component) {
         super(menu, inventory, component);
-        if (Minecraft.getInstance().player.getRootVehicle() instanceof SeaBugEntity entity) this.seaBug = entity;
+        if (Minecraft.getInstance().player.getRootVehicle() instanceof Submarine entity) this.seaBug = entity;
         else this.seaBug = null;
     }
 

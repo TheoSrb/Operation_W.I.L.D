@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "ow:block/larch_slab"
+    },
+    "type=double": {
+      "model": "ow:block/larch_planks"
+    },
+    "type=top": {
+      "model": "ow:block/larch_slab_top"
+    }
+  }
+}

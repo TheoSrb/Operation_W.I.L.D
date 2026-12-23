@@ -1,9 +1,11 @@
 {
   "values": [
+    "ow:redwood_sign",
     "ow:ebony_sign",
     "ow:cypress_sign",
     "ow:baobab_sign",
     "ow:pine_sign",
+    "ow:larch_sign",
     "ow:palm_sign",
     "ow:willow_sign"
   ]

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:canopy_rainforest",
+  "spawners": {
+    "type": "ow:red_panda",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 5
+  }
+}
