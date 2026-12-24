@@ -219,6 +219,7 @@ public class OWCommands {
                 reply(player, "owteams.invite.accepted_self", 0x7ddd73, team.getTeamName());
                 ServerPlayer inviter = server.getPlayerList().getPlayer(inv.inviterUUID());
                 if (inviter != null) {
+                    net.tiew.operationWild.manuscript.OWManuscriptLedger.announceTribe(inviter, net.tiew.operationWild.manuscript.OWManuscriptNotice.MEMBER, player.getName().getString());
                     inviter.sendSystemMessage(Component.translatable("owteams.invite.accepted_inviter",
                             player.getName().getString()).setStyle(Style.EMPTY.withColor(0x7ddd73)));
                 }

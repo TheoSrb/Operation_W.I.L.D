@@ -215,6 +215,15 @@ public class PlantEmpressEntity extends OWBossEntity {
         }
     }
 
+    private boolean portrait;
+
+    public void standForPortrait() {
+        this.entityData.set(PHASE, PHASE_FIGHT);
+        this.portrait = true;
+    }
+
+    public boolean isPortrait() { return this.portrait; }
+
     public int getPhase() { return this.entityData.get(PHASE); }
     public long getPhaseStart() { return this.entityData.get(PHASE_START); }
     public long getIdleEpoch() { return this.entityData.get(IDLE_EPOCH); }

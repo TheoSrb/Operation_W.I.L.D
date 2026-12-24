@@ -18,7 +18,6 @@ import net.tiew.operationWild.entity.client.MousePositionSaver;
 import net.tiew.operationWild.networking.OWNetworkHandler;
 import net.tiew.operationWild.networking.packets.to_server.OpenOWInventoryPacket;
 import net.tiew.operationWild.networking.packets.to_server.OpenDailyQuestScreen;
-import net.tiew.operationWild.screen.entity.skins.*;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -187,31 +186,11 @@ public class OWTabsRenderer {
 
     private void chooseSkinsScreenForEntity(OWEntity entity) {
         setNotification(2, 0);
-        switch (entity.getClass().getSimpleName()) {
-            case "KodiakEntity"    -> Minecraft.getInstance().setScreen(new KodiakSkinsScreen());
-            case "TigerEntity"     -> Minecraft.getInstance().setScreen(new TigerSkinsScreen());
-            case "CrocodileEntity" -> Minecraft.getInstance().setScreen(new CrocodileSkinsScreen());
-            case "BoaEntity"       -> Minecraft.getInstance().setScreen(new BoaSkinsScreen());
-            case "KangarooEntity"  -> Minecraft.getInstance().setScreen(new KangarooSkinsScreen());
-            case "ElephantEntity"  -> Minecraft.getInstance().setScreen(new ElephantSkinsScreen());
-            case "GorillaEntity"   -> Minecraft.getInstance().setScreen(new GorillaSkinsScreen());
-            case "HippopotamusEntity" -> Minecraft.getInstance().setScreen(new HippopotamusSkinsScreen());
-            case "LionEntity"      -> Minecraft.getInstance().setScreen(new LionSkinsScreen());
-            case "RhinocerosEntity" -> Minecraft.getInstance().setScreen(new RhinocerosSkinsScreen());
-            case "WalrusEntity" -> Minecraft.getInstance().setScreen(new WalrusSkinsScreen());
-            case "MantaEntity" -> Minecraft.getInstance().setScreen(new MantaSkinsScreen());
-            case "OarfishEntity" -> Minecraft.getInstance().setScreen(new net.tiew.operationWild.screen.entity.skins.OarfishSkinsScreen());
-            case "SlothEntity" -> Minecraft.getInstance().setScreen(new net.tiew.operationWild.screen.entity.skins.SlothSkinsScreen());
-            case "JellyfishEntity" -> Minecraft.getInstance().setScreen(new net.tiew.operationWild.screen.entity.skins.JellyfishSkinsScreen());
-            case "OrangutanEntity" -> Minecraft.getInstance().setScreen(new net.tiew.operationWild.screen.entity.skins.OrangutanSkinsScreen());
-            case "MoleEntity" -> Minecraft.getInstance().setScreen(new net.tiew.operationWild.screen.entity.skins.MoleSkinsScreen());
-            case "FennecEntity" -> Minecraft.getInstance().setScreen(new net.tiew.operationWild.screen.entity.skins.FennecSkinsScreen());
-            case "HammerheadSharkEntity" -> Minecraft.getInstance().setScreen(new HammerheadSharkSkinsScreen());
-            case "VultureEntity" -> Minecraft.getInstance().setScreen(new VultureSkinsScreen());
-            case "KomodoDragonEntity" -> Minecraft.getInstance().setScreen(new KomodoDragonSkinsScreen());
-            case "CassowaryEntity" -> Minecraft.getInstance().setScreen(new net.tiew.operationWild.screen.entity.skins.CassowarySkinsScreen());
-            case "RedPandaEntity"  -> Minecraft.getInstance().setScreen(new RedPandaSkinsScreen());
-            default -> Minecraft.getInstance().player.sendSystemMessage(
+        OWSkinsInterface screen = OWSkinScreens.create(entity.getType());
+        if (screen != null) {
+            Minecraft.getInstance().setScreen(screen);
+        } else {
+            Minecraft.getInstance().player.sendSystemMessage(
                     Component.translatable("tooltip.noSkins").withStyle(Style.EMPTY).withColor(0xFF0000));
         }
     }

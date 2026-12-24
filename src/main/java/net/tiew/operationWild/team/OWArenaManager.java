@@ -22,6 +22,8 @@ import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.core.OWArena;
 import net.tiew.operationWild.core.OWReputation;
 import net.tiew.operationWild.entity.OWEntity;
+import net.tiew.operationWild.manuscript.OWManuscriptLedger;
+import net.tiew.operationWild.manuscript.OWManuscriptNotice;
 import net.tiew.operationWild.networking.OWNetworkHandler;
 import net.tiew.operationWild.networking.packets.to_client.ArenaClashPacket;
 import net.tiew.operationWild.networking.packets.to_client.ArenaVictoryPacket;
@@ -121,6 +123,7 @@ public final class OWArenaManager {
             targetChief.sendSystemMessage(Component.translatable("owteams.arena.challenge.received.terrain",
                             mine.getTeamName(), terrainName)
                     .setStyle(Style.EMPTY.withColor(0xE8956A)));
+            OWManuscriptLedger.announceTribe(targetChief, OWManuscriptNotice.CHALLENGE, mine.getTeamName());
             syncTo(server, targetChief);
         }
         player.sendSystemMessage(Component.translatable("owteams.arena.challenge.sent.terrain",
@@ -174,6 +177,7 @@ public final class OWArenaManager {
         OWArenaChallenges.clearFor(mine.getTeamId());
         OWArenaChallenges.clearFor(challenger.getTeamId());
 
+        OWManuscriptLedger.announceTribe(otherChief, OWManuscriptNotice.MATCH, mine.getTeamName());
         for (ServerPlayer p : List.of(player, otherChief)) {
             p.sendSystemMessage(Component.translatable("owteams.arena.match.started.terrain",
                             Component.translatable(match.getTerrain().translationKey()))

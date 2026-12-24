@@ -130,8 +130,8 @@ public class MoleEntity extends OWEntity implements IOWEntity, IOWTamable, IOWCa
 
     private static final int SEDATION_WAKE_TICKS = 47;
     private static final int SOMNOLENCE_LOSS_INTERVAL_ASLEEP = 30;
-    private static final int FOOD_WANTED_MIN = 3;
-    private static final int FOOD_WANTED_MAX = 5;
+    public static final int FOOD_WANTED_MIN = 3;
+    public static final int FOOD_WANTED_MAX = 5;
     private static final float MAX_VITAL_ENERGY = 200f;
 
     private static final double SHOULDER_SIDE_OFFSET = 0.36;

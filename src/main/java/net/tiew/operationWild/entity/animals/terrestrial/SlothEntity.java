@@ -98,8 +98,8 @@ public class SlothEntity extends OWEntity implements IOWEntity, IOWTamable, IOWC
 
     private static final int SEDATION_WAKE_TICKS = 60;
     private static final int SOMNOLENCE_LOSS_INTERVAL_ASLEEP = 40;
-    private static final int FOOD_WANTED_MIN = 4;
-    private static final int FOOD_WANTED_MAX = 7;
+    public static final int FOOD_WANTED_MIN = 4;
+    public static final int FOOD_WANTED_MAX = 7;
     private static final float MAX_VITAL_ENERGY = 220f;
 
     private static final double CARRY_LEFT = 0.2;

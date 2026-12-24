@@ -119,11 +119,11 @@ public final class OWWikiTribesSection {
         overview.add("key_binding", keyBinding);
 
         JsonArray tabs = new JsonArray();
-        tabs.add(tab("dashboard", "OWTribeDashboardScreen", lang, LANG_PREFIX + "dashboard.title"));
-        tabs.add(tab("members", "OWTribePermissionsScreen", lang, LANG_PREFIX + "permissions.title"));
-        tabs.add(tab("reputation", "OWTribeReputationScreen", lang, LANG_PREFIX + "reputation.title"));
-        tabs.add(tab("arena", "OWTribeArenaScreen", lang, LANG_PREFIX + "arena.title"));
-        tabs.add(tab("champions", "OWTribeChampionsScreen", lang, LANG_PREFIX + "champions.title"));
+        tabs.add(tab("dashboard", "OWManuscriptTribeHome", lang, LANG_PREFIX + "dashboard.title"));
+        tabs.add(tab("members", "OWManuscriptTribePermissions", lang, LANG_PREFIX + "permissions.title"));
+        tabs.add(tab("reputation", "OWManuscriptTribeReputation", lang, LANG_PREFIX + "reputation.title"));
+        tabs.add(tab("arena", "OWManuscriptTribeArena", lang, LANG_PREFIX + "arena.title"));
+        tabs.add(tab("champions", "OWManuscriptTribeChampions", lang, LANG_PREFIX + "champions.title"));
         overview.add("tabs", tabs);
         return overview;
     }

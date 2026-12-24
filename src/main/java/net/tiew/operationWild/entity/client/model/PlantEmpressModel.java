@@ -286,7 +286,7 @@ public class PlantEmpressModel<T extends PlantEmpressEntity> extends Hierarchica
 
 
 	private void animateJaws(PlantEmpressEntity entity, float ageInTicks) {
-		if (entity.getPhase() != PlantEmpressEntity.PHASE_FIGHT) return;
+		if (entity.isPortrait() || entity.getPhase() != PlantEmpressEntity.PHASE_FIGHT) return;
 		ModelPart[] uppers = {this.mouthUp, this.mouthUp2, this.mouthUp3};
 		ModelPart[] lowers = {this.mouthDown, this.mouthDown2, this.mouthDown3};
 		for (int chain = 0; chain < 3; chain++) {

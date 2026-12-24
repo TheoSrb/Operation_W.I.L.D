@@ -141,7 +141,6 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(VenomousArrowModel.LAYER_LOCATION, VenomousArrowModel::createBodyLayer);
         event.registerLayerDefinition(SlingshotProjectileModel.LAYER_LOCATION, SlingshotProjectileModel::createBodyLayer);
 
-        event.registerLayerDefinition(AdventurerManuscriptModel.LAYER_LOCATION, AdventurerManuscriptModel::createBodyLayer);
 
 
         SkinRegistry.TigerSkins.registerAllLayerDefinitions(event);

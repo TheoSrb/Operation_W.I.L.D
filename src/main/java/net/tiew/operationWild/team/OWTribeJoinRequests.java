@@ -124,6 +124,7 @@ public final class OWTribeJoinRequests {
                     .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFFD700))));
             approver.sendSystemMessage(Component.literal("  ").append(approve)
                     .append(Component.literal("   ")).append(reject));
+            net.tiew.operationWild.manuscript.OWManuscriptLedger.announceTribe(approver, net.tiew.operationWild.manuscript.OWManuscriptNotice.REQUEST, name);
         }
 
         requester.sendSystemMessage(Component.translatable("owteams.request.sent", team.getTeamName())

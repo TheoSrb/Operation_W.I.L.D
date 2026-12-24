@@ -61,6 +61,7 @@ public record InvitePlayerToTribePacket(UUID targetPlayerUUID) implements Custom
             OWTribeInvites.put(target.getUUID(), team.getTeamId(), sp.getUUID(),
                     sp.getName().getString(), team.getTeamName());
 
+            net.tiew.operationWild.manuscript.OWManuscriptLedger.announceTribe(target, net.tiew.operationWild.manuscript.OWManuscriptNotice.INVITE, team.getTeamName());
             target.sendSystemMessage(Component.translatable("owteams.invite.received",
                     sp.getName().getString(), team.getTeamName())
                     .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(0xFFD700))));

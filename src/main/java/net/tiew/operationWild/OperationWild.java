@@ -48,7 +48,6 @@ import net.tiew.operationWild.screen.blocks.DNAAnalyserScreen;
 import net.tiew.operationWild.screen.blocks.SaddlerScreen;
 import net.tiew.operationWild.screen.entity.OWInventoryScreen;
 import net.tiew.operationWild.screen.entity.submarine.SubmarineInventoryScreen;
-import net.tiew.operationWild.screen.player.adventurer_manuscript.AdventurerManuscriptScreen;
 import net.tiew.operationWild.sound.OWSounds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Blocks;
@@ -238,19 +237,6 @@ public class OperationWild {
         }
     }
 
-    public static void addEntityToManuscript(EntityType<? extends OWEntity> entityType, int page, Player player) {
-        AdventurerManuscriptScreen.addEntityToManuscript(entityType, page, player);
-    }
-
-    public static int getMaxPageForEntityInManuscript(EntityType<? extends OWEntity> entityType) {
-        if (entityType == OWEntityRegistry.KODIAK.get()) {
-            return 4;
-        } else if (entityType == OWEntityRegistry.CROCODILE.get()) {
-            return 4;
-        }
-        return -1;
-    }
-
     @SubscribeEvent
     public void onRegisterCommands(RegisterCommandsEvent event) {
         OWCommands.AddExperienceCommand.register(event.getDispatcher());
@@ -363,7 +349,6 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.SEABUG_SHARD_1.get(), SeaBugShard1Renderer::new);
             EntityRenderers.register(OWEntityRegistry.SEABUG_SHARD_2.get(), SeaBugShard2Renderer::new);
 
-            EntityRenderers.register(OWEntityRegistry.ADVENTURER_MANUSCRIPT.get(), AdventurerManuscriptRenderer::new);
 
             EntityRenderers.register(OWEntityRegistry.SOUL_GHOST.get(), SoulGhostRenderer::new);
 

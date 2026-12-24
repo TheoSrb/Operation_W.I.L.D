@@ -30,8 +30,8 @@ public class OWDailyQuestToast implements Toast {
     private static final int RIM_DARK = 0xFF140F0B;
     private static final int SLOT = 0xFF130F0B;
     private static final int SLOT_EDGE = 0xFF3A3024;
-    static final int TEXT = 0xFFF4EBDD;
-    static final int MUTED = 0xFFB3A07F;
+    public static final int TEXT = 0xFFF4EBDD;
+    public static final int MUTED = 0xFFB3A07F;
     private static final int GAIN = 0xFF9BE36A;
     static final int GOLD = 0xFFF6C94E;
     private static final int GOLD_DARK = 0xFF9A6E1C;
@@ -120,7 +120,7 @@ public class OWDailyQuestToast implements Toast {
         return timeSinceLastVisible < DISPLAY_MS ? Visibility.SHOW : Visibility.HIDE;
     }
 
-    static void drawPanel(GuiGraphics g, int W, int H, int accent) {
+    public static void drawPanel(GuiGraphics g, int W, int H, int accent) {
         g.fill(1, 0, W - 1, H, OUTLINE);
         g.fill(0, 1, W, H - 1, OUTLINE);
         g.fill(1, 1, W - 1, H - 1, BODY);
@@ -132,11 +132,15 @@ public class OWDailyQuestToast implements Toast {
     }
 
     static void drawIconSlot(GuiGraphics g, int H) {
+        drawSlot(g, H);
+        g.blit(ICON, 9, (H - 20) / 2 + 2, 176, 48, 16, 16);
+    }
+
+    public static void drawSlot(GuiGraphics g, int H) {
         int x = 7;
         int y = (H - 20) / 2;
         g.fill(x, y, x + 20, y + 20, SLOT_EDGE);
         g.fill(x + 1, y + 1, x + 19, y + 19, SLOT);
-        g.blit(ICON, x + 2, y + 2, 176, 48, 16, 16);
     }
 
     private static void drawBar(GuiGraphics g, float before, float now) {
@@ -178,7 +182,7 @@ public class OWDailyQuestToast implements Toast {
         }
     }
 
-    private static Component fit(Font font, Component text, int width) {
+    public static Component fit(Font font, Component text, int width) {
         if (font.width(text) <= width) return text;
         return Component.literal(font.plainSubstrByWidth(text.getString(), width - font.width("…")) + "…");
     }

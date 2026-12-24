@@ -1,0 +1,83 @@
+package net.tiew.operationWild.screen.entity;
+
+import net.minecraft.world.entity.EntityType;
+import net.tiew.operationWild.entity.OWEntityRegistry;
+import net.tiew.operationWild.screen.entity.skins.BoaSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.CassowarySkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.CrocodileSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.ElephantSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.FennecSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.GorillaSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.HammerheadSharkSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.HippopotamusSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.JellyfishSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.KangarooSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.KodiakSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.KomodoDragonSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.LionSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.MantaSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.MoleSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.OarfishSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.OrangutanSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.RedPandaSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.RhinocerosSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.SlothSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.TigerSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.VultureSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.WalrusSkinsScreen;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
+
+public final class OWSkinScreens {
+
+    private static final class Table {
+        private static final Map<EntityType<?>, Supplier<OWSkinsInterface>> SCREENS = new HashMap<>();
+
+        static {
+            SCREENS.put(OWEntityRegistry.KODIAK.get(), KodiakSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.TIGER.get(), TigerSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.CROCODILE.get(), CrocodileSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.BOA.get(), BoaSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.KANGAROO.get(), KangarooSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.ELEPHANT.get(), ElephantSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.GORILLA.get(), GorillaSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.HIPPOPOTAMUS.get(), HippopotamusSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.LION.get(), LionSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.RHINOCEROS.get(), RhinocerosSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.WALRUS.get(), WalrusSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.MANTA.get(), MantaSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.OARFISH.get(), OarfishSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.SLOTH.get(), SlothSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.JELLYFISH.get(), JellyfishSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.ORANGUTAN.get(), OrangutanSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.MOLE.get(), MoleSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.FENNEC.get(), FennecSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.HAMMERHEAD_SHARK.get(), HammerheadSharkSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.VULTURE.get(), VultureSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.KOMODO_DRAGON.get(), KomodoDragonSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.CASSOWARY.get(), CassowarySkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.RED_PANDA.get(), RedPandaSkinsScreen::new);
+        }
+    }
+
+    private static final Map<EntityType<?>, List<OWSkinsInterface.SkinEntry>> CATALOGUES = new HashMap<>();
+
+    private OWSkinScreens() {
+    }
+
+    public static @Nullable OWSkinsInterface create(EntityType<?> type) {
+        Supplier<OWSkinsInterface> screen = Table.SCREENS.get(type);
+        return screen == null ? null : screen.get();
+    }
+
+    public static List<OWSkinsInterface.SkinEntry> catalogue(EntityType<?> type) {
+        return CATALOGUES.computeIfAbsent(type, key -> {
+            OWSkinsInterface screen = create(key);
+            return screen == null ? List.of() : screen.catalogue();
+        });
+    }
+}

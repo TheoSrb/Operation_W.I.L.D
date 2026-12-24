@@ -51,7 +51,7 @@ public class OWNetworkHandler {
         registrar.playToServer(RerollDailyQuestPacket.TYPE, RerollDailyQuestPacket.STREAM_CODEC, RerollDailyQuestPacket::handle);
         registrar.playToServer(SendUltimateCapacityPacket.TYPE, SendUltimateCapacityPacket.STREAM_CODEC, SendUltimateCapacityPacket::handle);
         registrar.playToServer(CreateNewFilePacket.TYPE, CreateNewFilePacket.STREAM_CODEC, CreateNewFilePacket::handle);
-        registrar.playToServer(CheckManuscriptEntityPacket.TYPE, CheckManuscriptEntityPacket.STREAM_CODEC, CheckManuscriptEntityPacket::handle);
+        registrar.playToServer(ManuscriptActionPacket.TYPE, ManuscriptActionPacket.STREAM_CODEC, ManuscriptActionPacket::handle);
         registrar.playToServer(OWEntityGrabManagerPacket.TYPE, OWEntityGrabManagerPacket.STREAM_CODEC, OWEntityGrabManagerPacket::handle);
         registrar.playToServer(OWCraftSaddlePacket.TYPE, OWCraftSaddlePacket.STREAM_CODEC, OWCraftSaddlePacket::handle);
         registrar.playToServer(OWNameEntityPacket.TYPE, OWNameEntityPacket.STREAM_CODEC, OWNameEntityPacket::handle);
@@ -125,7 +125,7 @@ public class OWNetworkHandler {
         registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.TarantulaCocoonPacket.TYPE,
                 net.tiew.operationWild.networking.packets.to_client.TarantulaCocoonPacket.STREAM_CODEC,
                 net.tiew.operationWild.networking.packets.to_client.TarantulaCocoonPacket::handle);
-        registrar.playToClient(AddEntityToManuscriptPacket.TYPE, AddEntityToManuscriptPacket.STREAM_CODEC, AddEntityToManuscriptPacket::handle);
+        registrar.playToClient(SyncManuscriptPacket.TYPE, SyncManuscriptPacket.STREAM_CODEC, SyncManuscriptPacket::handle);
         registrar.playToClient(OpenChooseNameScreen.TYPE, OpenChooseNameScreen.STREAM_CODEC, (packet, context) -> OpenChooseNameScreenHandler.handle(packet, context));
         registrar.playToClient(TigerLeapStatePacket.TYPE, TigerLeapStatePacket.STREAM_CODEC, TigerLeapStatePacket::handle);
         registrar.playToClient(OWAttackRejectedPacket.TYPE, OWAttackRejectedPacket.STREAM_CODEC, OWAttackRejectedPacket::handle);

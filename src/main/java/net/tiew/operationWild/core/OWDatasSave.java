@@ -16,22 +16,13 @@ public class OWDatasSave {
 
     public static Properties owDatas = new Properties();
 
-    private static void registerAnimal(Properties properties, String animal) {
-        properties.setProperty(animal, "true");
-    }
-
-    public static void addToManuscript(Properties properties, String animal) {
-        registerAnimal(properties, animal);
-        updateFile(properties);
-    }
-
     // =========================================================================
     // Chargement / sauvegarde
     // =========================================================================
     // NOTE : l'Expérience d'Apprivoisement (par joueur → OWTamingXp) et les skins débloqués (par pet,
     // stockés sur l'entité → OWEntity#unlockSkin) ne passent plus par ce fichier local : ils sont
     // désormais serveur-autoritaires. Ce fichier ne conserve que les données purement client
-    // (manuscrit, quêtes cosmétiques, avertissement dev).
+    // (quêtes cosmétiques, avertissement dev).
 
     public static void loadFromFile() {
         String worldName = ClientEvents.getWorldName(Minecraft.getInstance().player);

@@ -1205,6 +1205,10 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         return 0;
     }
 
+    public boolean isDefaultSkin(int skinIndex) {
+        return skinIndex == this.getDefaultSkinIndex();
+    }
+
     public void changeSkin(int skinIndex, boolean playingEffects) {
         this.entityData.set(SKIN_INDEX, skinIndex);
         if (playingEffects) playSkinChangeEffect();
@@ -4060,6 +4064,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             if (srv != null) {
                 net.tiew.operationWild.team.OWReputationData.get(srv).removeEntity(this.getUUID());
                 net.tiew.operationWild.waypoint.OWWaypointData.get(srv).remove(this.getUUID());
+                net.tiew.operationWild.manuscript.OWManuscriptLedger.get(srv).forget(this.getUUID());
             }
         }
         super.remove(reason);
@@ -4258,7 +4263,10 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             }
             if ((this.tickCount + this.getId()) % 20 == 0) {
                 net.minecraft.server.MinecraftServer srv = this.level().getServer();
-                if (srv != null) net.tiew.operationWild.waypoint.OWWaypointData.get(srv).upsert(this);
+                if (srv != null) {
+                    net.tiew.operationWild.waypoint.OWWaypointData.get(srv).upsert(this);
+                    net.tiew.operationWild.manuscript.OWManuscriptLedger.get(srv).record(this);
+                }
             }
             this.fearHandler.tick();
             if (this.usesAggressiveTaming()) this.aggressiveTaming.tick();
@@ -5338,6 +5346,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             net.minecraft.server.MinecraftServer srv = this.level().getServer();
             if (srv != null) {
                 net.tiew.operationWild.waypoint.OWWaypointData.get(srv).remove(this.getUUID());
+                net.tiew.operationWild.manuscript.OWManuscriptLedger.get(srv).forget(this.getUUID());
                 net.tiew.operationWild.team.OWReputationData.get(srv).removeEntity(this.getUUID());
             }
         }

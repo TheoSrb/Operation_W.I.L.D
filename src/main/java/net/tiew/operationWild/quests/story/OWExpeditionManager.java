@@ -23,6 +23,8 @@ import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.core.OWCurrency;
 import net.tiew.operationWild.core.OWTamingXp;
+import net.tiew.operationWild.manuscript.OWManuscriptLedger;
+import net.tiew.operationWild.manuscript.OWManuscriptNotice;
 import net.tiew.operationWild.networking.OWNetworkHandler;
 import net.tiew.operationWild.networking.packets.to_client.SyncExpeditionCrewPacket;
 import net.tiew.operationWild.networking.packets.to_client.SyncStoryQuestsPacket;
@@ -177,6 +179,8 @@ public final class OWExpeditionManager {
         if (first) {
             OWCurrency.grantWildCoins(player, quest.coinReward());
             OWTamingXp.grantTamingXp(player, quest.tamingXpReward());
+            OWStoryQuest next = OWStoryQuest.byIndex(quest.ordinal() + 1);
+            if (next != null) OWManuscriptLedger.announce(player, OWManuscriptNotice.QUEST, next.getSerializedName(), next.title());
         }
         sync(player);
     }

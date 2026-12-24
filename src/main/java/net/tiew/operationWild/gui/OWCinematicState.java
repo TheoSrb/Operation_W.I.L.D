@@ -22,7 +22,7 @@ public final class OWCinematicState {
      */
     private static final long CHEST_MAX_MS = 30_000L;
 
-    /** Ouverture de coffre en cours (piloté par {@code OWTribeArenaScreen}). */
+    /** Ouverture de coffre en cours (piloté par {@link OWArenaChestOpening}). */
     private static volatile boolean chestOpening = false;
     private static volatile long chestOpeningSince = 0L;
 

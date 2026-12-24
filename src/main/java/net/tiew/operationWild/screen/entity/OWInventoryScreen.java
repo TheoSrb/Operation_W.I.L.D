@@ -375,7 +375,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
     }
 
     private static final int CATEGORY_BADGE_X = 124;
-    private static final String[][] CATEGORY_GLYPHS = {
+    public static final String[][] CATEGORY_GLYPHS = {
             {"....#...", "...###..", "....#...", "..#.#.#.", "...###..", "....#...", "....#...", "...###.."},
             {"...##...", "..#.##..", ".#..###.", "#...####", "#...####", ".#..###.", "..#.##..", "...##..."},
             {"#......#", ".#....#.", "..#..#..", "...##...", "...##...", "..#..#..", ".##..##.", "##....##"}

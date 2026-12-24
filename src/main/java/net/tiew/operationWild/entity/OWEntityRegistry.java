@@ -101,7 +101,6 @@ public class OWEntityRegistry {
     public static final DeferredHolder<EntityType<?>, EntityType<ThrownRockEntity>> THROWN_ROCK = ENTITY_TYPES.register("thrown_rock", () -> EntityType.Builder.<ThrownRockEntity>of(ThrownRockEntity::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(10).updateInterval(1).build("thrown_rock"));
 
 
-    public static final DeferredHolder<EntityType<?>, EntityType<AdventurerManuscript>> ADVENTURER_MANUSCRIPT = ENTITY_TYPES.register("adventurer_manuscript", () -> EntityType.Builder.<AdventurerManuscript>of(AdventurerManuscript::new, MobCategory.MISC).sized(0.5f, 0.5f).build("adventurer_manuscript"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<SoulGhostEntity>> SOUL_GHOST = ENTITY_TYPES.register("soul_ghost", () -> EntityType.Builder.<SoulGhostEntity>of(SoulGhostEntity::new, MobCategory.MISC).sized(1.0f, 1.0f).clientTrackingRange(12).build("soul_ghost"));
 
@@ -226,17 +225,4 @@ public class OWEntityRegistry {
                     .updateInterval(4)
                     .sized(1.4f, 0.5f)
                     .build("feast_pile"));
-
-
-
-
-
-
-    public static EntityType<? extends OWEntity> getEntityTypeFromName(String name) {
-        switch (name) {
-            case "kodiak": return OWEntityRegistry.KODIAK.get();
-            case "crocodile": return OWEntityRegistry.CROCODILE.get();
-            default: return null;
-        }
-    }
 }

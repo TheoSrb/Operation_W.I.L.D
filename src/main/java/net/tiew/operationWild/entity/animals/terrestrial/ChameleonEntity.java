@@ -100,8 +100,8 @@ public class ChameleonEntity extends OWEntity implements IOWEntity, IOWTamable, 
 
     private static final int SEDATION_WAKE_TICKS = 40;
     private static final int SOMNOLENCE_LOSS_INTERVAL_ASLEEP = 30;
-    private static final int FOOD_WANTED_MIN = 3;
-    private static final int FOOD_WANTED_MAX = 6;
+    public static final int FOOD_WANTED_MIN = 3;
+    public static final int FOOD_WANTED_MAX = 6;
     private static final float MAX_VITAL_ENERGY = 250f;
 
     private static final double SHOULDER_HEIGHT = 1.406;

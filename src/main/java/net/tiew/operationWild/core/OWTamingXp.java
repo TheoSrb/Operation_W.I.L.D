@@ -1,7 +1,11 @@
 package net.tiew.operationWild.core;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.tiew.operationWild.manuscript.OWManuscriptLedger;
+import net.tiew.operationWild.manuscript.OWManuscriptNotice;
 import net.tiew.operationWild.networking.OWNetworkHandler;
 import net.tiew.operationWild.networking.packets.to_client.OWTamingXpSyncPacket;
 
@@ -42,7 +46,13 @@ public final class OWTamingXp {
     public static void grantTamingXp(ServerPlayer player, double amount) {
         if (amount <= 0) return;
         addTamingXp(player, amount);
-        OWSaddlerUnlocks.refresh(player);
+        int known = OWSaddlerUnlocks.getMask(player);
+        int unlocked = OWSaddlerUnlocks.refresh(player) & ~known;
+        for (int i = 0; i < OWSaddleRecipes.all().size(); i++) {
+            if (!OWSaddlerUnlocks.isUnlocked(unlocked, i)) continue;
+            Item saddle = OWSaddleRecipes.all().get(i).result().get();
+            OWManuscriptLedger.announce(player, OWManuscriptNotice.SADDLE, BuiltInRegistries.ITEM.getKey(saddle).toString(), saddle.getDescription());
+        }
         syncTamingXp(player);
     }
 

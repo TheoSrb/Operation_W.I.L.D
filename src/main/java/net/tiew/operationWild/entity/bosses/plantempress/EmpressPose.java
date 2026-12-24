@@ -43,7 +43,7 @@ public final class EmpressPose {
     public static Composition compose(PlantEmpressEntity e, float partialTick) {
         EmpressRig rig = EmpressRig.get();
         Composition c = new Composition();
-        float now = e.level().getGameTime() + partialTick;
+        float now = e.isPortrait() ? e.getIdleEpoch() : e.level().getGameTime() + partialTick;
         int phase = e.getPhase();
         float death = phase == PlantEmpressEntity.PHASE_DYING ? smooth((now - e.getPhaseStart()) / DEATH_FADE_TICKS) : 0f;
         float live = 1f - death;

@@ -125,9 +125,11 @@ public final class OWClientHooks {
         }
     }
 
-    /** Marque le carnet comme notifié côté client. */
-    public static void setBookNotified() {
-        ClientEvents.isNotifiedOWBook = true;
+    public static void notifyBook(net.tiew.operationWild.networking.packets.to_client.BookNotificationPacket packet) {
+        if (packet.notice().news() != null) ClientEvents.isNotifiedOWBook = true;
+        if (packet.notice() == net.tiew.operationWild.manuscript.OWManuscriptNotice.SKIN) return;
+        Minecraft.getInstance().getToasts().addToast(new net.tiew.operationWild.screen.manuscript.OWManuscriptToast(
+                packet.notice(), packet.icon(), packet.subject()));
     }
 
     /** Déclenche l'effet visuel de tir au cœur sur l'entité donnée. */

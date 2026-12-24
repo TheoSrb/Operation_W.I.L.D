@@ -58,7 +58,8 @@ import net.tiew.operationWild.quests.CosmeticsQuestsRegistry;
 import net.tiew.operationWild.entity.animals.aquatic.CrocodileEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.*;
 import net.tiew.operationWild.networking.ClientKillData;
-import net.tiew.operationWild.screen.player.adventurer_manuscript.AdventurerManuscriptScreen;
+import net.tiew.operationWild.screen.manuscript.OWManuscriptScreen;
+import net.tiew.operationWild.screen.manuscript.OWManuscriptSection;
 import net.tiew.operationWild.entity.variants.TigerVariant;
 import net.tiew.operationWild.particle.OWParticles;
 import org.joml.Quaternionf;
@@ -149,6 +150,7 @@ public class ClientEvents {
         // Waypoints : rien à sauvegarder ici, la sauvegarde du monde s'en est déjà chargée. On se
         // contente de tout oublier, pour que la partie suivante ne puisse hériter de rien.
         net.tiew.operationWild.waypoint.OWClientWaypoints.clear();
+        net.tiew.operationWild.client.OWClientManuscript.clear();
         computedClusters.clear();
         clusterPopSmoothed.clear();
         waypointStates.clear();
@@ -239,25 +241,30 @@ public class ClientEvents {
                 OWNetworkHandler.sendToServer(new OpenOWInventoryPacket());
             }
         }
-        if (minecraft.player != null && OWKeysBinding.OW_ENTITY_JOURNAL.isDown()) {
-            minecraft.setScreen(new AdventurerManuscriptScreen());
-            isNotifiedOWBook = false;
-            minecraft.player.playSound(SoundEvents.BOOK_PAGE_TURN);
+        if (minecraft.player != null && OWKeysBinding.OW_ENTITY_JOURNAL.isDown()
+                && event.getAction() == GLFW.GLFW_PRESS
+                && minecraft.screen == null
+                && !OWIndicationOverlay.isActive()) {
+            openBook(minecraft, OWManuscriptSection.HOME);
         }
         // Menu de tribu (touche T) : demande les données au serveur puis ouvre l'écran.
         if (minecraft.player != null && OWKeysBinding.OW_TRIBE_MENU.isDown()
                 && event.getAction() == GLFW.GLFW_PRESS
                 && minecraft.screen == null
                 && !OWIndicationOverlay.isActive()) {
-            OWNetworkHandler.sendToServer(new net.tiew.operationWild.networking.packets.to_server.OpenTribeMenuPacket());
-            minecraft.setScreen(new net.tiew.operationWild.screen.tribe.OWTribeMenuScreen());
+            openBook(minecraft, OWManuscriptSection.TRIBE);
         }
         if (minecraft.player != null && OWKeysBinding.OW_STORY_QUESTS.isDown()
                 && event.getAction() == GLFW.GLFW_PRESS
                 && minecraft.screen == null
                 && !OWIndicationOverlay.isActive()) {
-            minecraft.setScreen(new net.tiew.operationWild.screen.quests.OWStoryQuestScreen());
+            openBook(minecraft, OWManuscriptSection.QUESTS);
         }
+    }
+
+    private static void openBook(Minecraft minecraft, OWManuscriptSection section) {
+        minecraft.setScreen(new OWManuscriptScreen(section));
+        minecraft.player.playSound(SoundEvents.BOOK_PAGE_TURN);
     }
 
     @SubscribeEvent
@@ -284,6 +291,7 @@ public class ClientEvents {
         // Waypoints : rien n'est deviné ni relu sur le disque du client. On repart d'une mémoire
         // vierge, que le serveur du monde où l'on vient d'entrer remplira lui-même.
         net.tiew.operationWild.waypoint.OWClientWaypoints.clear();
+        net.tiew.operationWild.client.OWClientManuscript.clear();
         waypointStates.clear();
         computedWaypoints.clear();
         computedClusters.clear();

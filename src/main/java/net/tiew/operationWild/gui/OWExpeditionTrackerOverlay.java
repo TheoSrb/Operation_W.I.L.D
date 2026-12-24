@@ -7,6 +7,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -16,13 +17,14 @@ import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.client.OWClientStoryQuests;
 import net.tiew.operationWild.networking.packets.to_client.SyncStoryQuestsPacket;
 import net.tiew.operationWild.quests.story.OWStoryChapter;
-import net.tiew.operationWild.screen.quests.OWStoryQuestScreen;
 
 import java.util.Locale;
 
 @EventBusSubscriber(modid = OperationWild.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
 public final class OWExpeditionTrackerOverlay {
 
+    private static final ResourceLocation ICONS =
+            ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/gui/story_quests/icons.png");
     private static final int X = 6;
     private static final int Y = 6;
     private static final int PADDING = 5;
@@ -55,7 +57,17 @@ public final class OWExpeditionTrackerOverlay {
             textX += 14;
         }
         g.drawString(font, objective, textX, Y + 17, 0xFFE8E8E8);
-        OWStoryQuestScreen.renderSegments(g, X + PADDING, Y + 29, w - PADDING * 2, active.chapter());
+        renderSegments(g, X + PADDING, Y + 29, w - PADDING * 2, active.chapter());
+    }
+
+    private static void renderSegments(GuiGraphics g, int x, int y, int w, OWStoryChapter chapter) {
+        int size = (w - (OWStoryChapter.COUNT - 1) * 2) / OWStoryChapter.COUNT;
+        for (int i = 0; i < OWStoryChapter.COUNT; i++) {
+            int sx = x + i * (size + 2);
+            int color = i < chapter.ordinal() ? 0xFF6CC24A : i == chapter.ordinal() ? 0xFFF2C14E : 0xFF5A5A5A;
+            g.fill(sx, y, sx + size, y + 3, color);
+            g.fill(sx, y + 2, sx + size, y + 3, 0x50000000);
+        }
     }
 
     private static Component objective(LocalPlayer player, SyncStoryQuestsPacket.Active active, boolean pointing) {
@@ -77,7 +89,7 @@ public final class OWExpeditionTrackerOverlay {
         g.pose().translate(x, y, 0.0F);
         g.pose().mulPose(Axis.ZP.rotationDegrees(Mth.wrapDegrees(bearing - player.getViewYRot(partial))));
         g.pose().translate(-4.5F, -4.5F, 0.0F);
-        g.blit(OWStoryQuestScreen.ICONS, 0, 0, 32, 0, 9, 9, 64, 32);
+        g.blit(ICONS, 0, 0, 32, 0, 9, 9, 64, 32);
         g.pose().popPose();
     }
 }

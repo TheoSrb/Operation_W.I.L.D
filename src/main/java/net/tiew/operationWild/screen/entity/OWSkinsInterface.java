@@ -202,7 +202,29 @@ public class OWSkinsInterface extends Screen {
         return 0xc4def2;
     }
 
-    private Component getUnlockDescription(SkinInfo info) {
+    public record SkinEntry(int index, SkinInfo info, int rarityColor, int rarityRow) {
+    }
+
+    public List<SkinEntry> catalogue() {
+        createAndAddButtons();
+        List<SkinEntry> entries = new ArrayList<>();
+        collectSkins(entries, COMMON_SKIN, 3);
+        collectSkins(entries, RARE_SKIN, 2);
+        collectSkins(entries, HALLOWEEN_SKIN, 1);
+        collectSkins(entries, EPIC_SKIN, 1);
+        collectSkins(entries, LEGENDARY_SKIN, 0);
+        return entries;
+    }
+
+    private void collectSkins(List<SkinEntry> entries, List<Button> buttons, int rarityRow) {
+        for (Button button : buttons) {
+            int index = getSkinIndexForButton(button);
+            SkinInfo info = getSkinInfo(index);
+            if (index > 0 && info != null) entries.add(new SkinEntry(index, info, getRarityColor(index), rarityRow));
+        }
+    }
+
+    public static Component getUnlockDescription(SkinInfo info) {
         return switch (info.unlockType) {
             case FREE -> Component.translatable("tooltip.skinUnlockFree");
             case LEVEL -> Component.translatable("tooltip.skinUnlockLevel", info.unlockValue);
@@ -321,6 +343,7 @@ public class OWSkinsInterface extends Screen {
     }
 
     protected void addButtonsToList() {
+        if (this.buttonList == null) return;
         this.buttonList.clearEntries();
         addCategoryGroup(buildLegendaryOrdered());
         addCategoryGroup(HALLOWEEN_SKIN);
