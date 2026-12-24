@@ -16924,6 +16924,8 @@
               "minecraft:lily_pad",
               "minecraft:kelp",
               "minecraft:seagrass",
+              "ow:red_algae",
+              "ow:purple_algae",
               "minecraft:carrot",
               "minecraft:beetroot",
               "minecraft:pumpkin",
@@ -34019,6 +34021,23 @@
         "ULTIMATE_KILLS_REQUIRED": 5
       },
       "cosmetics": [],
+      "crafting_uses": [
+        {
+          "type": "minecraft:crafting_shaped",
+          "id": "ow:primitive_electric_mace",
+          "ingredients": [
+            "minecraft:stick",
+            "ow:plant_fiber",
+            "minecraft:logs",
+            "ow:stinging_filament"
+          ],
+          "result": "ow:primitive_electric_mace",
+          "result_count": 1,
+          "result_names": {
+            "fr_fr": "Massue électrique primitive"
+          }
+        }
+      ],
       "gameplay": {
         "allows_unowned_piloting": false,
         "archetype": {
@@ -43841,6 +43860,74 @@
       "translation_key": "item.ow.jade_boots"
     },
     {
+      "armor": {
+        "material": "ow:primitive_diving_suit",
+        "slot": "head"
+      },
+      "class": "DivingSuitItem",
+      "fire_resistant": false,
+      "id": "ow:primitive_diving_helmet",
+      "max_damage": 165,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Casque de scaphandre primitif"
+      },
+      "path": "primitive_diving_helmet",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.primitive_diving_helmet"
+    },
+    {
+      "armor": {
+        "material": "ow:primitive_diving_suit",
+        "slot": "chest"
+      },
+      "class": "DivingSuitItem",
+      "fire_resistant": false,
+      "id": "ow:primitive_diving_chestplate",
+      "max_damage": 240,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Plastron de scaphandre primitif"
+      },
+      "path": "primitive_diving_chestplate",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.primitive_diving_chestplate"
+    },
+    {
+      "armor": {
+        "material": "ow:primitive_diving_suit",
+        "slot": "legs"
+      },
+      "class": "DivingSuitItem",
+      "fire_resistant": false,
+      "id": "ow:primitive_diving_leggings",
+      "max_damage": 225,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Jambières de scaphandre primitif"
+      },
+      "path": "primitive_diving_leggings",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.primitive_diving_leggings"
+    },
+    {
+      "armor": {
+        "material": "ow:primitive_diving_suit",
+        "slot": "feet"
+      },
+      "class": "DivingSuitItem",
+      "fire_resistant": false,
+      "id": "ow:primitive_diving_boots",
+      "max_damage": 195,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bottes de scaphandre primitif"
+      },
+      "path": "primitive_diving_boots",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.primitive_diving_boots"
+    },
+    {
       "class": "PrimitiveSpearItem",
       "fire_resistant": false,
       "id": "ow:primitive_spear",
@@ -43865,6 +43952,19 @@
       "path": "primitive_boomerang",
       "rarity": "COMMON",
       "translation_key": "item.ow.primitive_boomerang"
+    },
+    {
+      "class": "PrimitiveElectricMaceItem",
+      "fire_resistant": false,
+      "id": "ow:primitive_electric_mace",
+      "max_damage": 211,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Massue électrique primitive"
+      },
+      "path": "primitive_electric_mace",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.primitive_electric_mace"
     },
     {
       "class": "PrimitiveSlingshotItem",
@@ -47143,7 +47243,7 @@
   "meta": {
     "generator": "OW Wiki Data",
     "languages": {
-      "fr_fr": 2023
+      "fr_fr": 2029
     },
     "mod_id": "ow",
     "mod_version": "0.0.1",
@@ -50926,6 +51026,48 @@
     },
     {
       "type": "minecraft:crafting_shaped",
+      "id": "ow:primitive_electric_mace",
+      "ingredients": [
+        "minecraft:stick",
+        "ow:plant_fiber",
+        "minecraft:logs",
+        "ow:stinging_filament"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "*": {
+            "item": "minecraft:stick"
+          },
+          "F": {
+            "item": "ow:plant_fiber"
+          },
+          "L": {
+            "tag": "minecraft:logs"
+          },
+          "T": {
+            "item": "ow:stinging_filament"
+          }
+        },
+        "pattern": [
+          "TLT",
+          "FTF",
+          " * "
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:primitive_electric_mace"
+        }
+      },
+      "result": "ow:primitive_electric_mace",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Massue électrique primitive"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shaped",
       "id": "ow:primitive_slingshot",
       "ingredients": [
         "minecraft:stick",
@@ -54350,6 +54492,8 @@
           "minecraft:lily_pad",
           "minecraft:kelp",
           "minecraft:seagrass",
+          "ow:red_algae",
+          "ow:purple_algae",
           "minecraft:carrot",
           "minecraft:beetroot",
           "minecraft:pumpkin",

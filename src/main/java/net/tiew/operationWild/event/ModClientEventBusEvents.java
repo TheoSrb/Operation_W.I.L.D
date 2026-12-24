@@ -18,6 +18,7 @@ import net.tiew.operationWild.entity.client.render.BoaTailPartRenderer;
 import net.tiew.operationWild.entity.client.render.CrocodileTailPartRenderer;
 import net.tiew.operationWild.entity.client.skin.SkinRegistry;
 import net.tiew.operationWild.item.OWItems;
+import net.tiew.operationWild.item.client.DivingSuitClientExtensions;
 import net.tiew.operationWild.item.client.SyringeRifleClientExtensions;
 
 @OnlyIn(Dist.CLIENT)
@@ -43,10 +44,13 @@ public class ModClientEventBusEvents {
     @SubscribeEvent
     public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
         event.registerItem(new SyringeRifleClientExtensions(), OWItems.SYRINGE_RIFLE.get(), OWItems.SYRINGE_RIFLE_SPY_GLASS.get());
+        event.registerItem(new DivingSuitClientExtensions(), OWItems.PRIMITIVE_DIVING_HELMET.get(), OWItems.PRIMITIVE_DIVING_CHESTPLATE.get(),
+                OWItems.PRIMITIVE_DIVING_LEGGINGS.get(), OWItems.PRIMITIVE_DIVING_BOOTS.get());
     }
 
     @SubscribeEvent
     public static void addChameleonCamouflageLayers(EntityRenderersEvent.AddLayers event) {
+        DivingSuitClientExtensions.bake(event);
         for (net.minecraft.client.resources.PlayerSkin.Model skin : event.getSkins()) {
             if (event.getSkin(skin) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer playerRenderer) {
                 playerRenderer.addLayer(new net.tiew.operationWild.entity.client.layer.ChameleonCamouflageLayer<>(playerRenderer));
@@ -68,6 +72,7 @@ public class ModClientEventBusEvents {
 
     @SubscribeEvent
     public static void registerLayer(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(DivingSuitModel.LAYER_LOCATION, DivingSuitModel::createBodyLayer);
         event.registerLayerDefinition(CrocodileModel.LAYER_LOCATION, CrocodileModel::createBodyLayer);
         event.registerLayerDefinition(OrcaModel.LAYER_LOCATION, OrcaModel::createBodyLayer);
         event.registerLayerDefinition(KodiakModel.LAYER_LOCATION, KodiakModel::createBodyLayer);

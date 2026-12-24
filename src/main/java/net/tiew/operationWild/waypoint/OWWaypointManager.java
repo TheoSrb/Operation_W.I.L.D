@@ -27,7 +27,7 @@ public final class OWWaypointManager {
     public static void syncTo(MinecraftServer server, ServerPlayer player) {
         if (server == null || player == null) return;
         OWWaypointData data = OWWaypointData.get(server);
-        OWNetworkHandler.sendToClient(new SyncWaypointsPacket(data.entriesFor(player.getUUID())), player);
+        OWNetworkHandler.sendToClient(new SyncWaypointsPacket(data.entriesFor(server, player.getUUID())), player);
         lastSentRevision.put(player.getUUID(), data.revisionOf(player.getUUID()));
     }
 

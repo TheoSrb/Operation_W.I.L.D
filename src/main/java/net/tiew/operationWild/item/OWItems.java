@@ -3,6 +3,7 @@ package net.tiew.operationWild.item;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.tiew.operationWild.entity.misc.SubmarineModule;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.block.OWBlocks;
@@ -61,6 +62,27 @@ public class OWItems {
 
 
     public static final DeferredHolder<Item, Item> BATTERY = ITEMS.register("battery", () -> new Item(new Item.Properties().stacksTo(16).durability(100)));
+    public static final DeferredHolder<Item, Item> HULL_REINFORCEMENT_MODULE_1 = ITEMS.register("hull_reinforcement_module_1", () -> new SubmarineModuleItem(SubmarineModule.HULL_REINFORCEMENT_1, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> HORIZONTAL_BOOST_MODULE = ITEMS.register("horizontal_boost_module", () -> new SubmarineModuleItem(SubmarineModule.HORIZONTAL_BOOST, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> HULL_REINFORCEMENT_MODULE_2 = ITEMS.register("hull_reinforcement_module_2", () -> new SubmarineModuleItem(SubmarineModule.HULL_REINFORCEMENT_2, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> ELECTRIC_INSULATION_MODULE = ITEMS.register("electric_insulation_module", () -> new SubmarineModuleItem(SubmarineModule.ELECTRIC_INSULATION, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> POWER_SAVER_MODULE = ITEMS.register("power_saver_module", () -> new SubmarineModuleItem(SubmarineModule.POWER_SAVER, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> RECHARGE_TURBINE_MODULE = ITEMS.register("recharge_turbine_module", () -> new SubmarineModuleItem(SubmarineModule.RECHARGE_TURBINE, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> AUTO_REPAIR_MODULE = ITEMS.register("auto_repair_module", () -> new SubmarineModuleItem(SubmarineModule.AUTO_REPAIR, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> LONG_RANGE_LIGHTS_MODULE = ITEMS.register("long_range_lights_module", () -> new SubmarineModuleItem(SubmarineModule.LONG_RANGE_LIGHTS, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> SILENT_LIGHTS_MODULE = ITEMS.register("silent_lights_module", () -> new SubmarineModuleItem(SubmarineModule.SILENT_LIGHTS, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> RACING_PROPELLER_MODULE = ITEMS.register("racing_propeller_module", () -> new SubmarineModuleItem(SubmarineModule.RACING_PROPELLER, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> LIGHT_DECOY_MODULE = ITEMS.register("light_decoy_module", () -> new SubmarineModuleItem(SubmarineModule.LIGHT_DECOY, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> EMERGENCY_EJECTION_MODULE = ITEMS.register("emergency_ejection_module", () -> new SubmarineModuleItem(SubmarineModule.EMERGENCY_EJECTION, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> SILENT_ENGINE_MODULE = ITEMS.register("silent_engine_module", () -> new SubmarineModuleItem(SubmarineModule.SILENT_ENGINE, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> SONAR_MODULE = ITEMS.register("sonar_module", () -> new SubmarineModuleItem(SubmarineModule.SONAR, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> INK_CLOUD_MODULE = ITEMS.register("ink_cloud_module", () -> new SubmarineModuleItem(SubmarineModule.INK_CLOUD, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> EXTENDED_HOLD_MODULE = ITEMS.register("extended_hold_module", () -> new SubmarineModuleItem(SubmarineModule.EXTENDED_HOLD, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> CHARGING_STATION_MODULE = ITEMS.register("charging_station_module", () -> new SubmarineModuleItem(SubmarineModule.CHARGING_STATION, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> OXYGEN_HALO_MODULE = ITEMS.register("oxygen_halo_module", () -> new SubmarineModuleItem(SubmarineModule.OXYGEN_HALO, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> MOTHER_BEACON_MODULE = ITEMS.register("mother_beacon_module", () -> new SubmarineModuleItem(SubmarineModule.MOTHER_BEACON, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> HEAVY_SOLES_MODULE = ITEMS.register("heavy_soles_module", () -> new SubmarineModuleItem(SubmarineModule.HEAVY_SOLES, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> CAPACITOR_MODULE = ITEMS.register("capacitor_module", () -> new SubmarineModuleItem(SubmarineModule.CAPACITOR, new Item.Properties().stacksTo(1)));
 
 
     public static final DeferredHolder<Item, Item> JADE_SWORD = ITEMS.register("jade_sword", () -> new SwordItem(OWToolsTiers.JADE,  new Item.Properties().attributes(SwordItem.createAttributes(OWToolsTiers.JADE, 3, -2.4f))));
@@ -132,9 +154,15 @@ public class OWItems {
     public static final DeferredHolder<Item, Item> JADE_LEGGINGS = ITEMS.register("jade_leggings", () -> new OWArmorItem(OWArmorMaterials.JADE_ARMOR_MATERIAL, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(24))));
     public static final DeferredHolder<Item, Item> JADE_BOOTS = ITEMS.register("jade_boots", () -> new OWArmorItem(OWArmorMaterials.JADE_ARMOR_MATERIAL, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(24))));
 
+    public static final DeferredHolder<Item, Item> PRIMITIVE_DIVING_HELMET = ITEMS.register("primitive_diving_helmet", () -> new DivingSuitItem(OWArmorMaterials.PRIMITIVE_DIVING_SUIT_ARMOR_MATERIAL, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(15))));
+    public static final DeferredHolder<Item, Item> PRIMITIVE_DIVING_CHESTPLATE = ITEMS.register("primitive_diving_chestplate", () -> new DivingSuitItem(OWArmorMaterials.PRIMITIVE_DIVING_SUIT_ARMOR_MATERIAL, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(15))));
+    public static final DeferredHolder<Item, Item> PRIMITIVE_DIVING_LEGGINGS = ITEMS.register("primitive_diving_leggings", () -> new DivingSuitItem(OWArmorMaterials.PRIMITIVE_DIVING_SUIT_ARMOR_MATERIAL, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(15))));
+    public static final DeferredHolder<Item, Item> PRIMITIVE_DIVING_BOOTS = ITEMS.register("primitive_diving_boots", () -> new DivingSuitItem(OWArmorMaterials.PRIMITIVE_DIVING_SUIT_ARMOR_MATERIAL, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(15))));
+
 
     public static final DeferredHolder<Item, Item> PRIMITIVE_SPEAR = ITEMS.register("primitive_spear", () -> new PrimitiveSpearItem(new Item.Properties().stacksTo(1).durability(211).attributes(SwordItem.createAttributes(OWToolsTiers.PRIMITIVE, 5, -3.0f))));
     public static final DeferredHolder<Item, Item> PRIMITIVE_BOOMERANG = ITEMS.register("primitive_boomerang", () -> new PrimitiveBoomerangItem(new Item.Properties().stacksTo(1).durability(211)));
+    public static final DeferredHolder<Item, Item> PRIMITIVE_ELECTRIC_MACE = ITEMS.register("primitive_electric_mace", () -> new net.tiew.operationWild.item.custom.PrimitiveElectricMaceItem(new Item.Properties().stacksTo(1).durability(211).attributes(SwordItem.createAttributes(OWToolsTiers.PRIMITIVE, 4, -3.0f))));
     public static final DeferredHolder<Item, Item> PRIMITIVE_SLINGSHOT = ITEMS.register("primitive_slingshot", () -> new PrimitiveSlingshotItem(new Item.Properties().stacksTo(1).durability(211)));
     public static final DeferredHolder<Item, Item> PRIMITIVE_SICKLE = ITEMS.register("primitive_sickle", () -> new PrimitiveSickleItem(new Item.Properties().stacksTo(1).durability(211)));
     public static final DeferredHolder<Item, Item> MAYA_BLOWPIPE = ITEMS.register("maya_blowpipe", () -> new MayaBlowpipeItem(new Item.Properties().stacksTo(1).durability(211)));

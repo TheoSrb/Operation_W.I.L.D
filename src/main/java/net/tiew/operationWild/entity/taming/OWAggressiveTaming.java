@@ -172,9 +172,13 @@ public class OWAggressiveTaming {
     }
 
     public void onSedatedWhileKnockedOut(DamageSource source, int power) {
+        onShockedWhileKnockedOut(source, power);
+        onHit(source);
+    }
+
+    public void onShockedWhileKnockedOut(DamageSource source, int power) {
         onSedated(source);
         pendingSomnolence += power;
-        onHit(source);
     }
 
     public void onHit(DamageSource source) {

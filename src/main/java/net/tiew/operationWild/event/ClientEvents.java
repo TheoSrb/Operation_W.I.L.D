@@ -914,7 +914,8 @@ public class ClientEvents {
         int waterDepth = player.isInWater() ? (int) (player.level().getSeaLevel() - player.getY()) : -1;
         float waterPressure = getWaterPressure(waterDepth);
 
-        if (localPlayer && waterPressure >= 4 && !player.isCreative() && player.isAlive() && !isInSubmarine(player)) {
+        if (localPlayer && waterPressure >= 4 && !player.isCreative() && player.isAlive() && !isInSubmarine(player)
+                && !net.tiew.operationWild.item.custom.DivingSuitItem.isFullyWorn(player)) {
             float normalizedPressure = waterPressure / 4.0f;
             float intensity = 0.05f * (float) Math.pow(normalizedPressure, 2f);
             shakeCamera(intensity, player);
@@ -1078,7 +1079,8 @@ public class ClientEvents {
             if (renderSeabug) {
                 SubmarineOverlay.render(event.getGuiGraphics(),
                         event.getGuiGraphics().guiWidth(),
-                        event.getGuiGraphics().guiHeight());
+                        event.getGuiGraphics().guiHeight(),
+                        event.getPartialTick().getGameTimeDeltaPartialTick(false));
             }
 
             if (canShowAttacksInformation && !(vehicle instanceof Submarine)) {
@@ -1324,7 +1326,7 @@ public class ClientEvents {
     }
 
     public static boolean isInSubmarine(LivingEntity entity) {
-        return entity.getRootVehicle() instanceof Submarine;
+        return entity.getRootVehicle() instanceof Submarine || entity.getVehicle() instanceof net.tiew.operationWild.entity.misc.EscapeBubbleEntity;
     }
 
     private static float savedXRot = 0f;
@@ -1935,9 +1937,10 @@ public class ClientEvents {
         for (Entity loaded : mc.level.entitiesForRendering()) {
             if (!(loaded instanceof OWEntity candidate)) continue;
             if (!(candidate instanceof IOWWaypointEntity w)) continue;
-            if (candidate instanceof net.tiew.operationWild.entity.misc.Submarine) continue;
+            boolean beacon = candidate instanceof Submarine;
+            if (beacon && !present.contains(candidate.getUUID())) continue;
             if (candidate == piloted) continue;
-            if (!player.getUUID().equals(candidate.getOwnerUUID())) continue;
+            if (!beacon && !player.getUUID().equals(candidate.getOwnerUUID())) continue;
 
             UUID uuid = candidate.getUUID();
 
@@ -1956,7 +1959,7 @@ public class ClientEvents {
                     Mth.lerp(pt, candidate.zOld, candidate.getZ()));
             state.ownerUUID = player.getUUID();
             state.hasBeenSeen = true;
-            state.name = candidate.getCustomName() != null
+            state.name = candidate.getCustomName() != null && !candidate.getCustomName().getString().isBlank()
                     ? candidate.getCustomName().getString() : w.getWaypointName();
             state.entityTypeId = net.tiew.operationWild.gui.OWWaypointHeads.typeId(candidate.getType());
             state.fillColor = w.getWaypointFillColor();
@@ -2616,6 +2619,11 @@ public class ClientEvents {
         Minecraft mc = Minecraft.getInstance();
         boolean pressed = false;
         while (OWKeysBinding.OW_SLIDE.consumeClick()) pressed = true;
+
+        if (mc.player != null && mc.player.getVehicle() instanceof Submarine submarine) {
+            net.tiew.operationWild.entity.misc.SubmarineClient.tickAbilities(submarine, pressed);
+            return;
+        }
 
         if (mc.player == null
                 || !(mc.player.getVehicle() instanceof OWEntity mount)

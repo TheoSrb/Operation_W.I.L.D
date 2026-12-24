@@ -4,6 +4,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.EntityType;
@@ -14,12 +16,15 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.entity.variants.SeaBugVariant;
 import org.jetbrains.annotations.Nullable;
 
 public class SeaBugEntity extends Submarine {
 
+    public static final int REINFORCED_DEPTH_BONUS = 15;
     public static final int MAX_DEPTH = 50;
+    private static final double DECOY_EJECTION_SPEED = 0.5;
 
     private static final SubmarineLamp[] LAMPS = {
             new SubmarineLamp(0.406, 0.6375, 1.4, 0.12f, 6.0f),
@@ -62,12 +67,40 @@ public class SeaBugEntity extends Submarine {
     }
 
     @Override
-    public int getMaxDepth() {
+    protected int getBaseMaxDepth() {
         return MAX_DEPTH;
     }
 
     @Override
-    protected double getCruiseSpeed() {
+    protected int getReinforcedDepthBonus() {
+        return REINFORCED_DEPTH_BONUS;
+    }
+
+    @Override
+    protected void triggerAbility(SubmarineModule module) {
+        if (module != SubmarineModule.LIGHT_DECOY) return;
+        Vec3 stern = Vec3.directionFromRotation(0.0f, this.getYRot()).scale(-DECOY_EJECTION_SPEED);
+        SubmarineDecoyEntity.drop((ServerLevel) this.level(), toWorld(getPropeller(), 1.0f), stern);
+        this.playSound(SoundEvents.DISPENSER_LAUNCH, 1.0f, 0.8f);
+    }
+
+    @Override
+    public int getBatteryCount() {
+        return 2;
+    }
+
+    @Override
+    public int getHoldRows() {
+        return 1;
+    }
+
+    @Override
+    public int getPreviewScale() {
+        return 13;
+    }
+
+    @Override
+    protected double getBaseCruiseSpeed() {
         return 0.5;
     }
 
@@ -117,7 +150,7 @@ public class SeaBugEntity extends Submarine {
     }
 
     @Override
-    public double getBeamRange() {
+    protected double getBaseBeamRange() {
         return 22.0;
     }
 

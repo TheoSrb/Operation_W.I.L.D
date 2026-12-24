@@ -37,6 +37,8 @@ public class OWNetworkHandler {
         registrar.playToServer(OWRunningPacket.TYPE, OWRunningPacket.STREAM_CODEC, OWRunningPacket::handle);
         registrar.playToServer(OWSlidePacket.TYPE, OWSlidePacket.STREAM_CODEC, OWSlidePacket::handle);
         registrar.playToServer(SeaTitanPunchPacket.TYPE, SeaTitanPunchPacket.STREAM_CODEC, SeaTitanPunchPacket::handle);
+        registrar.playToServer(SeaTitanBoostPacket.TYPE, SeaTitanBoostPacket.STREAM_CODEC, SeaTitanBoostPacket::handle);
+        registrar.playToServer(SubmarineAbilityPacket.TYPE, SubmarineAbilityPacket.STREAM_CODEC, SubmarineAbilityPacket::handle);
         registrar.playToServer(OWGlidePacket.TYPE, OWGlidePacket.STREAM_CODEC, OWGlidePacket::handle);
         registrar.playToServer(net.tiew.operationWild.networking.packets.to_server.OrangutanCanopyPacket.TYPE, net.tiew.operationWild.networking.packets.to_server.OrangutanCanopyPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_server.OrangutanCanopyPacket::handle);
         registrar.playToServer(OWFlightPacket.TYPE, OWFlightPacket.STREAM_CODEC, OWFlightPacket::handle);
@@ -108,6 +110,7 @@ public class OWNetworkHandler {
         registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.TranceSyncPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.TranceSyncPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.TranceSyncPacket::handle);
         registrar.playToServer(net.tiew.operationWild.networking.packets.to_server.ToucanGlidePacket.TYPE, net.tiew.operationWild.networking.packets.to_server.ToucanGlidePacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_server.ToucanGlidePacket::handle);
         registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.JellyfishShockPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.JellyfishShockPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.JellyfishShockPacket::handle);
+        registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.ElectricMaceShockPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.ElectricMaceShockPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.ElectricMaceShockPacket::handle);
         registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.MoleMoundPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.MoleMoundPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.MoleMoundPacket::handle);
         registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.OrangutanQuakePacket.TYPE, net.tiew.operationWild.networking.packets.to_client.OrangutanQuakePacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.OrangutanQuakePacket::handle);
         registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.MoleOreSensePacket.TYPE, net.tiew.operationWild.networking.packets.to_client.MoleOreSensePacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.MoleOreSensePacket::handle);

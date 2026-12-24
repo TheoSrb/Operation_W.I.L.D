@@ -3,6 +3,7 @@ package net.tiew.operationWild.entity.goals.colossal_squid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
@@ -10,6 +11,7 @@ import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
 import net.tiew.operationWild.entity.misc.Submarine;
+import net.tiew.operationWild.entity.misc.SubmarineDecoyEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Comparator;
@@ -22,6 +24,7 @@ public class ColossalSquidLightLureGoal extends Goal {
     private static final int GIVE_UP_TICKS = 200;
     private static final int GIVE_UP_COOLDOWN = 300;
     private static final double KEEP_MARGIN = 1.1;
+    private static final double MAX_LURE_FACTOR = 1.5;
     private static final double PROBE_DISTANCE = 12.0;
     private static final double CIRCLE_DISTANCE = 13.0;
     private static final double CIRCLE_STEP = 0.7;
@@ -31,7 +34,7 @@ public class ColossalSquidLightLureGoal extends Goal {
 
     private final ColossalSquidEntity squid;
     @Nullable
-    private Submarine lure;
+    private Entity lure;
     private Vec3 waypoint = Vec3.ZERO;
     private int scanCooldown;
     private int steerCooldown;
@@ -46,7 +49,8 @@ public class ColossalSquidLightLureGoal extends Goal {
 
     public static double lureRange(Submarine submarine) {
         if (!submarine.isLightOn()) return 0.0;
-        return submarine.isLightSilent() ? OWAttacksConstants.ColossalSquid.SILENT_LIGHT_LURE_RANGE : OWAttacksConstants.ColossalSquid.LIGHT_LURE_RANGE;
+        double range = submarine.isLightSilent() ? OWAttacksConstants.ColossalSquid.SILENT_LIGHT_LURE_RANGE : OWAttacksConstants.ColossalSquid.LIGHT_LURE_RANGE;
+        return range * submarine.getLureFactor();
     }
 
     @Override
@@ -60,7 +64,7 @@ public class ColossalSquidLightLureGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        return isCurious() && this.stalledTicks < GIVE_UP_TICKS && attracts(this.lure, KEEP_MARGIN);
+        return isCurious() && this.stalledTicks < GIVE_UP_TICKS && isStillLuring();
     }
 
     @Override
@@ -68,11 +72,33 @@ public class ColossalSquidLightLureGoal extends Goal {
         return true;
     }
 
-    @Override
-    public void start() {
+    private boolean isStillLuring() {
+        if (this.lure instanceof SubmarineDecoyEntity decoy) return decoy.isLuring();
+        return this.lure instanceof Submarine submarine && attracts(submarine, KEEP_MARGIN);
+    }
+
+    private void turnToDecoy() {
+        if (this.lure instanceof SubmarineDecoyEntity || this.squid.tickCount % SCAN_INTERVAL != 0) return;
+        SubmarineDecoyEntity decoy = findDecoy();
+        if (decoy == null) return;
+        this.lure = decoy;
+        startApproach();
+    }
+
+    @Nullable
+    private SubmarineDecoyEntity findDecoy() {
+        return SubmarineDecoyEntity.nearest(this.squid, OWAttacksConstants.ColossalSquid.LIGHT_LURE_RANGE);
+    }
+
+    private void startApproach() {
         this.steerCooldown = 0;
         this.stalledTicks = 0;
         this.closest = this.squid.distanceTo(this.lure);
+    }
+
+    @Override
+    public void start() {
+        startApproach();
         this.side = this.squid.getRandom().nextBoolean() ? 1.0 : -1.0;
         this.squid.getNavigation().stop();
     }
@@ -85,6 +111,7 @@ public class ColossalSquidLightLureGoal extends Goal {
 
     @Override
     public void tick() {
+        turnToDecoy();
         double distance = this.squid.distanceTo(this.lure);
         boolean circling = distance <= CIRCLE_DISTANCE * 1.5;
         if (circling || distance < this.closest - 1.0) {
@@ -112,9 +139,11 @@ public class ColossalSquidLightLureGoal extends Goal {
     }
 
     @Nullable
-    private Submarine findLure() {
+    private Entity findLure() {
+        SubmarineDecoyEntity decoy = findDecoy();
+        if (decoy != null) return decoy;
         return this.squid.level().getEntitiesOfClass(Submarine.class,
-                        this.squid.getBoundingBox().inflate(OWAttacksConstants.ColossalSquid.LIGHT_LURE_RANGE), submarine -> attracts(submarine, 1.0))
+                        this.squid.getBoundingBox().inflate(OWAttacksConstants.ColossalSquid.LIGHT_LURE_RANGE * MAX_LURE_FACTOR), submarine -> attracts(submarine, 1.0))
                 .stream()
                 .min(Comparator.comparingDouble(this.squid::distanceToSqr))
                 .orElse(null);

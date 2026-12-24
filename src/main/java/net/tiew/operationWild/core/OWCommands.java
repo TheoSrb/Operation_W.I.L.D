@@ -398,7 +398,7 @@ public class OWCommands {
                 // véhicule, et le cast sur getRootVehicle() ne l'aurait de toute façon jamais atteint.
                 OWEntity target = net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity
                         .resolveControlledEntity(player);
-                if (target != null) {
+                if (target != null && target.canLevelUp()) {
                     OWEntity.addExperienceCommand(target, amount);
                     source.sendSuccess(() -> Component.translatable("addExperienceCommandWork", amount)
                             .setStyle(Style.EMPTY.withColor(0x00FF00)), false);

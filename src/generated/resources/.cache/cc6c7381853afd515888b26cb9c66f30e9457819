@@ -1,4 +1,4 @@
-// 1.21	2026-12-23T21:13:38.3250862	Tags for minecraft:item mod id ow
+// 1.21	2026-12-24T14:43:59.4154746	Tags for minecraft:item mod id ow
 b92abfac4c9de067fab29f9b4732a719cb806e4b data/c/tags/item/foods.json
 26a434c4a2555410c3c8b33b2779d316ee9507c0 data/c/tags/item/foods/cooked_meat.json
 d6a2720e7041cdea9ac61b45bccdf0538aa57b94 data/c/tags/item/foods/raw_meat.json
@@ -6,18 +6,18 @@ d6a2720e7041cdea9ac61b45bccdf0538aa57b94 data/c/tags/item/foods/raw_meat.json
 a95e41043c88f7255d524b559e13744ab52905bf data/minecraft/tags/item/arrows.json
 eaf8ca4ec63ce59020fe02cb2de6fa99ae85b6b4 data/minecraft/tags/item/axes.json
 ec088bb2ca3e50bedcf25586c6ee233ada441729 data/minecraft/tags/item/boats.json
-eaef426a95f0a6b733a243ad602caeb95bf795f2 data/minecraft/tags/item/chest_armor.json
+cbd8600840ef35ad5fab891055b150ea0d5457dd data/minecraft/tags/item/chest_armor.json
 6d73a831ef6b5b36a77b72a3cff68f8b30aad97c data/minecraft/tags/item/chest_boats.json
-277349f3bc165ca84546c4a15b01e4f1c7260e3a data/minecraft/tags/item/enchantable/armor.json
-6ce85e96f6029ffb7745a7716901d21026933bb1 data/minecraft/tags/item/enchantable/durability.json
-8bdaca647c27c98f41337c94c9952e2f94e34dec data/minecraft/tags/item/enchantable/weapon.json
+bde00d24b6d7534c40f7830134d6ce0c7ebe52fc data/minecraft/tags/item/enchantable/armor.json
+6af08a5758be9da9dd57dced393c46f5036174d6 data/minecraft/tags/item/enchantable/durability.json
+b08283a658a804c6862de6cc5b5710c1c20a78a8 data/minecraft/tags/item/enchantable/weapon.json
 f97c7cc6c9e31f7e533c6bb88ef41db96a824f51 data/minecraft/tags/item/fence_gates.json
-f27bd701851612fbf40ce3e8891e8a2f61cc4c16 data/minecraft/tags/item/foot_armor.json
+9e488c3da05a0fba5a2481cd1b75adc2e31c7baf data/minecraft/tags/item/foot_armor.json
 b4479201ff82e169c96ccd194377a357b51ef8d1 data/minecraft/tags/item/hanging_signs.json
-9bce1416f67a393bd412648dd12959eecaadf580 data/minecraft/tags/item/head_armor.json
+f49526f18a921ce566538e6dbf886628faeb249a data/minecraft/tags/item/head_armor.json
 fcba97bcde9580dafa244fdd4254d48777a6994e data/minecraft/tags/item/hoes.json
 d724f85ea6e788d224d6fdf2ff5fc12200316469 data/minecraft/tags/item/leaves.json
-1a80805426be0df398ce3f983887322fbf364a55 data/minecraft/tags/item/leg_armor.json
+0804530819a9e244cc150fec2b603d1f3094e48d data/minecraft/tags/item/leg_armor.json
 0ff0afae4bb6504f1fea9893a9db9038570b0c19 data/minecraft/tags/item/logs_that_burn.json
 aeec5b44225a539ee6d62ddca8257a4708ede44e data/minecraft/tags/item/meat.json
 3b4cc3aa3765e6333c8af616acd43f74ed6253b0 data/minecraft/tags/item/pickaxes.json

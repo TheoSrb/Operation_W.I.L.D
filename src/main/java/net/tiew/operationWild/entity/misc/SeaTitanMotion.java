@@ -11,19 +11,27 @@ public final class SeaTitanMotion {
     private static final float TURN_PIXELS_PER_DEGREE = 0.19f;
     private static final float TURN_STRIDE = 0.45f;
     private static final float FULL_STRIDE_SPEED = 0.07f;
-    private static final float TERMINAL_FALL = 0.3f;
+    private static final float TERMINAL_FALL = 0.5f;
+    private static final float LEAP_SPEED = 0.4f;
     private static final int GROUND_GRACE_TICKS = 3;
     private static final int LANDING_MIN_AIR_TICKS = 5;
     private static final int LANDING_TICKS = 20;
     private static final int PUNCH_TICKS = 22;
+    private static final int BOOST_ANIMATION_TICKS = 20;
+    private static final float DIAGONAL = 0.75f;
 
     public final AnimationState rightPunch = new AnimationState();
     public final AnimationState leftPunch = new AnimationState();
     public final AnimationState landing = new AnimationState();
+    public final AnimationState boost = new AnimationState();
+    public float boostForward;
+    public float boostSide;
     public float landingStrength;
 
     public float thrust;
-    private float thrustO;
+    private float ascent;
+    private float ascentO;
+    private boolean leaping;
     private float walkCycle;
     private float walkCycleO;
     private float strafeCycle;
@@ -44,6 +52,8 @@ public final class SeaTitanMotion {
     private int rightPunchEnd;
     private int leftPunchEnd;
     private int landingEnd;
+    private int boostEnd;
+    private int boostTicks;
 
     public float walkCycle(float partialTick) {
         return Mth.lerp(partialTick, walkCycleO, walkCycle);
@@ -65,8 +75,8 @@ public final class SeaTitanMotion {
         return Mth.lerp(partialTick, airO, air);
     }
 
-    public float thrust(float partialTick) {
-        return Mth.lerp(partialTick, thrustO, thrust);
+    public float ascent(float partialTick) {
+        return Mth.lerp(partialTick, ascentO, ascent);
     }
 
     public float power(float partialTick) {
@@ -87,19 +97,34 @@ public final class SeaTitanMotion {
         }
     }
 
+    void startBoost(SeaTitanEntity titan, int forward, int side) {
+        float share = forward != 0 && side != 0 ? DIAGONAL : 1.0f;
+        boostForward = forward * share;
+        boostSide = side * share;
+        boost.start(titan.tickCount);
+        boostEnd = titan.tickCount + BOOST_ANIMATION_TICKS;
+        boostTicks = SeaTitanEntity.BOOST_TICKS;
+    }
+
+    boolean isBoosting() {
+        return boostTicks > 0;
+    }
+
     void tick(SeaTitanEntity titan, Vec3 moved) {
         walkCycleO = walkCycle;
         strafeCycleO = strafeCycle;
         movingO = moving;
         strafingO = strafing;
         airO = air;
-        thrustO = thrust;
+        ascentO = ascent;
         powerO = power;
         clockO = clock;
 
         if (titan.tickCount >= rightPunchEnd) rightPunch.stop();
         if (titan.tickCount >= leftPunchEnd) leftPunch.stop();
         if (titan.tickCount >= landingEnd) landing.stop();
+        if (titan.tickCount >= boostEnd) boost.stop();
+        if (boostTicks > 0) boostTicks--;
 
         power = Mth.approach(power, titan.isOff() ? 0.0f : 1.0f, 0.05f);
         clock += power;
@@ -112,7 +137,7 @@ public final class SeaTitanMotion {
         Vec3 local = moved.yRot(titan.getYRot() * Mth.DEG_TO_RAD);
         float speed = (float) local.horizontalDistance();
         float turn = Math.abs(Mth.wrapDegrees(titan.getYRot() - titan.yRotO));
-        boolean grounded = airborneTicks <= GROUND_GRACE_TICKS;
+        boolean grounded = !isAirborne();
 
         float target = 0.0f;
         if (grounded && speed > 0.005f) {
@@ -142,6 +167,10 @@ public final class SeaTitanMotion {
         return Mth.floor(before * 2.0f) != Mth.floor(after * 2.0f);
     }
 
+    private boolean isAirborne() {
+        return leaping || isBoosting() || airborneTicks > GROUND_GRACE_TICKS;
+    }
+
     private void tickAir(SeaTitanEntity titan, Vec3 moved) {
         if (titan.onGround()) {
             if (airborneTicks >= LANDING_MIN_AIR_TICKS && titan.tickCount > LANDING_MIN_AIR_TICKS * 2) {
@@ -156,8 +185,17 @@ public final class SeaTitanMotion {
             airborneTicks++;
             fallSpeed = (float) Math.max(0.0, -moved.y);
         }
-        boolean rising = airborneTicks > 1 && moved.y > 0.02 && titan.isInWater();
-        air += ((airborneTicks > GROUND_GRACE_TICKS ? 1.0f : 0.0f) - air) * (airborneTicks == 0 ? 0.45f : 0.2f);
-        thrust += ((rising ? 1.0f : 0.0f) - thrust) * 0.22f;
+        if (!leaping && airborneTicks > 0 && moved.y > LEAP_SPEED) {
+            leaping = true;
+            titan.onLeap();
+        } else if (moved.y <= SeaTitanEntity.THRUST_IGNITION_SPEED) {
+            leaping = false;
+        }
+
+        boolean rising = isBoosting() || airborneTicks > 1 && moved.y > 0.02;
+        boolean thrusting = isBoosting() || rising && !leaping && titan.isInWater();
+        air += ((isAirborne() ? 1.0f : 0.0f) - air) * (airborneTicks == 0 ? 0.45f : 0.2f);
+        thrust += ((thrusting ? 1.0f : 0.0f) - thrust) * 0.22f;
+        ascent += ((rising ? 1.0f : 0.0f) - ascent) * 0.22f;
     }
 }

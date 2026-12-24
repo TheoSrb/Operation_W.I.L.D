@@ -6,6 +6,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
@@ -33,9 +34,14 @@ public class SeaTitanEntity extends Submarine {
 
     public static final int MAX_DEPTH = 260;
 
-    private static final double SINK_ACCELERATION = 0.024;
+    private static final double SINK_ACCELERATION = 0.04;
     private static final double DIVE_ACCELERATION = 0.014;
-    private static final double THRUST_ACCELERATION = 0.044;
+    private static final double THRUST_ACCELERATION = 0.06;
+    private static final double JUMP_VELOCITY = 0.9;
+    static final double THRUST_IGNITION_SPEED = 0.12;
+    private static final int HEADINGS = 9;
+    private static final int JUMP_COYOTE_TICKS = 3;
+    private static final int JUMP_RECOVERY_TICKS = 6;
     private static final double VERTICAL_DRAG = 0.92;
     private static final double LAND_SPEED_RATIO = 0.6;
     private static final double GROUND_GLIDE_TICKS = 4.0;
@@ -43,11 +49,29 @@ public class SeaTitanEntity extends Submarine {
     private static final double THRUST_MIN_SUBMERSION = 0.45;
     private static final double THRUST_FADE = 0.3;
 
+    public static final int BOOST_TICKS = 12;
+    private static final int BOOST_COOLDOWN = 50;
+    private static final int BOOST_COOLDOWN_LENIENCY = 5;
+    private static final double BOOST_PEAK_SPEED = 0.85;
+    private static final double BOOST_END_SPEED = 0.25;
+    private static final double BOOST_VERTICAL_DRAG = 0.7;
+    private static final int BOOST_TRAIL_BUBBLES = 26;
+    private static final int BOOST_EXHAUST_BUBBLES = 6;
+
+    private static final double STOMP_MIN_DROP = 6.0;
+    private static final double STOMP_MAX_DROP = 20.0;
+    private static final float STOMP_MIN_DAMAGE = 8.0f;
+    private static final float STOMP_MAX_DAMAGE = 24.0f;
+    private static final double STOMP_MIN_RADIUS = 4.0;
+    private static final double STOMP_MAX_RADIUS = 7.0;
+    private static final double STOMP_KNOCKBACK = 1.1;
+    private static final int STOMP_RING_POINTS = 40;
+
     private static final int PUNCH_COOLDOWN = 15;
     private static final int PUNCH_IMPACT_TICK = 9;
     private static final double PUNCH_REACH = 5.0;
     private static final double PUNCH_WIDTH = 1.0;
-    private static final float PUNCH_DAMAGE = 16.0f;
+    private static final float PUNCH_DAMAGE = 10.0f;
     private static final double PUNCH_KNOCKBACK = 0.9;
 
     private static final SubmarineLamp[] LAMPS = {
@@ -60,11 +84,21 @@ public class SeaTitanEntity extends Submarine {
     };
 
     private static final EntityDataAccessor<Integer> PUNCHES = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> BOOSTS = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
 
     public final SeaTitanMotion motion = new SeaTitanMotion();
     private Matrix4f cockpitPose;
+    private boolean leaping = false;
+    private boolean thrusting = false;
+    private boolean propelledInWater = false;
+    private int airTicks = 0;
+    private int jumpRecovery = 0;
     private int punchCooldown = 0;
     private int punchImpact = 0;
+    private int boostDebt = 0;
+    private double peakY = Double.NEGATIVE_INFINITY;
+    private int boostTicks = 0;
+    private Vec3 boostDirection = Vec3.ZERO;
 
     public SeaTitanEntity(EntityType<? extends TamableAnimal> entityType, Level level, float scale, int maxSleepBar, int sleepBarDownSpeed) {
         super(entityType, level, scale, maxSleepBar, sleepBarDownSpeed);
@@ -77,7 +111,9 @@ public class SeaTitanEntity extends Submarine {
     @Override
     public void tick() {
         super.tick();
+        if (boostDebt > 0) boostDebt--;
         if (this.level().isClientSide) return;
+        tickFall();
         if (punchCooldown > 0) punchCooldown--;
         if (punchImpact > 0 && --punchImpact == 0) landPunch();
         if (this.getControllingPassenger() == null && this.isInWater()) {
@@ -91,6 +127,12 @@ public class SeaTitanEntity extends Submarine {
         absorbCollisions();
 
         boolean inWater = this.isInWater();
+        if (boostTicks > 0 && inWater) {
+            propelBoost();
+            return;
+        }
+        boostTicks = 0;
+
         double power = getCruiseSpeed() * (inWater ? 1.0 : LAND_SPEED_RATIO) / Math.max(1.0, Math.sqrt(forward * forward + strafe * strafe));
         Vec3 stride = new Vec3(
                 -strafe * getStrafeFactor() * power,
@@ -101,21 +143,125 @@ public class SeaTitanEntity extends Submarine {
         double keep = Math.exp(-1.0 / (this.onGround() ? GROUND_GLIDE_TICKS : WATER_GLIDE_TICKS));
         double x = pilotVelocity.x * keep + stride.x * (1.0 - keep);
         double z = pilotVelocity.z * keep + stride.z * (1.0 - keep);
-        double y = inWater ? verticalVelocity(rise) : this.getDeltaMovement().y;
+        double y = verticalVelocity(inWater, rise);
+        propelledInWater = inWater;
 
         pilotVelocity = new Vec3(x, y, z);
         this.setDeltaMovement(pilotVelocity);
     }
 
-    private double verticalVelocity(float rise) {
+    private void propelBoost() {
+        tickFooting();
+        thrusting = false;
+        propelledInWater = true;
+        double progress = 1.0 - boostTicks-- / (double) BOOST_TICKS;
+        Vec3 surge = boostDirection.scale(Mth.lerp(progress * progress, BOOST_PEAK_SPEED, BOOST_END_SPEED));
+        double y = this.onGround() ? -SINK_ACCELERATION : pilotVelocity.y * BOOST_VERTICAL_DRAG;
+        pilotVelocity = new Vec3(surge.x, y, surge.z);
+        this.setDeltaMovement(pilotVelocity);
+    }
+
+    public boolean canBoost() {
+        return hasModule(SubmarineModule.HORIZONTAL_BOOST) && this.isInWater() && !isOff() && this.isAlive();
+    }
+
+    public boolean startBoost(float forward, float strafe) {
+        if (!canBoost() || boostTicks > 0 || !hasBoostCharge(0)) return false;
+        boostDebt += BOOST_COOLDOWN;
+        boostTicks = BOOST_TICKS;
+        boostDirection = new Vec3(-strafe, 0, forward).normalize().yRot(-this.getYRot() * Mth.DEG_TO_RAD);
+        SubmarineClient.shakeFromStep(this, 0.45f);
+        return true;
+    }
+
+    private boolean hasBoostCharge(int leniency) {
+        int spare = hasModule(SubmarineModule.CAPACITOR) ? BOOST_COOLDOWN : 0;
+        return boostDebt <= spare + leniency;
+    }
+
+    private void tickFall() {
+        boolean grounded = this.level().getBlockCollisions(this, this.getBoundingBox().expandTowards(0, -0.1, 0)).iterator().hasNext();
+        if (!grounded) {
+            peakY = Math.max(peakY, this.getY());
+            return;
+        }
+        double drop = peakY - this.getY();
+        peakY = this.getY();
+        if (drop >= STOMP_MIN_DROP && hasModule(SubmarineModule.HEAVY_SOLES) && !isOff()) stomp(drop);
+    }
+
+    private void stomp(double drop) {
+        LivingEntity pilot = this.getControllingPassenger();
+        if (pilot == null) return;
+        float power = (float) Mth.clamp((drop - STOMP_MIN_DROP) / (STOMP_MAX_DROP - STOMP_MIN_DROP), 0.0, 1.0);
+        double radius = Mth.lerp(power, STOMP_MIN_RADIUS, STOMP_MAX_RADIUS);
+        for (LivingEntity target : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(radius, 1.5, radius), living -> canPunch(pilot, living))) {
+            Vec3 away = target.position().subtract(this.position()).multiply(1, 0, 1);
+            if (away.length() > radius + this.getBbWidth() * 0.5) continue;
+            if (!target.hurt(this.damageSources().mobAttack(this), Mth.lerp(power, STOMP_MIN_DAMAGE, STOMP_MAX_DAMAGE))) continue;
+            Vec3 push = away.lengthSqr() < 1.0E-4 ? Vec3.ZERO : away.normalize().scale(STOMP_KNOCKBACK);
+            OWUtils.pushResisted(this, target, push.x, 0.4, push.z);
+        }
+        spawnStompRing(radius);
+        this.playSound(SoundEvents.MACE_SMASH_GROUND_HEAVY, 1.4f, 0.6f);
+    }
+
+    private void spawnStompRing(double radius) {
+        ServerLevel level = (ServerLevel) this.level();
+        BlockState ground = level.getBlockState(BlockPos.containing(this.getX(), this.getY() - 0.2, this.getZ()));
+        for (int i = 0; i < STOMP_RING_POINTS; i++) {
+            double angle = Mth.TWO_PI * i / STOMP_RING_POINTS;
+            double x = Math.cos(angle);
+            double z = Math.sin(angle);
+            if (!ground.isAir()) {
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ground), this.getX() + x * radius * 0.6, this.getY() + 0.2, this.getZ() + z * radius * 0.6, 3, 0.4, 0.1, 0.4, 0.15);
+            }
+            level.sendParticles(this.isInWater() ? ParticleTypes.BUBBLE : ParticleTypes.CLOUD, this.getX() + x * 1.6, this.getY() + 0.3, this.getZ() + z * 1.6, 0, x, 0.1, z, radius * 0.09);
+        }
+    }
+
+    public static int packHeading(float forward, float strafe) {
+        return (Mth.sign(forward) + 1) * 3 + Mth.sign(strafe) + 1;
+    }
+
+    public void boost(int heading) {
+        if (heading < 0 || heading >= HEADINGS || !canBoost() || !hasBoostCharge(BOOST_COOLDOWN_LENIENCY)) return;
+        boostDebt += BOOST_COOLDOWN;
+        this.entityData.set(BOOSTS, (this.entityData.get(BOOSTS) / HEADINGS + 1) * HEADINGS + heading);
+        this.playSound(SoundEvents.TRIDENT_RIPTIDE_1.value(), 0.8f, 0.65f + this.random.nextFloat() * 0.08f);
+        this.playSound(SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE, 1.0f, 0.8f);
+    }
+
+    private double verticalVelocity(boolean inWater, float rise) {
+        tickFooting();
+        thrusting = false;
+        if (rise > 0 && !leaping && jumpRecovery == 0 && airTicks <= JUMP_COYOTE_TICKS) {
+            leaping = true;
+            airTicks = JUMP_COYOTE_TICKS + 1;
+            return JUMP_VELOCITY;
+        }
+        if (!inWater) return propelledInWater ? pilotVelocity.y : this.getDeltaMovement().y;
+
+        thrusting = rise > 0 && !leaping && jumpRecovery == 0;
         double velocity = pilotVelocity.y * VERTICAL_DRAG - SINK_ACCELERATION;
-        if (rise > 0) {
+        if (thrusting) {
             double submersion = Math.min(1.0, this.getFluidHeight(FluidTags.WATER) / this.getBbHeight());
             velocity += THRUST_ACCELERATION * Mth.clamp((submersion - THRUST_MIN_SUBMERSION) / THRUST_FADE, 0.0, 1.0);
         } else if (rise < 0) {
             velocity -= DIVE_ACCELERATION;
         }
         return velocity;
+    }
+
+    private void tickFooting() {
+        if (jumpRecovery > 0) jumpRecovery--;
+        if (this.onGround()) {
+            if (airTicks > JUMP_COYOTE_TICKS) jumpRecovery = JUMP_RECOVERY_TICKS;
+            airTicks = 0;
+        } else {
+            airTicks++;
+        }
+        if (pilotVelocity.y <= THRUST_IGNITION_SPEED) leaping = false;
     }
 
     public void punch() {
@@ -157,6 +303,10 @@ public class SeaTitanEntity extends Submarine {
         if (PUNCHES.equals(key) && motion != null && this.level().isClientSide && this.tickCount > 2) {
             motion.startPunch(this, this.entityData.get(PUNCHES) % 2 == 0);
         }
+        if (BOOSTS.equals(key) && motion != null && this.level().isClientSide && this.tickCount > 2) {
+            int heading = this.entityData.get(BOOSTS) % HEADINGS;
+            motion.startBoost(this, heading / 3 - 1, heading % 3 - 1);
+        }
     }
 
     @Override
@@ -187,11 +337,36 @@ public class SeaTitanEntity extends Submarine {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(PUNCHES, 0);
+        builder.define(BOOSTS, 0);
     }
 
     @Override
     protected void tickMotionVisuals(Vec3 moved) {
         motion.tick(this, moved);
+        if (motion.isBoosting() && this.isInWater()) spawnBoostTrail(moved);
+    }
+
+    private void spawnBoostTrail(Vec3 moved) {
+        for (int i = 0; i < BOOST_TRAIL_BUBBLES; i++) {
+            Vec3 point = this.position().subtract(moved.scale(this.random.nextDouble()));
+            this.level().addParticle(i % 3 == 0 ? ParticleTypes.BUBBLE_COLUMN_UP : ParticleTypes.BUBBLE,
+                    point.x + this.random.nextGaussian() * 0.55, point.y + 0.6 + this.random.nextDouble() * 3.0, point.z + this.random.nextGaussian() * 0.55,
+                    -moved.x * 0.35 + this.random.nextGaussian() * 0.05, this.random.nextGaussian() * 0.05, -moved.z * 0.35 + this.random.nextGaussian() * 0.05);
+        }
+        for (SubmarineLamp thruster : THRUSTERS) {
+            Vec3 exhaust = toWorld(thruster, 1.0f);
+            for (int i = 0; i < BOOST_EXHAUST_BUBBLES; i++) {
+                Vec3 point = exhaust.subtract(moved.scale(i / (double) BOOST_EXHAUST_BUBBLES));
+                this.level().addParticle(ParticleTypes.BUBBLE,
+                        point.x + this.random.nextGaussian() * 0.15, point.y + this.random.nextGaussian() * 0.15, point.z + this.random.nextGaussian() * 0.15,
+                        -moved.x * 0.6, 0.0, -moved.z * 0.6);
+            }
+        }
+    }
+
+    void onLeap() {
+        this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), SoundEvents.PISTON_EXTEND, this.getSoundSource(), 1.0f, 0.45f + this.random.nextFloat() * 0.08f, false);
+        SubmarineClient.shakeFromStep(this, 0.4f);
     }
 
     void onFootfall(float strength) {
@@ -229,7 +404,7 @@ public class SeaTitanEntity extends Submarine {
 
     @Override
     public boolean isEngineAudible(float forward, float strafe, float rise) {
-        return this.isInWater() && rise > 0.0f;
+        return this.isInWater() && (thrusting || boostTicks > 0);
     }
 
     @Override
@@ -238,8 +413,23 @@ public class SeaTitanEntity extends Submarine {
     }
 
     @Override
-    public int getMaxDepth() {
+    protected int getBaseMaxDepth() {
         return MAX_DEPTH;
+    }
+
+    @Override
+    public int getBatteryCount() {
+        return 3;
+    }
+
+    @Override
+    public int getHoldRows() {
+        return 1;
+    }
+
+    @Override
+    public int getPreviewScale() {
+        return 10;
     }
 
     @Override
@@ -248,7 +438,7 @@ public class SeaTitanEntity extends Submarine {
     }
 
     @Override
-    protected double getCruiseSpeed() {
+    protected double getBaseCruiseSpeed() {
         return 0.17;
     }
 
@@ -293,7 +483,7 @@ public class SeaTitanEntity extends Submarine {
     }
 
     @Override
-    public double getBeamRange() {
+    protected double getBaseBeamRange() {
         return 36.0;
     }
 

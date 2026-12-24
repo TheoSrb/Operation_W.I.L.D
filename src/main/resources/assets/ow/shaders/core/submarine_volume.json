@@ -155,6 +155,15 @@
       ]
     },
     {
+      "name": "Veil",
+      "type": "float",
+      "count": 2,
+      "values": [
+        1.0,
+        1.0
+      ]
+    },
+    {
       "name": "NoiseOffset",
       "type": "float",
       "count": 3,

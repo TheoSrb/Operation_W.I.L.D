@@ -47,7 +47,7 @@ import net.tiew.operationWild.screen.OWMenuRegister;
 import net.tiew.operationWild.screen.blocks.DNAAnalyserScreen;
 import net.tiew.operationWild.screen.blocks.SaddlerScreen;
 import net.tiew.operationWild.screen.entity.OWInventoryScreen;
-import net.tiew.operationWild.screen.entity.submarine.SeaBugInventoryScreen;
+import net.tiew.operationWild.screen.entity.submarine.SubmarineInventoryScreen;
 import net.tiew.operationWild.screen.player.adventurer_manuscript.AdventurerManuscriptScreen;
 import net.tiew.operationWild.sound.OWSounds;
 import net.minecraft.core.registries.Registries;
@@ -337,6 +337,8 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.SEABUG.get(), SeaBugRenderer::new);
             EntityRenderers.register(OWEntityRegistry.SEAWRAITH.get(), net.tiew.operationWild.entity.client.render.SeaWraithRenderer::new);
             EntityRenderers.register(OWEntityRegistry.SEACRAWLER.get(), net.tiew.operationWild.entity.client.render.SeaCrawlerRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.SUBMARINE_DECOY.get(), net.tiew.operationWild.entity.client.render.submarine.SubmarineDecoyRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.ESCAPE_BUBBLE.get(), net.tiew.operationWild.entity.client.render.submarine.EscapeBubbleRenderer::new);
             EntityRenderers.register(OWEntityRegistry.SEATITAN.get(), net.tiew.operationWild.entity.client.render.SeaTitanRenderer::new);
             EntityRenderers.register(OWEntityRegistry.PLANT_EMPRESS.get(), PlantEmpressRenderer::new);
             EntityRenderers.register(OWEntityRegistry.MORVETH.get(), net.tiew.operationWild.entity.client.render.MorvethRenderer::new);
@@ -382,13 +384,16 @@ public class OperationWild {
                 ItemProperties.register(OWItems.PRIMITIVE_SPEAR.get(),
                         ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "throwing"),
                         (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+                ItemProperties.register(OWItems.PRIMITIVE_ELECTRIC_MACE.get(),
+                        ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "recharging"),
+                        (stack, level, entity, seed) -> net.tiew.operationWild.item.custom.PrimitiveElectricMaceItem.isRecharging(stack, Minecraft.getInstance().level) ? 1.0f : 0.0f);
             });
         }
 
         @SubscribeEvent
         public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
             event.register(OWMenuRegister.OW_INVENTORY_MENU.get(), OWInventoryScreen::new);
-            event.register(OWMenuRegister.SEABUG_INVENTORY_MENU.get(), SeaBugInventoryScreen::new);
+            event.register(OWMenuRegister.SUBMARINE_INVENTORY_MENU.get(), SubmarineInventoryScreen::new);
             event.register(OWMenuRegister.SADDLER_MENU.get(), SaddlerScreen::new);
             event.register(OWMenuRegister.DNA_ANALYSER_MENU.get(), DNAAnalyserScreen::new);
         }

@@ -1,4 +1,4 @@
-// 1.21	2026-12-23T21:13:38.3182912	Loot Tables
+// 1.21	2026-12-24T12:47:36.9724802	Loot Tables
 39411953e31428b0099044fec99043fae3ff3335 data/ow/loot_table/blocks/animal_carcass.json
 ee6d669483fd7fd0639b55976c64096e706cb8e4 data/ow/loot_table/blocks/baobab_button.json
 04b6f14ffd9f6802d9ab1f237c41328764653f6a data/ow/loot_table/blocks/baobab_door.json
@@ -217,6 +217,7 @@ d5c54b99a44c09e946b9fae89c9dd591b276777e data/ow/loot_table/entities/seabug_shar
 cabe4742023d54715447bac71ffbca3813bb261e data/ow/loot_table/entities/seabug_shard_1.json
 220dce711573da97d4a664fa414f85891940e5fb data/ow/loot_table/entities/seabug_shard_2.json
 f4a3c984a91c0c6554b1dfa54b7c682d7ec41fba data/ow/loot_table/entities/seacrawler.json
+faa66b1ce19afb374def7ac520d135f32e7bfe6e data/ow/loot_table/entities/seatitan.json
 2fa6f973cd132b07cb410caa763c1677d2d89b45 data/ow/loot_table/entities/seawraith.json
 f19d3f890999d93832d8ede4d6310ceaf1eb1fb2 data/ow/loot_table/entities/sloth.json
 c1edab15aa01dc7a224ed0fb45e8dc02066ab2e9 data/ow/loot_table/entities/tarantula.json

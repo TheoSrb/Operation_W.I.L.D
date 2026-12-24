@@ -307,6 +307,16 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .define('*', Items.STICK)
                 .unlockedBy(getHasName(OWItems.PLANT_FIBER.get()), has(OWItems.PLANT_FIBER.get())).save(recipeOutput);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, OWItems.PRIMITIVE_ELECTRIC_MACE.get(), 1)
+                .pattern("TLT")
+                .pattern("FTF")
+                .pattern(" * ")
+                .define('T', OWItems.STINGING_FILAMENT.get())
+                .define('L', net.minecraft.tags.ItemTags.LOGS)
+                .define('F', OWItems.PLANT_FIBER.get())
+                .define('*', Items.STICK)
+                .unlockedBy(getHasName(OWItems.STINGING_FILAMENT.get()), has(OWItems.STINGING_FILAMENT.get())).save(recipeOutput);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, OWItems.PRIMITIVE_SLINGSHOT.get(), 1)
                 .pattern("* *")
                 .pattern("SFS")

@@ -9,7 +9,11 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import net.tiew.operationWild.core.OWKeysBinding;
 import net.tiew.operationWild.event.ClientEvents;
+import net.tiew.operationWild.networking.OWNetworkHandler;
+import net.tiew.operationWild.networking.packets.to_server.SeaTitanBoostPacket;
+import net.tiew.operationWild.networking.packets.to_server.SubmarineAbilityPacket;
 import net.tiew.operationWild.sound.OWSounds;
 
 @OnlyIn(Dist.CLIENT)
@@ -17,6 +21,8 @@ public final class SubmarineClient {
 
     private static SimpleSoundInstance moveSound;
     private static float moveSoundPitch;
+    private static boolean boostSpent;
+    private static boolean firstAbilityHeld;
 
     private SubmarineClient() {
     }
@@ -40,6 +46,43 @@ public final class SubmarineClient {
         return (positive.isDown() ? 1.0f : 0.0f) - (negative.isDown() ? 1.0f : 0.0f);
     }
 
+    private static boolean steersBoost(Submarine submarine, float forward, float side) {
+        return submarine instanceof SeaTitanEntity titan && titan.canBoost() && (forward != 0.0f || side != 0.0f);
+    }
+
+    private static void tickBoost(Submarine submarine, boolean pressed, float forward, float side) {
+        if (!pressed) boostSpent = false;
+        if (!pressed || boostSpent || !steersBoost(submarine, forward, side)) return;
+        if (submarine instanceof SeaTitanEntity titan && titan.startBoost(forward, side)) {
+            boostSpent = true;
+            OWNetworkHandler.sendToServer(new SeaTitanBoostPacket(SeaTitanEntity.packHeading(forward, side)));
+        }
+    }
+
+    public static void tickAbilities(Submarine submarine, boolean secondPressed) {
+        Minecraft mc = Minecraft.getInstance();
+        boolean firstDown = OWKeysBinding.OW_ATTACK_1.isDown();
+        boolean firstPressed = firstDown && !firstAbilityHeld;
+        firstAbilityHeld = firstDown;
+        if (submarine.getAbility(1) != null && OWKeysBinding.OW_SLIDE.same(mc.options.keySwapOffhand)) {
+            while (mc.options.keySwapOffhand.consumeClick()) {
+            }
+        }
+        if (mc.screen != null || !isLocalPilot(submarine)) return;
+        if (firstPressed) requestAbility(submarine, 0);
+        if (secondPressed) requestAbility(submarine, 1);
+    }
+
+    private static void requestAbility(Submarine submarine, int slot) {
+        if (submarine.getAbility(slot) != null) OWNetworkHandler.sendToServer(new SubmarineAbilityPacket(slot));
+    }
+
+    private static float riseInput(Submarine submarine, Options options, float forward, float side) {
+        if (submarine.getSteering() == Submarine.Steering.WALK && options.keyJump.isDown()) return 1.0f;
+        if (steersBoost(submarine, forward, side)) return 0.0f;
+        return axis(options.keyJump, options.keySprint);
+    }
+
     public static void tickPiloting(Submarine submarine, Player player) {
         Minecraft mc = Minecraft.getInstance();
         if (player != mc.player) return;
@@ -48,7 +91,8 @@ public final class SubmarineClient {
         boolean active = mc.screen == null && !submarine.isOff();
         float forward = active ? axis(options.keyUp, options.keyDown) : 0.0f;
         float side = active ? axis(options.keyRight, options.keyLeft) : 0.0f;
-        float rise = active ? axis(options.keyJump, options.keySprint) : 0.0f;
+        float rise = active ? riseInput(submarine, options, forward, side) : 0.0f;
+        tickBoost(submarine, active && options.keySprint.isDown(), forward, side);
 
         if (submarine.getSteering() == Submarine.Steering.HELM) {
             submarine.steerHelm(side);

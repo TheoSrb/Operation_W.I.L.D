@@ -57,7 +57,6 @@ public class SeaTitanModel<T extends SeaTitanEntity> extends HierarchicalModel<T
         PartDefinition torso = ALL.addOrReplaceChild("torso", CubeListBuilder.create().texOffs(0, 0).addBox(-13.0F, -33.0F, 3.0F, 26.0F, 32.0F, 12.0F, new CubeDeformation(0.0F))
         .texOffs(0, 72).addBox(-11.0F, -9.0F, -13.0F, 22.0F, 6.0F, 16.0F, new CubeDeformation(0.0F))
         .texOffs(77, 90).addBox(-8.0F, -3.0F, -10.0F, 16.0F, 5.0F, 13.0F, new CubeDeformation(0.0F))
-        .texOffs(0, 45).addBox(-11.0F, -37.0F, -11.0F, 22.0F, 4.0F, 22.0F, new CubeDeformation(0.0F))
         .texOffs(162, 0).addBox(13.0F, -35.0F, -11.0F, 14.0F, 13.0F, 24.0F, new CubeDeformation(0.0F))
         .texOffs(162, 0).mirror().addBox(-27.0F, -35.0F, -11.0F, 14.0F, 13.0F, 24.0F, new CubeDeformation(0.0F)).mirror(false)
         .texOffs(188, 66).addBox(14.0F, -37.0F, -8.0F, 10.0F, 2.0F, 18.0F, new CubeDeformation(0.0F))
@@ -142,24 +141,34 @@ public class SeaTitanModel<T extends SeaTitanEntity> extends HierarchicalModel<T
         SeaTitanMotion motion = entity.motion;
         long clock = (long) (motion.clock(partial) * 50.0f);
         float air = smoothStep(motion.air(partial));
-        float thrust = smoothStep(motion.thrust(partial));
+        float ascent = smoothStep(motion.ascent(partial));
         float moving = smoothStep(motion.moving(partial)) * (1.0f - air);
         float strafing = motion.strafing(partial);
 
         play(SeaTitanAnimations.MISC_IDLE, clock, (1.0f - air) - moving);
         play(SeaTitanAnimations.MOVE_WALK, cycleTime(SeaTitanAnimations.MOVE_WALK, motion.walkCycle(partial)), moving * (1.0f - strafing));
         play(SeaTitanAnimations.MOVE_STRAFE, cycleTime(SeaTitanAnimations.MOVE_STRAFE, motion.strafeCycle(partial)), moving * strafing);
-        play(SeaTitanAnimations.MOVE_THRUST, clock, air * thrust);
-        play(SeaTitanAnimations.MOVE_FALL, clock, air * (1.0f - thrust));
+        play(SeaTitanAnimations.MOVE_THRUST, clock, air * ascent);
+        play(SeaTitanAnimations.MOVE_FALL, clock, air * (1.0f - ascent));
 
         motion.landing.updateTime(ageInTicks, 1.0f);
         motion.landing.ifStarted(state -> play(SeaTitanAnimations.MISC_LANDING, state.getAccumulatedTime(), motion.landingStrength * (1.0f - air)));
         this.animate(motion.rightPunch, SeaTitanAnimations.ATTACK_PUNCH, ageInTicks, 1.0f);
         this.animate(motion.leftPunch, SeaTitanAnimations.ATTACK_PUNCH_2, ageInTicks, 1.0f);
 
+        motion.boost.updateTime(ageInTicks, 1.0f);
+        motion.boost.ifStarted(state -> playBoost(state.getAccumulatedTime(), motion.boostForward, motion.boostSide));
+
         float look = entity.getViewXRot(partial) * Mth.DEG_TO_RAD * motion.power(partial);
         this.right_arm.xRot += look * aim(this.right_arm);
         this.left_arm.xRot += look * aim(this.left_arm);
+    }
+
+    private void playBoost(long time, float forward, float side) {
+        play(SeaTitanAnimations.MOVE_BOOST, time, forward);
+        play(SeaTitanAnimations.MOVE_BOOST_BACK, time, -forward);
+        play(SeaTitanAnimations.MOVE_BOOST_SIDE, time, -side);
+        play(SeaTitanAnimations.MOVE_BOOST_SIDE_2, time, side);
     }
 
     private void play(AnimationDefinition animation, long time, float weight) {

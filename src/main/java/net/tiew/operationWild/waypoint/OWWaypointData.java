@@ -11,11 +11,15 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.tiew.operationWild.entity.IOWWaypointEntity;
 import net.tiew.operationWild.entity.OWEntity;
+import net.tiew.operationWild.entity.misc.Submarine;
+import net.tiew.operationWild.team.OWTeam;
+import net.tiew.operationWild.team.OWTribesSavedData;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -63,6 +67,8 @@ public class OWWaypointData extends SavedData {
         public int iconSize = 5, maxDist = 2000;
         public float minDist = 20.0f, minOpacity = 0.3f, fontScale = 0.5f;
         public boolean enabled = true;
+        public boolean shared = false;
+        private Set<UUID> viewers = Set.of();
     }
 
     /** entityUUID → waypoint. */
@@ -94,9 +100,10 @@ public class OWWaypointData extends SavedData {
         // Le sous-marin et ses dérivés n'ont jamais eu de repère à l'écran : les inscrire ici les y
         // ferait apparaître dès qu'ils sortent du champ du client, ce qui serait un ajout, pas une
         // correction.
-        boolean eligible = entity.isTame() && owner != null
+        boolean beacon = entity instanceof Submarine submarine && submarine.broadcastsPosition();
+        boolean eligible = (beacon || entity.isTame()) && owner != null
                 && entity.isAlive() && !entity.isDeadOrDying() && !entity.isRemoved()
-                && !(entity instanceof net.tiew.operationWild.entity.misc.Submarine);
+                && (beacon || !(entity instanceof Submarine));
         if (!eligible || !(entity instanceof IOWWaypointEntity w)) {
             remove(id);
             return;
@@ -104,7 +111,7 @@ public class OWWaypointData extends SavedData {
 
         ResourceLocation typeId = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
         String dimension = entity.level().dimension().location().toString();
-        boolean hasCustomName = entity.getCustomName() != null;
+        boolean hasCustomName = entity.getCustomName() != null && !entity.getCustomName().getString().isBlank();
         String customName = hasCustomName ? entity.getCustomName().getString() : "";
 
         Waypoint wp = waypoints.get(id);
@@ -118,7 +125,10 @@ public class OWWaypointData extends SavedData {
         double moved = isNew ? Double.MAX_VALUE
                 : Math.sqrt(sqr(wp.x - entity.getX()) + sqr(wp.y - entity.getY()) + sqr(wp.z - entity.getZ()));
 
+        Set<UUID> viewers = beacon ? tribeOf(entity.getServer(), owner) : Set.of();
         boolean attributesChanged = isNew
+                || wp.shared != beacon
+                || !viewers.equals(wp.viewers)
                 || !owner.equals(wp.owner)
                 || !dimension.equals(wp.dimension)
                 || hasCustomName != wp.hasCustomName
@@ -134,6 +144,9 @@ public class OWWaypointData extends SavedData {
                 || wp.minOpacity != w.getWaypointMinOpacity()
                 || wp.fontScale != w.getWaypointDistanceFontScale();
 
+        if (!viewers.equals(wp.viewers)) wp.viewers.forEach(this::bump);
+        wp.viewers = viewers;
+        wp.shared = beacon;
         wp.owner = owner;
         wp.entityTypeId = String.valueOf(typeId);
         wp.hasCustomName = hasCustomName;
@@ -154,7 +167,7 @@ public class OWWaypointData extends SavedData {
 
         if (attributesChanged || moved > SAVE_MOVE_THRESHOLD) setDirty();
         if (attributesChanged || moved > SYNC_MOVE_THRESHOLD) {
-            bump(owner);
+            bumpAudience(wp);
             if (previousOwner != null && !previousOwner.equals(owner)) bump(previousOwner);
         }
     }
@@ -164,7 +177,7 @@ public class OWWaypointData extends SavedData {
         if (entityId == null) return;
         Waypoint wp = waypoints.remove(entityId);
         if (wp == null) return;
-        bump(wp.owner);
+        bumpAudience(wp);
         setDirty();
     }
 
@@ -180,9 +193,21 @@ public class OWWaypointData extends SavedData {
         Waypoint wp = entityId != null ? waypoints.get(entityId) : null;
         if (wp == null || requester == null || !requester.equals(wp.owner)) return false;
         wp.enabled = !wp.enabled;
-        bump(wp.owner);
+        bumpAudience(wp);
         setDirty();
         return true;
+    }
+
+    private static Set<UUID> tribeOf(MinecraftServer server, UUID owner) {
+        OWTeam tribe = server == null ? null : OWTribesSavedData.get(server).findTeamByMember(owner);
+        return tribe == null ? Set.of() : Set.copyOf(tribe.getPlayerUUIDs());
+    }
+
+    private void bumpAudience(Waypoint wp) {
+        bump(wp.owner);
+        for (UUID viewer : wp.viewers) {
+            if (!viewer.equals(wp.owner)) bump(viewer);
+        }
     }
 
     private void bump(UUID owner) {
@@ -196,12 +221,12 @@ public class OWWaypointData extends SavedData {
     }
 
     /** Instantané des waypoints appartenant à {@code owner}, prêt à partir sur le réseau. */
-    public List<OWWaypointEntry> entriesFor(UUID owner) {
+    public List<OWWaypointEntry> entriesFor(MinecraftServer server, UUID owner) {
         List<OWWaypointEntry> out = new ArrayList<>();
         if (owner == null) return out;
         for (Map.Entry<UUID, Waypoint> e : waypoints.entrySet()) {
             Waypoint wp = e.getValue();
-            if (!owner.equals(wp.owner)) continue;
+            if (!owner.equals(wp.owner) && !(wp.shared && tribeOf(server, wp.owner).contains(owner))) continue;
             out.add(new OWWaypointEntry(
                     e.getKey(), wp.entityTypeId, wp.hasCustomName, wp.customName, wp.dimension,
                     wp.x, wp.y, wp.z,
@@ -240,6 +265,7 @@ public class OWWaypointData extends SavedData {
                 wp.minDist = e.getFloat("minDist");
                 wp.minOpacity = e.getFloat("minOpacity");
                 wp.fontScale = e.getFloat("fontScale");
+                wp.shared = e.getBoolean("shared");
                 wp.enabled = !e.contains("enabled") || e.getBoolean("enabled");
                 if (wp.dimension.isEmpty()) continue;
                 data.waypoints.put(id, wp);
@@ -274,6 +300,7 @@ public class OWWaypointData extends SavedData {
             e.putFloat("minOpacity", wp.minOpacity);
             e.putFloat("fontScale", wp.fontScale);
             e.putBoolean("enabled", wp.enabled);
+            e.putBoolean("shared", wp.shared);
             list.add(e);
         }
         tag.put("waypoints", list);

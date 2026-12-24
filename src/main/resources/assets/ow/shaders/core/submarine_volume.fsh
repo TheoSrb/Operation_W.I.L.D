@@ -10,6 +10,7 @@ uniform mat4 InverseMat;
 uniform vec2 ScreenSize;
 uniform float Density;
 uniform vec3 NoiseOffset;
+uniform vec2 Veil;
 
 in vec2 screen;
 
@@ -74,12 +75,12 @@ vec2 cone_span(vec3 origin, vec3 ray, vec3 apex, vec3 axis, float slope, float l
     return span;
 }
 
-vec3 scatter(vec3 origin, vec3 ray, float limit, float front, float jitter, vec4 lamp, vec4 axis, mat4 shadowMat, sampler2DShadow map) {
-    if (lamp.w <= 0.0) return vec3(0.0);
+void scatter(vec3 origin, vec3 ray, float limit, float front, float jitter, vec4 lamp, vec4 axis, mat4 shadowMat, sampler2DShadow map, inout vec3 near, inout vec3 veiled) {
+    if (lamp.w <= 0.0) return;
     vec2 span = cone_span(origin, ray, lamp.xyz - axis.xyz * axis.w, axis.xyz, BeamShape.y, limit);
-    if (span.y <= span.x) return vec3(0.0);
+    if (span.y <= span.x) return;
     float stride = (span.y - span.x) / float(STEPS);
-    vec3 total = vec3(0.0);
+    float weight = stride * lamp.w;
     for (int i = 0; i < STEPS; i++) {
         float travelled = span.x + (float(i) + jitter) * stride;
         vec3 point = origin + ray * travelled;
@@ -90,13 +91,13 @@ vec3 scatter(vec3 origin, vec3 ray, float limit, float front, float jitter, vec4
         float core = length(offset - axis.xyz * along) / ((along + axis.w) * BeamShape.x);
         float amount = exp(-core * core * 1.1) * beam_falloff(distance);
         amount *= smoothstep(0.0, 0.5, along) * smoothstep(0.3, 4.0, travelled);
-        if (travelled > front) amount *= 0.55;
         if (amount <= 0.0005) continue;
         amount *= texture(map, shadow_coord(shadowMat, point));
         amount *= 0.7 + 0.6 * haze((point + NoiseOffset) * 0.5);
-        total += amount * exp(-Absorption * (distance + travelled));
+        vec3 light = amount * weight * exp(-Absorption * (distance + travelled));
+        if (travelled > front) veiled += light;
+        else near += light;
     }
-    return total * stride * lamp.w;
 }
 
 void main() {
@@ -108,8 +109,13 @@ void main() {
     float front = length(unproject(texture(FrontMap, gl_FragCoord.xy / ScreenSize).r) - origin) + 0.05;
     float jitter = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
 
-    vec3 light = scatter(origin, ray, limit, front, jitter, Lamp0, Beam0, ShadowMat0, ShadowMap0) + scatter(origin, ray, limit, front, jitter, Lamp1, Beam1, ShadowMat1, ShadowMap1);
-    light = 1.0 - exp(-light * BeamColor * vec3(1.0, 1.0, 0.82) * Density * 0.15);
+    vec3 near = vec3(0.0);
+    vec3 veiled = vec3(0.0);
+    scatter(origin, ray, limit, front, jitter, Lamp0, Beam0, ShadowMat0, ShadowMap0, near, veiled);
+    scatter(origin, ray, limit, front, jitter, Lamp1, Beam1, ShadowMat1, ShadowMap1, near, veiled);
+    vec3 strength = BeamColor * vec3(1.0, 1.0, 0.82) * Density * 0.15;
+    vec3 light = 1.0 - exp(-near * strength);
+    light += (1.0 - light) * (1.0 - exp(-veiled * strength * Veil.x)) * Veil.y;
     if (max(light.r, max(light.g, light.b)) < 0.002) discard;
     fragColor = vec4(light, 1.0);
 }

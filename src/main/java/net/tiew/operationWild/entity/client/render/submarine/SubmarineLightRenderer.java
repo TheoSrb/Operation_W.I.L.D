@@ -44,14 +44,20 @@ public final class SubmarineLightRenderer {
     private static final int MAX_SUBMARINES = 4;
     private static final double VIEW_MARGIN = 96.0;
     private static final float SHADOW_NEAR = 0.1f;
+    private static final float TRANSLUCENT_VEIL = 0.3f;
+    private static final float SHADER_PACK_VEIL = 0.55f;
 
     private static final List<SubmarineSpotlight> LIGHTS = new ArrayList<>();
-    private static final TextureTarget[] SHADOW_MAPS = new TextureTarget[SubmarineSpotlight.MAX_LAMPS];
+    private static final List<Volume> VOLUMES = new ArrayList<>();
+    private static final TextureTarget[] SHADOW_MAPS = new TextureTarget[MAX_SUBMARINES * SubmarineSpotlight.MAX_LAMPS];
     private static TextureTarget sceneDepth;
     private static TextureTarget opaqueDepth;
     private static boolean opaqueCaptured;
     private static float fogStart;
     private static float fogEnd;
+
+    private record Volume(SubmarineSpotlight light, int slot, Matrix4f[] shadowMatrices) {
+    }
 
     private SubmarineLightRenderer() {
     }
@@ -61,13 +67,17 @@ public final class SubmarineLightRenderer {
         RenderLevelStageEvent.Stage stage = event.getStage();
         if (stage == RenderLevelStageEvent.Stage.AFTER_SKY) {
             opaqueCaptured = false;
+            VOLUMES.clear();
             gather(event);
         } else if (stage == RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) {
             fogStart = RenderSystem.getShaderFogStart();
             fogEnd = RenderSystem.getShaderFogEnd();
-            if (!OWShaderCompat.isShaderPackInUse()) render(event);
+            if (!OWShaderCompat.isShaderPackInUse()) renderSurfaces(event);
+        } else if (stage == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
+            if (!OWShaderCompat.isShaderPackInUse() && !Minecraft.useShaderTransparency()) renderVolumes(event);
         } else if (stage == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
-            if (OWShaderCompat.isShaderPackInUse()) render(event);
+            if (OWShaderCompat.isShaderPackInUse()) renderSurfaces(event);
+            renderVolumes(event);
         }
     }
 
@@ -105,7 +115,7 @@ public final class SubmarineLightRenderer {
         return boosted <= block ? packedLight : LightTexture.pack(boosted, LightTexture.sky(packedLight));
     }
 
-    private static void render(RenderLevelStageEvent event) {
+    private static void renderSurfaces(RenderLevelStageEvent event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || !SubmarineLightShaders.ready()) return;
         SubmarineLightGeometry geometry = SubmarineLightGeometry.INSTANCE;
@@ -123,36 +133,61 @@ public final class SubmarineLightRenderer {
         try {
             sceneDepth = copyDepth(main, sceneDepth);
             main.bindWrite(true);
-            for (SubmarineSpotlight light : LIGHTS) {
+            for (int slot = 0; slot < LIGHTS.size(); slot++) {
+                SubmarineSpotlight light = LIGHTS.get(slot);
                 List<SubmarineLightGeometry.Section> sections = geometry.collect(light);
                 geometry.rebuild(sections, light.center);
                 sections.removeIf(section -> section.buffer == null);
 
                 Matrix4f[] shadowMatrices = new Matrix4f[SubmarineSpotlight.MAX_LAMPS];
                 for (int i = 0; i < light.lamps.length; i++) {
-                    shadowMatrices[i] = drawShadowMap(light, i, sections, camera);
+                    shadowMatrices[i] = drawShadowMap(light, slot, i, sections, camera);
                 }
                 main.bindWrite(true);
-                drawSurfaces(light, shadowMatrices, sections, camera, view, projection, event.getFrustum());
-                drawVolume(light, shadowMatrices, camera, view, projection);
+                drawSurfaces(light, slot, shadowMatrices, sections, camera, view, projection, event.getFrustum());
+                VOLUMES.add(new Volume(light, slot, shadowMatrices));
             }
         } finally {
-            main.bindWrite(true);
-            RenderSystem.disablePolygonOffset();
-            RenderSystem.polygonOffset(0.0f, 0.0f);
-            RenderSystem.colorMask(true, true, true, true);
-            RenderSystem.depthMask(true);
-            RenderSystem.depthFunc(GL11.GL_LEQUAL);
-            RenderSystem.enableDepthTest();
-            RenderSystem.enableCull();
-            RenderSystem.disableBlend();
-            RenderSystem.defaultBlendFunc();
-            VertexBuffer.unbind();
+            restoreState(main);
         }
     }
 
+    private static void renderVolumes(RenderLevelStageEvent event) {
+        if (VOLUMES.isEmpty()) return;
+        Minecraft mc = Minecraft.getInstance();
+        RenderTarget main = mc.getMainRenderTarget();
+        Vec3 camera = event.getCamera().getPosition();
+        try {
+            if (opaqueCaptured && !OWShaderCompat.isShaderPackInUse()) {
+                RenderTarget translucent = Minecraft.useShaderTransparency() ? mc.levelRenderer.getTranslucentTarget() : null;
+                sceneDepth = copyDepth(translucent != null ? translucent : main, sceneDepth);
+            }
+            main.bindWrite(true);
+            for (Volume volume : VOLUMES) {
+                drawVolume(volume.light(), volume.slot(), volume.shadowMatrices(), camera, event.getModelViewMatrix(), event.getProjectionMatrix());
+            }
+        } finally {
+            VOLUMES.clear();
+            restoreState(main);
+        }
+    }
+
+    private static void restoreState(RenderTarget main) {
+        main.bindWrite(true);
+        RenderSystem.disablePolygonOffset();
+        RenderSystem.polygonOffset(0.0f, 0.0f);
+        RenderSystem.colorMask(true, true, true, true);
+        RenderSystem.depthMask(true);
+        RenderSystem.depthFunc(GL11.GL_LEQUAL);
+        RenderSystem.enableDepthTest();
+        RenderSystem.enableCull();
+        RenderSystem.disableBlend();
+        RenderSystem.defaultBlendFunc();
+        VertexBuffer.unbind();
+    }
+
     public static void captureOpaqueDepth() {
-        if (LIGHTS.isEmpty() || !OWShaderCompat.isShaderPackInUse()) return;
+        if (LIGHTS.isEmpty()) return;
         int draw = GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
         int read = GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING);
         opaqueDepth = copyDepth(Minecraft.getInstance().getMainRenderTarget(), opaqueDepth);
@@ -171,7 +206,8 @@ public final class SubmarineLightRenderer {
         return target;
     }
 
-    private static TextureTarget shadowMap(int index) {
+    private static TextureTarget shadowMap(int slot, int lamp) {
+        int index = slot * SubmarineSpotlight.MAX_LAMPS + lamp;
         if (SHADOW_MAPS[index] == null) {
             TextureTarget target = new TextureTarget(SHADOW_SIZE, SHADOW_SIZE, true, Minecraft.ON_OSX);
             GlStateManager._bindTexture(target.getDepthTextureId());
@@ -185,7 +221,7 @@ public final class SubmarineLightRenderer {
         return SHADOW_MAPS[index];
     }
 
-    private static Matrix4f drawShadowMap(SubmarineSpotlight light, int index, List<SubmarineLightGeometry.Section> sections, Vec3 camera) {
+    private static Matrix4f drawShadowMap(SubmarineSpotlight light, int slot, int index, List<SubmarineLightGeometry.Section> sections, Vec3 camera) {
         Vector3f eye = light.lamps[index].subtract(camera).toVector3f();
         Vec3 axis = light.directions[index];
         Vector3f target = eye.add(axis.toVector3f(), new Vector3f());
@@ -202,7 +238,7 @@ public final class SubmarineLightRenderer {
         RenderSystem.enablePolygonOffset();
         RenderSystem.polygonOffset(1.5f, 3.0f);
 
-        TextureTarget map = shadowMap(index);
+        TextureTarget map = shadowMap(slot, index);
         map.bindWrite(true);
         RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
         RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_BLOCKS);
@@ -211,11 +247,11 @@ public final class SubmarineLightRenderer {
         return projection.mul(view, new Matrix4f());
     }
 
-    private static void drawSurfaces(SubmarineSpotlight light, Matrix4f[] shadowMatrices, List<SubmarineLightGeometry.Section> sections,
+    private static void drawSurfaces(SubmarineSpotlight light, int slot, Matrix4f[] shadowMatrices, List<SubmarineLightGeometry.Section> sections,
                                      Vec3 camera, Matrix4f view, Matrix4f projection, Frustum frustum) {
         Minecraft mc = Minecraft.getInstance();
         ShaderInstance shader = SubmarineLightShaders.surface;
-        applyLight(shader, light, shadowMatrices, camera);
+        applyLight(shader, light, slot, shadowMatrices, camera);
         shader.safeGetUniform("AmbientCenter").set(relative(light.center, camera));
         shader.safeGetUniform("AmbientLight").set(light.ambientRadius, light.ambientStrength);
         shader.safeGetUniform("FogRange").set(fogStart, fogEnd);
@@ -237,9 +273,14 @@ public final class SubmarineLightRenderer {
         atlas.restoreLastBlurMipmap();
     }
 
-    private static void drawVolume(SubmarineSpotlight light, Matrix4f[] shadowMatrices, Vec3 camera, Matrix4f view, Matrix4f projection) {
+    private static void drawVolume(SubmarineSpotlight light, int slot, Matrix4f[] shadowMatrices, Vec3 camera, Matrix4f view, Matrix4f projection) {
         ShaderInstance shader = SubmarineLightShaders.volume;
-        applyLight(shader, light, shadowMatrices, camera);
+        applyLight(shader, light, slot, shadowMatrices, camera);
+        if (OWShaderCompat.isShaderPackInUse()) {
+            shader.safeGetUniform("Veil").set(SHADER_PACK_VEIL, 1.0f);
+        } else {
+            shader.safeGetUniform("Veil").set(1.0f, TRANSLUCENT_VEIL);
+        }
         shader.safeGetUniform("InverseMat").set(projection.mul(view, new Matrix4f()).invert());
         shader.safeGetUniform("Density").set(light.submerged ? 1.0f : 0.25f);
         shader.safeGetUniform("NoiseOffset").set((float) Mth.positiveModulo(camera.x, 256.0), (float) Mth.positiveModulo(camera.y, 256.0), (float) Mth.positiveModulo(camera.z, 256.0));
@@ -263,10 +304,10 @@ public final class SubmarineLightRenderer {
         RenderSystem.depthMask(false);
     }
 
-    private static void applyLight(ShaderInstance shader, SubmarineSpotlight light, Matrix4f[] shadowMatrices, Vec3 camera) {
+    private static void applyLight(ShaderInstance shader, SubmarineSpotlight light, int slot, Matrix4f[] shadowMatrices, Vec3 camera) {
         for (int i = 0; i < SubmarineSpotlight.MAX_LAMPS; i++) {
             boolean present = i < light.lamps.length;
-            shader.setSampler("ShadowMap" + i, shadowMap(i).getDepthTextureId());
+            shader.setSampler("ShadowMap" + i, shadowMap(slot, i).getDepthTextureId());
             shader.safeGetUniform("ShadowMat" + i).set(present ? shadowMatrices[i] : new Matrix4f());
             Vector3f lamp = present ? relative(light.lamps[i], camera) : new Vector3f();
             shader.safeGetUniform("Lamp" + i).set(lamp.x, lamp.y, lamp.z, present ? light.power : 0.0f);

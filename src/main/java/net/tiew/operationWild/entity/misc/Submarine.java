@@ -1,18 +1,25 @@
 package net.tiew.operationWild.entity.misc;
 
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -20,19 +27,25 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import net.tiew.operationWild.core.OWDamageSources;
 import net.tiew.operationWild.core.OWUtils;
 import net.tiew.operationWild.entity.IOWWaypointEntity;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.OWEntityUtils;
 import net.tiew.operationWild.item.OWItems;
+import net.tiew.operationWild.item.custom.SubmarineModuleItem;
+import net.tiew.operationWild.screen.entity.submarine.SubmarineInventoryMenu;
 import net.tiew.operationWild.sound.OWSounds;
 import org.jetbrains.annotations.Nullable;
 
@@ -43,10 +56,10 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
 
     public enum Steering { MOUSE, HELM, WALK }
 
-    public static final int BATTERY_SLOT_1 = 0;
-    public static final int BATTERY_SLOT_2 = 1;
-    public static final int LAST_MODULE_SLOT = 5;
-    private static final int BATTERY_DIVISOR = 2;
+    public static final int HOLD_COLUMNS = 9;
+    public static final int MODULE_SLOTS = 4;
+    private static final String INVENTORY_TAG = "SubmarineInventory";
+    private static final String LEGACY_INVENTORY_TAG = "itemStackHandlerSeaBug";
     private static final int AUTO_LIGHT_BRIGHTNESS = 4;
     private static final double FLOAT_SUBMERSION = 0.4;
     private static final double SURFACE_FADE = 0.3;
@@ -56,13 +69,35 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     private static final float HELM_GRIP = 0.6f;
     private static final int SILENT_LIGHT_COLOR = 0xFF5A1C;
 
+    public static final int SECOND_HULL_FACTOR = 2;
+    private static final int INSULATION_JAM_DIVISOR = 2;
+    private static final float POWER_SAVER_DRAIN = 0.7f;
+    private static final float RACING_DRAIN = 1.5f;
+    private static final double RACING_SPEED = 1.2;
+    private static final double LONG_RANGE_FACTOR = 1.5;
+    private static final int TURBINE_INTERVAL = 60;
+    private static final int REPAIR_DELAY = 200;
+    private static final int REPAIR_INTERVAL = 20;
+    private static final int REPAIR_DRAIN_INTERVAL = 60;
+    private static final float REPAIR_RATIO = 0.01f;
+
     private static final EntityDataAccessor<Boolean> IS_LIGHT_ON = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> SILENT_LIGHTS = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> IS_OFF = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Float> ENERGY = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> MODULES = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Long> FIRST_ABILITY_READY = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.LONG);
+    private static final EntityDataAccessor<Long> SECOND_ABILITY_READY = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Boolean> JAMMED = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Boolean> BATTERY_1 = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Boolean> BATTERY_2 = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
+
+    private final ItemStackHandler inventory = new ItemStackHandler(getFirstExtraHoldSlot() + getExtraHoldSlots()) {
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            if (slot < getBatteryCount()) return stack.is(OWItems.BATTERY.get());
+            if (slot < getFirstModuleSlot()) return true;
+            return slot < getFirstExtraHoldSlot() ? canInstall(slot, stack) : hasExtraHold();
+        }
+    };
 
     public float turnVelocity = 0.0f;
     public boolean isPlayingMoveSound = false;
@@ -88,6 +123,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     private float pendingRiderYaw = 0.0f;
     private int pressureTicks = 0;
     private int jamTicks = 0;
+    private int lastHurtTick = -REPAIR_DELAY;
     private boolean lightsManuallyOff = false;
     private boolean wasPiloted = false;
 
@@ -95,11 +131,96 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         super(entityType, level, scale, maxSleepBar, sleepBarDownSpeed);
     }
 
-    public abstract int getMaxDepth();
+    protected abstract int getBaseMaxDepth();
 
-    protected abstract double getCruiseSpeed();
+    protected int getReinforcedDepthBonus() {
+        return 0;
+    }
+
+    public int getMaxDepth() {
+        if (hasModule(SubmarineModule.HULL_REINFORCEMENT_2)) return getBaseMaxDepth() + getReinforcedDepthBonus() * SECOND_HULL_FACTOR;
+        return getBaseMaxDepth() + (hasModule(SubmarineModule.HULL_REINFORCEMENT_1) ? getReinforcedDepthBonus() : 0);
+    }
+
+    public boolean supportsModule(SubmarineModule module) {
+        return module.fits(this.getType());
+    }
+
+    public boolean hasModule(SubmarineModule module) {
+        return (this.entityData.get(MODULES) & module.bit()) != 0;
+    }
+
+    @Nullable
+    public SubmarineModule getAbility(int slot) {
+        for (SubmarineModule module : SubmarineModule.values()) {
+            if (module.getAbilitySlot() == slot && hasModule(module)) return module;
+        }
+        return null;
+    }
+
+    public float getAbilityCooldown(SubmarineModule module, float partialTick) {
+        long ready = this.entityData.get(abilityKey(module.getAbilitySlot()));
+        return Mth.clamp((ready - this.level().getGameTime() - partialTick) / module.getCooldown(), 0.0f, 1.0f);
+    }
+
+    private static EntityDataAccessor<Long> abilityKey(int slot) {
+        return slot == 0 ? FIRST_ABILITY_READY : SECOND_ABILITY_READY;
+    }
+
+    public void useAbility(int slot) {
+        if (slot < 0 || slot >= SubmarineModule.ABILITY_SLOTS) return;
+        SubmarineModule module = getAbility(slot);
+        long now = this.level().getGameTime();
+        if (module == null || isOff() || !this.isAlive() || !this.isInWater() || this.entityData.get(abilityKey(slot)) > now) return;
+        this.entityData.set(abilityKey(slot), now + module.getCooldown());
+        triggerAbility(module);
+    }
+
+    protected void triggerAbility(SubmarineModule module) {
+    }
+
+    protected void onAbilityUsed(SubmarineModule module) {
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (!this.level().isClientSide || this.tickCount <= 2) return;
+        for (int slot = 0; slot < SubmarineModule.ABILITY_SLOTS; slot++) {
+            SubmarineModule module = abilityKey(slot).equals(key) ? getAbility(slot) : null;
+            if (module != null) onAbilityUsed(module);
+        }
+    }
+
+    public boolean isHiddenFrom(Mob hunter) {
+        return false;
+    }
+
+    public boolean broadcastsPosition() {
+        return false;
+    }
+
+    public double getLureFactor() {
+        return hasModule(SubmarineModule.LONG_RANGE_LIGHTS) ? LONG_RANGE_FACTOR : 1.0;
+    }
+
+    protected abstract double getBaseCruiseSpeed();
+
+    protected double getCruiseSpeed() {
+        return getBaseCruiseSpeed() * (hasModule(SubmarineModule.RACING_PROPELLER) ? RACING_SPEED : 1.0);
+    }
 
     public abstract SubmarineLamp[] getLamps();
+
+    public abstract int getBatteryCount();
+
+    public abstract int getHoldRows();
+
+    public abstract int getPreviewScale();
+
+    public int getExtraHoldSlots() {
+        return 0;
+    }
 
     public Steering getSteering() {
         return Steering.MOUSE;
@@ -161,8 +282,12 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         return new SubmarineLamp(0, getBbHeight() * 0.4, -getBbWidth() * 0.6);
     }
 
-    public double getBeamRange() {
+    protected double getBaseBeamRange() {
         return 24.0;
+    }
+
+    public double getBeamRange() {
+        return getBaseBeamRange() * (hasModule(SubmarineModule.LONG_RANGE_LIGHTS) ? LONG_RANGE_FACTOR : 1.0);
     }
 
     public float getBeamRadius() {
@@ -284,7 +409,8 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     }
 
     public void jam(int ticks) {
-        this.jamTicks = Math.max(this.jamTicks, ticks);
+        int duration = hasModule(SubmarineModule.ELECTRIC_INSULATION) ? ticks / INSULATION_JAM_DIVISOR : ticks;
+        this.jamTicks = Math.max(this.jamTicks, duration);
         if (!isJammed()) this.entityData.set(JAMMED, true);
     }
 
@@ -310,7 +436,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
 
     public void toggleLightsByPilot() {
         if (isOff()) return;
-        if (isLightOn() && !isLightSilent()) {
+        if (isLightOn() && !isLightSilent() && hasModule(SubmarineModule.SILENT_LIGHTS)) {
             setLightSilent(true);
             return;
         }
@@ -345,46 +471,141 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         return isJammed() ? 0f : getEnergy();
     }
 
-    public boolean isAlimentedByBattery1() {
-        return this.entityData.get(BATTERY_1);
+    public ItemStackHandler getInventory() {
+        return inventory;
     }
 
-    public boolean isAlimentedByBattery2() {
-        return this.entityData.get(BATTERY_2);
+    public float getBatteryCharge(int slot) {
+        ItemStack battery = inventory.getStackInSlot(slot);
+        if (!battery.is(OWItems.BATTERY.get())) return 0.0f;
+        return 1.0f - battery.getDamageValue() / (float) battery.getMaxDamage();
     }
 
-    public ItemStack getItemInSlot(int slot) {
-        if (slot < this.itemStackHandlerSeaBug.getSlots()) {
-            return this.itemStackHandlerSeaBug.getStackInSlot(slot);
+    public float getStoredEnergy() {
+        float charge = 0.0f;
+        for (int slot = 0; slot < getBatteryCount(); slot++) charge += getBatteryCharge(slot);
+        return 100.0f * charge / getBatteryCount();
+    }
+
+    public int getFirstModuleSlot() {
+        return getBatteryCount() + getHoldRows() * HOLD_COLUMNS;
+    }
+
+    public int getFirstExtraHoldSlot() {
+        return getFirstModuleSlot() + MODULE_SLOTS;
+    }
+
+    public boolean hasExtraHold() {
+        return getExtraHoldSlots() > 0 && (installedModules(-1) & SubmarineModule.EXTENDED_HOLD.bit()) != 0;
+    }
+
+    public boolean canRemoveModule(int slot) {
+        if (SubmarineModuleItem.moduleOf(inventory.getStackInSlot(slot)) != SubmarineModule.EXTENDED_HOLD) return true;
+        for (int extra = getFirstExtraHoldSlot(); extra < inventory.getSlots(); extra++) {
+            if (!inventory.getStackInSlot(extra).isEmpty()) return false;
         }
-        return ItemStack.EMPTY;
+        return true;
     }
 
-    private static int remainingCharge(ItemStack stack) {
-        if (stack.isEmpty() || !stack.is(OWItems.BATTERY.get())) return 0;
-        return Math.max(0, stack.getMaxDamage() - stack.getDamageValue());
+    private boolean canInstall(int slot, ItemStack stack) {
+        SubmarineModule module = SubmarineModuleItem.moduleOf(stack);
+        return module != null && supportsModule(module) && (installedModules(slot) & module.exclusionMask()) == 0;
+    }
+
+    private int installedModules(int ignoredSlot) {
+        int installed = 0;
+        for (int slot = getFirstModuleSlot(); slot < getFirstExtraHoldSlot(); slot++) {
+            SubmarineModule module = slot == ignoredSlot ? null : SubmarineModuleItem.moduleOf(inventory.getStackInSlot(slot));
+            if (module != null) installed |= module.bit();
+        }
+        return installed;
+    }
+
+    private void tickModules() {
+        int installed = installedModules(-1);
+        if (this.entityData.get(MODULES) != installed) this.entityData.set(MODULES, installed);
+        if (isLightSilent() && !hasModule(SubmarineModule.SILENT_LIGHTS)) setLightSilent(false);
+        if (hasModule(SubmarineModule.RECHARGE_TURBINE) && this.tickCount % TURBINE_INTERVAL == 0 && isInCurrent()) rechargeBattery();
+        if (hasModule(SubmarineModule.AUTO_REPAIR)) tickRepair();
+    }
+
+    private void tickRepair() {
+        if (isOff() || !this.isAlive() || this.getHealth() >= this.getMaxHealth() || this.tickCount - lastHurtTick < REPAIR_DELAY) return;
+        if (this.tickCount % REPAIR_DRAIN_INTERVAL == 0) drainBattery();
+        if (this.tickCount % REPAIR_INTERVAL != 0) return;
+        this.setHealth(this.getHealth() + this.getMaxHealth() * REPAIR_RATIO);
+        ((ServerLevel) this.level()).sendParticles(ParticleTypes.WAX_ON, this.getX(), this.getY(0.5), this.getZ(), 4, getBbWidth() * 0.45, getBbHeight() * 0.35, getBbWidth() * 0.45, 0.0);
+    }
+
+    private boolean isInCurrent() {
+        AABB hull = this.getBoundingBox().deflate(0.1);
+        for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(hull.minX, hull.minY, hull.minZ), BlockPos.containing(hull.maxX, hull.maxY, hull.maxZ))) {
+            BlockState state = this.level().getBlockState(pos);
+            if (state.is(Blocks.BUBBLE_COLUMN)) return true;
+            FluidState fluid = state.getFluidState();
+            if (fluid.is(FluidTags.WATER) && !fluid.isSource() && fluid.getFlow(this.level(), pos).lengthSqr() > 0.0) return true;
+        }
+        return false;
+    }
+
+    public boolean rechargeBattery() {
+        return rechargeFirst(0, getBatteryCount());
+    }
+
+    protected boolean rechargeFirst(int from, int to) {
+        for (int slot = from; slot < to; slot++) {
+            ItemStack stack = inventory.getStackInSlot(slot);
+            if (!stack.is(OWItems.BATTERY.get()) || stack.getDamageValue() <= 0) continue;
+            stack.setDamageValue(stack.getDamageValue() - 1);
+            return true;
+        }
+        return false;
     }
 
     private void tickBatteries() {
-        ItemStack first = getItemInSlot(BATTERY_SLOT_1);
-        ItemStack second = getItemInSlot(BATTERY_SLOT_2);
-        boolean hasFirst = first.is(OWItems.BATTERY.get());
-        boolean hasSecond = second.is(OWItems.BATTERY.get());
-        if (isAlimentedByBattery1() != hasFirst) this.entityData.set(BATTERY_1, hasFirst);
-        if (isAlimentedByBattery2() != hasSecond) this.entityData.set(BATTERY_2, hasSecond);
-
-        float energy = (remainingCharge(first) + remainingCharge(second)) / (float) BATTERY_DIVISOR;
+        float energy = getStoredEnergy();
         if (getEnergy() != energy) setEnergy(energy);
         setOff(energy <= 0);
 
         boolean working = getControllingPassenger() != null || isLightOn();
-        int interval = isLightOn() ? getLitDrainInterval() : getIdleDrainInterval();
-        if (!working || this.tickCount % interval != 0) return;
+        int interval = Math.round((isLightOn() ? getLitDrainInterval() : getIdleDrainInterval()) / getDrainFactor());
+        if (working && this.tickCount % interval == 0) drainBattery();
+    }
 
-        if (remainingCharge(first) > 0) {
-            first.setDamageValue(first.getDamageValue() + 1);
-        } else if (remainingCharge(second) > 0) {
-            second.setDamageValue(second.getDamageValue() + 1);
+    private float getDrainFactor() {
+        return (hasModule(SubmarineModule.POWER_SAVER) ? POWER_SAVER_DRAIN : 1.0f) * (hasModule(SubmarineModule.RACING_PROPELLER) ? RACING_DRAIN : 1.0f);
+    }
+
+    private void drainBattery() {
+        for (int slot = 0; slot < getBatteryCount(); slot++) {
+            if (getBatteryCharge(slot) <= 0.0f) continue;
+            ItemStack battery = inventory.getStackInSlot(slot);
+            battery.setDamageValue(battery.getDamageValue() + 1);
+            return;
+        }
+    }
+
+    public void openInventory(ServerPlayer player) {
+        String nickname = this.getNickname();
+        Component title = nickname == null || nickname.isBlank() ? this.getType().getDescription() : Component.literal(nickname);
+        player.openMenu(new SimpleMenuProvider(this, title), buffer -> buffer.writeVarInt(this.getId()));
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(int id, Inventory playerInventory, Player player) {
+        return new SubmarineInventoryMenu(id, playerInventory, this);
+    }
+
+    private void loadInventory(CompoundTag tag) {
+        ItemStackHandler saved = new ItemStackHandler();
+        saved.deserializeNBT(this.registryAccess(), tag);
+        for (int slot = 0; slot < inventory.getSlots(); slot++) inventory.setStackInSlot(slot, ItemStack.EMPTY);
+        for (int slot = 0; slot < saved.getSlots(); slot++) {
+            ItemStack stack = saved.getStackInSlot(slot);
+            if (stack.isEmpty()) continue;
+            boolean fits = slot < inventory.getSlots() && inventory.getStackInSlot(slot).isEmpty() && inventory.isItemValid(slot, stack);
+            if (fits) inventory.setStackInSlot(slot, stack);
+            else ItemHandlerHelper.insertItem(inventory, stack, false);
         }
     }
 
@@ -505,6 +726,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         if (!isOff()) refillPilotAir();
 
         if (!this.level().isClientSide) {
+            tickModules();
             tickBatteries();
             tickAutoLights();
             if (getControllingPassenger() == null && Math.abs(this.getXRot()) > 0.5f) {
@@ -520,10 +742,13 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
 
     private void refillPilotAir() {
         for (Entity passenger : this.getPassengers()) {
-            if (passenger instanceof LivingEntity living && living.isUnderWater() && living.getAirSupply() < living.getMaxAirSupply()) {
-                living.setAirSupply(Math.min(living.getAirSupply() + 5, living.getMaxAirSupply()));
-            }
+            if (passenger instanceof LivingEntity living) refillAir(living);
         }
+    }
+
+    protected static void refillAir(LivingEntity living) {
+        if (!living.isUnderWater() || living.getAirSupply() >= living.getMaxAirSupply()) return;
+        living.setAirSupply(Math.min(living.getAirSupply() + 5, living.getMaxAirSupply()));
     }
 
     @Override
@@ -737,20 +962,27 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     public boolean hurt(DamageSource damageSource, float amount) {
         float pitch = (float) OWUtils.generateRandomInterval(0.9, 1.1) * Math.min(1.0f, getMoveSoundPitch());
         this.playSound(SoundEvents.GLASS_BREAK, 1.0f, pitch);
-        return super.hurt(damageSource, amount);
+        boolean damaged = super.hurt(damageSource, amount);
+        if (damaged) lastHurtTick = this.tickCount;
+        return damaged;
     }
 
     @Override
     public void die(DamageSource damageSource) {
+        List<Entity> crew = List.copyOf(this.getPassengers());
         super.die(damageSource);
         this.isPlayingMoveSound = false;
         if (this.level().isClientSide) return;
-        for (int slot = 0; slot <= LAST_MODULE_SLOT; slot++) {
-            ItemStack stack = getItemInSlot(slot);
-            if (!stack.isEmpty()) {
-                this.spawnAtLocation(stack.copy());
-                this.itemStackHandlerSeaBug.setStackInSlot(slot, ItemStack.EMPTY);
+        if (hasModule(SubmarineModule.EMERGENCY_EJECTION) && this.isInWater()) {
+            for (Entity castaway : crew) {
+                if (castaway instanceof LivingEntity living) EscapeBubbleEntity.rescue((ServerLevel) this.level(), living, this.position());
             }
+        }
+        for (int slot = 0; slot < inventory.getSlots(); slot++) {
+            ItemStack stack = inventory.getStackInSlot(slot);
+            if (stack.isEmpty()) continue;
+            this.spawnAtLocation(stack.copy());
+            inventory.setStackInSlot(slot, ItemStack.EMPTY);
         }
     }
 
@@ -788,6 +1020,11 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     }
 
     @Override
+    public boolean canLevelUp() {
+        return false;
+    }
+
+    @Override
     public boolean canFightInArena() {
         return false;
     }
@@ -821,8 +1058,9 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         builder.define(ENERGY, 0.0f);
         builder.define(IS_OFF, false);
         builder.define(JAMMED, false);
-        builder.define(BATTERY_1, false);
-        builder.define(BATTERY_2, false);
+        builder.define(MODULES, 0);
+        builder.define(FIRST_ABILITY_READY, 0L);
+        builder.define(SECOND_ABILITY_READY, 0L);
     }
 
     @Override
@@ -832,15 +1070,25 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         tag.putBoolean("silentLights", this.isLightSilent());
         tag.putBoolean("isOff", this.entityData.get(IS_OFF));
         tag.putFloat("getEnergy", this.getEnergy());
+        tag.putLong("firstAbilityReady", this.entityData.get(FIRST_ABILITY_READY));
+        tag.putLong("secondAbilityReady", this.entityData.get(SECOND_ABILITY_READY));
+        tag.put(INVENTORY_TAG, inventory.serializeNBT(this.registryAccess()));
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        this.setLevel(Math.min(1, this.getLevel()));
+        this.setLevelPoints(0);
+        this.setXp(0);
         this.entityData.set(IS_LIGHT_ON, tag.getBoolean("isLightOn"));
         this.entityData.set(SILENT_LIGHTS, tag.getBoolean("silentLights"));
         this.entityData.set(IS_OFF, tag.getBoolean("isOff"));
         this.entityData.set(ENERGY, tag.getFloat("getEnergy"));
+        this.entityData.set(FIRST_ABILITY_READY, tag.getLong("firstAbilityReady"));
+        this.entityData.set(SECOND_ABILITY_READY, tag.getLong("secondAbilityReady"));
+        String inventoryTag = tag.contains(INVENTORY_TAG) ? INVENTORY_TAG : LEGACY_INVENTORY_TAG;
+        if (tag.contains(inventoryTag)) loadInventory(tag.getCompound(inventoryTag));
     }
 
     @Override

@@ -1,4 +1,4 @@
-// 1.21	2026-12-23T21:13:38.3151841	Item Models: ow
+// 1.21	2026-12-24T12:47:36.9678972	Item Models: ow
 515a36edd6deee455fe5fe3630bc0752e57c7fa7 assets/ow/models/item/animal_soul.json
 be57b20d617991ca03624ab9aec5d31c51931262 assets/ow/models/item/baobab_boat.json
 bf46c06c3a7970eb3e3ef16a3732fec2b59d1267 assets/ow/models/item/baobab_button.json
@@ -208,6 +208,10 @@ d53db43b06849e3d4cce48e9095252433924ac17 assets/ow/models/item/plant_fiber.json
 c8ad86f78113db6b792e7fe29c4582b3e5740455 assets/ow/models/item/platinum_plated_ruby_sword.json
 c7e047836c2b4675fe70f07ba787baefe5331d2b assets/ow/models/item/predator_tooth.json
 ff7f5b99177d621e41660b3c25a07c7f337550c7 assets/ow/models/item/primitive_boomerang.json
+b9c3f38f277a5b981fb12952275a73536dc60aff assets/ow/models/item/primitive_diving_boots.json
+99e258bb326efac7e7a26a94b1b131c46f11551e assets/ow/models/item/primitive_diving_chestplate.json
+8aeff4713bcf4b05bb1e953560137949c1963934 assets/ow/models/item/primitive_diving_helmet.json
+fa61f51f679e90b0325b626d64be628d964d2b6d assets/ow/models/item/primitive_diving_leggings.json
 ea4fa927a392a86dee26800fcace15a9c559ea13 assets/ow/models/item/primitive_sickle.json
 cf0da41eddad5fdc7274ce98c21f1154bf7fd8f9 assets/ow/models/item/primitive_slingshot.json
 a233e8c081ff1eafc81b5d37f6cf48abd7f5e599 assets/ow/models/item/purple_algae.json

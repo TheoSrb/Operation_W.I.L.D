@@ -45,7 +45,8 @@ public record OpenOWInventoryPacket() implements CustomPacketPayload {
                     boolean canControl = owEntity.hasTribePermission(player, net.tiew.operationWild.team.OWTribePermission.INVENTORY);
 
                     if ((isDriver || carriedOnShoulder) && canControl) {
-                        player.openMenu(owEntity);
+                        if (owEntity instanceof net.tiew.operationWild.entity.misc.Submarine submarine) submarine.openInventory(player);
+                        else player.openMenu(owEntity);
                     }
                 }
             }

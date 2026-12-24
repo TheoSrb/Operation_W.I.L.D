@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "*": {
+      "item": "minecraft:stick"
+    },
+    "F": {
+      "item": "ow:plant_fiber"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "T": {
+      "item": "ow:stinging_filament"
+    }
+  },
+  "pattern": [
+    "TLT",
+    "FTF",
+    " * "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:primitive_electric_mace"
+  }
+}

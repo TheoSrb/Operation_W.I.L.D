@@ -8,6 +8,7 @@ import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
 import net.tiew.operationWild.entity.misc.SeaBugEntity;
+import net.tiew.operationWild.entity.misc.SubmarineDecoyEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Comparator;
@@ -16,6 +17,7 @@ import java.util.EnumSet;
 public class ColossalSquidSeabugAmbushGoal extends Goal {
 
     private static final int SCAN_INTERVAL = 20;
+    private static final int DECOY_SCAN_INTERVAL = 5;
     private static final int FLOOR_SCAN = 48;
     private static final double FLOOR_MARGIN = 3.0;
     private static final double LUNGE_SPEED = 3.0;
@@ -36,7 +38,7 @@ public class ColossalSquidSeabugAmbushGoal extends Goal {
     public boolean canUse() {
         if (--this.scanCooldown > 0) return false;
         this.scanCooldown = SCAN_INTERVAL;
-        if (!this.squid.canHuntSeabug()) return false;
+        if (!this.squid.canHuntSeabug() || seesDecoy()) return false;
         this.prey = findPrey();
         return this.prey != null;
     }
@@ -68,6 +70,10 @@ public class ColossalSquidSeabugAmbushGoal extends Goal {
         SeaBugEntity seabug = this.squid.getSeizedSeabug();
         if (seabug == null) return;
         int phase = this.squid.getSeabugPhase();
+        if (phase == ColossalSquidEntity.SEABUG_LUNGE && this.squid.tickCount % DECOY_SCAN_INTERVAL == 0 && seesDecoy()) {
+            this.squid.endSeabugAssault(false);
+            return;
+        }
         if (phase == ColossalSquidEntity.SEABUG_LUNGE) {
             this.squid.getLookControl().setLookAt(seabug, 30f, 30f);
             double scale = this.squid.getScale();
@@ -84,6 +90,10 @@ public class ColossalSquidSeabugAmbushGoal extends Goal {
             Vec3 forward = Vec3.directionFromRotation(0f, this.squid.getYRot());
             this.squid.getMoveControl().setWantedPosition(this.squid.getX() + forward.x, this.diveY, this.squid.getZ() + forward.z, DIVE_SPEED);
         }
+    }
+
+    private boolean seesDecoy() {
+        return SubmarineDecoyEntity.nearest(this.squid, OWAttacksConstants.ColossalSquid.LIGHT_LURE_RANGE) != null;
     }
 
     @Nullable

@@ -1,4 +1,4 @@
-// 1.21	2026-12-23T17:38:06.7535493	Recipes
+// 1.21	2026-12-24T14:43:59.4108543	Recipes
 f33c002f0f4ef1baa4167f73e99e52613a4136f5 data/minecraft/advancement/recipes/misc/pink_dye.json
 e3f3a0b671388d6abdeedaefe2fd558cd9d00dac data/minecraft/recipe/pink_dye.json
 1c9513dc04d8dc379a0276cefc3aed3d52377e77 data/ow/advancement/recipes/building_blocks/baobab_planks.json
@@ -42,6 +42,7 @@ c8ed2cac189c7b324ae0b8ea386dfe01fc192bf3 data/ow/advancement/recipes/building_bl
 eba5baae2c91246dcebe68bf3c7e6c2ce7d8b139 data/ow/advancement/recipes/building_blocks/willow_stairs.json
 e7b6401f2f944f112d54404480b6703a8d87c71a data/ow/advancement/recipes/building_blocks/willow_wood.json
 31f3fe68fd34779b2bf8770d06b55261993be879 data/ow/advancement/recipes/combat/primitive_boomerang.json
+4c7d80702e90233b4f7f60d0342ac2f899534eda data/ow/advancement/recipes/combat/primitive_electric_mace.json
 23449ec269df74bc1e43ca76f47b86a82eeda0a9 data/ow/advancement/recipes/decorations/baobab_fence.json
 0bf30768e05477607eb92f4bbf11630e7773b680 data/ow/advancement/recipes/decorations/baobab_hanging_sign.json
 e627b5598eb73479638a94958e6e3f75b052b810 data/ow/advancement/recipes/decorations/baobab_sign.json
@@ -324,6 +325,7 @@ b875bd014e532cf3755381c23d015157fba5ff5f data/ow/recipe/pine_slab.json
 c84377ef56154dd12db012e1eadc3560eabe5274 data/ow/recipe/pine_trapdoor.json
 3a275a36513df68c5099f6a3bce7cd08f4983f74 data/ow/recipe/pine_wood.json
 8592ef64fc1ff372f31fafbcd15e0a067e8d51cf data/ow/recipe/primitive_boomerang.json
+2c8208de3d33c1c691a126282131174120b767aa data/ow/recipe/primitive_electric_mace.json
 0fbc8227c91a2d7cfb1e6d82532bf1de70f6cd17 data/ow/recipe/primitive_slingshot.json
 0411fa11a6234f03315ed2539a840a7d7d1371b2 data/ow/recipe/primitive_spear.json
 3c921be7001f378594a16030e56b7e03c38eef14 data/ow/recipe/redwood_boat.json

@@ -15,6 +15,8 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -54,9 +56,13 @@ public final class JellyfishLightningRenderer {
     private static final float WAVE_TICKS = 12f;
     private static final float WAVE_FADE_TICKS = 6f;
     private static final int WAVE_SEGMENTS = 48;
+    private static final float MACE_TICKS = 14f;
+    private static final float MACE_ARC_TICKS = 7f;
+    private static final float MACE_BURST_TICKS = 4f;
 
     private static final Map<Integer, Integer> SEEN_WAVES = new HashMap<>();
     private static final List<Wave> WAVES = new ArrayList<>();
+    private static final List<MaceShock> MACE_SHOCKS = new ArrayList<>();
 
     private JellyfishLightningRenderer() {}
 
@@ -64,10 +70,18 @@ public final class JellyfishLightningRenderer {
 
     private record Wave(Vec3 center, double radius, long seed, float start) {}
 
+    private record MaceShock(int attackerId, int targetId, float start) {}
+
+    public static void addMaceShock(int attackerId, int targetId) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level != null) MACE_SHOCKS.add(new MaceShock(attackerId, targetId, mc.level.getGameTime()));
+    }
+
     @SubscribeEvent
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
         SEEN_WAVES.clear();
         WAVES.clear();
+        MACE_SHOCKS.clear();
     }
 
     @SubscribeEvent
@@ -89,6 +103,7 @@ public final class JellyfishLightningRenderer {
             if (jellyfish.isArcActive() || jellyfish.electricGlow(partial) > 0.02f) collectBolts(mc, camera, jellyfish, partial, bolts);
         }
         collectWaves(now, bolts);
+        collectMaceShocks(mc, camera, partial, now, bolts);
         if (bolts.isEmpty()) return;
 
         PoseStack pose = event.getPoseStack();
@@ -221,6 +236,64 @@ public final class JellyfishLightningRenderer {
                 bolts.add(new Bolt(jag(random, center, out, 4, reach * 0.25), CORE_WIDTH * 0.8f, GLOW_WIDTH * 0.7f, charge, false));
             }
         }
+    }
+
+    private static void collectMaceShocks(Minecraft mc, Camera camera, float partial, float now, List<Bolt> bolts) {
+        Iterator<MaceShock> it = MACE_SHOCKS.iterator();
+        while (it.hasNext()) {
+            MaceShock shock = it.next();
+            float age = now - shock.start();
+            Entity target = mc.level.getEntity(shock.targetId());
+            if (age > MACE_TICKS || age < -2f || target == null) {
+                it.remove();
+                continue;
+            }
+            long step = (long) (now * 50f / RESEED_MS);
+            RandomSource random = RandomSource.create(step * 341873128712L + shock.targetId() * 132897987541L);
+            Vec3 drift = target.getPosition(partial).subtract(target.position());
+            float fade = Mth.clamp((MACE_TICKS - age) / (MACE_TICKS - MACE_ARC_TICKS), 0f, 1f);
+
+            if (age <= MACE_ARC_TICKS && mc.level.getEntity(shock.attackerId()) instanceof LivingEntity attacker) {
+                strike(random, maceHead(mc, camera, attacker, partial), aimOn(random, target).add(drift), 1f, false, bolts);
+            }
+
+            Vec3 center = target.getBoundingBox().getCenter().add(drift);
+            int crawls = Mth.clamp(3 + Math.round(target.getBbWidth() * target.getBbHeight()), 3, 10);
+            for (int i = 0; i < crawls; i++) bolts.add(bodyCrawl(random, target, center, fade));
+
+            if (age > MACE_BURST_TICKS) continue;
+            double reach = Math.max(target.getBbWidth(), target.getBbHeight()) * 0.6;
+            for (int i = 0; i < 3; i++) {
+                Vec3 out = center.add(onShell(random, reach, -1, 1));
+                bolts.add(new Bolt(jag(random, center, out, 4, reach * 0.25), CORE_WIDTH * 0.8f, GLOW_WIDTH * 0.7f, 1f, false));
+            }
+        }
+    }
+
+    private static Bolt bodyCrawl(RandomSource random, Entity target, Vec3 center, float alpha) {
+        double width = target.getBbWidth() * 0.55;
+        double height = target.getBbHeight() * 0.55;
+        double angle = random.nextDouble() * Math.PI * 2;
+        double turn = (random.nextBoolean() ? 1 : -1) * (0.4 + random.nextDouble() * 0.5);
+        double low = -0.8 + random.nextDouble() * 1.6;
+        double high = Mth.clamp(low + (random.nextDouble() - 0.5) * 1.2, -0.9, 0.9);
+        Vec3 start = center.add(Math.cos(angle) * width, low * height, Math.sin(angle) * width);
+        Vec3 end = center.add(Math.cos(angle + turn) * width, high * height, Math.sin(angle + turn) * width);
+        return new Bolt(jag(random, start, end, 5, Math.min(0.3, start.distanceTo(end) * 0.16)), CORE_WIDTH, GLOW_WIDTH, alpha, false);
+    }
+
+    private static Vec3 maceHead(Minecraft mc, Camera camera, LivingEntity attacker, float partial) {
+        double side = attacker.getMainArm() == HumanoidArm.RIGHT ? 1 : -1;
+        if (attacker == mc.player && mc.options.getCameraType().isFirstPerson()) {
+            return camera.getPosition()
+                    .add(new Vec3(camera.getLookVector()).scale(FIRST_PERSON_REACH))
+                    .add(new Vec3(camera.getLeftVector()).scale(-0.35 * side))
+                    .add(new Vec3(camera.getUpVector()).scale(-0.1));
+        }
+        double yaw = Math.toRadians(Mth.rotLerp(partial, attacker.yBodyRotO, attacker.yBodyRot));
+        Vec3 forward = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
+        Vec3 right = new Vec3(-forward.z, 0, forward.x);
+        return attacker.getPosition(partial).add(0, attacker.getBbHeight() * 0.7, 0).add(forward.scale(1.1)).add(right.scale(0.35 * side));
     }
 
     private static Vec3 aimOn(RandomSource random, Entity target) {

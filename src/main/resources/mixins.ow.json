@@ -39,6 +39,7 @@
     "SubmarineLightParticleMixin",
     "SubmarineLightLevelMixin",
     "SubmarineLightDepthMixin",
+    "SubmarineSoundListenerMixin",
     "CinematicCameraMixin",
     "CinematicGameRendererMixin",
     "CinematicMouseMixin",

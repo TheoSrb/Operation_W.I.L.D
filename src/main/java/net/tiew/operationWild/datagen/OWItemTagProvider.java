@@ -195,22 +195,27 @@ public class OWItemTagProvider extends ItemTagsProvider {
 
         tag(ItemTags.HEAD_ARMOR)
                 .add(OWItems.JADE_HELMET.get())
-                .add(OWItems.CAMOUFLAGE_HELMET.get());
+                .add(OWItems.CAMOUFLAGE_HELMET.get())
+                .add(OWItems.PRIMITIVE_DIVING_HELMET.get());
         tag(ItemTags.CHEST_ARMOR)
                 .add(OWItems.JADE_CHESTPLATE.get())
-                .add(OWItems.CAMOUFLAGE_CHESTPLATE.get());
+                .add(OWItems.CAMOUFLAGE_CHESTPLATE.get())
+                .add(OWItems.PRIMITIVE_DIVING_CHESTPLATE.get());
         tag(ItemTags.LEG_ARMOR)
                 .add(OWItems.JADE_LEGGINGS.get())
-                .add(OWItems.CAMOUFLAGE_LEGGINGS.get());
+                .add(OWItems.CAMOUFLAGE_LEGGINGS.get())
+                .add(OWItems.PRIMITIVE_DIVING_LEGGINGS.get());
         tag(ItemTags.FOOT_ARMOR)
                 .add(OWItems.JADE_BOOTS.get())
-                .add(OWItems.CAMOUFLAGE_BOOTS.get());
+                .add(OWItems.CAMOUFLAGE_BOOTS.get())
+                .add(OWItems.PRIMITIVE_DIVING_BOOTS.get());
 
 
 
         tag(ItemTags.DURABILITY_ENCHANTABLE)
                 .add(OWItems.PRIMITIVE_SPEAR.get())
                 .add(OWItems.PRIMITIVE_BOOMERANG.get())
+                .add(OWItems.PRIMITIVE_ELECTRIC_MACE.get())
                 .add(OWItems.PRIMITIVE_SICKLE.get())
                 .add(OWItems.PRIMITIVE_SLINGSHOT.get())
                 .add(OWItems.MAYA_BLOWPIPE.get())
@@ -218,6 +223,7 @@ public class OWItemTagProvider extends ItemTagsProvider {
         tag(ItemTags.WEAPON_ENCHANTABLE)
                 .add(OWItems.PRIMITIVE_SPEAR.get())
                 .add(OWItems.PRIMITIVE_BOOMERANG.get())
+                .add(OWItems.PRIMITIVE_ELECTRIC_MACE.get())
                 .add(OWItems.PRIMITIVE_SICKLE.get())
                 .add(OWItems.PRIMITIVE_SLINGSHOT.get())
                 .add(OWItems.MAYA_BLOWPIPE.get())
@@ -240,7 +246,11 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(OWItems.JADE_HELMET.get())
                 .add(OWItems.CAMOUFLAGE_HELMET.get())
                 .add(OWItems.JADE_LEGGINGS.get())
-                .add(OWItems.CAMOUFLAGE_LEGGINGS.get());
+                .add(OWItems.CAMOUFLAGE_LEGGINGS.get())
+                .add(OWItems.PRIMITIVE_DIVING_HELMET.get())
+                .add(OWItems.PRIMITIVE_DIVING_CHESTPLATE.get())
+                .add(OWItems.PRIMITIVE_DIVING_LEGGINGS.get())
+                .add(OWItems.PRIMITIVE_DIVING_BOOTS.get());
 
         tag(Tags.Items.FOODS)
                 .add(OWItems.RAW_ELEPHANT.get())

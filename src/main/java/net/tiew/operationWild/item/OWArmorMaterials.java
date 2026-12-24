@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.tiew.operationWild.OperationWild;
 
@@ -45,6 +46,15 @@ public class OWArmorMaterials {
                 attribute.put(ArmorItem.Type.HELMET, 2);
                 attribute.put(ArmorItem.Type.BODY, 5);
             }), 18, 0f, 0f, () -> OWItems.JADE.get(), SoundEvents.ARMOR_EQUIP_IRON);
+
+    public static final Holder<ArmorMaterial> PRIMITIVE_DIVING_SUIT_ARMOR_MATERIAL = register("primitive_diving_suit", Util.make(new EnumMap<>(ArmorItem.Type.class),
+            attribute -> {
+                attribute.put(ArmorItem.Type.BOOTS, 1);
+                attribute.put(ArmorItem.Type.LEGGINGS, 4);
+                attribute.put(ArmorItem.Type.CHESTPLATE, 5);
+                attribute.put(ArmorItem.Type.HELMET, 2);
+                attribute.put(ArmorItem.Type.BODY, 4);
+            }), 9, 0f, 0f, () -> Items.IRON_INGOT, SoundEvents.ARMOR_EQUIP_IRON);
 
 
 

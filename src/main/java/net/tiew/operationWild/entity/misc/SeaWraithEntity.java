@@ -1,20 +1,39 @@
 package net.tiew.operationWild.entity.misc;
 
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.tiew.operationWild.client.SubmarineSonar;
 
 public class SeaWraithEntity extends Submarine {
 
+    public static final int REINFORCED_DEPTH_BONUS = 30;
     public static final int MAX_DEPTH = 120;
+
+    private static final double SILENT_ENGINE_FACTOR = 0.5;
+    private static final double INK_RANGE = 48.0;
+    private static final int INK_TICKS = 160;
+    private static final int INK_CLOUD_TICKS = 100;
+    private static final int INK_BURST = 160;
+    private static final int INK_PER_TICK = 14;
+    private static final double INK_SPREAD = 2.4;
 
     private static final SubmarineLamp[] LAMPS = {
             new SubmarineLamp(1.1875, 1.0625, 1.96, 0.16f, 4.5f),
             new SubmarineLamp(-1.1875, 1.0625, 1.96, 0.16f, -4.5f)
     };
+
+    private int inkTicks = 0;
+    private Vec3 inkCenter = Vec3.ZERO;
 
     public SeaWraithEntity(EntityType<? extends TamableAnimal> entityType, Level level, float scale, int maxSleepBar, int sleepBarDownSpeed) {
         super(entityType, level, scale, maxSleepBar, sleepBarDownSpeed);
@@ -25,12 +44,89 @@ public class SeaWraithEntity extends Submarine {
     }
 
     @Override
-    public int getMaxDepth() {
+    public void tick() {
+        super.tick();
+        if (this.level().isClientSide || inkTicks <= 0) return;
+        inkTicks--;
+        if (inkTicks > INK_TICKS - INK_CLOUD_TICKS) spawnInk(INK_PER_TICK, 0.01);
+    }
+
+    @Override
+    protected void triggerAbility(SubmarineModule module) {
+        if (module == SubmarineModule.SONAR) {
+            this.playSound(SoundEvents.CONDUIT_AMBIENT_SHORT, 1.2f, 1.5f);
+            this.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.5f, 0.6f);
+        } else if (module == SubmarineModule.INK_CLOUD) {
+            releaseInk();
+        }
+    }
+
+    private void releaseInk() {
+        inkTicks = INK_TICKS;
+        inkCenter = this.getBoundingBox().getCenter();
+        spawnInk(INK_BURST, 0.12);
+        this.playSound(SoundEvents.SQUID_SQUIRT, 1.6f, 0.6f);
+        for (Mob hunter : this.level().getEntitiesOfClass(Mob.class, this.getBoundingBox().inflate(INK_RANGE))) {
+            LivingEntity prey = hunter.getTarget();
+            if (prey == null || prey.getRootVehicle() != this) continue;
+            hunter.setTarget(null);
+            hunter.setLastHurtByMob(null);
+            hunter.getNavigation().stop();
+        }
+    }
+
+    private void spawnInk(int count, double speed) {
+        ((ServerLevel) this.level()).sendParticles(ParticleTypes.SQUID_INK, inkCenter.x, inkCenter.y, inkCenter.z, count, INK_SPREAD, INK_SPREAD * 0.8, INK_SPREAD, speed);
+    }
+
+    @Override
+    public boolean isHiddenFrom(Mob hunter) {
+        if (inkTicks > 0) return true;
+        if (!hasModule(SubmarineModule.SILENT_ENGINE) || !hunter.isInWater()) return false;
+        if (hunter instanceof TamableAnimal tamable && tamable.isTame()) return false;
+        LivingEntity aggressor = hunter.getLastHurtByMob();
+        if (aggressor != null && aggressor.getRootVehicle() == this) return false;
+        return hunter.distanceTo(this) > hunter.getAttributeValue(Attributes.FOLLOW_RANGE) * SILENT_ENGINE_FACTOR;
+    }
+
+    @Override
+    public double getLureFactor() {
+        if (inkTicks > 0) return 0.0;
+        return super.getLureFactor() * (hasModule(SubmarineModule.SILENT_ENGINE) ? SILENT_ENGINE_FACTOR : 1.0);
+    }
+
+    @Override
+    protected void onAbilityUsed(SubmarineModule module) {
+        if (module == SubmarineModule.SONAR) SubmarineSonar.ping(this);
+    }
+
+    @Override
+    protected int getBaseMaxDepth() {
         return MAX_DEPTH;
     }
 
     @Override
-    protected double getCruiseSpeed() {
+    protected int getReinforcedDepthBonus() {
+        return REINFORCED_DEPTH_BONUS;
+    }
+
+    @Override
+    public int getBatteryCount() {
+        return 4;
+    }
+
+    @Override
+    public int getHoldRows() {
+        return 2;
+    }
+
+    @Override
+    public int getPreviewScale() {
+        return 9;
+    }
+
+    @Override
+    protected double getBaseCruiseSpeed() {
         return 0.36;
     }
 
@@ -90,7 +186,7 @@ public class SeaWraithEntity extends Submarine {
     }
 
     @Override
-    public double getBeamRange() {
+    protected double getBaseBeamRange() {
         return 30.0;
     }
 

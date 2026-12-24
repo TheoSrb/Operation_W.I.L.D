@@ -43,6 +43,7 @@ import net.tiew.operationWild.entity.goals.crocodile.MonstersAvoidCrocodileGoal;
 import net.tiew.operationWild.entity.misc.TranquilizerArrow;
 import net.tiew.operationWild.entity.misc.TranquilizerDart;
 import net.tiew.operationWild.item.OWItems;
+import net.tiew.operationWild.item.custom.DivingSuitItem;
 
 import java.util.List;
 
@@ -57,24 +58,29 @@ public class ServerEvents {
 
         int waterDepth = player.isInWater() ? (int) (player.level().getSeaLevel() - player.getY()) : -1;
         float waterPressure = net.tiew.operationWild.core.OWUtils.getWaterPressure(waterDepth);
-        boolean inSubmarine = player.getRootVehicle() instanceof net.tiew.operationWild.entity.misc.Submarine;
+        boolean inSubmarine = player.getRootVehicle() instanceof net.tiew.operationWild.entity.misc.Submarine
+                || player.getVehicle() instanceof net.tiew.operationWild.entity.misc.EscapeBubbleEntity;
 
         if (waterPressure >= 4 && !player.isCreative() && !player.isSpectator() && !inSubmarine) {
-            float damageInterval = Math.max((-1.25f * waterPressure + 65) / 30.0f, 0.1f);
-            float damageTimer = WATER_PRESSURE_TIMERS.getOrDefault(player.getUUID(), 0.0f) + 0.05f;
-            if (damageTimer >= damageInterval) {
-                player.invulnerableTime = 0;
-                player.hurt(net.tiew.operationWild.core.OWDamageSources.createWaterPressureDamage(player.serverLevel()), 1);
-                player.invulnerableTime = 0;
-                damageTimer = 0.0f;
-            }
-            WATER_PRESSURE_TIMERS.put(player.getUUID(), damageTimer);
+            if (DivingSuitItem.isFullyWorn(player)) {
+                WATER_PRESSURE_TIMERS.remove(player.getUUID());
+            } else {
+                float damageInterval = Math.max((-1.25f * waterPressure + 65) / 30.0f, 0.1f);
+                float damageTimer = WATER_PRESSURE_TIMERS.getOrDefault(player.getUUID(), 0.0f) + 0.05f;
+                if (damageTimer >= damageInterval) {
+                    player.invulnerableTime = 0;
+                    player.hurt(net.tiew.operationWild.core.OWDamageSources.createWaterPressureDamage(player.serverLevel()), 1);
+                    player.invulnerableTime = 0;
+                    damageTimer = 0.0f;
+                }
+                WATER_PRESSURE_TIMERS.put(player.getUUID(), damageTimer);
 
-            if (player.tickCount % 100 == 0) {
-                player.displayClientMessage(net.minecraft.network.chat.Component.translatable("tooHighPressure")
-                        .withStyle(net.minecraft.ChatFormatting.YELLOW), true);
+                if (player.tickCount % 100 == 0) {
+                    player.displayClientMessage(net.minecraft.network.chat.Component.translatable("tooHighPressure")
+                            .withStyle(net.minecraft.ChatFormatting.YELLOW), true);
+                }
             }
-            player.addEffect(new net.minecraft.world.effect.MobEffectInstance(OWEffects.WATER_PRESSURE_EFFECT.getDelegate(), 100, 0, false, true));
+            player.addEffect(new net.minecraft.world.effect.MobEffectInstance(OWEffects.WATER_PRESSURE_EFFECT.getDelegate(), 100, 0, false, false, true));
         } else {
             WATER_PRESSURE_TIMERS.remove(player.getUUID());
             if (player.hasEffect(OWEffects.WATER_PRESSURE_EFFECT.getDelegate())) player.removeEffect(OWEffects.WATER_PRESSURE_EFFECT.getDelegate());
@@ -173,7 +179,7 @@ public class ServerEvents {
         if (player.level().isClientSide()) return;
 
         if (player.getVehicle() instanceof OWEntity pet
-                && pet.isTame() && pet.isOwnedBy(player) && pet.getLevel() < 50) {
+                && pet.isTame() && pet.isOwnedBy(player) && pet.canLevelUp() && pet.getLevel() < 50) {
             ExperienceOrb orb = event.getOrb();
             int value = orb.getValue();
             if (value > 0) {

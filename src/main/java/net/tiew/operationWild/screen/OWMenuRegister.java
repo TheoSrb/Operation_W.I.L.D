@@ -3,6 +3,7 @@ package net.tiew.operationWild.screen;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -11,7 +12,7 @@ import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.screen.blocks.DNAAnalyserMenu;
 import net.tiew.operationWild.screen.blocks.SaddlerMenu;
 import net.tiew.operationWild.screen.entity.OWInventoryMenu;
-import net.tiew.operationWild.screen.entity.submarine.SeaBugInventoryMenu;
+import net.tiew.operationWild.screen.entity.submarine.SubmarineInventoryMenu;
 
 public class OWMenuRegister {
 
@@ -23,11 +24,8 @@ public class OWMenuRegister {
                     FeatureFlags.VANILLA_SET
             ));
 
-    public static final DeferredHolder<MenuType<?>, MenuType<SeaBugInventoryMenu>> SEABUG_INVENTORY_MENU =
-            MENUS.register("seabug_inventory_menu", () -> new MenuType<>(
-                    (containerId, playerInventory) -> new SeaBugInventoryMenu(containerId, playerInventory, new ItemStackHandler(15)),
-                    FeatureFlags.VANILLA_SET
-            ));
+    public static final DeferredHolder<MenuType<?>, MenuType<SubmarineInventoryMenu>> SUBMARINE_INVENTORY_MENU =
+            MENUS.register("submarine_inventory_menu", () -> IMenuTypeExtension.create(SubmarineInventoryMenu::fromNetwork));
 
     public static final DeferredHolder<MenuType<?>, MenuType<SaddlerMenu>> SADDLER_MENU =
             MENUS.register("saddler_menu", () -> new MenuType<>(SaddlerMenu::new, FeatureFlags.VANILLA_SET));

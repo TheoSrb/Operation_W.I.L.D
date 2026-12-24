@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/handheld",
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "ow:item/primitive_electric_mace_3d"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "ow:item/primitive_electric_mace_2d"
+    },
+    "ground": {
+      "parent": "ow:item/primitive_electric_mace_2d"
+    },
+    "fixed": {
+      "parent": "ow:item/primitive_electric_mace_2d"
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "ow:recharging": 1
+      },
+      "model": "ow:item/primitive_electric_mace_recharging"
+    }
+  ]
+}

@@ -7,6 +7,10 @@
     "ow:jade_helmet",
     "ow:camouflage_helmet",
     "ow:jade_leggings",
-    "ow:camouflage_leggings"
+    "ow:camouflage_leggings",
+    "ow:primitive_diving_helmet",
+    "ow:primitive_diving_chestplate",
+    "ow:primitive_diving_leggings",
+    "ow:primitive_diving_boots"
   ]
 }

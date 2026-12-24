@@ -61,6 +61,27 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.PLATINUM_INGOT.get());
 
         basicItem(OWItems.BATTERY.get());
+        basicItem(OWItems.HULL_REINFORCEMENT_MODULE_1.get());
+        basicItem(OWItems.HULL_REINFORCEMENT_MODULE_2.get());
+        basicItem(OWItems.SILENT_LIGHTS_MODULE.get());
+        basicItem(OWItems.LONG_RANGE_LIGHTS_MODULE.get());
+        basicItem(OWItems.ELECTRIC_INSULATION_MODULE.get());
+        basicItem(OWItems.POWER_SAVER_MODULE.get());
+        basicItem(OWItems.RECHARGE_TURBINE_MODULE.get());
+        basicItem(OWItems.AUTO_REPAIR_MODULE.get());
+        basicItem(OWItems.RACING_PROPELLER_MODULE.get());
+        basicItem(OWItems.LIGHT_DECOY_MODULE.get());
+        basicItem(OWItems.EMERGENCY_EJECTION_MODULE.get());
+        basicItem(OWItems.SILENT_ENGINE_MODULE.get());
+        basicItem(OWItems.SONAR_MODULE.get());
+        basicItem(OWItems.INK_CLOUD_MODULE.get());
+        basicItem(OWItems.EXTENDED_HOLD_MODULE.get());
+        basicItem(OWItems.CHARGING_STATION_MODULE.get());
+        basicItem(OWItems.OXYGEN_HALO_MODULE.get());
+        basicItem(OWItems.MOTHER_BEACON_MODULE.get());
+        basicItem(OWItems.HORIZONTAL_BOOST_MODULE.get());
+        basicItem(OWItems.CAPACITOR_MODULE.get());
+        basicItem(OWItems.HEAVY_SOLES_MODULE.get());
 
         handheldItem(OWItems.JADE_SWORD);
         handheldItem(OWItems.JADE_PICKAXE);
@@ -125,6 +146,11 @@ public class OWItemModelProvider extends ItemModelProvider {
         trimmedArmorItem(OWItems.CAMOUFLAGE_BOOTS);
 
         regularArmorItem(OWItems.RESURRECTION_AMULET);
+
+        regularArmorItem(OWItems.PRIMITIVE_DIVING_HELMET);
+        regularArmorItem(OWItems.PRIMITIVE_DIVING_CHESTPLATE);
+        regularArmorItem(OWItems.PRIMITIVE_DIVING_LEGGINGS);
+        regularArmorItem(OWItems.PRIMITIVE_DIVING_BOOTS);
 
         trimmedArmorItem(OWItems.JADE_HELMET);
         trimmedArmorItem(OWItems.JADE_CHESTPLATE);

@@ -1,20 +1,36 @@
 package net.tiew.operationWild.entity.misc;
 
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 public class SeaCrawlerEntity extends Submarine {
 
+    public static final int REINFORCED_DEPTH_BONUS = 50;
     public static final int MAX_DEPTH = 200;
+
+    private static final int EXTRA_HOLD_SLOTS = 27;
+    private static final double OXYGEN_RADIUS = 10.0;
+    private static final int OXYGEN_BUBBLES = 3;
+    private static final double STATION_RADIUS = 12.0;
+    private static final int STATION_INTERVAL = 100;
+    private static final double PARKED_DISTANCE = 0.5;
+    private static final int BEACON_RANGE = 1_000_000;
 
     private static final SubmarineLamp[] LAMPS = {
             new SubmarineLamp(1.66, 1.13, 3.49, 0.42f, 4.0f),
             new SubmarineLamp(-1.66, 1.13, 3.49, 0.42f, -4.0f)
     };
+
+    private Vec3 stationAnchor = Vec3.ZERO;
 
     public SeaCrawlerEntity(EntityType<? extends TamableAnimal> entityType, Level level, float scale, int maxSleepBar, int sleepBarDownSpeed) {
         super(entityType, level, scale, maxSleepBar, sleepBarDownSpeed);
@@ -25,8 +41,73 @@ public class SeaCrawlerEntity extends Submarine {
     }
 
     @Override
-    public int getMaxDepth() {
+    public void tick() {
+        super.tick();
+        if (isOff() || !this.isAlive()) return;
+        if (hasModule(SubmarineModule.OXYGEN_HALO) && this.isInWater()) tickOxygenHalo();
+        if (!this.level().isClientSide && hasModule(SubmarineModule.CHARGING_STATION) && this.tickCount % STATION_INTERVAL == 0) tickStation();
+    }
+
+    private void tickOxygenHalo() {
+        Vec3 center = this.getBoundingBox().getCenter();
+        for (Player diver : this.level().getEntitiesOfClass(Player.class, new AABB(center, center).inflate(OXYGEN_RADIUS))) {
+            if (diver.distanceToSqr(center) <= OXYGEN_RADIUS * OXYGEN_RADIUS) refillAir(diver);
+        }
+        if (!this.level().isClientSide) return;
+        for (int i = 0; i < OXYGEN_BUBBLES; i++) {
+            Vec3 edge = new Vec3(this.random.nextGaussian(), this.random.nextGaussian(), this.random.nextGaussian()).normalize().scale(OXYGEN_RADIUS);
+            this.level().addParticle(ParticleTypes.BUBBLE, center.x + edge.x, center.y + edge.y, center.z + edge.z, -edge.x * 0.01, 0.02, -edge.z * 0.01);
+        }
+    }
+
+    private void tickStation() {
+        boolean parked = this.position().distanceTo(stationAnchor) < PARKED_DISTANCE;
+        stationAnchor = this.position();
+        if (!parked) return;
+        if (!rechargeFirst(getBatteryCount(), getFirstModuleSlot())) rechargeFirst(getFirstExtraHoldSlot(), getInventory().getSlots());
+        for (Submarine docked : this.level().getEntitiesOfClass(Submarine.class, this.getBoundingBox().inflate(STATION_RADIUS), other -> other != this && other.isAlive())) {
+            if (docked.rechargeBattery()) sparkOn(docked);
+        }
+    }
+
+    private void sparkOn(Submarine docked) {
+        ((ServerLevel) this.level()).sendParticles(ParticleTypes.ELECTRIC_SPARK, docked.getX(), docked.getY(0.5), docked.getZ(), 10,
+                docked.getBbWidth() * 0.4, docked.getBbHeight() * 0.3, docked.getBbWidth() * 0.4, 0.05);
+    }
+
+    @Override
+    public int getExtraHoldSlots() {
+        return EXTRA_HOLD_SLOTS;
+    }
+
+    @Override
+    public boolean broadcastsPosition() {
+        return hasModule(SubmarineModule.MOTHER_BEACON);
+    }
+
+    @Override
+    protected int getBaseMaxDepth() {
         return MAX_DEPTH;
+    }
+
+    @Override
+    protected int getReinforcedDepthBonus() {
+        return REINFORCED_DEPTH_BONUS;
+    }
+
+    @Override
+    public int getBatteryCount() {
+        return 6;
+    }
+
+    @Override
+    public int getHoldRows() {
+        return 3;
+    }
+
+    @Override
+    public int getPreviewScale() {
+        return 6;
     }
 
     @Override
@@ -35,7 +116,7 @@ public class SeaCrawlerEntity extends Submarine {
     }
 
     @Override
-    protected double getCruiseSpeed() {
+    protected double getBaseCruiseSpeed() {
         return 0.26;
     }
 
@@ -95,7 +176,7 @@ public class SeaCrawlerEntity extends Submarine {
     }
 
     @Override
-    public double getBeamRange() {
+    protected double getBaseBeamRange() {
         return 40.0;
     }
 
@@ -171,7 +252,7 @@ public class SeaCrawlerEntity extends Submarine {
 
     @Override
     public int getWaypointMaxDistance() {
-        return 800;
+        return broadcastsPosition() ? BEACON_RANGE : 800;
     }
 
     @Override

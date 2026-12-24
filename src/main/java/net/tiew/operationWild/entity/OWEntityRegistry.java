@@ -170,6 +170,25 @@ public class OWEntityRegistry {
                     .sized(0.8f, 0.25f)
                     .build("mole_hill"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.misc.SubmarineDecoyEntity>> SUBMARINE_DECOY =
+            ENTITY_TYPES.register("submarine_decoy", () -> EntityType.Builder
+                    .<net.tiew.operationWild.entity.misc.SubmarineDecoyEntity>of(net.tiew.operationWild.entity.misc.SubmarineDecoyEntity::new, MobCategory.MISC)
+                    .noSave()
+                    .clientTrackingRange(8)
+                    .updateInterval(20)
+                    .sized(0.5f, 0.5f)
+                    .build("submarine_decoy"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.misc.EscapeBubbleEntity>> ESCAPE_BUBBLE =
+            ENTITY_TYPES.register("escape_bubble", () -> EntityType.Builder
+                    .<net.tiew.operationWild.entity.misc.EscapeBubbleEntity>of(net.tiew.operationWild.entity.misc.EscapeBubbleEntity::new, MobCategory.MISC)
+                    .passengerAttachments(0.15f)
+                    .noSave()
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .sized(1.1f, 2.1f)
+                    .build("escape_bubble"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<net.tiew.operationWild.entity.misc.SlothMossBallEntity>> SLOTH_MOSS_BALL =
             ENTITY_TYPES.register("sloth_moss_ball", () -> EntityType.Builder
                     .<net.tiew.operationWild.entity.misc.SlothMossBallEntity>of(net.tiew.operationWild.entity.misc.SlothMossBallEntity::new, MobCategory.MISC)

@@ -123,7 +123,6 @@ import net.tiew.operationWild.event.ClientEvents;
 import net.tiew.operationWild.networking.OWNetworkHandler;
 import net.tiew.operationWild.networking.packets.to_server.ConsumeItemPacket;
 import net.tiew.operationWild.screen.entity.OWInventoryMenu;
-import net.tiew.operationWild.screen.entity.submarine.SeaBugInventoryMenu;
 import net.tiew.operationWild.sound.OWSounds;
 import net.tiew.operationWild.core.OWUtils;
 
@@ -155,7 +154,6 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             super.deserializeNBT(provider, nbt);
         }
     };
-    public final ItemStackHandler itemStackHandlerSeaBug = new ItemStackHandler(15);
     public int attackTimer;
     public int comboTimer;
     private int runTime;
@@ -538,7 +536,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         net.tiew.operationWild.entity.quests.daily_quests.DailyQuest q =
                 net.tiew.operationWild.entity.quests.daily_quests.DailyQuestRegistry.getById(id);
         if (q == null) return false;
-        if (q.requiresLevelUp() && this.getLevel() >= 50) return false;
+        if (q.requiresLevelUp() && (!this.canLevelUp() || this.getLevel() >= 50)) return false;
         return true;
     }
 
@@ -620,7 +618,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
                                 animTarget);
                     }
                 }
-            } else {
+            } else if (this.canLevelUp()) {
                 gainLevelXp(code * ORB_XP_VALUE);
                 ServerPlayer target = (rider != null) ? rider : owner;
                 if (target != null) {
@@ -1378,6 +1376,10 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         this.entityData.set(LEVEL, level);
     }
 
+    public boolean canLevelUp() {
+        return true;
+    }
+
     public int getLevelPoints() {
         return this.entityData.get(LEVEL_POINTS);
     }
@@ -1603,7 +1605,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     }
 
     public void gainLevelXp(float amount) {
-        if (!isTame() || this.getLevel() >= 50 || amount <= 0) return;
+        if (!isTame() || !canLevelUp() || this.getLevel() >= 50 || amount <= 0) return;
 
         setXpStage(OWUtils.xpToNextLevel(this.getLevel()));
         boolean hasLeveledUp = false;
@@ -2902,7 +2904,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
 
     @Override
     public @Nullable AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-        return this instanceof Submarine ? new SeaBugInventoryMenu(id, inventory, this.itemStackHandlerSeaBug) : new OWInventoryMenu(id, inventory, this.itemStackHandler);
+        return new OWInventoryMenu(id, inventory, this.itemStackHandler);
     }
 
     protected void resetRiddenSpeed() {
@@ -3624,6 +3626,20 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         return willTakeDamage;
     }
 
+    public void receiveSedativeShock(DamageSource source, int somnolence) {
+        if (this.level().isClientSide() || !this.isAlive() || this.isRitualThrall() || this.getMaxSleepingBar() <= 0) return;
+        int power = (int) (somnolence * this.sedativeResistanceFactor());
+        if (this.isKnockedOut()) {
+            this.aggressiveTaming.onShockedWhileKnockedOut(source, power);
+            return;
+        }
+        if (this.isSleeping()) return;
+        if (this.usesAggressiveTaming() && !this.isTame()) this.aggressiveTaming.onSedated(source);
+        this.setActualSleepingBarTo(this.getActualSleepingBar() + power);
+        if (this.getActualSleepingBar() >= this.getMaxSleepingBar()) this.fallAsleepFromSedation();
+        this.sedationResponse.onSedativeHit(source);
+    }
+
     private int sedativePower(Entity projectile, float amount, float headshotFactor) {
         float factor = headshotFactor * this.sedativeResistanceFactor();
         if (projectile instanceof TranquilizerWoodenStinger) {
@@ -4230,7 +4246,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
                     this.setLevel(1);
                     this.setXpStage(OWUtils.xpToNextLevel(1));
                 }
-                absorbNearbyXpOrbs();
+                if (this.canLevelUp()) absorbNearbyXpOrbs();
             }
             if ((this.tickCount + this.getId()) % 100 == 0) {
                 net.minecraft.server.MinecraftServer srv = this.level().getServer();
@@ -5875,7 +5891,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     private void applyTame(UUID ownerId, @Nullable String ownerName) {
         setNecklaceColor(0x993333);
         int levelPointsBonus = this.getHealth() < this.getMaxHealth() / 2 ? 0 : (int) ((this.getHealth() - (this.getMaxHealth() / 2)) / (this.getMaxHealth() / 10));
-        if (!isBaby()) this.setLevelPoints(levelPointsBonus);
+        if (!isBaby() && canLevelUp()) this.setLevelPoints(levelPointsBonus);
         this.entityData.set(DATA_FLAGS_ID, (byte) (this.entityData.get(DATA_FLAGS_ID) | 4));
         this.setTamedAttributes(this, this.getAttributeBaseValue(Attributes.MAX_HEALTH));
         this.navigation.recomputePath();
@@ -6520,10 +6536,6 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             flushPlatform();
             tag.put("ItemStackHandler", itemStackHandler.serializeNBT(provider));
         }
-        if (level() != null && level().getServer() != null) {
-            HolderLookup.Provider provider = level().getServer().registryAccess();
-            tag.put("itemStackHandlerSeaBug", itemStackHandlerSeaBug.serializeNBT(provider));
-        }
         tag.putFloat("XP", this.getXp());
         tag.putInt("getXpStage", this.getXpStage());
         tag.putInt("Level", this.getLevel());
@@ -6657,10 +6669,6 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             HolderLookup.Provider provider = level().getServer().registryAccess();
             itemStackHandler.deserializeNBT(provider, tag.getCompound("ItemStackHandler"));
             refreshPlatformFromInventory();
-        }
-        if (tag.contains("itemStackHandlerSeaBug") && level() != null && level().getServer() != null) {
-            HolderLookup.Provider provider = level().getServer().registryAccess();
-            itemStackHandlerSeaBug.deserializeNBT(provider, tag.getCompound("itemStackHandlerSeaBug"));
         }
         this.entityData.set(XP, tag.getFloat("XP"));
         this.entityData.set(STAGE, tag.getInt("getXpStage"));
