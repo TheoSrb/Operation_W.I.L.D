@@ -24,6 +24,7 @@ import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 @OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(modid = OperationWild.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
@@ -39,13 +40,13 @@ public final class SlothStatusClient {
 
     private SlothStatusClient() {}
 
-    public static void receive(int entityId, int kind, int ticks) {
+    public static void receive(int entityId, int kind, int ticks, String skin) {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) return;
         Entity entity = level.getEntity(entityId);
         if (entity == null) return;
         boolean wasActive = SlothStatus.isActive(entity, kind);
-        SlothStatus.receive(entity, kind, ticks);
+        SlothStatus.receive(entity, kind, ticks, skin);
         if (ticks > 0 && !wasActive) burst(level, entity, kind);
     }
 
@@ -110,9 +111,9 @@ public final class SlothStatusClient {
         double x = entity.getX() + (random.nextDouble() - 0.5) * w * 2;
         double y = entity.getY() + random.nextDouble() * entity.getBbHeight();
         double z = entity.getZ() + (random.nextDouble() - 0.5) * w * 2;
-        level.addParticle(moss, x, y, z, 0, -0.05, 0);
-        if (random.nextInt(3) == 0) level.addParticle(MOSS_DUST, x, y, z, 0, 0, 0);
-        if (random.nextInt(5) == 0) level.addParticle(ParticleTypes.FALLING_SPORE_BLOSSOM, x, entity.getY() + entity.getBbHeight(), z, 0, 0, 0);
+        level.addParticle(OWSkinFx.tint(SlothStatus.skin(entity), moss), x, y, z, 0, -0.05, 0);
+        if (random.nextInt(3) == 0) level.addParticle(OWSkinFx.tint(SlothStatus.skin(entity), MOSS_DUST), x, y, z, 0, 0, 0);
+        if (random.nextInt(5) == 0) level.addParticle(OWSkinFx.tint(SlothStatus.skin(entity), ParticleTypes.FALLING_SPORE_BLOSSOM), x, entity.getY() + entity.getBbHeight(), z, 0, 0, 0);
     }
 
     private static void timeAura(ClientLevel level, Entity entity) {
@@ -123,20 +124,20 @@ public final class SlothStatusClient {
         for (int i = 0; i < 2; i++) {
             double angle = time * 0.16 + i * Math.PI;
             double y = entity.getY() + height * (0.5 + 0.38 * Math.sin(time * 0.07 + i * 1.7));
-            level.addParticle(TIME_GLINT, entity.getX() + Math.cos(angle) * radius, y, entity.getZ() + Math.sin(angle) * radius, 0, 0, 0);
+            level.addParticle(OWSkinFx.tint(SlothStatus.skin(entity), TIME_GLINT), entity.getX() + Math.cos(angle) * radius, y, entity.getZ() + Math.sin(angle) * radius, 0, 0, 0);
         }
         if (time % 3 == 0) {
             double angle = random.nextDouble() * Math.PI * 2;
             double far = radius + 0.6 + random.nextDouble() * 0.5;
             double y = entity.getY() + random.nextDouble() * height;
-            level.addParticle(ParticleTypes.ENCHANT, entity.getX() + Math.cos(angle) * far, y + 0.6, entity.getZ() + Math.sin(angle) * far,
+            level.addParticle(OWSkinFx.tint(SlothStatus.skin(entity), ParticleTypes.ENCHANT), entity.getX() + Math.cos(angle) * far, y + 0.6, entity.getZ() + Math.sin(angle) * far,
                     -Math.cos(angle) * far, -0.6, -Math.sin(angle) * far);
         }
         if (time % 5 == 0) {
             double x = entity.getX() + (random.nextDouble() - 0.5) * (radius * 2.4);
             double y = entity.getY() + random.nextDouble() * (height + 0.4);
             double z = entity.getZ() + (random.nextDouble() - 0.5) * (radius * 2.4);
-            level.addParticle(TIME_MOTE, x, y, z, 0, 0, 0);
+            level.addParticle(OWSkinFx.tint(SlothStatus.skin(entity), TIME_MOTE), x, y, z, 0, 0, 0);
         }
     }
 
@@ -147,8 +148,8 @@ public final class SlothStatusClient {
             double angle = i * (Math.PI * 2 / 16);
             double y = entity.getY() + random.nextDouble() * height;
             double speed = 0.08 + random.nextDouble() * 0.06;
-            level.addParticle(TIME_GLINT, entity.getX(), y, entity.getZ(), 0, 0, 0);
-            level.addParticle(ParticleTypes.END_ROD, entity.getX() + Math.cos(angle) * 0.3, y, entity.getZ() + Math.sin(angle) * 0.3,
+            level.addParticle(OWSkinFx.tint(SlothStatus.skin(entity), TIME_GLINT), entity.getX(), y, entity.getZ(), 0, 0, 0);
+            level.addParticle(OWSkinFx.tint(SlothStatus.skin(entity), ParticleTypes.END_ROD), entity.getX() + Math.cos(angle) * 0.3, y, entity.getZ() + Math.sin(angle) * 0.3,
                     Math.cos(angle) * speed, 0.02, Math.sin(angle) * speed);
         }
     }
@@ -160,8 +161,8 @@ public final class SlothStatusClient {
             double x = entity.getX() + (random.nextDouble() - 0.5) * w * 2;
             double y = entity.getY() + random.nextDouble() * entity.getBbHeight();
             double z = entity.getZ() + (random.nextDouble() - 0.5) * w * 2;
-            level.addParticle(REWIND_GLINT, x, y, z, 0, 0, 0);
-            level.addParticle(REWIND_DUST, x, y, z, 0, 0, 0);
+            level.addParticle(OWSkinFx.tint(SlothStatus.skin(entity), REWIND_GLINT), x, y, z, 0, 0, 0);
+            level.addParticle(OWSkinFx.tint(SlothStatus.skin(entity), REWIND_DUST), x, y, z, 0, 0, 0);
         }
     }
 
@@ -175,11 +176,11 @@ public final class SlothStatusClient {
             double y = entity.getY() + random.nextDouble() * entity.getBbHeight();
             double z = entity.getZ() + Math.sin(angle) * radius;
             if (kind == SlothStatus.REWIND) {
-                level.addParticle(ParticleTypes.WAX_ON, x, y, z, -Math.cos(angle) * 2.0, 0.4, -Math.sin(angle) * 2.0);
-                level.addParticle(REWIND_GLINT, x, y, z, 0, 0, 0);
+                level.addParticle(OWSkinFx.tint(SlothStatus.skin(entity), ParticleTypes.WAX_ON), x, y, z, -Math.cos(angle) * 2.0, 0.4, -Math.sin(angle) * 2.0);
+                level.addParticle(OWSkinFx.tint(SlothStatus.skin(entity), REWIND_GLINT), x, y, z, 0, 0, 0);
             } else {
-                level.addParticle(MOSS_DUST, x, y, z, 0, 0, 0);
-                level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MOSS_BLOCK.defaultBlockState()), x, y, z, 0, 0.1, 0);
+                level.addParticle(OWSkinFx.tint(SlothStatus.skin(entity), MOSS_DUST), x, y, z, 0, 0, 0);
+                level.addParticle(OWSkinFx.tint(SlothStatus.skin(entity), new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MOSS_BLOCK.defaultBlockState())), x, y, z, 0, 0.1, 0);
             }
         }
     }

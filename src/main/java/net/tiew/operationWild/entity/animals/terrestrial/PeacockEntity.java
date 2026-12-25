@@ -78,6 +78,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.tiew.operationWild.entity.skin.OWCosmeticSkin;
 
 public class PeacockEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -569,7 +571,7 @@ public class PeacockEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         double z = this.getZ() + forward.z * reach;
 
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, x, y, z, 1, 0, 0, 0, 0);
-        level.sendParticles(ParticleTypes.CRIT, x, y, z, this.getComboAttack() == 3 ? 10 : 4, 0.25, 0.2, 0.25, 0.25);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), x, y, z, this.getComboAttack() == 3 ? 10 : 4, 0.25, 0.2, 0.25, 0.25);
     }
 
     public static final float DAZZLE_STUN_CHANCE = 0.12f;
@@ -584,7 +586,7 @@ public class PeacockEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         if (this.getRandom().nextFloat() >= DAZZLE_STUN_CHANCE) return;
         net.tiew.operationWild.effect.OWStun.stun(entity, DAZZLE_STUN_TICKS);
         if (this.level() instanceof ServerLevel level) {
-            level.sendParticles(ParticleTypes.END_ROD, entity.getX(), entity.getY() + entity.getBbHeight() * 0.8, entity.getZ(),
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.END_ROD), entity.getX(), entity.getY() + entity.getBbHeight() * 0.8, entity.getZ(),
                     8, entity.getBbWidth() * 0.4, 0.2, entity.getBbWidth() * 0.4, 0.04);
         }
     }
@@ -893,7 +895,7 @@ public class PeacockEntity extends OWEntity implements IOWEntity, IOWTamable, IO
 
         Vec3 donorCenter = donor.position().add(0, donor.getBbHeight() * 0.6, 0);
         Vec3 receiverCenter = receiver.position().add(0, receiver.getBbHeight() * 0.6, 0);
-        level.sendParticles(DONOR_DUST, donorCenter.x, donorCenter.y, donorCenter.z, 6, 0.3, 0.3, 0.3, 0.02);
+        level.sendParticles(OWSkinFx.tint(this, DONOR_DUST), donorCenter.x, donorCenter.y, donorCenter.z, 6, 0.3, 0.3, 0.3, 0.02);
         level.sendParticles(ParticleTypes.HEART, receiverCenter.x, receiverCenter.y + 0.4, receiverCenter.z, 1, 0.3, 0.2, 0.3, 0.0);
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, receiverCenter.x, receiverCenter.y, receiverCenter.z, 5, 0.4, 0.4, 0.4, 0.0);
         if (this.tickCount % 20 < OWAttacksConstants.Peacock.LINK_TRANSFER_INTERVAL) {
@@ -1144,7 +1146,7 @@ public class PeacockEntity extends OWEntity implements IOWEntity, IOWTamable, IO
 
         playSoundAt(this, OWSounds.PEACOCK_WING_GUST.get(), 0.45f, 1.7f + this.random.nextFloat() * 0.2f);
         playSoundAt(this, SoundEvents.ARROW_SHOOT, 0.5f, 1.8f + this.random.nextFloat() * 0.2f);
-        level.sendParticles(FEATHER_PUFF, origin.x, origin.y, origin.z, 4, 0.1, 0.1, 0.1, 0.02);
+        level.sendParticles(OWSkinFx.tint(this, FEATHER_PUFF), origin.x, origin.y, origin.z, 4, 0.1, 0.1, 0.1, 0.02);
     }
 
     private Vec3 leadDirection(Vec3 origin, LivingEntity prey, Vec3 fallback) {
@@ -1348,7 +1350,7 @@ public class PeacockEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         double x = this.getX() + back.x;
         double y = this.getY() + this.getBbHeight() * 1.1;
         double z = this.getZ() + back.z;
-        level.sendParticles(FEATHER_PUFF, x, y, z, count, 0.9, 0.6, 0.9, 0.02);
+        level.sendParticles(OWSkinFx.tint(this, FEATHER_PUFF), x, y, z, count, 0.9, 0.6, 0.9, 0.02);
     }
 
     private void unleashFanFear(ServerLevel level) {
@@ -1491,7 +1493,7 @@ public class PeacockEntity extends OWEntity implements IOWEntity, IOWTamable, IO
             OWUtils.addVelocityResisted(this, target, away.x * OWAttacksConstants.Peacock.SWEEP_PUSH,
                     OWAttacksConstants.Peacock.SWEEP_LIFT, away.z * OWAttacksConstants.Peacock.SWEEP_PUSH);
             target.hurtMarked = true;
-            level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(), 12, 0.3, 0.3, 0.3, 0.3);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(), 12, 0.3, 0.3, 0.3, 0.3);
         }
     }
 
@@ -1528,7 +1530,7 @@ public class PeacockEntity extends OWEntity implements IOWEntity, IOWTamable, IO
 
                 level.sendParticles(ParticleTypes.HEART, ally.getX(), ally.getY() + ally.getBbHeight() + 0.3, ally.getZ(),
                         1 + (int) Math.min(4, share / 2), 0.35, 0.2, 0.35, 0.0);
-                level.sendParticles(LINK_DUST, ally.getX(), ally.getY() + ally.getBbHeight() * 0.5, ally.getZ(), 10, 0.4, 0.5, 0.4, 0.02);
+                level.sendParticles(OWSkinFx.tint(this, LINK_DUST), ally.getX(), ally.getY() + ally.getBbHeight() * 0.5, ally.getZ(), 10, 0.4, 0.5, 0.4, 0.02);
             }
             pool -= distributed;
             allies = stillHurt;
@@ -1564,13 +1566,19 @@ public class PeacockEntity extends OWEntity implements IOWEntity, IOWTamable, IO
             double t = this.random.nextDouble();
             Vec3 at = from.add(span.scale(t));
             Vec3 velocity = span.normalize().scale(0.12);
-            this.level().addParticle(LINK_DUST, at.x + (this.random.nextDouble() - 0.5) * 0.2,
+            this.level().addParticle(OWSkinFx.tint(this, LINK_DUST), at.x + (this.random.nextDouble() - 0.5) * 0.2,
                     at.y + Math.sin(t * Math.PI) * 0.6, at.z + (this.random.nextDouble() - 0.5) * 0.2,
                     velocity.x, velocity.y, velocity.z);
         }
+        OWCosmeticSkin linkSkin = OWSkinFx.skin(this);
+        if (linkSkin != null && this.tickCount % 2 == 0) {
+            double t = this.random.nextDouble();
+            Vec3 at = from.add(span.scale(t));
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.END_ROD), at.x, at.y + Math.sin(t * Math.PI) * 0.9, at.z, 0, 0.01, 0);
+        }
         if (this.tickCount % 3 == 0) {
-            this.level().addParticle(ParticleTypes.GLOW, from.x, from.y, from.z, 0, 0.03, 0);
-            this.level().addParticle(ParticleTypes.GLOW, to.x, to.y, to.z, 0, 0.03, 0);
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.GLOW), from.x, from.y, from.z, 0, 0.03, 0);
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.GLOW), to.x, to.y, to.z, 0, 0.03, 0);
         }
     }
 

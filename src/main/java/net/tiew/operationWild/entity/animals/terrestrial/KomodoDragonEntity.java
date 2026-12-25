@@ -72,6 +72,7 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 import java.util.List;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -529,7 +530,7 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
             this.entityData.set(GAZE_TARGET, picked.getId());
             this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.HOGLIN_ANGRY, SoundSource.NEUTRAL, 0.6f, 1.6f);
             if (this.level() instanceof ServerLevel level) {
-                level.sendParticles(ACID_DUST, picked.getX(), picked.getY() + picked.getBbHeight() + 0.3, picked.getZ(), 8, 0.2, 0.1, 0.2, 0.01);
+                level.sendParticles(OWSkinFx.tint(this, ACID_DUST), picked.getX(), picked.getY() + picked.getBbHeight() + 0.3, picked.getZ(), 8, 0.2, 0.1, 0.2, 0.01);
             }
             return;
         }
@@ -624,7 +625,7 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
         Vec3 mouth = eruptionMouth();
 
         if (elapsed >= 8 && elapsed < OWAttacksConstants.KomodoDragon.ERUPTION_IMPACT_TICK && elapsed % 2 == 0) {
-            level.sendParticles(ACID_DUST, mouth.x, mouth.y, mouth.z, 3, 0.15, 0.1, 0.15, 0.02);
+            level.sendParticles(OWSkinFx.tint(this, ACID_DUST), mouth.x, mouth.y, mouth.z, 3, 0.15, 0.1, 0.15, 0.02);
         }
         for (int heave : OWAttacksConstants.KomodoDragon.ERUPTION_HEAVE_TICKS) {
             if (heave != elapsed) continue;
@@ -633,8 +634,8 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
                 KomodoAcidBallEntity.launchSkyward(level, this, mouth, up.scale(OWAttacksConstants.KomodoDragon.ERUPTION_SKY_SPEED),
                         OWAttacksConstants.KomodoDragon.ERUPTION_SKY_TICKS);
             }
-            level.sendParticles(ACID_DUST, mouth.x, mouth.y, mouth.z, 14, 0.2, 0.3, 0.2, 0.08);
-            level.sendParticles(ParticleTypes.ITEM_SLIME, mouth.x, mouth.y, mouth.z, 8, 0.15, 0.2, 0.15, 0.15);
+            level.sendParticles(OWSkinFx.tint(this, ACID_DUST), mouth.x, mouth.y, mouth.z, 14, 0.2, 0.3, 0.2, 0.08);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.ITEM_SLIME), mouth.x, mouth.y, mouth.z, 8, 0.15, 0.2, 0.15, 0.15);
             level.playSound(null, mouth.x, mouth.y, mouth.z, SoundEvents.LLAMA_SPIT, SoundSource.NEUTRAL, 1.3f, 0.55f + this.random.nextFloat() * 0.1f);
             level.playSound(null, mouth.x, mouth.y, mouth.z, SoundEvents.PLAYER_BURP, SoundSource.NEUTRAL, 0.9f, 0.5f);
         }
@@ -664,11 +665,11 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
             double angle = Math.PI * 2.0 * i / 24;
             double cos = Math.cos(angle);
             double sin = Math.sin(angle);
-            level.sendParticles(ACID_DUST, center.x + cos * 1.2, center.y + 0.2, center.z + sin * 1.2, 0, cos, 0.45, sin, 0.55);
-            level.sendParticles(ParticleTypes.ITEM_SLIME, center.x + cos * radius * 0.6, center.y + 0.3, center.z + sin * radius * 0.6, 2, 0.2, 0.2, 0.2, 0.15);
+            level.sendParticles(OWSkinFx.tint(this, ACID_DUST), center.x + cos * 1.2, center.y + 0.2, center.z + sin * 1.2, 0, cos, 0.45, sin, 0.55);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.ITEM_SLIME), center.x + cos * radius * 0.6, center.y + 0.3, center.z + sin * radius * 0.6, 2, 0.2, 0.2, 0.2, 0.15);
         }
         level.sendParticles(ParticleTypes.EXPLOSION, center.x, center.y + 0.5, center.z, 2, 0.6, 0.2, 0.6, 0.0);
-        level.sendParticles(ACID_DUST, center.x, center.y + 1.0, center.z, 60, 0.6, 1.6, 0.6, 0.12);
+        level.sendParticles(OWSkinFx.tint(this, ACID_DUST), center.x, center.y + 1.0, center.z, 60, 0.6, 1.6, 0.6, 0.12);
         net.tiew.operationWild.particle.EmpressFx.wave(level, new Vec3(center.x, center.y + 0.05, center.z),
                 radius, net.tiew.operationWild.particle.EmpressFx.TOXIC, 24);
         level.playSound(null, center.x, center.y, center.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 1.0f, 0.6f);
@@ -706,7 +707,7 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
         Vec3 velocity = landing.subtract(start).normalize().scale(OWAttacksConstants.KomodoDragon.ERUPTION_RAIN_SPEED);
         boolean pool = this.random.nextInt(OWAttacksConstants.KomodoDragon.ERUPTION_RAIN_POOL_ONE_IN) == 0;
         KomodoAcidBallEntity.launchRain(level, this, start, velocity, pool);
-        level.sendParticles(ACID_DUST, landing.x, landing.y + 0.05, landing.z, 6, 0.35, 0.0, 0.35, 0.0);
+        level.sendParticles(OWSkinFx.tint(this, ACID_DUST), landing.x, landing.y + 0.05, landing.z, 6, 0.35, 0.0, 0.35, 0.0);
     }
 
     @Override
@@ -753,12 +754,12 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
         double z = this.getZ() + forward.z * reach;
 
         if (this.getComboAttack() == 3) {
-            level.sendParticles(ParticleTypes.POOF, x, this.getY() + 0.15, z, 14, 0.6, 0.05, 0.6, 0.05);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), x, this.getY() + 0.15, z, 14, 0.6, 0.05, 0.6, 0.05);
             level.playSound(null, x, this.getY(), z, SoundEvents.GENERIC_SMALL_FALL, SoundSource.HOSTILE, 1.2f, 0.6f);
         } else if (this.getComboAttack() == 2) {
             spawnJawSnap(level, new Vec3(x, this.getY() + 0.65 * this.getScale(), z), forward);
         } else {
-            level.sendParticles(ParticleTypes.CRIT, x, this.getY() + 0.5, z, 5, 0.3, 0.2, 0.3, 0.2);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), x, this.getY() + 0.5, z, 5, 0.3, 0.2, 0.3, 0.2);
         }
     }
 
@@ -780,10 +781,10 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
             for (int jaw = -1; jaw <= 1; jaw += 2) {
                 Vec3 point = center.add(side.scale(across)).add(0, lift * jaw, 0);
                 Vec3 pull = center.subtract(point);
-                level.sendParticles(FANG_FLASH, point.x, point.y, point.z, 0, pull.x, pull.y, pull.z, 0.35);
+                level.sendParticles(OWSkinFx.tint(this, FANG_FLASH), point.x, point.y, point.z, 0, pull.x, pull.y, pull.z, 0.35);
             }
         }
-        level.sendParticles(ParticleTypes.CRIT, center.x, center.y, center.z, 6, 0.15, 0.1, 0.15, 0.25);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), center.x, center.y, center.z, 6, 0.15, 0.1, 0.15, 0.25);
     }
 
     private void spawnVenomBurst(ServerLevel level, LivingEntity target) {
@@ -797,7 +798,7 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
             double dx = Math.cos(yaw) * Math.cos(pitch);
             double dz = Math.sin(yaw) * Math.cos(pitch);
             double dy = Math.sin(pitch);
-            level.sendParticles(i % 3 == 0 ? VENOM_SPLASH_DARK : VENOM_SPLASH, core.x, core.y, core.z, 0, dx, dy, dz, 0.28 + this.random.nextDouble() * 0.12);
+            level.sendParticles(OWSkinFx.tint(this, i % 3 == 0 ? VENOM_SPLASH_DARK : VENOM_SPLASH), core.x, core.y, core.z, 0, dx, dy, dz, 0.28 + this.random.nextDouble() * 0.12);
         }
 
         for (int i = 0; i < VENOM_HELIX_STEPS; i++) {
@@ -806,7 +807,7 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
             double y = target.getY() + t * height * 1.1;
             for (int strand = 0; strand < 2; strand++) {
                 double a = turn + strand * Math.PI;
-                level.sendParticles(VENOM_SWIRL, target.getX() + Math.cos(a) * width, y, target.getZ() + Math.sin(a) * width,
+                level.sendParticles(OWSkinFx.tint(this, VENOM_SWIRL), target.getX() + Math.cos(a) * width, y, target.getZ() + Math.sin(a) * width,
                         1, 0.0, 0.0, 0.0, 0.0);
             }
         }
@@ -895,7 +896,7 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
                 acidReleaseTimer = 0;
             } else {
                 Vec3 mouth = mouthPosition();
-                level.sendParticles(ACID_DUST, mouth.x, mouth.y, mouth.z, 2, 0.12, 0.08, 0.12, 0.01);
+                level.sendParticles(OWSkinFx.tint(this, ACID_DUST), mouth.x, mouth.y, mouth.z, 2, 0.12, 0.08, 0.12, 0.01);
                 if (--acidReleaseTimer == 0) releaseAcid(level);
             }
         }
@@ -919,8 +920,8 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
 
         level.playSound(null, origin.x, origin.y, origin.z, SoundEvents.LLAMA_SPIT, SoundSource.NEUTRAL, 1.0f, 0.7f + this.random.nextFloat() * 0.15f);
         level.playSound(null, origin.x, origin.y, origin.z, SoundEvents.SLIME_SQUISH, SoundSource.NEUTRAL, 0.6f, 0.8f);
-        level.sendParticles(ACID_DUST, origin.x, origin.y, origin.z, 10, 0.15, 0.1, 0.15, 0.04);
-        level.sendParticles(ParticleTypes.ITEM_SLIME, origin.x, origin.y, origin.z, 6, 0.1, 0.1, 0.1, 0.05);
+        level.sendParticles(OWSkinFx.tint(this, ACID_DUST), origin.x, origin.y, origin.z, 10, 0.15, 0.1, 0.15, 0.04);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.ITEM_SLIME), origin.x, origin.y, origin.z, 6, 0.1, 0.1, 0.1, 0.05);
     }
 
     public Vec3 mouthPosition() {

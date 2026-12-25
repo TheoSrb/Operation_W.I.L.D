@@ -21,6 +21,7 @@ import net.tiew.operationWild.entity.attacks.OWAttacksHandler;
 import org.joml.Matrix4f;
 
 import java.util.List;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public final class OarfishCoilRenderer {
 
@@ -72,10 +73,12 @@ public final class OarfishCoilRenderer {
             LivingEntity target = oarfish.getCoilTarget();
             if (target == null) continue;
             Vec3 feet = target.getPosition(partialTick);
+            float[] aqua = OWSkinFx.floats(oarfish, AQUA, false);
+            float[] foam = OWSkinFx.floats(oarfish, FOAM, true);
             float radius = Math.max(0.8f, target.getBbWidth() * 0.9f);
             if (oarfish.getCoilPhase() == OarfishEntity.COIL_APPROACH) {
                 float pulse = 0.6f + 0.4f * Mth.sin(time * 9f);
-                ring(buffer, matrix, feet.add(0, 0.06, 0), radius, 0.12f, AQUA, 0.8f * pulse);
+                ring(buffer, matrix, feet.add(0, 0.06, 0), radius, 0.12f, aqua, 0.8f * pulse);
                 continue;
             }
             float hold = oarfish.coilHoldProgress();
@@ -83,9 +86,9 @@ public final class OarfishCoilRenderer {
             for (int layer = 0; layer < 3; layer++) {
                 float rise = (float) Mth.frac(time * 0.6f + layer / 3.0f);
                 float alpha = 0.55f * fade * Mth.sin((float) Math.PI * rise);
-                ring(buffer, matrix, feet.add(0, rise * target.getBbHeight(), 0), radius * (1.15f - 0.2f * rise), 0.07f, FOAM, alpha);
+                ring(buffer, matrix, feet.add(0, rise * target.getBbHeight(), 0), radius * (1.15f - 0.2f * rise), 0.07f, foam, alpha);
             }
-            ring(buffer, matrix, feet.add(0, 0.06, 0), radius * 1.3f, 0.16f * hold + 0.04f, AQUA, 0.7f * fade);
+            ring(buffer, matrix, feet.add(0, 0.06, 0), radius * 1.3f, 0.16f * hold + 0.04f, aqua, 0.7f * fade);
         }
 
         if (aimed != null && mc.player.getRootVehicle() instanceof OarfishEntity rider) {
@@ -93,8 +96,8 @@ public final class OarfishCoilRenderer {
             float pulse = 0.6f + 0.4f * Mth.sin(time * 7f);
             Vec3 feet = aimed.getPosition(partialTick).add(0, 0.06, 0);
             float radius = Math.max(0.7f, aimed.getBbWidth() * 0.8f);
-            ring(buffer, matrix, feet, radius, 0.14f, allowed ? AQUA : DENIED, 0.85f * pulse);
-            if (allowed) ring(buffer, matrix, feet.add(0, aimed.getBbHeight() * 0.5, 0), radius * 1.2f, 0.06f, FOAM, 0.45f * pulse);
+            ring(buffer, matrix, feet, radius, 0.14f, allowed ? OWSkinFx.floats(rider, AQUA, false) : DENIED, 0.85f * pulse);
+            if (allowed) ring(buffer, matrix, feet.add(0, aimed.getBbHeight() * 0.5, 0), radius * 1.2f, 0.06f, OWSkinFx.floats(rider, FOAM, true), 0.45f * pulse);
         }
 
         MeshData mesh = buffer.build();

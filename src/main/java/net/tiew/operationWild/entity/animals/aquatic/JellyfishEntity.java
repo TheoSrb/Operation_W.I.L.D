@@ -71,6 +71,7 @@ import org.joml.Quaternionf;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.UUID;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class JellyfishEntity extends OWWaterEntity implements IOWEntity, IOWTamable, IOWCarriedCompanion {
 
@@ -564,7 +565,7 @@ public class JellyfishEntity extends OWWaterEntity implements IOWEntity, IOWTama
         Vec3 bell = bellPosition(1f);
         if (this.random.nextInt(2) == 0) {
             double r = 0.55 * renderScale();
-            this.level().addParticle(ParticleTypes.ELECTRIC_SPARK,
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.ELECTRIC_SPARK),
                     bell.x + (this.random.nextDouble() - 0.5) * 2 * r, bell.y - this.random.nextDouble() * r * 1.6,
                     bell.z + (this.random.nextDouble() - 0.5) * 2 * r,
                     this.random.nextGaussian() * 0.06, this.random.nextGaussian() * 0.06, this.random.nextGaussian() * 0.06);
@@ -699,7 +700,7 @@ public class JellyfishEntity extends OWWaterEntity implements IOWEntity, IOWTama
             if (hitBlock && this.level() instanceof ServerLevel serverLevel) {
                 net.tiew.operationWild.entity.misc.JellyfishRedstone.energize(serverLevel, block.getBlockPos());
                 if (arcTicks % 6 == 0) {
-                    serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, reach.x, reach.y, reach.z, 3, 0.08, 0.08, 0.08, 0.06);
+                    serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.ELECTRIC_SPARK), reach.x, reach.y, reach.z, 3, 0.08, 0.08, 0.08, 0.06);
                 }
             }
             return;
@@ -821,7 +822,7 @@ public class JellyfishEntity extends OWWaterEntity implements IOWEntity, IOWTama
             living.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,
                     SHOCKWAVE_SLOW_TICKS, 0, false, true, true));
             Vec3 hitAt = living.getBoundingBox().getCenter();
-            serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, hitAt.x, hitAt.y, hitAt.z, 10,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.ELECTRIC_SPARK), hitAt.x, hitAt.y, hitAt.z, 10,
                     living.getBbWidth() * 0.4, living.getBbHeight() * 0.35, living.getBbWidth() * 0.4, 0.2);
             if (living instanceof ServerPlayer target) {
                 net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(target,
@@ -846,7 +847,7 @@ public class JellyfishEntity extends OWWaterEntity implements IOWEntity, IOWTama
         if (jolt || (pulse && getShockTimer() <= 0)) this.entityData.set(SHOCK_TIMER, SHOCK_TICKS);
         if (jolt && this.level() instanceof ServerLevel level) {
             Vec3 center = target.getBoundingBox().getCenter();
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, center.x, center.y, center.z, 18,
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.ELECTRIC_SPARK), center.x, center.y, center.z, 18,
                     target.getBbWidth() * 0.4, target.getBbHeight() * 0.35, target.getBbWidth() * 0.4, 0.25);
             level.sendParticles(ParticleTypes.FLASH, center.x, center.y, center.z, 1, 0, 0, 0, 0);
         }
@@ -975,7 +976,7 @@ public class JellyfishEntity extends OWWaterEntity implements IOWEntity, IOWTama
                 SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 0.35f, 1.6f);
         if (this.level() instanceof ServerLevel level) {
             Vec3 bell = bellPosition(1f);
-            level.sendParticles(ParticleTypes.WHITE_ASH, bell.x, bell.y, bell.z, 14, 0.35, 0.15, 0.35, 0.01);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.WHITE_ASH), bell.x, bell.y, bell.z, 14, 0.35, 0.15, 0.35, 0.01);
         }
     }
 
@@ -988,7 +989,7 @@ public class JellyfishEntity extends OWWaterEntity implements IOWEntity, IOWTama
                 SoundEvents.BUCKET_EMPTY, SoundSource.NEUTRAL, 0.5f, 1.4f);
         if (this.level() instanceof ServerLevel level) {
             Vec3 bell = bellPosition(1f);
-            level.sendParticles(ParticleTypes.SPLASH, bell.x, bell.y, bell.z, 24, 0.4, 0.2, 0.4, 0.1);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), bell.x, bell.y, bell.z, 24, 0.4, 0.2, 0.4, 0.1);
         }
     }
 

@@ -24,6 +24,7 @@ public class EmpressFxParticle extends Particle {
     private final float size;
     private final float yaw;
     private final float tintR;
+    private final boolean tinted;
     private final float tintG;
     private final float tintB;
     private final float heightOffset;
@@ -39,6 +40,7 @@ public class EmpressFxParticle extends Particle {
         this.lifetime = options.life();
         this.followId = options.follow();
         this.lockAge = options.lockAge();
+        this.tinted = options.kind() == EmpressFx.SPORE && options.rgb() != EmpressFx.TOXIC;
         this.tintR = ((options.color() >> 16) & 255) / 255f;
         this.tintG = ((options.color() >> 8) & 255) / 255f;
         this.tintB = (options.color() & 255) / 255f;
@@ -105,7 +107,9 @@ public class EmpressFxParticle extends Particle {
         float radius = this.size * (0.85f + 0.15f * appear) * (1f + 0.06f * end);
         flat(buffer, EmpressFx.RING, cx, cy + 0.001f, cz, radius * 1.04f, 0f, this.tintR, this.tintG, this.tintB, appear * (0.55f + 0.45f * pulse));
         flat(buffer, EmpressFx.FILL, cx, cy, cz, Math.max(0.05f, radius * life), 0f, this.tintR, this.tintG, this.tintB, appear * (0.35f + 0.4f * life));
-        flat(buffer, this.kind, cx, cy + 0.002f, cz, radius, spin, 1f, 1f, 1f, appear * (0.7f + 0.3f * Math.max(pulse * life, end)));
+        float body = appear * (0.7f + 0.3f * Math.max(pulse * life, end));
+        if (this.tinted) flat(buffer, EmpressFx.TINTED_SPORE, cx, cy + 0.002f, cz, radius, spin, this.tintR, this.tintG, this.tintB, body);
+        else flat(buffer, this.kind, cx, cy + 0.002f, cz, radius, spin, 1f, 1f, 1f, body);
         if (end > 0f) flat(buffer, EmpressFx.FILL, cx, cy + 0.003f, cz, radius, 0f, 1f, 1f, 1f, end * 0.55f);
     }
 
@@ -135,6 +139,7 @@ public class EmpressFxParticle extends Particle {
     }
 
     private static int[] rect(int index) {
+        if (index == EmpressFx.TINTED_SPORE) return new int[]{0, 192, 64};
         if (index < 8) return new int[]{(index % 4) * 64, (index / 4) * 64, 64};
         int i = index - 8;
         return new int[]{(i % 8) * 32, 128 + (i / 8) * 32, 32};

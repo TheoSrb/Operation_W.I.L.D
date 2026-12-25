@@ -13,6 +13,9 @@ import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.misc.PeacockFeatherEntity;
 import net.tiew.operationWild.entity.variants.PeacockVariant;
+import net.tiew.operationWild.entity.client.skin.OWSkinFxTextures;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.minecraft.world.entity.Entity;
 
 public class PeacockFeatherRenderer extends EntityRenderer<PeacockFeatherEntity> {
 
@@ -33,6 +36,10 @@ public class PeacockFeatherRenderer extends EntityRenderer<PeacockFeatherEntity>
 
     public static ResourceLocation texture(int variant) {
         return variant >= 0 && variant < TEXTURES.length && TEXTURES[variant] != null ? TEXTURES[variant] : TEXTURES[0];
+    }
+
+    public static ResourceLocation texture(Entity source, int variant) {
+        return OWSkinFxTextures.named(OWSkinFx.skin(source), "feather.png", texture(variant));
     }
 
     public static void quad(PoseStack.Pose pose, VertexConsumer consumer, int light,
@@ -75,7 +82,7 @@ public class PeacockFeatherRenderer extends EntityRenderer<PeacockFeatherEntity>
 
         Vec3 half = dir.scale(LENGTH * 0.5f * scale);
         Vec3 halfWidth = side.scale(WIDTH * 0.5f * scale);
-        VertexConsumer consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(texture(entity.getVariant())));
+        VertexConsumer consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(texture(entity, entity.getVariant())));
         quad(pose.last(), consumer, light, center.add(half), center.subtract(half), halfWidth, normal);
 
         super.render(entity, yaw, partialTick, pose, buffers, light);

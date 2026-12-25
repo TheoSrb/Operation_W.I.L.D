@@ -21,6 +21,9 @@ import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity;
 import net.tiew.operationWild.entity.client.render.JellyfishRenderer;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.tiew.operationWild.entity.client.skin.model.OWSkinModel;
+import net.tiew.operationWild.entity.client.skin.model.OWSkinRenderer;
 
 @OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(modid = OperationWild.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
@@ -46,6 +49,8 @@ public final class JellyfishFirstPersonRenderer {
     private static final float AIM_TIP_GAP = 0.3f;
     private static final float AIM_ROOT_PULL = 0.06f;
     private static final float AIM_TREMOR = 0.012f;
+    private static final float[] BOLT_CORE_COLOR = {0.82f, 0.92f, 1f};
+    private static final float[] BOLT_GLOW_COLOR = {0.3f, 0.45f, 0.75f};
     private static final float BOLT_RESEED_MS = 40f;
     private static final float BOLT_CORE = 0.0045f;
     private static final float BOLT_GLOW = 0.011f;
@@ -69,6 +74,12 @@ public final class JellyfishFirstPersonRenderer {
     private static float presence;
     private static float presenceO;
     private static ResourceLocation texture;
+    private static float textureWidth = TEXTURE_SIZE;
+    private static float[] boltCore = {0.82f, 0.92f, 1f};
+    private static float[] boltGlow = {0.3f, 0.45f, 0.75f};
+    private static final float[] PLAIN_SHADE = {1f, 1f, 1f};
+    private static final float[] MENDING_SHADE = {0.45f, 1f, 0.55f};
+    private static float[] shade = PLAIN_SHADE;
     private static float glow;
     private static float glowO;
     private static float lagX;
@@ -116,7 +127,13 @@ public final class JellyfishFirstPersonRenderer {
         aim = Mth.clamp(aim + aimVelocity, -0.1f, 1.15f);
         if (jellyfish != null) {
             dry = jellyfish.dryBlend(1f);
-            texture = dry > 0.5f ? JellyfishRenderer.driedTexture(JellyfishRenderer.baseTexture(jellyfish)) : JellyfishRenderer.baseTexture(jellyfish);
+            OWSkinModel skin = OWSkinRenderer.replacesBody(jellyfish) ? OWSkinRenderer.active(jellyfish) : null;
+            texture = skin != null ? skin.texture(clock)
+                    : dry > 0.5f ? JellyfishRenderer.driedTexture(JellyfishRenderer.baseTexture(jellyfish)) : JellyfishRenderer.baseTexture(jellyfish);
+            textureWidth = skin != null ? skin.width : TEXTURE_SIZE;
+            boltCore = OWSkinFx.floats(jellyfish, BOLT_CORE_COLOR, true);
+            boltGlow = OWSkinFx.floats(jellyfish, BOLT_GLOW_COLOR, false);
+            shade = jellyfish.isMending() ? MENDING_SHADE : OWSkinFx.floats(jellyfish, PLAIN_SHADE, false);
             glow = jellyfish.electricGlow(1f) * (1f - dry);
         } else {
             glow = Mth.approach(glow, 0f, 0.25f);
@@ -182,6 +199,7 @@ public final class JellyfishFirstPersonRenderer {
         float halfWidth = halfHeight * aspect;
         boolean flash = electric > 0.05f && ((int) (age * 0.5f) & 1) == 0;
         ResourceLocation skin = flash ? JellyfishRenderer.ELECTRIFIED_TEXTURE : texture;
+        float sheetWidth = flash ? TEXTURE_SIZE : textureWidth;
         int light = electric > 0.05f ? FULL_BRIGHT : event.getPackedLight();
         float pulse = Mth.sin(age * Mth.TWO_PI / PULSE_TICKS);
         float swayX = Mth.lerp(partialTick, lagXO, lagX) * live;
@@ -196,27 +214,35 @@ public final class JellyfishFirstPersonRenderer {
                     swayX * (1f - Mth.clamp(aiming, 0f, 1f) * 0.7f), swayY * (1f - Mth.clamp(aiming, 0f, 1f) * 0.7f), aiming);
         }
 
-        int baseColor = FastColor.ARGB32.color(Mth.clamp((int) (Mth.lerp(dried, BASE_ALPHA, DRIED_ALPHA) * eased), 0, 255), 255, 255, 255);
+        int baseColor = FastColor.ARGB32.color(Mth.clamp((int) (Mth.lerp(dried, BASE_ALPHA, DRIED_ALPHA) * eased), 0, 255), flashTone(0, flash), flashTone(1, flash), flashTone(2, flash));
         VertexConsumer base = buffers.getBuffer(RenderType.entityTranslucent(skin));
-        for (int corner = 0; corner < 4; corner++) drawRibbon(poseStack.last(), base, ribbons[corner], corner, light, baseColor);
+        for (int corner = 0; corner < 4; corner++) drawRibbon(poseStack.last(), base, ribbons[corner], corner, light, baseColor, sheetWidth);
 
         float glowStrength = (GLOW_MIN + GLOW_PULSE * (0.5f + 0.5f * pulse) + electric) * eased * live;
         int level = Mth.clamp((int) (glowStrength * 255f), 0, 255);
         if (level > 2) {
-            int glowColor = FastColor.ARGB32.color(255, level, level, level);
+            int glowColor = FastColor.ARGB32.color(255, charged(0, level, electric), charged(1, level, electric), charged(2, level, electric));
             VertexConsumer glowBuffer = buffers.getBuffer(RenderType.eyes(skin));
-            for (int corner = 0; corner < 4; corner++) drawRibbon(poseStack.last(), glowBuffer, ribbons[corner], corner, FULL_BRIGHT, glowColor);
+            for (int corner = 0; corner < 4; corner++) drawRibbon(poseStack.last(), glowBuffer, ribbons[corner], corner, FULL_BRIGHT, glowColor, sheetWidth);
         }
 
         if (aiming > 0.75f) drawTipBolts(poseStack.last(), buffers.getBuffer(RenderType.lightning()), ribbons,
                 player.tickCount + partialTick, Mth.clamp((aiming - 0.75f) / 0.25f, 0f, 1f) * eased);
     }
 
+    private static int flashTone(int channel, boolean flash) {
+        return flash ? (int) (255f * Mth.lerp(0.25f, shade[channel], 1f)) : 255;
+    }
+
+    private static int charged(int channel, int level, float electric) {
+        return (int) (level * Mth.lerp(Mth.clamp(electric * 2f, 0f, 1f), 1f, shade[channel]));
+    }
+
     private static void drawTipBolts(PoseStack.Pose pose, VertexConsumer consumer, Ribbon[] ribbons, float ticks, float strength) {
         long step = (long) (ticks * 50f / BOLT_RESEED_MS);
         net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create(step * 341873128712L + 77L);
-        float[] core = mending ? new float[]{0.86f, 1f, 0.84f} : new float[]{0.82f, 0.92f, 1f};
-        float[] halo = mending ? new float[]{0.28f, 0.7f, 0.36f} : new float[]{0.3f, 0.45f, 0.75f};
+        float[] core = mending ? new float[]{0.86f, 1f, 0.84f} : boltCore;
+        float[] halo = mending ? new float[]{0.28f, 0.7f, 0.36f} : boltGlow;
         for (Ribbon ribbon : ribbons) {
             float tipX = ribbon.x()[SEGMENTS];
             float tipY = ribbon.y()[SEGMENTS];
@@ -311,9 +337,9 @@ public final class JellyfishFirstPersonRenderer {
         return new Ribbon(xs, ys, nxs, nys, widths);
     }
 
-    private static void drawRibbon(PoseStack.Pose pose, VertexConsumer consumer, Ribbon ribbon, int corner, int light, int color) {
-        float u0 = STRIP_U[corner] / TEXTURE_SIZE;
-        float u1 = (STRIP_U[corner] + STRIP_WIDTH) / TEXTURE_SIZE;
+    private static void drawRibbon(PoseStack.Pose pose, VertexConsumer consumer, Ribbon ribbon, int corner, int light, int color, float width) {
+        float u0 = STRIP_U[corner] / width;
+        float u1 = (STRIP_U[corner] + STRIP_WIDTH) / width;
         for (int i = 0; i < SEGMENTS; i++) {
             float v0 = Mth.lerp(i / (float) SEGMENTS, STRIP_TOP, STRIP_BOTTOM) / TEXTURE_SIZE;
             float v1 = Mth.lerp((i + 1) / (float) SEGMENTS, STRIP_TOP, STRIP_BOTTOM) / TEXTURE_SIZE;

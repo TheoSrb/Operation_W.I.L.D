@@ -30,7 +30,7 @@ public final class OWSubmarineClientEvents {
         Submarine submarine = player != null && player.getVehicle() instanceof Submarine s ? s : null;
 
         if (submarine == null || submarine.getControllingPassenger() != player) {
-            SubmarineClient.stopMoveSound();
+            SubmarineClient.releaseMoveSound();
         }
 
         float target = submarine != null && SubmarineBeamRenderer.intensity(submarine, 1.0f) > 0.0f ? 1.0f : 0.0f;

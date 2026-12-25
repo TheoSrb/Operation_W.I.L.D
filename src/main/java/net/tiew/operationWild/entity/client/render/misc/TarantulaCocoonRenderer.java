@@ -18,6 +18,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.cocoon.CocoonClientState;
+import net.tiew.operationWild.entity.client.skin.OWSkinFxTextures;
 
 @EventBusSubscriber(modid = OperationWild.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
 public final class TarantulaCocoonRenderer {
@@ -102,13 +103,13 @@ public final class TarantulaCocoonRenderer {
             shifts[j] = new Vec3(SLAB_SHIFT * noise(seed + 3), 0, SLAB_SHIFT * noise(seed + 5));
         }
 
-        VertexConsumer silk = event.getMultiBufferSource().getBuffer(RenderType.entityTranslucent(COCOON));
+        VertexConsumer silk = event.getMultiBufferSource().getBuffer(RenderType.entityTranslucent(OWSkinFxTextures.of(cocoon.skin, COCOON)));
         for (int j = 0; j < slabs; j++) {
             float y0 = j * SLAB_HEIGHT;
             drawSlab(pose, silk, shifts[j], halves[j], y0, Math.min(built, y0 + SLAB_HEIGHT), j == 0, true, COCOON_COLOR, light);
         }
 
-        VertexConsumer hat = event.getMultiBufferSource().getBuffer(RenderType.entityCutoutNoCull(COCOON_HAT));
+        VertexConsumer hat = event.getMultiBufferSource().getBuffer(RenderType.entityCutoutNoCull(OWSkinFxTextures.of(cocoon.skin, COCOON_HAT)));
         for (int j = 0; j < slabs; j++) {
             float y0 = j * SLAB_HEIGHT;
             float y1 = Math.min(built, y0 + SLAB_HEIGHT);
@@ -116,7 +117,7 @@ public final class TarantulaCocoonRenderer {
             drawSlab(pose, hat, shifts[j], halves[j] + HAT_INFLATE, y0, last ? y1 + HAT_INFLATE : y1, false, last, HAT_COLOR, light);
         }
 
-        VertexConsumer web = event.getMultiBufferSource().getBuffer(RenderType.entityTranslucent(COBWEB));
+        VertexConsumer web = event.getMultiBufferSource().getBuffer(RenderType.entityTranslucent(OWSkinFxTextures.of(cocoon.skin, COBWEB)));
         int strands = Math.round(Mth.lerp(shown, MIN_STRANDS, MAX_STRANDS));
         for (int i = 0; i < strands; i++) {
             long seed = entity.getId() * 31L + i * 17L;

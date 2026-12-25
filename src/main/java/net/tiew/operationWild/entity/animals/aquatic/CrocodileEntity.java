@@ -80,6 +80,7 @@ import java.util.*;
 
 import static net.tiew.operationWild.core.OWUtils.RANDOM;
 import net.tiew.operationWild.entity.taming.OWSedationImpact;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOWTamable, IOWRideable, IOWGrabberEntity {
 
@@ -1375,9 +1376,9 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
             grabbed.hurt(this.damageSources().mobAttack(this), this.getCombatDamage() * ratio);
 
             if (this.level() instanceof ServerLevel serverLevel) {
-                serverLevel.sendParticles(ParticleTypes.SPLASH,
+                serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH),
                         this.getX(), this.getY() + 0.5, this.getZ(), 24, 0.9, 0.4, 0.9, 0.12);
-                serverLevel.sendParticles(ParticleTypes.BUBBLE,
+                serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE),
                         this.getX(), this.getY() + 0.3, this.getZ(), 18, 0.8, 0.4, 0.8, 0.05);
             }
             this.level().playSound(null, getX(), getY(), getZ(),
@@ -1426,7 +1427,7 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         this.level().playSound(null, getX(), getY(), getZ(), OWSounds.CROCODILE_MOUTH_CRUSH.get(),
                 SoundSource.HOSTILE, 1.6f, 0.65f);
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_COLUMN_UP),
                     this.getX(), this.getY() + 0.4, this.getZ(), 40, 1.0, 0.4, 1.0, 0.2);
         }
         return true;
@@ -1447,7 +1448,7 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         this.level().playSound(null, getX(), getY(), getZ(), OWSounds.CROCODILE_IDLE_4.get(),
                 SoundSource.HOSTILE, 1.2f, (float) OWUtils.generateRandomInterval(0.8, 1.0));
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.SPLASH,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH),
                     this.getX(), this.getY() + 0.5, this.getZ(), 15, 0.7, 0.3, 0.7, 0.08);
         }
     }
@@ -2043,7 +2044,7 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         primalDiveTimer = 0;
 
         if (this.level() instanceof ServerLevel sl) {
-            sl.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, getX(), getY() + 0.5, getZ(), 60, 1.2, 0.4, 1.2, 0.4);
+            sl.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_COLUMN_UP), getX(), getY() + 0.5, getZ(), 60, 1.2, 0.4, 1.2, 0.4);
             sl.sendParticles(ParticleTypes.UNDERWATER, getX(), getY() + 0.5, getZ(), 40, 1.0, 0.5, 1.0, 0.05);
         }
         this.level().playSound(null, getX(), getY(), getZ(),
@@ -2102,8 +2103,8 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         this.isChargingAttack = false;
 
         if (this.level() instanceof ServerLevel sl) {
-            sl.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, getX(), getY() + 0.5, getZ(), 70, 1.2, 0.4, 1.2, 0.25);
-            sl.sendParticles(ParticleTypes.SPLASH, getX(), getY() + 0.5, getZ(), 50, 0.8, 0.3, 0.8, 0.15);
+            sl.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_COLUMN_UP), getX(), getY() + 0.5, getZ(), 70, 1.2, 0.4, 1.2, 0.25);
+            sl.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), getX(), getY() + 0.5, getZ(), 50, 0.8, 0.3, 0.8, 0.15);
             sl.sendParticles(ParticleTypes.SWEEP_ATTACK, getX(), getY() + 0.5, getZ(), 20, 0.9, 0.3, 0.9, 0.1);
             sl.sendParticles(ParticleTypes.UNDERWATER, getX(), getY() + 0.5, getZ(), 40, 1.0, 0.5, 1.0, 0.05);
         }
@@ -2270,8 +2271,8 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
                 SoundSource.NEUTRAL, 0.35f, 0.7f);
         if (this.level() instanceof ServerLevel serverLevel) {
             Vec3 look = Vec3.directionFromRotation(0f, this.yBodyRot).scale(1.4 * this.getScale());
-            serverLevel.sendParticles(ParticleTypes.BUBBLE, getX() + look.x, getY() + 0.6, getZ() + look.z, 14, 0.5, 0.2, 0.5, 0.02);
-            serverLevel.sendParticles(ParticleTypes.SPLASH, getX(), getY() + 1.0, getZ(), 10, 0.9, 0.05, 0.9, 0.02);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), getX() + look.x, getY() + 0.6, getZ() + look.z, 14, 0.5, 0.2, 0.5, 0.02);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), getX(), getY() + 1.0, getZ(), 10, 0.9, 0.05, 0.9, 0.02);
         }
         shakeOffPursuers();
     }
@@ -2281,7 +2282,7 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         setAmbushState(0);
         ambushStrikeTicks = 0;
         if (broken && this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.SPLASH, getX(), getY() + 1.0, getZ(), 24, 0.9, 0.2, 0.9, 0.1);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), getX(), getY() + 1.0, getZ(), 24, 0.9, 0.2, 0.9, 0.1);
         }
     }
 
@@ -2320,9 +2321,9 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         if (this.level() instanceof ServerLevel serverLevel) {
             Vec3 look = Vec3.directionFromRotation(0f, this.yBodyRot).scale(1.6 * this.getScale());
             double x = getX() + look.x, z = getZ() + look.z;
-            serverLevel.sendParticles(ParticleTypes.SPLASH, x, getY() + 1.0, z, 60, 1.1, 0.4, 1.1, 0.25);
-            serverLevel.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, x, getY() + 0.5, z, 30, 0.8, 0.3, 0.8, 0.2);
-            serverLevel.sendParticles(ParticleTypes.CRIT, x, getY() + 1.0, z, 12, 0.5, 0.3, 0.5, 0.3);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), x, getY() + 1.0, z, 60, 1.1, 0.4, 1.1, 0.25);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_COLUMN_UP), x, getY() + 0.5, z, 30, 0.8, 0.3, 0.8, 0.2);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), x, getY() + 1.0, z, 12, 0.5, 0.3, 0.5, 0.3);
         }
     }
 
@@ -2359,7 +2360,7 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         if (baskTicks >= BASK_SETTLE_TICKS && !this.isBasking()) this.entityData.set(IS_BASKING, true);
 
         if (this.isBasking() && this.tickCount % 12 == 0 && this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.WAX_ON, getX(), getY() + 0.75 * this.getScale(), getZ(),
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.WAX_ON), getX(), getY() + 0.75 * this.getScale(), getZ(),
                     2, 0.6 * this.getScale(), 0.15, 0.6 * this.getScale(), 0.0);
         }
 
@@ -2375,7 +2376,7 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         this.level().playSound(null, getX(), getY(), getZ(), OWSounds.CROCODILE_IDLE_1.get(),
                 SoundSource.NEUTRAL, 0.8f, 1.15f);
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.WAX_ON, getX(), getY() + 0.9 * this.getScale(), getZ(),
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.WAX_ON), getX(), getY() + 0.9 * this.getScale(), getZ(),
                     16, 0.8 * this.getScale(), 0.3, 0.8 * this.getScale(), 0.05);
         }
     }

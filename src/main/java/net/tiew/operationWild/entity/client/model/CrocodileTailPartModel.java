@@ -35,6 +35,10 @@ public class CrocodileTailPartModel extends EntityModel<CrocodileTailPart> {
         this.segment = root.getChild("segment");
     }
 
+    public ModelPart segment() {
+        return this.segment;
+    }
+
     // ─── LayerDefinitions ─────────────────────────────────────────────────
 
     /** tail1 — 11×9×20 — centré en Z (décalage -10) */

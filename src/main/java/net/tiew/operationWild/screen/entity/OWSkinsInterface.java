@@ -13,10 +13,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.entity.EntityType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.OWEntity;
+import net.tiew.operationWild.entity.skin.OWCosmeticSkin;
+import net.tiew.operationWild.entity.skin.OWCosmeticSkins;
 import net.tiew.operationWild.networking.OWNetworkHandler;
 import net.tiew.operationWild.networking.packets.to_server.OWVariantsSkinsPacket;
 import net.tiew.operationWild.networking.packets.to_server.SkinBuyingPacket;
@@ -26,6 +29,7 @@ import net.tiew.operationWild.screen.OWScreenUtils;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -75,6 +79,7 @@ public class OWSkinsInterface extends Screen {
     private static final int OBTAIN_W = DET_W - 8;
 
     private static final int SKIN_ROW_GAP = 10;
+    private static final int GOLD_LEVEL = 50;
 
     protected Button equipButton;
     protected Button buyButton;
@@ -91,6 +96,8 @@ public class OWSkinsInterface extends Screen {
 
     protected final Map<Integer, Boolean> lockedSkins = new HashMap<>();
     protected final Map<Integer, Integer> skinPrices = new HashMap<>();
+    private final Map<Integer, OWCosmeticSkin> cosmetics = new LinkedHashMap<>();
+    private final Map<Integer, Button> cosmeticButtons = new LinkedHashMap<>();
 
     public static class SkinInfo {
         public enum UnlockType {FREE, LEVEL, PRESTIGE, QUEST}
@@ -141,6 +148,58 @@ public class OWSkinsInterface extends Screen {
                 .resolveControlledEntity(Minecraft.getInstance().player);
         initLockedSkins();
         initSkinPrices();
+        if (this.entity != null) withCosmeticsOf(this.entity.getType());
+    }
+
+    public OWSkinsInterface withCosmeticsOf(EntityType<?> type) {
+        this.cosmetics.clear();
+        this.cosmeticButtons.clear();
+        for (OWCosmeticSkin skin : OWCosmeticSkins.added(type)) {
+            this.cosmetics.put(skin.index(), skin);
+            this.lockedSkins.put(skin.index(), isCosmeticLocked(skin));
+            if (!skin.gold()) this.skinPrices.put(skin.index(), skin.rarity().cost);
+        }
+        return this;
+    }
+
+    private boolean isCosmeticLocked(OWCosmeticSkin skin) {
+        if (this.entity == null) return false;
+        return skin.gold() ? this.entity.getLevel() < GOLD_LEVEL : !this.entity.isSkinUnlocked(skin.index());
+    }
+
+    private void refreshCosmeticLocks() {
+        for (OWCosmeticSkin skin : this.cosmetics.values()) setLockState(skin.index(), isCosmeticLocked(skin));
+    }
+
+    private void appendCosmeticButtons() {
+        for (OWCosmeticSkin skin : this.cosmetics.values()) {
+            List<Button> list = switch (skin.rarity()) {
+                case LEGENDARY -> LEGENDARY_SKIN;
+                case EPIC -> EPIC_SKIN;
+                case RARE -> RARE_SKIN;
+                case COMMON -> COMMON_SKIN;
+            };
+            Button button = this.cosmeticButtons.get(skin.index());
+            if (button == null) {
+                this.cosmeticButtons.put(skin.index(), createSkinButton(Component.translatable(skin.nameKey()), skin.index(), list));
+            } else if (!list.contains(button)) {
+                list.add(button);
+            }
+        }
+    }
+
+    private SkinInfo skinInfo(int skinIndex) {
+        OWCosmeticSkin skin = this.cosmetics.get(skinIndex);
+        if (skin == null) return getSkinInfo(skinIndex);
+        return skin.gold() ? SkinInfo.level(skin.nameKey(), skin.descriptionKey(), GOLD_LEVEL)
+                : SkinInfo.rarity(skin.nameKey(), skin.descriptionKey(), skin.rarity());
+    }
+
+    private int skinIndexOf(Button button) {
+        for (Map.Entry<Integer, Button> entry : this.cosmeticButtons.entrySet()) {
+            if (entry.getValue() == button) return entry.getKey();
+        }
+        return getSkinIndexForButton(button);
     }
 
     protected void initLockedSkins() {
@@ -195,10 +254,10 @@ public class OWSkinsInterface extends Screen {
     }
 
     public int getRarityColor(int skinIndex) {
-        if (LEGENDARY_SKIN.stream().anyMatch(b -> getSkinIndexForButton(b) == skinIndex)) return 0xfdd85f;
-        if (EPIC_SKIN.stream().anyMatch(b -> getSkinIndexForButton(b) == skinIndex)) return 0x9b59b6;
-        if (HALLOWEEN_SKIN.stream().anyMatch(b -> getSkinIndexForButton(b) == skinIndex)) return 0xd86a2e;
-        if (RARE_SKIN.stream().anyMatch(b -> getSkinIndexForButton(b) == skinIndex)) return 0xf19f60;
+        if (LEGENDARY_SKIN.stream().anyMatch(b -> skinIndexOf(b) == skinIndex)) return 0xfdd85f;
+        if (EPIC_SKIN.stream().anyMatch(b -> skinIndexOf(b) == skinIndex)) return 0x9b59b6;
+        if (HALLOWEEN_SKIN.stream().anyMatch(b -> skinIndexOf(b) == skinIndex)) return 0xd86a2e;
+        if (RARE_SKIN.stream().anyMatch(b -> skinIndexOf(b) == skinIndex)) return 0xf19f60;
         return 0xc4def2;
     }
 
@@ -218,9 +277,9 @@ public class OWSkinsInterface extends Screen {
 
     private void collectSkins(List<SkinEntry> entries, List<Button> buttons, int rarityRow) {
         for (Button button : buttons) {
-            int index = getSkinIndexForButton(button);
-            SkinInfo info = getSkinInfo(index);
-            if (index > 0 && info != null) entries.add(new SkinEntry(index, info, getRarityColor(index), rarityRow));
+            int index = skinIndexOf(button);
+            SkinInfo info = skinInfo(index);
+            if (index >= 0 && info != null) entries.add(new SkinEntry(index, info, getRarityColor(index), rarityRow));
         }
     }
 
@@ -355,7 +414,7 @@ public class OWSkinsInterface extends Screen {
     private void addCategoryGroup(List<Button> buttons) {
         if (buttons.isEmpty()) return;
         for (Button btn : buttons) {
-            int idx = getSkinIndexForButton(btn);
+            int idx = skinIndexOf(btn);
             if (idx != -1)
                 this.buttonList.addButtonEntry(new OWScreenUtils.ButtonListWidget.ButtonEntry(btn, idx, this));
         }
@@ -363,15 +422,19 @@ public class OWSkinsInterface extends Screen {
 
     private List<Button> buildLegendaryOrdered() {
         List<Button> ordered = new ArrayList<>(LEGENDARY_SKIN);
-        Button skin1 = ordered.stream().filter(b -> getSkinIndexForButton(b) == 1).findFirst().orElse(null);
+        Button skin1 = ordered.stream().filter(b -> skinIndexOf(b) == 1).findFirst().orElse(null);
         if (skin1 != null) {
             ordered.remove(skin1);
             ordered.add(skin1);
         }
+        this.cosmetics.values().stream().filter(OWCosmeticSkin::gold).map(skin -> this.cosmeticButtons.get(skin.index())).forEach(button -> {
+            if (ordered.remove(button)) ordered.add(button);
+        });
         return ordered;
     }
 
     protected void updateButtonColors() {
+        appendCosmeticButtons();
         tintButtons(LEGENDARY_SKIN, 0xfdd85f);
         tintButtons(HALLOWEEN_SKIN, 0xd86a2e);
         tintButtons(EPIC_SKIN, 0x9b59b6);
@@ -381,7 +444,7 @@ public class OWSkinsInterface extends Screen {
 
     private void tintButtons(List<Button> list, int color) {
         for (Button btn : list) {
-            int idx = getSkinIndexForButton(btn);
+            int idx = skinIndexOf(btn);
             btn.setMessage(btn.getMessage().copy().setStyle(
                     Style.EMPTY.withColor(TextColor.fromRgb(isLocked(idx) ? 0x777777 : color)).withBold(true)));
         }
@@ -483,6 +546,7 @@ public class OWSkinsInterface extends Screen {
 
         addTooltipsToButtons();
         updateLockStates();
+        refreshCosmeticLocks();
     }
 
     private void renderLeftPanel(GuiGraphics g, int i, int j) {
@@ -527,7 +591,7 @@ public class OWSkinsInterface extends Screen {
 
         g.fill(fx + 24, fy + 4, fx + 25, fy + STRIP_H - 4, 0xFF252525);
 
-        SkinInfo info = getSkinInfo(currentSkin);
+        SkinInfo info = skinInfo(currentSkin);
         Component nameComp = info != null
                 ? Component.translatable(info.nameKey).setStyle(Style.EMPTY.withColor(TextColor.fromRgb(rc)).withBold(true))
                 : Component.empty();
@@ -558,7 +622,7 @@ public class OWSkinsInterface extends Screen {
 
         if (selectedSkinIndex == -1) return;
 
-        SkinInfo info = getSkinInfo(selectedSkinIndex);
+        SkinInfo info = skinInfo(selectedSkinIndex);
         if (info == null) return;
         int rc = getRarityColor(selectedSkinIndex);
 

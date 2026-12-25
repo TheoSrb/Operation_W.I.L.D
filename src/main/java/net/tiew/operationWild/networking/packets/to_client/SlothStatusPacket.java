@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.tiew.operationWild.OperationWild;
 
-public record SlothStatusPacket(int entityId, int kind, int ticks) implements CustomPacketPayload {
+public record SlothStatusPacket(int entityId, int kind, int ticks, String skin) implements CustomPacketPayload {
 
     public static final CustomPacketPayload.Type<SlothStatusPacket> TYPE =
             new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "sloth_status"));
@@ -18,6 +18,7 @@ public record SlothStatusPacket(int entityId, int kind, int ticks) implements Cu
                     ByteBufCodecs.VAR_INT, SlothStatusPacket::entityId,
                     ByteBufCodecs.VAR_INT, SlothStatusPacket::kind,
                     ByteBufCodecs.VAR_INT, SlothStatusPacket::ticks,
+                    ByteBufCodecs.STRING_UTF8, SlothStatusPacket::skin,
                     SlothStatusPacket::new
             );
 
@@ -27,6 +28,6 @@ public record SlothStatusPacket(int entityId, int kind, int ticks) implements Cu
     }
 
     public static void handle(SlothStatusPacket packet, IPayloadContext context) {
-        context.enqueueWork(() -> net.tiew.operationWild.client.SlothStatusClient.receive(packet.entityId(), packet.kind(), packet.ticks()));
+        context.enqueueWork(() -> net.tiew.operationWild.client.SlothStatusClient.receive(packet.entityId(), packet.kind(), packet.ticks(), packet.skin()));
     }
 }

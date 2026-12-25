@@ -11,6 +11,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.misc.TarantulaHairEntity;
+import net.tiew.operationWild.entity.client.skin.OWSkinFxTextures;
 
 public class TarantulaHairRenderer extends EntityRenderer<TarantulaHairEntity> {
 
@@ -46,7 +47,7 @@ public class TarantulaHairRenderer extends EntityRenderer<TarantulaHairEntity> {
 
         Vec3 half = dir.scale(LENGTH * 0.5f * scale);
         Vec3 halfWidth = side.scale(WIDTH * 0.5f * scale);
-        VertexConsumer consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
+        VertexConsumer consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(OWSkinFxTextures.of(entity, TEXTURE)));
         PeacockFeatherRenderer.quad(pose.last(), consumer, light, center.add(half), center.subtract(half), halfWidth, normal);
 
         super.render(entity, yaw, partialTick, pose, buffers, light);

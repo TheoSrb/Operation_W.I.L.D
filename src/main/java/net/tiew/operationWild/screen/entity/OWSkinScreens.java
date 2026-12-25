@@ -17,6 +17,7 @@ import net.tiew.operationWild.screen.entity.skins.KomodoDragonSkinsScreen;
 import net.tiew.operationWild.screen.entity.skins.LionSkinsScreen;
 import net.tiew.operationWild.screen.entity.skins.MantaSkinsScreen;
 import net.tiew.operationWild.screen.entity.skins.MoleSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.OWCosmeticSkinsScreen;
 import net.tiew.operationWild.screen.entity.skins.OarfishSkinsScreen;
 import net.tiew.operationWild.screen.entity.skins.OrangutanSkinsScreen;
 import net.tiew.operationWild.screen.entity.skins.RedPandaSkinsScreen;
@@ -61,6 +62,15 @@ public final class OWSkinScreens {
             SCREENS.put(OWEntityRegistry.KOMODO_DRAGON.get(), KomodoDragonSkinsScreen::new);
             SCREENS.put(OWEntityRegistry.CASSOWARY.get(), CassowarySkinsScreen::new);
             SCREENS.put(OWEntityRegistry.RED_PANDA.get(), RedPandaSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.ORCA.get(), () -> new OWCosmeticSkinsScreen("orca", 7, 24));
+            SCREENS.put(OWEntityRegistry.COLOSSAL_SQUID.get(), () -> new OWCosmeticSkinsScreen("colossal_squid", 0, 12));
+            SCREENS.put(OWEntityRegistry.WHALE.get(), () -> new OWCosmeticSkinsScreen("whale", 1, 8));
+            SCREENS.put(OWEntityRegistry.GIRAFFE.get(), () -> new OWCosmeticSkinsScreen("giraffe", 1, 18));
+            SCREENS.put(OWEntityRegistry.PEACOCK.get(), () -> new OWCosmeticSkinsScreen("peacock", 1, 40));
+            SCREENS.put(OWEntityRegistry.CHAMELEON.get(), () -> new OWCosmeticSkinsScreen("chameleon", 0, 44));
+            SCREENS.put(OWEntityRegistry.CONDOR.get(), () -> new OWCosmeticSkinsScreen("condor", 0, 36));
+            SCREENS.put(OWEntityRegistry.TARANTULA.get(), () -> new OWCosmeticSkinsScreen("tarantula", 0, 44));
+            SCREENS.put(OWEntityRegistry.TOUCAN.get(), () -> new OWCosmeticSkinsScreen("toucan", 0, 50));
         }
     }
 
@@ -71,7 +81,7 @@ public final class OWSkinScreens {
 
     public static @Nullable OWSkinsInterface create(EntityType<?> type) {
         Supplier<OWSkinsInterface> screen = Table.SCREENS.get(type);
-        return screen == null ? null : screen.get();
+        return screen == null ? null : screen.get().withCosmeticsOf(type);
     }
 
     public static List<OWSkinsInterface.SkinEntry> catalogue(EntityType<?> type) {

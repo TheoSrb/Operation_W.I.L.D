@@ -11,7 +11,9 @@ import net.minecraft.util.Mth;
 import net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity;
 import net.tiew.operationWild.entity.client.model.JellyfishModel;
 import net.tiew.operationWild.entity.client.render.JellyfishRenderer;
+import net.tiew.operationWild.entity.client.skin.model.OWSkinRenderer;
 import net.tiew.operationWild.entity.variants.JellyfishVariant;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class JellyfishGlowLayer extends RenderLayer<JellyfishEntity, JellyfishModel<JellyfishEntity>> {
 
@@ -60,13 +62,16 @@ public class JellyfishGlowLayer extends RenderLayer<JellyfishEntity, JellyfishMo
         float contraction = Math.max(0f, model.contraction());
         float core = (CORE_MIN + CORE_PULSE * pulse + CONTRACTION_GLOW * contraction) * live;
 
-        additive(poseStack, bufferSource, model, JellyfishRenderer.baseTexture(jellyfish), core * (1f - electric * 0.6f), 0xFFFFFF);
+        boolean skinned = OWSkinRenderer.replacesBody(jellyfish);
+        if (skinned && electric <= 0.01f) return;
+        if (!skinned) additive(poseStack, bufferSource, model, JellyfishRenderer.baseTexture(jellyfish), core * (1f - electric * 0.6f), 0xFFFFFF);
         if (electric > 0.01f) {
-            additive(poseStack, bufferSource, model, JellyfishRenderer.ELECTRIFIED_TEXTURE, electric * ELECTRIC_CORE * flicker, 0xFFFFFF);
+            additive(poseStack, bufferSource, model, JellyfishRenderer.ELECTRIFIED_TEXTURE, electric * ELECTRIC_CORE * flicker, OWSkinFx.rgb(jellyfish, 0xFFFFFF, true));
         }
 
-        int tint = lerpColor(auraColor(jellyfish.getVariant()), ELECTRIC_COLOR, electric);
-        float aura = (AURA_MIN + AURA_PULSE * pulse + 0.15f * contraction + ELECTRIC_AURA * electric * flicker) * live;
+        int tint = lerpColor(auraColor(jellyfish.getVariant()), OWSkinFx.rgb(jellyfish, ELECTRIC_COLOR, false), electric);
+        float calmAura = skinned ? 0f : AURA_MIN + AURA_PULSE * pulse + 0.15f * contraction;
+        float aura = (calmAura + ELECTRIC_AURA * electric * flicker) * live;
         float swell = 1f + 0.03f * pulse + 0.06f * electric * flicker;
         for (int i = 0; i < AURA_SCALES.length; i++) {
             poseStack.pushPose();

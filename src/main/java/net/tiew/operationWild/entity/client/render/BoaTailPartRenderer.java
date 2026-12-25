@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.resources.ResourceLocation;
@@ -13,8 +14,10 @@ import net.tiew.operationWild.entity.animals.terrestrial.BoaTailPart;
 import net.tiew.operationWild.entity.client.layer.BoaLayer;
 import net.tiew.operationWild.entity.client.layer.BoaTailFlagLayer;
 import net.tiew.operationWild.entity.client.layer.BoaTailPartLayer;
+import net.tiew.operationWild.entity.client.layer.BoaTailSkinLayer;
 import net.tiew.operationWild.entity.client.model.BoaTailPartModel;
 import net.tiew.operationWild.entity.client.skin.SkinRegistry;
+import net.tiew.operationWild.entity.client.skin.model.OWSkinRenderer;
 import net.tiew.operationWild.entity.variants.BoaVariant;
 
 /**
@@ -42,6 +45,7 @@ public class BoaTailPartRenderer extends LivingEntityRenderer<BoaTailPart, Entit
         models[5] = new BoaTailPartModel(ctx.bakeLayer(BoaTailPartModel.LAYER_TAIL2), "body_5");
         models[6] = new BoaTailPartModel(ctx.bakeLayer(BoaTailPartModel.LAYER_TAIL3), "body_6");
 
+        this.addLayer(new BoaTailSkinLayer(this));
         this.addLayer(new BoaTailPartLayer(this));
         // La banniere de tribu est portee par un segment de queue, pas par la tete : c'est donc ici
         // qu'elle se dessine. Le layer ne fait rien sur les segments qui ne declarent pas la hampe.
@@ -81,6 +85,12 @@ public class BoaTailPartRenderer extends LivingEntityRenderer<BoaTailPart, Entit
         // (copiee du parent), donc tete et queue restent a la meme taille.
         float s = entity.getBoaScale();
         stack.scale(s, s, s);
+    }
+
+    @Override
+    protected RenderType getRenderType(BoaTailPart entity, boolean bodyVisible, boolean translucent, boolean glowing) {
+        if (OWSkinRenderer.replacesBody(entity.getParentForRender())) return null;
+        return super.getRenderType(entity, bodyVisible, translucent, glowing);
     }
 
     @Override

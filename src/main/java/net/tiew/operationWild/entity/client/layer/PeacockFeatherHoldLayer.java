@@ -54,7 +54,7 @@ public class PeacockFeatherHoldLayer extends RenderLayer<PeacockEntity, PeacockM
         poseStack.pushPose();
         this.getParentModel().translateToWingTip(poseStack, !right);
         VertexConsumer consumer = buffers.getBuffer(RenderType.entityCutoutNoCull(
-                PeacockFeatherRenderer.texture(peacock.getVariant().getId())));
+                PeacockFeatherRenderer.texture(peacock, peacock.getVariant().getId())));
         float length = LENGTH * grow;
         float width = length * 0.5f;
         for (int i = 0; i < count; i++) {

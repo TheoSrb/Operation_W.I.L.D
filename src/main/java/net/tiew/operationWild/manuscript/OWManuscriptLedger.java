@@ -44,7 +44,6 @@ public final class OWManuscriptLedger extends SavedData {
     public static final String NEWS_TRIBE = "tribe/";
 
     private static final String NAME = "ow_manuscript";
-    private static final int MAX_BITS = 31;
     private static final Codec<Map<UUID, OWManuscriptBook>> CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, OWManuscriptBook.CODEC);
 
     private final Map<UUID, OWManuscriptBook> books = new HashMap<>();
@@ -91,14 +90,14 @@ public final class OWManuscriptLedger extends SavedData {
         OWManuscriptPage page = book.pages.getOrDefault(species.id(), OWManuscriptPage.EMPTY);
         int variant = species.form(entity.getInitialTypeVariant(), entity.isFemale());
         int variants = variant >= 0 && variant < species.variants().size() ? page.variants() | 1 << variant : page.variants();
-        int skins = page.skins();
-        int earned = 0;
+        long skins = page.skins();
+        long earned = 0L;
         for (int skin : entity.getUnlockedSkins()) {
-            skins |= skinBit(skin);
-            if (!entity.isDefaultSkin(skin)) earned |= skinBit(skin);
+            skins |= OWManuscriptPage.skinBit(skin);
+            if (!entity.isDefaultSkin(skin)) earned |= OWManuscriptPage.skinBit(skin);
         }
-        skins |= skinBit(entity.getSkinIndex());
-        if (!entity.isDefaultSkin(entity.getSkinIndex())) earned |= skinBit(entity.getSkinIndex());
+        skins |= OWManuscriptPage.skinBit(entity.getSkinIndex());
+        if (!entity.isDefaultSkin(entity.getSkinIndex())) earned |= OWManuscriptPage.skinBit(entity.getSkinIndex());
         int tamed = page.tamed() + (book.tamed.add(entity.getUUID()) ? 1 : 0);
         OWManuscriptPage written = new OWManuscriptPage(variants, skins, Math.max(page.level(), entity.getLevel()), tamed);
         if (written.equals(page)) return;
@@ -111,10 +110,6 @@ public final class OWManuscriptLedger extends SavedData {
         if ((earned & ~page.skins()) != 0) {
             announce(entity.getServer(), owner, OWManuscriptNotice.SKIN, species.id(), entity.getType().getDescription());
         }
-    }
-
-    private static int skinBit(int skin) {
-        return skin > 0 && skin < MAX_BITS ? 1 << skin : 0;
     }
 
     private void announce(@Nullable MinecraftServer server, UUID owner, OWManuscriptNotice notice, String key, Component subject) {

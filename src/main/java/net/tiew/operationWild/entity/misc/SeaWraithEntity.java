@@ -20,6 +20,7 @@ public class SeaWraithEntity extends Submarine {
     public static final int MAX_DEPTH = 120;
 
     private static final double SILENT_ENGINE_FACTOR = 0.5;
+    private static final double SONAR_RANGE = 96.0;
     private static final double INK_RANGE = 48.0;
     private static final int INK_TICKS = 160;
     private static final int INK_CLOUD_TICKS = 100;
@@ -54,8 +55,7 @@ public class SeaWraithEntity extends Submarine {
     @Override
     protected void triggerAbility(SubmarineModule module) {
         if (module == SubmarineModule.SONAR) {
-            this.playSound(SoundEvents.CONDUIT_AMBIENT_SHORT, 1.2f, 1.5f);
-            this.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.5f, 0.6f);
+            playSonarPing(1.0f);
         } else if (module == SubmarineModule.INK_CLOUD) {
             releaseInk();
         }
@@ -97,7 +97,7 @@ public class SeaWraithEntity extends Submarine {
 
     @Override
     protected void onAbilityUsed(SubmarineModule module) {
-        if (module == SubmarineModule.SONAR) SubmarineSonar.ping(this);
+        if (module == SubmarineModule.SONAR) SubmarineSonar.ping(this, SONAR_RANGE);
     }
 
     @Override

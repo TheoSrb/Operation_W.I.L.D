@@ -72,6 +72,7 @@ import org.joml.Vector3f;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -725,10 +726,10 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
         double z = this.getZ() + forward.z * reach;
 
         if (this.getComboAttack() == 3) {
-            level.sendParticles(ParticleTypes.POOF, x, this.getY() + 0.2, z, 12, 0.5, 0.05, 0.5, 0.05);
-            level.sendParticles(ParticleTypes.CRIT, x, this.getY() + 1.3, z, 10, 0.3, 0.5, 0.3, 0.35);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), x, this.getY() + 0.2, z, 12, 0.5, 0.05, 0.5, 0.05);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), x, this.getY() + 1.3, z, 10, 0.3, 0.5, 0.3, 0.35);
         } else {
-            level.sendParticles(ParticleTypes.CRIT, x, this.getY() + 0.9, z, 6, 0.4, 0.25, 0.4, 0.2);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), x, this.getY() + 0.9, z, 6, 0.4, 0.25, 0.4, 0.2);
         }
         level.playSound(null, x, this.getY(), z, SoundEvents.RAVAGER_ATTACK, SoundSource.HOSTILE, 0.5f, 0.8f + this.random.nextFloat() * 0.15f);
     }
@@ -970,8 +971,8 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
         Vec3 forward = Vec3.directionFromRotation(0f, this.yBodyRot);
         Vec3 nose = this.position().add(forward.scale(2.4 * this.getScale())).add(0, this.getScale(), 0);
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.NEUTRAL, 0.7f, 1.4f);
-        level.sendParticles(ParticleTypes.POOF, nose.x, nose.y, nose.z, 14, 0.25, 0.1, 0.25, 0.08);
-        level.sendParticles(ParticleTypes.POOF, this.getX(), this.getY() + 0.1, this.getZ(), 12, 0.8, 0.02, 0.8, 0.04);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), nose.x, nose.y, nose.z, 14, 0.25, 0.1, 0.25, 0.08);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), this.getX(), this.getY() + 0.1, this.getZ(), 12, 0.8, 0.02, 0.8, 0.04);
     }
 
     private void scrapeGround(ServerLevel level, float held) {
@@ -987,7 +988,7 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, below), x + spread, this.getY() + 0.1, z + spread,
                     0, -forward.x + spread, 0.45, -forward.z + spread, 0.28);
         }
-        level.sendParticles(ParticleTypes.POOF, this.getX() - forward.x, this.getY() + 0.1, this.getZ() - forward.z,
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), this.getX() - forward.x, this.getY() + 0.1, this.getZ() - forward.z,
                 4, 0.4, 0.02, 0.4, 0.03);
 
         SoundType soundType = below.getSoundType(level, this.blockPosition(), this);
@@ -995,7 +996,7 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
                 Mth.lerp(held, 0.45f, 0.85f), soundType.getPitch() * 0.6f);
 
         Vec3 nose = this.position().add(forward.scale(2.3 * this.getScale())).add(0, this.getScale(), 0);
-        level.sendParticles(ParticleTypes.POOF, nose.x, nose.y, nose.z, 3, 0.15, 0.05, 0.15, 0.02);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), nose.x, nose.y, nose.z, 3, 0.15, 0.05, 0.15, 0.02);
     }
 
     private void launchCharge(ServerLevel level) {
@@ -1023,7 +1024,7 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.NEUTRAL, Mth.lerp(power, 0.7f, 1.4f), Mth.lerp(power, 1.3f, 1.0f));
         level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, this.getX() - forward.x, this.getY() + 0.15, this.getZ() - forward.z,
                 6, 0.7, 0.05, 0.7, 0.012);
-        level.sendParticles(ParticleTypes.POOF, this.getX() - forward.x, this.getY() + 0.15, this.getZ() - forward.z,
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), this.getX() - forward.x, this.getY() + 0.15, this.getZ() - forward.z,
                 14, 0.6, 0.05, 0.6, 0.08);
     }
 
@@ -1080,7 +1081,7 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, below), x, this.getY() + 0.1, z,
                 8, this.getBbWidth() * 0.35, 0.05, this.getBbWidth() * 0.35, 0.2);
         if (measuredSpeed > 0.3) {
-            level.sendParticles(ParticleTypes.POOF, x, this.getY() + 0.15, z, 2, this.getBbWidth() * 0.35, 0.05, this.getBbWidth() * 0.35, 0.03);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), x, this.getY() + 0.15, z, 2, this.getBbWidth() * 0.35, 0.05, this.getBbWidth() * 0.35, 0.03);
         }
     }
 
@@ -1119,9 +1120,9 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
             this.setFighting(true);
             this.entityData.set(CHARGE_HITS, getChargeHits() + 1);
             level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.GOAT_RAM_IMPACT, SoundSource.NEUTRAL, 1.3f, 0.75f);
-            level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(),
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(),
                     10, 0.3, 0.3, 0.3, 0.3);
-            level.sendParticles(ParticleTypes.POOF, target.getX(), target.getY() + 0.2, target.getZ(), 6, 0.3, 0.05, 0.3, 0.05);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), target.getX(), target.getY() + 0.2, target.getZ(), 6, 0.3, 0.05, 0.3, 0.05);
         }
     }
 
@@ -1197,7 +1198,7 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
                 target.hurtMarked = true;
             }
             Vec3 at = chargeFront();
-            level.sendParticles(ParticleTypes.CRIT, at.x, at.y + 0.5, at.z, 16, 0.4, 0.5, 0.4, 0.4);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), at.x, at.y + 0.5, at.z, 16, 0.4, 0.5, 0.4, 0.4);
         }
         if (phaseTicks >= OWAttacksConstants.Rhinoceros.IMPACT_TICKS) endCharge(CHARGE_NONE);
     }
@@ -1205,7 +1206,7 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
     private void tickStun(ServerLevel level) {
         if (phaseTicks % 6 == 0) {
             Vec3 forward = Vec3.directionFromRotation(0f, this.getYRot());
-            level.sendParticles(ParticleTypes.CRIT, this.getX() + forward.x * 1.6, this.getY() + this.getBbHeight() * 1.05,
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), this.getX() + forward.x * 1.6, this.getY() + this.getBbHeight() * 1.05,
                     this.getZ() + forward.z * 1.6, 4, 0.35, 0.1, 0.35, 0.02);
         }
         if (phaseTicks >= OWAttacksConstants.Rhinoceros.STUN_TICKS) endCharge(CHARGE_NONE);

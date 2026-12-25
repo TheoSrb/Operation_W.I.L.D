@@ -28,6 +28,8 @@ import net.tiew.operationWild.sound.OWSounds;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.tiew.operationWild.entity.skin.OWCosmeticSkin;
 
 @EventBusSubscriber(modid = OperationWild.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
 public final class TarantulaCocoons {
@@ -47,6 +49,7 @@ public final class TarantulaCocoons {
         int sinceHit;
         int decayTimer;
         LivingEntity previousTarget;
+        String skin = "";
 
         State(LivingEntity target, int required) {
             this.target = target;
@@ -69,12 +72,13 @@ public final class TarantulaCocoons {
         return target.isAlive() && !(target instanceof net.tiew.operationWild.entity.bosses.OWBossEntity);
     }
 
-    public static void wrap(LivingEntity target) {
+    public static void wrap(LivingEntity target, net.minecraft.world.entity.Entity weaver) {
         if (!(target.level() instanceof ServerLevel level) || !canWrap(target)) return;
         State state = ACTIVE.computeIfAbsent(target, t -> new State(t, requiredLayers(t)));
+        state.skin = OWSkinFx.key(weaver);
         if (state.lockTicks > 0) {
             state.lockTicks = Math.max(state.lockTicks, OWAttacksConstants.Tarantula.COCOON_LOCK_TICKS / 2);
-            silk(level, target, 6, 0.6);
+            silk(level, state, 6, 0.6);
             sync(state);
             return;
         }
@@ -83,12 +87,12 @@ public final class TarantulaCocoons {
         state.sinceHit = 0;
         state.decayTimer = 0;
         float progress = state.progress();
-        silk(level, target, 6 + state.layers * 2, 0.45 + 0.35 * progress);
+        silk(level, state, 6 + state.layers * 2, 0.45 + 0.35 * progress);
         level.playSound(null, target.getX(), target.getY(), target.getZ(), OWSounds.TARANTULA_WEB_STICK.get(), SoundSource.NEUTRAL,
                 0.9f, 0.8f + 0.6f * progress);
         if (state.layers >= state.required) {
             state.lockTicks = OWAttacksConstants.Tarantula.COCOON_LOCK_TICKS;
-            silk(level, target, 30, 0.9);
+            silk(level, state, 30, 0.9);
             level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.WOOL_PLACE, SoundSource.NEUTRAL, 1.0f, 0.7f);
             level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.HONEY_BLOCK_PLACE, SoundSource.NEUTRAL, 0.8f, 0.8f);
         }
@@ -108,7 +112,7 @@ public final class TarantulaCocoons {
             if (state.lockTicks > 0) {
                 rememberTarget(state);
                 holdStill(target);
-                if (target.level() instanceof ServerLevel level && target.tickCount % 5 == 0) silk(level, target, 2, 0.5);
+                if (target.level() instanceof ServerLevel level && target.tickCount % 5 == 0) silk(level, state, 2, 0.5);
                 if (--state.lockTicks <= 0) clear(state, true);
                 continue;
             }
@@ -196,25 +200,27 @@ public final class TarantulaCocoons {
         setModifier(state.target.getAttribute(Attributes.JUMP_STRENGTH), JUMP_ID, 0.0);
         if (burst) restoreTarget(state);
         if (burst && state.target.level() instanceof ServerLevel level) {
-            silk(level, state.target, 40, 1.0);
+            silk(level, state, 40, 1.0);
             level.playSound(null, state.target.getX(), state.target.getY(), state.target.getZ(), OWSounds.TARANTULA_WEB_UNSTICK.get(),
                     SoundSource.NEUTRAL, 1.0f, 0.7f);
         }
         if (!state.target.isRemoved()) sync(state);
     }
 
-    private static void silk(ServerLevel level, LivingEntity target, int count, double spread) {
+    private static void silk(ServerLevel level, State state, int count, double spread) {
+        LivingEntity target = state.target;
+        OWCosmeticSkin skin = OWSkinFx.byKey(state.skin);
         double width = target.getBbWidth() * spread;
         double height = target.getBbHeight() * 0.5;
         double x = target.getX();
         double y = target.getY() + height;
         double z = target.getZ();
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.COBWEB.defaultBlockState()), x, y, z, count, width, height * spread, width, 0.05);
-        level.sendParticles(ParticleTypes.WHITE_ASH, x, y, z, count, width, height, width, 0.02);
+        level.sendParticles(OWSkinFx.tint(skin, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.COBWEB.defaultBlockState())), x, y, z, count, width, height * spread, width, 0.05);
+        level.sendParticles(OWSkinFx.tint(skin, ParticleTypes.WHITE_ASH), x, y, z, count, width, height, width, 0.02);
     }
 
     private static TarantulaCocoonPacket packet(State state) {
-        return new TarantulaCocoonPacket(state.target.getId(), state.layers, state.required, state.lockTicks);
+        return new TarantulaCocoonPacket(state.target.getId(), state.layers, state.required, state.lockTicks, state.skin);
     }
 
     private static void sync(State state) {

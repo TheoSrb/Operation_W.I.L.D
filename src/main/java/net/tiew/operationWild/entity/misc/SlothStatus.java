@@ -8,6 +8,9 @@ import net.tiew.operationWild.networking.packets.to_client.SlothStatusPacket;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.tiew.operationWild.entity.skin.OWCosmeticSkin;
+import org.jetbrains.annotations.Nullable;
 
 public final class SlothStatus {
 
@@ -18,6 +21,8 @@ public final class SlothStatus {
     private static final Map<Integer, long[]> CLIENT_START = new ConcurrentHashMap<>();
     private static final Map<Integer, long[]> CLIENT_END = new ConcurrentHashMap<>();
 
+    private static final Map<Integer, OWCosmeticSkin> CLIENT_SKIN = new ConcurrentHashMap<>();
+
     private static volatile boolean renderingRewind = false;
     private static volatile boolean renderingFrozen = false;
     private static final ThreadLocal<Boolean> TICKING_FROZEN = ThreadLocal.withInitial(() -> false);
@@ -25,11 +30,15 @@ public final class SlothStatus {
     private SlothStatus() {}
 
     public static void mark(LivingEntity target, int kind, int ticks) {
-        if (!(target.level() instanceof ServerLevel)) return;
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(target, new SlothStatusPacket(target.getId(), kind, Math.max(0, ticks)));
+        mark(target, kind, ticks, null);
     }
 
-    public static void receive(Entity entity, int kind, int ticks) {
+    public static void mark(LivingEntity target, int kind, int ticks, @Nullable Entity source) {
+        if (!(target.level() instanceof ServerLevel)) return;
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(target, new SlothStatusPacket(target.getId(), kind, Math.max(0, ticks), OWSkinFx.key(source)));
+    }
+
+    public static void receive(Entity entity, int kind, int ticks, String skin) {
         if (kind < 0 || kind >= KINDS) return;
         long now = entity.level().getGameTime();
         long[] starts = CLIENT_START.computeIfAbsent(entity.getId(), id -> new long[KINDS]);
@@ -38,8 +47,15 @@ public final class SlothStatus {
             ends[kind] = 0L;
             return;
         }
+        OWCosmeticSkin cosmetic = OWSkinFx.byKey(skin);
+        if (cosmetic == null) CLIENT_SKIN.remove(entity.getId());
+        else CLIENT_SKIN.put(entity.getId(), cosmetic);
         if (ends[kind] <= now) starts[kind] = now;
         ends[kind] = now + ticks;
+    }
+
+    public static @Nullable OWCosmeticSkin skin(Entity entity) {
+        return CLIENT_SKIN.get(entity.getId());
     }
 
     public static boolean isActive(Entity entity, int kind) {
@@ -62,11 +78,13 @@ public final class SlothStatus {
     public static void forget(int entityId) {
         CLIENT_START.remove(entityId);
         CLIENT_END.remove(entityId);
+        CLIENT_SKIN.remove(entityId);
     }
 
     public static void clear() {
         CLIENT_START.clear();
         CLIENT_END.clear();
+        CLIENT_SKIN.clear();
     }
 
     public static Iterable<Integer> trackedIds() {

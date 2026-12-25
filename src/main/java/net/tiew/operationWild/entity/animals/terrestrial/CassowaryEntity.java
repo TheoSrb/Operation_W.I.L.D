@@ -62,6 +62,7 @@ import net.tiew.operationWild.item.OWItems;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class CassowaryEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -479,11 +480,11 @@ public class CassowaryEntity extends OWEntity implements IOWEntity, IOWTamable, 
         double z = this.getZ() + forward.z * reach;
 
         if (this.getComboAttack() == 3) {
-            level.sendParticles(ParticleTypes.POOF, x, this.getY() + 0.15, z, 10, 0.5, 0.05, 0.5, 0.04);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), x, this.getY() + 0.15, z, 10, 0.5, 0.05, 0.5, 0.04);
             level.sendParticles(ParticleTypes.SWEEP_ATTACK, x, this.getY() + 0.6, z, 1, 0.0, 0.0, 0.0, 0.0);
             level.playSound(null, x, this.getY(), z, SoundEvents.GENERIC_SMALL_FALL, SoundSource.HOSTILE, 1.0f, 0.8f);
         } else {
-            level.sendParticles(ParticleTypes.CRIT, x, this.getY() + 0.4, z, 6, 0.3, 0.15, 0.3, 0.25);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), x, this.getY() + 0.4, z, 6, 0.3, 0.15, 0.3, 0.25);
         }
     }
 

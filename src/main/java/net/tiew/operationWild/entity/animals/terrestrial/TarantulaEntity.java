@@ -76,6 +76,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.UUID;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, IOWCarriedCompanion {
 
@@ -1052,7 +1053,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
         }
         if (state == WEB_ATTACHED && this.random.nextInt(3) == 0) {
             Vec3 along = origin.lerp(end, this.random.nextDouble());
-            this.level().addParticle(ParticleTypes.WHITE_ASH, along.x, along.y, along.z, 0, -0.01, 0);
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.WHITE_ASH), along.x, along.y, along.z, 0, -0.01, 0);
         }
         if (lastClientWebState == WEB_ATTACHED && state != WEB_ATTACHED) {
             for (int i = 0; i < 12; i++) {
@@ -1070,7 +1071,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
             double dx = (this.random.nextDouble() - 0.5) * spread * 2;
             double dy = (this.random.nextDouble() - 0.5) * spread * 2;
             double dz = (this.random.nextDouble() - 0.5) * spread * 2;
-            this.level().addParticle(i % 2 == 0 ? cobweb : ParticleTypes.WHITE_ASH, at.x + dx, at.y + dy, at.z + dz, dx * 0.2, dy * 0.2 + 0.01, dz * 0.2);
+            this.level().addParticle(OWSkinFx.tint(this, i % 2 == 0 ? cobweb : ParticleTypes.WHITE_ASH), at.x + dx, at.y + dy, at.z + dz, dx * 0.2, dy * 0.2 + 0.01, dz * 0.2);
         }
     }
 
@@ -1234,7 +1235,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
         if (!(this.level() instanceof ServerLevel level)) return;
         Vec3 origin = this.position().add(0, this.getBbHeight() * 0.6, 0);
         if (elapsed >= 6 && elapsed < 30 && elapsed % 3 == 0) {
-            level.sendParticles(HAIR_DUST, origin.x, origin.y, origin.z, 4, 0.12, 0.08, 0.12, 0.01);
+            level.sendParticles(OWSkinFx.tint(this, HAIR_DUST), origin.x, origin.y, origin.z, 4, 0.12, 0.08, 0.12, 0.01);
             level.playSound(null, origin.x, origin.y, origin.z, SoundEvents.BRUSH_GENERIC, SoundSource.NEUTRAL, 0.6f,
                     1.3f + this.random.nextFloat() * 0.3f);
         }
@@ -1245,8 +1246,8 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
             boolean finale = i == bursts.length - 1;
             int count = OWAttacksConstants.Tarantula.HAIR_BURST_COUNTS[i];
             for (int h = 0; h < count; h++) launchHair(level, origin, finale);
-            level.sendParticles(HAIR_DUST, origin.x, origin.y + 0.2, origin.z, finale ? 30 : 12, 0.25, 0.35, 0.25, 0.06);
-            level.sendParticles(ParticleTypes.WHITE_ASH, origin.x, origin.y + 0.3, origin.z, finale ? 40 : 14, 0.4, 0.6, 0.4, 0.05);
+            level.sendParticles(OWSkinFx.tint(this, HAIR_DUST), origin.x, origin.y + 0.2, origin.z, finale ? 30 : 12, 0.25, 0.35, 0.25, 0.06);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.WHITE_ASH), origin.x, origin.y + 0.3, origin.z, finale ? 40 : 14, 0.4, 0.6, 0.4, 0.05);
             level.playSound(null, origin.x, origin.y, origin.z, finale ? SoundEvents.BRUSH_SAND_COMPLETED : SoundEvents.BRUSH_SAND,
                     SoundSource.NEUTRAL, finale ? 1.2f : 0.8f, finale ? 0.8f : 1.2f);
             if (finale) {
@@ -1272,7 +1273,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
 
     private void burst(ParticleOptions particle, Vec3 at, int count, double spread, double speed) {
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(particle, at.x, at.y, at.z, count, spread, spread, spread, speed);
+            serverLevel.sendParticles(OWSkinFx.tint(this, particle), at.x, at.y, at.z, count, spread, spread, spread, speed);
         }
     }
 
@@ -1323,7 +1324,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
         if (target instanceof LivingEntity living && living.isAlive()) {
             wakeUp(living);
             if (OWPistePassives.has(this, OWPistePassives.SILK_COCOON) && net.tiew.operationWild.entity.cocoon.TarantulaCocoons.canWrap(living)) {
-                net.tiew.operationWild.entity.cocoon.TarantulaCocoons.wrap(living);
+                net.tiew.operationWild.entity.cocoon.TarantulaCocoons.wrap(living, this);
             } else {
                 living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, OWAttacksConstants.Tarantula.WEB_SLOWNESS_TICKS,
                         OWAttacksConstants.Tarantula.WEB_SLOWNESS_AMPLIFIER), this);

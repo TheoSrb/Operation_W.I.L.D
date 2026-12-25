@@ -9,7 +9,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.cocoon.CocoonClientState;
 
-public record TarantulaCocoonPacket(int entityId, int layers, int required, int lockTicks) implements CustomPacketPayload {
+public record TarantulaCocoonPacket(int entityId, int layers, int required, int lockTicks, String skin) implements CustomPacketPayload {
 
     public static final CustomPacketPayload.Type<TarantulaCocoonPacket> TYPE =
             new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "tarantula_cocoon"));
@@ -20,6 +20,7 @@ public record TarantulaCocoonPacket(int entityId, int layers, int required, int 
                     ByteBufCodecs.VAR_INT, TarantulaCocoonPacket::layers,
                     ByteBufCodecs.VAR_INT, TarantulaCocoonPacket::required,
                     ByteBufCodecs.VAR_INT, TarantulaCocoonPacket::lockTicks,
+                    ByteBufCodecs.STRING_UTF8, TarantulaCocoonPacket::skin,
                     TarantulaCocoonPacket::new
             );
 
@@ -29,6 +30,6 @@ public record TarantulaCocoonPacket(int entityId, int layers, int required, int 
     }
 
     public static void handle(TarantulaCocoonPacket packet, IPayloadContext context) {
-        context.enqueueWork(() -> CocoonClientState.update(packet.entityId(), packet.layers(), packet.required(), packet.lockTicks()));
+        context.enqueueWork(() -> CocoonClientState.update(packet.entityId(), packet.layers(), packet.required(), packet.lockTicks(), packet.skin()));
     }
 }

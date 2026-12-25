@@ -15,7 +15,9 @@ import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.BoaEntity;
 import net.tiew.operationWild.entity.client.layer.OWHeadTrackerLayer;
 import net.tiew.operationWild.entity.client.layer.OWSaddleShieldTrackerLayer;
+import net.tiew.operationWild.entity.client.layer.OWSkinModelLayer;
 import net.tiew.operationWild.entity.client.render.misc.OWRendererUtils;
+import net.tiew.operationWild.entity.client.skin.model.OWSkinRenderer;
 
 public abstract class OWEntityRenderer<T extends OWEntity, M extends EntityModel<T>> extends MobRenderer<T, M> {
 
@@ -45,6 +47,7 @@ public abstract class OWEntityRenderer<T extends OWEntity, M extends EntityModel
 
     public OWEntityRenderer(EntityRendererProvider.Context context, M model, float shadowRadius) {
         super(context, model, shadowRadius);
+        this.addLayer(new OWSkinModelLayer<>(this));
         this.addLayer(new OWHeadTrackerLayer<>(this));
         this.addLayer(new OWSaddleShieldTrackerLayer<>(this));
     }
@@ -137,6 +140,7 @@ public abstract class OWEntityRenderer<T extends OWEntity, M extends EntityModel
 
     @Override
     protected RenderType getRenderType(T entity, boolean bodyVisible, boolean translucent, boolean glowing) {
+        if (OWSkinRenderer.replacesBody(entity)) return null;
         if (RENDER_AS_GHOST) {
             return RenderType.entityTranslucent(this.getTextureLocation(entity));
         }

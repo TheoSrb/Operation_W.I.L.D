@@ -29,6 +29,7 @@ import net.tiew.operationWild.entity.client.animation.GorillaAnimations;
 import net.tiew.operationWild.entity.client.animation.OWSedationAnimationSet;
 import net.tiew.operationWild.entity.client.animation.OWSedationAnimator;
 import org.joml.Vector3f;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class GorillaModel<T extends GorillaEntity> extends OWComboModel<T> {
 
@@ -927,6 +928,10 @@ public class GorillaModel<T extends GorillaEntity> extends OWComboModel<T> {
         this.currentBufferSource = bufferSource;
     }
 
+    private static ItemStack heldRock(GorillaEntity gorilla) {
+        return OWSkinFx.palette(gorilla) == null ? HELD_ROCK : new ItemStack(OWSkinFx.block(gorilla, Blocks.COBBLESTONE.defaultBlockState()).getBlock());
+    }
+
     private void renderRockInHand(T gorilla, PoseStack poseStack, int packedLight, float scale) {
         MultiBufferSource bufferSource = this.currentBufferSource;
         if (bufferSource == null) return;
@@ -944,7 +949,7 @@ public class GorillaModel<T extends GorillaEntity> extends OWComboModel<T> {
         poseStack.scale(scale, scale, scale);
 
         Minecraft.getInstance().getItemRenderer().renderStatic(
-                HELD_ROCK,
+                heldRock(gorilla),
                 ItemDisplayContext.GROUND,
                 packedLight,
                 OverlayTexture.NO_OVERLAY,

@@ -69,6 +69,7 @@ import org.joml.Vector3f;
 
 import java.util.List;
 import java.util.UUID;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class HammerheadSharkEntity extends OWWaterEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -630,7 +631,7 @@ public class HammerheadSharkEntity extends OWWaterEntity implements IOWEntity, I
 
         boolean finisher = this.getComboAttack() == 3;
         Vec3 jaw = jawPosition();
-        level.sendParticles(ParticleTypes.BUBBLE, jaw.x, jaw.y, jaw.z, finisher ? 20 : 10, 0.4, 0.3, 0.4, 0.1);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), jaw.x, jaw.y, jaw.z, finisher ? 20 : 10, 0.4, 0.3, 0.4, 0.1);
         level.playSound(null, jaw.x, jaw.y, jaw.z, SoundEvents.FOX_BITE, SoundSource.NEUTRAL, 0.9f, finisher ? 0.55f : 0.75f + this.random.nextFloat() * 0.1f);
         for (LivingEntity victim : this.lastAttackHitEntities) {
             spillBlood(level, victim, finisher ? 16 : 7);
@@ -923,7 +924,7 @@ public class HammerheadSharkEntity extends OWWaterEntity implements IOWEntity, I
         double spread = 0.9 + points * 0.12;
         level.sendParticles(new DustParticleOptions(BLOOD_COLOR, 1.6f), center.x, center.y, center.z, count, spread, spread * 0.6, spread, 0.05);
         level.sendParticles(new DustParticleOptions(BLOOD_BRIGHT, 1.4f), center.x, center.y, center.z, count / 2, spread * 1.3, spread * 0.8, spread * 1.3, 0.1);
-        level.sendParticles(ParticleTypes.BUBBLE, center.x, center.y, center.z, 40, spread, spread * 0.6, spread, 0.25);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), center.x, center.y, center.z, 40, spread, spread * 0.6, spread, 0.25);
         level.playSound(null, center.x, center.y, center.z, SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.NEUTRAL, 0.55f, 0.6f);
         level.playSound(null, center.x, center.y, center.z, SoundEvents.RAVAGER_ROAR, SoundSource.NEUTRAL, 1.2f, 1.25f - points * 0.03f);
     }
@@ -1041,9 +1042,9 @@ public class HammerheadSharkEntity extends OWWaterEntity implements IOWEntity, I
             double x = this.getX() + Math.cos(angle) * distance;
             double z = this.getZ() + Math.sin(angle) * distance;
             double lift = (0.15 + this.random.nextDouble() * 0.4) * force;
-            this.level().addParticle(ParticleTypes.SPLASH, x, surface + 0.1, z, Math.cos(angle) * 0.2, lift, Math.sin(angle) * 0.2);
-            if (i % 2 == 0) this.level().addParticle(ParticleTypes.BUBBLE_POP, x, surface + 0.15 + lift, z, Math.cos(angle) * 0.04, 0.02, Math.sin(angle) * 0.04);
-            if (entering && i % 2 == 0) this.level().addParticle(ParticleTypes.BUBBLE, x, surface - 0.4 - this.random.nextDouble(), z, 0, -0.15, 0);
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.SPLASH), x, surface + 0.1, z, Math.cos(angle) * 0.2, lift, Math.sin(angle) * 0.2);
+            if (i % 2 == 0) this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE_POP), x, surface + 0.15 + lift, z, Math.cos(angle) * 0.04, 0.02, Math.sin(angle) * 0.04);
+            if (entering && i % 2 == 0) this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE), x, surface - 0.4 - this.random.nextDouble(), z, 0, -0.15, 0);
         }
         this.level().playLocalSound(this.getX(), surface, this.getZ(), entering ? SoundEvents.PLAYER_SPLASH_HIGH_SPEED : SoundEvents.DOLPHIN_JUMP,
                 SoundSource.NEUTRAL, 0.5f + 0.5f * force, 0.8f + this.random.nextFloat() * 0.2f, false);

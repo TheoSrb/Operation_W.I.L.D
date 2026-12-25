@@ -12,6 +12,8 @@ import net.minecraft.util.Mth;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants.Sloth;
 import net.tiew.operationWild.entity.misc.SlothRewindDialEntity;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.tiew.operationWild.entity.client.skin.OWSkinFxTextures;
 
 public class SlothRewindDialRenderer extends EntityRenderer<SlothRewindDialEntity> {
 
@@ -19,6 +21,7 @@ public class SlothRewindDialRenderer extends EntityRenderer<SlothRewindDialEntit
     private static final ResourceLocation HANDS = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/sloth/rewind_dial_hands.png");
     private static final int FULL_BRIGHT = 0xF000F0;
     private static final int SEGMENTS = 48;
+    private static final float[] DIAL_SHINE = {1f, 0.8f, 0.35f};
     private static final float DIAL_Y = 0.03f;
     private static final float HOUR_Y = 0.05f;
     private static final float MINUTE_Y = 0.06f;
@@ -59,12 +62,14 @@ public class SlothRewindDialRenderer extends EntityRenderer<SlothRewindDialEntit
         int faceAlpha = (int) (255 * alpha);
         int glowLevel = (int) (150 * pulse * alpha);
 
+        ResourceLocation face = OWSkinFxTextures.of(dial, DIAL);
+        float[] shine = OWSkinFx.floats(dial, DIAL_SHINE, true);
         float step = Mth.TWO_PI / SEGMENTS;
         float revealAngle = reveal * Mth.TWO_PI;
         for (int pass = 0; pass < 2; pass++) {
             boolean glowPass = pass == 1;
             if (glowPass && glowLevel <= 0) break;
-            VertexConsumer buffer = buffers.getBuffer(glowPass ? RenderType.eyes(DIAL) : RenderType.entityTranslucentEmissive(DIAL));
+            VertexConsumer buffer = buffers.getBuffer(glowPass ? RenderType.eyes(face) : RenderType.entityTranslucentEmissive(face));
             for (int i = 0; i < SEGMENTS; i++) {
                 float a0 = i * step;
                 if (a0 >= revealAngle) break;
@@ -79,7 +84,7 @@ public class SlothRewindDialRenderer extends EntityRenderer<SlothRewindDialEntit
                 float ox = (fx * Mth.cos(mid) + rx * Mth.sin(mid)) * push;
                 float oz = (fz * Mth.cos(mid) + rz * Mth.sin(mid)) * push;
                 if (glowPass) {
-                    segment(pose, buffer, a0, a1, radius, fx, fz, rx, rz, ox, DIAL_Y + lift + 0.002f, oz, glowLevel, (int) (glowLevel * 0.8f), (int) (glowLevel * 0.35f), 255, true);
+                    segment(pose, buffer, a0, a1, radius, fx, fz, rx, rz, ox, DIAL_Y + lift + 0.002f, oz, (int) (glowLevel * shine[0]), (int) (glowLevel * shine[1]), (int) (glowLevel * shine[2]), 255, true);
                 } else {
                     segment(pose, buffer, a0, a1, radius, fx, fz, rx, rz, ox, DIAL_Y + lift, oz, 255, 255, 255, faceAlpha, false);
                 }
@@ -92,7 +97,7 @@ public class SlothRewindDialRenderer extends EntityRenderer<SlothRewindDialEntit
             float minuteTurns = -(0.5f * seconds + 3.0f * seconds * seconds);
             float minute = minuteTurns * Mth.TWO_PI;
             float hour = minute / 6f - Mth.PI / 3f;
-            VertexConsumer hands = buffers.getBuffer(RenderType.entityTranslucentEmissive(HANDS));
+            VertexConsumer hands = buffers.getBuffer(RenderType.entityTranslucentEmissive(OWSkinFxTextures.of(dial, HANDS)));
             int handA = (int) (255 * handAlpha);
             hand(pose, hands, hour, radius * 0.55f, radius * 0.09f, 0.5f, 0.9375f, 44f / 64f, fx, fz, rx, rz, HOUR_Y, handA);
             hand(pose, hands, minute, radius * 0.85f, radius * 0.09f, 0f, 0.4375f, 1f, fx, fz, rx, rz, MINUTE_Y, handA);

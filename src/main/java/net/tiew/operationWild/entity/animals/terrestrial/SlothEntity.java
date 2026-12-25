@@ -79,6 +79,7 @@ import org.joml.Quaternionf;
 
 import java.util.List;
 import java.util.UUID;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class SlothEntity extends OWEntity implements IOWEntity, IOWTamable, IOWCarriedCompanion {
 
@@ -523,7 +524,7 @@ public class SlothEntity extends OWEntity implements IOWEntity, IOWTamable, IOWC
             Vec3 back = backMossPosition(1f);
             BlockParticleOption moss = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MOSS_BLOCK.defaultBlockState());
             for (int i = 0; i < 8; i++) {
-                this.level().addParticle(moss, back.x, back.y, back.z,
+                this.level().addParticle(OWSkinFx.tint(this, moss), back.x, back.y, back.z,
                         (this.random.nextDouble() - 0.5) * 0.15, this.random.nextDouble() * 0.12, (this.random.nextDouble() - 0.5) * 0.15);
             }
         }
@@ -1081,7 +1082,7 @@ public class SlothEntity extends OWEntity implements IOWEntity, IOWTamable, IOWC
         if (getMossHits() < Sloth.REWIND_HITS_REQUIRED || isRewinding()) return false;
 
         if (OWPistePassives.has(this, OWPistePassives.SELF_REWIND)) {
-            if (!SlothRewind.startSelf(carrier)) return false;
+            if (!SlothRewind.startSelf(carrier, this)) return false;
             cancelMossThrow();
             this.entityData.set(MOSS_HITS, 0);
             this.entityData.set(REWIND_TIMER, Sloth.REWIND_STRIKE_TICKS);

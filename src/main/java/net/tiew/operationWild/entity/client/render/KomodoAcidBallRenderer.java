@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.client.model.KomodoAcidBallModel;
 import net.tiew.operationWild.entity.misc.KomodoAcidBallEntity;
+import net.tiew.operationWild.entity.client.skin.OWSkinFxTextures;
 
 public class KomodoAcidBallRenderer extends EntityRenderer<KomodoAcidBallEntity> {
 
@@ -37,8 +38,9 @@ public class KomodoAcidBallRenderer extends EntityRenderer<KomodoAcidBallEntity>
         poseStack.mulPose(Axis.YP.rotationDegrees(spin));
         poseStack.mulPose(Axis.XP.rotationDegrees(spin * 0.6f));
 
-        this.model.renderCore(poseStack, buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), GLOW_LIGHT, OverlayTexture.NO_OVERLAY, -1);
-        this.model.renderShell(poseStack, buffers.getBuffer(RenderType.entityTranslucent(TEXTURE)), GLOW_LIGHT, OverlayTexture.NO_OVERLAY, SHELL_COLOR);
+        ResourceLocation texture = OWSkinFxTextures.of(entity, TEXTURE);
+        this.model.renderCore(poseStack, buffers.getBuffer(RenderType.entityCutoutNoCull(texture)), GLOW_LIGHT, OverlayTexture.NO_OVERLAY, -1);
+        this.model.renderShell(poseStack, buffers.getBuffer(RenderType.entityTranslucent(texture)), GLOW_LIGHT, OverlayTexture.NO_OVERLAY, SHELL_COLOR);
         poseStack.popPose();
 
         super.render(entity, yaw, partialTick, poseStack, buffers, light);

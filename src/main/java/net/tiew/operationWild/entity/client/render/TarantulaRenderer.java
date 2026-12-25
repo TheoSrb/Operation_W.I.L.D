@@ -24,6 +24,7 @@ import net.tiew.operationWild.entity.variants.TarantulaVariant;
 
 import java.util.EnumMap;
 import java.util.Map;
+import net.tiew.operationWild.entity.client.skin.OWSkinFxTextures;
 
 public class TarantulaRenderer extends OWEntityRenderer<TarantulaEntity, TarantulaModel<TarantulaEntity>> {
 
@@ -177,7 +178,8 @@ public class TarantulaRenderer extends OWEntityRenderer<TarantulaEntity, Tarantu
         poseStack.translate(-origin.x, -origin.y, -origin.z);
         PoseStack.Pose pose = poseStack.last();
 
-        VertexConsumer ribbons = bufferSource.getBuffer(RenderType.entityTranslucent(COBWEB));
+        ResourceLocation silk = OWSkinFxTextures.of(tarantula, COBWEB);
+        VertexConsumer ribbons = bufferSource.getBuffer(RenderType.entityTranslucent(silk));
         for (int i = 0; i < segments; i++) {
             double u0 = i / (double) segments;
             double u1 = (i + 1) / (double) segments;
@@ -187,7 +189,7 @@ public class TarantulaRenderer extends OWEntityRenderer<TarantulaEntity, Tarantu
             drawRibbon(pose, ribbons, points[i], points[i + 1], lift, w0, w1, packedLight);
         }
 
-        VertexConsumer web = bufferSource.getBuffer(RenderType.entityTranslucent(COBWEB));
+        VertexConsumer web = bufferSource.getBuffer(RenderType.entityTranslucent(silk));
         Vec3 tip = points[segments];
         float spin = tarantula.getId() * 37f;
         drawWebPlane(pose, web, start, direction, SPINNERET_WEB_SIZE, spin, packedLight);

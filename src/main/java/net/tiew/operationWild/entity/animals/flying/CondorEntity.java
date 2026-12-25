@@ -75,6 +75,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -660,7 +661,7 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
             target.hurtMarked = true;
             target.hasImpulse = true;
             if (target.isOnFire()) target.clearFire();
-            server.sendParticles(ParticleTypes.CLOUD, target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(), 4, 0.2, 0.2, 0.2, 0.05);
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(), 4, 0.2, 0.2, 0.2, 0.05);
         }
         for (net.minecraft.world.entity.projectile.Projectile projectile : server.getEntitiesOfClass(net.minecraft.world.entity.projectile.Projectile.class, this.getBoundingBox().inflate(radius))) {
             if (projectile.getOwner() == this.getControllingPassenger()) continue;
@@ -814,8 +815,8 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         BlockPos below = this.blockPosition().below();
         BlockState ground = server.getBlockState(below);
         if (water) {
-            server.sendParticles(ParticleTypes.SPLASH, this.getX(), this.getY() + 0.5, this.getZ(), 120, radius * 0.4, 0.3, radius * 0.4, 0.4);
-            server.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, this.getX(), this.getY(), this.getZ(), 40, radius * 0.3, 0.3, radius * 0.3, 0.2);
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), this.getX(), this.getY() + 0.5, this.getZ(), 120, radius * 0.4, 0.3, radius * 0.4, 0.4);
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_COLUMN_UP), this.getX(), this.getY(), this.getZ(), 40, radius * 0.3, 0.3, radius * 0.3, 0.2);
             server.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_SPLASH, SoundSource.NEUTRAL, 2.0f, 0.6f);
         } else {
             if (!ground.isAir()) {
@@ -898,7 +899,7 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
 
         boolean gust = this.getComboAttack() == 3 && !this.isAirborneFlight();
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, x, y, z, gust ? 3 : 1, gust ? 0.6 : 0, 0.1, gust ? 0.6 : 0, 0);
-        level.sendParticles(gust ? ParticleTypes.CLOUD : ParticleTypes.CRIT, x, y, z, gust ? 5 : 4, 0.5, 0.3, 0.5, gust ? 0.06 : 0.2);
+        level.sendParticles(OWSkinFx.tint(this, gust ? ParticleTypes.CLOUD : ParticleTypes.CRIT), x, y, z, gust ? 5 : 4, 0.5, 0.3, 0.5, gust ? 0.06 : 0.2);
 
         strikeHeldPrey(level);
     }
@@ -909,7 +910,7 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         float damage = this.getCombatDamage() / MAX_ATTACKS_IN_COMBO;
         if (!prey.hurt(this.damageSources().mobAttack(this), damage)) return;
         this.onSuccessfulHit(prey);
-        level.sendParticles(ParticleTypes.CRIT, prey.getX(), prey.getY() + prey.getBbHeight() * 0.6, prey.getZ(), 6, 0.3, 0.2, 0.3, 0.15);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), prey.getX(), prey.getY() + prey.getBbHeight() * 0.6, prey.getZ(), 6, 0.3, 0.2, 0.3, 0.15);
     }
 
     @Override
@@ -1291,7 +1292,7 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         this.level().playSound(null, prey.getX(), prey.getY(), prey.getZ(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.NEUTRAL, 1.0f, 0.75f);
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PARROT_AMBIENT, this.getSoundSource(), 2.0f, this.getVoicePitch());
         if (this.level() instanceof ServerLevel server) {
-            server.sendParticles(ParticleTypes.CLOUD, prey.getX(), prey.getY() + prey.getBbHeight(), prey.getZ(), 6, 0.4, 0.1, 0.4, 0.03);
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), prey.getX(), prey.getY() + prey.getBbHeight(), prey.getZ(), 6, 0.4, 0.1, 0.4, 0.03);
         }
         return true;
     }

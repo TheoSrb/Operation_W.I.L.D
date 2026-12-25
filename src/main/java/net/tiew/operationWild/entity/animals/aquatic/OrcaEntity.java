@@ -71,6 +71,7 @@ import java.util.*;
 
 import static net.tiew.operationWild.core.OWUtils.RANDOM;
 import net.tiew.operationWild.entity.taming.OWSedationImpact;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, IOWRideable {
 
@@ -360,9 +361,9 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
             double pz = this.getZ() + axisZ * along + sideZ * Math.cos(phase) * radius;
             double py = this.getY() + this.getBbHeight() * 0.5 + Math.sin(phase) * radius;
 
-            serverLevel.sendParticles(ParticleTypes.BUBBLE, px, py, pz, 1, 0.05, 0.05, 0.05, 0.01);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), px, py, pz, 1, 0.05, 0.05, 0.05, 0.01);
             if (i % 2 == 0) {
-                serverLevel.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, px, py, pz, 1, 0.02, 0.02, 0.02, 0.0);
+                serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_COLUMN_UP), px, py, pz, 1, 0.02, 0.02, 0.02, 0.0);
             }
         }
     }
@@ -760,9 +761,9 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
     private void spawnSpyhopSpray(double surfaceY) {
         if (!(this.level() instanceof ServerLevel serverLevel)) return;
         double radius = this.getBbWidth() * 0.45;
-        serverLevel.sendParticles(ParticleTypes.SPLASH,
+        serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH),
                 this.getX(), surfaceY, this.getZ(), 6, radius, 0.05, radius, 0.02);
-        serverLevel.sendParticles(ParticleTypes.BUBBLE,
+        serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE),
                 this.getX(), surfaceY - 0.4, this.getZ(), 3, radius, 0.2, radius, 0.01);
     }
 
@@ -1556,7 +1557,7 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
         if (!(this.level() instanceof ServerLevel serverLevel)) return;
 
         Vec3 forward = Vec3.directionFromRotation(0f, this.getYRot());
-        serverLevel.sendParticles(ParticleTypes.SPLASH,
+        serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH),
                 this.getX() + forward.x * reach,
                 this.getY() + this.getBbHeight() * 0.6,
                 this.getZ() + forward.z * reach,
@@ -1708,12 +1709,12 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
             double ring = halfWidth + radius * 0.8;
             double x = this.getX() + Math.cos(angle) * ring;
             double z = this.getZ() + Math.sin(angle) * ring;
-            level.sendParticles(wet ? ParticleTypes.BUBBLE : ParticleTypes.SPLASH,
+            level.sendParticles(OWSkinFx.tint(this, wet ? ParticleTypes.BUBBLE : ParticleTypes.SPLASH),
                     x, this.getY() + 0.4, z, 3, 0.2, 0.15, 0.2, 0.15);
         }
-        level.sendParticles(wet ? ParticleTypes.BUBBLE_COLUMN_UP : ParticleTypes.SPLASH,
+        level.sendParticles(OWSkinFx.tint(this, wet ? ParticleTypes.BUBBLE_COLUMN_UP : ParticleTypes.SPLASH),
                 tail.x, tail.y, tail.z, 40, 1.1, 0.6, 1.1, 0.4);
-        level.sendParticles(ParticleTypes.CLOUD, tail.x, tail.y, tail.z, 8, 0.8, 0.3, 0.8, 0.05);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), tail.x, tail.y, tail.z, 8, 0.8, 0.3, 0.8, 0.05);
         level.playSound(null, tail.x, tail.y, tail.z,
                 net.minecraft.sounds.SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 1.8f, 0.6f);
         level.playSound(null, tail.x, tail.y, tail.z,
@@ -1740,9 +1741,9 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
 
         if (this.level() instanceof ServerLevel serverLevel) {
             Vec3 pos = this.position();
-            serverLevel.sendParticles(ParticleTypes.SPLASH,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH),
                     pos.x, pos.y + 0.5, pos.z, 35, 1.1, 0.4, 1.1, 0.25);
-            serverLevel.sendParticles(ParticleTypes.BUBBLE,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE),
                     pos.x, pos.y + 0.2, pos.z, 25, 0.9, 0.3, 0.9, 0.08);
         }
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
@@ -1818,7 +1819,7 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
         setOrcaUltimateKillCount(0);
 
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.BUBBLE,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE),
                     getX(), getY() + 0.6, getZ(), 18, 1.0, 0.5, 1.0, 0.06);
         }
         return true;
@@ -1852,7 +1853,7 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
         this.level().playSound(null, getX(), getY(), getZ(),
                 net.minecraft.sounds.SoundEvents.DOLPHIN_ATTACK, SoundSource.HOSTILE, 3.0f, 0.5f);
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.BUBBLE,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE),
                     getX(), getY() + 0.6, getZ(), 45, 1.4, 0.6, 1.4, 0.15);
         }
     }
@@ -2026,20 +2027,20 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
         if (!Double.isNaN(surface) && surface - backTop < FX_SURFACE_BAND) {
             int count = 2 + (int) Math.min(6, speed * 8);
             double spread = this.getBbWidth() * 0.4;
-            serverLevel.sendParticles(ParticleTypes.SPLASH,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH),
                     this.getX(), surface, this.getZ(), count, spread, 0.02, spread, 0.02);
-            serverLevel.sendParticles(ParticleTypes.BUBBLE,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE),
                     tailX, surface - 0.25, tailZ, count, spread * 1.3, 0.1, spread * 1.3, 0.01);
         }
 
         if (!Double.isNaN(surface) && backTop > surface && this.tickCount % 2 == 0) {
-            serverLevel.sendParticles(ParticleTypes.SPLASH,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH),
                     tailX, surface, tailZ, 8, 0.35, 0.15, 0.35, 0.22);
         }
 
         if (this.isUnderWater() && speed > 0.22 && this.tickCount % 2 == 0) {
             int count = 1 + (int) Math.min(4, speed * 4);
-            serverLevel.sendParticles(ParticleTypes.BUBBLE,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE),
                     tailX, this.getY() + this.getBbHeight() * 0.6, tailZ,
                     count, 0.28, 0.18, 0.28, 0.015);
         }
@@ -2170,7 +2171,7 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
         }
 
         if (this.tickCount % 10 == 0 && this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.BUBBLE,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE),
                     getX(), getY() + 0.8, getZ(), 4, 0.5, 0.3, 0.5, 0.02);
         }
     }

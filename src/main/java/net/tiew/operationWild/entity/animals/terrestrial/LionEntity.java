@@ -103,6 +103,7 @@ import java.util.UUID;
 
 import static net.tiew.operationWild.core.OWUtils.RANDOM;
 import net.tiew.operationWild.entity.taming.OWSedationImpact;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -674,7 +675,7 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
         boolean pounce = this.getComboAttack() == 3;
 
         if (pounce) {
-            level.sendParticles(ParticleTypes.CRIT, x, y, z, 16, 0.35, 0.3, 0.35, 0.35);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), x, y, z, 16, 0.35, 0.3, 0.35, 0.35);
             level.playSound(null, x, y, z, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.HOSTILE, 1.0f, 0.7f);
         } else {
             level.sendParticles(ParticleTypes.SWEEP_ATTACK, x, y, z, 1, 0, 0, 0, 0);
@@ -1129,14 +1130,14 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
                 SoundSource.NEUTRAL, 2.5f, this.isMale() ? 0.85f : 1.05f);
 
         Vec3 mouth = mouthPosition();
-        level.sendParticles(ParticleTypes.CLOUD, mouth.x, mouth.y, mouth.z, 6, 0.1, 0.1, 0.1, 0.05);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), mouth.x, mouth.y, mouth.z, 6, 0.1, 0.1, 0.1, 0.05);
         emitWave(level, OWAttacksConstants.Lion.CLAN_CALL_WAVE_RADIUS, ParticleTypes.CLOUD, 0.3);
         emitRing(level, OWAttacksConstants.Lion.CLAN_CALL_WAVE_RADIUS * 0.45, clanDust(2.0f));
         emitRing(level, OWAttacksConstants.Lion.CLAN_CALL_WAVE_RADIUS * 0.8, clanDust(1.6f));
     }
 
     private void summonLioness(ServerLevel level, LionEntity lioness, int index, @Nullable LivingEntity target) {
-        level.sendParticles(ParticleTypes.POOF, lioness.getX(), lioness.getY() + lioness.getBbHeight() * 0.5, lioness.getZ(),
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), lioness.getX(), lioness.getY() + lioness.getBbHeight() * 0.5, lioness.getZ(),
                 16, 0.4, 0.4, 0.4, 0.03);
         level.sendParticles(clanDust(1.4f), lioness.getX(), lioness.getY() + lioness.getBbHeight() * 0.5, lioness.getZ(),
                 12, 0.4, 0.5, 0.4, 0.0);
@@ -1298,7 +1299,7 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
         for (int i = 0; i < 18; i++) {
             double spread = (this.random.nextDouble() - 0.5) * 0.6;
             Vec3 direction = forward.yRot((float) spread).add(0, 0.05 + this.random.nextDouble() * 0.15, 0);
-            level.sendParticles(ParticleTypes.CLOUD, mouth.x, mouth.y, mouth.z, 0,
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), mouth.x, mouth.y, mouth.z, 0,
                     direction.x, direction.y, direction.z, 0.35 + this.random.nextDouble() * 0.25);
         }
 
@@ -1314,7 +1315,7 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
             if (lioness == this) continue;
 
             lioness.entityData.set(RESPOND_TICK, OWAttacksConstants.Lion.RESPOND_TICKS);
-            level.sendParticles(ParticleTypes.WAX_ON, lioness.getX(), lioness.getY() + lioness.getBbHeight() * 0.6, lioness.getZ(),
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.WAX_ON), lioness.getX(), lioness.getY() + lioness.getBbHeight() * 0.6, lioness.getZ(),
                     14, 0.45, 0.4, 0.45, 0.6);
             level.playSound(null, lioness.getX(), lioness.getY(), lioness.getZ(), OWSounds.TIGER_ROAR.get(),
                     SoundSource.NEUTRAL, 1.1f, (float) OWUtils.generateRandomInterval(1.2, 1.4));
@@ -1342,7 +1343,7 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
             double angle = i * (Math.PI * 2.0 / WAVE_PARTICLES);
             double dx = Math.cos(angle);
             double dz = Math.sin(angle);
-            level.sendParticles(particle, this.getX() + dx * 0.8, y, this.getZ() + dz * 0.8, 0,
+            level.sendParticles(OWSkinFx.tint(this, particle), this.getX() + dx * 0.8, y, this.getZ() + dz * 0.8, 0,
                     dx, 0.02, dz, speed * radius / 5.0);
         }
     }
@@ -1352,7 +1353,7 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
         int count = Math.max(16, (int) (radius * 10));
         for (int i = 0; i < count; i++) {
             double angle = i * (Math.PI * 2.0 / count);
-            level.sendParticles(particle, this.getX() + Math.cos(angle) * radius, y, this.getZ() + Math.sin(angle) * radius,
+            level.sendParticles(OWSkinFx.tint(this, particle), this.getX() + Math.cos(angle) * radius, y, this.getZ() + Math.sin(angle) * radius,
                     1, 0.05, 0.05, 0.05, 0.0);
         }
     }
@@ -1406,7 +1407,7 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
         lastCallElapsed = callElapsed;
 
         if (isEmpowered() && this.tickCount % 3 == 0) {
-            this.level().addParticle(ParticleTypes.WAX_ON,
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.WAX_ON),
                     this.getX() + (this.random.nextDouble() - 0.5) * this.getBbWidth(),
                     this.getY() + this.getBbHeight() * (0.3 + this.random.nextDouble() * 0.6),
                     this.getZ() + (this.random.nextDouble() - 0.5) * this.getBbWidth(),
@@ -1951,7 +1952,7 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
 
         Vec3 contact = latchContactPoint(target, 0.55);
         spawnBlood(level, contact, 22);
-        level.sendParticles(ParticleTypes.CRIT, contact.x, contact.y, contact.z, 14, 0.3, 0.3, 0.3, 0.3);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), contact.x, contact.y, contact.z, 14, 0.3, 0.3, 0.3, 0.3);
         level.playSound(null, contact.x, contact.y, contact.z, SoundEvents.PLAYER_ATTACK_CRIT,
                 SoundSource.NEUTRAL, 1.1f, 0.65f);
         level.playSound(null, contact.x, contact.y, contact.z, SoundEvents.FOX_BITE,
@@ -2217,7 +2218,7 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
         for (int i = 0; i < 10; i++) {
             double spread = (this.random.nextDouble() - 0.5) * 0.5;
             Vec3 direction = Vec3.directionFromRotation(-55f, this.yBodyRot).yRot((float) spread);
-            level.sendParticles(ParticleTypes.CLOUD, mouth.x, mouth.y, mouth.z, 0,
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), mouth.x, mouth.y, mouth.z, 0,
                     direction.x, direction.y, direction.z, 0.25 + this.random.nextDouble() * 0.2);
         }
         emitRing(level, 2.5 * strength, clanDust(1.6f));
@@ -2433,7 +2434,7 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
         for (int i = 0; i < 18; i++) {
             double spread = (this.random.nextDouble() - 0.5) * 0.6;
             Vec3 direction = forward.yRot((float) spread).add(0, 0.05 + this.random.nextDouble() * 0.15, 0);
-            level.sendParticles(ParticleTypes.CLOUD, mouth.x, mouth.y, mouth.z, 0,
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), mouth.x, mouth.y, mouth.z, 0,
                     direction.x, direction.y, direction.z, 0.35 + this.random.nextDouble() * 0.25);
         }
 
@@ -2447,7 +2448,7 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
             mob.setTarget(null);
             mob.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, OWAttacksConstants.Lion.FEAR_TICKS, 0, false, true));
             fleeFrom(mob, center);
-            level.sendParticles(ParticleTypes.SPLASH, mob.getX(), mob.getY() + mob.getBbHeight() + 0.2, mob.getZ(),
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), mob.getX(), mob.getY() + mob.getBbHeight() + 0.2, mob.getZ(),
                     8, 0.25, 0.1, 0.25, 0.1);
         }
     }

@@ -68,6 +68,7 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import java.util.List;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -583,10 +584,10 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
         double z = this.getZ() + forward.z * reach;
 
         if (this.getComboAttack() == 3) {
-            level.sendParticles(ParticleTypes.POOF, x, this.getY() + 0.4, z, 10, 0.4, 0.1, 0.4, 0.05);
-            level.sendParticles(ParticleTypes.CRIT, x, this.getY() + 0.8, z, 12, 0.35, 0.35, 0.35, 0.35);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), x, this.getY() + 0.4, z, 10, 0.4, 0.1, 0.4, 0.05);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), x, this.getY() + 0.8, z, 12, 0.35, 0.35, 0.35, 0.35);
         } else {
-            level.sendParticles(ParticleTypes.CRIT, x, this.getY() + 1.0, z, 6, 0.35, 0.25, 0.35, 0.2);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), x, this.getY() + 1.0, z, 6, 0.35, 0.25, 0.35, 0.2);
         }
         level.playSound(null, x, this.getY(), z, SoundEvents.PANDA_BITE, SoundSource.HOSTILE, 0.5f, 0.7f + this.random.nextFloat() * 0.15f);
     }
@@ -941,7 +942,7 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
             SoundType sound = ground.getSoundType(server, below, this);
             server.playSound(null, at.x, at.y, at.z, sound.getBreakSound(), SoundSource.NEUTRAL, sound.getVolume() * 1.2f, sound.getPitch() * 0.6f);
         }
-        server.sendParticles(ParticleTypes.CRIT, at.x, this.getY() + 0.4, at.z, 10, 0.3, 0.2, 0.3, 0.25);
+        server.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), at.x, this.getY() + 0.4, at.z, 10, 0.3, 0.2, 0.3, 0.25);
         server.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.NEUTRAL, 1.2f, 0.7f);
         server.playSound(null, at.x, at.y, at.z, SoundEvents.IRON_GOLEM_DAMAGE, SoundSource.NEUTRAL, 0.6f, 1.3f);
     }
@@ -1150,7 +1151,7 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
         BlockPos below = this.getBlockPosBelowThatAffectsMyMovement();
         this.groundBurst(server, below, 40 + (int) (power * 60));
         server.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 0.2, this.getZ(), 1 + (int) (power * 3), radius * 0.3, 0.1, radius * 0.3, 0);
-        server.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 0.1, this.getZ(), 20, radius * 0.4, 0.05, radius * 0.4, 0.08);
+        server.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), this.getX(), this.getY() + 0.1, this.getZ(), 20, radius * 0.4, 0.05, radius * 0.4, 0.08);
         server.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 0.7f + power * 0.8f, 1.15f - power * 0.3f);
         BlockState ground = server.getBlockState(below);
         if (!ground.isAir()) {

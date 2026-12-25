@@ -32,6 +32,7 @@ import org.joml.Vector3f;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class SlothMossBallEntity extends Projectile {
 
@@ -105,12 +106,12 @@ public class SlothMossBallEntity extends Projectile {
         Level level = this.level();
         Vec3 back = velocity.lengthSqr() < 1.0E-6 ? Vec3.ZERO : velocity.normalize().scale(-0.2);
         double y = this.getY() + this.getBbHeight() * 0.5;
-        level.addParticle(TRAIL_MOSS, this.getX() + back.x, y + back.y, this.getZ() + back.z, 0, 0, 0);
+        level.addParticle(OWSkinFx.tint(this, TRAIL_MOSS), this.getX() + back.x, y + back.y, this.getZ() + back.z, 0, 0, 0);
         if (this.random.nextInt(3) == 0) {
-            level.addParticle(TRAIL_LEAF, this.getX() + back.x * 2, y + back.y * 2, this.getZ() + back.z * 2, 0, -0.03, 0);
+            level.addParticle(OWSkinFx.tint(this, TRAIL_LEAF), this.getX() + back.x * 2, y + back.y * 2, this.getZ() + back.z * 2, 0, -0.03, 0);
         }
         if (this.random.nextInt(4) == 0) {
-            level.addParticle(ParticleTypes.FALLING_SPORE_BLOSSOM, this.getX(), y, this.getZ(), 0, 0, 0);
+            level.addParticle(OWSkinFx.tint(this, ParticleTypes.FALLING_SPORE_BLOSSOM), this.getX(), y, this.getZ(), 0, 0, 0);
         }
     }
 
@@ -171,16 +172,16 @@ public class SlothMossBallEntity extends Projectile {
         double radius = wide ? OWPistePassives.WIDE_MOSS_BURST_RADIUS : 0.0;
         int duration = wide ? OWPistePassives.WIDE_MOSS_TICKS : Sloth.MOSS_ENTANGLE_TICKS;
 
-        level.sendParticles(MOSS_CHUNK, at.x, at.y, at.z, wide ? 34 : 18, 0.3, 0.25, 0.3, 0.16);
+        level.sendParticles(OWSkinFx.tint(this, MOSS_CHUNK), at.x, at.y, at.z, wide ? 34 : 18, 0.3, 0.25, 0.3, 0.16);
         level.playSound(null, at.x, at.y, at.z, OWSounds.SLOTH_MOSS_SPLAT.get(), SoundSource.NEUTRAL, 1.0f,
                 0.9f + this.random.nextFloat() * 0.2f);
         if (wide) {
-            level.sendParticles(TRAIL_MOSS, at.x, at.y, at.z, 28, radius * 0.4, 0.4, radius * 0.4, 0.02);
-            level.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, at.x, at.y + 0.3, at.z, 22, radius * 0.45, 0.5,
+            level.sendParticles(OWSkinFx.tint(this, TRAIL_MOSS), at.x, at.y, at.z, 28, radius * 0.4, 0.4, radius * 0.4, 0.02);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPORE_BLOSSOM_AIR), at.x, at.y + 0.3, at.z, 22, radius * 0.45, 0.5,
                     radius * 0.45, 0.0);
             spawnBurstRing(level, at, radius);
         } else {
-            level.sendParticles(TRAIL_MOSS, at.x, at.y, at.z, 10, 0.25, 0.25, 0.25, 0.02);
+            level.sendParticles(OWSkinFx.tint(this, TRAIL_MOSS), at.x, at.y, at.z, 10, 0.25, 0.25, 0.25, 0.02);
         }
 
         List<LivingEntity> victims = new java.util.ArrayList<>();
@@ -203,7 +204,7 @@ public class SlothMossBallEntity extends Projectile {
                 victim.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, duration, 2, false, false, false), sloth);
                 SlothMossFreeze.freeze(victim, duration);
             }
-            SlothStatus.mark(victim, SlothStatus.MOSS, duration);
+            SlothStatus.mark(victim, SlothStatus.MOSS, duration, sloth);
         }
 
         if (sloth != null) sloth.onMossBallHit(victims.size());
@@ -216,7 +217,7 @@ public class SlothMossBallEntity extends Projectile {
             double angle = i * Math.PI * 2.0 / points;
             double x = at.x + Math.cos(angle) * radius;
             double z = at.z + Math.sin(angle) * radius;
-            level.sendParticles(TRAIL_LEAF, x, at.y + 0.1, z, 1, 0.05, 0.05, 0.05, 0.0);
+            level.sendParticles(OWSkinFx.tint(this, TRAIL_LEAF), x, at.y + 0.1, z, 1, 0.05, 0.05, 0.05, 0.0);
         }
     }
 

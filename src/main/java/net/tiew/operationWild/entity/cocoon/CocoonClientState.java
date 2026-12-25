@@ -2,6 +2,8 @@ package net.tiew.operationWild.entity.cocoon;
 
 import java.util.HashMap;
 import java.util.Map;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.tiew.operationWild.entity.skin.OWCosmeticSkin;
 
 public final class CocoonClientState {
 
@@ -17,13 +19,14 @@ public final class CocoonClientState {
         public float shown;
         public float shownO;
         public long builtAtMs;
+        public OWCosmeticSkin skin;
 
         public float target() {
             return locked ? 1f : required <= 0 ? 0f : Math.min(1f, layers / (float) required);
         }
     }
 
-    public static void update(int entityId, int layers, int required, int lockTicks) {
+    public static void update(int entityId, int layers, int required, int lockTicks, String skin) {
         if (layers <= 0 && lockTicks <= 0) {
             COCOONS.remove(entityId);
             return;
@@ -31,6 +34,7 @@ public final class CocoonClientState {
         Cocoon cocoon = COCOONS.computeIfAbsent(entityId, id -> new Cocoon());
         if (layers > cocoon.layers) cocoon.builtAtMs = System.currentTimeMillis();
         cocoon.layers = layers;
+        cocoon.skin = OWSkinFx.byKey(skin);
         cocoon.required = required;
         cocoon.locked = lockTicks > 0;
     }

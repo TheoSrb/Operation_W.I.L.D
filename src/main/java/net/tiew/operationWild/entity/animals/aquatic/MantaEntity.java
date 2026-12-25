@@ -72,6 +72,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class MantaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -640,8 +641,8 @@ public class MantaEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
 
         Vec3 at = this.getBoundingBox().getCenter().add(Vec3.directionFromRotation(0f, this.yBodyRot).scale(2.0));
         int count = this.getComboAttack() == 3 ? 34 : 18;
-        level.sendParticles(ParticleTypes.BUBBLE, at.x, at.y, at.z, count, 1.1, 0.5, 1.1, 0.12);
-        if (this.isInWater()) level.sendParticles(ParticleTypes.BUBBLE_POP, at.x, at.y, at.z, count / 2, 0.9, 0.5, 0.9, 0.06);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), at.x, at.y, at.z, count, 1.1, 0.5, 1.1, 0.12);
+        if (this.isInWater()) level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_POP), at.x, at.y, at.z, count / 2, 0.9, 0.5, 0.9, 0.06);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL,
                 0.35f, this.getComboAttack() == 3 ? 0.9f : 1.3f);
     }
@@ -920,7 +921,7 @@ public class MantaEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
         target.hurtMarked = true;
 
         Vec3 at = target.getBoundingBox().getCenter();
-        level.sendParticles(ParticleTypes.BUBBLE_POP, at.x, at.y, at.z, 12, 0.35, 0.35, 0.35, 0.08);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_POP), at.x, at.y, at.z, 12, 0.35, 0.35, 0.35, 0.08);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.NEUTRAL, 0.5f, 1.5f);
     }
 
@@ -1183,9 +1184,9 @@ public class MantaEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
             double x = this.getX() + Math.cos(angle) * distance;
             double z = this.getZ() + Math.sin(angle) * distance;
             double lift = (0.15 + this.random.nextDouble() * 0.4) * force;
-            this.level().addParticle(ParticleTypes.SPLASH, x, surface + 0.1, z, Math.cos(angle) * 0.2, lift, Math.sin(angle) * 0.2);
-            if (i % 2 == 0) this.level().addParticle(ParticleTypes.BUBBLE_POP, x, surface + 0.15 + lift, z, Math.cos(angle) * 0.04, 0.02, Math.sin(angle) * 0.04);
-            if (entering && i % 2 == 0) this.level().addParticle(ParticleTypes.BUBBLE, x, surface - 0.4 - this.random.nextDouble(), z, 0, -0.15, 0);
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.SPLASH), x, surface + 0.1, z, Math.cos(angle) * 0.2, lift, Math.sin(angle) * 0.2);
+            if (i % 2 == 0) this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE_POP), x, surface + 0.15 + lift, z, Math.cos(angle) * 0.04, 0.02, Math.sin(angle) * 0.04);
+            if (entering && i % 2 == 0) this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE), x, surface - 0.4 - this.random.nextDouble(), z, 0, -0.15, 0);
         }
         this.level().playLocalSound(this.getX(), surface, this.getZ(), entering ? SoundEvents.PLAYER_SPLASH_HIGH_SPEED : SoundEvents.DOLPHIN_JUMP,
                 SoundSource.NEUTRAL, 0.5f + 0.5f * force, 0.9f + this.random.nextFloat() * 0.2f, false);
@@ -1209,7 +1210,7 @@ public class MantaEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
             if (this.random.nextFloat() > this.trailStrength + 0.15f) continue;
             for (int i = 0; i < count; i++) {
                 Vec3 at = from.lerp(tip, (i + this.random.nextDouble()) / count);
-                this.level().addParticle(ParticleTypes.BUBBLE, at.x, at.y, at.z, 0, 0.01, 0);
+                this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE), at.x, at.y, at.z, 0, 0.01, 0);
             }
         }
     }

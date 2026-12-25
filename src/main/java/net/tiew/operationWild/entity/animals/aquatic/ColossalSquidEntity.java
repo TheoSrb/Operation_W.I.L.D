@@ -40,6 +40,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.advancements.OWAdvancements;
@@ -63,6 +64,7 @@ import net.tiew.operationWild.item.OWItems;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 import static net.tiew.operationWild.core.OWUtils.RANDOM;
 
@@ -853,7 +855,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         Vec3 at = from != null && this.random.nextBoolean()
                 ? this.position().add(from)
                 : this.position().add(bodyPoint((this.random.nextDouble() - 0.5) * 1.6, 0.3 + this.random.nextDouble() * 0.6, 0.4 + this.random.nextDouble() * 1.4));
-        this.level().addParticle(ParticleTypes.BUBBLE, at.x, at.y, at.z,
+        this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE), at.x, at.y, at.z,
                 back.x * 0.3 + (this.random.nextDouble() - 0.5) * 0.2, 0.15, back.z * 0.3 + (this.random.nextDouble() - 0.5) * 0.2);
     }
 
@@ -873,7 +875,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
             int count = Mth.clamp((int) (travel * 3.0), 1, 5);
             for (int k = 0; k < count; k++) {
                 Vec3 p = last.lerp(tip, (k + this.random.nextDouble()) / count);
-                this.level().addParticle(ParticleTypes.BUBBLE, p.x, p.y, p.z, 0, 0.02, 0);
+                this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE), p.x, p.y, p.z, 0, 0.02, 0);
             }
         }
     }
@@ -890,10 +892,10 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
             double z = this.getZ() + Math.sin(ang) * r;
             double y = this.getY() + this.random.nextDouble() * 3.0 * this.getScale();
             double speed = 0.6 + this.random.nextDouble() * 0.6;
-            this.level().addParticle(ParticleTypes.BUBBLE, x, y, z, -Math.sin(ang) * speed, 0.25, Math.cos(ang) * speed);
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE), x, y, z, -Math.sin(ang) * speed, 0.25, Math.cos(ang) * speed);
         }
         if (this.random.nextInt(3) == 0) {
-            this.level().addParticle(ParticleTypes.BUBBLE_COLUMN_UP, this.getX(), this.getY() + 0.5, this.getZ(), 0, 0.4, 0);
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE_COLUMN_UP), this.getX(), this.getY() + 0.5, this.getZ(), 0, 0.4, 0);
         }
     }
 
@@ -1037,7 +1039,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         double spread = 0.35 * this.getScale();
         for (int i = 0; i < 22; i++) {
             double force = 2.5 + this.random.nextDouble() * 3.0;
-            this.level().addParticle(ParticleTypes.BUBBLE,
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE),
                     siphon.x + (this.random.nextDouble() - 0.5) * spread,
                     siphon.y + (this.random.nextDouble() - 0.5) * spread,
                     siphon.z + (this.random.nextDouble() - 0.5) * spread,
@@ -1046,7 +1048,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
                     back.z * force + (this.random.nextDouble() - 0.5) * 0.8);
         }
         for (int i = 0; i < 4; i++) {
-            this.level().addParticle(ParticleTypes.BUBBLE_POP, siphon.x, siphon.y, siphon.z,
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE_POP), siphon.x, siphon.y, siphon.z,
                     back.x * 0.15, back.y * 0.15, back.z * 0.15);
         }
     }
@@ -1058,7 +1060,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
                     -0.4 + (this.random.nextDouble() - 0.5) * 1.2,
                     -(3.6 + this.random.nextDouble() * 1.6)));
             Vec3 side = bodyPoint((this.random.nextDouble() - 0.5) * 2.0, (this.random.nextDouble() - 0.5) * 2.0, 0);
-            this.level().addParticle(ParticleTypes.BUBBLE, tip.x, tip.y, tip.z,
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE), tip.x, tip.y, tip.z,
                     back.x * 1.2 + side.x, back.y * 1.2 + side.y, back.z * 1.2 + side.z);
         }
     }
@@ -1474,9 +1476,9 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         this.entityData.set(REEL_STRUGGLE, struggle);
         if (struggle) this.setGrabTimeout(OWAttacksConstants.ColossalSquid.GRAB_START_TIMEOUT);
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.BUBBLE, prey.getX(), prey.getY(0.5), prey.getZ(), 40, 0.6, 0.6, 0.6, 0.25);
-            serverLevel.sendParticles(ParticleTypes.BUBBLE_POP, prey.getX(), prey.getY(0.5), prey.getZ(), 14, 0.5, 0.5, 0.5, 0.05);
-            serverLevel.sendParticles(ParticleTypes.SQUID_INK, prey.getX(), prey.getY(0.5), prey.getZ(), 10, 0.4, 0.4, 0.4, 0.04);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), prey.getX(), prey.getY(0.5), prey.getZ(), 40, 0.6, 0.6, 0.6, 0.25);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_POP), prey.getX(), prey.getY(0.5), prey.getZ(), 14, 0.5, 0.5, 0.5, 0.05);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SQUID_INK), prey.getX(), prey.getY(0.5), prey.getZ(), 10, 0.4, 0.4, 0.4, 0.04);
             serverLevel.sendParticles(ParticleTypes.SWEEP_ATTACK, prey.getX(), prey.getY(0.6), prey.getZ(), 2, 0.3, 0.2, 0.3, 0.0);
         }
         this.level().playSound(null, prey.getX(), prey.getY(), prey.getZ(), SoundEvents.PLAYER_ATTACK_KNOCKBACK,
@@ -1568,7 +1570,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
                     SoundSource.HOSTILE, 1.0f, 0.45f);
             if (this.level() instanceof ServerLevel serverLevel) {
                 serverLevel.sendParticles(ParticleTypes.DAMAGE_INDICATOR, prey.getX(), prey.getY(0.6), prey.getZ(), 3, 0.3, 0.3, 0.3, 0.1);
-                serverLevel.sendParticles(ParticleTypes.BUBBLE, prey.getX(), prey.getY(0.6), prey.getZ(), 8, 0.4, 0.4, 0.4, 0.1);
+                serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), prey.getX(), prey.getY(0.6), prey.getZ(), 8, 0.4, 0.4, 0.4, 0.1);
             }
         }
         if (reelProgressAt(this.reelBar) < OWAttacksConstants.ColossalSquid.NIBBLE_ESCAPE_PROGRESS) enterGrabPhase(GRAB_PULL);
@@ -1600,7 +1602,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         Vec3 side = new Vec3(-(hold.z - start.z), 0, hold.x - start.x);
         if (side.lengthSqr() > 1.0E-4) pos = pos.add(side.normalize().scale(tug * Mth.sin(this.grabPhaseTicks * 0.9f)));
         if (this.grabPhaseTicks % 5 == 0 && this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.BUBBLE, prey.getX(), prey.getY(0.5), prey.getZ(), 6, 0.3, 0.3, 0.3, 0.05);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), prey.getX(), prey.getY(0.5), prey.getZ(), 6, 0.3, 0.3, 0.3, 0.05);
         }
         if (prey instanceof Player) {
             prey.setDeltaMovement(pos.subtract(prey.position()));
@@ -1675,8 +1677,8 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         this.level().playSound(null, at.x, at.y, at.z, SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.HOSTILE, 2.5f, 0.5f);
         this.level().playSound(null, at.x, at.y, at.z, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 3.0f, 0.4f);
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.BUBBLE, at.x, at.y + 1, at.z, 80, 1.2, 1.0, 1.2, 0.3);
-            serverLevel.sendParticles(ParticleTypes.SQUID_INK, at.x, at.y + 1, at.z, 30, 1.0, 0.8, 1.0, 0.05);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), at.x, at.y + 1, at.z, 80, 1.2, 1.0, 1.2, 0.3);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SQUID_INK), at.x, at.y + 1, at.z, 30, 1.0, 0.8, 1.0, 0.05);
         }
     }
 
@@ -1732,8 +1734,8 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         seabug.invulnerableTime = 0;
         seabug.hurt(this.damageSources().mobAttack(this), Math.max(2f, seabug.getMaxHealth() * ratio));
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.BUBBLE, seabug.getX(), seabug.getY(0.5), seabug.getZ(), 25, 0.8, 0.6, 0.8, 0.2);
-            serverLevel.sendParticles(ParticleTypes.CRIT, seabug.getX(), seabug.getY(0.5), seabug.getZ(), 12, 0.6, 0.5, 0.6, 0.3);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), seabug.getX(), seabug.getY(0.5), seabug.getZ(), 25, 0.8, 0.6, 0.8, 0.2);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), seabug.getX(), seabug.getY(0.5), seabug.getZ(), 12, 0.6, 0.5, 0.6, 0.3);
         }
     }
 
@@ -2003,7 +2005,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         double radius = OWAttacksConstants.ColossalSquid.INK_RADIUS;
         Vec3 center = this.position().add(0, this.getBbHeight() * 0.5, 0);
 
-        serverLevel.sendParticles(ParticleTypes.SQUID_INK, center.x, center.y, center.z, 450, radius * 0.3, radius * 0.2, radius * 0.3, 0.15);
+        serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SQUID_INK), center.x, center.y, center.z, 450, radius * 0.3, radius * 0.2, radius * 0.3, 0.15);
         serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, center.x, center.y, center.z, 120, radius * 0.25, radius * 0.15, radius * 0.25, 0.02);
         this.level().playSound(null, center.x, center.y, center.z, SoundEvents.SQUID_SQUIRT, SoundSource.HOSTILE, 2.5f, 0.35f);
 
@@ -2477,9 +2479,17 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
     }
 
     private static final int SPAWN_MIN_DEPTH = 6;
+    private static final double SPAWN_SEPARATION = 64.0;
 
     public static boolean checkColossalSquidSpawnRules(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.Animal> type, net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.entity.MobSpawnType spawnType, net.minecraft.core.BlockPos pos, net.minecraft.util.RandomSource random) {
-        return isOpenWaterSpawn(level, pos, SPAWN_MIN_DEPTH);
+        if (!isOpenWaterSpawn(level, pos, SPAWN_MIN_DEPTH)) return false;
+        if (spawnType != MobSpawnType.NATURAL) return true;
+        return level.getEntitiesOfClass(ColossalSquidEntity.class, new AABB(pos).inflate(SPAWN_SEPARATION), squid -> !squid.isTame()).isEmpty();
+    }
+
+    @Override
+    public int getMaxSpawnClusterSize() {
+        return 1;
     }
 
     @Override

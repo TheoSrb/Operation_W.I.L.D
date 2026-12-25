@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
 import net.tiew.operationWild.entity.misc.SlothMossBallEntity;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class SlothMossBallRenderer extends EntityRenderer<SlothMossBallEntity> {
 
@@ -32,7 +33,7 @@ public class SlothMossBallRenderer extends EntityRenderer<SlothMossBallEntity> {
         poseStack.mulPose(Axis.YP.rotationDegrees(spin));
         poseStack.mulPose(Axis.XP.rotationDegrees(spin * 0.7f));
         poseStack.translate(-0.5, -0.5, -0.5);
-        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(Blocks.MOSS_BLOCK.defaultBlockState(), poseStack, buffers,
+        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(OWSkinFx.block(ball, Blocks.MOSS_BLOCK.defaultBlockState()), poseStack, buffers,
                 light, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
         super.render(ball, yaw, partialTick, poseStack, buffers, light);

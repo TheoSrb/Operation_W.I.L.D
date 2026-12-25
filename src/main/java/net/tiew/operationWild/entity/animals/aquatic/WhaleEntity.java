@@ -85,6 +85,7 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import java.util.List;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -672,8 +673,8 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
 
         Vec3 mouth = mouthPosition();
         int count = this.getComboAttack() == 3 ? 40 : 20;
-        level.sendParticles(ParticleTypes.SPLASH, mouth.x, mouth.y, mouth.z, count, 1.2, 0.6, 1.2, 0.2);
-        level.sendParticles(ParticleTypes.BUBBLE, mouth.x, mouth.y, mouth.z, count, 1.0, 0.8, 1.0, 0.1);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), mouth.x, mouth.y, mouth.z, count, 1.2, 0.6, 1.2, 0.2);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), mouth.x, mouth.y, mouth.z, count, 1.0, 0.8, 1.0, 0.1);
     }
 
     public int getSiphonPhase() {
@@ -749,7 +750,7 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
             if (siphonTicks == 5 && siphonSwallowed > 0) {
                 Vec3 mouth = mouthPosition();
                 level.playSound(null, mouth.x, mouth.y, mouth.z, SoundEvents.PLAYER_BURP, SoundSource.NEUTRAL, 1.2f, 0.35f);
-                level.sendParticles(ParticleTypes.BUBBLE, mouth.x, mouth.y, mouth.z, 18, 0.8, 0.5, 0.8, 0.15);
+                level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), mouth.x, mouth.y, mouth.z, 18, 0.8, 0.5, 0.8, 0.15);
             }
             if (siphonTicks >= OWAttacksConstants.Whale.SIPHON_GULP_TICKS) setSiphonPhase(SIPHON_NONE);
             return;
@@ -797,7 +798,7 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
         fish.hurt(this.damageSources().mobAttack(this), fish.getMaxHealth() * 10f + 100f);
         if (fish.isAlive()) return;
         siphonSwallowed++;
-        level.sendParticles(ParticleTypes.BUBBLE_POP, at.x, at.y + 0.2, at.z, 8, 0.25, 0.25, 0.25, 0.05);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_POP), at.x, at.y + 0.2, at.z, 8, 0.25, 0.25, 0.25, 0.05);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EAT, SoundSource.NEUTRAL, 0.9f, 0.55f + this.random.nextFloat() * 0.15f);
         if (rider == null) return;
         for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, new AABB(at, at).inflate(1.5), i -> i.getAge() < 2)) {
@@ -829,7 +830,7 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
             double oy = (this.random.nextDouble() - 0.5) * 1.6;
             this.level().addParticle(ParticleTypes.NAUTILUS, mouth.x, mouth.y, mouth.z, ox, oy, oz);
             if (this.isInWater() && this.random.nextFloat() < 0.6f) {
-                this.level().addParticle(ParticleTypes.BUBBLE, mouth.x + ox, mouth.y + oy, mouth.z + oz, -ox * 0.12, -oy * 0.12, -oz * 0.12);
+                this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE), mouth.x + ox, mouth.y + oy, mouth.z + oz, -ox * 0.12, -oy * 0.12, -oz * 0.12);
             }
         }
     }
@@ -1642,9 +1643,9 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
         double x = this.getX() - Mth.sin(radians) * this.getBbWidth() * 0.25;
         double z = this.getZ() + Mth.cos(radians) * this.getBbWidth() * 0.25;
         double y = this.getY() + this.getBbHeight() * 0.95;
-        level.sendParticles(ParticleTypes.SPLASH, x, y + 0.6 * strength, z, (int) (40 * strength), 0.25, 0.9 * strength, 0.25, 0.4);
-        level.sendParticles(ParticleTypes.CLOUD, x, y + 0.8, z, (int) (8 * strength), 0.15, 0.6 * strength, 0.15, 0.06);
-        level.sendParticles(ParticleTypes.FALLING_WATER, x, y + 2.2 * strength, z, (int) (24 * strength), 0.8, 0.4, 0.8, 0.0);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), x, y + 0.6 * strength, z, (int) (40 * strength), 0.25, 0.9 * strength, 0.25, 0.4);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), x, y + 0.8, z, (int) (8 * strength), 0.15, 0.6 * strength, 0.15, 0.06);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.FALLING_WATER), x, y + 2.2 * strength, z, (int) (24 * strength), 0.8, 0.4, 0.8, 0.0);
         level.playSound(null, x, y, z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 0.8f * strength, 0.55f);
     }
 

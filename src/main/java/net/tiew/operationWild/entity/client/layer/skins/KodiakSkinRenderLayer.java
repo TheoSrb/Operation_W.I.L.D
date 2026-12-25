@@ -63,7 +63,7 @@ public class KodiakSkinRenderLayer extends RenderLayer<KodiakEntity, KodiakModel
         skin.renderExtraLayers(poseStack, bufferSource, packedLight, packedOverlay, kodiak, this.getParentModel());
 
         // Shade overlay — independent of variant, triggered by isShade() flag
-        if (kodiak.isShade()) {
+        if (kodiak.isShade() && net.tiew.operationWild.entity.client.skin.model.OWSkinRenderer.active(kodiak) == null) {
             renderShade(poseStack, bufferSource, this.getParentModel());
         }
     }

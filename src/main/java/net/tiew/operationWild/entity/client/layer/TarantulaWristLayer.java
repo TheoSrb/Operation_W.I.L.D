@@ -17,6 +17,7 @@ import net.minecraft.world.entity.Entity;
 import net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity;
 import net.tiew.operationWild.entity.client.model.TarantulaModel;
 import net.tiew.operationWild.entity.client.render.TarantulaRenderer;
+import net.tiew.operationWild.entity.client.skin.model.OWSkinRenderer;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
@@ -134,9 +135,13 @@ public class TarantulaWristLayer extends RenderLayer<AbstractClientPlayer, Playe
             model.prepareMobModel(tarantula, 0f, 0f, partialTicks);
             model.setupAnim(tarantula, 0f, 0f, ageInTicks, 0f, 0f);
             int overlay = LivingEntityRenderer.getOverlayCoords(tarantula, 0f);
-            model.renderToBuffer(poseStack, bufferSource.getBuffer(RenderType.entityCutoutNoCull(TarantulaRenderer.textureFor(tarantula))),
-                    packedLight, overlay, -1);
-            if (tarantula.isTame()) {
+            boolean replaced = OWSkinRenderer.replacesBody(tarantula);
+            if (!replaced) {
+                model.renderToBuffer(poseStack, bufferSource.getBuffer(RenderType.entityCutoutNoCull(TarantulaRenderer.textureFor(tarantula))),
+                        packedLight, overlay, -1);
+            }
+            OWSkinRenderer.renderBody(tarantula, model.root(), poseStack, bufferSource, packedLight, 0f, ageInTicks);
+            if (tarantula.isTame() && !replaced) {
                 model.renderToBuffer(poseStack, bufferSource.getBuffer(RenderType.entityCutoutNoCull(TarantulaLayer.TAMED_EYES)),
                         packedLight, overlay, -1);
             }
@@ -147,8 +152,13 @@ public class TarantulaWristLayer extends RenderLayer<AbstractClientPlayer, Playe
                 poseStack.scale(GLOW_SCALE, GLOW_SCALE, GLOW_SCALE);
                 poseStack.translate(0f, -GLOW_PIVOT, 0f);
                 int alpha = (int) (glow * GLOW_ALPHA);
-                model.renderToBuffer(poseStack, bufferSource.getBuffer(RenderType.entityTranslucentEmissive(TarantulaRenderer.textureFor(tarantula))),
-                        LightTexture.FULL_BRIGHT, overlay, (alpha << 24) | GLOW_RGB);
+                int halo = (alpha << 24) | GLOW_RGB;
+                if (replaced) {
+                    OWSkinRenderer.renderHalo(tarantula, poseStack, bufferSource, overlay, halo, ageInTicks);
+                } else {
+                    model.renderToBuffer(poseStack, bufferSource.getBuffer(RenderType.entityTranslucentEmissive(TarantulaRenderer.textureFor(tarantula))),
+                            LightTexture.FULL_BRIGHT, overlay, halo);
+                }
                 poseStack.popPose();
             }
         } finally {

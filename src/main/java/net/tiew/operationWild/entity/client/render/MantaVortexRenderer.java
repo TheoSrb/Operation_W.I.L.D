@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.client.model.MantaVortexModel;
 import net.tiew.operationWild.entity.misc.MantaVortexEntity;
+import net.tiew.operationWild.entity.client.skin.OWSkinFxTextures;
 
 public class MantaVortexRenderer extends EntityRenderer<MantaVortexEntity> {
 
@@ -37,7 +38,7 @@ public class MantaVortexRenderer extends EntityRenderer<MantaVortexEntity> {
         poseStack.scale(reach * MantaVortexModel.SCALE, -height * MantaVortexModel.SCALE, reach * MantaVortexModel.SCALE);
         float age = vortex.tickCount + partialTick;
         this.model.setupAnim(vortex, 0f, 0f, age, 0f, 0f);
-        this.model.renderToBuffer(poseStack, buffers.getBuffer(RenderType.breezeWind(TEXTURE, age * SCROLL % 1f, 0f)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+        this.model.renderToBuffer(poseStack, buffers.getBuffer(RenderType.breezeWind(OWSkinFxTextures.of(vortex, TEXTURE), age * SCROLL % 1f, 0f)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
         poseStack.popPose();
         super.render(vortex, yaw, partialTick, poseStack, buffers, light);
     }

@@ -13,6 +13,7 @@ import net.tiew.operationWild.entity.animals.terrestrial.ElephantEntity;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
 import net.tiew.operationWild.entity.client.model.ElephantModel;
 import org.joml.Vector3f;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 /**
  * Panache de gouttes de la trompe, ancré sur la <b>pointe réellement dessinée</b>.
@@ -110,16 +111,16 @@ public class ElephantTrunkSprayLayer extends RenderLayer<ElephantEntity, Elephan
         axis = axis.normalize();
 
         if (filling) {
-            spawnSuction(level, tip);
+            spawnSuction(level, tip, elephant);
             return;
         }
 
         if (showering) {
-            spawnShower(level, tip, axis);
+            spawnShower(level, tip, axis, elephant);
             return;
         }
 
-        spawnJet(level, tip, axis);
+        spawnJet(level, tip, axis, elephant);
     }
 
     /**
@@ -133,7 +134,7 @@ public class ElephantTrunkSprayLayer extends RenderLayer<ElephantEntity, Elephan
      * <p>Il n'y a du même coup plus rien à borner à l'obstacle : les gouttes ont leur propre
      * collision et s'arrêtent d'elles-mêmes sur ce qu'elles rencontrent.</p>
      */
-    private void spawnJet(Level level, Vec3 tip, Vec3 dir) {
+    private void spawnJet(Level level, Vec3 tip, Vec3 dir, ElephantEntity elephant) {
         var random = level.getRandom();
         double speed = OWAttacksConstants.Elephant.WATER_SPRAY_LAUNCH_SPEED;
 
@@ -152,18 +153,18 @@ public class ElephantTrunkSprayLayer extends RenderLayer<ElephantEntity, Elephan
             Vec3 v = dir.scale(speed * (0.92 + 0.16 * random.nextDouble()))
                     .add(perp.scale(SPREAD_SPEED * offset));
 
-            level.addParticle(net.tiew.operationWild.particle.OWParticles.WATER_JET_PARTICLE.get(),
+            level.addParticle(OWSkinFx.tint(elephant, net.tiew.operationWild.particle.OWParticles.WATER_JET_PARTICLE.get()),
                     at.x, at.y, at.z, v.x, v.y, v.z);
         }
 
         // ── Ce qui coule le long de la trompe ─────────────────────────────────
         for (int i = 0; i < DRIP_PER_TICK; i++) {
             Vec3 at = scatter(random, tip, 0.18);
-            level.addParticle(ParticleTypes.FALLING_WATER, at.x, at.y, at.z, 0, 0, 0);
+            level.addParticle(OWSkinFx.tint(elephant, ParticleTypes.FALLING_WATER), at.x, at.y, at.z, 0, 0, 0);
         }
     }
 
-    private void spawnShower(Level level, Vec3 tip, Vec3 dir) {
+    private void spawnShower(Level level, Vec3 tip, Vec3 dir, ElephantEntity elephant) {
         var random = level.getRandom();
         for (int i = 0; i < SHOWER_PER_TICK; i++) {
             Vec3 perp = perpendicular(random, dir);
@@ -171,16 +172,16 @@ public class ElephantTrunkSprayLayer extends RenderLayer<ElephantEntity, Elephan
             Vec3 at = tip.add(perp.scale(NOZZLE_RADIUS * 0.4 * offset));
             Vec3 v = dir.scale(SHOWER_SPEED * (0.75 + 0.5 * random.nextDouble()))
                     .add(perp.scale(SHOWER_SPREAD * offset));
-            level.addParticle(net.tiew.operationWild.particle.OWParticles.WATER_JET_PARTICLE.get(),
+            level.addParticle(OWSkinFx.tint(elephant, net.tiew.operationWild.particle.OWParticles.WATER_JET_PARTICLE.get()),
                     at.x, at.y, at.z, v.x, v.y, v.z);
         }
         for (int i = 0; i < DRIP_PER_TICK; i++) {
             Vec3 at = scatter(random, tip, 0.2);
-            level.addParticle(ParticleTypes.FALLING_WATER, at.x, at.y, at.z, 0, 0, 0);
+            level.addParticle(OWSkinFx.tint(elephant, ParticleTypes.FALLING_WATER), at.x, at.y, at.z, 0, 0, 0);
         }
     }
 
-    private void spawnSuction(Level level, Vec3 tip) {
+    private void spawnSuction(Level level, Vec3 tip, ElephantEntity elephant) {
         var random = level.getRandom();
         for (int i = 0; i < 5; i++) {
             Vec3 at = scatter(random, tip.add(0, 0.1, 0), 0.35);
@@ -189,7 +190,7 @@ public class ElephantTrunkSprayLayer extends RenderLayer<ElephantEntity, Elephan
             level.addParticle(ParticleTypes.FISHING, at.x, at.y, at.z, pull.x, pull.y, pull.z);
         }
         Vec3 drip = scatter(random, tip, 0.2);
-        level.addParticle(ParticleTypes.FALLING_WATER, drip.x, drip.y, drip.z, 0, 0, 0);
+        level.addParticle(OWSkinFx.tint(elephant, ParticleTypes.FALLING_WATER), drip.x, drip.y, drip.z, 0, 0, 0);
     }
 
     private static Vec3 scatter(net.minecraft.util.RandomSource random, Vec3 origin, double radius) {

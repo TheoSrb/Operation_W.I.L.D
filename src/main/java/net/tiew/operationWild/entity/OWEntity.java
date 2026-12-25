@@ -75,6 +75,7 @@ import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
+import net.tiew.operationWild.entity.skin.OWSkinEffects;
 import net.tiew.operationWild.component.OWDataComponentTypes;
 import net.tiew.operationWild.component.SoulData;
 import net.tiew.operationWild.core.OWDatasSave;
@@ -5027,6 +5028,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
 
     public void setCombo(boolean isCombo, int numberOfAttacks) {
         if (isCombo && OWStun.isStunned(this)) return;
+        if (isCombo && !isCombo(numberOfAttacks)) OWSkinEffects.onAttackStarted(this);
         this.entityData.set(IS_COMBO, isCombo);
         this.entityData.set(GET_COMBO_ATTACK, numberOfAttacks);
     }

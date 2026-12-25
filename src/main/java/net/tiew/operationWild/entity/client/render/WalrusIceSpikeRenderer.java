@@ -14,6 +14,7 @@ import net.minecraft.util.Mth;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.client.model.WalrusIceSpikeModel;
 import net.tiew.operationWild.entity.misc.WalrusIceSpikeEntity;
+import net.tiew.operationWild.entity.client.skin.OWSkinFxTextures;
 
 public class WalrusIceSpikeRenderer extends EntityRenderer<WalrusIceSpikeEntity> {
 
@@ -62,9 +63,9 @@ public class WalrusIceSpikeRenderer extends EntityRenderer<WalrusIceSpikeEntity>
 
         this.model.setup(spike.getVariant(), shardRise(age));
         if (melt <= 0f) {
-            this.model.renderCore(poseStack, buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            this.model.renderCore(poseStack, buffers.getBuffer(RenderType.entityCutoutNoCull(OWSkinFxTextures.of(spike, TEXTURE))), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
         }
-        this.model.renderShell(poseStack, buffers.getBuffer(RenderType.entityTranslucent(TEXTURE)), glow, OverlayTexture.NO_OVERLAY, color);
+        this.model.renderShell(poseStack, buffers.getBuffer(RenderType.entityTranslucent(OWSkinFxTextures.of(spike, TEXTURE))), glow, OverlayTexture.NO_OVERLAY, color);
 
         int crack = spike.isPrimed() ? CRACKS.length : spike.crackStage();
         if (crack > 0) {
@@ -80,7 +81,7 @@ public class WalrusIceSpikeRenderer extends EntityRenderer<WalrusIceSpikeEntity>
         float size = (0.4f + 0.85f * Mth.sin(spread * Mth.HALF_PI)) * (1f - 0.4f * melt);
         poseStack.pushPose();
         poseStack.scale(-size, -1f, size);
-        this.model.renderFrost(poseStack, buffers.getBuffer(RenderType.entityTranslucent(TEXTURE)), light, OverlayTexture.NO_OVERLAY,
+        this.model.renderFrost(poseStack, buffers.getBuffer(RenderType.entityTranslucent(OWSkinFxTextures.of(spike, TEXTURE))), light, OverlayTexture.NO_OVERLAY,
                 FastColor.ARGB32.color(alpha * 3 / 4, 255, 255, 255));
         poseStack.popPose();
     }

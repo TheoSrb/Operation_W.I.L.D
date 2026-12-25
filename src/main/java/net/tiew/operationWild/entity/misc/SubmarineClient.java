@@ -3,24 +3,22 @@ package net.tiew.operationWild.entity.misc;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.client.resources.sounds.SoundInstance;
-import net.minecraft.sounds.SoundSource;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
+import net.tiew.operationWild.client.SubmarineEngineSound;
 import net.tiew.operationWild.core.OWKeysBinding;
 import net.tiew.operationWild.event.ClientEvents;
 import net.tiew.operationWild.networking.OWNetworkHandler;
 import net.tiew.operationWild.networking.packets.to_server.SeaTitanBoostPacket;
 import net.tiew.operationWild.networking.packets.to_server.SubmarineAbilityPacket;
-import net.tiew.operationWild.sound.OWSounds;
+import net.tiew.operationWild.networking.packets.to_server.SubmarineCrashPacket;
 
 @OnlyIn(Dist.CLIENT)
 public final class SubmarineClient {
 
-    private static SimpleSoundInstance moveSound;
-    private static float moveSoundPitch;
+    private static SubmarineEngineSound moveSound;
     private static boolean boostSpent;
     private static boolean firstAbilityHeld;
 
@@ -36,6 +34,11 @@ public final class SubmarineClient {
         if (rider != Minecraft.getInstance().player) return;
         float normalized = Math.min(1.0f, excess / 12.0f);
         ClientEvents.shakeCamera(0.02f + 0.18f * normalized * normalized, rider);
+    }
+
+    static void onCrash(Submarine submarine, float impactSpeed, float severity) {
+        shakeFromStep(submarine, Math.min(1.4f, 0.4f + severity * 0.8f));
+        OWNetworkHandler.sendToServer(new SubmarineCrashPacket(impactSpeed));
     }
 
     public static void shakeFromStep(Submarine submarine, float peak) {
@@ -101,39 +104,26 @@ public final class SubmarineClient {
             submarine.propel(forward, side, rise);
         }
 
-        updateMoveSound(submarine, submarine.isEngineAudible(forward, side, rise));
+        updateMoveSound(submarine, !submarine.isOff() && submarine.isEngineAudible(forward, side, rise));
     }
 
     private static void updateMoveSound(Submarine submarine, boolean moving) {
-        Minecraft mc = Minecraft.getInstance();
-        if (moving) {
-            float pitch = submarine.getMoveSoundPitch();
-            boolean playing = moveSound != null && mc.getSoundManager().isActive(moveSound);
-            if (!playing || moveSoundPitch != pitch) {
-                stopMoveSound();
-                moveSound = new SimpleSoundInstance(
-                        OWSounds.SUBMARINE_MOVE_LOOP.get().getLocation(),
-                        SoundSource.NEUTRAL, 0.9f, pitch,
-                        SoundInstance.createUnseededRandom(),
-                        true, 0,
-                        SoundInstance.Attenuation.NONE,
-                        0, 0, 0,
-                        true
-                );
-                moveSoundPitch = pitch;
-                mc.getSoundManager().play(moveSound);
-            }
-            submarine.isPlayingMoveSound = true;
-        } else if (submarine.isPlayingMoveSound) {
-            stopMoveSound();
-            submarine.isPlayingMoveSound = false;
+        if (!moving) {
+            releaseMoveSound();
+            return;
         }
+        SoundManager sounds = Minecraft.getInstance().getSoundManager();
+        if (moveSound == null || !moveSound.belongsTo(submarine) || moveSound.isStopped() || !sounds.isActive(moveSound)) {
+            releaseMoveSound();
+            moveSound = new SubmarineEngineSound(submarine);
+            sounds.play(moveSound);
+        }
+        moveSound.setRunning(true);
     }
 
-    public static void stopMoveSound() {
-        if (moveSound != null) {
-            Minecraft.getInstance().getSoundManager().stop(moveSound);
-            moveSound = null;
-        }
+    public static void releaseMoveSound() {
+        if (moveSound == null) return;
+        moveSound.setRunning(false);
+        if (moveSound.isStopped()) moveSound = null;
     }
 }

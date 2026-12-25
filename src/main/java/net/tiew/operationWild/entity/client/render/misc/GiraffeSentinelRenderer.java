@@ -22,6 +22,7 @@ import net.tiew.operationWild.entity.attacks.OWAttacksHandler;
 import org.joml.Matrix4f;
 
 import java.util.List;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public final class GiraffeSentinelRenderer {
 
@@ -71,19 +72,21 @@ public final class GiraffeSentinelRenderer {
         BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
 
         for (GiraffeEntity giraffe : giraffes) {
+            float[] gold = OWSkinFx.floats(giraffe, GOLD, false);
+            float[] bright = OWSkinFx.floats(giraffe, LIGHT, true);
             if (giraffe.isSentinelActive()) {
                 float remaining = giraffe.getSentinelActive() - partialTick;
                 float strength = Mth.clamp(remaining / 20f, 0f, 1f);
                 Vec3 origin = giraffe.hornTop().add(giraffe.getPosition(partialTick).subtract(giraffe.position()));
                 Vec3 feet = giraffe.getPosition(partialTick).add(0, 0.08, 0);
                 float breathe = 1f + 0.02f * Mth.sin(time * 3f);
-                ring(buffer, matrix, feet, (float) giraffe.sentinelRadius() * breathe, 0.16f, GOLD, 0.55f * strength);
-                ring(buffer, matrix, feet, 2.2f, 0.12f, LIGHT, 0.7f * strength);
+                ring(buffer, matrix, feet, (float) giraffe.sentinelRadius() * breathe, 0.16f, gold, 0.55f * strength);
+                ring(buffer, matrix, feet, 2.2f, 0.12f, bright, 0.7f * strength);
                 for (LivingEntity ally : giraffe.getSentinelLinkedEntities()) {
                     Vec3 target = center(ally, partialTick);
-                    drawRibbon(buffer, matrix, cam, origin, target, time, GLOW_WIDTH, GOLD, 0.22f * strength, 0f);
-                    drawRibbon(buffer, matrix, cam, origin, target, time, CORE_WIDTH, LIGHT, 0.9f * strength, 0f);
-                    ring(buffer, matrix, ally.getPosition(partialTick).add(0, 0.06, 0), Math.max(0.6f, ally.getBbWidth() * 0.75f), 0.08f, GOLD, 0.6f * strength);
+                    drawRibbon(buffer, matrix, cam, origin, target, time, GLOW_WIDTH, gold, 0.22f * strength, 0f);
+                    drawRibbon(buffer, matrix, cam, origin, target, time, CORE_WIDTH, bright, 0.9f * strength, 0f);
+                    ring(buffer, matrix, ally.getPosition(partialTick).add(0, 0.06, 0), Math.max(0.6f, ally.getBbWidth() * 0.75f), 0.08f, gold, 0.6f * strength);
                 }
             }
 
@@ -93,10 +96,10 @@ public final class GiraffeSentinelRenderer {
                 if (giraffe.isBlessing()) {
                     float remaining = Mth.clamp((giraffe.getBlessingTick() - partialTick) / OWAttacksConstants.Giraffe.BLESSING_MAX_TICKS, 0f, 1f);
                     float fade = Mth.clamp(remaining * 6f, 0f, 1f);
-                    drawRibbon(buffer, matrix, cam, horns, center(blessed, partialTick), time * 1.5f, GLOW_WIDTH * 0.8f, GOLD, 0.25f * fade, 0f);
-                    drawRibbon(buffer, matrix, cam, horns, center(blessed, partialTick), time * 1.5f, CORE_WIDTH, LIGHT, 0.85f * fade, 0f);
-                    ring(buffer, matrix, blessed.getPosition(partialTick).add(0, 0.06, 0), Math.max(0.7f, blessed.getBbWidth() * 0.8f), 0.12f, GOLD, 0.8f * fade);
-                    drawBeam(buffer, matrix, cam, blessed, partialTick, 0.5f + 0.1f * Mth.sin(time * 6f), fade);
+                    drawRibbon(buffer, matrix, cam, horns, center(blessed, partialTick), time * 1.5f, GLOW_WIDTH * 0.8f, gold, 0.25f * fade, 0f);
+                    drawRibbon(buffer, matrix, cam, horns, center(blessed, partialTick), time * 1.5f, CORE_WIDTH, bright, 0.85f * fade, 0f);
+                    ring(buffer, matrix, blessed.getPosition(partialTick).add(0, 0.06, 0), Math.max(0.7f, blessed.getBbWidth() * 0.8f), 0.12f, gold, 0.8f * fade);
+                    drawBeam(buffer, matrix, cam, blessed, partialTick, 0.5f + 0.1f * Mth.sin(time * 6f), fade, gold, bright);
                 }
             }
         }
@@ -120,7 +123,7 @@ public final class GiraffeSentinelRenderer {
         return entity.getPosition(partialTick).add(0, entity.getBbHeight() * 0.6, 0);
     }
 
-    private static void drawBeam(BufferBuilder buffer, Matrix4f matrix, Vec3 cam, LivingEntity target, float partialTick, float life, float strength) {
+    private static void drawBeam(BufferBuilder buffer, Matrix4f matrix, Vec3 cam, LivingEntity target, float partialTick, float life, float strength, float[] gold, float[] bright) {
         Vec3 base = target.getPosition(partialTick);
         float radius = Math.max(0.45f, target.getBbWidth() * 0.6f);
         Vec3 bottom = base;
@@ -130,10 +133,10 @@ public final class GiraffeSentinelRenderer {
         if (side.lengthSqr() < 1.0E-6) side = new Vec3(1, 0, 0);
         side = side.normalize();
 
-        quad(buffer, matrix, bottom, top, side.scale(radius * 1.6), GOLD, 0.18f * strength, 0f);
-        quad(buffer, matrix, bottom, top, side.scale(radius * 0.7), GOLD, 0.45f * strength, 0.1f);
-        quad(buffer, matrix, bottom, top, side.scale(radius * 0.25), LIGHT, 0.9f * strength, 0.2f);
-        ring(buffer, matrix, base.add(0, 0.06, 0), radius * 1.8f * (1.2f - life * 0.4f), 0.14f, GOLD, 0.7f * strength);
+        quad(buffer, matrix, bottom, top, side.scale(radius * 1.6), gold, 0.18f * strength, 0f);
+        quad(buffer, matrix, bottom, top, side.scale(radius * 0.7), gold, 0.45f * strength, 0.1f);
+        quad(buffer, matrix, bottom, top, side.scale(radius * 0.25), bright, 0.9f * strength, 0.2f);
+        ring(buffer, matrix, base.add(0, 0.06, 0), radius * 1.8f * (1.2f - life * 0.4f), 0.14f, gold, 0.7f * strength);
     }
 
     private static void quad(BufferBuilder buffer, Matrix4f matrix, Vec3 bottom, Vec3 top, Vec3 half, float[] c, float a, float topFade) {

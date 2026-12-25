@@ -18,6 +18,7 @@ import net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity;
 import net.tiew.operationWild.entity.client.layer.JellyfishGlowLayer;
 import net.tiew.operationWild.entity.client.model.JellyfishModel;
 import net.tiew.operationWild.entity.client.skin.SkinRegistry;
+import net.tiew.operationWild.entity.client.skin.model.OWSkinRenderer;
 
 public class JellyfishRenderer extends OWEntityRenderer<JellyfishEntity, JellyfishModel<JellyfishEntity>> {
 
@@ -60,6 +61,7 @@ public class JellyfishRenderer extends OWEntityRenderer<JellyfishEntity, Jellyfi
 
     @Override
     protected RenderType getRenderType(JellyfishEntity jellyfish, boolean bodyVisible, boolean translucent, boolean glowing) {
+        if (OWSkinRenderer.replacesBody(jellyfish)) return null;
         if (!bodyVisible && !translucent) return super.getRenderType(jellyfish, bodyVisible, translucent, glowing);
         return RenderType.entityTranslucent(this.getTextureLocation(jellyfish));
     }

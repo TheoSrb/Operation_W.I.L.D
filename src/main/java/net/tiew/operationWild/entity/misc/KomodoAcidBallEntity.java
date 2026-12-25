@@ -26,6 +26,7 @@ import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
 import org.joml.Vector3f;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class KomodoAcidBallEntity extends Projectile {
 
@@ -101,8 +102,8 @@ public class KomodoAcidBallEntity extends Projectile {
             this.setPos(this.getX() + velocity.x, this.getY() + velocity.y, this.getZ() + velocity.z);
             this.setDeltaMovement(velocity.scale(0.97));
             if (--skywardTicks <= 0 || !this.level().noCollision(this, this.getBoundingBox().move(velocity))) {
-                server.sendParticles(TRAIL_ACID, this.getX(), this.getY(), this.getZ(), 10, 0.3, 0.3, 0.3, 0.05);
-                server.sendParticles(ParticleTypes.ITEM_SLIME, this.getX(), this.getY(), this.getZ(), 4, 0.2, 0.2, 0.2, 0.08);
+                server.sendParticles(OWSkinFx.tint(this, TRAIL_ACID), this.getX(), this.getY(), this.getZ(), 10, 0.3, 0.3, 0.3, 0.05);
+                server.sendParticles(OWSkinFx.tint(this, ParticleTypes.ITEM_SLIME), this.getX(), this.getY(), this.getZ(), 4, 0.2, 0.2, 0.2, 0.08);
                 this.discard();
             }
             return;
@@ -138,12 +139,12 @@ public class KomodoAcidBallEntity extends Projectile {
         Level level = this.level();
         Vec3 back = velocity.lengthSqr() < 1.0E-6 ? Vec3.ZERO : velocity.normalize().scale(-0.25);
         double y = this.getY() + this.getBbHeight() * 0.5;
-        level.addParticle(TRAIL_ACID, this.getX() + back.x, y + back.y, this.getZ() + back.z, 0, 0, 0);
+        level.addParticle(OWSkinFx.tint(this, TRAIL_ACID), this.getX() + back.x, y + back.y, this.getZ() + back.z, 0, 0, 0);
         if (this.random.nextInt(2) == 0) {
-            level.addParticle(TRAIL_BILE, this.getX() + back.x * 2, y + back.y * 2, this.getZ() + back.z * 2, 0, -0.02, 0);
+            level.addParticle(OWSkinFx.tint(this, TRAIL_BILE), this.getX() + back.x * 2, y + back.y * 2, this.getZ() + back.z * 2, 0, -0.02, 0);
         }
         if (this.random.nextInt(3) == 0) {
-            level.addParticle(ParticleTypes.FALLING_SPORE_BLOSSOM, this.getX(), y, this.getZ(), 0, 0, 0);
+            level.addParticle(OWSkinFx.tint(this, ParticleTypes.FALLING_SPORE_BLOSSOM), this.getX(), y, this.getZ(), 0, 0, 0);
         }
     }
 
@@ -198,8 +199,8 @@ public class KomodoAcidBallEntity extends Projectile {
 
     private void splash(ServerLevel level, Vec3 at, Entity struck) {
         Vec3 ground = findGround(level, at);
-        level.sendParticles(TRAIL_ACID, at.x, at.y + 0.2, at.z, 18, 0.35, 0.2, 0.35, 0.05);
-        level.sendParticles(ParticleTypes.ITEM_SLIME, at.x, at.y + 0.2, at.z, 10, 0.3, 0.15, 0.3, 0.12);
+        level.sendParticles(OWSkinFx.tint(this, TRAIL_ACID), at.x, at.y + 0.2, at.z, 18, 0.35, 0.2, 0.35, 0.05);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.ITEM_SLIME), at.x, at.y + 0.2, at.z, 10, 0.3, 0.15, 0.3, 0.12);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.SLIME_SQUISH, SoundSource.NEUTRAL, 1.0f, 0.6f);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 0.35f, 1.6f);
 
@@ -222,7 +223,7 @@ public class KomodoAcidBallEntity extends Projectile {
     }
 
     private void fizzle(ServerLevel level) {
-        level.sendParticles(ParticleTypes.BUBBLE_POP, this.getX(), this.getY(), this.getZ(), 10, 0.2, 0.2, 0.2, 0.05);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_POP), this.getX(), this.getY(), this.getZ(), 10, 0.2, 0.2, 0.2, 0.05);
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 0.5f, 1.8f);
         this.discard();
     }

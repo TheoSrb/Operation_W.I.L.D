@@ -85,6 +85,7 @@ import org.joml.Vector3f;
 
 import java.util.List;
 import java.util.UUID;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class MoleEntity extends OWEntity implements IOWEntity, IOWTamable, IOWCarriedCompanion {
 
@@ -624,7 +625,7 @@ public class MoleEntity extends OWEntity implements IOWEntity, IOWTamable, IOWCa
             int count = phase == BURROW_HIDDEN ? (moving ? 3 : (this.random.nextInt(6) == 0 ? 1 : 0)) : 2 + this.random.nextInt(2);
             double spread = phase == BURROW_HIDDEN ? 0.25 : 0.35;
             for (int i = 0; i < count; i++) {
-                this.level().addParticle(dust,
+                this.level().addParticle(OWSkinFx.tint(this, dust),
                         this.getX() + (this.random.nextDouble() - 0.5) * spread,
                         this.getY() + 0.05,
                         this.getZ() + (this.random.nextDouble() - 0.5) * spread,
@@ -647,7 +648,7 @@ public class MoleEntity extends OWEntity implements IOWEntity, IOWTamable, IOWCa
             if (!under.isAir()) {
                 BlockParticleOption dust = new BlockParticleOption(ParticleTypes.BLOCK, under);
                 for (int i = 0; i < 2; i++) {
-                    this.level().addParticle(dust, this.getX(), this.getY() + 0.1, this.getZ(),
+                    this.level().addParticle(OWSkinFx.tint(this, dust), this.getX(), this.getY() + 0.1, this.getZ(),
                             (this.random.nextDouble() - 0.5) * 0.2, -0.05, (this.random.nextDouble() - 0.5) * 0.2);
                 }
             }
@@ -676,7 +677,7 @@ public class MoleEntity extends OWEntity implements IOWEntity, IOWTamable, IOWCa
         for (int i = 0; i < 2; i++) {
             double t = this.random.nextDouble() * reach;
             Vec3 p = from.add(unit.scale(t));
-            this.level().addParticle(dust, p.x, p.y, p.z, unit.x * 0.02, 0.01, unit.z * 0.02);
+            this.level().addParticle(OWSkinFx.tint(this, dust), p.x, p.y, p.z, unit.x * 0.02, 0.01, unit.z * 0.02);
         }
         if (elapsed == 12 && this.getCarrier() == net.minecraft.client.Minecraft.getInstance().player) {
             this.level().playLocalSound(to.x, to.y, to.z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.2f, 0.7f, false);
@@ -1170,7 +1171,7 @@ public class MoleEntity extends OWEntity implements IOWEntity, IOWTamable, IOWCa
 
     private void finishDrill() {
         if (this.level() instanceof ServerLevel server) {
-            server.sendParticles(ParticleTypes.POOF, this.getX(), this.getY() + 0.2, this.getZ(), 4, 0.15, 0.15, 0.15, 0.02);
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), this.getX(), this.getY() + 0.2, this.getZ(), 4, 0.15, 0.15, 0.15, 0.02);
         }
         playGroundSound(OWSounds.MOLE_EMERGE.get(), 0.8f, 1.25f);
         beginReturn(false);
@@ -1179,7 +1180,7 @@ public class MoleEntity extends OWEntity implements IOWEntity, IOWTamable, IOWCa
     private void bonk(BlockPos pos) {
         clearCrack(pos);
         if (this.level() instanceof ServerLevel server) {
-            server.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + 0.2, this.getZ(), 6, 0.15, 0.15, 0.15, 0.2);
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), this.getX(), this.getY() + 0.2, this.getZ(), 6, 0.15, 0.15, 0.15, 0.2);
             server.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.SHIELD_BLOCK, SoundSource.NEUTRAL, 0.5f, 1.6f);
             server.playSound(null, this.getX(), this.getY(), this.getZ(), OWSounds.MOLE_HURT.get(), SoundSource.NEUTRAL, 0.6f, 1.3f);
         }
@@ -1232,7 +1233,7 @@ public class MoleEntity extends OWEntity implements IOWEntity, IOWTamable, IOWCa
         target.invulnerableTime = 0;
         target.hurt(this.damageSources().mobAttack(this), this.getCombatDamage() * Mole.TOSS_SCRATCH_DAMAGE);
         if (this.level() instanceof ServerLevel server) {
-            server.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + 0.15, this.getZ(), 4, 0.12, 0.12, 0.12, 0.15);
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), this.getX(), this.getY() + 0.15, this.getZ(), 4, 0.12, 0.12, 0.12, 0.15);
         }
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.NEUTRAL, 0.45f,
                 1.5f + this.random.nextFloat() * 0.3f);
@@ -1734,7 +1735,7 @@ public class MoleEntity extends OWEntity implements IOWEntity, IOWTamable, IOWCa
                 ? Blocks.DIRT.defaultBlockState() : ground;
         BlockState dust = ground.isAir() ? mound : ground;
         server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, dust), at.x, at.y + 0.3, at.z, quiet ? 14 : 30, 0.3, 0.25, 0.3, 0.22);
-        server.sendParticles(ParticleTypes.POOF, at.x, at.y + 0.2, at.z, quiet ? 2 : 5, 0.25, 0.1, 0.25, 0.02);
+        server.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), at.x, at.y + 0.2, at.z, quiet ? 2 : 5, 0.25, 0.1, 0.25, 0.02);
         SoundType sound = dust.getSoundType(server, below, this);
         server.playSound(null, at.x, at.y, at.z, sound.getBreakSound(), SoundSource.NEUTRAL, sound.getVolume() * (quiet ? 0.8f : 1.1f), sound.getPitch() * 0.8f);
         if (!quiet) server.playSound(null, at.x, at.y, at.z, SoundEvents.ROOTED_DIRT_BREAK, SoundSource.NEUTRAL, 1.0f, 0.7f);

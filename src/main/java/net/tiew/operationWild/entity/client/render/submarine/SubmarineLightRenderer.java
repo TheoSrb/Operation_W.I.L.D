@@ -25,6 +25,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.tiew.operationWild.OperationWild;
+import net.tiew.operationWild.client.SubmarineSonar;
 import net.tiew.operationWild.entity.client.render.OWShaderCompat;
 import net.tiew.operationWild.entity.misc.Submarine;
 import org.joml.Matrix4f;
@@ -187,7 +188,7 @@ public final class SubmarineLightRenderer {
     }
 
     public static void captureOpaqueDepth() {
-        if (LIGHTS.isEmpty()) return;
+        if (LIGHTS.isEmpty() && !SubmarineSonar.isActive()) return;
         int draw = GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
         int read = GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING);
         opaqueDepth = copyDepth(Minecraft.getInstance().getMainRenderTarget(), opaqueDepth);
@@ -196,7 +197,11 @@ public final class SubmarineLightRenderer {
         GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, read);
     }
 
-    private static TextureTarget copyDepth(RenderTarget main, TextureTarget target) {
+    static int opaqueDepthTexture() {
+        return opaqueCaptured ? opaqueDepth.getDepthTextureId() : -1;
+    }
+
+    static TextureTarget copyDepth(RenderTarget main, TextureTarget target) {
         if (target == null) target = new TextureTarget(main.width, main.height, true, Minecraft.ON_OSX);
         if (main.isStencilEnabled() && !target.isStencilEnabled()) target.enableStencil();
         if (target.width != main.width || target.height != main.height) {

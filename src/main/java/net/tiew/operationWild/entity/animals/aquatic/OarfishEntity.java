@@ -70,6 +70,7 @@ import org.joml.Vector3f;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -1056,7 +1057,7 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
                 this.entityData.set(COIL_PHASE, COIL_WRAPPED);
                 GUARDIANS.put(target, this);
                 level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.CONDUIT_ACTIVATE, SoundSource.NEUTRAL, 0.9f, 1.3f);
-                level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, target.getX(), target.getY() + 0.2, target.getZ(), 30, 0.6, 0.2, 0.6, 0.1);
+                level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_COLUMN_UP), target.getX(), target.getY() + 0.2, target.getZ(), 30, 0.6, 0.2, 0.6, 0.1);
             } else if (this.coilPhaseTicks > OWAttacksConstants.Oarfish.COIL_APPROACH_MAX_TICKS) {
                 releaseCoil();
             }
@@ -1068,7 +1069,7 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
         Vec3 center = target.position().add(0, target.getBbHeight() * 0.5, 0);
         if (this.coilPhaseTicks % 4 == 0) {
             double angle = this.coilPhaseTicks * 0.45;
-            level.sendParticles(ParticleTypes.BUBBLE, center.x + Math.cos(angle) * 1.1, center.y - 0.6 + (this.coilPhaseTicks % 20) * 0.06,
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), center.x + Math.cos(angle) * 1.1, center.y - 0.6 + (this.coilPhaseTicks % 20) * 0.06,
                     center.z + Math.sin(angle) * 1.1, 3, 0.1, 0.1, 0.1, 0.02);
         }
         if (this.coilPhaseTicks > 0 && this.coilPhaseTicks % OWAttacksConstants.Oarfish.COIL_HEAL_INTERVAL == 0 && target.getHealth() < target.getMaxHealth()) {
@@ -1086,7 +1087,7 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
         this.hurt(source, amount * OWAttacksConstants.Oarfish.COIL_DAMAGE_SHARE);
         if (this.level() instanceof ServerLevel level) {
             Vec3 center = ally.position().add(0, ally.getBbHeight() * 0.5, 0);
-            level.sendParticles(ParticleTypes.SPLASH, center.x, center.y, center.z, 14, 0.5, 0.4, 0.5, 0.2);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), center.x, center.y, center.z, 14, 0.5, 0.4, 0.5, 0.2);
             level.playSound(null, center.x, center.y, center.z, SoundEvents.SHIELD_BLOCK, SoundSource.NEUTRAL, 0.7f, 1.3f);
         }
         return 0f;
@@ -1153,8 +1154,8 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
         int elapsed = OWAttacksConstants.Oarfish.TSUNAMI_TICKS - ticks;
         this.entityData.set(TSUNAMI_TICKS, ticks - 1);
         if (elapsed < OWAttacksConstants.Oarfish.TSUNAMI_CAST_TICK) {
-            level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, this.getX(), this.getY() + 0.3, this.getZ(), 8, 1.4, 0.4, 1.4, 0.15);
-            if (elapsed % 4 == 0) level.sendParticles(ParticleTypes.SPLASH, this.getX(), this.getY() + this.getBbHeight() + 0.4, this.getZ(), 15, 1.5, 0.2, 1.5, 0.2);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_COLUMN_UP), this.getX(), this.getY() + 0.3, this.getZ(), 8, 1.4, 0.4, 1.4, 0.15);
+            if (elapsed % 4 == 0) level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), this.getX(), this.getY() + this.getBbHeight() + 0.4, this.getZ(), 15, 1.5, 0.2, 1.5, 0.2);
             return;
         }
         if (elapsed != OWAttacksConstants.Oarfish.TSUNAMI_CAST_TICK) return;
@@ -1164,7 +1165,7 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
         net.tiew.operationWild.entity.misc.OarfishWaveEntity.spawn(this, new Vec3(at.x, this.getY() + this.getBbHeight() * 0.5, at.z), yaw);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 2.0f, 0.5f);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_RIPTIDE_3.value(), SoundSource.NEUTRAL, 1.4f, 0.55f);
-        level.sendParticles(ParticleTypes.SPLASH, at.x, this.getY() + 1.5, at.z, 80, 2.5, 1.0, 2.5, 0.5);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), at.x, this.getY() + 1.5, at.z, 80, 2.5, 1.0, 2.5, 0.5);
     }
 
 

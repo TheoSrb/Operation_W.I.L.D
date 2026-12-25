@@ -22,6 +22,7 @@ import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.entity.animals.terrestrial.PeacockEntity;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
 import org.joml.Vector3f;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class PeacockFeatherEntity extends Projectile {
 
@@ -135,8 +136,8 @@ public class PeacockFeatherEntity extends Projectile {
     private void spawnTrail(Vec3 velocity) {
         Level level = this.level();
         Vec3 back = velocity.normalize().scale(-0.35);
-        level.addParticle(TRAIL_TEAL, this.getX() + back.x, this.getY() + back.y, this.getZ() + back.z, 0, 0, 0);
-        level.addParticle(TRAIL_GOLD, this.getX() + back.x * 2, this.getY() + back.y * 2, this.getZ() + back.z * 2, 0, 0, 0);
+        level.addParticle(OWSkinFx.tint(this, TRAIL_TEAL), this.getX() + back.x, this.getY() + back.y, this.getZ() + back.z, 0, 0, 0);
+        level.addParticle(OWSkinFx.tint(this, TRAIL_GOLD), this.getX() + back.x * 2, this.getY() + back.y * 2, this.getZ() + back.z * 2, 0, 0, 0);
     }
 
     public float fadeScale(float partialTick) {
@@ -191,8 +192,8 @@ public class PeacockFeatherEntity extends Projectile {
                     ? peacock.getCombatDamage() / peacock.getFeatherDamageDivisor()
                     : 2f;
             hit.hurt(this.damageSources().mobProjectile(this, source instanceof LivingEntity living ? living : null), damage);
-            level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY(), this.getZ(), 6, 0.2, 0.2, 0.2, 0.15);
-            level.sendParticles(TRAIL_TEAL, this.getX(), this.getY(), this.getZ(), 6, 0.2, 0.2, 0.2, 0.02);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), this.getX(), this.getY(), this.getZ(), 6, 0.2, 0.2, 0.2, 0.15);
+            level.sendParticles(OWSkinFx.tint(this, TRAIL_TEAL), this.getX(), this.getY(), this.getZ(), 6, 0.2, 0.2, 0.2, 0.02);
             level.playSound(null, hit.getX(), hit.getY(), hit.getZ(), SoundEvents.ARROW_HIT,
                     SoundSource.NEUTRAL, 0.6f, 1.6f + this.random.nextFloat() * 0.2f);
         }
@@ -207,9 +208,9 @@ public class PeacockFeatherEntity extends Projectile {
             double angle = i * (Math.PI * 2.0 / points);
             double cos = Math.cos(angle);
             double sin = Math.sin(angle);
-            level.sendParticles(HEAL_DUST, target.getX() + cos * radius, target.getY() + 0.1, target.getZ() + sin * radius,
+            level.sendParticles(OWSkinFx.tint(this, HEAL_DUST), target.getX() + cos * radius, target.getY() + 0.1, target.getZ() + sin * radius,
                     0, cos * 0.6, 1.0, sin * 0.6, 0.12);
-            level.sendParticles(HEAL_RING, target.getX() + cos * radius * 1.3, target.getY() + height * (0.2 + 0.6 * (i % 6) / 5.0),
+            level.sendParticles(OWSkinFx.tint(this, HEAL_RING), target.getX() + cos * radius * 1.3, target.getY() + height * (0.2 + 0.6 * (i % 6) / 5.0),
                     target.getZ() + sin * radius * 1.3, 0, -cos, 0.4, -sin, 0.05);
         }
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, target.getX(), target.getY() + height * 0.5, target.getZ(),
@@ -218,7 +219,7 @@ public class PeacockFeatherEntity extends Projectile {
                 12, radius * 0.6, height * 0.35, radius * 0.6, 0.0);
         level.sendParticles(ParticleTypes.HEART, target.getX(), target.getY() + height + 0.35, target.getZ(),
                 healed ? 3 : 1, 0.35, 0.15, 0.35, 0.0);
-        level.sendParticles(HEAL_DUST, this.getX(), this.getY(), this.getZ(), 14, 0.25, 0.25, 0.25, 0.04);
+        level.sendParticles(OWSkinFx.tint(this, HEAL_DUST), this.getX(), this.getY(), this.getZ(), 14, 0.25, 0.25, 0.25, 0.04);
         level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME,
                 SoundSource.NEUTRAL, 1.0f, 1.5f + this.random.nextFloat() * 0.3f);
         if (healed) {
@@ -232,15 +233,15 @@ public class PeacockFeatherEntity extends Projectile {
         super.onHitBlock(result);
         if (this.level() instanceof ServerLevel level) {
             Vec3 at = result.getLocation();
-            level.sendParticles(TRAIL_TEAL, at.x, at.y, at.z, 6, 0.15, 0.15, 0.15, 0.02);
-            level.sendParticles(ParticleTypes.POOF, at.x, at.y, at.z, 2, 0.05, 0.05, 0.05, 0.01);
+            level.sendParticles(OWSkinFx.tint(this, TRAIL_TEAL), at.x, at.y, at.z, 6, 0.15, 0.15, 0.15, 0.02);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), at.x, at.y, at.z, 2, 0.05, 0.05, 0.05, 0.01);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.WOOL_HIT, SoundSource.NEUTRAL, 0.5f, 1.4f);
         }
         this.discard();
     }
 
     private void fade(ServerLevel level) {
-        level.sendParticles(TRAIL_TEAL, this.getX(), this.getY(), this.getZ(), 4, 0.15, 0.15, 0.15, 0.01);
+        level.sendParticles(OWSkinFx.tint(this, TRAIL_TEAL), this.getX(), this.getY(), this.getZ(), 4, 0.15, 0.15, 0.15, 0.01);
         this.discard();
     }
 

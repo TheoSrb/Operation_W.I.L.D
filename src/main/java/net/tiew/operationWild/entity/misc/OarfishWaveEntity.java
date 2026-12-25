@@ -27,8 +27,15 @@ import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
 
 import java.util.HashSet;
 import java.util.Set;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.tiew.operationWild.entity.skin.OWSkinFxSource;
 
-public class OarfishWaveEntity extends Entity {
+public class OarfishWaveEntity extends Entity implements OWSkinFxSource {
+
+    @Override
+    public Entity skinFxSource() {
+        return this.level().getEntity(this.entityData.get(OWNER));
+    }
 
     private static final EntityDataAccessor<Float> YAW = SynchedEntityData.defineId(OarfishWaveEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> OWNER = SynchedEntityData.defineId(OarfishWaveEntity.class, EntityDataSerializers.INT);
@@ -169,7 +176,7 @@ public class OarfishWaveEntity extends Entity {
             } else if (owner.isUltimateFoe(living)) {
                 if (this.struck.add(living.getId())) {
                     living.hurt(source, OWAttacksConstants.Oarfish.TSUNAMI_DAMAGE);
-                    level.sendParticles(ParticleTypes.SPLASH, living.getX(), living.getY() + living.getBbHeight(), living.getZ(), 20, 0.4, 0.4, 0.4, 0.3);
+                    level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), living.getX(), living.getY() + living.getBbHeight(), living.getZ(), 20, 0.4, 0.4, 0.4, 0.3);
                 }
                 Vec3 velocity = living.getDeltaMovement();
                 double along = velocity.dot(heading);
@@ -196,8 +203,8 @@ public class OarfishWaveEntity extends Entity {
         Vec3 side = new Vec3(-heading.z, 0, heading.x);
         for (int i = -5; i <= 5; i++) {
             Vec3 at = front.add(side.scale(i * OWAttacksConstants.Oarfish.WAVE_WIDTH / 11.0));
-            level.sendParticles(ParticleTypes.SPLASH, at.x, at.y + 1.5, at.z, 25, 0.6, 1.2, 0.6, 0.6);
-            level.sendParticles(ParticleTypes.CLOUD, at.x, at.y + 1.0, at.z, 3, 0.5, 0.6, 0.5, 0.04);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), at.x, at.y + 1.5, at.z, 25, 0.6, 1.2, 0.6, 0.6);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), at.x, at.y + 1.0, at.z, 3, 0.5, 0.6, 0.5, 0.04);
         }
         level.playSound(null, front.x, front.y, front.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 2.2f, 0.45f);
         level.playSound(null, front.x, front.y, front.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 0.5f, 1.6f);
@@ -226,16 +233,16 @@ public class OarfishWaveEntity extends Entity {
             double edge = lateral * lateral;
             double crest = height * (1.0 - Math.pow(Math.abs(lateral), 2.6));
             Vec3 at = this.position().add(side.scale(lateral * halfWidth)).add(heading.scale(1.2 - edge * 1.5));
-            this.level().addParticle(ParticleTypes.SPLASH, at.x, at.y + crest * 0.9, at.z, heading.x * 0.3, 0.25, heading.z * 0.3);
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.SPLASH), at.x, at.y + crest * 0.9, at.z, heading.x * 0.3, 0.25, heading.z * 0.3);
             if (i % 2 == 0) {
-                this.level().addParticle(ParticleTypes.FALLING_WATER, at.x + heading.x * 0.6, at.y + crest * 0.7, at.z + heading.z * 0.6, 0, 0, 0);
+                this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.FALLING_WATER), at.x + heading.x * 0.6, at.y + crest * 0.7, at.z + heading.z * 0.6, 0, 0, 0);
             }
             if (i == 0) {
-                this.level().addParticle(ParticleTypes.CLOUD, at.x, at.y + crest, at.z, heading.x * 0.05, 0.03, heading.z * 0.05);
+                this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.CLOUD), at.x, at.y + crest, at.z, heading.x * 0.05, 0.03, heading.z * 0.05);
             }
             if (i < 2) {
                 Vec3 foot = this.position().add(side.scale(lateral * halfWidth)).add(heading.scale(1.8 - edge * 1.5));
-                this.level().addParticle(ParticleTypes.BUBBLE, foot.x, foot.y - 0.3, foot.z, heading.x * 0.2, 0.05, heading.z * 0.2);
+                this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE), foot.x, foot.y - 0.3, foot.z, heading.x * 0.2, 0.05, heading.z * 0.2);
             }
         }
     }

@@ -81,6 +81,7 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.HORIZONTAL_BOOST_MODULE.get());
         basicItem(OWItems.CAPACITOR_MODULE.get());
         basicItem(OWItems.HEAVY_SOLES_MODULE.get());
+        basicItem(OWItems.TERRAIN_SCANNER_MODULE.get());
 
         handheldItem(OWItems.JADE_SWORD);
         handheldItem(OWItems.JADE_PICKAXE);

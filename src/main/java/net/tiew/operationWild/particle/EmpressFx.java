@@ -22,6 +22,7 @@ public final class EmpressFx {
     public static final int THORNS = 14;
     public static final int SKULL = 15;
     public static final int WAVE = 40;
+    public static final int TINTED_SPORE = 64;
 
     public static final int RED = 0xFF3A1E;
     public static final int EARTH = 0xD08A3A;
@@ -59,7 +60,11 @@ public final class EmpressFx {
     }
 
     public static void decal(ServerLevel level, int kind, Vec3 at, double radius, int life, float yaw) {
-        send(level, new EmpressFxOptions(kind, colorOf(kind), (float) radius, Math.max(2, life), yaw), at);
+        decal(level, kind, colorOf(kind), at, radius, life, yaw);
+    }
+
+    public static void decal(ServerLevel level, int kind, int color, Vec3 at, double radius, int life, float yaw) {
+        send(level, new EmpressFxOptions(kind, color, (float) radius, Math.max(2, life), yaw), at);
     }
 
     public static void tracked(ServerLevel level, int kind, Entity target, Vec3 at, double radius, int life, int lockAfter, float yaw) {

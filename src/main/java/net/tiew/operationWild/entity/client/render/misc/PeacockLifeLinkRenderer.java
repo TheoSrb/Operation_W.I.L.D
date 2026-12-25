@@ -32,6 +32,9 @@ import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
 import org.joml.Matrix4f;
 
 import java.util.List;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.tiew.operationWild.entity.client.skin.OWSkinFxTextures;
+import org.jetbrains.annotations.Nullable;
 
 public final class PeacockLifeLinkRenderer {
 
@@ -39,6 +42,8 @@ public final class PeacockLifeLinkRenderer {
 
     private static final float[] DONOR = {1f, 0.3f, 0.3f};
     private static final float[] RECEIVER = {0.36f, 1f, 0.54f};
+    private static final float[] LINK_GLOW = {0.35f, 1f, 0.55f};
+    private static final float[] LINK_CORE = {0.78f, 1f, 0.82f};
     private static final float[] BLOCKED = {0.75f, 0.05f, 0.05f};
     private static final int BLOCKED_TEXT = 0xFF2020;
     private static final int DONOR_TEXT = 0xFF4A4A;
@@ -57,7 +62,7 @@ public final class PeacockLifeLinkRenderer {
     private PeacockLifeLinkRenderer() {
     }
 
-    private record Marker(LivingEntity entity, boolean donor, boolean blocked, float alpha) {}
+    private record Marker(LivingEntity entity, boolean donor, boolean blocked, float alpha, @Nullable OWEntity peacock) {}
 
     public static void render(RenderLevelStageEvent event) {
         Minecraft mc = Minecraft.getInstance();
@@ -90,16 +95,18 @@ public final class PeacockLifeLinkRenderer {
         java.util.List<Marker> markers = new java.util.ArrayList<>();
 
         for (PeacockEntity peacock : peacocks) {
+            float[] glow = OWSkinFx.floats(peacock, LINK_GLOW, false);
+            float[] core = OWSkinFx.floats(peacock, LINK_CORE, true);
             LivingEntity donor = peacock.getLinkDonor();
             LivingEntity receiver = peacock.getLinkReceiver();
 
             if (donor != null) {
                 drawRing(buffer, matrix, donor, partialTick, time, DONOR, 1f);
-                markers.add(new Marker(donor, true, false, 1f));
+                markers.add(new Marker(donor, true, false, 1f, peacock));
             }
             if (receiver != null) {
-                drawRing(buffer, matrix, receiver, partialTick, time, RECEIVER, 1f);
-                markers.add(new Marker(receiver, false, false, 1f));
+                drawRing(buffer, matrix, receiver, partialTick, time, OWSkinFx.floats(peacock, RECEIVER, false), 1f);
+                markers.add(new Marker(receiver, false, false, 1f, peacock));
             }
             int sweepLinkTick = peacock.getSweepLinkTick();
             if (sweepLinkTick > 0) {
@@ -109,8 +116,8 @@ public final class PeacockLifeLinkRenderer {
                 Vec3 origin = center(peacock, partialTick);
                 for (LivingEntity healed : peacock.getSweepLinkedEntities()) {
                     Vec3 target = center(healed, partialTick);
-                    drawRibbon(buffer, matrix, cam, origin, target, time * 1.6f, GLOW_WIDTH * 0.8f, 0.35f, 1f, 0.55f, 0.25f * strength, 0f);
-                    drawRibbon(buffer, matrix, cam, origin, target, time * 1.6f, CORE_WIDTH, 0.8f, 1f, 0.85f, 0.9f * strength, 0f);
+                    drawRibbon(buffer, matrix, cam, origin, target, time * 1.6f, GLOW_WIDTH * 0.8f, glow, 0.25f * strength, 0f);
+                    drawRibbon(buffer, matrix, cam, origin, target, time * 1.6f, CORE_WIDTH, core, 0.9f * strength, 0f);
                 }
             }
 
@@ -118,9 +125,9 @@ public final class PeacockLifeLinkRenderer {
                 float fade = Math.max(0.3f, peacock.linkBlend(partialTick));
                 Vec3 from = center(donor, partialTick);
                 Vec3 to = center(receiver, partialTick);
-                drawRibbon(buffer, matrix, cam, from, to, time, GLOW_WIDTH, 0.35f, 1f, 0.55f, 0.22f * fade, 0f);
-                drawRibbon(buffer, matrix, cam, from, to, time, CORE_WIDTH, 0.75f, 1f, 0.8f, 0.85f * fade, 0f);
-                drawRibbon(buffer, matrix, cam, from, to, time * 1.3f, CORE_WIDTH * 0.6f, 0.55f, 1f, 0.65f, 0.5f * fade, (float) Math.PI);
+                drawRibbon(buffer, matrix, cam, from, to, time, GLOW_WIDTH, glow, 0.22f * fade, 0f);
+                drawRibbon(buffer, matrix, cam, from, to, time, CORE_WIDTH, core, 0.85f * fade, 0f);
+                drawRibbon(buffer, matrix, cam, from, to, time * 1.3f, CORE_WIDTH * 0.6f, glow, 0.5f * fade, (float) Math.PI);
             }
         }
 
@@ -128,8 +135,8 @@ public final class PeacockLifeLinkRenderer {
             boolean asDonor = ridden.getLinkDonorId() < 0;
             boolean blocked = asDonor && !PeacockEntity.canDonate(aimed);
             float blink = blocked ? (Mth.sin(time * 18f) > 0 ? 1f : 0.35f) : pulse;
-            drawRing(buffer, matrix, aimed, partialTick, time, blocked ? BLOCKED : asDonor ? DONOR : RECEIVER, blink);
-            markers.add(new Marker(aimed, asDonor, blocked, blink));
+            drawRing(buffer, matrix, aimed, partialTick, time, blocked ? BLOCKED : asDonor ? DONOR : OWSkinFx.floats(ridden, RECEIVER, false), blink);
+            markers.add(new Marker(aimed, asDonor, blocked, blink, ridden));
         }
 
         MeshData mesh = buffer.build();
@@ -183,14 +190,13 @@ public final class PeacockLifeLinkRenderer {
     }
 
     private static void drawRibbon(BufferBuilder buffer, Matrix4f matrix, Vec3 cam, Vec3 from, Vec3 to, float time,
-                                   float width, float r, float g, float b, float alpha, float phase) {
+                                   float width, float[] color, float alpha, float phase) {
         Vec3 span = to.subtract(from);
         if (span.lengthSqr() < 1.0E-4) return;
         Vec3 direction = span.normalize();
         Vec3 lateral = direction.cross(new Vec3(0, 1, 0));
         if (lateral.lengthSqr() < 1.0E-4) lateral = new Vec3(1, 0, 0);
         lateral = lateral.normalize();
-        float[] color = {r, g, b};
 
         Vec3 previous = null;
         Vec3 previousSide = null;
@@ -234,7 +240,7 @@ public final class PeacockLifeLinkRenderer {
         Matrix4f matrix = pose.last().pose();
 
         int alpha = Mth.clamp((int) (marker.alpha() * 255), 0, 255);
-        VertexConsumer feather = buffers.getBuffer(RenderType.textSeeThrough(FEATHER));
+        VertexConsumer feather = buffers.getBuffer(RenderType.textSeeThrough(OWSkinFxTextures.of(marker.peacock(), FEATHER)));
         texturedQuad(feather, matrix, -22f, -10f, -2f, 10f, marker.blocked() ? alpha / 2 : alpha);
 
         Font font = Minecraft.getInstance().font;
@@ -251,7 +257,7 @@ public final class PeacockLifeLinkRenderer {
             pose.popPose();
             return;
         }
-        int color = (alpha << 24) | ((marker.donor() ? DONOR_TEXT : RECEIVER_TEXT) & 0xFFFFFF);
+        int color = (alpha << 24) | ((marker.donor() ? DONOR_TEXT : OWSkinFx.rgb(marker.peacock(), RECEIVER_TEXT, true)) & 0xFFFFFF);
         pose.pushPose();
         pose.scale(1.6f, 1.6f, 1.6f);
         font.drawInBatch(Component.literal(marker.donor() ? "-❤" : "+❤"), 0f, -4f, color, false,

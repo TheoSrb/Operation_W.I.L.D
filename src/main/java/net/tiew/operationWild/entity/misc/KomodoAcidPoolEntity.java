@@ -26,8 +26,15 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 import java.util.UUID;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.tiew.operationWild.entity.skin.OWSkinFxSource;
 
-public class KomodoAcidPoolEntity extends Entity {
+public class KomodoAcidPoolEntity extends Entity implements OWSkinFxSource {
+
+    @Override
+    public Entity skinFxSource() {
+        return owner();
+    }
 
     private static final DustParticleOptions POOL_ACID = new DustParticleOptions(new Vector3f(0.55f, 0.85f, 0.18f), 1.1f);
     private static final DustParticleOptions POOL_FUME = new DustParticleOptions(new Vector3f(0.70f, 0.78f, 0.30f), 0.8f);
@@ -53,7 +60,7 @@ public class KomodoAcidPoolEntity extends Entity {
             pool.cachedOwner = owner;
         }
         level.addFreshEntity(pool);
-        EmpressFx.decal(level, EmpressFx.SPORE, at.add(0, 0.02, 0), OWAttacksConstants.KomodoDragon.POOL_RADIUS,
+        EmpressFx.decal(level, EmpressFx.SPORE, OWSkinFx.rgb(owner, EmpressFx.TOXIC, false), at.add(0, 0.02, 0), OWAttacksConstants.KomodoDragon.POOL_RADIUS,
                 OWAttacksConstants.KomodoDragon.POOL_DURATION_TICKS, level.random.nextFloat() * 360f);
         return pool;
     }
@@ -93,11 +100,11 @@ public class KomodoAcidPoolEntity extends Entity {
             double distance = Math.sqrt(this.random.nextDouble()) * radius;
             double x = this.getX() + Math.cos(angle) * distance;
             double z = this.getZ() + Math.sin(angle) * distance;
-            level.sendParticles(POOL_ACID, x, this.getY() + 0.08, z, 1, 0.05, 0.0, 0.05, 0.0);
-            level.sendParticles(POOL_FUME, x, this.getY() + 0.25, z, 1, 0.1, 0.15, 0.1, 0.01);
+            level.sendParticles(OWSkinFx.tint(this, POOL_ACID), x, this.getY() + 0.08, z, 1, 0.05, 0.0, 0.05, 0.0);
+            level.sendParticles(OWSkinFx.tint(this, POOL_FUME), x, this.getY() + 0.25, z, 1, 0.1, 0.15, 0.1, 0.01);
         }
         if (life % 12 == 0) {
-            level.sendParticles(ParticleTypes.BUBBLE_POP, this.getX(), this.getY() + 0.1, this.getZ(), 3, radius * 0.5, 0.02, radius * 0.5, 0.0);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_POP), this.getX(), this.getY() + 0.1, this.getZ(), 3, radius * 0.5, 0.02, radius * 0.5, 0.0);
         }
         if (life % 30 == 0) {
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.NEUTRAL, 0.4f, 0.6f);

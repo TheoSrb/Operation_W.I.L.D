@@ -14,6 +14,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.misc.SlothStatus;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.tiew.operationWild.entity.client.skin.OWSkinFxTextures;
+import net.tiew.operationWild.entity.skin.OWCosmeticSkin;
+import net.tiew.operationWild.entity.skin.OWSkinPalettes;
 
 public class SlothStatusLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
 
@@ -22,6 +26,8 @@ public class SlothStatusLayer<T extends LivingEntity, M extends EntityModel<T>> 
     private static final ResourceLocation REWIND_TEXTURE =
             ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/sloth/rewind_overlay.png");
     private static final float FADE_TICKS = 6f;
+    private static final float[] MOSS_SHINE = {235f / 255f, 205f / 255f, 110f / 255f};
+    private static final float[] REWIND_SHINE = {1f, 215f / 255f, 80f / 255f};
 
     public SlothStatusLayer(RenderLayerParent<T, M> parent) {
         super(parent);
@@ -36,15 +42,20 @@ public class SlothStatusLayer<T extends LivingEntity, M extends EntityModel<T>> 
                        float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         if (entity.isInvisible()) return;
 
+        OWCosmeticSkin skin = SlothStatus.skin(entity);
+        OWSkinPalettes.Palette palette = OWSkinFx.palette(skin);
+        float[] shine = palette == null ? MOSS_SHINE : OWSkinFx.floats(palette.light());
+        float[] trail = palette == null ? REWIND_SHINE : OWSkinFx.floats(palette.main());
+
         if (SlothStatus.isActive(entity, SlothStatus.MOSS)) {
             float fade = fade(entity, SlothStatus.MOSS, partialTicks);
             int color = FastColor.ARGB32.color((int) (215 * fade), 255, 255, 255);
-            this.getParentModel().renderToBuffer(poseStack, bufferSource.getBuffer(RenderType.entityTranslucent(MOSS_TEXTURE)),
+            this.getParentModel().renderToBuffer(poseStack, bufferSource.getBuffer(RenderType.entityTranslucent(OWSkinFxTextures.of(skin, MOSS_TEXTURE))),
                     packedLight, OverlayTexture.NO_OVERLAY, color);
             if (!SlothStatus.isActive(entity, SlothStatus.REWIND)) {
                 float clock = entity.level().getGameTime() + partialTicks;
                 float glow = fade * (0.55f + 0.45f * Mth.sin(clock * 0.18f));
-                int shimmer = FastColor.ARGB32.color((int) (255 * glow), (int) (235 * glow), (int) (205 * glow), (int) (110 * glow));
+                int shimmer = FastColor.ARGB32.color((int) (255 * glow), (int) (255 * shine[0] * glow), (int) (255 * shine[1] * glow), (int) (255 * shine[2] * glow));
                 RenderType aura = RenderType.energySwirl(REWIND_TEXTURE, (clock * 0.0025f) % 1f, (clock * 0.012f) % 1f);
                 this.getParentModel().renderToBuffer(poseStack, bufferSource.getBuffer(aura), packedLight, OverlayTexture.NO_OVERLAY, shimmer);
             }
@@ -55,7 +66,7 @@ public class SlothStatusLayer<T extends LivingEntity, M extends EntityModel<T>> 
             float time = ageInTicks;
             float pulse = 0.75f + 0.25f * Mth.sin(time * 0.9f);
             int alpha = (int) (255 * fade * pulse);
-            int color = FastColor.ARGB32.color(alpha, (int) (255 * fade), (int) (215 * fade), (int) (80 * fade));
+            int color = FastColor.ARGB32.color(alpha, (int) (255 * trail[0] * fade), (int) (255 * trail[1] * fade), (int) (255 * trail[2] * fade));
             RenderType swirl = RenderType.energySwirl(REWIND_TEXTURE, (time * 0.004f) % 1f, -(time * 0.045f) % 1f);
             this.getParentModel().renderToBuffer(poseStack, bufferSource.getBuffer(swirl), packedLight, OverlayTexture.NO_OVERLAY, color);
         }

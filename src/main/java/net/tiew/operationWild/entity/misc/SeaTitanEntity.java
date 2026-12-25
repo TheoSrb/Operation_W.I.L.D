@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.tiew.operationWild.client.SubmarineSonar;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.core.OWUtils;
 import org.joml.Matrix4f;
@@ -71,8 +72,10 @@ public class SeaTitanEntity extends Submarine {
     private static final int PUNCH_IMPACT_TICK = 9;
     private static final double PUNCH_REACH = 5.0;
     private static final double PUNCH_WIDTH = 1.0;
-    private static final float PUNCH_DAMAGE = 10.0f;
+    private static final float PUNCH_DAMAGE = 5.0f;
     private static final double PUNCH_KNOCKBACK = 0.9;
+
+    private static final double SCANNER_RANGE = 64.0;
 
     private static final SubmarineLamp[] LAMPS = {
             new SubmarineLamp(1.25, 3.68, 0.8, 0.24f, 4.0f),
@@ -287,6 +290,16 @@ public class SeaTitanEntity extends Submarine {
         if (connected) this.playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.0f, 0.6f);
     }
 
+    @Override
+    protected void triggerAbility(SubmarineModule module) {
+        if (module == SubmarineModule.TERRAIN_SCANNER) playSonarPing(0.75f);
+    }
+
+    @Override
+    protected void onAbilityUsed(SubmarineModule module) {
+        if (module == SubmarineModule.TERRAIN_SCANNER) SubmarineSonar.ping(this, SCANNER_RANGE);
+    }
+
     private boolean canPunch(LivingEntity pilot, LivingEntity target) {
         if (target == this || !target.isAlive() || target instanceof ArmorStand || this.hasPassenger(target)) return false;
         if (target instanceof Player player && (player.isSpectator() || pilot instanceof Player attacker && !attacker.canHarmPlayer(player))) return false;
@@ -405,6 +418,11 @@ public class SeaTitanEntity extends Submarine {
     @Override
     public boolean isEngineAudible(float forward, float strafe, float rise) {
         return this.isInWater() && (thrusting || boostTicks > 0);
+    }
+
+    @Override
+    protected boolean suffersCrashes() {
+        return false;
     }
 
     @Override

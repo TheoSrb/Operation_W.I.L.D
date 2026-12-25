@@ -84,6 +84,7 @@ import org.joml.Vector3f;
 
 import java.util.List;
 import java.util.UUID;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTamable, IOWCarriedCompanion {
     // ==================================================
@@ -693,7 +694,7 @@ public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWT
         double z = this.getZ() + forward.z * reach;
 
         boolean finisher = this.getComboAttack() == 3;
-        level.sendParticles(ParticleTypes.CRIT, x, y, z, finisher ? 9 : 4, 0.2, 0.15, 0.2, finisher ? 0.3 : 0.15);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), x, y, z, finisher ? 9 : 4, 0.2, 0.15, 0.2, finisher ? 0.3 : 0.15);
         if (finisher) level.sendParticles(ParticleTypes.SWEEP_ATTACK, x, y, z, 1, 0, 0, 0, 0);
         level.playSound(null, x, y, z, SoundEvents.PARROT_IMITATE_PHANTOM, SoundSource.NEUTRAL, 0.35f, finisher ? 0.7f : 0.95f + this.random.nextFloat() * 0.15f);
     }
@@ -913,7 +914,7 @@ public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWT
                 SoundSource.NEUTRAL, 0.8f, 1.1f + this.random.nextFloat() * 0.15f);
         if (this.level() instanceof ServerLevel server) {
             Vec3 at = this.position();
-            server.sendParticles(ParticleTypes.POOF, at.x, at.y + 0.1, at.z, 3, 0.15, 0.05, 0.15, 0.01);
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), at.x, at.y + 0.1, at.z, 3, 0.15, 0.05, 0.15, 0.01);
         }
     }
 
@@ -1477,7 +1478,7 @@ public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWT
             Vec3 push = away.add(direction).normalize().scale(force);
             OWUtils.addVelocityResisted(this, target, push.x, Math.max(push.y * 0.4, 0) + Vulture.GUST_LIFT, push.z);
             target.hurtMarked = true;
-            server.sendParticles(ParticleTypes.CLOUD, target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(), 4, 0.2, 0.2, 0.2, 0.04);
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(), 4, 0.2, 0.2, 0.2, 0.04);
         }
 
         Vec3 side = new Vec3(-direction.z, 0, direction.x);
@@ -1496,7 +1497,7 @@ public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWT
             }
         }
         Vec3 puff = origin.add(direction.scale(1.1));
-        server.sendParticles(ParticleTypes.CLOUD, puff.x, puff.y, puff.z, 7, 0.4, 0.25, 0.4, 0.06);
+        server.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), puff.x, puff.y, puff.z, 7, 0.4, 0.25, 0.4, 0.06);
         server.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.BREEZE_SHOOT, SoundSource.NEUTRAL, 0.9f, 1.15f + this.random.nextFloat() * 0.1f);
         server.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.NEUTRAL, 0.5f, 1.3f);
     }

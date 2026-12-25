@@ -34,6 +34,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 @OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(modid = OperationWild.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
@@ -66,9 +67,14 @@ public final class JellyfishLightningRenderer {
 
     private JellyfishLightningRenderer() {}
 
-    private record Bolt(List<Vec3> points, float core, float glow, float alpha, boolean mend) {}
+    private record Tone(float[] core, float[] glow) {}
 
-    private record Wave(Vec3 center, double radius, long seed, float start) {}
+    private record Bolt(List<Vec3> points, float core, float glow, float alpha, Tone tone) {}
+
+    private record Wave(Vec3 center, double radius, long seed, float start, Tone tone) {}
+
+    private static final Tone PLAIN = new Tone(CORE_COLOR, GLOW_COLOR);
+    private static final Tone MENDING = new Tone(MEND_CORE_COLOR, MEND_GLOW_COLOR);
 
     private record MaceShock(int attackerId, int targetId, float start) {}
 
@@ -112,8 +118,8 @@ public final class JellyfishLightningRenderer {
         Matrix4f matrix = pose.last().pose();
 
         BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-        for (Bolt bolt : bolts) tube(buffer, matrix, bolt.points(), bolt.glow(), bolt.mend() ? MEND_GLOW_COLOR : GLOW_COLOR, bolt.alpha() * 0.5f);
-        for (Bolt bolt : bolts) tube(buffer, matrix, bolt.points(), bolt.core(), bolt.mend() ? MEND_CORE_COLOR : CORE_COLOR, bolt.alpha());
+        for (Bolt bolt : bolts) tube(buffer, matrix, bolt.points(), bolt.glow(), bolt.tone().glow(), bolt.alpha() * 0.5f);
+        for (Bolt bolt : bolts) tube(buffer, matrix, bolt.points(), bolt.core(), bolt.tone().core(), bolt.alpha());
         MeshData mesh = buffer.build();
         if (mesh != null) {
             RenderSystem.setShader(GameRenderer::getPositionColorShader);
@@ -131,11 +137,15 @@ public final class JellyfishLightningRenderer {
         pose.popPose();
     }
 
+    private static Tone tone(JellyfishEntity jellyfish) {
+        return new Tone(OWSkinFx.floats(jellyfish, CORE_COLOR, true), OWSkinFx.floats(jellyfish, GLOW_COLOR, false));
+    }
+
     private static void trackWave(JellyfishEntity jellyfish, float now) {
         int count = jellyfish.getShockwaveCount();
         Integer seen = SEEN_WAVES.put(jellyfish.getId(), count);
         if (seen == null || count <= seen) return;
-        WAVES.add(new Wave(jellyfish.bellPosition(1f), JellyfishEntity.SHOCKWAVE_RADIUS, jellyfish.getId() * 31L + count, now));
+        WAVES.add(new Wave(jellyfish.bellPosition(1f), JellyfishEntity.SHOCKWAVE_RADIUS, jellyfish.getId() * 31L + count, now, tone(jellyfish)));
     }
 
     private static void collectWaves(float now, List<Bolt> bolts) {
@@ -153,12 +163,12 @@ public final class JellyfishLightningRenderer {
             double radius = wave.radius() * eased;
             if (radius < 0.2) continue;
             RandomSource random = RandomSource.create(wave.seed() * 7919L + (long) (age * 50f / RESEED_MS));
-            ring(random, wave.center(), radius, 0.0, alpha, bolts);
-            ring(random, wave.center(), radius * 0.72, -0.5, alpha * 0.7f, bolts);
+            ring(random, wave.center(), radius, 0.0, alpha, wave.tone(), bolts);
+            ring(random, wave.center(), radius * 0.72, -0.5, alpha * 0.7f, wave.tone(), bolts);
         }
     }
 
-    private static void ring(RandomSource random, Vec3 center, double radius, double drop, float alpha, List<Bolt> bolts) {
+    private static void ring(RandomSource random, Vec3 center, double radius, double drop, float alpha, Tone tone, List<Bolt> bolts) {
         List<Vec3> points = new ArrayList<>(WAVE_SEGMENTS + 1);
         Vec3 first = null;
         for (int i = 0; i < WAVE_SEGMENTS; i++) {
@@ -170,12 +180,12 @@ public final class JellyfishLightningRenderer {
             points.add(point);
         }
         points.add(first);
-        bolts.add(new Bolt(points, CORE_WIDTH * 1.4f, GLOW_WIDTH * 1.6f, alpha, false));
+        bolts.add(new Bolt(points, CORE_WIDTH * 1.4f, GLOW_WIDTH * 1.6f, alpha, tone));
         for (int i = 0; i < 6; i++) {
             double angle = random.nextDouble() * Math.PI * 2;
             Vec3 foot = center.add(Math.cos(angle) * radius, drop, Math.sin(angle) * radius);
             Vec3 tip = foot.add((random.nextDouble() - 0.5) * 0.5, 0.4 + random.nextDouble() * 0.8, (random.nextDouble() - 0.5) * 0.5);
-            bolts.add(new Bolt(jag(random, foot, tip, 3, 0.15), CORE_WIDTH, GLOW_WIDTH, alpha * 0.8f, false));
+            bolts.add(new Bolt(jag(random, foot, tip, 3, 0.15), CORE_WIDTH, GLOW_WIDTH, alpha * 0.8f, tone));
         }
     }
 
@@ -183,6 +193,7 @@ public final class JellyfishLightningRenderer {
         boolean ownFirstPerson = jellyfish.getCarrier() == mc.player && mc.options.getCameraType().isFirstPerson();
         float charge = Math.min(1f, Math.max(jellyfish.electricGlow(partial), jellyfish.isArcActive() ? 1f : 0f));
         double scale = jellyfish.renderScale();
+        Tone tone = tone(jellyfish);
         Vec3 bell = jellyfish.bellPosition(partial);
         if (!jellyfish.isCarried()) bell = bell.add(0, -jellyfish.landBlend(partial) * BEACHED_DROP * scale, 0);
 
@@ -198,7 +209,7 @@ public final class JellyfishLightningRenderer {
                         ? bell.add((random.nextDouble() - 0.5) * 0.9 * scale, -(0.35 + random.nextDouble() * 0.95) * scale, (random.nextDouble() - 0.5) * 0.9 * scale)
                         : bell.add(onShell(random, 0.5 * scale, -0.2, 0.6));
                 bolts.add(new Bolt(jag(random, start, end, 4, 0.12 * scale), CRAWL_CORE_WIDTH * (float) scale,
-                        CRAWL_GLOW_WIDTH * (float) scale, charge, false));
+                        CRAWL_GLOW_WIDTH * (float) scale, charge, tone));
             }
         }
 
@@ -207,10 +218,10 @@ public final class JellyfishLightningRenderer {
                 : bell.add(0, -0.3 * scale, 0);
 
         if (jellyfish.isArcActive()) {
-            boolean mend = jellyfish.isMending();
+            Tone arc = jellyfish.isMending() ? MENDING : tone;
             int[] chain = jellyfish.getArcChain();
             if (chain.length == 0) {
-                strike(random, from, jellyfish.getArcPoint(), 1f, mend, bolts);
+                strike(random, from, jellyfish.getArcPoint(), 1f, arc, bolts);
                 return;
             }
             Vec3 link = from;
@@ -218,7 +229,7 @@ public final class JellyfishLightningRenderer {
                 Entity target = mc.level.getEntity(chain[i]);
                 if (target == null || !target.isAlive()) break;
                 Vec3 to = aimOn(random, target);
-                strike(random, link, to, 1f - JellyfishEntity.ARC_CHAIN_FALLOFF * i, mend, bolts);
+                strike(random, link, to, 1f - JellyfishEntity.ARC_CHAIN_FALLOFF * i, arc, bolts);
                 link = to;
             }
             return;
@@ -226,14 +237,14 @@ public final class JellyfishLightningRenderer {
 
         Entity target = mc.level.getEntity(jellyfish.getShockTargetId());
         if (target == null || !target.isAlive() || charge < 0.25f) return;
-        strike(random, from, aimOn(random, target), charge, false, bolts);
+        strike(random, from, aimOn(random, target), charge, tone, bolts);
 
         if (jellyfish.getShockTimer() > JellyfishEntity.SHOCK_TICKS - 4) {
             Vec3 center = target.getBoundingBox().getCenter();
             double reach = Math.max(target.getBbWidth(), target.getBbHeight()) * 0.6;
             for (int i = 0; i < 3; i++) {
                 Vec3 out = center.add(onShell(random, reach, -1, 1));
-                bolts.add(new Bolt(jag(random, center, out, 4, reach * 0.25), CORE_WIDTH * 0.8f, GLOW_WIDTH * 0.7f, charge, false));
+                bolts.add(new Bolt(jag(random, center, out, 4, reach * 0.25), CORE_WIDTH * 0.8f, GLOW_WIDTH * 0.7f, charge, tone));
             }
         }
     }
@@ -254,7 +265,7 @@ public final class JellyfishLightningRenderer {
             float fade = Mth.clamp((MACE_TICKS - age) / (MACE_TICKS - MACE_ARC_TICKS), 0f, 1f);
 
             if (age <= MACE_ARC_TICKS && mc.level.getEntity(shock.attackerId()) instanceof LivingEntity attacker) {
-                strike(random, maceHead(mc, camera, attacker, partial), aimOn(random, target).add(drift), 1f, false, bolts);
+                strike(random, maceHead(mc, camera, attacker, partial), aimOn(random, target).add(drift), 1f, PLAIN, bolts);
             }
 
             Vec3 center = target.getBoundingBox().getCenter().add(drift);
@@ -265,7 +276,7 @@ public final class JellyfishLightningRenderer {
             double reach = Math.max(target.getBbWidth(), target.getBbHeight()) * 0.6;
             for (int i = 0; i < 3; i++) {
                 Vec3 out = center.add(onShell(random, reach, -1, 1));
-                bolts.add(new Bolt(jag(random, center, out, 4, reach * 0.25), CORE_WIDTH * 0.8f, GLOW_WIDTH * 0.7f, 1f, false));
+                bolts.add(new Bolt(jag(random, center, out, 4, reach * 0.25), CORE_WIDTH * 0.8f, GLOW_WIDTH * 0.7f, 1f, PLAIN));
             }
         }
     }
@@ -279,7 +290,7 @@ public final class JellyfishLightningRenderer {
         double high = Mth.clamp(low + (random.nextDouble() - 0.5) * 1.2, -0.9, 0.9);
         Vec3 start = center.add(Math.cos(angle) * width, low * height, Math.sin(angle) * width);
         Vec3 end = center.add(Math.cos(angle + turn) * width, high * height, Math.sin(angle + turn) * width);
-        return new Bolt(jag(random, start, end, 5, Math.min(0.3, start.distanceTo(end) * 0.16)), CORE_WIDTH, GLOW_WIDTH, alpha, false);
+        return new Bolt(jag(random, start, end, 5, Math.min(0.3, start.distanceTo(end) * 0.16)), CORE_WIDTH, GLOW_WIDTH, alpha, PLAIN);
     }
 
     private static Vec3 maceHead(Minecraft mc, Camera camera, LivingEntity attacker, float partial) {
@@ -303,18 +314,18 @@ public final class JellyfishLightningRenderer {
                 (random.nextDouble() - 0.5) * target.getBbWidth() * 0.6);
     }
 
-    private static void strike(RandomSource random, Vec3 from, Vec3 to, float alpha, boolean mend, List<Bolt> bolts) {
+    private static void strike(RandomSource random, Vec3 from, Vec3 to, float alpha, Tone tone, List<Bolt> bolts) {
         double distance = from.distanceTo(to);
         if (distance > STRIKE_RANGE || distance < 0.05) return;
         int segments = Mth.clamp((int) (distance * 3), 3, 12);
         List<Vec3> main = jag(random, from, to, segments, Math.min(0.35, distance * 0.14));
-        bolts.add(new Bolt(main, CORE_WIDTH, GLOW_WIDTH, alpha, mend));
+        bolts.add(new Bolt(main, CORE_WIDTH, GLOW_WIDTH, alpha, tone));
         if (random.nextInt(2) == 0 && main.size() > 2) {
             Vec3 root = main.get(1 + random.nextInt(main.size() - 2));
             Vec3 direction = to.subtract(from).normalize();
             Vec3 tip = root.add(direction.scale(0.2 + random.nextDouble() * 0.4))
                     .add((random.nextDouble() - 0.5) * 0.6, (random.nextDouble() - 0.5) * 0.6, (random.nextDouble() - 0.5) * 0.6);
-            bolts.add(new Bolt(jag(random, root, tip, 3, 0.08), CORE_WIDTH * 0.7f, GLOW_WIDTH * 0.6f, alpha * 0.8f, mend));
+            bolts.add(new Bolt(jag(random, root, tip, 3, 0.08), CORE_WIDTH * 0.7f, GLOW_WIDTH * 0.6f, alpha * 0.8f, tone));
         }
     }
 

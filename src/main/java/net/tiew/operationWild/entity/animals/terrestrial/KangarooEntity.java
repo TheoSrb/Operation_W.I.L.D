@@ -72,6 +72,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.UUID;
 import net.tiew.operationWild.entity.taming.OWSedationImpact;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRideable, IOWGrabberEntity, PlayerRideableJumping, NeutralMob {
 
@@ -777,10 +778,10 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
         int elapsed = DROWN_WINDUP_TICKS - left;
 
         if (elapsed % 4 == 0 && this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.SPLASH,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH),
                     this.getX(), this.getY() + 0.1, this.getZ(),
                     8, 0.6, 0.05, 0.6, 0.12);
-            serverLevel.sendParticles(ParticleTypes.BUBBLE,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE),
                     victim.getX(), victim.getY() + victim.getBbHeight() * 0.5, victim.getZ(),
                     4, 0.3, 0.3, 0.3, 0.02);
         }
@@ -881,7 +882,7 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
                 OWSounds.LEG_HURT.get(), SoundSource.NEUTRAL, 1.0f, 1.6f);
 
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.SPLASH,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH),
                     victim.getX(), victim.getY() + victim.getBbHeight() * 0.5, victim.getZ(),
                     40, 0.5, 0.4, 0.5, 0.25);
         }
@@ -931,10 +932,10 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
         }
 
         if (this.level() instanceof ServerLevel serverLevel && timeout % 3 == 0) {
-            serverLevel.sendParticles(ParticleTypes.BUBBLE,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE),
                     victim.getX(), victim.getY() + victim.getBbHeight() * 0.7, victim.getZ(),
                     6, 0.3, 0.35, 0.3, 0.02);
-            serverLevel.sendParticles(ParticleTypes.SPLASH,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH),
                     this.getX(), this.getY() + 0.1, this.getZ(),
                     4, 0.5, 0.05, 0.5, 0.06);
         }
@@ -999,7 +1000,7 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
         }
 
         if (this.level() instanceof ServerLevel serverLevel && this.tickCount % 15 == 0) {
-            serverLevel.sendParticles(ParticleTypes.SPLASH,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH),
                     this.getX(), this.getY() + this.getBbHeight() * 0.85, this.getZ(),
                     2, 0.25, 0.15, 0.25, 0.01);
         }
@@ -1359,7 +1360,7 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
             for (int i = 0; i < 4; i++) {
                 double a = this.random.nextDouble() * Math.PI * 2.0;
                 double r = 0.9 + this.random.nextDouble() * 0.8;
-                this.level().addParticle(dust,
+                this.level().addParticle(OWSkinFx.tint(this, dust),
                         this.getX() + Math.cos(a) * r, this.getY() + 0.1, this.getZ() + Math.sin(a) * r,
                         Math.cos(a) * 0.12, 0.14, Math.sin(a) * 0.12);
             }
@@ -1379,9 +1380,9 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
             double py = this.getY() + this.random.nextDouble() * height;
             double vx = -Math.sin(a) * (diving ? 0.55 : 0.35);
             double vz = Math.cos(a) * (diving ? 0.55 : 0.35);
-            this.level().addParticle(ParticleTypes.CLOUD, px, py, pz, vx, diving ? 0.18 : 0.04, vz);
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.CLOUD), px, py, pz, vx, diving ? 0.18 : 0.04, vz);
             if (diving && this.random.nextInt(2) == 0) {
-                this.level().addParticle(ParticleTypes.CRIT, px, py, pz, vx * 0.5, 0.1, vz * 0.5);
+                this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.CRIT), px, py, pz, vx * 0.5, 0.1, vz * 0.5);
             }
         }
 
@@ -1397,9 +1398,9 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
             double px = this.getX() + (this.random.nextDouble() - 0.5) * spread;
             double pz = this.getZ() + (this.random.nextDouble() - 0.5) * spread;
             double py = this.getY() - 0.15 - this.random.nextDouble() * 0.5;
-            this.level().addParticle(ParticleTypes.CLOUD, px, py, pz, 0.0, -0.55, 0.0);
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.CLOUD), px, py, pz, 0.0, -0.55, 0.0);
             if (this.random.nextInt(2) == 0) {
-                this.level().addParticle(ParticleTypes.CRIT, px, py, pz,
+                this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.CRIT), px, py, pz,
                         (this.random.nextDouble() - 0.5) * 0.2, -0.35, (this.random.nextDouble() - 0.5) * 0.2);
             }
         }
@@ -1424,7 +1425,7 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
             double a = baseAngle + (Math.PI * 2.0 * i) / points;
             double px = this.getX() + Math.cos(a) * radius;
             double pz = this.getZ() + Math.sin(a) * radius;
-            this.level().addParticle(ParticleTypes.CRIT, px, groundY, pz,
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.CRIT), px, groundY, pz,
                     -Math.sin(a) * 0.18, 0.04 + 0.1 * closeness, Math.cos(a) * 0.18);
         }
 
@@ -1436,7 +1437,7 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
         for (int i = 0; i < inner; i++) {
             double a = this.random.nextDouble() * Math.PI * 2.0;
             double r = radius * (0.15 + this.random.nextDouble() * 0.5);
-            this.level().addParticle(dust,
+            this.level().addParticle(OWSkinFx.tint(this, dust),
                     this.getX() + Math.cos(a) * r, groundY, this.getZ() + Math.sin(a) * r,
                     0.0, 0.08 + 0.22 * closeness, 0.0);
         }
@@ -1449,7 +1450,7 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
             serverLevel.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ground),
                     this.getX(), this.getY() + 0.1, this.getZ(), 120, 1.2, 0.1, 1.2, 0.45);
         }
-        serverLevel.sendParticles(ParticleTypes.CLOUD,
+        serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD),
                 this.getX(), this.getY() + 0.1, this.getZ(), 40, 1.4, 0.05, 1.4, 0.2);
         serverLevel.sendParticles(ParticleTypes.SWEEP_ATTACK,
                 this.getX(), this.getY() + 0.4, this.getZ(), 8, 1.2, 0.1, 1.2, 0.0);
@@ -1506,7 +1507,7 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
                     24, radius * 0.6, 0.15, radius * 0.6, 0.0);
             serverLevel.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX(), this.getY() + 0.5, this.getZ(),
                     30, radius * 0.6, 0.2, radius * 0.6, 0.1);
-            serverLevel.sendParticles(ParticleTypes.CLOUD, this.getX(), this.getY() + 0.1, this.getZ(),
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), this.getX(), this.getY() + 0.1, this.getZ(),
                     60, radius * 0.65, 0.05, radius * 0.65, 0.15);
             BlockParticleOption dirtParticle = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DIRT.defaultBlockState());
             serverLevel.sendParticles(dirtParticle, this.getX(), this.getY() + 0.1, this.getZ(),
@@ -1517,7 +1518,7 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
                 double angle = (Math.PI * 2.0 * i) / ringPoints;
                 double rx = this.getX() + Math.cos(angle) * radius;
                 double rz = this.getZ() + Math.sin(angle) * radius;
-                serverLevel.sendParticles(ParticleTypes.CLOUD, rx, this.getY() + 0.25, rz,
+                serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), rx, this.getY() + 0.25, rz,
                         2, 0.1, 0.1, 0.1, 0.03);
                 serverLevel.sendParticles(dirtParticle, rx, this.getY() + 0.1, rz,
                         3, 0.15, 0.1, 0.15, 0.12);
@@ -1536,14 +1537,14 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
         double z = this.getZ() + look.z * 2.0;
         BlockParticleOption particleOption = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DIRT.defaultBlockState());
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(particleOption, x, this.getY(), z, 60, 1.0, 0.1, 1.0, 0.25);
+            serverLevel.sendParticles(OWSkinFx.tint(this, particleOption), x, this.getY(), z, 60, 1.0, 0.1, 1.0, 0.25);
         } else {
             AABB area = new AABB(x - 1.0, this.getY() - 0.1, z - 1.0, x + 1.0, this.getY() + 0.2, z + 1.0);
             for (int i = 0; i < 60; i++) {
                 double px = area.minX + Math.random() * (area.maxX - area.minX);
                 double py = area.minY + Math.random() * (area.maxY - area.minY);
                 double pz = area.minZ + Math.random() * (area.maxZ - area.minZ);
-                this.level().addParticle(particleOption, px, py, pz, 0, 0.1, 0);
+                this.level().addParticle(OWSkinFx.tint(this, particleOption), px, py, pz, 0, 0.1, 0);
             }
         }
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ROOTED_DIRT_HIT, SoundSource.AMBIENT, 1.0f, 1.0f);

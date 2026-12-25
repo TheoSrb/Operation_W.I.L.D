@@ -82,6 +82,7 @@ public class OWItems {
     public static final DeferredHolder<Item, Item> MOTHER_BEACON_MODULE = ITEMS.register("mother_beacon_module", () -> new SubmarineModuleItem(SubmarineModule.MOTHER_BEACON, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> HEAVY_SOLES_MODULE = ITEMS.register("heavy_soles_module", () -> new SubmarineModuleItem(SubmarineModule.HEAVY_SOLES, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> CAPACITOR_MODULE = ITEMS.register("capacitor_module", () -> new SubmarineModuleItem(SubmarineModule.CAPACITOR, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> TERRAIN_SCANNER_MODULE = ITEMS.register("terrain_scanner_module", () -> new SubmarineModuleItem(SubmarineModule.TERRAIN_SCANNER, new Item.Properties().stacksTo(1)));
 
 
     public static final DeferredHolder<Item, Item> JADE_SWORD = ITEMS.register("jade_sword", () -> new SwordItem(OWToolsTiers.JADE,  new Item.Properties().attributes(SwordItem.createAttributes(OWToolsTiers.JADE, 3, -2.4f))));

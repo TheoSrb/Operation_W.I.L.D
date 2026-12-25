@@ -16,6 +16,8 @@ import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.animals.terrestrial.SlothEntity;
 import net.tiew.operationWild.entity.client.model.SlothModel;
 import net.tiew.operationWild.entity.client.render.SlothRenderer;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.tiew.operationWild.entity.client.skin.OWSkinFxTextures;
 
 public class SlothLayer extends RenderLayer<SlothEntity, SlothModel<SlothEntity>> {
 
@@ -38,7 +40,7 @@ public class SlothLayer extends RenderLayer<SlothEntity, SlothModel<SlothEntity>
                        float netHeadYaw, float headPitch) {
         if (sloth.hasAmmoInSlot()) {
             ResourceLocation moss = sloth.isMossLoaded() ? MOSS_FULL : MOSS_PICKED;
-            this.getParentModel().renderToBuffer(poseStack, bufferSource.getBuffer(RenderType.entityCutoutNoCull(moss)),
+            this.getParentModel().renderToBuffer(poseStack, bufferSource.getBuffer(RenderType.entityCutoutNoCull(OWSkinFxTextures.of(sloth, moss))),
                     packedLight, OverlayTexture.NO_OVERLAY, -1);
         }
 
@@ -55,7 +57,7 @@ public class SlothLayer extends RenderLayer<SlothEntity, SlothModel<SlothEntity>
         poseStack.scale(BALL_SCALE * wobble, BALL_SCALE * (2f - wobble), BALL_SCALE * wobble);
         poseStack.mulPose(Axis.YP.rotationDegrees(ageInTicks * 9f));
         poseStack.translate(-0.5, -0.5, -0.5);
-        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(Blocks.MOSS_BLOCK.defaultBlockState(), poseStack, bufferSource,
+        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(OWSkinFx.block(sloth, Blocks.MOSS_BLOCK.defaultBlockState()), poseStack, bufferSource,
                 packedLight, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
     }

@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.client.model.KodiakModel;
 import net.tiew.operationWild.entity.client.render.KodiakRenderer;
+import net.tiew.operationWild.entity.client.skin.model.OWSkinRenderer;
 import net.tiew.operationWild.entity.animals.terrestrial.KodiakEntity;
 import net.tiew.operationWild.entity.variants.KodiakVariant;
 
@@ -24,6 +25,8 @@ public class KodiakSkins extends RenderLayer<KodiakEntity, KodiakModel<KodiakEnt
 
     @Override
     public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight, KodiakEntity kodiak, float v, float v1, float v2, float v3, float v4, float v5) {
+        if (OWSkinRenderer.replacesBody(kodiak)) return;
+
         if (kodiak.getVariant() == KodiakVariant.SKIN_GOLD) {
             renderOverlay(poseStack, multiBufferSource, SKIN_GOLD_GLOWING_TEXTURE, true, packedLight);
         }

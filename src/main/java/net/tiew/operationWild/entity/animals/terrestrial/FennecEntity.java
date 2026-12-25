@@ -79,6 +79,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class FennecEntity extends OWEntity implements IOWEntity, IOWTamable, IOWCarriedCompanion {
 
@@ -701,7 +702,7 @@ public class FennecEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
 
     private void bonk() {
         if (this.level() instanceof ServerLevel server) {
-            server.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + 0.2, this.getZ(), 6, 0.15, 0.15, 0.15, 0.2);
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), this.getX(), this.getY() + 0.2, this.getZ(), 6, 0.15, 0.15, 0.15, 0.2);
             server.playSound(null, this.getX(), this.getY(), this.getZ(), OWSounds.FENNEC_HURT.get(), SoundSource.NEUTRAL, 0.5f, 1.4f);
         }
         beginReturn(true);
@@ -752,7 +753,7 @@ public class FennecEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
         target.invulnerableTime = 0;
         target.hurt(this.damageSources().mobAttack(this), this.getCombatDamage() * Fennec.POUNCE_SCRATCH_DAMAGE);
         if (this.level() instanceof ServerLevel server) {
-            server.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + 0.15, this.getZ(), 4, 0.12, 0.12, 0.12, 0.15);
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), this.getX(), this.getY() + 0.15, this.getZ(), 4, 0.12, 0.12, 0.12, 0.15);
         }
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(), OWSounds.FENNEC_SCRATCH.get(), SoundSource.NEUTRAL, 0.5f,
                 1.4f + this.random.nextFloat() * 0.3f);

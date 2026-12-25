@@ -23,8 +23,15 @@ import net.tiew.operationWild.entity.animals.terrestrial.SlothEntity;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants.Sloth;
 import net.tiew.operationWild.sound.OWSounds;
 import org.joml.Vector3f;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.tiew.operationWild.entity.skin.OWSkinFxSource;
 
-public class SlothRewindDialEntity extends Entity {
+public class SlothRewindDialEntity extends Entity implements OWSkinFxSource {
+
+    @Override
+    public Entity skinFxSource() {
+        return this.level().getEntity(this.entityData.get(SLOTH_ID));
+    }
 
     public static final int STATE_TRACE = 0;
     public static final int STATE_STRIKE = 1;
@@ -133,8 +140,8 @@ public class SlothRewindDialEntity extends Entity {
             double angle = trace * Mth.TWO_PI;
             double x = this.getX() + Math.sin(angle) * radius;
             double z = this.getZ() - Math.cos(angle) * radius;
-            this.level().addParticle(PEN, x, y + 0.05, z, 0, 0.02, 0);
-            this.level().addParticle(ParticleTypes.END_ROD, x, y + 0.1, z, 0, 0.03, 0);
+            this.level().addParticle(OWSkinFx.tint(this, PEN), x, y + 0.05, z, 0, 0.02, 0);
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.END_ROD), x, y + 0.1, z, 0, 0.03, 0);
             return;
         }
         float spin = spinProgress(1f);
@@ -142,11 +149,11 @@ public class SlothRewindDialEntity extends Entity {
         for (int i = 0; i < count; i++) {
             double angle = random.nextDouble() * Mth.TWO_PI;
             double r = Math.sqrt(random.nextDouble()) * radius;
-            this.level().addParticle(SAND, this.getX() + Math.sin(angle) * r, y, this.getZ() - Math.cos(angle) * r, 0, 0.06 + spin * 0.08, 0);
+            this.level().addParticle(OWSkinFx.tint(this, SAND), this.getX() + Math.sin(angle) * r, y, this.getZ() - Math.cos(angle) * r, 0, 0.06 + spin * 0.08, 0);
         }
         if (random.nextInt(3) == 0) {
             double angle = random.nextDouble() * Mth.TWO_PI;
-            this.level().addParticle(MOSS, this.getX() + Math.sin(angle) * radius, y + 0.1, this.getZ() - Math.cos(angle) * radius, 0, 0.03, 0);
+            this.level().addParticle(OWSkinFx.tint(this, MOSS), this.getX() + Math.sin(angle) * radius, y + 0.1, this.getZ() - Math.cos(angle) * radius, 0, 0.03, 0);
         }
     }
 
@@ -158,13 +165,13 @@ public class SlothRewindDialEntity extends Entity {
             double angle = i * (Mth.TWO_PI / 44);
             double x = this.getX() + Math.sin(angle) * radius;
             double z = this.getZ() - Math.cos(angle) * radius;
-            this.level().addParticle(PEN, x, y, z, 0, 0.1, 0);
-            if (i % 2 == 0) this.level().addParticle(ParticleTypes.END_ROD, x, y, z, Math.sin(angle) * 0.05, 0.12 + random.nextDouble() * 0.1, -Math.cos(angle) * 0.05);
+            this.level().addParticle(OWSkinFx.tint(this, PEN), x, y, z, 0, 0.1, 0);
+            if (i % 2 == 0) this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.END_ROD), x, y, z, Math.sin(angle) * 0.05, 0.12 + random.nextDouble() * 0.1, -Math.cos(angle) * 0.05);
         }
         for (int i = 0; i < 24; i++) {
             double angle = random.nextDouble() * Mth.TWO_PI;
             double r = Math.sqrt(random.nextDouble()) * radius;
-            this.level().addParticle(ParticleTypes.ENCHANT, this.getX() + Math.sin(angle) * r, y + 1.5, this.getZ() - Math.cos(angle) * r, 0, -1.2, 0);
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.ENCHANT), this.getX() + Math.sin(angle) * r, y + 1.5, this.getZ() - Math.cos(angle) * r, 0, -1.2, 0);
         }
     }
 

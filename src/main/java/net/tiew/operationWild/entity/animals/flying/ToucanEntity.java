@@ -71,6 +71,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.UUID;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class ToucanEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTamable, IOWCarriedCompanion {
     // ==================================================
@@ -741,7 +742,7 @@ public class ToucanEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
                 SoundSource.NEUTRAL, 0.7f, 1.2f + this.random.nextFloat() * 0.15f);
         if (this.level() instanceof ServerLevel server) {
             Vec3 at = this.position();
-            server.sendParticles(ParticleTypes.POOF, at.x, at.y + 0.1, at.z, 3, 0.15, 0.05, 0.15, 0.01);
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), at.x, at.y + 0.1, at.z, 3, 0.15, 0.05, 0.15, 0.01);
         }
     }
 
@@ -943,7 +944,7 @@ public class ToucanEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         this.level().playSound(null, carrier.getX(), carrier.getY(), carrier.getZ(), SoundEvents.BREEZE_JUMP, SoundSource.PLAYERS, 0.8f, 1.3f);
         this.level().playSound(null, carrier.getX(), carrier.getY(), carrier.getZ(), SoundEvents.PARROT_AMBIENT, SoundSource.NEUTRAL, 1.0f, 1.45f);
         if (this.level() instanceof ServerLevel server) {
-            server.sendParticles(ParticleTypes.CLOUD, carrier.getX(), carrier.getY() + 0.1, carrier.getZ(), 14, 0.45, 0.05, 0.45, 0.06);
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), carrier.getX(), carrier.getY() + 0.1, carrier.getZ(), 14, 0.45, 0.05, 0.45, 0.06);
             BlockState under = carrier.getBlockStateOn();
             if (!under.isAir()) {
                 server.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, under),
@@ -974,12 +975,12 @@ public class ToucanEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
                         0.7f, 1.4f + this.random.nextFloat() * 0.3f);
             }
             if (this.level() instanceof ServerLevel server && liftRiseTicks % 2 == 0) {
-                server.sendParticles(ParticleTypes.CLOUD, carrier.getX(), carrier.getY() - 0.2, carrier.getZ(), 2, 0.25, 0.05, 0.25, 0.01);
+                server.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), carrier.getX(), carrier.getY() - 0.2, carrier.getZ(), 2, 0.25, 0.05, 0.25, 0.01);
             }
             if (arrived || liftStuckTicks >= Toucan.LIFT_STUCK_TICKS || liftRiseTicks >= Toucan.LIFT_MAX_RISE_TICKS) {
                 this.entityData.set(LIFT_PHASE, LIFT_HOVER);
                 if (this.level() instanceof ServerLevel server) {
-                    server.sendParticles(ParticleTypes.CLOUD, carrier.getX(), carrier.getY() + 1.9, carrier.getZ(), 10, 0.6, 0.1, 0.6, 0.04);
+                    server.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), carrier.getX(), carrier.getY() + 1.9, carrier.getZ(), 10, 0.6, 0.1, 0.6, 0.04);
                 }
                 this.level().playSound(null, carrier.getX(), carrier.getY() + 1.8, carrier.getZ(), SoundEvents.PARROT_AMBIENT, SoundSource.NEUTRAL, 1.0f, 1.6f);
             }
@@ -1083,7 +1084,7 @@ public class ToucanEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         this.level().playSound(null, carrier.getX(), carrier.getY() + 1.8, carrier.getZ(), SoundEvents.PARROT_FLY, SoundSource.PLAYERS, 1.1f, 1.0f);
         this.level().playSound(null, carrier.getX(), carrier.getY() + 1.8, carrier.getZ(), SoundEvents.PHANTOM_FLAP, SoundSource.PLAYERS, 0.5f, 1.6f);
         if (this.level() instanceof ServerLevel server) {
-            server.sendParticles(ParticleTypes.CLOUD, carrier.getX(), carrier.getY() + 1.4, carrier.getZ(), 6, 0.5, 0.1, 0.5, 0.02);
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), carrier.getX(), carrier.getY() + 1.4, carrier.getZ(), 6, 0.5, 0.1, 0.5, 0.02);
         }
         return true;
     }
@@ -1203,7 +1204,7 @@ public class ToucanEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
         playSerenadeChirp(beak, pitch, steps >= 2 ? 0.7f : 0.5f);
         if (this.level() instanceof ServerLevel server) {
             double color = Mth.clamp((serenadeSemitone(note) + 12) / 24.0, 0.0, 1.0);
-            server.sendParticles(ParticleTypes.NOTE, beak.x, beak.y + 0.3, beak.z, 0, color, 0.0, 0.0, 1.0);
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.NOTE), beak.x, beak.y + 0.3, beak.z, 0, color, 0.0, 0.0, 1.0);
         }
     }
 
@@ -1225,7 +1226,7 @@ public class ToucanEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
             }
         }
         if (this.level() instanceof ServerLevel server && age % 3 == 1) {
-            server.sendParticles(ParticleTypes.NOTE, beak.x + (this.random.nextDouble() - 0.5) * 0.6, beak.y + 0.4,
+            server.sendParticles(OWSkinFx.tint(this, ParticleTypes.NOTE), beak.x + (this.random.nextDouble() - 0.5) * 0.6, beak.y + 0.4,
                     beak.z + (this.random.nextDouble() - 0.5) * 0.6, 0, this.random.nextInt(25) / 24.0, 0.0, 0.0, 1.0);
         }
 
@@ -1234,7 +1235,7 @@ public class ToucanEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
             double radius = (age - Toucan.SERENADE_WAVE_TICK) / (double) SERENADE_RING_TICKS * Toucan.SERENADE_RADIUS;
             for (int i = 0; i < SERENADE_RING_NOTES; i++) {
                 double angle = i / (double) SERENADE_RING_NOTES * Math.PI * 2.0 + age * 0.2;
-                server.sendParticles(ParticleTypes.NOTE, carrier.getX() + Math.cos(angle) * radius, carrier.getY() + 1.0,
+                server.sendParticles(OWSkinFx.tint(this, ParticleTypes.NOTE), carrier.getX() + Math.cos(angle) * radius, carrier.getY() + 1.0,
                         carrier.getZ() + Math.sin(angle) * radius, 0, (i % 25) / 24.0, 0.0, 0.0, 1.0);
             }
         }
@@ -1251,7 +1252,7 @@ public class ToucanEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
 
     private void noteBurst(LivingEntity target) {
         if (!(this.level() instanceof ServerLevel server)) return;
-        server.sendParticles(ParticleTypes.NOTE, target.getX(), target.getY() + target.getBbHeight() + 0.4, target.getZ(),
+        server.sendParticles(OWSkinFx.tint(this, ParticleTypes.NOTE), target.getX(), target.getY() + target.getBbHeight() + 0.4, target.getZ(),
                 0, this.random.nextInt(25) / 24.0, 0.0, 0.0, 1.0);
     }
 

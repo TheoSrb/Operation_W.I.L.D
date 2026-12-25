@@ -75,6 +75,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import net.tiew.operationWild.entity.taming.OWSedationImpact;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class GorillaEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRideable, NeutralMob {
     // ==================================================
@@ -682,7 +683,7 @@ public class GorillaEntity extends OWEntity implements IOWEntity, IOWTamable, IO
             serverLevel.sendParticles(debris, px, y, pz, 4, 0.2, 0.05, 0.2, 0.18);
         }
         serverLevel.sendParticles(debris, cx, y, cz, 30, radius * 0.4, 0.1, radius * 0.4, 0.3);
-        serverLevel.sendParticles(ParticleTypes.POOF, cx, y + 0.2, cz, 14, radius * 0.35, 0.1, radius * 0.35, 0.04);
+        serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), cx, y + 0.2, cz, 14, radius * 0.35, 0.1, radius * 0.35, 0.04);
 
         this.level().playSound(null, cx, y, cz, SoundEvents.ROOTED_DIRT_BREAK, SoundSource.HOSTILE, 1.4f, 0.6f);
         this.level().playSound(null, cx, y, cz, SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, SoundSource.HOSTILE, 0.6f, 0.55f);

@@ -74,6 +74,7 @@ import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.platform.OWPlatform;
 import net.tiew.operationWild.entity.platform.OWPlatformProfile;
 import java.util.Set;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -552,8 +553,8 @@ public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         double x = this.getX() + forward.x * reach;
         double z = this.getZ() + forward.z * reach;
 
-        level.sendParticles(ParticleTypes.POOF, x, this.getY() + 0.2, z, this.getComboAttack() == 3 ? 12 : 6, 0.4, 0.05, 0.4, 0.04);
-        level.sendParticles(ParticleTypes.CRIT, x, this.getY() + 0.8, z, this.getComboAttack() == 3 ? 12 : 5, 0.3, 0.3, 0.3, 0.25);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), x, this.getY() + 0.2, z, this.getComboAttack() == 3 ? 12 : 6, 0.4, 0.05, 0.4, 0.04);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), x, this.getY() + 0.8, z, this.getComboAttack() == 3 ? 12 : 5, 0.3, 0.3, 0.3, 0.25);
     }
 
     @Override
@@ -829,8 +830,8 @@ public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         double x = target.getX();
         double z = target.getZ();
         double mid = target.getY() + target.getBbHeight() * 0.5;
-        level.sendParticles(BLESSING_DUST, x, target.getY() + target.getBbHeight() + 0.3, z, 4, 0.25, 0.4, 0.25, 0.0);
-        level.sendParticles(ParticleTypes.END_ROD, x, mid, z, 3, 0.35, 0.5, 0.35, 0.03);
+        level.sendParticles(OWSkinFx.tint(this, BLESSING_DUST), x, target.getY() + target.getBbHeight() + 0.3, z, 4, 0.25, 0.4, 0.25, 0.0);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.END_ROD), x, mid, z, 3, 0.35, 0.5, 0.35, 0.03);
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, mid, z, 2, 0.4, 0.4, 0.4, 0.0);
         if (this.tickCount % 20 < OWAttacksConstants.Giraffe.BLESSING_PULSE_TICKS) {
             level.sendParticles(ParticleTypes.HEART, x, target.getY() + target.getBbHeight() + 0.4, z, 1, 0.3, 0.2, 0.3, 0.0);
@@ -913,7 +914,7 @@ public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IO
             for (LivingEntity ally : getSentinelLinkedEntities()) {
                 if (ally.getHealth() >= ally.getMaxHealth()) continue;
                 ally.heal(heal);
-                level.sendParticles(SENTINEL_DUST, ally.getX(), ally.getY() + ally.getBbHeight() * 0.6, ally.getZ(), 4, 0.3, 0.3, 0.3, 0.01);
+                level.sendParticles(OWSkinFx.tint(this, SENTINEL_DUST), ally.getX(), ally.getY() + ally.getBbHeight() * 0.6, ally.getZ(), 4, 0.3, 0.3, 0.3, 0.01);
             }
         }
     }
@@ -927,12 +928,12 @@ public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         double radius = sentinelRadius();
         for (int i = 0; i < 48; i++) {
             float angle = i / 48f * Mth.TWO_PI;
-            level.sendParticles(SENTINEL_DUST, this.getX() + Mth.cos(angle) * 2.5, this.getY() + 0.2, this.getZ() + Mth.sin(angle) * 2.5,
+            level.sendParticles(OWSkinFx.tint(this, SENTINEL_DUST), this.getX() + Mth.cos(angle) * 2.5, this.getY() + 0.2, this.getZ() + Mth.sin(angle) * 2.5,
                     1, 0, 0.05, 0, 0.0);
-            level.sendParticles(ParticleTypes.END_ROD, this.getX() + Mth.cos(angle) * radius * 0.5, this.getY() + 0.3,
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.END_ROD), this.getX() + Mth.cos(angle) * radius * 0.5, this.getY() + 0.3,
                     this.getZ() + Mth.sin(angle) * radius * 0.5, 1, 0, 0.1, 0, 0.02);
         }
-        level.sendParticles(ParticleTypes.POOF, this.getX(), this.getY() + 0.1, this.getZ(), 30, 1.5, 0.1, 1.5, 0.08);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), this.getX(), this.getY() + 0.1, this.getZ(), 30, 1.5, 0.1, 1.5, 0.08);
         playSoundAt(this, SoundEvents.GENERIC_EXPLODE.value(), 0.5f, 1.6f);
         playSoundAt(this, SoundEvents.BEACON_POWER_SELECT, 1.5f, 0.9f);
         playSoundAt(this, SoundEvents.AMETHYST_BLOCK_RESONATE, 1.5f, 0.7f);
@@ -953,7 +954,7 @@ public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IO
             if (candidate instanceof Player player && (player.isCreative() || player.isSpectator())) continue;
             sentinelLinked.add(candidate.getId());
             purgeHarmfulEffects(candidate);
-            level.sendParticles(ParticleTypes.END_ROD, candidate.getX(), candidate.getY() + candidate.getBbHeight() * 0.5, candidate.getZ(),
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.END_ROD), candidate.getX(), candidate.getY() + candidate.getBbHeight() * 0.5, candidate.getZ(),
                     10, 0.3, 0.4, 0.3, 0.04);
             playSoundAt(candidate, SoundEvents.AMETHYST_CLUSTER_PLACE, 0.8f, 1.5f);
         }
@@ -993,7 +994,7 @@ public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IO
         this.hurt(this.damageSources().magic(), amount);
         level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, ally.getX(), ally.getY() + ally.getBbHeight() * 0.5, ally.getZ(),
                 30, 0.4, 0.6, 0.4, 0.3);
-        level.sendParticles(SENTINEL_DUST, this.getX(), this.getY() + this.getBbHeight() * 0.8, this.getZ(), 20, 0.6, 0.6, 0.6, 0.02);
+        level.sendParticles(OWSkinFx.tint(this, SENTINEL_DUST), this.getX(), this.getY() + this.getBbHeight() * 0.8, this.getZ(), 20, 0.6, 0.6, 0.6, 0.02);
         playSoundAt(ally, SoundEvents.TOTEM_USE, 0.6f, 1.4f);
     }
 
@@ -1014,12 +1015,12 @@ public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IO
                 Vec3 to = ally.position().add(0, ally.getBbHeight() * 0.6, 0);
                 double t = this.random.nextDouble();
                 Vec3 at = origin.add(to.subtract(origin).scale(t));
-                this.level().addParticle(SENTINEL_DUST, at.x, at.y + Math.sin(t * Math.PI) * 0.8, at.z, 0, 0, 0);
+                this.level().addParticle(OWSkinFx.tint(this, SENTINEL_DUST), at.x, at.y + Math.sin(t * Math.PI) * 0.8, at.z, 0, 0, 0);
             }
         }
         if (isBlessing() && this.tickCount % 2 == 0) {
             Vec3 horns = hornTop();
-            this.level().addParticle(ParticleTypes.END_ROD, horns.x, horns.y, horns.z,
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.END_ROD), horns.x, horns.y, horns.z,
                     (this.random.nextDouble() - 0.5) * 0.05, 0.05, (this.random.nextDouble() - 0.5) * 0.05);
         }
     }

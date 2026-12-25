@@ -168,6 +168,7 @@ public class OWCreativeTabs {
                         output.accept(OWItems.HORIZONTAL_BOOST_MODULE.get());
                         output.accept(OWItems.CAPACITOR_MODULE.get());
                         output.accept(OWItems.HEAVY_SOLES_MODULE.get());
+                        output.accept(OWItems.TERRAIN_SCANNER_MODULE.get());
                         output.accept(OWItems.SEABUG.get());
                         output.accept(OWItems.SEABUG_COCKPIT.get());
                         output.accept(OWItems.SEABUG_HULL.get());

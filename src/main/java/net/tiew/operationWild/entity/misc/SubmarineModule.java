@@ -27,7 +27,8 @@ public enum SubmarineModule {
     OXYGEN_HALO(Fleet.CRAWLER),
     MOTHER_BEACON(Fleet.CRAWLER),
     HEAVY_SOLES(Fleet.TITAN),
-    CAPACITOR(Fleet.TITAN);
+    CAPACITOR(Fleet.TITAN),
+    TERRAIN_SCANNER(Fleet.TITAN, 0, 300);
 
     public static final int ABILITY_SLOTS = 2;
     private static final int PASSIVE = -1;

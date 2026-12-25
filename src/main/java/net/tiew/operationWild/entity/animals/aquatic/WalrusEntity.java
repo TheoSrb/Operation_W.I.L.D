@@ -80,6 +80,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -609,9 +610,9 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
         double z = this.getZ() + forward.z * reach;
 
         if (this.getComboAttack() == 3) {
-            level.sendParticles(ParticleTypes.POOF, x, this.getY() + 0.5, z, 12, 0.5, 0.3, 0.5, 0.06);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), x, this.getY() + 0.5, z, 12, 0.5, 0.3, 0.5, 0.06);
         } else {
-            level.sendParticles(ParticleTypes.CRIT, x, this.getY() + 0.8, z, 7, 0.4, 0.3, 0.4, 0.2);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), x, this.getY() + 0.8, z, 7, 0.4, 0.3, 0.4, 0.2);
         }
         level.playSound(null, x, this.getY(), z, SoundEvents.POLAR_BEAR_WARNING, SoundSource.NEUTRAL, 0.6f, 0.7f + this.random.nextFloat() * 0.15f);
     }
@@ -852,7 +853,7 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
             level.playSound(null, centre.x, centre.y, centre.z, SoundEvents.CROSSBOW_SHOOT, SoundSource.NEUTRAL, 1.2f, 0.6f);
             level.playSound(null, centre.x, centre.y, centre.z, SoundEvents.BREEZE_WIND_CHARGE_BURST, SoundSource.NEUTRAL, Mth.lerp(force, 0.5f, 1.2f), 0.8f);
         }
-        level.sendParticles(ParticleTypes.POOF, centre.x, centre.y, centre.z, 14 + (int) (20 * force), 1.1, 0.7, 1.1, 0.12);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), centre.x, centre.y, centre.z, 14 + (int) (20 * force), 1.1, 0.7, 1.1, 0.12);
         if (released > 0) EmpressFx.wave(level, this.position().add(0, 0.15, 0), Mth.lerp(force, 3.0f, 5.0f), WAVE_BLUBBER_COLOR, 10);
 
         repelAround(level, force);
@@ -1017,7 +1018,7 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
         Vec3 forward = Vec3.directionFromRotation(0f, this.yBodyRot);
         double lift = Mth.lerp(Math.min(1f, tick / 12f), 0.9, 2.6);
         Vec3 tusks = this.position().add(forward.scale(1.1)).add(0, lift, 0);
-        level.sendParticles(ParticleTypes.SNOWFLAKE, tusks.x, tusks.y, tusks.z, 4, 0.3, 0.25, 0.3, 0.02);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SNOWFLAKE), tusks.x, tusks.y, tusks.z, 4, 0.3, 0.25, 0.3, 0.02);
         if (tick == 8) level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_HURT_FREEZE, SoundSource.NEUTRAL, 1.0f, 0.5f);
     }
 
@@ -1026,9 +1027,9 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
         wallCentre = this.position();
         Vec3 at = wallCentre.add(wallForward.scale(1.5));
 
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState()),
+        level.sendParticles(OWSkinFx.tint(this, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState())),
                 at.x, at.y + 0.2, at.z, 40, 0.6, 0.1, 0.6, 0.3);
-        level.sendParticles(ParticleTypes.POOF, at.x, at.y + 0.1, at.z, 14, 0.7, 0.05, 0.7, 0.08);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), at.x, at.y + 0.1, at.z, 14, 0.7, 0.05, 0.7, 0.08);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.NEUTRAL, 1.4f, 0.8f);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 1.2f, 0.4f);
         EmpressFx.wave(level, at.add(0, 0.15, 0), OWAttacksConstants.Walrus.WALL_RADIUS + 1.0, WAVE_ICE_COLOR, 14);
@@ -1075,8 +1076,8 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
 
         Vec3 head = frostPoint(level, slot, outward, to);
         if (head == null) return;
-        level.sendParticles(ParticleTypes.SNOWFLAKE, head.x, head.y + 0.12, head.z, 3, 0.12, 0.06, 0.12, 0.03);
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState()),
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SNOWFLAKE), head.x, head.y + 0.12, head.z, 3, 0.12, 0.06, 0.12, 0.03);
+        level.sendParticles(OWSkinFx.tint(this, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState())),
                 head.x, head.y + 0.1, head.z, 3, 0.12, 0.03, 0.12, 0.1);
         if (tick % 3 == slot % 3) {
             level.playSound(null, head.x, head.y, head.z, SoundEvents.POWDER_SNOW_STEP, SoundSource.NEUTRAL, 0.7f, 0.7f + 0.06f * tick);
@@ -1088,7 +1089,7 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
         if (centre == null) return;
         spawnFrost(level, centre, OWAttacksConstants.Walrus.FROST_SPOT_RADIUS, frostLifetime(), this.random.nextDouble() * Math.PI * 2.0);
         scatterFrost(level, centre, OWAttacksConstants.Walrus.FROST_SPOT_RADIUS, OWAttacksConstants.Walrus.FROST_SPOT_PATCHES);
-        level.sendParticles(ParticleTypes.SNOWFLAKE, centre.x, centre.y + 0.15, centre.z, 8, 0.4, 0.05, 0.4, 0.05);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SNOWFLAKE), centre.x, centre.y + 0.15, centre.z, 8, 0.4, 0.05, 0.4, 0.05);
         level.playSound(null, centre.x, centre.y, centre.z, SoundEvents.PLAYER_HURT_FREEZE, SoundSource.NEUTRAL, 0.35f, 1.3f);
     }
 
@@ -1105,7 +1106,7 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
     }
 
     private void spawnFrost(ServerLevel level, Vec3 at, double size, int lifetime, double yaw) {
-        level.sendParticles(OWParticles.FROST_PATCH.get(), at.x, at.y, at.z, 0, size, lifetime, yaw, 1.0);
+        level.sendParticles(OWSkinFx.tint(this, OWParticles.FROST_PATCH.get()), at.x, at.y, at.z, 0, size, lifetime, yaw, 1.0);
     }
 
     private int frostLifetime() {
@@ -1192,7 +1193,7 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
         Vec3 to = spike.position().add(0, spike.getSpikeHeight() * 0.5, 0);
         for (int i = 1; i <= 6; i++) {
             Vec3 at = from.lerp(to, i / 6.0);
-            level.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y, at.z, 1, 0.05, 0.05, 0.05, 0.0);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SNOWFLAKE), at.x, at.y, at.z, 1, 0.05, 0.05, 0.05, 0.0);
         }
     }
 

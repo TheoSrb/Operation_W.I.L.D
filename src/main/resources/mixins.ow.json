@@ -9,6 +9,8 @@
     "defaultRequire": 1
   },
   "client": [
+    "LayerDefinitionAccessor",
+    "PartDefinitionAccessor",
     "ItemInHandLayerMixin",
     "PlayerAttackMixin",
     "PlayerModelRotationMixin",
@@ -30,6 +32,7 @@
     "RemotePilotLevelRendererMixin",
     "SlothMossFreezeRendererMixin",
     "SonarGlowMixin",
+    "SonarEchoMixin",
     "AbyssalVisionLightMixin",
     "ScarletHorizonMixin",
     "TranceDanceModelMixin",

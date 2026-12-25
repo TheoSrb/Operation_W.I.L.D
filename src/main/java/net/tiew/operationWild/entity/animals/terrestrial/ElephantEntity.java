@@ -43,6 +43,8 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.tiew.operationWild.entity.skin.OWCosmeticSkin;
+import net.tiew.operationWild.entity.skin.OWCosmeticSkins;
 import net.tiew.operationWild.entity.breakout.OWBreakLevel;
 import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.core.OWPlacedBlocks;
@@ -96,6 +98,7 @@ import java.util.UUID;
 
 import static net.tiew.operationWild.core.OWUtils.RANDOM;
 import net.tiew.operationWild.entity.taming.OWSedationImpact;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class ElephantEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRideable {
 
@@ -949,7 +952,7 @@ public class ElephantEntity extends OWEntity implements IOWEntity, IOWTamable, I
                 .add(forward.scale(1.75 * this.getScale()))
                 .add(side.scale(0.55 * sign * this.getScale()))
                 .add(0, this.getBbHeight() * 0.68, 0);
-        this.level().addParticle(ParticleTypes.DRIPPING_HONEY, temple.x, temple.y, temple.z, 0.0, 0.0, 0.0);
+        this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.DRIPPING_HONEY), temple.x, temple.y, temple.z, 0.0, 0.0, 0.0);
     }
 
     public float getDisplayBlend(float partial) { return Mth.lerp(partial, displayBlendO, displayBlend); }
@@ -1069,6 +1072,8 @@ public class ElephantEntity extends OWEntity implements IOWEntity, IOWTamable, I
     }
 
     public net.minecraft.core.particles.ParticleOptions skinParticle() {
+        OWCosmeticSkin skin = OWCosmeticSkins.of(this);
+        if (skin != null && skin.theme() != null) return skin.theme().particle();
         ElephantVariant variant = this.getVariant();
         if (variant == ElephantVariant.Cosmetics.GOLD.variant) return GOLD_DUST;
         if (variant == ElephantVariant.Cosmetics.DEMON.variant) return ParticleTypes.FLAME;
@@ -1081,7 +1086,7 @@ public class ElephantEntity extends OWEntity implements IOWEntity, IOWTamable, I
         net.minecraft.core.particles.ParticleOptions particle = skinParticle();
         if (particle == null) return;
 
-        serverLevel.sendParticles(particle, x, y, z, count, spread, spread * 0.6, spread, speed);
+        serverLevel.sendParticles(OWSkinFx.tint(this, particle), x, y, z, count, spread, spread * 0.6, spread, speed);
     }
 
     private void fellTree(ServerLevel serverLevel, BlockPos origin) {
@@ -1610,7 +1615,7 @@ public class ElephantEntity extends OWEntity implements IOWEntity, IOWTamable, I
             serverLevel.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ground),
                     side.x, side.y + 0.1, side.z, 36, this.getBbWidth() * 0.3, 0.05, this.getBbWidth() * 0.3, 0.18);
         }
-        serverLevel.sendParticles(ParticleTypes.POOF, side.x, side.y + 0.2, side.z, 6, 0.5, 0.05, 0.5, 0.02);
+        serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), side.x, side.y + 0.2, side.z, 6, 0.5, 0.05, 0.5, 0.02);
     }
 
     /**
@@ -2922,7 +2927,7 @@ public class ElephantEntity extends OWEntity implements IOWEntity, IOWTamable, I
             serverLevel.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ground),
                     front.x, front.y + 0.1, front.z, 40, this.getBbWidth() * 0.35, 0.05, this.getBbWidth() * 0.35, 0.15);
         }
-        serverLevel.sendParticles(ParticleTypes.POOF, front.x, front.y + 0.2, front.z, 8, 0.6, 0.05, 0.6, 0.02);
+        serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), front.x, front.y + 0.2, front.z, 8, 0.6, 0.05, 0.6, 0.02);
     }
 
     public float yawTowards(Vec3 point) {

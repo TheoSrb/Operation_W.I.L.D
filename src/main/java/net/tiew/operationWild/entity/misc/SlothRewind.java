@@ -121,17 +121,17 @@ public final class SlothRewind {
         if (sloth.isAlly(victim) || SlothEntity.isBoss(victim) || REPLAYS.containsKey(victim)) return false;
 
         SlothMossFreeze.release(victim);
-        return begin(level, victim, Sloth.REWIND_REPLAY_TICKS);
+        return begin(level, victim, Sloth.REWIND_REPLAY_TICKS, sloth);
     }
 
-    public static boolean startSelf(Player carrier) {
+    public static boolean startSelf(Player carrier, SlothEntity sloth) {
         if (!(carrier.level() instanceof ServerLevel level)) return false;
         if (!carrier.isAlive() || carrier.isSpectator() || carrier.isPassenger() || REPLAYS.containsKey(carrier)) return false;
-        if (!begin(level, carrier, Sloth.REWIND_SELF_REPLAY_TICKS)) return false;
+        if (!begin(level, carrier, Sloth.REWIND_SELF_REPLAY_TICKS, sloth)) return false;
         for (net.minecraft.world.entity.Entity passenger : carrier.getIndirectPassengers()) {
             if (!(passenger instanceof LivingEntity living)) continue;
             HISTORY.remove(living);
-            SlothStatus.mark(living, SlothStatus.REWIND, Sloth.REWIND_SELF_REPLAY_TICKS + 2);
+            SlothStatus.mark(living, SlothStatus.REWIND, Sloth.REWIND_SELF_REPLAY_TICKS + 2, sloth);
         }
         double y = carrier.getY() + carrier.getBbHeight() * 0.5;
         level.sendParticles(REWIND_END_DUST, carrier.getX(), y, carrier.getZ(), 24, 0.5, 0.6, 0.5, 0.0);
@@ -141,7 +141,7 @@ public final class SlothRewind {
         return true;
     }
 
-    private static boolean begin(ServerLevel level, LivingEntity victim, int duration) {
+    private static boolean begin(ServerLevel level, LivingEntity victim, int duration, SlothEntity sloth) {
         History history = HISTORY.get(victim);
         List<Frame> path = new ArrayList<>();
         List<Vitals> vitals = new ArrayList<>();
@@ -166,7 +166,7 @@ public final class SlothRewind {
         }
         HISTORY.remove(victim);
 
-        SlothStatus.mark(victim, SlothStatus.REWIND, duration + 2);
+        SlothStatus.mark(victim, SlothStatus.REWIND, duration + 2, sloth);
         level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), OWSounds.SLOTH_REWIND_VICTIM.get(), SoundSource.NEUTRAL, 1.0f,
                 0.9f + level.random.nextFloat() * 0.2f);
         return true;

@@ -36,8 +36,15 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.tiew.operationWild.entity.skin.OWSkinFxSource;
 
-public class MantaVortexEntity extends Entity {
+public class MantaVortexEntity extends Entity implements OWSkinFxSource {
+
+    @Override
+    public Entity skinFxSource() {
+        return this.level().getEntity(getOwnerId());
+    }
 
     public static final int PHASE_SPINNING = 0;
     public static final int PHASE_IMPLODING = 1;
@@ -332,11 +339,11 @@ public class MantaVortexEntity extends Entity {
         double height = getVortexHeight();
         for (int i = 0; i < 7; i++) {
             double y = this.getY() + height * (i + 0.5) / 7.0;
-            level.sendParticles(ParticleTypes.BUBBLE, this.getX(), y, this.getZ(), 45, 1.8, 0.5, 1.8, 0.7);
-            level.sendParticles(ParticleTypes.BUBBLE_POP, this.getX(), y, this.getZ(), 20, 1.5, 0.5, 1.5, 0.4);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), this.getX(), y, this.getZ(), 45, 1.8, 0.5, 1.8, 0.7);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_POP), this.getX(), y, this.getZ(), 20, 1.5, 0.5, 1.5, 0.4);
         }
-        level.sendParticles(ParticleTypes.SPLASH, this.getX(), this.getY() + height + 0.2, this.getZ(), 240, 2.6, 0.5, 2.6, 0.9);
-        level.sendParticles(ParticleTypes.BUBBLE_POP, this.getX(), this.getY() + height + 0.6, this.getZ(), 60, 2.4, 0.8, 2.4, 0.06);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), this.getX(), this.getY() + height + 0.2, this.getZ(), 240, 2.6, 0.5, 2.6, 0.9);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_POP), this.getX(), this.getY() + height + 0.6, this.getZ(), 60, 2.4, 0.8, 2.4, 0.06);
         level.playSound(null, this.getX(), this.getY() + 2, this.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 2.0f, 1.3f);
         level.playSound(null, this.getX(), this.getY() + height, this.getZ(), SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 2.5f, 0.6f);
         level.playSound(null, this.getX(), this.getY() + height, this.getZ(), SoundEvents.TRIDENT_RIPTIDE_3.value(), SoundSource.NEUTRAL, 2.0f, 1.1f);
@@ -381,7 +388,7 @@ public class MantaVortexEntity extends Entity {
             double x = this.getX() + Math.cos(angle) * radius;
             double z = this.getZ() + Math.sin(angle) * radius;
             double speed = 0.32;
-            this.level().addParticle(ParticleTypes.BUBBLE, x, this.getY() + ratio * height, z,
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE), x, this.getY() + ratio * height, z,
                     -Math.sin(angle) * speed - Math.cos(angle) * 0.06, -0.03, Math.cos(angle) * speed - Math.sin(angle) * 0.06);
         }
         if (this.tickCount % 2 == 1) spawnSurfaceFoam(height, turn);
@@ -393,7 +400,7 @@ public class MantaVortexEntity extends Entity {
         for (int i = 0; i < 6; i++) {
             double angle = turn + i * Math.PI / 3.0;
             double radius = radiusAt(height, 1.0) * (0.5 + 0.5 * this.random.nextDouble());
-            this.level().addParticle(ParticleTypes.SPLASH, this.getX() + Math.cos(angle) * radius, y + 0.1, this.getZ() + Math.sin(angle) * radius,
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.SPLASH), this.getX() + Math.cos(angle) * radius, y + 0.1, this.getZ() + Math.sin(angle) * radius,
                     -Math.sin(angle) * 0.3, 0.1, Math.cos(angle) * 0.3);
         }
     }

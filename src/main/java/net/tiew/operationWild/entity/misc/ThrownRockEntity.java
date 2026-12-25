@@ -31,6 +31,8 @@ import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
 import org.jetbrains.annotations.Nullable;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.minecraft.world.item.ItemStack;
 
 public class ThrownRockEntity extends ThrowableItemProjectile {
 
@@ -75,6 +77,7 @@ public class ThrownRockEntity extends ThrowableItemProjectile {
     public ThrownRockEntity(Level level, LivingEntity thrower, float impactDamage) {
         super(OWEntityRegistry.THROWN_ROCK.get(), thrower, level);
         this.impactDamage = impactDamage;
+        this.setItem(new ItemStack(OWSkinFx.block(thrower, Blocks.COBBLESTONE.defaultBlockState()).getBlock()));
     }
 
     @Override
@@ -138,8 +141,7 @@ public class ThrownRockEntity extends ThrowableItemProjectile {
             Vec3 motion = this.getDeltaMovement();
             for (int i = 0; i < 2; i++) {
                 double back = 0.35 * i;
-                this.level().addParticle(
-                        new BlockParticleOption(ParticleTypes.BLOCK, Blocks.COBBLESTONE.defaultBlockState()),
+                this.level().addParticle(OWSkinFx.tint(this, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.COBBLESTONE.defaultBlockState())),
                         this.getX() - motion.x * back,
                         this.getY() - motion.y * back,
                         this.getZ() - motion.z * back,
@@ -239,14 +241,14 @@ public class ThrownRockEntity extends ThrowableItemProjectile {
 
         serverLevel.sendParticles(rubble, x, y + 0.15, z, 95, radius * 0.35, 0.20, radius * 0.35, 0.38);
         serverLevel.sendParticles(dirt, x, y + 0.05, z, 55, radius * 0.5, 0.12, radius * 0.5, 0.30);
-        serverLevel.sendParticles(ParticleTypes.CLOUD, x, y + 0.2, z, 24, radius * 0.4, 0.08, radius * 0.4, 0.05);
+        serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), x, y + 0.2, z, 24, radius * 0.4, 0.08, radius * 0.4, 0.05);
 
         for (int i = 0; i < IMPACT_RING_POINTS; i++) {
             double angle = (Math.PI * 2.0 * i) / IMPACT_RING_POINTS;
             double rx = x + Math.cos(angle) * radius * 0.85;
             double rz = z + Math.sin(angle) * radius * 0.85;
             serverLevel.sendParticles(dirt, rx, y + 0.08, rz, 3, 0.12, 0.06, 0.12, 0.10);
-            serverLevel.sendParticles(ParticleTypes.CLOUD, rx, y + 0.15, rz, 1, 0.08, 0.04, 0.08, 0.015);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), rx, y + 0.15, rz, 1, 0.08, 0.04, 0.08, 0.015);
         }
 
         SoundType soundType = struck.getSoundType(this.level(), struckPos, this);

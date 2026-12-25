@@ -33,8 +33,16 @@ import net.tiew.operationWild.entity.bosses.OWBossTarget;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Set;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.tiew.operationWild.entity.skin.OWSkinFxSource;
 
-public class WalrusIceSpikeEntity extends Entity implements OWBossTarget {
+public class WalrusIceSpikeEntity extends Entity implements OWBossTarget, OWSkinFxSource {
+
+    @Override
+    public Entity skinFxSource() {
+        return this.owner != null ? this.owner : this.level().getEntity(this.entityData.get(OWNER_ID));
+    }
+
 
     public static final float WIDTH = 1.45f;
     public static final float MODEL_HEIGHT = 3.4f;
@@ -51,6 +59,7 @@ public class WalrusIceSpikeEntity extends Entity implements OWBossTarget {
     private static final EntityDataAccessor<Float> HEALTH = SynchedEntityData.defineId(WalrusIceSpikeEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> HITS = SynchedEntityData.defineId(WalrusIceSpikeEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> MELTING = SynchedEntityData.defineId(WalrusIceSpikeEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> OWNER_ID = SynchedEntityData.defineId(WalrusIceSpikeEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> PRIMED = SynchedEntityData.defineId(WalrusIceSpikeEntity.class, EntityDataSerializers.BOOLEAN);
 
     private @Nullable WalrusEntity owner;
@@ -72,6 +81,7 @@ public class WalrusIceSpikeEntity extends Entity implements OWBossTarget {
     public static WalrusIceSpikeEntity spawn(ServerLevel level, WalrusEntity owner, Vec3 at, Vec3 outward, float height) {
         WalrusIceSpikeEntity spike = new WalrusIceSpikeEntity(OWEntityRegistry.WALRUS_ICE_SPIKE.get(), level);
         spike.owner = owner;
+        spike.entityData.set(OWNER_ID, owner.getId());
         spike.outward = outward;
         spike.entityData.set(VARIANT, level.random.nextInt(VARIANTS));
         spike.entityData.set(HEIGHT, height);
@@ -91,6 +101,7 @@ public class WalrusIceSpikeEntity extends Entity implements OWBossTarget {
         builder.define(HITS, 0);
         builder.define(MELTING, false);
         builder.define(PRIMED, false);
+        builder.define(OWNER_ID, -1);
     }
 
     @Override
@@ -106,10 +117,10 @@ public class WalrusIceSpikeEntity extends Entity implements OWBossTarget {
 
     private void burstOut(ServerLevel level) {
         double y = this.getY() + 0.1;
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState()),
+        level.sendParticles(OWSkinFx.tint(this, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState())),
                 this.getX(), y, this.getZ(), 26, 0.5, 0.15, 0.5, 0.25);
-        level.sendParticles(ParticleTypes.SNOWFLAKE, this.getX(), y + 0.4, this.getZ(), 14, 0.5, 0.5, 0.5, 0.08);
-        level.sendParticles(ParticleTypes.POOF, this.getX(), y, this.getZ(), 5, 0.5, 0.05, 0.5, 0.04);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SNOWFLAKE), this.getX(), y + 0.4, this.getZ(), 14, 0.5, 0.5, 0.5, 0.08);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), this.getX(), y, this.getZ(), 5, 0.5, 0.05, 0.5, 0.04);
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 0.8f, 0.5f + this.random.nextFloat() * 0.2f);
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_HURT_FREEZE, SoundSource.NEUTRAL, 0.7f, 0.6f);
 
@@ -169,7 +180,7 @@ public class WalrusIceSpikeEntity extends Entity implements OWBossTarget {
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(reach, 0.5, reach))) {
             if (canHarm(target)) chill(target, 40);
         }
-        level.sendParticles(ParticleTypes.SNOWFLAKE, this.getX(), this.getY() + getSpikeHeight() * 0.5, this.getZ(),
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SNOWFLAKE), this.getX(), this.getY() + getSpikeHeight() * 0.5, this.getZ(),
                 1, 0.5, getSpikeHeight() * 0.3, 0.5, 0.01);
     }
 
@@ -198,13 +209,13 @@ public class WalrusIceSpikeEntity extends Entity implements OWBossTarget {
         Vec3 from = this.position().add(0, getSpikeHeight() * 0.45, 0);
         for (int i = 0; i < 34; i++) {
             double spread = 0.55;
-            level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BLUE_ICE.defaultBlockState()),
+            level.sendParticles(OWSkinFx.tint(this, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BLUE_ICE.defaultBlockState())),
                     from.x, from.y + (this.random.nextDouble() - 0.5) * getSpikeHeight() * 0.8, from.z, 0,
                     outward.x + (this.random.nextDouble() - 0.5) * spread, 0.15 + this.random.nextDouble() * 0.25,
                     outward.z + (this.random.nextDouble() - 0.5) * spread, 1.1);
         }
         for (int i = 0; i < 12; i++) {
-            level.sendParticles(ParticleTypes.SNOWFLAKE, from.x, from.y, from.z, 0,
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SNOWFLAKE), from.x, from.y, from.z, 0,
                     outward.x + (this.random.nextDouble() - 0.5) * 0.6, (this.random.nextDouble() - 0.4) * 0.4,
                     outward.z + (this.random.nextDouble() - 0.5) * 0.6, 0.5);
         }
@@ -263,15 +274,15 @@ public class WalrusIceSpikeEntity extends Entity implements OWBossTarget {
         }
         this.entityData.set(HEALTH, left);
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GLASS_HIT, SoundSource.NEUTRAL, 1.0f, 0.6f + this.random.nextFloat() * 0.2f);
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState()),
+        level.sendParticles(OWSkinFx.tint(this, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState())),
                 this.getX(), this.getY() + getSpikeHeight() * 0.5, this.getZ(), 8, 0.4, getSpikeHeight() * 0.25, 0.4, 0.1);
     }
 
     private void breakApart(ServerLevel level) {
         double middle = this.getY() + getSpikeHeight() * 0.45;
-        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState()),
+        level.sendParticles(OWSkinFx.tint(this, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState())),
                 this.getX(), middle, this.getZ(), 60, 0.5, getSpikeHeight() * 0.3, 0.5, 0.3);
-        level.sendParticles(ParticleTypes.SNOWFLAKE, this.getX(), middle, this.getZ(), 20, 0.6, getSpikeHeight() * 0.3, 0.6, 0.12);
+        level.sendParticles(OWSkinFx.tint(this, ParticleTypes.SNOWFLAKE), this.getX(), middle, this.getZ(), 20, 0.6, getSpikeHeight() * 0.3, 0.6, 0.12);
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 1.3f, 0.7f);
 
         if (owner != null) {

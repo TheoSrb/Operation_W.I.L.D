@@ -72,6 +72,7 @@ import org.joml.Vector3f;
 
 import java.util.List;
 import java.util.UUID;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 import static net.tiew.operationWild.core.OWUtils.RANDOM;
 
@@ -1201,7 +1202,7 @@ public class ChameleonEntity extends OWEntity implements IOWEntity, IOWTamable, 
 
     private void burst(net.minecraft.core.particles.ParticleOptions particle, Vec3 at, int count, double spread, double speed) {
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(particle, at.x, at.y, at.z, count, spread, spread, spread, speed);
+            serverLevel.sendParticles(OWSkinFx.tint(this, particle), at.x, at.y, at.z, count, spread, spread, spread, speed);
         }
     }
 

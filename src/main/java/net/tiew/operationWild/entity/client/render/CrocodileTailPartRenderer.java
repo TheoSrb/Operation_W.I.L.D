@@ -13,6 +13,7 @@ import net.tiew.operationWild.entity.animals.aquatic.CrocodileEntity;
 import net.tiew.operationWild.entity.animals.aquatic.CrocodileTailPart;
 import net.tiew.operationWild.entity.client.model.CrocodileTailPartModel;
 import net.tiew.operationWild.entity.client.skin.SkinRegistry;
+import net.tiew.operationWild.entity.client.skin.model.OWSkinRenderer;
 import net.tiew.operationWild.entity.variants.CrocodileVariant;
 
 import java.util.HashMap;
@@ -98,7 +99,6 @@ public class CrocodileTailPartRenderer extends EntityRenderer<CrocodileTailPart>
         poseStack.translate(0f, -1.501f, 0f);
 
         int overlay = OverlayTexture.pack(0, parent.hurtTime > 0 || parent.deathTime > 0);
-        var vc = bufferSource.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity)));
 
         models[seg].setupAnim(entity, 0f, 0f, entity.tickCount + partialTick, 0f, 0f);
         switch (seg) {
@@ -106,7 +106,10 @@ public class CrocodileTailPartRenderer extends EntityRenderer<CrocodileTailPart>
             case 1 -> models[1].applyTailRotation(parent.tail2AnimXRot, parent.tail2AnimYRot, parent.tail2AnimZRot);
             case 2 -> models[2].applyTailRotation(parent.tail3AnimXRot, parent.tail3AnimYRot, parent.tail3AnimZRot);
         }
-        models[seg].renderToBuffer(poseStack, vc, packedLight, overlay, -1);
+        if (!OWSkinRenderer.renderSegment(parent, "tail" + (seg + 1), "tail", models[seg].segment(), poseStack, bufferSource,
+                packedLight, overlay, parent.tickCount + partialTick)) {
+            models[seg].renderToBuffer(poseStack, bufferSource.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity))), packedLight, overlay, -1);
+        }
 
         poseStack.popPose();
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);

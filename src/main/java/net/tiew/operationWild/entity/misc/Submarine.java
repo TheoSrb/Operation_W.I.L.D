@@ -73,8 +73,12 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     private static final int INSULATION_JAM_DIVISOR = 2;
     private static final float POWER_SAVER_DRAIN = 0.7f;
     private static final float RACING_DRAIN = 1.5f;
+    private static final float SILENT_LIGHT_DRAIN = 5.0f;
     private static final double RACING_SPEED = 1.2;
     private static final double LONG_RANGE_FACTOR = 1.5;
+    private static final double CRASH_MIN_RATIO = 0.5;
+    private static final float CRASH_FULL_SPEED_DAMAGE = 0.12f;
+    private static final int CRASH_COOLDOWN = 10;
     private static final int TURBINE_INTERVAL = 60;
     private static final int REPAIR_DELAY = 200;
     private static final int REPAIR_INTERVAL = 20;
@@ -100,7 +104,6 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     };
 
     public float turnVelocity = 0.0f;
-    public boolean isPlayingMoveSound = false;
 
     public float propellerAngle;
     public float propellerAngleO;
@@ -124,6 +127,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     private int pressureTicks = 0;
     private int jamTicks = 0;
     private int lastHurtTick = -REPAIR_DELAY;
+    private int lastCrashTick = -CRASH_COOLDOWN;
     private boolean lightsManuallyOff = false;
     private boolean wasPiloted = false;
 
@@ -180,6 +184,11 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     }
 
     protected void onAbilityUsed(SubmarineModule module) {
+    }
+
+    protected void playSonarPing(float pitch) {
+        this.playSound(SoundEvents.CONDUIT_AMBIENT_SHORT, 1.2f, 1.5f * pitch);
+        this.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.5f, 0.6f * pitch);
     }
 
     @Override
@@ -573,7 +582,9 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     }
 
     private float getDrainFactor() {
-        return (hasModule(SubmarineModule.POWER_SAVER) ? POWER_SAVER_DRAIN : 1.0f) * (hasModule(SubmarineModule.RACING_PROPELLER) ? RACING_DRAIN : 1.0f);
+        float factor = hasModule(SubmarineModule.POWER_SAVER) ? POWER_SAVER_DRAIN : 1.0f;
+        if (hasModule(SubmarineModule.RACING_PROPELLER)) factor *= RACING_DRAIN;
+        return isLightSilent() ? factor * SILENT_LIGHT_DRAIN : factor;
     }
 
     private void drainBattery() {
@@ -896,12 +907,45 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
 
     protected void absorbCollisions() {
         Vec3 left = this.getDeltaMovement();
+        Vec3 before = pilotVelocity;
         if (this.horizontalCollision) {
             pilotVelocity = new Vec3(left.x == 0 ? 0 : pilotVelocity.x, pilotVelocity.y, left.z == 0 ? 0 : pilotVelocity.z);
         }
         if (this.verticalCollision) {
             pilotVelocity = new Vec3(pilotVelocity.x, 0, pilotVelocity.z);
         }
+        reportCrash(before.distanceTo(pilotVelocity));
+    }
+
+    protected boolean suffersCrashes() {
+        return true;
+    }
+
+    private float crashSeverity(double impactSpeed) {
+        double ratio = Math.min(impactSpeed / getBaseCruiseSpeed(), OVERSPEED_RATIO * getCruiseSpeed() / getBaseCruiseSpeed());
+        return (float) Math.max(0.0, (ratio - CRASH_MIN_RATIO) / (1.0 - CRASH_MIN_RATIO));
+    }
+
+    private boolean startCrashCooldown() {
+        if (this.tickCount - lastCrashTick < CRASH_COOLDOWN) return false;
+        lastCrashTick = this.tickCount;
+        return true;
+    }
+
+    private void reportCrash(double impactSpeed) {
+        if (!this.level().isClientSide || !suffersCrashes() || !this.isInWater()) return;
+        float severity = crashSeverity(impactSpeed);
+        if (severity <= 0.0f || !startCrashCooldown()) return;
+        SubmarineClient.onCrash(this, (float) impactSpeed, severity);
+    }
+
+    public void crash(float impactSpeed) {
+        if (!suffersCrashes() || !this.isAlive() || !Float.isFinite(impactSpeed)) return;
+        float severity = crashSeverity(impactSpeed);
+        if (severity <= 0.0f || !startCrashCooldown()) return;
+        this.playSound(SoundEvents.IRON_GOLEM_DAMAGE, Math.min(1.0f, 0.5f + severity * 0.5f), 0.6f);
+        if (getControllingPassenger() instanceof Player pilot && pilot.isCreative()) return;
+        this.hurt(this.damageSources().flyIntoWall(), this.getMaxHealth() * CRASH_FULL_SPEED_DAMAGE * severity);
     }
 
     public boolean isEngineAudible(float forward, float strafe, float rise) {
@@ -953,12 +997,6 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     }
 
     @Override
-    public Vec3 getDismountLocationForPassenger(LivingEntity living) {
-        this.isPlayingMoveSound = false;
-        return super.getDismountLocationForPassenger(living);
-    }
-
-    @Override
     public boolean hurt(DamageSource damageSource, float amount) {
         float pitch = (float) OWUtils.generateRandomInterval(0.9, 1.1) * Math.min(1.0f, getMoveSoundPitch());
         this.playSound(SoundEvents.GLASS_BREAK, 1.0f, pitch);
@@ -971,7 +1009,6 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     public void die(DamageSource damageSource) {
         List<Entity> crew = List.copyOf(this.getPassengers());
         super.die(damageSource);
-        this.isPlayingMoveSound = false;
         if (this.level().isClientSide) return;
         if (hasModule(SubmarineModule.EMERGENCY_EJECTION) && this.isInWater()) {
             for (Entity castaway : crew) {

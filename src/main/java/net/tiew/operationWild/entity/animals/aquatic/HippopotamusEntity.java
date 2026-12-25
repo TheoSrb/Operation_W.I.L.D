@@ -80,6 +80,7 @@ import java.util.HashMap;
 import java.util.Map;
 import net.tiew.operationWild.entity.taming.OWSedationImpact;
 import java.util.List;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class HippopotamusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTamable, IOWRideable {
     // ==================================================
@@ -653,7 +654,7 @@ public class HippopotamusEntity extends OWSemiWaterEntity implements IOWEntity, 
                     0.0, 0.04, 0.0);
         }
         for (int i = 0; i < 4; i++) {
-            this.level().addParticle(ParticleTypes.BUBBLE,
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.BUBBLE),
                     this.getX() + (this.random.nextDouble() - 0.5) * spread,
                     this.getY() + 0.3,
                     this.getZ() + (this.random.nextDouble() - 0.5) * spread,
@@ -1135,7 +1136,7 @@ public class HippopotamusEntity extends OWSemiWaterEntity implements IOWEntity, 
                     SoundEvents.SLIME_SQUISH, SoundSource.NEUTRAL, 1.3f, 0.6f);
             serverLevel.playSound(null, target.getX(), target.getY(), target.getZ(),
                     OWSounds.LEG_HURT.get(), SoundSource.NEUTRAL, 1.0f, (float) OWUtils.generateRandomInterval(0.7, 0.9));
-            serverLevel.sendParticles(ParticleTypes.POOF, target.getX(), target.getY() + 0.2, target.getZ(),
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), target.getX(), target.getY() + 0.2, target.getZ(),
                     8, target.getBbWidth() * 0.5, 0.05, target.getBbWidth() * 0.5, 0.04);
         }
     }
@@ -1185,7 +1186,7 @@ public class HippopotamusEntity extends OWSemiWaterEntity implements IOWEntity, 
         if (stagger - 1 <= 0) this.entityData.set(ROLL_STAGGER_KIND, STAGGER_NONE);
 
         if (getRollStaggerKind() == STAGGER_DIZZY && stagger % 6 == 0 && this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.CRIT,
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT),
                     this.getX(), this.getY() + this.getBbHeight() * 1.05, this.getZ(),
                     3, 0.35, 0.1, 0.35, 0.02);
         }
@@ -1256,7 +1257,7 @@ public class HippopotamusEntity extends OWSemiWaterEntity implements IOWEntity, 
 
     private void snort(ServerLevel serverLevel, int count, double speed) {
         Vec3 nose = nosePosition();
-        serverLevel.sendParticles(ParticleTypes.CLOUD, nose.x, nose.y, nose.z, count, 0.08, 0.04, 0.08, speed);
+        serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.CLOUD), nose.x, nose.y, nose.z, count, 0.08, 0.04, 0.08, speed);
     }
 
     private Vec3 nosePosition() {
@@ -1304,7 +1305,7 @@ public class HippopotamusEntity extends OWSemiWaterEntity implements IOWEntity, 
                         ringX, this.getY() + 0.1, ringZ, 4, 0.3, 0.05, 0.3, 0.2);
             }
         }
-        serverLevel.sendParticles(ParticleTypes.POOF, this.getX(), this.getY() + 0.2, this.getZ(),
+        serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.POOF), this.getX(), this.getY() + 0.2, this.getZ(),
                 30, radius * 0.4, 0.1, radius * 0.4, 0.05);
         serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(),
                 SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 0.7f, 0.55f);
@@ -1318,10 +1319,10 @@ public class HippopotamusEntity extends OWSemiWaterEntity implements IOWEntity, 
             double angle = i * (Math.PI * 2.0 / 24.0);
             double ringX = this.getX() + Math.cos(angle) * radius * 0.6;
             double ringZ = this.getZ() + Math.sin(angle) * radius * 0.6;
-            serverLevel.sendParticles(ParticleTypes.BUBBLE, ringX, midY, ringZ, 6, 0.4, 0.4, 0.4, 0.15);
-            serverLevel.sendParticles(ParticleTypes.SPLASH, ringX, topY, ringZ, 6, 0.3, 0.1, 0.3, 0.3);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), ringX, midY, ringZ, 6, 0.4, 0.4, 0.4, 0.15);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), ringX, topY, ringZ, 6, 0.3, 0.1, 0.3, 0.3);
         }
-        serverLevel.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, this.getX(), midY, this.getZ(),
+        serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE_COLUMN_UP), this.getX(), midY, this.getZ(),
                 40, this.getBbWidth() * 0.5, this.getBbHeight() * 0.4, this.getBbWidth() * 0.5, 0.1);
         serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(),
                 SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 1.6f, 0.5f);
@@ -1485,7 +1486,7 @@ public class HippopotamusEntity extends OWSemiWaterEntity implements IOWEntity, 
         visLastStagger = stagger;
 
         if (isRiverSurging() && this.random.nextInt(3) == 0) {
-            this.level().addParticle(ParticleTypes.DRIPPING_WATER,
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.DRIPPING_WATER),
                     this.getX() + (this.random.nextDouble() - 0.5) * this.getBbWidth(),
                     this.getY() + this.getBbHeight() * (0.3 + this.random.nextDouble() * 0.6),
                     this.getZ() + (this.random.nextDouble() - 0.5) * this.getBbWidth(),

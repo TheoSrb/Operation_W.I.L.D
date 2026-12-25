@@ -101,6 +101,7 @@ import java.util.*;
 
 import static net.tiew.operationWild.core.OWUtils.RANDOM;
 import net.tiew.operationWild.entity.taming.OWSedationImpact;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRideable, NeutralMob {
 
@@ -1247,14 +1248,14 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
         double z = this.getZ() + look.z * 2.0;
         BlockParticleOption particleOption = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DIRT.defaultBlockState());
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(particleOption, x, this.getY(), z, 60, 1.5, 0.1, 1.5, 0.25);
+            serverLevel.sendParticles(OWSkinFx.tint(this, particleOption), x, this.getY(), z, 60, 1.5, 0.1, 1.5, 0.25);
         } else {
             AABB area = new AABB(x - 1.5, this.getY() - 0.1, z - 1.5, x + 1.5, this.getY() + 0.2, z + 1.5);
             for (int i = 0; i < 60; i++) {
                 double px = area.minX + Math.random() * (area.maxX - area.minX);
                 double py = area.minY + Math.random() * (area.maxY - area.minY);
                 double pz = area.minZ + Math.random() * (area.maxZ - area.minZ);
-                this.level().addParticle(particleOption, px, py, pz, 0, 0.1, 0);
+                this.level().addParticle(OWSkinFx.tint(this, particleOption), px, py, pz, 0, 0.1, 0);
             }
         }
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ROOTED_DIRT_HIT, SoundSource.AMBIENT, 1.0f, 1.0f);
@@ -1731,7 +1732,7 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
     private void scoopHiveFeedback() {
         if (this.forageHive == null || !(this.level() instanceof ServerLevel serverLevel)) return;
         Vec3 c = Vec3.atCenterOf(this.forageHive);
-        serverLevel.sendParticles(ParticleTypes.DRIPPING_HONEY, c.x, c.y - 0.3, c.z, 6, 0.35, 0.2, 0.35, 0.0);
+        serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.DRIPPING_HONEY), c.x, c.y - 0.3, c.z, 6, 0.35, 0.2, 0.35, 0.0);
         serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.HONEYCOMB)), c.x, c.y, c.z, 8, 0.3, 0.3, 0.3, 0.08);
         serverLevel.playSound(null, this.forageHive, SoundEvents.BEEHIVE_WORK, SoundSource.NEUTRAL, 1.0f, 0.9f);
     }
@@ -1756,8 +1757,8 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
         if (!(this.level() instanceof ServerLevel serverLevel)) return;
         Vec3 paw = this.pawReach();
         double surface = paw.y + Math.max(0.2, this.getFluidHeight(FluidTags.WATER));
-        serverLevel.sendParticles(ParticleTypes.SPLASH, paw.x, surface, paw.z, 40, 0.6, 0.1, 0.6, 0.2);
-        serverLevel.sendParticles(ParticleTypes.BUBBLE, paw.x, surface - 0.3, paw.z, 14, 0.4, 0.2, 0.4, 0.05);
+        serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SPLASH), paw.x, surface, paw.z, 40, 0.6, 0.1, 0.6, 0.2);
+        serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), paw.x, surface - 0.3, paw.z, 14, 0.4, 0.2, 0.4, 0.05);
         serverLevel.playSound(null, paw.x, surface, paw.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.NEUTRAL, 0.8f, 0.9f + this.random.nextFloat() * 0.2f);
 
         if (this.random.nextFloat() >= OWAttacksConstants.Kodiak.FISH_SUCCESS_CHANCE) return;
@@ -1801,7 +1802,7 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
         PacketDistributor.sendToPlayer(rider, new KodiakFuryPacket(this.getId(), OWAttackIds.PAW_SLAM,
                 OWAttacksConstants.Kodiak.FURY_COOLDOWN_REDUCTION_TICKS * 50));
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(new DustParticleOptions(new Vector3f(0.85f, 0.08f, 0.05f), 1.4f),
+            serverLevel.sendParticles(OWSkinFx.tint(this, new DustParticleOptions(new Vector3f(0.85f, 0.08f, 0.05f), 1.4f)),
                     this.getX(), this.getY() + this.getBbHeight() * 0.6, this.getZ(), 12,
                     this.getBbWidth() * 0.4, this.getBbHeight() * 0.3, this.getBbWidth() * 0.4, 0.02);
         }

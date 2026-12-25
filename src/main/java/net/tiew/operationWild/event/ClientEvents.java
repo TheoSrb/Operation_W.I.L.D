@@ -6,6 +6,8 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.api.distmarker.OnlyIn;
+import net.tiew.operationWild.entity.skin.OWCosmeticSkin;
+import net.tiew.operationWild.entity.skin.OWCosmeticSkins;
 import net.tiew.operationWild.ClientConfig;
 import net.tiew.operationWild.entity.animals.aquatic.OrcaEntity;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
@@ -890,6 +892,8 @@ public class ClientEvents {
     }
 
     private static boolean hasGoldCosmetic(OWEntity entity) {
+        OWCosmeticSkin skin = OWCosmeticSkins.of(entity);
+        if (skin != null) return skin.gold();
         if (entity instanceof TigerEntity tiger) return tiger.getVariant() == TigerVariant.Cosmetics.GOLD.variant;
         if (entity instanceof KodiakEntity kodiak) return kodiak.getVariant() == KodiakVariant.Cosmetics.GOLD.variant;
         if (entity instanceof CrocodileEntity crocodile) return crocodile.getVariant() == CrocodileVariant.Cosmetics.GOLD.variant;

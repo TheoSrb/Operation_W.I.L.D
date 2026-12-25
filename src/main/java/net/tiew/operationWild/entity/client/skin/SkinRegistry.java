@@ -666,7 +666,7 @@ public final class SkinRegistry {
             register(KodiakVariant.Cosmetics.GOLD.variant,     new GoldKodiakSkin());
 
             // --- SKIN_SKELETON: base model + glowing overlay layer ---
-            register(KodiakVariant.Cosmetics.SKELETON.variant, new SkeletonKodiakSkin());
+            register(KodiakVariant.Cosmetics.SKELETON.variant, KodiakSkin.base(tex("kodiak_default.png")));
             // Note: SHADE (skinIndex 3) is not a variant — handled via isShade() in KodiakSkinRenderLayer
         }
 
@@ -933,8 +933,8 @@ public final class SkinRegistry {
 
             // --- Cosmétiques : texture + calque émissif ---
             register(ElephantVariant.Cosmetics.GOLD.variant,   new GoldElephantSkin());
-            register(ElephantVariant.Cosmetics.DEMON.variant,  new DemonElephantSkin());
-            register(ElephantVariant.Cosmetics.ZOMBIE.variant, new ZombieElephantSkin());
+            register(ElephantVariant.Cosmetics.DEMON.variant,  ElephantSkin.base(tex("elephant_default.png")));
+            register(ElephantVariant.Cosmetics.ZOMBIE.variant, ElephantSkin.base(tex("elephant_default.png")));
         }
 
         public static void register(ElephantVariant variant, ElephantSkin skin) {

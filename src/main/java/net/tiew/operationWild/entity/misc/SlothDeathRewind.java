@@ -137,7 +137,7 @@ public final class SlothDeathRewind {
     private static void resolve(ServerPlayer player, Pending pending) {
         SlothEntity sloth = rewindSloth(player);
         PENDING.remove(player.getUUID());
-        if (sloth != null && SlothRewind.startSelf(player)) {
+        if (sloth != null && SlothRewind.startSelf(player, sloth)) {
             sloth.consumeDeathRewind();
             PacketDistributor.sendToPlayer(player, new SlothDeathRewindPacket(0, Component.empty()));
             return;

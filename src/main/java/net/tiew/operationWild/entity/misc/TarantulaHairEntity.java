@@ -26,6 +26,7 @@ import net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
+import net.tiew.operationWild.entity.skin.OWSkinFx;
 
 public class TarantulaHairEntity extends Projectile {
 
@@ -109,7 +110,7 @@ public class TarantulaHairEntity extends Projectile {
         alignToMotion(velocity);
 
         if (this.level().isClientSide() && life % 3 == 0 && velocity.y < 0) {
-            this.level().addParticle(ParticleTypes.WHITE_ASH, this.getX(), this.getY(), this.getZ(), 0, -0.01, 0);
+            this.level().addParticle(OWSkinFx.tint(this, ParticleTypes.WHITE_ASH), this.getX(), this.getY(), this.getZ(), 0, -0.01, 0);
         }
     }
 
@@ -175,8 +176,8 @@ public class TarantulaHairEntity extends Projectile {
             living.hurt(this.damageSources().mobProjectile(this, attacker instanceof LivingEntity source ? source : tarantula),
                     OWAttacksConstants.Tarantula.HAIR_DAMAGE);
             living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, OWAttacksConstants.Tarantula.HAIR_ITCH_TICKS, 0), tarantula);
-            level.sendParticles(HIT_DUST, this.getX(), this.getY(), this.getZ(), 4, 0.12, 0.12, 0.12, 0.02);
-            level.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY(), this.getZ(), 2, 0.1, 0.1, 0.1, 0.1);
+            level.sendParticles(OWSkinFx.tint(this, HIT_DUST), this.getX(), this.getY(), this.getZ(), 4, 0.12, 0.12, 0.12, 0.02);
+            level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), this.getX(), this.getY(), this.getZ(), 2, 0.1, 0.1, 0.1, 0.1);
             if (this.random.nextInt(3) == 0) {
                 level.playSound(null, living.getX(), living.getY(), living.getZ(), SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES,
                         SoundSource.NEUTRAL, 0.35f, 1.8f + this.random.nextFloat() * 0.2f);
