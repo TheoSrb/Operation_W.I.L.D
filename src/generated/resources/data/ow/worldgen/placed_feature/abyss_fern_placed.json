@@ -1,9 +1,9 @@
 {
-  "feature": "ow:abyss_seagrass",
+  "feature": "ow:abyss_fern",
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 4
+      "count": 2
     },
     {
       "type": "minecraft:in_square"

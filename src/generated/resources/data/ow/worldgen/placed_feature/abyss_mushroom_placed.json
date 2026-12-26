@@ -1,9 +1,9 @@
 {
-  "feature": "ow:abyss_deepslate_boulder",
+  "feature": "ow:abyss_mushroom",
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 2
+      "count": 1
     },
     {
       "type": "minecraft:in_square"

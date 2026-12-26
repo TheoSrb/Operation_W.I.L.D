@@ -26,17 +26,22 @@
       "probability": 0.012
     },
     "sky_color": 8103167,
-    "water_color": 1321050,
-    "water_fog_color": 264732
+    "water_color": 1060895,
+    "water_fog_color": 266250
   },
   "features": [
     [
       "ow:abyss_detached_rock_placed"
     ],
+    [
+      "ow:toxic_lake_placed"
+    ],
     [],
     [],
-    [],
-    [],
+    [
+      "ow:abyss_skeleton_placed",
+      "ow:oil_deposit_placed"
+    ],
     [],
     [
       "minecraft:ore_dirt",
@@ -69,10 +74,8 @@
     [],
     [],
     [
-      "ow:abyss_deepslate_boulder_placed",
-      "ow:abyss_tuff_boulder_placed",
-      "ow:abyss_lichen_placed",
-      "ow:rocky_abyss_seagrass_placed"
+      "ow:abyss_mushroom_placed",
+      "ow:oil_meadow_placed"
     ]
   ],
   "has_precipitation": false,
