@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ow:depleted_oil_deposit"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "ow:blocks/depleted_oil_deposit"
+}

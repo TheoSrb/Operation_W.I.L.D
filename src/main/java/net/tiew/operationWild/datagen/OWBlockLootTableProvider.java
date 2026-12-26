@@ -72,6 +72,10 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
         this.add(OWBlocks.TOPAZ_ORE.get(), block -> createMultipleOreDrops(OWBlocks.TOPAZ_ORE.get(), OWItems.TOPAZ.get(), 1, 1));
         this.add(OWBlocks.DEEPSLATE_TOPAZ_ORE.get(), block -> createMultipleOreDrops(OWBlocks.DEEPSLATE_TOPAZ_ORE.get(), OWItems.TOPAZ.get(), 1, 1));
 
+        dropSelf(OWBlocks.STEEL_BLOCK.get());
+        dropSelf(OWBlocks.DEPLETED_OIL_DEPOSIT.get());
+        this.add(OWBlocks.OIL_DEPOSIT.get(), block -> LootTable.lootTable().withPool(net.minecraft.world.level.storage.loot.LootPool.lootPool().add(LootItem.lootTableItem(OWItems.CRUDE_OIL.get())
+                .apply(ApplyBonusCount.addUniformBonusCount(this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE))))));
         dropSelf(OWBlocks.SADDLER.get());
         dropSelf(OWBlocks.DNA_ANALYSER.get());
 
@@ -282,9 +286,23 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(OWBlocks.LAVENDER.get());
         this.add(OWBlocks.REED.get(), block -> createSinglePropConditionTable(block, net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));
         dropSelf(OWBlocks.CAMELLIA.get());
-        dropSelf(OWBlocks.GLOWING_KELP.get());
+        dropSelf(OWBlocks.ABYSSAL_KELP.get());
+        this.add(OWBlocks.GLOWING_KELP.get(), block -> net.minecraft.world.level.storage.loot.LootTable.lootTable().withPool(net.minecraft.world.level.storage.loot.LootPool.lootPool()
+                .add(net.minecraft.world.level.storage.loot.entries.AlternativesEntry.alternatives(
+                        net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(block).when(HAS_SHEARS.or(hasSilkTouch())),
+                        net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(net.tiew.operationWild.item.OWItems.BIOLUMINESCENT_BULB.get())
+                                .when(net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                        .setProperties(net.minecraft.advancements.critereon.StatePropertiesPredicate.Builder.properties()
+                                                .hasProperty(net.tiew.operationWild.block.custom.GlowingKelpBlock.BULBS, true))),
+                        net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(OWBlocks.ABYSSAL_KELP.get())))));
+        this.add(OWBlocks.ABYSSAL_ALGAE.get(), block -> createShearsOnlyDrop(block));
+        this.add(OWBlocks.ABYSSAL_FERN.get(), block -> createShearsOnlyDrop(block));
+        dropSelf(OWBlocks.ABYSSAL_FLOWER.get());
+        dropSelf(OWBlocks.ABYSSAL_MUSHROOM.get());
         this.add(OWBlocks.RED_ALGAE.get(), block -> createShearsOnlyDrop(block));
         this.add(OWBlocks.PURPLE_ALGAE.get(), block -> createShearsOnlyDrop(block));
+        this.add(OWBlocks.TALL_ABYSSAL_ALGAE.get(), createDoublePlantShearsDrop(OWBlocks.TALL_ABYSSAL_ALGAE.get()));
+        this.add(OWBlocks.TALL_ABYSSAL_FERN.get(), createDoublePlantShearsDrop(OWBlocks.TALL_ABYSSAL_FERN.get()));
         this.add(OWBlocks.TALL_RED_ALGAE.get(), createDoublePlantShearsDrop(OWBlocks.RED_ALGAE.get()));
         this.add(OWBlocks.TALL_PURPLE_ALGAE.get(), createDoublePlantShearsDrop(OWBlocks.PURPLE_ALGAE.get()));
         this.add(OWBlocks.POTTED_LAVENDER.get(), createPotFlowerItemTable(OWBlocks.LAVENDER.get()));

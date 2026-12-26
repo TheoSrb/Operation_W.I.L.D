@@ -1,4 +1,4 @@
-// 1.21	2026-12-26T17:09:28.3007235	Tags for minecraft:block mod id ow
+// 1.21	2026-12-26T21:42:51.2756656	Tags for minecraft:block mod id ow
 cf3608bd187922aeb48c566c19e8482b0dca34c7 data/minecraft/tags/block/animals_spawnable_on.json
 b4479201ff82e169c96ccd194377a357b51ef8d1 data/minecraft/tags/block/ceiling_hanging_signs.json
 f97c7cc6c9e31f7e533c6bb88ef41db96a824f51 data/minecraft/tags/block/fence_gates.json
@@ -8,10 +8,10 @@ d724f85ea6e788d224d6fdf2ff5fc12200316469 data/minecraft/tags/block/leaves.json
 0ff0afae4bb6504f1fea9893a9db9038570b0c19 data/minecraft/tags/block/logs_that_burn.json
 9ca9b60104efc5cadf867e00b4176497e7adc9b9 data/minecraft/tags/block/mineable/axe.json
 5132f62c55b05e045ceeb898eada4c8c9d23152c data/minecraft/tags/block/mineable/hoe.json
-5a65c608c78a0b0284eb4118b1a396c2d4724096 data/minecraft/tags/block/mineable/pickaxe.json
+820a31989190a5bc2c321df105d5fa0bff1bf313 data/minecraft/tags/block/mineable/pickaxe.json
 445664a23f28bc62c5cc6b9f62941659c66af719 data/minecraft/tags/block/needs_diamond_tool.json
 b685955e0ec3129139dfb6d645f095965f7b190c data/minecraft/tags/block/needs_iron_tool.json
-61d97644e8a9939a69f21f8ef1c91fde08ac0f6a data/minecraft/tags/block/needs_stone_tool.json
+5356a1a607417dd04379ba98345246b3377d5ae0 data/minecraft/tags/block/needs_stone_tool.json
 9c5837e57a583ebf0cf66bdd74842f49774c3709 data/minecraft/tags/block/planks.json
 09e4d38a2a153f67333341278f98922f09283b48 data/minecraft/tags/block/replaceable_by_trees.json
 c52bf40db57a7f486f070d99bcfa56b3e47ee7ba data/minecraft/tags/block/saplings.json
@@ -30,7 +30,7 @@ c3bd37029591954043673acb26c656a6d1e8518d data/minecraft/tags/block/wall_signs.js
 7e9b189737a71eab5b5389dedeb7783dc37f4a13 data/minecraft/tags/block/wooden_trapdoors.json
 dc1d1eca31fda5bb8a714c53325a90d718151d71 data/ow/tags/block/baobab_logs.json
 bfdfab925d3aae515709e426b963be6ae6fc0d4b data/ow/tags/block/beast_proof.json
-89fdf343f17dddaacd61b3f2b0bc4fde41b11f49 data/ow/tags/block/beast_toughness/metal.json
+90a8eca10aa4d6465c73f912801033637d794fcf data/ow/tags/block/beast_toughness/metal.json
 f8949e9844bac3cffa52fe7785cedd41805bac4c data/ow/tags/block/beast_toughness/obsidian.json
 f82a6993e52a23e69c38404972ef5dd50093677d data/ow/tags/block/beast_toughness/soft.json
 8e25fbd3da668e48a4b4bb54790e70c71c65ca24 data/ow/tags/block/beast_toughness/stone.json

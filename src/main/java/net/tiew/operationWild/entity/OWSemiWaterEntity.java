@@ -632,7 +632,7 @@ public abstract class OWSemiWaterEntity extends OWEntity implements net.tiew.ope
     }
 
     public void applyWaterPressureDamage(int depth, Player player) {
-        if (!this.isTame() || !this.isInWater()) return;
+        if (!this.isTame() || !this.isInWater() || this.getRootVehicle() instanceof net.tiew.operationWild.entity.misc.Submarine) return;
         int waterPressure = (int) net.tiew.operationWild.core.OWUtils.getWaterPressure(depth);
         float damageInterval = (Math.max((-1.25f * waterPressure + 65) / 30.0f, 0.1f));
         float normalizedPressure = waterPressure / 4.0f;

@@ -129,8 +129,8 @@ public class ColossalSquidLightLureGoal extends Goal {
     }
 
     private boolean isCurious() {
-        return this.squid.canHuntSeabug() && this.squid.getTarget() == null && !this.squid.isCombatFacing()
-                && this.squid.getSeabugPhase() == ColossalSquidEntity.SEABUG_NONE;
+        return this.squid.canHuntSubmarine() && this.squid.getTarget() == null && !this.squid.isCombatFacing()
+                && this.squid.getSubmarinePhase() == ColossalSquidEntity.SUBMARINE_NONE;
     }
 
     private boolean attracts(@Nullable Submarine submarine, double margin) {

@@ -40,6 +40,9 @@ public class SeaTitanModel<T extends SeaTitanEntity> extends HierarchicalModel<T
     private static final float REACH_END = 0.95f;
     private static final float ANCHOR_DOCK = 21.5f;
     private static final float RECOIL_PIXELS = 3.5f;
+    private static final float EMITTER_PIXELS = 2.0f;
+    private static final float PULSE_DRAW_PIXELS = 4.0f;
+    private static final float PULSE_POP_PIXELS = 3.0f;
     private static final float SHUDDER = 0.012f;
     private static final float SHUDDER_SPEED = 2.6f;
 
@@ -63,16 +66,23 @@ public class SeaTitanModel<T extends SeaTitanEntity> extends HierarchicalModel<T
     }
 
     private record Limb(ModelPart arm, ModelPart forearm, List<ModelPart> claws, ModelPart anchor, ModelPart anchorHead,
-                        ModelPart dartGun, ModelPart drill, ModelPart drillBit) {
+                        ModelPart dartGun, ModelPart drill, ModelPart drillBit,
+                        ModelPart shield, ModelPart shieldEmitter, ModelPart pulse, ModelPart pulseHead,
+                        ModelPart riveter, ModelPart barrels) {
 
         static Limb of(ModelPart torso, String side) {
             ModelPart arm = torso.getChild(side + "_arm");
             ModelPart forearm = arm.getChild(side + "_forearm");
             ModelPart anchor = forearm.getChild(side + "_anchor");
             ModelPart drill = forearm.getChild(side + "_drill");
+            ModelPart shield = forearm.getChild(side + "_shield");
+            ModelPart pulse = forearm.getChild(side + "_pulse");
+            ModelPart riveter = forearm.getChild(side + "_riveter");
             return new Limb(arm, forearm,
                     List.of(forearm.getChild(side + "_claw_outer"), forearm.getChild(side + "_claw_inner"), forearm.getChild(side + "_claw_thumb")),
-                    anchor, anchor.getChild(side + "_anchor_head"), forearm.getChild(side + "_dart_gun"), drill, drill.getChild(side + "_drill_bit"));
+                    anchor, anchor.getChild(side + "_anchor_head"), forearm.getChild(side + "_dart_gun"), drill, drill.getChild(side + "_drill_bit"),
+                    shield, shield.getChild(side + "_shield_emitter"), pulse, pulse.getChild(side + "_pulse_head"),
+                    riveter, riveter.getChild(side + "_riveter_barrels"));
         }
 
         void fit(@Nullable SeaTitanArm type, boolean anchorOut) {
@@ -83,6 +93,9 @@ public class SeaTitanModel<T extends SeaTitanEntity> extends HierarchicalModel<T
             anchorHead.visible = !anchorOut;
             dartGun.visible = type == SeaTitanArm.TRANQUILIZER;
             drill.visible = type == SeaTitanArm.DRILL;
+            shield.visible = type == SeaTitanArm.SHIELD;
+            pulse.visible = type == SeaTitanArm.PULSE;
+            riveter.visible = type == SeaTitanArm.RIVETER;
         }
     }
 
@@ -167,6 +180,39 @@ public class SeaTitanModel<T extends SeaTitanEntity> extends HierarchicalModel<T
         .texOffs(60, 230).mirror().addBox(-2.0F, 10.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false)
         .texOffs(78, 230).mirror().addBox(-1.0F, 14.0F, -1.0F, 2.0F, 3.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 15.5F, 0.0F));
 
+        PartDefinition right_shield = right_forearm.addOrReplaceChild("right_shield", CubeListBuilder.create().texOffs(164, 128).mirror().addBox(-5.5F, 1.5F, -6.0F, 11.0F, 9.0F, 12.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(212, 128).mirror().addBox(-7.5F, 1.0F, -4.0F, 2.0F, 10.0F, 8.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(212, 128).addBox(5.5F, 1.0F, -4.0F, 2.0F, 10.0F, 8.0F, new CubeDeformation(0.0F))
+        .texOffs(164, 150).mirror().addBox(-4.5F, 10.5F, -4.5F, 9.0F, 3.0F, 9.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+        PartDefinition right_shield_emitter = right_shield.addOrReplaceChild("right_shield_emitter", CubeListBuilder.create().texOffs(164, 163).mirror().addBox(-6.0F, 0.0F, -6.0F, 12.0F, 3.0F, 12.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(202, 150).mirror().addBox(-2.0F, 3.0F, -2.0F, 4.0F, 3.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(220, 150).mirror().addBox(-1.0F, 3.0F, -6.0F, 2.0F, 6.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(220, 150).mirror().addBox(-1.0F, 3.0F, 4.0F, 2.0F, 6.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(220, 150).mirror().addBox(-6.0F, 3.0F, -1.0F, 2.0F, 6.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(220, 150).addBox(4.0F, 3.0F, -1.0F, 2.0F, 6.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 13.5F, 0.0F));
+
+        PartDefinition right_pulse = right_forearm.addOrReplaceChild("right_pulse", CubeListBuilder.create().texOffs(164, 180).mirror().addBox(-5.0F, 1.5F, -5.5F, 10.0F, 8.0F, 11.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(226, 200).mirror().addBox(-8.0F, 2.0F, -2.0F, 3.0F, 7.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(226, 200).addBox(5.0F, 2.0F, -2.0F, 3.0F, 7.0F, 4.0F, new CubeDeformation(0.0F))
+        .texOffs(208, 180).mirror().addBox(-3.5F, 9.5F, -3.5F, 7.0F, 6.0F, 7.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+        PartDefinition right_pulse_head = right_pulse.addOrReplaceChild("right_pulse_head", CubeListBuilder.create().texOffs(164, 200).mirror().addBox(-4.5F, 0.0F, -4.5F, 9.0F, 3.0F, 9.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(164, 213).mirror().addBox(-6.5F, 3.0F, -6.5F, 13.0F, 3.0F, 13.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(202, 200).mirror().addBox(-2.5F, 5.0F, -2.5F, 5.0F, 2.0F, 5.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 15.5F, 0.0F));
+
+        PartDefinition right_riveter = right_forearm.addOrReplaceChild("right_riveter", CubeListBuilder.create().texOffs(164, 230).mirror().addBox(-5.5F, 1.5F, -6.0F, 11.0F, 9.0F, 12.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(86, 230).mirror().addBox(-4.0F, 2.0F, 6.0F, 8.0F, 8.0F, 5.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(114, 243).mirror().addBox(-8.5F, 3.0F, -2.5F, 3.0F, 5.0F, 5.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(114, 230).mirror().addBox(-4.5F, 10.5F, -4.5F, 9.0F, 3.0F, 9.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+        PartDefinition right_riveter_barrels = right_riveter.addOrReplaceChild("right_riveter_barrels", CubeListBuilder.create().texOffs(222, 230).mirror().addBox(-4.0F, 0.0F, -4.0F, 8.0F, 2.0F, 8.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(212, 230).mirror().addBox(1.0F, 2.0F, -3.0F, 2.0F, 13.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(212, 230).mirror().addBox(1.0F, 2.0F, 1.0F, 2.0F, 13.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(212, 230).mirror().addBox(-3.0F, 2.0F, -3.0F, 2.0F, 13.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(212, 230).mirror().addBox(-3.0F, 2.0F, 1.0F, 2.0F, 13.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(222, 230).mirror().addBox(-4.0F, 10.0F, -4.0F, 8.0F, 2.0F, 8.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 13.5F, 0.0F));
+
         PartDefinition left_arm = torso.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(89, 43).addBox(-4.0F, 1.0F, -4.5F, 8.0F, 16.0F, 9.0F, new CubeDeformation(0.0F))
         .texOffs(31, 109).addBox(-3.0F, 17.0F, -3.0F, 6.0F, 5.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(22.0F, -25.0F, 1.5F));
 
@@ -209,6 +255,39 @@ public class SeaTitanModel<T extends SeaTitanEntity> extends HierarchicalModel<T
         .texOffs(34, 230).addBox(-3.0F, 5.0F, -3.0F, 6.0F, 5.0F, 6.0F, new CubeDeformation(0.0F))
         .texOffs(60, 230).addBox(-2.0F, 10.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(0.0F))
         .texOffs(78, 230).addBox(-1.0F, 14.0F, -1.0F, 2.0F, 3.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 15.5F, 0.0F));
+
+        PartDefinition left_shield = left_forearm.addOrReplaceChild("left_shield", CubeListBuilder.create().texOffs(164, 128).addBox(-5.5F, 1.5F, -6.0F, 11.0F, 9.0F, 12.0F, new CubeDeformation(0.0F))
+        .texOffs(212, 128).addBox(5.5F, 1.0F, -4.0F, 2.0F, 10.0F, 8.0F, new CubeDeformation(0.0F))
+        .texOffs(212, 128).mirror().addBox(-7.5F, 1.0F, -4.0F, 2.0F, 10.0F, 8.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(164, 150).addBox(-4.5F, 10.5F, -4.5F, 9.0F, 3.0F, 9.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+        PartDefinition left_shield_emitter = left_shield.addOrReplaceChild("left_shield_emitter", CubeListBuilder.create().texOffs(164, 163).addBox(-6.0F, 0.0F, -6.0F, 12.0F, 3.0F, 12.0F, new CubeDeformation(0.0F))
+        .texOffs(202, 150).addBox(-2.0F, 3.0F, -2.0F, 4.0F, 3.0F, 4.0F, new CubeDeformation(0.0F))
+        .texOffs(220, 150).addBox(-1.0F, 3.0F, -6.0F, 2.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
+        .texOffs(220, 150).addBox(-1.0F, 3.0F, 4.0F, 2.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
+        .texOffs(220, 150).addBox(4.0F, 3.0F, -1.0F, 2.0F, 6.0F, 2.0F, new CubeDeformation(0.0F))
+        .texOffs(220, 150).mirror().addBox(-6.0F, 3.0F, -1.0F, 2.0F, 6.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 13.5F, 0.0F));
+
+        PartDefinition left_pulse = left_forearm.addOrReplaceChild("left_pulse", CubeListBuilder.create().texOffs(164, 180).addBox(-5.0F, 1.5F, -5.5F, 10.0F, 8.0F, 11.0F, new CubeDeformation(0.0F))
+        .texOffs(226, 200).addBox(5.0F, 2.0F, -2.0F, 3.0F, 7.0F, 4.0F, new CubeDeformation(0.0F))
+        .texOffs(226, 200).mirror().addBox(-8.0F, 2.0F, -2.0F, 3.0F, 7.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false)
+        .texOffs(208, 180).addBox(-3.5F, 9.5F, -3.5F, 7.0F, 6.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+        PartDefinition left_pulse_head = left_pulse.addOrReplaceChild("left_pulse_head", CubeListBuilder.create().texOffs(164, 200).addBox(-4.5F, 0.0F, -4.5F, 9.0F, 3.0F, 9.0F, new CubeDeformation(0.0F))
+        .texOffs(164, 213).addBox(-6.5F, 3.0F, -6.5F, 13.0F, 3.0F, 13.0F, new CubeDeformation(0.0F))
+        .texOffs(202, 200).addBox(-2.5F, 5.0F, -2.5F, 5.0F, 2.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 15.5F, 0.0F));
+
+        PartDefinition left_riveter = left_forearm.addOrReplaceChild("left_riveter", CubeListBuilder.create().texOffs(164, 230).addBox(-5.5F, 1.5F, -6.0F, 11.0F, 9.0F, 12.0F, new CubeDeformation(0.0F))
+        .texOffs(86, 230).addBox(-4.0F, 2.0F, 6.0F, 8.0F, 8.0F, 5.0F, new CubeDeformation(0.0F))
+        .texOffs(114, 243).addBox(5.5F, 3.0F, -2.5F, 3.0F, 5.0F, 5.0F, new CubeDeformation(0.0F))
+        .texOffs(114, 230).addBox(-4.5F, 10.5F, -4.5F, 9.0F, 3.0F, 9.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+
+        PartDefinition left_riveter_barrels = left_riveter.addOrReplaceChild("left_riveter_barrels", CubeListBuilder.create().texOffs(222, 230).addBox(-4.0F, 0.0F, -4.0F, 8.0F, 2.0F, 8.0F, new CubeDeformation(0.0F))
+        .texOffs(212, 230).addBox(-3.0F, 2.0F, -3.0F, 2.0F, 13.0F, 2.0F, new CubeDeformation(0.0F))
+        .texOffs(212, 230).addBox(-3.0F, 2.0F, 1.0F, 2.0F, 13.0F, 2.0F, new CubeDeformation(0.0F))
+        .texOffs(212, 230).addBox(1.0F, 2.0F, -3.0F, 2.0F, 13.0F, 2.0F, new CubeDeformation(0.0F))
+        .texOffs(212, 230).addBox(1.0F, 2.0F, 1.0F, 2.0F, 13.0F, 2.0F, new CubeDeformation(0.0F))
+        .texOffs(222, 230).addBox(-4.0F, 10.0F, -4.0F, 8.0F, 2.0F, 8.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 13.5F, 0.0F));
 
         PartDefinition right_leg = ALL.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(209, 38).mirror().addBox(-5.0F, -1.0F, -6.0F, 10.0F, 15.0F, 12.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(-11.0F, 2.0F, 1.0F));
 
@@ -264,7 +343,9 @@ public class SeaTitanModel<T extends SeaTitanEntity> extends HierarchicalModel<T
         motion.boost.updateTime(ageInTicks, 1.0f);
         motion.boost.ifStarted(state -> playBoost(state.getAccumulatedTime(), motion.boostForward, motion.boostSide));
 
-        float look = entity.getViewXRot(partial) * Mth.DEG_TO_RAD * motion.power(partial);
+        this.animate(motion.overheat, SeaTitanAnimations.MISC_OVERHEAT, ageInTicks, 1.0f);
+
+        float look = entity.getViewXRot(partial) * Mth.DEG_TO_RAD * motion.power(partial) * (1.0f - smoothStep(motion.stalled(partial)));
         poseLimb(this.right_limb, entity, true, partial, look, motion.rightPunch);
         poseLimb(this.left_limb, entity, false, partial, look, motion.leftPunch);
     }
@@ -281,12 +362,18 @@ public class SeaTitanModel<T extends SeaTitanEntity> extends HierarchicalModel<T
         forearm.zRot *= 1.0f - hold;
         reachFor(arm, forearm, motion.punchTarget(right, partial), Math.max(punchReach(punch), hold));
 
+        float charge = motion.charge(right, partial);
+        float recoil = motion.recoil(right, partial);
         limb.drillBit().yRot = motion.spin(right, partial);
-        forearm.y -= motion.recoil(right, partial) * RECOIL_PIXELS;
-        if (entity.isDrilling(right)) {
+        limb.barrels().yRot = motion.spin(right, partial);
+        limb.shieldEmitter().y += hold * EMITTER_PIXELS;
+        limb.pulseHead().y += recoil * PULSE_POP_PIXELS - smoothStep(charge) * PULSE_DRAW_PIXELS;
+        forearm.y -= recoil * RECOIL_PIXELS;
+        float tremor = entity.isDrilling(right) ? hold : charge * charge;
+        if (tremor > 0.0f) {
             float shudder = (entity.tickCount + partial) * SHUDDER_SPEED;
-            arm.xRot += Mth.sin(shudder) * SHUDDER * hold;
-            arm.zRot += Mth.cos(shudder * 1.3f) * SHUDDER * hold;
+            arm.xRot += Mth.sin(shudder) * SHUDDER * tremor;
+            arm.zRot += Mth.cos(shudder * 1.3f) * SHUDDER * tremor;
         }
     }
 

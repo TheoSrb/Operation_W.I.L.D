@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_seatitan_riveter_arm": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:seatitan_riveter_arm"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:seatitan_rivet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_seatitan_riveter_arm"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:seatitan_rivet"
+    ]
+  }
+}

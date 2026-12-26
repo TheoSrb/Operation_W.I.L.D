@@ -42,6 +42,7 @@ import net.tiew.operationWild.core.OWDamageSources;
 import net.tiew.operationWild.core.OWUtils;
 import net.tiew.operationWild.entity.IOWWaypointEntity;
 import net.tiew.operationWild.entity.OWEntity;
+import net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity;
 import net.tiew.operationWild.entity.OWEntityUtils;
 import net.tiew.operationWild.item.OWItems;
 import net.tiew.operationWild.item.custom.SeaTitanArmItem;
@@ -80,6 +81,9 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     private static final double CRASH_MIN_RATIO = 0.5;
     private static final float CRASH_FULL_SPEED_DAMAGE = 0.12f;
     private static final int CRASH_COOLDOWN = 10;
+    private static final double PILOT_EYE_HEIGHT = 1.62;
+    private static final double THROW_SPEED = 1.3;
+    private static final double THROW_SINK = 0.25;
     private static final int TURBINE_INTERVAL = 60;
     private static final int REPAIR_DELAY = 200;
     private static final int REPAIR_INTERVAL = 20;
@@ -101,7 +105,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
             if (slot < getBatteryCount()) return stack.is(OWItems.BATTERY.get());
             if (slot < getFirstModuleSlot()) return true;
             if (slot < getFirstExtraHoldSlot()) return canInstall(slot, stack);
-            return slot < getFirstArmSlot() ? hasExtraHold() : SeaTitanArmItem.armOf(stack) != null;
+            return slot < getFirstArmSlot() ? hasExtraHold() : canFitArm(slot, stack);
         }
     };
 
@@ -124,6 +128,8 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     private float yawVelocity = 0.0f;
     private float pitchVelocity = 0.0f;
     private int lastPilotTick = -2;
+    private boolean heldBySquid = false;
+    private float forcedLightPower = -1.0f;
     private boolean propelledInWater = false;
     private float pendingRiderYaw = 0.0f;
     private int pressureTicks = 0;
@@ -241,6 +247,14 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         return 0;
     }
 
+    protected boolean canFitArm(int slot, ItemStack stack) {
+        return SeaTitanArmItem.armOf(stack) != null;
+    }
+
+    protected boolean isSteeringFrozen() {
+        return false;
+    }
+
     protected void fitDefaultArms() {
     }
 
@@ -298,6 +312,34 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
 
     protected double getSeatForward() {
         return 0.0;
+    }
+
+    public double getPilotEyeHeight() {
+        return getSeatHeight() + PILOT_EYE_HEIGHT;
+    }
+
+    public double getPilotEyeForward() {
+        return getSeatForward();
+    }
+
+    public double getWindowDistance() {
+        return 0.9;
+    }
+
+    public boolean isColossalSquidPrey() {
+        return true;
+    }
+
+    public boolean isInSquidGrasp() {
+        return this.getVehicle() instanceof ColossalSquidEntity;
+    }
+
+    public void forceLightPower(float power) {
+        this.forcedLightPower = power;
+    }
+
+    public static Vec3 throwVelocity(float squidYaw) {
+        return Vec3.directionFromRotation(0f, squidYaw).scale(THROW_SPEED).add(0, -THROW_SINK, 0);
     }
 
     public SubmarineLamp getPropeller() {
@@ -648,7 +690,10 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
             if (stack.isEmpty()) continue;
             boolean fits = slot < inventory.getSlots() && inventory.getStackInSlot(slot).isEmpty() && inventory.isItemValid(slot, stack);
             if (fits) inventory.setStackInSlot(slot, stack);
-            else ItemHandlerHelper.insertItem(inventory, stack, false);
+            else {
+                ItemStack rest = ItemHandlerHelper.insertItem(inventory, stack, false);
+                if (!rest.isEmpty() && slot < inventory.getSlots() && inventory.getStackInSlot(slot).isEmpty()) inventory.setStackInSlot(slot, rest);
+            }
         }
         if (saved.getSlots() <= getFirstArmSlot()) fitDefaultArms();
     }
@@ -699,7 +744,8 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         lastSpeed = speed;
 
         lightPowerO = lightPower;
-        lightPower = Mth.approach(lightPower, isLightOn() && !isOff() ? 1.0f : 0.0f, 0.25f);
+        lightPower = forcedLightPower >= 0.0f ? forcedLightPower : Mth.approach(lightPower, isLightOn() && !isOff() ? 1.0f : 0.0f, 0.25f);
+        forcedLightPower = -1.0f;
 
         silentPowerO = silentPower;
         float silentTarget = this.entityData.get(SILENT_LIGHTS) ? 1.0f : 0.0f;
@@ -839,13 +885,27 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     @Override
     public void tickRidden(Player player, Vec3 vec3) {
         super.tickRidden(player, vec3);
+        if (isInSquidGrasp()) {
+            heldBySquid = true;
+            resetPiloting();
+            lastPilotTick = this.tickCount;
+            if (this.level().isClientSide()) SubmarineClient.releaseMoveSound();
+            player.resetFallDistance();
+            return;
+        }
 
         if (this.isControlledByLocalInstance()) {
             if (this.tickCount - lastPilotTick > 1) resetPiloting();
             lastPilotTick = this.tickCount;
+            if (heldBySquid) {
+                heldBySquid = false;
+                propelledInWater = true;
+                pilotVelocity = throwVelocity(this.getYRot() + 180.0f);
+                lastCrashTick = this.tickCount;
+            }
             if (getSteering() == Steering.HELM) {
                 this.setXRot(0.0f);
-            } else {
+            } else if (!isSteeringFrozen()) {
                 steerTowardLook(player);
             }
             if (this.level().isClientSide()) SubmarineClient.tickPiloting(this, player);
@@ -1106,6 +1166,11 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
 
     @Override
     public boolean canFightInArena() {
+        return false;
+    }
+
+    @Override
+    public boolean canRepresentTribe() {
         return false;
     }
 

@@ -54,11 +54,9 @@ public final class OWAbyssCaverns {
     private static final OWAbyssClimate.Kind[] KINDS = OWAbyssClimate.Kind.values();
     private static final SpikeProfile[] PROFILES = {
             new SpikeProfile(0.30D, 0.32D, 18.0D, 12.0D),
-            new SpikeProfile(0.04D, 0.26D, 46.0D, 32.0D)
+            new SpikeProfile(0.42D, 0.30D, 15.0D, 15.0D)
     };
-    private static final SpikeProfile GIANT_SPIKES = new SpikeProfile(0.16D, 0.24D, 64.0D, 44.0D);
-    private static final SpikeProfile SMALL_SPIKES = new SpikeProfile(0.10D, 0.30D, 10.0D, 6.0D);
-    private static final int STRATA_PERIOD = 13;
+    private static final double OIL_FLOOR_RISE = 7.0D;
 
     private record SpikeProfile(double threshold, double range, double floor, double roof) {
     }
@@ -136,7 +134,8 @@ public final class OWAbyssCaverns {
                 int seafloor = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, lx, lz);
                 double chamber = chamberNoise.getValue(x, 0.0D, z);
                 double ceiling = CEILING + 12.0D * ceilingNoise.getValue(x, 0.0D, z) - 14.0D * Math.max(0.0D, chamber - 0.3D);
-                double floor = FLOOR + 3.0D * floorNoise.getValue(x, 0.0D, z) + 10.0D * Math.max(0.0D, -chamber - 0.4D);
+                double floor = FLOOR + 3.0D * floorNoise.getValue(x, 0.0D, z) + 10.0D * Math.max(0.0D, -chamber - 0.4D)
+                        + OIL_FLOOR_RISE * kinds[OWAbyssClimate.Kind.OIL.ordinal()];
                 ceiling = Math.min(Math.min(ceiling, seafloor - ROCK_UNDER_SEAFLOOR), LAND_CAP - 2);
                 floor = Math.max(floor, minY + 5);
                 double middle = (ceiling + floor) * 0.5D;
@@ -199,18 +198,10 @@ public final class OWAbyssCaverns {
                         rise += w * spike(riseValue, profile, profile.floor() * scale);
                         drop += w * spike(dropValue, profile, profile.roof() * scale);
                     }
-                    double rocky = kinds[OWAbyssClimate.Kind.ROCKY.ordinal()];
-                    if (rocky > 0.0D) {
-                        rise = Math.max(rise, rocky * spike(pillarNoise.getValue(x, 12000.0D, z), GIANT_SPIKES, GIANT_SPIKES.floor() * scale));
-                        drop = Math.max(drop, rocky * spike(pillarNoise.getValue(x, 14000.0D, z), GIANT_SPIKES, GIANT_SPIKES.roof() * scale));
-                        rise = Math.max(rise, rocky * spike(pillarNoise.getValue(x * 5.0D, 16000.0D, z * 5.0D), SMALL_SPIKES, SMALL_SPIKES.floor()));
-                        drop = Math.max(drop, rocky * spike(pillarNoise.getValue(x * 5.0D, 18000.0D, z * 5.0D), SMALL_SPIKES, SMALL_SPIKES.roof()));
-                    }
-                    int strata = rocky > 0.5D ? (int) Math.round(6.0D * pillarNoise.getValue(x * 0.08D, 20000.0D, z * 0.08D)) : Integer.MIN_VALUE;
                     int low = Math.max(minY + 2, Mth.floor(floor) - 6);
                     int high = Mth.ceil(ceiling) + 6;
-                    if ((int) rise > 0) growSpike(chunk, cursor, x, z, low, high, (int) rise, true, strata);
-                    if ((int) drop > 0 && highest == Integer.MIN_VALUE) growSpike(chunk, cursor, x, z, low, high, (int) drop, false, strata);
+                    if ((int) rise > 0) growSpike(chunk, cursor, x, z, low, high, (int) rise, true);
+                    if ((int) drop > 0 && highest == Integer.MIN_VALUE) growSpike(chunk, cursor, x, z, low, high, (int) drop, false);
                 }
             }
         }
@@ -435,14 +426,6 @@ public final class OWAbyssCaverns {
         return height * Math.pow(t, 1.6D);
     }
 
-    private static BlockState rock(int y, int strata) {
-        if (strata == Integer.MIN_VALUE) return Blocks.STONE.defaultBlockState();
-        int band = Math.floorMod(y + strata, STRATA_PERIOD);
-        if (band <= 1) return Blocks.TUFF.defaultBlockState();
-        if (band == 7) return Blocks.ANDESITE.defaultBlockState();
-        return Blocks.STONE.defaultBlockState();
-    }
-
     private static OWAbyssClimate.Kind dominant(double[] kinds, int x, int z) {
         long hash = Mth.getSeed(x, 0, z);
         OWAbyssClimate.Kind best = OWAbyssClimate.Kind.BIOLOGICAL;
@@ -458,7 +441,7 @@ public final class OWAbyssCaverns {
         return best;
     }
 
-    private static void growSpike(ChunkAccess chunk, BlockPos.MutableBlockPos cursor, int x, int z, int low, int high, int length, boolean up, int strata) {
+    private static void growSpike(ChunkAccess chunk, BlockPos.MutableBlockPos cursor, int x, int z, int low, int high, int length, boolean up) {
         int start = Integer.MIN_VALUE;
         if (up) {
             for (int y = low + 1; y <= high; y++) {
@@ -476,10 +459,11 @@ public final class OWAbyssCaverns {
             }
         }
         if (start == Integer.MIN_VALUE) return;
+        BlockState stone = Blocks.STONE.defaultBlockState();
         for (int i = 0; i < length; i++) {
             int y = up ? start + i : start - i;
             if (!chunk.getBlockState(cursor.set(x, y, z)).is(Blocks.WATER)) return;
-            chunk.setBlockState(cursor, rock(y, strata), false);
+            chunk.setBlockState(cursor, stone, false);
         }
     }
 
@@ -508,7 +492,7 @@ public final class OWAbyssCaverns {
     private static BlockState sediment(OWAbyssClimate.Kind kind, double clay, double sand) {
         return switch (kind) {
             case BIOLOGICAL -> clay > 0.45D ? Blocks.CLAY.defaultBlockState() : sand > 0.35D ? Blocks.GRAVEL.defaultBlockState() : Blocks.MUD.defaultBlockState();
-            case ROCKY -> sand > 0.2D ? null : Blocks.GRAVEL.defaultBlockState();
+            case OIL -> sand > 0.3D ? Blocks.GRAVEL.defaultBlockState() : clay > 0.35D ? Blocks.TUFF.defaultBlockState() : Blocks.MUD.defaultBlockState();
         };
     }
 

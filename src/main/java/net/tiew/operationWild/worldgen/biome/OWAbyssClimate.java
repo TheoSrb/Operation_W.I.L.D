@@ -11,16 +11,16 @@ public final class OWAbyssClimate {
     public static final Climate.Parameter HUMIDITY = Climate.Parameter.span(-1.0F, 1.0F);
     public static final Climate.Parameter CONTINENTALNESS = Climate.Parameter.span(-1.05F, 0.03F);
     public static final Climate.Parameter DEPTH = Climate.Parameter.span(0.65F, 1.2F);
-    public static final float ROCKY_EROSION = -0.22F;
+    public static final float OIL_EROSION = 0.0F;
     public static final int SURFACE_QUART_Y = QuartPos.fromBlock(63);
     public static final int FALLBACK_QUART_Y = QuartPos.fromBlock(128);
     public static final int TOP_QUART_Y = QuartPos.fromBlock(-65);
     private static final long OCEAN_EDGE = Climate.quantizeCoord(-0.19F);
-    private static final long ROCKY_EDGE = Climate.quantizeCoord(ROCKY_EROSION);
+    private static final long OIL_EDGE = Climate.quantizeCoord(OIL_EROSION);
 
     public enum Kind {
         BIOLOGICAL(OWBiomes.BIOLOGICAL_ABYSS_BIOME),
-        ROCKY(OWBiomes.ROCKY_ABYSS_BIOME);
+        OIL(OWBiomes.OIL_ABYSS_BIOME);
 
         private final ResourceKey<Biome> key;
 
@@ -37,16 +37,16 @@ public final class OWAbyssClimate {
     }
 
     public static Kind kind(Climate.TargetPoint target) {
-        return target.erosion() < ROCKY_EDGE ? Kind.ROCKY : Kind.BIOLOGICAL;
+        return target.erosion() < OIL_EDGE ? Kind.OIL : Kind.BIOLOGICAL;
     }
 
     public static Kind kindOf(Holder<Biome> biome) {
-        return biome.is(OWBiomes.ROCKY_ABYSS_BIOME) ? Kind.ROCKY : Kind.BIOLOGICAL;
+        return biome.is(OWBiomes.OIL_ABYSS_BIOME) ? Kind.OIL : Kind.BIOLOGICAL;
     }
 
     public static Climate.ParameterPoint point(Kind kind) {
         Climate.Parameter full = Climate.Parameter.span(-1.0F, 1.0F);
-        Climate.Parameter erosion = kind == Kind.ROCKY ? Climate.Parameter.span(-1.0F, ROCKY_EROSION) : Climate.Parameter.span(ROCKY_EROSION, 1.0F);
+        Climate.Parameter erosion = kind == Kind.OIL ? Climate.Parameter.span(-1.0F, OIL_EROSION) : Climate.Parameter.span(OIL_EROSION, 1.0F);
         return Climate.parameters(TEMPERATURE, HUMIDITY, CONTINENTALNESS, erosion, DEPTH, full, 0.0F);
     }
 

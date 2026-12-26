@@ -1,16 +1,43 @@
 {
   "variants": {
-    "bulbs=false,tip=false": {
-      "model": "ow:block/glowing_kelp_stem"
+    "bare=false,bulbs=false,tip=false": [
+      {
+        "model": "ow:block/abyssal_kelp_1"
+      },
+      {
+        "model": "ow:block/abyssal_kelp_2"
+      }
+    ],
+    "bare=false,bulbs=false,tip=true": {
+      "model": "ow:block/abyssal_kelp_top"
     },
-    "bulbs=false,tip=true": {
-      "model": "ow:block/glowing_kelp_tip"
+    "bare=false,bulbs=true,tip=false": [
+      {
+        "model": "ow:block/glowing_kelp_1"
+      },
+      {
+        "model": "ow:block/glowing_kelp_2"
+      }
+    ],
+    "bare=false,bulbs=true,tip=true": {
+      "model": "ow:block/glowing_kelp_top"
     },
-    "bulbs=true,tip=false": {
-      "model": "ow:block/glowing_kelp"
+    "bare=true,bulbs=false,tip=false": {
+      "model": "ow:block/abyssal_kelp_base"
     },
-    "bulbs=true,tip=true": {
-      "model": "ow:block/glowing_kelp_tip"
+    "bare=true,bulbs=false,tip=true": {
+      "model": "ow:block/abyssal_kelp_top"
+    },
+    "bare=true,bulbs=true,tip=false": [
+      {
+        "model": "ow:block/glowing_kelp_1"
+      },
+      {
+        "model": "ow:block/glowing_kelp_2"
+      }
+    ],
+    "bare=true,bulbs=true,tip=true": {
+      "model": "ow:block/glowing_kelp_top"
     }
   }
 }

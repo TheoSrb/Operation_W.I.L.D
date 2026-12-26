@@ -111,7 +111,7 @@ public class OWBiomeModifiers {
             rule("spawn_vulture_1", OWEntityRegistry.VULTURE, OWSpawnRarity.RARE, 7, 5, 1, 3, Biomes.BADLANDS, Biomes.ERODED_BADLANDS),
             rule("spawn_vulture_2", OWEntityRegistry.VULTURE, OWSpawnRarity.RARE, 10, 7, 1, 3, Biomes.WOODED_BADLANDS),
             rule("spawn_whale", OWEntityRegistry.WHALE, OWSpawnRarity.RARE, 3, 12, 1, 3, Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_FROZEN_OCEAN),
-            rule("spawn_colossal_squid", OWEntityRegistry.COLOSSAL_SQUID, OWSpawnRarity.RARE, 3, 24, 1, 1, OWBiomes.BIOLOGICAL_ABYSS_BIOME),
+            rule("spawn_colossal_squid", OWEntityRegistry.COLOSSAL_SQUID, OWSpawnRarity.RARE, 3, 24, 1, 1, OWBiomes.BIOLOGICAL_ABYSS_BIOME, OWBiomes.OIL_ABYSS_BIOME),
             rule("spawn_jellyfish", OWEntityRegistry.JELLYFISH, OWSpawnRarity.COMMON, 6, 3, 3, 6, Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN),
             rule("spawn_oarfish", OWEntityRegistry.OARFISH, OWSpawnRarity.MODERATE, 4, 6, 1, 1, OWBiomes.SCARLET_OCEAN_BIOME),
             rule("spawn_manta", OWEntityRegistry.MANTA, OWSpawnRarity.COMMON, 6, 3, 1, 2, Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN),

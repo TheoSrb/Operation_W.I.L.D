@@ -11,15 +11,18 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
 import net.tiew.operationWild.entity.bosses.OWBossEntity;
+import org.jetbrains.annotations.Nullable;
 
 final class SeaTitanAnchor {
 
     enum Phase { DOCKED, FLYING, REELING, RETURNING }
 
     static final double RANGE = 20.0;
-    private static final double FLIGHT_SPEED = 2.2;
+    static final double FLIGHT_SPEED = 2.8;
     private static final double RETURN_SPEED = 2.6;
-    private static final double HOOK_MARGIN = 0.5;
+    private static final double HOOK_MARGIN = 0.8;
+    private static final double HOMING = 0.3;
+    private static final double HOMING_CONE = 0.85;
     private static final float DAMAGE = 4.0f;
     private static final double MAX_CATCH_WIDTH = 3.5;
     private static final double MAX_CHAIN = RANGE + 8.0;
@@ -43,6 +46,7 @@ final class SeaTitanAnchor {
     private Vec3 direction = Vec3.ZERO;
     private double travelled;
     private LivingEntity caught;
+    private LivingEntity prey;
     private double nearest;
     private int stalledTicks;
     private int phaseTicks;
@@ -56,7 +60,8 @@ final class SeaTitanAnchor {
         return phase != Phase.DOCKED;
     }
 
-    void launch(Vec3 from, Vec3 towards) {
+    void launch(Vec3 from, Vec3 towards, @Nullable LivingEntity target) {
+        prey = target;
         tip = from;
         direction = towards;
         travelled = 0.0;
@@ -73,7 +78,7 @@ final class SeaTitanAnchor {
             return;
         }
         LivingEntity pilot = titan.getControllingPassenger();
-        if (phase != Phase.RETURNING && (pilot == null || titan.isOff())) enter(Phase.RETURNING);
+        if (phase != Phase.RETURNING && (pilot == null || titan.isOff() || titan.isOverheated())) enter(Phase.RETURNING);
         if (++phaseTicks % CHAIN_SOUND_INTERVAL == 0) titan.playSound(SoundEvents.CHAIN_STEP, 0.7f, 0.8f + titan.getRandom().nextFloat() * 0.1f);
 
         switch (phase) {
@@ -86,6 +91,7 @@ final class SeaTitanAnchor {
     }
 
     private void fly(LivingEntity pilot) {
+        steerToPrey();
         Vec3 next = tip.add(direction.scale(Math.min(FLIGHT_SPEED, RANGE - travelled)));
         BlockHitResult wall = titan.level().clip(new ClipContext(tip, next, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, titan));
         boolean blocked = wall.getType() != HitResult.Type.MISS;
@@ -100,6 +106,12 @@ final class SeaTitanAnchor {
         tip = next;
         if (blocked) titan.level().playSound(null, tip.x, tip.y, tip.z, SoundEvents.CHAIN_HIT, titan.getSoundSource(), 1.2f, 0.6f);
         if (blocked || travelled >= RANGE) enter(Phase.RETURNING);
+    }
+
+    private void steerToPrey() {
+        if (prey == null || !prey.isAlive()) return;
+        Vec3 line = prey.getBoundingBox().getCenter().subtract(tip).normalize();
+        if (line.dot(direction) > HOMING_CONE) direction = direction.lerp(line, HOMING).normalize();
     }
 
     private void hook(LivingEntity target) {

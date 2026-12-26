@@ -1,5 +1,6 @@
 package net.tiew.operationWild.event;
 
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.world.level.FoliageColor;
 import net.neoforged.api.distmarker.Dist;
@@ -12,6 +13,9 @@ import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.block.OWBlocks;
 
 public class ColorEvents {
+    private static final int DEEP_KELP_TINT = 0xFF72C2FF;
+    private static final int DEEP_MUSHROOM_TINT = 0xFF94B6FF;
+
 
     public static void register(IEventBus modBus) {
         modBus.addListener(ColorEvents::registerBlockColors);
@@ -25,6 +29,10 @@ public class ColorEvents {
             }
             return FoliageColor.getDefaultColor();
         }, OWBlocks.REDWOOD_LEAVES.get(), OWBlocks.EBONY_LEAVES.get(), OWBlocks.CYPRESS_LEAVES.get(), OWBlocks.BAOBAB_LEAVES.get(), OWBlocks.PINE_LEAVES.get(), OWBlocks.LARCH_LEAVES.get(), OWBlocks.PALM_LEAVES.get(), OWBlocks.WILLOW_LEAVES.get());
+        event.register((state, world, pos, tintIndex) -> world != null && pos != null && world.getBrightness(LightLayer.SKY, pos) == 0 ? DEEP_KELP_TINT : 0xFFFFFFFF,
+                OWBlocks.ABYSSAL_KELP.get(), OWBlocks.GLOWING_KELP.get(),
+                OWBlocks.ABYSSAL_ALGAE.get(), OWBlocks.ABYSSAL_FERN.get(), OWBlocks.ABYSSAL_FLOWER.get());
+        event.register((state, world, pos, tintIndex) -> world != null && pos != null && world.getBrightness(LightLayer.SKY, pos) == 0 ? DEEP_MUSHROOM_TINT : 0xFFFFFFFF, OWBlocks.ABYSSAL_MUSHROOM.get());
     }
 
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {

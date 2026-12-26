@@ -40,7 +40,7 @@ public final class OWChampionManager {
         if (server == null || team == null) return out;
         for (ServerLevel level : server.getAllLevels()) {
             for (Entity e : level.getAllEntities()) {
-                if (!(e instanceof OWEntity owE) || !owE.isTame() || owE.isDeadOrDying()) continue;
+                if (!(e instanceof OWEntity owE) || !owE.isTame() || owE.isDeadOrDying() || !owE.canRepresentTribe()) continue;
                 UUID owner = owE.getOwnerUUID();
                 if (owner == null || !team.isMember(owner)) continue;
                 OWArenaFighter snapshot = OWArenaFighter.of(owE, ownerNameOf(team, owner));
@@ -101,7 +101,23 @@ public final class OWChampionManager {
             OWNetworkHandler.sendToClient(SyncChampionsPacket.empty(), player);
             return;
         }
+        revokeUnfit(server, team);
         OWNetworkHandler.sendToClient(SyncChampionsPacket.of(candidatesFor(server, team), team), player);
+    }
+
+    private static void revokeUnfit(MinecraftServer server, OWTeam team) {
+        List<UUID> champions = new ArrayList<>(team.getChampionUUIDs());
+        if (!champions.removeIf(id -> isUnfit(server, id))) return;
+        team.setChampionUUIDs(champions);
+        OWTribesSavedData.get(server).putTribe(team);
+        SyncOWTeamPacket.resyncTeam(server, team);
+    }
+
+    private static boolean isUnfit(MinecraftServer server, UUID id) {
+        for (ServerLevel level : server.getAllLevels()) {
+            if (level.getEntity(id) instanceof OWEntity creature) return !creature.canRepresentTribe();
+        }
+        return false;
     }
 
     /** Pousse l'écran des champions à tous les membres en ligne de la tribu. */

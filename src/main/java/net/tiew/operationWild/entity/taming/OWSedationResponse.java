@@ -24,6 +24,7 @@ import net.tiew.operationWild.entity.OWWaterEntity;
 import net.tiew.operationWild.entity.breakout.OWBreakout;
 import net.tiew.operationWild.entity.config.OWEntityConfig;
 import net.tiew.operationWild.entity.goals.global.OWAttackGoal;
+import net.tiew.operationWild.entity.misc.SeaTitanEntity;
 import net.tiew.operationWild.entity.navigation.OWPathProbe;
 import org.jetbrains.annotations.Nullable;
 
@@ -133,7 +134,18 @@ public class OWSedationResponse {
     public boolean blocksTarget(@Nullable LivingEntity target) {
         if (target == null) return false;
         if (stance == Stance.RETREAT) return true;
-        return (stance == Stance.WARY || stance == Stance.AMBUSH) && target == provoker;
+        return (stance == Stance.WARY || stance == Stance.AMBUSH) && foeBehind(target) == provoker;
+    }
+
+    private static LivingEntity foeBehind(LivingEntity attacker) {
+        return attacker.getVehicle() instanceof SeaTitanEntity titan && titan.isAlive() ? titan : attacker;
+    }
+
+    @Nullable
+    public LivingEntity redirectTarget(@Nullable LivingEntity target) {
+        if (target == null || stance != Stance.CHARGE) return target;
+        LivingEntity foe = foeBehind(target);
+        return foe == provoker ? foe : target;
     }
 
     public boolean isLurking() {
@@ -163,7 +175,8 @@ public class OWSedationResponse {
         if (!reacts() || entity.isSleeping() || entity.isSedatedFleeing() || entity.isVehicle()) return;
 
         sinceProvoked = 0;
-        if (source.getEntity() instanceof LivingEntity shooter && shooter != entity) {
+        if (source.getEntity() instanceof LivingEntity attacker && attacker != entity) {
+            LivingEntity shooter = foeBehind(attacker);
             if (stance == Stance.RETREAT && committed) return;
             if (stance == Stance.CHARGE && shooter == provoker && harassedOut(shooter)) {
                 tacticalRetreat();
@@ -187,7 +200,8 @@ public class OWSedationResponse {
         retreat();
     }
 
-    public void rally(LivingEntity attacker) {
+    public void rally(LivingEntity aggressor) {
+        LivingEntity attacker = foeBehind(aggressor);
         if (!reacts() || entity.isSleeping() || entity.isSedatedFleeing() || entity.isVehicle()) return;
         if (stance == Stance.CHARGE || stance == Stance.AMBUSH || (stance == Stance.RETREAT && committed)) return;
         if (attacker == entity || !isAttackable(attacker)) return;

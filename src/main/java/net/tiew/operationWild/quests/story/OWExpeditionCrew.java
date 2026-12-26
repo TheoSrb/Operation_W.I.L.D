@@ -82,6 +82,7 @@ public final class OWExpeditionCrew {
     }
 
     private static boolean canJoin(ServerPlayer player, OWTeam team, OWStoryQuest quest, OWEntity creature) {
+        if (!creature.canRepresentTribe()) return false;
         UUID owner = creature.getOwnerUUID();
         if (owner == null || !creature.isTame() || !creature.isAlive() || creature.isKnockedOut() || !team.isMember(owner)) return false;
         if (OWExpeditionManager.isExpedition(creature.level()) || creature.level().dimension().equals(OWDimensions.ARENA)) return false;

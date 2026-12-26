@@ -11,9 +11,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.tiew.operationWild.OperationWild;
-import net.tiew.operationWild.entity.client.render.misc.MantisLeapAimPreview;
 import net.tiew.operationWild.event.MantisLeapHandler;
 import net.tiew.operationWild.item.custom.DoubleMantisBladeItem;
 
@@ -63,10 +61,5 @@ public final class MantisLeapClient {
         if (!DoubleMantisBladeItem.isStalking(event.getPlayer())) return;
         float power = DoubleMantisBladeItem.power(event.getPlayer().getTicksUsingItem());
         event.setNewFovModifier(event.getNewFovModifier() * (1f - power * ZOOM));
-    }
-
-    @SubscribeEvent
-    public static void onRenderLevel(RenderLevelStageEvent event) {
-        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) MantisLeapAimPreview.render(event);
     }
 }

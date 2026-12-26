@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "ow:block/depleted_oil_deposit",
+    "side": "ow:block/oil_deposit_side",
+    "top": "ow:block/oil_deposit_top"
+  }
+}

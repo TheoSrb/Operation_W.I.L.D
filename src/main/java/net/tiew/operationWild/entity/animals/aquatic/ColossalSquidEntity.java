@@ -159,12 +159,13 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
     private static final EntityDataAccessor<Integer> MAELSTROM_ID = SynchedEntityData.defineId(ColossalSquidEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> INK_SPEED = SynchedEntityData.defineId(ColossalSquidEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> ULTIMATE_KILL_COUNT = SynchedEntityData.defineId(ColossalSquidEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> SEABUG_ID = SynchedEntityData.defineId(ColossalSquidEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> SEABUG_PHASE = SynchedEntityData.defineId(ColossalSquidEntity.class, EntityDataSerializers.INT);
-    public static final int SEABUG_NONE = 0;
-    public static final int SEABUG_LUNGE = 1;
-    public static final int SEABUG_JUMPSCARE = 2;
-    public static final int SEABUG_SHAKE = 3;
+    private static final EntityDataAccessor<Integer> SUBMARINE_ID = SynchedEntityData.defineId(ColossalSquidEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> SUBMARINE_PHASE = SynchedEntityData.defineId(ColossalSquidEntity.class, EntityDataSerializers.INT);
+    public static final int SUBMARINE_NONE = 0;
+    public static final int SUBMARINE_LUNGE = 1;
+    public static final int SUBMARINE_SEIZE = 2;
+    public static final int SUBMARINE_SHAKE = 3;
+    public static final int SUBMARINE_FINALE = 4;
 
     // ==================================================
     //             COMPTEURS ET ANIMATIONS
@@ -184,12 +185,14 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
     public final AnimationState grabMissAnimationState = new AnimationState();
     public final AnimationState inkAnimationState = new AnimationState();
     public final AnimationState maelstromAnimationState = new AnimationState();
-    public final AnimationState seabugJumpscareAnimationState = new AnimationState();
-    public final AnimationState seabugShakeAnimationState = new AnimationState();
-    public int seabugPhaseStartTick = -1000;
-    private int lastSeabugPhase = SEABUG_NONE;
-    private int seabugPhaseTicks = 0;
-    private int seabugCooldown = 0;
+    public final AnimationState submarineSeizeAnimationState = new AnimationState();
+    public final AnimationState submarineShakeAnimationState = new AnimationState();
+    public final AnimationState submarineFinaleAnimationState = new AnimationState();
+    public int submarinePhaseStartTick = -1000;
+    private int lastSubmarinePhase = SUBMARINE_NONE;
+    private int submarinePhaseTicks = 0;
+    private int submarineCooldown = 0;
+    private boolean submarineThrown = false;
     public int maelstromStartTick = -1000;
     private int lastMaelstromId = 0;
     private int maelstromTicks = 0;
@@ -208,6 +211,9 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
     private static final float KO_BEAK_FORWARD = -1.98f;
     private static final float KO_BEAK_HEIGHT = 0.24f;
     private static final double HOLD_PIVOT_HEIGHT = 0.501;
+    private static final double SUBMARINE_GAZE_HEIGHT = 0.626;
+    private static final double SUBMARINE_WINDOW_FORWARD = 3.75;
+    private static final double SUBMARINE_GAZE_FORWARD = 3.2;
 
     public static final int DRIFT_LEVELS = 8;
     public final org.joml.Vector3f[] drift = driftLevels();
@@ -327,7 +333,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         super.registerGoals();
 
         this.goalSelector.addGoal(0, new TryFindWaterGoal(this));
-        this.goalSelector.addGoal(1, new net.tiew.operationWild.entity.goals.colossal_squid.ColossalSquidSeabugAmbushGoal(this));
+        this.goalSelector.addGoal(1, new net.tiew.operationWild.entity.goals.colossal_squid.ColossalSquidSubmarineAmbushGoal(this));
         this.goalSelector.addGoal(1, new ColossalSquidWildGrabGoal(this));
         this.goalSelector.addGoal(2, new OWAttackGoal(this, this.getSpeed() * 11f, 20, 5, false));
         this.goalSelector.addGoal(3, new net.tiew.operationWild.entity.goals.colossal_squid.ColossalSquidLightLureGoal(this));
@@ -350,8 +356,8 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         builder.define(MAELSTROM_ID, 0);
         builder.define(INK_SPEED, false);
         builder.define(ULTIMATE_KILL_COUNT, 0);
-        builder.define(SEABUG_ID, -1);
-        builder.define(SEABUG_PHASE, SEABUG_NONE);
+        builder.define(SUBMARINE_ID, -1);
+        builder.define(SUBMARINE_PHASE, SUBMARINE_NONE);
     }
 
     @Override
@@ -608,7 +614,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
 
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
-        if (isNapping()) return null;
+        if (isNapping() || this.getSubmarinePhase() != SUBMARINE_NONE) return null;
         if (!RANDOM(3)) return null;
         return SoundEvents.SQUID_AMBIENT;
     }
@@ -629,8 +635,10 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
 
     public void onPulseStroke() {
         if (!this.level().isClientSide() || !this.isInWater()) return;
-        this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), SoundEvents.SQUID_SQUIRT,
-                this.getSoundSource(), 0.35f, 0.55f + this.random.nextFloat() * 0.15f, false);
+        if (this.getSubmarinePhase() == SUBMARINE_NONE) {
+            this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), SoundEvents.SQUID_SQUIRT,
+                    this.getSoundSource(), 0.35f, 0.55f + this.random.nextFloat() * 0.15f, false);
+        }
         spawnJetBubbles();
     }
 
@@ -679,7 +687,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
             tickGrab();
             tickGrabFacing();
             tickInk();
-            tickSeabugAssault();
+            tickSubmarineAssault();
         }
     }
 
@@ -793,10 +801,10 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
     private void wildSwim(Vec3 input) {
         double attribute = this.getAttributeValue(Attributes.MOVEMENT_SPEED);
         double length = input.length();
-        boolean swimming = length > 1.0E-4 && attribute > 1.0E-4;
+        boolean swimming = length > 1.0E-4 && attribute > 1.0E-4 && this.getSubmarinePhase() == SUBMARINE_NONE;
         if (swimming) {
             double modifier = length / attribute;
-            boolean panic = this.isSedatedFleeing() || this.getSeabugPhase() == SEABUG_LUNGE;
+            boolean panic = this.isSedatedFleeing();
             double cruise = Math.min(WILD_CRUISE_SPEED * Math.pow(modifier, WILD_SPEED_EXPONENT) * (panic ? WILD_PANIC_BOOST : 1.0),
                     panic ? WILD_PANIC_MAX_SPEED : WILD_MAX_SPEED) * combatSpeedFactor();
             boolean strokes = !this.isCombatFacing() && !isPivoting();
@@ -909,7 +917,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         for (int i = 0; i < DRIFT_LEVELS; i++) this.driftO[i].set(this.drift[i]);
         this.driftWeightO = this.driftWeight;
         boolean busy = this.isTurning() || this.maelstromAnimationState.isStarted() || this.getGrabPhase() != GRAB_NONE
-                || this.getSeabugPhase() >= SEABUG_JUMPSCARE;
+                || this.getSubmarinePhase() >= SUBMARINE_SEIZE;
         this.driftWeight = Mth.approach(this.driftWeight, busy ? 0f : 1f, DRIFT_WEIGHT_STEP);
 
         org.joml.Quaternionf body = new org.joml.Quaternionf()
@@ -1165,6 +1173,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         this.entityData.set(TURN_ID, this.entityData.get(TURN_ID) + 1);
         this.turnTicks = combat ? OWAttacksConstants.ColossalSquid.TURN_TICKS : OWAttacksConstants.ColossalSquid.TURN_TO_SWIM_TICKS;
         this.combatIdleTicks = 0;
+        if (this.getSubmarinePhase() != SUBMARINE_NONE) return;
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.SQUID_SQUIRT,
                 SoundSource.NEUTRAL, 0.8f, 0.5f);
     }
@@ -1184,7 +1193,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         if (!this.isCombatFacing()) return;
 
         boolean busy = this.isCombo() || this.getGrabPhase() != GRAB_NONE || this.inkTicks > 0 || this.maelstromTicks > 0
-                || this.getSeabugPhase() != SEABUG_NONE;
+                || this.getSubmarinePhase() != SUBMARINE_NONE;
         if (busy) {
             this.combatIdleTicks = 0;
             return;
@@ -1241,7 +1250,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
 
     public boolean canWildGrab() {
         return this.grabCooldown <= 0 && this.getGrabPhase() == GRAB_NONE && this.inkTicks <= 0 && !this.isBeached()
-                && this.maelstromTicks <= 0 && this.getSeabugPhase() == SEABUG_NONE;
+                && this.maelstromTicks <= 0 && this.getSubmarinePhase() == SUBMARINE_NONE;
     }
 
     public boolean startAbyssalGrab() {
@@ -1625,138 +1634,202 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
 
     public boolean holdsGazeOf(Entity entity) {
         int phase = this.getGrabPhase();
-        if ((phase == GRAB_PULL || phase == GRAB_HOLD) && this.getGrabFocus() == entity) return true;
-        int seabug = this.getSeabugPhase();
-        return (seabug == SEABUG_JUMPSCARE || seabug == SEABUG_SHAKE) && entity.getVehicle() != null
-                && entity.getVehicle().getId() == this.entityData.get(SEABUG_ID);
+        return (phase == GRAB_PULL || phase == GRAB_HOLD) && this.getGrabFocus() == entity;
     }
 
-    public int getSeabugPhase() {
-        return this.entityData.get(SEABUG_PHASE);
+    public int getSubmarinePhase() {
+        return this.entityData.get(SUBMARINE_PHASE);
+    }
+
+    public boolean isSubmarineInGrasp() {
+        return this.getSubmarinePhase() >= SUBMARINE_SEIZE;
     }
 
     @Nullable
-    public net.tiew.operationWild.entity.misc.SeaBugEntity getSeizedSeabug() {
-        return this.level().getEntity(this.entityData.get(SEABUG_ID)) instanceof net.tiew.operationWild.entity.misc.SeaBugEntity seabug ? seabug : null;
+    public net.tiew.operationWild.entity.misc.Submarine getHuntedSubmarine() {
+        return this.level().getEntity(this.entityData.get(SUBMARINE_ID)) instanceof net.tiew.operationWild.entity.misc.Submarine submarine ? submarine : null;
     }
 
-    public boolean canHuntSeabug() {
-        return !this.isTame() && !this.isBaby() && this.seabugCooldown <= 0 && this.isInWater() && !this.isVehicle()
+    public boolean canHuntSubmarine() {
+        return !this.isTame() && !this.isBaby() && this.submarineCooldown <= 0 && this.isInWater() && !this.isVehicle()
                 && this.getGrabPhase() == GRAB_NONE && !this.isSleeping() && !this.isNapping() && !this.isSitting()
                 && !this.isKnockedOut() && this.inkTicks <= 0 && this.maelstromTicks <= 0;
     }
 
-    public void beginSeabugHunt(net.tiew.operationWild.entity.misc.SeaBugEntity seabug) {
-        this.entityData.set(SEABUG_ID, seabug.getId());
-        setSeabugPhase(SEABUG_LUNGE);
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ELDER_GUARDIAN_AMBIENT,
-                SoundSource.HOSTILE, 2.5f, 0.45f);
+    public void beginSubmarineHunt(net.tiew.operationWild.entity.misc.Submarine submarine) {
+        this.entityData.set(SUBMARINE_ID, submarine.getId());
+        setSubmarinePhase(SUBMARINE_LUNGE);
     }
 
-    public boolean readyToSeizeSeabug() {
-        net.tiew.operationWild.entity.misc.SeaBugEntity seabug = this.getSeizedSeabug();
-        if (seabug == null || !this.isCombatFacing() || this.turnTicks > 0) return false;
-        return this.distanceTo(seabug) <= OWAttacksConstants.ColossalSquid.SEABUG_SEIZE_REACH * this.getScale() + seabug.getBbWidth();
+    public boolean readyToSeizeSubmarine() {
+        net.tiew.operationWild.entity.misc.Submarine submarine = this.getHuntedSubmarine();
+        if (submarine == null || !this.isCombatFacing() || this.turnTicks > 0) return false;
+        return this.distanceTo(submarine) <= OWAttacksConstants.ColossalSquid.SUBMARINE_SEIZE_REACH * this.getScale() + submarine.getBbWidth();
     }
 
     public void requestCombatFacing() {
         if (!this.isCombatFacing()) requestFacing(true);
     }
 
-    public void seizeSeabug() {
-        net.tiew.operationWild.entity.misc.SeaBugEntity seabug = this.getSeizedSeabug();
-        if (seabug == null || seabug.isPassenger()) {
-            endSeabugAssault(false);
+    public void seizeSubmarine() {
+        net.tiew.operationWild.entity.misc.Submarine submarine = this.getHuntedSubmarine();
+        if (submarine == null || submarine.isPassenger() || !submarine.startRiding(this, true)) {
+            abandonSubmarineHunt();
             return;
         }
-        seabug.startRiding(this, true);
-        setSeabugPhase(SEABUG_JUMPSCARE);
+        this.submarineThrown = false;
+        setSubmarinePhase(SUBMARINE_SEIZE);
         this.getNavigation().stop();
-        Vec3 at = seabug.position();
-        this.level().playSound(null, at.x, at.y, at.z, SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 3.0f, 0.55f);
-        this.level().playSound(null, at.x, at.y, at.z, SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.HOSTILE, 2.5f, 0.5f);
-        this.level().playSound(null, at.x, at.y, at.z, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 3.0f, 0.4f);
+        playFrom(submarine, SoundEvents.WARDEN_ROAR, 3.0f, 0.55f);
+        playFrom(submarine, SoundEvents.ELDER_GUARDIAN_CURSE, 2.5f, 0.5f);
+        playFrom(submarine, SoundEvents.RAVAGER_ROAR, 3.0f, 0.4f);
         if (this.level() instanceof ServerLevel serverLevel) {
+            Vec3 at = submarine.position();
             serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), at.x, at.y + 1, at.z, 80, 1.2, 1.0, 1.2, 0.3);
             serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SQUID_INK), at.x, at.y + 1, at.z, 30, 1.0, 0.8, 1.0, 0.05);
         }
     }
 
-    private void setSeabugPhase(int phase) {
-        this.entityData.set(SEABUG_PHASE, phase);
-        this.seabugPhaseTicks = 0;
+    private void playFrom(net.tiew.operationWild.entity.misc.Submarine submarine, SoundEvent sound, float volume, float pitch) {
+        this.level().playSound(null, submarine, sound, SoundSource.HOSTILE, volume, pitch);
+    }
+
+    private void setSubmarinePhase(int phase) {
+        this.entityData.set(SUBMARINE_PHASE, phase);
+        this.submarinePhaseTicks = 0;
         this.combatIdleTicks = 0;
     }
 
-    private void tickSeabugAssault() {
-        if (this.seabugCooldown > 0) this.seabugCooldown--;
-        int phase = this.getSeabugPhase();
-        if (phase == SEABUG_NONE) {
+    private void tickSubmarineAssault() {
+        if (this.submarineCooldown > 0) this.submarineCooldown--;
+        int phase = this.getSubmarinePhase();
+        if (phase == SUBMARINE_NONE) {
             for (Entity passenger : List.copyOf(this.getPassengers())) {
-                if (passenger instanceof net.tiew.operationWild.entity.misc.SeaBugEntity) passenger.stopRiding();
+                if (passenger instanceof net.tiew.operationWild.entity.misc.Submarine) passenger.stopRiding();
             }
             return;
         }
-        this.seabugPhaseTicks++;
-        net.tiew.operationWild.entity.misc.SeaBugEntity seabug = this.getSeizedSeabug();
-        if (seabug == null || !seabug.isAlive() || this.isSleeping() || this.isKnockedOut() || this.isTame()) {
-            endSeabugAssault(true);
+        this.submarinePhaseTicks++;
+        net.tiew.operationWild.entity.misc.Submarine submarine = this.getHuntedSubmarine();
+        if (submarine == null || !submarine.isAlive() || this.isSleeping() || this.isKnockedOut() || this.isTame()) {
+            endSubmarineAssault(OWAttacksConstants.ColossalSquid.SUBMARINE_COOLDOWN_TICKS);
             return;
         }
-        if (phase == SEABUG_LUNGE) {
-            if (this.seabugPhaseTicks > OWAttacksConstants.ColossalSquid.SEABUG_LUNGE_MAX_TICKS
-                    || this.distanceTo(seabug) > OWAttacksConstants.ColossalSquid.SEABUG_DETECT_RANGE * 1.5) endSeabugAssault(true);
+        if (phase == SUBMARINE_LUNGE) {
+            if (this.submarinePhaseTicks > OWAttacksConstants.ColossalSquid.SUBMARINE_LUNGE_MAX_TICKS
+                    || this.distanceTo(submarine) > OWAttacksConstants.ColossalSquid.SUBMARINE_DETECT_RANGE * 1.6) abandonSubmarineHunt();
             return;
         }
-        if (seabug.getVehicle() != this) {
-            endSeabugAssault(true);
+        if (!this.submarineThrown && submarine.getVehicle() != this) {
+            endSubmarineAssault(OWAttacksConstants.ColossalSquid.SUBMARINE_COOLDOWN_TICKS);
             return;
         }
         this.combatIdleTicks = 0;
-        if (phase == SEABUG_JUMPSCARE) {
-            if (this.seabugPhaseTicks == OWAttacksConstants.ColossalSquid.SEABUG_STRIKE_TICK) {
-                crushSeabug(seabug, OWAttacksConstants.ColossalSquid.SEABUG_STRIKE_DAMAGE_RATIO);
-                this.level().playSound(null, seabug.getX(), seabug.getY(), seabug.getZ(), SoundEvents.ANVIL_LAND,
-                        SoundSource.HOSTILE, 2.0f, 0.55f);
+        switch (phase) {
+            case SUBMARINE_SEIZE -> tickSubmarineSeize(submarine);
+            case SUBMARINE_SHAKE -> tickSubmarineShake(submarine);
+            default -> tickSubmarineFinale(submarine);
+        }
+    }
+
+    private void tickSubmarineSeize(net.tiew.operationWild.entity.misc.Submarine submarine) {
+        if (this.submarinePhaseTicks == OWAttacksConstants.ColossalSquid.SUBMARINE_STRIKE_TICK) {
+            crushSubmarine(submarine, OWAttacksConstants.ColossalSquid.SUBMARINE_STRIKE_DAMAGE_RATIO);
+            playFrom(submarine, SoundEvents.ANVIL_LAND, 2.0f, 0.55f);
+        }
+        if (this.submarinePhaseTicks == OWAttacksConstants.ColossalSquid.SUBMARINE_SECOND_STRIKE_TICK) {
+            playFrom(submarine, SoundEvents.ANVIL_LAND, 2.0f, 0.55f);
+        }
+        if (this.submarinePhaseTicks < OWAttacksConstants.ColossalSquid.SUBMARINE_SEIZE_TICKS) return;
+        setSubmarinePhase(SUBMARINE_SHAKE);
+    }
+
+    private void tickSubmarineShake(net.tiew.operationWild.entity.misc.Submarine submarine) {
+        if (this.submarinePhaseTicks % OWAttacksConstants.ColossalSquid.SUBMARINE_GROWL_INTERVAL == 1) {
+            float rise = this.submarinePhaseTicks / (float) OWAttacksConstants.ColossalSquid.SUBMARINE_SHAKE_TICKS;
+            playFrom(submarine, SoundEvents.ENDER_DRAGON_GROWL, 0.55f + rise * 0.55f, 0.8f - rise * 0.3f);
+        }
+        if (this.submarinePhaseTicks % 2 == 0 && this.level() instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), this.getX(), this.getY(0.5), this.getZ(), 10, 1.0, 0.7, 1.0, 0.05);
+        }
+        if (this.submarinePhaseTicks % OWAttacksConstants.ColossalSquid.SUBMARINE_DAMAGE_INTERVAL == 0) {
+            crushSubmarine(submarine, OWAttacksConstants.ColossalSquid.SUBMARINE_DAMAGE_RATIO);
+            playFrom(submarine, SoundEvents.ANVIL_PLACE, 1.2f, 0.45f + this.random.nextFloat() * 0.15f);
+        }
+        if (this.submarinePhaseTicks < OWAttacksConstants.ColossalSquid.SUBMARINE_SHAKE_TICKS) return;
+        setSubmarinePhase(SUBMARINE_FINALE);
+    }
+
+    private void tickSubmarineFinale(net.tiew.operationWild.entity.misc.Submarine submarine) {
+        if (this.submarinePhaseTicks == OWAttacksConstants.ColossalSquid.SUBMARINE_FINALE_STRIKE_TICK) {
+            playFrom(submarine, SoundEvents.ENDER_DRAGON_GROWL, 3.0f, 0.45f);
+            playFrom(submarine, SoundEvents.ANVIL_LAND, 2.0f, 0.55f);
+        }
+        if (this.submarinePhaseTicks == OWAttacksConstants.ColossalSquid.SUBMARINE_THROW_TICK) {
+            this.submarineThrown = true;
+            crushSubmarine(submarine, OWAttacksConstants.ColossalSquid.SUBMARINE_THROW_DAMAGE_RATIO);
+            playFrom(submarine, SoundEvents.ANVIL_LAND, 2.0f, 0.55f);
+            throwSubmarine(submarine);
+            if (this.level() instanceof ServerLevel serverLevel) {
+                Vec3 at = this.heldCenter(0f);
+                serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.SQUID_INK), at.x, at.y, at.z, 140, 1.8, 1.4, 1.8, 0.12);
             }
-            if (this.seabugPhaseTicks >= OWAttacksConstants.ColossalSquid.SEABUG_JUMPSCARE_TICKS) setSeabugPhase(SEABUG_SHAKE);
-            return;
         }
-        if (this.seabugPhaseTicks % OWAttacksConstants.ColossalSquid.SEABUG_DAMAGE_INTERVAL == 0) {
-            crushSeabug(seabug, OWAttacksConstants.ColossalSquid.SEABUG_DAMAGE_RATIO);
-            this.level().playSound(null, seabug.getX(), seabug.getY(), seabug.getZ(), SoundEvents.ANVIL_PLACE,
-                    SoundSource.HOSTILE, 1.2f, 0.45f + this.random.nextFloat() * 0.15f);
+        if (this.submarinePhaseTicks >= OWAttacksConstants.ColossalSquid.SUBMARINE_FINALE_TICKS) {
+            endSubmarineAssault(OWAttacksConstants.ColossalSquid.SUBMARINE_COOLDOWN_TICKS);
         }
-        if (this.seabugPhaseTicks >= OWAttacksConstants.ColossalSquid.SEABUG_SHAKE_TICKS) endSeabugAssault(true);
     }
 
-    private void crushSeabug(net.tiew.operationWild.entity.misc.SeaBugEntity seabug, float ratio) {
-        seabug.invulnerableTime = 0;
-        seabug.hurt(this.damageSources().mobAttack(this), Math.max(2f, seabug.getMaxHealth() * ratio));
+    private void crushSubmarine(net.tiew.operationWild.entity.misc.Submarine submarine, float ratio) {
+        submarine.invulnerableTime = 0;
+        submarine.hurt(this.damageSources().mobAttack(this), Math.max(2f, submarine.getMaxHealth() * ratio));
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), seabug.getX(), seabug.getY(0.5), seabug.getZ(), 25, 0.8, 0.6, 0.8, 0.2);
-            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), seabug.getX(), seabug.getY(0.5), seabug.getZ(), 12, 0.6, 0.5, 0.6, 0.3);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.BUBBLE), submarine.getX(), submarine.getY(0.5), submarine.getZ(), 25, 0.8, 0.6, 0.8, 0.2);
+            serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), submarine.getX(), submarine.getY(0.5), submarine.getZ(), 12, 0.6, 0.5, 0.6, 0.3);
         }
     }
 
-    public void endSeabugAssault(boolean cooldown) {
-        net.tiew.operationWild.entity.misc.SeaBugEntity seabug = this.getSeizedSeabug();
-        if (seabug != null && seabug.getVehicle() == this) {
-            seabug.stopRiding();
-            Vec3 push = Vec3.directionFromRotation(0f, this.yBodyRot).scale(OWAttacksConstants.ColossalSquid.SEABUG_RELEASE_PUSH);
-            seabug.setDeltaMovement(push.x, 0.2, push.z);
-            seabug.hurtMarked = true;
-        }
-        this.entityData.set(SEABUG_ID, -1);
-        setSeabugPhase(SEABUG_NONE);
-        if (cooldown) this.seabugCooldown = OWAttacksConstants.ColossalSquid.SEABUG_COOLDOWN_TICKS;
+    private void throwSubmarine(net.tiew.operationWild.entity.misc.Submarine submarine) {
+        if (submarine.getVehicle() != this) return;
+        submarine.stopRiding();
+        submarine.setDeltaMovement(net.tiew.operationWild.entity.misc.Submarine.throwVelocity(this.yBodyRot));
+        submarine.hurtMarked = true;
     }
 
-    public float seabugThrash(float partialTick) {
-        if (this.getSeabugPhase() != SEABUG_SHAKE) return 0f;
-        float ticks = (this.level().isClientSide() ? this.tickCount - this.seabugPhaseStartTick : this.seabugPhaseTicks) + partialTick;
-        return OWAttacksConstants.ColossalSquid.SEABUG_THRASH_DEGREES
-                * Mth.sin(ticks * Mth.TWO_PI / OWAttacksConstants.ColossalSquid.SEABUG_THRASH_PERIOD);
+    public void abandonSubmarineHunt() {
+        endSubmarineAssault(OWAttacksConstants.ColossalSquid.SUBMARINE_ABANDON_COOLDOWN_TICKS);
+    }
+
+    public void endSubmarineAssault(int cooldown) {
+        net.tiew.operationWild.entity.misc.Submarine submarine = this.getHuntedSubmarine();
+        if (submarine != null) throwSubmarine(submarine);
+        this.entityData.set(SUBMARINE_ID, -1);
+        this.submarineThrown = false;
+        setSubmarinePhase(SUBMARINE_NONE);
+        this.submarineCooldown = Math.max(this.submarineCooldown, cooldown);
+    }
+
+    public int getSubmarinePhaseTicks() {
+        return this.level().isClientSide() ? this.tickCount - this.submarinePhaseStartTick : this.submarinePhaseTicks;
+    }
+
+    public float submarineThrash(float partialTick) {
+        if (this.getSubmarinePhase() != SUBMARINE_SHAKE) return 0f;
+        return OWAttacksConstants.ColossalSquid.SUBMARINE_THRASH_DEGREES
+                * Mth.sin((this.getSubmarinePhaseTicks() + partialTick) * Mth.TWO_PI / OWAttacksConstants.ColossalSquid.SUBMARINE_THRASH_PERIOD);
+    }
+
+    public Vec3 submarineHoldPosition(net.tiew.operationWild.entity.misc.Submarine submarine, float thrashDegrees) {
+        float scale = this.modelRenderScale();
+        double forward = SUBMARINE_WINDOW_FORWARD * scale + submarine.getWindowDistance() + submarine.getPilotEyeForward();
+        Vec3 eyes = heldPoint(SUBMARINE_GAZE_HEIGHT * scale, forward, thrashDegrees);
+        return eyes.subtract(0, submarine.getPilotEyeHeight(), 0);
+    }
+
+    public Vec3 submarineGazePoint(float partialTick) {
+        float scale = this.modelRenderScale();
+        Vec3 point = heldPoint(SUBMARINE_GAZE_HEIGHT * scale, SUBMARINE_GAZE_FORWARD * scale, this.submarineThrash(partialTick) * 0.85f);
+        return point.add(this.getPosition(partialTick).subtract(this.position()));
     }
 
     public Vec3 beakPosition(float partialTick) {
@@ -1856,9 +1929,13 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
     }
 
     private Vec3 heldCenter(float thrashDegrees) {
+        return heldPoint((OWAttacksConstants.ColossalSquid.GRAB_HOLD_HEIGHT + 0.55) * this.getScale(),
+                OWAttacksConstants.ColossalSquid.GRAB_HOLD_FORWARD * this.getScale(), thrashDegrees);
+    }
+
+    private Vec3 heldPoint(double height, double forward, float thrashDegrees) {
         double pivot = HOLD_PIVOT_HEIGHT * this.modelRenderScale();
-        double up = (OWAttacksConstants.ColossalSquid.GRAB_HOLD_HEIGHT + 0.55) * this.getScale() - pivot;
-        double forward = OWAttacksConstants.ColossalSquid.GRAB_HOLD_FORWARD * this.getScale();
+        double up = height - pivot;
         org.joml.Vector3f arm = new org.joml.Vector3f(0f, (float) -up, (float) -forward);
         new org.joml.Quaternionf()
                 .rotationZYX(this.getBankRoll(1f) * Mth.DEG_TO_RAD, 0f, this.getRidePitch(1f) * Mth.DEG_TO_RAD)
@@ -1866,6 +1943,11 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
                 .transform(arm);
         Vec3 local = new Vec3(-arm.x, -arm.y, arm.z).yRot((float) Math.toRadians(180f - this.yBodyRot));
         return this.position().add(0, pivot, 0).add(local);
+    }
+
+    @Override
+    protected boolean canLean() {
+        return super.canLean() && !this.isSubmarineInGrasp();
     }
 
     @Override
@@ -2030,7 +2112,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
     @Override
     public void die(DamageSource damageSource) {
         if (!this.level().isClientSide() && this.getGrabPhase() != GRAB_NONE) releaseGrab();
-        if (!this.level().isClientSide() && this.getSeabugPhase() != SEABUG_NONE) endSeabugAssault(false);
+        if (!this.level().isClientSide() && this.getSubmarinePhase() != SUBMARINE_NONE) endSubmarineAssault(0);
         super.die(damageSource);
         if (this.isSaddled()) this.spawnAtLocation(acceptSaddle());
     }
@@ -2054,14 +2136,14 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
     public LivingEntity getControllingPassenger() {
         LivingEntity prey = this.getGrabbedTarget();
         if (prey != null && this.getFirstPassenger() == prey) return null;
-        if (this.getFirstPassenger() instanceof net.tiew.operationWild.entity.misc.SeaBugEntity) return null;
+        if (this.getFirstPassenger() instanceof net.tiew.operationWild.entity.misc.Submarine) return null;
         return super.getControllingPassenger();
     }
 
     @Override
     protected boolean canAddPassenger(Entity passenger) {
         if (passenger == this.getGrabbedTarget()) return true;
-        if (passenger instanceof net.tiew.operationWild.entity.misc.SeaBugEntity) return this.getPassengers().isEmpty();
+        if (passenger instanceof net.tiew.operationWild.entity.misc.Submarine) return this.getPassengers().isEmpty();
         return this.getPassengers().stream().noneMatch(p -> p != this.getGrabbedTarget());
     }
 
@@ -2083,19 +2165,18 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
             return;
         }
 
-        if (passenger instanceof net.tiew.operationWild.entity.misc.SeaBugEntity) {
-            float thrash = this.seabugThrash(0f);
-            Vec3 hold = this.heldCenter(thrash).subtract(0, passenger.getBbHeight() * 0.5, 0);
+        if (passenger instanceof net.tiew.operationWild.entity.misc.Submarine submarine) {
+            float thrash = this.submarineThrash(0f);
+            Vec3 hold = this.submarineHoldPosition(submarine, thrash);
             passenger.fallDistance = 0f;
             function.accept(passenger, hold.x, hold.y, hold.z);
-            float facing = this.yBodyRot + 180f - thrash;
-            passenger.setYRot(facing);
-            passenger.yRotO = facing;
-            if (passenger instanceof LivingEntity living) {
-                living.yBodyRot = facing;
-                living.yBodyRotO = facing;
-                living.setYHeadRot(facing);
-            }
+            float facing = this.yBodyRot + 180f + thrash;
+            submarine.setYRot(facing);
+            submarine.yRotO = facing;
+            submarine.setXRot(0f);
+            submarine.yBodyRot = facing;
+            submarine.yBodyRotO = facing;
+            submarine.setYHeadRot(facing);
             return;
         }
 
@@ -2202,15 +2283,18 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
             }
         }
 
-        int seabugPhase = this.getSeabugPhase();
-        if (seabugPhase != this.lastSeabugPhase) {
-            this.lastSeabugPhase = seabugPhase;
-            this.seabugPhaseStartTick = this.tickCount;
-            this.seabugJumpscareAnimationState.stop();
-            this.seabugShakeAnimationState.stop();
-            if (seabugPhase == SEABUG_JUMPSCARE) this.seabugJumpscareAnimationState.start(this.tickCount);
+        int submarinePhase = this.getSubmarinePhase();
+        if (submarinePhase != this.lastSubmarinePhase) {
+            this.lastSubmarinePhase = submarinePhase;
+            this.submarinePhaseStartTick = this.tickCount;
+            this.submarineSeizeAnimationState.stop();
+            this.submarineShakeAnimationState.stop();
+            this.submarineFinaleAnimationState.stop();
+            if (submarinePhase == SUBMARINE_SEIZE) this.submarineSeizeAnimationState.start(this.tickCount);
+            if (submarinePhase == SUBMARINE_SHAKE) this.submarineShakeAnimationState.start(this.tickCount);
+            if (submarinePhase == SUBMARINE_FINALE) this.submarineFinaleAnimationState.start(this.tickCount);
+            if (submarinePhase == SUBMARINE_NONE) this.combatIdleAnimationState.start(this.tickCount);
         }
-        if (seabugPhase == SEABUG_SHAKE) this.seabugShakeAnimationState.startIfStopped(this.tickCount);
 
         int maelstromId = this.entityData.get(MAELSTROM_ID);
         if (maelstromId != this.lastMaelstromId) {

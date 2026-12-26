@@ -122,10 +122,13 @@ public class OWPlacedFeatures {
     public static final ResourceKey<PlacedFeature> SCARLET_VENT_PLACED = registerKey("scarlet_vent_placed");
     public static final ResourceKey<PlacedFeature> SCARLET_MEADOW_PLACED = registerKey("scarlet_meadow_placed");
     public static final ResourceKey<PlacedFeature> ALGAE_MEADOW_PLACED = registerKey("algae_meadow_placed");
-    public static final ResourceKey<PlacedFeature> ABYSS_DEEPSLATE_BOULDER_PLACED = registerKey("abyss_deepslate_boulder_placed");
-    public static final ResourceKey<PlacedFeature> ABYSS_TUFF_BOULDER_PLACED = registerKey("abyss_tuff_boulder_placed");
-    public static final ResourceKey<PlacedFeature> ABYSS_LICHEN_PLACED = registerKey("abyss_lichen_placed");
-    public static final ResourceKey<PlacedFeature> ROCKY_ABYSS_SEAGRASS_PLACED = registerKey("rocky_abyss_seagrass_placed");
+    public static final ResourceKey<PlacedFeature> ABYSS_FERN_PLACED = registerKey("abyss_fern_placed");
+    public static final ResourceKey<PlacedFeature> ABYSS_FLOWER_PLACED = registerKey("abyss_flower_placed");
+    public static final ResourceKey<PlacedFeature> ABYSS_MUSHROOM_PLACED = registerKey("abyss_mushroom_placed");
+    public static final ResourceKey<PlacedFeature> OIL_MEADOW_PLACED = registerKey("oil_meadow_placed");
+    public static final ResourceKey<PlacedFeature> TOXIC_LAKE_PLACED = registerKey("toxic_lake_placed");
+    public static final ResourceKey<PlacedFeature> OIL_DEPOSIT_PLACED = registerKey("oil_deposit_placed");
+    public static final ResourceKey<PlacedFeature> ABYSS_SKELETON_PLACED = registerKey("abyss_skeleton_placed");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
         var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
@@ -392,14 +395,13 @@ public class OWPlacedFeatures {
         register(context, ABYSS_DETACHED_ROCK_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_DETACHED_ROCK), List.of());
         register(context, ABYSS_SEAGRASS_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_SEAGRASS), abyssFloorPlacement(18));
         register(context, ALGAE_MEADOW_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ALGAE_MEADOW), abyssFloorPlacement(3));
-        register(context, ABYSS_DEEPSLATE_BOULDER_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_DEEPSLATE_BOULDER), abyssFloorPlacement(2));
-        register(context, ABYSS_TUFF_BOULDER_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_TUFF_BOULDER), abyssFloorPlacement(1));
-        register(context, ABYSS_LICHEN_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_LICHEN), List.of(
-                CountPlacement.of(10),
-                InSquarePlacement.spread(),
-                HeightRangePlacement.uniform(VerticalAnchor.absolute(-154), VerticalAnchor.absolute(-72)),
-                BiomeFilter.biome()));
-        register(context, ROCKY_ABYSS_SEAGRASS_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_SEAGRASS), abyssFloorPlacement(4));
+        register(context, ABYSS_FERN_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_FERN), abyssFloorPlacement(2));
+        register(context, ABYSS_FLOWER_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_FLOWER), abyssFloorPlacement(1));
+        register(context, ABYSS_MUSHROOM_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_MUSHROOM), abyssFloorPlacement(1));
+        register(context, OIL_MEADOW_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.OIL_MEADOW), abyssFloorPlacement(2));
+        register(context, TOXIC_LAKE_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.TOXIC_LAKE), List.of());
+        register(context, OIL_DEPOSIT_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.OIL_DEPOSIT), abyssFloorPlacement(3));
+        register(context, ABYSS_SKELETON_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_SKELETON), List.of(net.minecraft.world.level.levelgen.placement.RarityFilter.onAverageOnceEvery(4), InSquarePlacement.spread(), HeightRangePlacement.uniform(VerticalAnchor.absolute(-130), VerticalAnchor.absolute(-120)), BiomeFilter.biome()));
     }
 
     private static List<PlacementModifier> abyssCeilingPlacement(int count) {

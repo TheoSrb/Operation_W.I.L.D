@@ -8,7 +8,7 @@
           "to_place": {
             "type": "minecraft:simple_state_provider",
             "state": {
-              "Name": "minecraft:seagrass"
+              "Name": "ow:abyssal_algae"
             }
           }
         }
@@ -26,7 +26,7 @@
               {
                 "type": "minecraft:would_survive",
                 "state": {
-                  "Name": "minecraft:seagrass"
+                  "Name": "ow:abyssal_algae"
                 }
               }
             ]

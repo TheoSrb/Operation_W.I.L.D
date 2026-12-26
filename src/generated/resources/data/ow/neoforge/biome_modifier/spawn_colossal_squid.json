@@ -1,6 +1,9 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": "ow:biological_abyss",
+  "biomes": [
+    "ow:biological_abyss",
+    "ow:oil_abyss"
+  ],
   "spawners": {
     "type": "ow:colossal_squid",
     "maxCount": 1,

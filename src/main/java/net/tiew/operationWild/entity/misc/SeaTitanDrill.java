@@ -1,5 +1,6 @@
 package net.tiew.operationWild.entity.misc;
 
+import net.tiew.operationWild.block.custom.OilDepositBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -18,6 +19,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.CommonHooks;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.util.List;
 
 final class SeaTitanDrill {
@@ -35,7 +38,6 @@ final class SeaTitanDrill {
     private final SeaTitanEntity titan;
     private final boolean right;
 
-    private boolean held;
     private int spinTicks;
     private int diggingTicks;
     private BlockPos pos;
@@ -46,22 +48,13 @@ final class SeaTitanDrill {
         this.right = right;
     }
 
-    void setHeld(boolean held) {
-        this.held = held;
-    }
-
-    void tick() {
-        if (titan.getArm(right) != SeaTitanArm.DRILL || !(titan.getControllingPassenger() instanceof ServerPlayer) || titan.isOff() || !titan.isAlive()) {
-            held = false;
-        }
-        titan.publishDrilling(right, held);
-        if (!held) {
+    void tick(@Nullable ServerPlayer pilot) {
+        if (pilot == null) {
             spinTicks = 0;
             leave();
             return;
         }
 
-        ServerPlayer pilot = (ServerPlayer) titan.getControllingPassenger();
         if (spinTicks++ % MOTOR_SOUND_INTERVAL == 0) titan.playSound(SoundEvents.GRINDSTONE_USE, 0.45f, 1.5f);
         if (spinTicks < SPIN_UP_TICKS) return;
         if (spinTicks % WOUND_INTERVAL == 0) titan.drillThrough(pilot, right);
@@ -115,6 +108,7 @@ final class SeaTitanDrill {
         List<ItemStack> drops = yields ? Block.getDrops(state, level, broken, blockEntity, pilot, bit) : List.of();
         int experience = yields ? state.getExpDrop(level, broken, blockEntity, pilot, bit) : 0;
         if (!level.destroyBlock(broken, false, pilot)) return;
+        if (!pilot.isCreative()) OilDepositBlock.drawFrom(level, broken, state);
 
         pilot.awardStat(Stats.BLOCK_MINED.get(state.getBlock()));
         for (ItemStack drop : drops) {

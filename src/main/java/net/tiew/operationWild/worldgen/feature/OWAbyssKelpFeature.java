@@ -6,7 +6,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.KelpBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
@@ -15,11 +14,15 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 import net.tiew.operationWild.block.OWBlocks;
+import net.tiew.operationWild.block.custom.AbyssalKelpBlock;
 import net.tiew.operationWild.block.custom.GlowingKelpBlock;
 
 public class OWAbyssKelpFeature extends Feature<NoneFeatureConfiguration> {
     private static final int MIN_FREE = 6;
     private static final int MAX_SCAN = 40;
+    private static final int SPREAD = 7;
+    private static final int CLEARANCE = 2;
+    private static final int MIN_BRANCHES = 3;
     private static final long SALT = 0x6B656C70L;
     private static volatile Field field;
 
@@ -44,7 +47,7 @@ public class OWAbyssKelpFeature extends Feature<NoneFeatureConfiguration> {
         int stalks = 3 + random.nextInt(6);
         boolean placed = false;
         for (int s = 0; s < stalks; s++) {
-            BlockPos base = s == 0 ? origin : origin.offset(random.nextInt(5) - 2, 0, random.nextInt(5) - 2);
+            BlockPos base = s == 0 ? origin : origin.offset(random.nextInt(SPREAD * 2 + 1) - SPREAD, 0, random.nextInt(SPREAD * 2 + 1) - SPREAD);
             base = settle(level, base);
             if (base == null) continue;
             int height = 6 + random.nextInt(14) + (forest > 0.3D ? random.nextInt(8) : 0);
@@ -60,7 +63,7 @@ public class OWAbyssKelpFeature extends Feature<NoneFeatureConfiguration> {
         if (!isWater(level, cursor)) return null;
         BlockPos below = cursor.below();
         BlockState ground = level.getBlockState(below);
-        if (ground.is(Blocks.KELP) || ground.is(Blocks.KELP_PLANT) || ground.is(OWBlocks.GLOWING_KELP.get())) return null;
+        if (ground.is(Blocks.KELP) || ground.is(Blocks.KELP_PLANT) || ground.getBlock() instanceof AbyssalKelpBlock) return null;
         if (!ground.isFaceSturdy(level, below, Direction.UP)) return null;
         return cursor.immutable();
     }
@@ -70,22 +73,45 @@ public class OWAbyssKelpFeature extends Feature<NoneFeatureConfiguration> {
         while (free < MAX_SCAN && isWater(level, base.above(free))) free++;
         if (free < MIN_FREE) return false;
         int height = Math.min(wanted, free - 3);
-        if (glowing) {
-            BlockState glow = OWBlocks.GLOWING_KELP.get().defaultBlockState();
-            int spacing = 3 + random.nextInt(4);
-            int phase = random.nextInt(spacing);
-            for (int i = 0; i < height - 1; i++) {
-                boolean bulbs = i >= 1 && (i + phase) % spacing == 0;
-                level.setBlock(base.above(i), glow.setValue(GlowingKelpBlock.BULBS, bulbs), 2);
+        boolean[] open = new boolean[height];
+        int branches = 0;
+        for (int i = 0; i < height; i++) {
+            BlockPos pos = base.above(i);
+            if (isCrowded(level, pos)) return false;
+            open[i] = i > 0 && hasRoom(level, pos);
+            if (open[i]) branches++;
+        }
+        if (branches < MIN_BRANCHES || !open[height - 1]) return false;
+
+        BlockState stem = (glowing ? OWBlocks.GLOWING_KELP : OWBlocks.ABYSSAL_KELP).get().defaultBlockState();
+        if (glowing) stem = stem.setValue(GlowingKelpBlock.BULBS, false);
+        int spacing = 3 + random.nextInt(4);
+        int phase = random.nextInt(spacing);
+        for (int i = 0; i < height; i++) {
+            BlockState state = stem.setValue(AbyssalKelpBlock.BARE, !open[i]).setValue(AbyssalKelpBlock.TIP, i == height - 1);
+            if (glowing && open[i] && i < height - 1 && (i + phase) % spacing == 0) state = state.setValue(GlowingKelpBlock.BULBS, true);
+            level.setBlock(base.above(i), state, 2);
+        }
+        return true;
+    }
+
+    private static boolean isCrowded(WorldGenLevel level, BlockPos pos) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int x = -CLEARANCE; x <= CLEARANCE; x++) {
+            for (int z = -CLEARANCE; z <= CLEARANCE; z++) {
+                if (level.getBlockState(cursor.setWithOffset(pos, x, 0, z)).getBlock() instanceof AbyssalKelpBlock) return true;
             }
-            level.setBlock(base.above(height - 1), glow.setValue(GlowingKelpBlock.BULBS, false).setValue(GlowingKelpBlock.TIP, true), 2);
-            return true;
         }
-        BlockState plant = Blocks.KELP_PLANT.defaultBlockState();
-        for (int i = 0; i < height - 1; i++) {
-            level.setBlock(base.above(i), plant, 2);
+        return false;
+    }
+
+    private static boolean hasRoom(WorldGenLevel level, BlockPos pos) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int x = -1; x <= 1; x += 2) {
+            for (int z = -1; z <= 1; z += 2) {
+                if (level.getBlockState(cursor.setWithOffset(pos, x, 0, z)).canOcclude()) return false;
+            }
         }
-        level.setBlock(base.above(height - 1), Blocks.KELP.defaultBlockState().setValue(KelpBlock.AGE, 25), 2);
         return true;
     }
 

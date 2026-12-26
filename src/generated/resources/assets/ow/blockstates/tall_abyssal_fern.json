@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "ow:block/tall_abyssal_fern_bottom"
+    },
+    "half=upper": {
+      "model": "ow:block/tall_abyssal_fern_top"
+    }
+  }
+}

@@ -355,14 +355,84 @@
       "translation_key": "block.ow.camellia"
     },
     {
+      "class": "AbyssalKelpBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:abyssal_kelp",
+      "names": {
+        "fr_fr": "Algue abyssale"
+      },
+      "translation_key": "block.ow.abyssal_kelp"
+    },
+    {
       "class": "GlowingKelpBlock",
       "explosion_resistance": 0.0,
       "friction": 0.6,
       "id": "ow:glowing_kelp",
       "names": {
-        "fr_fr": "Kelp luminescent"
+        "fr_fr": "Algue abyssale luminescente"
       },
       "translation_key": "block.ow.glowing_kelp"
+    },
+    {
+      "class": "AbyssalPlantBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:abyssal_algae",
+      "names": {
+        "fr_fr": "Petite algue abyssale"
+      },
+      "translation_key": "block.ow.abyssal_algae"
+    },
+    {
+      "class": "AbyssalPlantBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:abyssal_fern",
+      "names": {
+        "fr_fr": "Fougère abyssale"
+      },
+      "translation_key": "block.ow.abyssal_fern"
+    },
+    {
+      "class": "OWTallAlgaeBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:tall_abyssal_algae",
+      "names": {
+        "fr_fr": "Grande algue abyssale"
+      },
+      "translation_key": "block.ow.tall_abyssal_algae"
+    },
+    {
+      "class": "OWTallAlgaeBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:tall_abyssal_fern",
+      "names": {
+        "fr_fr": "Grande fougère abyssale"
+      },
+      "translation_key": "block.ow.tall_abyssal_fern"
+    },
+    {
+      "class": "AbyssalPlantBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:abyssal_flower",
+      "names": {
+        "fr_fr": "Fleur abyssale"
+      },
+      "translation_key": "block.ow.abyssal_flower"
+    },
+    {
+      "class": "AbyssalPlantBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:abyssal_mushroom",
+      "names": {
+        "fr_fr": "Champignon abyssal"
+      },
+      "translation_key": "block.ow.abyssal_mushroom"
     },
     {
       "class": "OWAlgaeBlock",
@@ -637,6 +707,66 @@
         "fr_fr": "Minerais de rubis des abîmes"
       },
       "translation_key": "block.ow.deepslate_ruby_ore"
+    },
+    {
+      "class": "DropExperienceBlock",
+      "explosion_resistance": 4.5,
+      "friction": 0.6,
+      "id": "ow:topaz_ore",
+      "names": {
+        "fr_fr": "Minerais de topaze"
+      },
+      "translation_key": "block.ow.topaz_ore"
+    },
+    {
+      "class": "DropExperienceBlock",
+      "explosion_resistance": 3.0,
+      "friction": 0.6,
+      "id": "ow:deepslate_topaz_ore",
+      "names": {
+        "fr_fr": "Minerais de topaze des abîmes"
+      },
+      "translation_key": "block.ow.deepslate_topaz_ore"
+    },
+    {
+      "class": "Block",
+      "explosion_resistance": 6.0,
+      "friction": 0.6,
+      "id": "ow:steel_block",
+      "names": {
+        "fr_fr": "Bloc d'acier"
+      },
+      "translation_key": "block.ow.steel_block"
+    },
+    {
+      "class": "OilDepositBlock",
+      "explosion_resistance": 6.0,
+      "friction": 0.6,
+      "id": "ow:oil_deposit",
+      "names": {
+        "fr_fr": "Gisement de pétrole"
+      },
+      "translation_key": "block.ow.oil_deposit"
+    },
+    {
+      "class": "Block",
+      "explosion_resistance": 6.0,
+      "friction": 0.6,
+      "id": "ow:depleted_oil_deposit",
+      "names": {
+        "fr_fr": "Gisement épuisé"
+      },
+      "translation_key": "block.ow.depleted_oil_deposit"
+    },
+    {
+      "class": "ToxicMistBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:toxic_mist",
+      "names": {
+        "fr_fr": "Fumée toxique"
+      },
+      "translation_key": "block.ow.toxic_mist"
     },
     {
       "class": "SaddlerBlock",
@@ -12546,6 +12676,7 @@
               "minecraft:hay_block",
               "minecraft:wheat",
               "minecraft:kelp",
+              "ow:abyssal_kelp",
               "minecraft:dried_kelp",
               "minecraft:brown_mushroom",
               "minecraft:red_mushroom"
@@ -19291,7 +19422,9 @@
               "minecraft:sugar_cane",
               "minecraft:lily_pad",
               "minecraft:kelp",
+              "ow:abyssal_kelp",
               "minecraft:seagrass",
+              "ow:abyssal_algae",
               "ow:red_algae",
               "ow:purple_algae",
               "minecraft:carrot",
@@ -36184,7 +36317,8 @@
       "spawn": {
         "biome_modifier": "ow:spawn_colossal_squid",
         "biomes": [
-          "ow:biological_abyss"
+          "ow:biological_abyss",
+          "ow:oil_abyss"
         ],
         "chunk_one_in": 24,
         "max_count": 1,
@@ -36196,7 +36330,8 @@
         {
           "biome_modifier": "ow:spawn_colossal_squid",
           "biomes": [
-            "ow:biological_abyss"
+            "ow:biological_abyss",
+            "ow:oil_abyss"
           ],
           "chunk_one_in": 24,
           "max_count": 1,
@@ -36322,6 +36457,7 @@
         "textures/entity/colossal_squid/colossal_squid_bloody_stage_2.png",
         "textures/entity/colossal_squid/colossal_squid_default.png",
         "textures/entity/colossal_squid/colossal_squid_eyes_default.png",
+        "textures/entity/colossal_squid/colossal_squid_maw.png",
         "textures/entity/colossal_squid/colossal_squid_saddle.png",
         "textures/entity/colossal_squid/skins/colossal_squid_skin_gold.png",
         "textures/entity/colossal_squid/skins/colossal_squid_skin_gold_glowing.png",
@@ -50881,6 +51017,149 @@
     {
       "class": "SubmarineModuleItem",
       "fire_resistant": false,
+      "id": "ow:versatility_module",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Polyvalence"
+      },
+      "path": "versatility_module",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.versatility_module"
+    },
+    {
+      "class": "SubmarineModuleItem",
+      "fire_resistant": false,
+      "id": "ow:auxiliary_tank_module",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Réservoir auxiliaire"
+      },
+      "path": "auxiliary_tank_module",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.auxiliary_tank_module"
+    },
+    {
+      "class": "SeaTitanArmItem",
+      "fire_resistant": false,
+      "id": "ow:seatitan_basic_arm",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bras basique"
+      },
+      "path": "seatitan_basic_arm",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.seatitan_basic_arm"
+    },
+    {
+      "class": "SeaTitanArmItem",
+      "fire_resistant": false,
+      "id": "ow:seatitan_anchor_arm",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bras d'ancrage"
+      },
+      "path": "seatitan_anchor_arm",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.seatitan_anchor_arm"
+    },
+    {
+      "class": "SeaTitanArmItem",
+      "fire_resistant": false,
+      "id": "ow:seatitan_tranquilizer_arm",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bras tranquillisant"
+      },
+      "path": "seatitan_tranquilizer_arm",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.seatitan_tranquilizer_arm"
+    },
+    {
+      "class": "SeaTitanArmItem",
+      "fire_resistant": false,
+      "id": "ow:seatitan_drill_arm",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bras foreuse"
+      },
+      "path": "seatitan_drill_arm",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.seatitan_drill_arm"
+    },
+    {
+      "class": "SeaTitanArmItem",
+      "fire_resistant": false,
+      "id": "ow:seatitan_shield_arm",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bras bouclier"
+      },
+      "path": "seatitan_shield_arm",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.seatitan_shield_arm"
+    },
+    {
+      "class": "SeaTitanArmItem",
+      "fire_resistant": false,
+      "id": "ow:seatitan_pulse_arm",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bras à impulsion"
+      },
+      "path": "seatitan_pulse_arm",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.seatitan_pulse_arm"
+    },
+    {
+      "class": "SeaTitanArmItem",
+      "fire_resistant": false,
+      "id": "ow:seatitan_riveter_arm",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Bras riveteur"
+      },
+      "path": "seatitan_riveter_arm",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.seatitan_riveter_arm"
+    },
+    {
+      "class": "Item",
+      "fire_resistant": false,
+      "id": "ow:seatitan_rivet",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Rivet du SeaTitan"
+      },
+      "path": "seatitan_rivet",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.seatitan_rivet"
+    },
+    {
+      "class": "Item",
+      "fire_resistant": false,
+      "id": "ow:seatitan_tranquilizer_dart",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Fléchette tranquillisante du SeaTitan"
+      },
+      "path": "seatitan_tranquilizer_dart",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.seatitan_tranquilizer_dart"
+    },
+    {
+      "class": "SubmarineModuleItem",
+      "fire_resistant": false,
       "id": "ow:terrain_scanner_module",
       "max_damage": 0,
       "max_stack_size": 1,
@@ -51711,6 +51990,19 @@
     {
       "class": "Item",
       "fire_resistant": false,
+      "id": "ow:bioluminescent_bulb",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bulbe bioluminescent"
+      },
+      "path": "bioluminescent_bulb",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.bioluminescent_bulb"
+    },
+    {
+      "class": "Item",
+      "fire_resistant": false,
       "food": {
         "can_always_eat": false,
         "eat_seconds": 1.6,
@@ -51895,6 +52187,45 @@
       "path": "topaz",
       "rarity": "COMMON",
       "translation_key": "item.ow.topaz"
+    },
+    {
+      "class": "Item",
+      "fire_resistant": false,
+      "id": "ow:steel_ingot",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Lingot d'acier"
+      },
+      "path": "steel_ingot",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.steel_ingot"
+    },
+    {
+      "class": "Item",
+      "fire_resistant": false,
+      "id": "ow:crude_oil",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Pétrole brut"
+      },
+      "path": "crude_oil",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.crude_oil"
+    },
+    {
+      "class": "FuelCanItem",
+      "fire_resistant": false,
+      "id": "ow:fuel_can",
+      "max_damage": 0,
+      "max_stack_size": 16,
+      "names": {
+        "fr_fr": "Bidon de carburant"
+      },
+      "path": "fuel_can",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.fuel_can"
     },
     {
       "class": "Item",
@@ -54999,15 +55330,106 @@
     {
       "class": "BlockItem",
       "fire_resistant": false,
+      "id": "ow:abyssal_kelp",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Algue abyssale"
+      },
+      "path": "abyssal_kelp",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.abyssal_kelp"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
       "id": "ow:glowing_kelp",
       "max_damage": 0,
       "max_stack_size": 64,
       "names": {
-        "fr_fr": "Kelp luminescent"
+        "fr_fr": "Algue abyssale luminescente"
       },
       "path": "glowing_kelp",
       "rarity": "COMMON",
       "translation_key": "block.ow.glowing_kelp"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:abyssal_algae",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Petite algue abyssale"
+      },
+      "path": "abyssal_algae",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.abyssal_algae"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:abyssal_fern",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Fougère abyssale"
+      },
+      "path": "abyssal_fern",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.abyssal_fern"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:tall_abyssal_algae",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Grande algue abyssale"
+      },
+      "path": "tall_abyssal_algae",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.tall_abyssal_algae"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:tall_abyssal_fern",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Grande fougère abyssale"
+      },
+      "path": "tall_abyssal_fern",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.tall_abyssal_fern"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:abyssal_flower",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Fleur abyssale"
+      },
+      "path": "abyssal_flower",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.abyssal_flower"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:abyssal_mushroom",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Champignon abyssal"
+      },
+      "path": "abyssal_mushroom",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.abyssal_mushroom"
     },
     {
       "class": "BlockItem",
@@ -55340,6 +55762,71 @@
       "path": "deepslate_ruby_ore",
       "rarity": "COMMON",
       "translation_key": "block.ow.deepslate_ruby_ore"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:topaz_ore",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Minerais de topaze"
+      },
+      "path": "topaz_ore",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.topaz_ore"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:deepslate_topaz_ore",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Minerais de topaze des abîmes"
+      },
+      "path": "deepslate_topaz_ore",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.deepslate_topaz_ore"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:steel_block",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bloc d'acier"
+      },
+      "path": "steel_block",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.steel_block"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:oil_deposit",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Gisement de pétrole"
+      },
+      "path": "oil_deposit",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.oil_deposit"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:depleted_oil_deposit",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Gisement épuisé"
+      },
+      "path": "depleted_oil_deposit",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.depleted_oil_deposit"
     },
     {
       "class": "BlockItem",
@@ -57048,7 +57535,7 @@
   "meta": {
     "generator": "OW Wiki Data",
     "languages": {
-      "fr_fr": 2678
+      "fr_fr": 2730
     },
     "mod_id": "ow",
     "mod_version": "0.0.1",
@@ -61454,6 +61941,40 @@
     },
     {
       "type": "minecraft:crafting_shaped",
+      "id": "ow:fuel_can",
+      "ingredients": [
+        "ow:crude_oil",
+        "ow:steel_ingot"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "O": {
+            "item": "ow:crude_oil"
+          },
+          "S": {
+            "item": "ow:steel_ingot"
+          }
+        },
+        "pattern": [
+          " S ",
+          "OOO",
+          "OOO"
+        ],
+        "result": {
+          "count": 2,
+          "id": "ow:fuel_can"
+        }
+      },
+      "result": "ow:fuel_can",
+      "result_count": 2,
+      "result_names": {
+        "fr_fr": "Bidon de carburant"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shaped",
       "id": "ow:giraffe_platform",
       "ingredients": [
         "ow:plant_fiber",
@@ -64681,6 +65202,35 @@
       }
     },
     {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:seatitan_rivet",
+      "ingredients": [
+        "minecraft:iron_ingot",
+        "minecraft:gunpowder"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "equipment",
+        "ingredients": [
+          {
+            "item": "minecraft:iron_ingot"
+          },
+          {
+            "item": "minecraft:gunpowder"
+          }
+        ],
+        "result": {
+          "count": 16,
+          "id": "ow:seatitan_rivet"
+        }
+      },
+      "result": "ow:seatitan_rivet",
+      "result_count": 16,
+      "result_names": {
+        "fr_fr": "Rivet du SeaTitan"
+      }
+    },
+    {
       "type": "minecraft:crafting_shaped",
       "id": "ow:shark_flippers",
       "ingredients": [
@@ -64913,6 +65463,87 @@
       },
       "result": "minecraft:spruce_planks",
       "result_count": 4
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:steel_block",
+      "ingredients": [
+        "ow:steel_ingot"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "building",
+        "key": {
+          "S": {
+            "item": "ow:steel_ingot"
+          }
+        },
+        "pattern": [
+          "SSS",
+          "SSS",
+          "SSS"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:steel_block"
+        }
+      },
+      "result": "ow:steel_block",
+      "result_count": 1
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:steel_ingot",
+      "ingredients": [
+        "minecraft:iron_ingot",
+        "minecraft:coal"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+          {
+            "item": "minecraft:iron_ingot"
+          },
+          {
+            "item": "minecraft:coal"
+          }
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:steel_ingot"
+        }
+      },
+      "result": "ow:steel_ingot",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Lingot d'acier"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shapeless",
+      "id": "ow:steel_ingot_from_steel_block",
+      "ingredients": [
+        "ow:steel_block"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+          {
+            "item": "ow:steel_block"
+          }
+        ],
+        "result": {
+          "count": 9,
+          "id": "ow:steel_ingot"
+        }
+      },
+      "result": "ow:steel_ingot",
+      "result_count": 9,
+      "result_names": {
+        "fr_fr": "Lingot d'acier"
+      }
     },
     {
       "type": "minecraft:crafting_shaped",
@@ -67759,6 +68390,7 @@
           "#c:storage_blocks/gold",
           "#c:storage_blocks/copper",
           "#minecraft:anvil",
+          "ow:steel_block",
           "minecraft:iron_bars",
           "minecraft:iron_door",
           "minecraft:iron_trapdoor",
@@ -68080,6 +68712,7 @@
           "minecraft:hay_block",
           "minecraft:wheat",
           "minecraft:kelp",
+          "ow:abyssal_kelp",
           "minecraft:dried_kelp",
           "minecraft:brown_mushroom",
           "minecraft:red_mushroom"
@@ -68219,7 +68852,9 @@
           "minecraft:sugar_cane",
           "minecraft:lily_pad",
           "minecraft:kelp",
+          "ow:abyssal_kelp",
           "minecraft:seagrass",
+          "ow:abyssal_algae",
           "ow:red_algae",
           "ow:purple_algae",
           "minecraft:carrot",
@@ -79280,8 +79915,8 @@
         "registry": "minecraft:worldgen/biome"
       },
       {
-        "constant": "ROCKY_ABYSS_BIOME",
-        "id": "ow:rocky_abyss",
+        "constant": "OIL_ABYSS_BIOME",
+        "id": "ow:oil_abyss",
         "registry": "minecraft:worldgen/biome"
       },
       {
@@ -80064,7 +80699,8 @@
       {
         "biome_modifier": "ow:spawn_colossal_squid",
         "biomes": [
-          "ow:biological_abyss"
+          "ow:biological_abyss",
+          "ow:oil_abyss"
         ],
         "chunk_one_in": 24,
         "entity": "ow:colossal_squid",

@@ -6,6 +6,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.tiew.operationWild.entity.misc.SeaTitanArm;
+import net.tiew.operationWild.item.OWItems;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -22,6 +23,18 @@ public class SeaTitanArmItem extends Item {
     @Nullable
     public static SeaTitanArm armOf(ItemStack stack) {
         return stack.getItem() instanceof SeaTitanArmItem item ? item.arm : null;
+    }
+
+    public static ItemStack iconOf(SeaTitanArm arm) {
+        return new ItemStack(switch (arm) {
+            case BASIC -> OWItems.SEATITAN_BASIC_ARM.get();
+            case ANCHOR -> OWItems.SEATITAN_ANCHOR_ARM.get();
+            case TRANQUILIZER -> OWItems.SEATITAN_TRANQUILIZER_ARM.get();
+            case DRILL -> OWItems.SEATITAN_DRILL_ARM.get();
+            case SHIELD -> OWItems.SEATITAN_SHIELD_ARM.get();
+            case PULSE -> OWItems.SEATITAN_PULSE_ARM.get();
+            case RIVETER -> OWItems.SEATITAN_RIVETER_ARM.get();
+        });
     }
 
     @Override

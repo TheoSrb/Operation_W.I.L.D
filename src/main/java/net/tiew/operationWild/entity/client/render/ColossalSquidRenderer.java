@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity;
 import net.tiew.operationWild.entity.client.layer.ColossalSquidLayer;
@@ -16,6 +17,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ColossalSquidRenderer extends OWEntityRenderer<ColossalSquidEntity, ColossalSquidModel<ColossalSquidEntity>> {
+
+    private static final int GRASP_LIGHT = 13;
 
     private final EntityRendererProvider.Context context;
     private final Map<ModelLayerLocation, ColossalSquidModel<ColossalSquidEntity>> modelCache = new HashMap<>();
@@ -47,6 +50,12 @@ public class ColossalSquidRenderer extends OWEntityRenderer<ColossalSquidEntity,
         this.model.externalBankRoll = squid.getBankRoll(partialTicks);
 
         super.render(squid, entityYaw, partialTicks, poseStack, bufferSource, packedLight);
+    }
+
+    @Override
+    protected int getBlockLightLevel(ColossalSquidEntity squid, BlockPos pos) {
+        int world = super.getBlockLightLevel(squid, pos);
+        return squid.isSubmarineInGrasp() ? Math.max(world, GRASP_LIGHT) : world;
     }
 
     private ColossalSquidModel<ColossalSquidEntity> getOrBakeModel(ModelLayerLocation layer) {

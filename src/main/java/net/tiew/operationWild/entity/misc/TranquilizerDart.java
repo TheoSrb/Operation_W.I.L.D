@@ -32,6 +32,8 @@ public class TranquilizerDart extends AbstractArrow {
     public static final double AIR_GRAVITY = 0.03 / RANGE_MULTIPLIER;
     public static final double WATER_GRAVITY = 0.01 / RANGE_MULTIPLIER;
     public static final float WATER_INERTIA = 0.9f;
+    private static final double AIR_INERTIA = 0.99;
+    private static final int MAX_FLIGHT_TICKS = 60;
 
     private static final int TRAIL_PARTICLES_PER_TICK = 4;
 
@@ -85,6 +87,29 @@ public class TranquilizerDart extends AbstractArrow {
                 this.level().addParticle(OWParticles.TRANQUILIZER_DART_TRAIL.get(), Mth.lerp(t, this.xo, this.getX()), Mth.lerp(t, this.yo, this.getY()), Mth.lerp(t, this.zo, this.getZ()), 0.0, 0.0, 0.0);
             }
         }
+    }
+
+    public record Flight(Vec3 direction, double ticks) {
+    }
+
+    public static Flight flightTo(Vec3 from, Vec3 to, double speed, boolean inWater) {
+        double distance = from.distanceTo(to);
+        double drag = inWater ? WATER_INERTIA : AIR_INERTIA;
+        double gravity = inWater ? WATER_GRAVITY : AIR_GRAVITY;
+        double travelled = 0.0;
+        double fall = 0.0;
+        double fallSpeed = 0.0;
+        double ticks = 0.0;
+        double pace = speed;
+        while (ticks < MAX_FLIGHT_TICKS && travelled < distance) {
+            double share = Math.min(1.0, (distance - travelled) / pace);
+            travelled += pace * share;
+            fall += fallSpeed * share;
+            ticks += share;
+            pace *= drag;
+            fallSpeed = fallSpeed * drag + gravity;
+        }
+        return new Flight(to.add(0.0, fall, 0.0).subtract(from).normalize(), ticks);
     }
 
     @Override

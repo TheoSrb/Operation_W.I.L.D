@@ -8,6 +8,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
@@ -21,6 +22,8 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.item.ItemStack;
 import net.tiew.operationWild.item.OWItems;
 import net.tiew.operationWild.item.custom.SeaTitanArmItem;
@@ -63,7 +66,23 @@ public class SeaTitanEntity extends Submarine {
     private static final double THRUST_FADE = 0.3;
     private static final int THRUST_TICKS = 140;
     private static final int AUXILIARY_TANK_FACTOR = 2;
-    private static final float THRUST_REFILL_TICKS = 60.0f;
+    private static final float COOLING_TICKS = 60.0f;
+    public static final int OVERHEAT_TICKS = 40;
+    private static final int HEAT_REPORT_INTERVAL = 4;
+    private static final float HEAT_FOLLOW = 0.35f;
+    private static final float HEAT_ALARM = 0.8f;
+    private static final float FULL_HEAT = 0.999f;
+    private static final float HEAT_SMOKE = 0.45f;
+    private static final int OVERHEAT_BURST = 26;
+
+    private static final double LOCK_RANGE = 40.0;
+    private static final double WATER_LOCK_RANGE = 28.0;
+    private static final double LOCK_MARGIN = 0.5;
+    private static final double LOCK_SPREAD = 0.06;
+    private static final double LOCK_MAX_MARGIN = 2.2;
+    private static final double LOCK_CENTERING = 0.35;
+    private static final double LOCK_MEMORY_CONE = 0.94;
+    private static final int LEAD_PASSES = 2;
 
     public static final int BOOST_TICKS = 12;
     private static final int BOOST_COOLDOWN = 50;
@@ -71,6 +90,7 @@ public class SeaTitanEntity extends Submarine {
     private static final double BOOST_PEAK_SPEED = 0.85;
     private static final double BOOST_END_SPEED = 0.25;
     private static final double BOOST_VERTICAL_DRAG = 0.7;
+    private static final float BOOST_HEAT_TICKS = 28.0f;
     private static final int BOOST_TRAIL_BUBBLES = 26;
     private static final int BOOST_EXHAUST_BUBBLES = 6;
 
@@ -110,23 +130,32 @@ public class SeaTitanEntity extends Submarine {
     private static final double SHOULDER_HEIGHT = 3.6;
     private static final double SHOULDER_FORWARD = 0.3;
     private static final float PUNCH_DAMAGE = 5.0f;
-    private static final double PUNCH_KNOCKBACK = 0.9;
+    private static final double PUNCH_KNOCKBACK = 0.45;
     private static final double PUNCH_LIFT = 0.17;
 
     private static final int ANCHOR_COOLDOWN = 120;
 
     static final int SHOT_TICK = 5;
-    private static final int SHOT_COOLDOWN = 30;
+    private static final int SHOT_COOLDOWN = 40;
     private static final float SHOT_SPEED = 3.4f;
-    private static final double SHOT_ALIGNMENT = 0.95;
+    private static final double SHOT_ALIGNMENT = 0.8;
     private static final double MUZZLE_REACH = 3.3;
     private static final double MUZZLE_BACKOFF = 0.3;
     private static final double DART_HIT_MARGIN = 0.35;
 
     private static final double DRILL_REACH = 5.5;
     private static final double DRILL_ALIGNMENT = 0.94;
-    private static final float DRILL_DAMAGE = 3.0f;
+    private static final float DRILL_DAMAGE = 1.0f;
     private static final double DRILL_KNOCKBACK = 0.1;
+
+    private static final int PULSE_COOLDOWN = 160;
+
+    private static final float RIVET_DAMAGE = 1.0f;
+    private static final float RIVET_SPEED = 2.6f;
+    private static final float RIVET_SPREAD = 1.6f;
+    private static final float RIVET_HEAT_TICKS = 160.0f;
+
+    private static final float SHIELDED_BLOW = 0.5f;
 
     private static final double SCANNER_RANGE = 64.0;
 
@@ -142,7 +171,9 @@ public class SeaTitanEntity extends Submarine {
     private static final EntityDataAccessor<Integer> RIGHT_PUNCHES = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> LEFT_PUNCHES = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> FITTED_ARMS = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> DRILLING = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> ENGAGED = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> FIRING = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> SHIELD_STRAIN = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> RIGHT_ANCHOR_PHASE = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> LEFT_ANCHOR_PHASE = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Vector3f> RIGHT_ANCHOR_TIP = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.VECTOR3);
@@ -151,22 +182,33 @@ public class SeaTitanEntity extends Submarine {
     private static final EntityDataAccessor<Integer> LEFT_ANCHOR_CATCH = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> BOOSTS = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DOUBLE_JUMPS = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> HEAT = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> OVERHEATS = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
 
     public final SeaTitanMotion motion = new SeaTitanMotion();
     private Matrix4f cockpitPose;
     private boolean leaping = false;
     private boolean thrusting = false;
-    private float thrustLeft = THRUST_TICKS;
-    private float thrustLeftO = THRUST_TICKS;
+    private float heat = 0.0f;
+    private float heatO = 0.0f;
+    private int overheatTicks = 0;
+    private int reportedHeat = 0;
     private boolean propelledInWater = false;
     private int airTicks = 0;
     private int jumpRecovery = 0;
     private boolean doubleJumping = false;
     private boolean doubleJumpSpent = false;
     private final int[] armCooldown = new int[ARM_SLOTS];
+    private final int[] armCooldownSpan = {1, 1};
+    private final LivingEntity[] armTarget = new LivingEntity[ARM_SLOTS];
     private final int[] armImpact = new int[ARM_SLOTS];
     private final SeaTitanAnchor[] anchors = {new SeaTitanAnchor(this, false), new SeaTitanAnchor(this, true)};
     private final SeaTitanDrill[] drills = {new SeaTitanDrill(this, false), new SeaTitanDrill(this, true)};
+    private final SeaTitanRiveter[] riveters = {new SeaTitanRiveter(this, false), new SeaTitanRiveter(this, true)};
+    private final SeaTitanShield[] shields = {new SeaTitanShield(this), new SeaTitanShield(this)};
+    private final SeaTitanPulse[] pulses = {new SeaTitanPulse(this), new SeaTitanPulse(this)};
+    private final boolean[] armHeld = new boolean[ARM_SLOTS];
+    private int feltStrain = 0;
     private int boostDebt = 0;
     private double peakY = Double.NEGATIVE_INFINITY;
     private int boostTicks = 0;
@@ -183,10 +225,13 @@ public class SeaTitanEntity extends Submarine {
 
     @Override
     public void tick() {
-        thrustLeftO = thrustLeft;
+        heatO = heat;
         super.tick();
         if (boostDebt > 0) boostDebt--;
-        tickThrustRefill();
+        tickHeat();
+        for (int arm = 0; arm < ARM_SLOTS; arm++) {
+            if (armCooldown[arm] > 0) armCooldown[arm]--;
+        }
         if (this.level().isClientSide) return;
         tickFall();
         tickArms();
@@ -199,21 +244,105 @@ public class SeaTitanEntity extends Submarine {
         return hasModule(SubmarineModule.AUXILIARY_TANK) ? THRUST_TICKS * AUXILIARY_TANK_FACTOR : THRUST_TICKS;
     }
 
-    public float getThrustRatio(float partialTick) {
-        return Mth.clamp(Mth.lerp(partialTick, thrustLeftO, thrustLeft) / getThrustCapacity(), 0.0f, 1.0f);
+    public float getHeat(float partialTick) {
+        return Mth.clamp(Mth.lerp(partialTick, heatO, heat), 0.0f, 1.0f);
     }
 
-    private void tickThrustRefill() {
-        int capacity = getThrustCapacity();
-        boolean firing = thrusting && this.getControllingPassenger() != null;
-        if (this.onGround() && !firing) thrustLeft += capacity / THRUST_REFILL_TICKS;
-        thrustLeft = Math.min(thrustLeft, capacity);
+    public boolean isOverheated() {
+        return overheatTicks > 0;
+    }
+
+    @Override
+    protected boolean isSteeringFrozen() {
+        return isOverheated();
+    }
+
+    private boolean isPilotedElsewhere() {
+        if (this.level().isClientSide) return !(this.getControllingPassenger() instanceof Player && this.isControlledByLocalInstance());
+        return this.getControllingPassenger() instanceof ServerPlayer;
+    }
+
+    private void tickHeat() {
+        if (isOverheated()) {
+            overheatTicks--;
+            heat = Math.max(0.0f, heat - 1.0f / OVERHEAT_TICKS);
+        } else if (isPilotedElsewhere()) {
+            heat += (this.entityData.get(HEAT) / 100.0f - heat) * HEAT_FOLLOW;
+        } else if (isFiring(true) || isFiring(false)) {
+            addHeat(1.0f / RIVET_HEAT_TICKS);
+        } else if (this.onGround() && boostTicks == 0 && !isShielding() && !(thrusting && this.getControllingPassenger() != null)) {
+            heat = Math.max(0.0f, heat - 1.0f / COOLING_TICKS);
+        }
+        if (this.level().isClientSide) reportHeat();
+        else if (isOverheated() || !isPilotedElsewhere()) this.entityData.set(HEAT, Math.round(heat * 100.0f));
+    }
+
+    private void reportHeat() {
+        if (isPilotedElsewhere() || this.tickCount % HEAT_REPORT_INTERVAL != 0) return;
+        int percent = Math.round(heat * 100.0f);
+        if (percent == reportedHeat) return;
+        reportedHeat = percent;
+        SubmarineClient.reportHeat(percent, false);
+    }
+
+    private void warmUp() {
+        addHeat(1.0f / getThrustCapacity());
+    }
+
+    private void addHeat(float amount) {
+        if (isOverheated()) return;
+        float before = heat;
+        heat = Math.min(1.0f, heat + amount);
+        if (this.level().isClientSide && before < HEAT_ALARM && heat >= HEAT_ALARM) {
+            this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), SoundEvents.NOTE_BLOCK_BIT.value(), this.getSoundSource(), 0.8f, 0.7f, false);
+        }
+        if (heat < FULL_HEAT) return;
+        if (this.level().isClientSide) {
+            beginOverheat();
+            motion.startOverheat(this);
+            onOverheat();
+            SubmarineClient.reportHeat(100, true);
+        } else {
+            overheat();
+        }
+    }
+
+    public void receiveHeat(int percent, boolean overheated) {
+        if (overheated) overheat();
+        else if (!isOverheated()) {
+            this.entityData.set(HEAT, Mth.clamp(percent, 0, 100));
+        }
+    }
+
+    private void overheat() {
+        if (isOverheated()) return;
+        beginOverheat();
+        for (int arm = 0; arm < ARM_SLOTS; arm++) {
+            armImpact[arm] = 0;
+            armHeld[arm] = false;
+        }
+        this.entityData.set(HEAT, 100);
+        this.entityData.set(OVERHEATS, this.entityData.get(OVERHEATS) + 1);
+        this.playSound(SoundEvents.FIRE_EXTINGUISH, 1.2f, 0.6f);
+        this.playSound(SoundEvents.BEACON_DEACTIVATE, 1.4f, 0.8f);
+    }
+
+    private void beginOverheat() {
+        overheatTicks = OVERHEAT_TICKS;
+        heat = 1.0f;
+        thrusting = false;
+        boostTicks = 0;
     }
 
     @Override
     public void propel(float forward, float strafe, float rise) {
         if (!this.isAlive()) return;
         absorbCollisions();
+        if (isOverheated()) {
+            forward = 0.0f;
+            strafe = 0.0f;
+            rise = 0.0f;
+        }
 
         boolean inWater = this.isInWater();
         if (boostTicks > 0 && isInOperatingMedium()) {
@@ -248,6 +377,7 @@ public class SeaTitanEntity extends Submarine {
         double y = this.onGround() ? -SINK_ACCELERATION : pilotVelocity.y * BOOST_VERTICAL_DRAG;
         pilotVelocity = new Vec3(surge.x, y, surge.z);
         this.setDeltaMovement(pilotVelocity);
+        addHeat(BOOST_HEAT_TICKS / BOOST_TICKS / getThrustCapacity());
     }
 
     @Override
@@ -260,7 +390,7 @@ public class SeaTitanEntity extends Submarine {
     }
 
     public boolean canBoost() {
-        return isInOperatingMedium() && !isOff() && this.isAlive();
+        return isInOperatingMedium() && !isOff() && !isOverheated() && this.isAlive();
     }
 
     public boolean startBoost(float forward, float strafe) {
@@ -278,7 +408,7 @@ public class SeaTitanEntity extends Submarine {
     }
 
     private boolean canDoubleJump() {
-        return hasModule(SubmarineModule.DOUBLE_JUMP) && !doubleJumpSpent && !isOff() && this.isAlive();
+        return hasModule(SubmarineModule.DOUBLE_JUMP) && !doubleJumpSpent && !isOff() && !isOverheated() && this.isAlive();
     }
 
     public boolean startDoubleJump() {
@@ -373,8 +503,8 @@ public class SeaTitanEntity extends Submarine {
             airTicks = JUMP_COYOTE_TICKS + 1;
             return JUMP_VELOCITY;
         }
-        thrusting = rise > 0 && !leaping && jumpRecovery == 0 && isInOperatingMedium() && thrustLeft > 0.0f;
-        if (thrusting) thrustLeft = Math.max(0.0f, thrustLeft - 1.0f);
+        thrusting = rise > 0 && !leaping && jumpRecovery == 0 && isInOperatingMedium() && !isOverheated();
+        if (thrusting) warmUp();
         if (!inWater && !thrusting) return propelledInWater ? pilotVelocity.y : this.getDeltaMovement().y;
 
         double velocity = pilotVelocity.y * VERTICAL_DRAG - SINK_ACCELERATION;
@@ -408,35 +538,118 @@ public class SeaTitanEntity extends Submarine {
         int arm = armIndex(right);
         SeaTitanArm fitted = getArm(right);
         LivingEntity pilot = this.getControllingPassenger();
-        if (fitted == null || pilot == null || isOff() || !this.isAlive()) return;
-        if (fitted == SeaTitanArm.DRILL) {
-            drills[arm].setHeld(true);
+        if (fitted == null || pilot == null || isOff() || isOverheated() || !this.isAlive()) return;
+        if (fitted.isHeld() && fitted != SeaTitanArm.PULSE) {
+            armHeld[arm] = true;
             return;
         }
         if (armCooldown[arm] > 0 || anchors[arm].isOut()) {
             if (fitted != SeaTitanArm.BASIC && armCooldown[arm] > NOT_READY_LENIENCY) this.playSound(SoundEvents.DISPENSER_FAIL, 0.4f, 1.2f);
             return;
         }
+        if (fitted == SeaTitanArm.PULSE) {
+            armHeld[arm] = true;
+            return;
+        }
         if (fitted == SeaTitanArm.TRANQUILIZER) {
-            if (findDarts(pilot).isEmpty()) {
+            if (findAmmo(pilot, OWItems.SEATITAN_TRANQUILIZER_DART.get()).isEmpty()) {
                 this.playSound(SoundEvents.DISPENSER_FAIL, 0.6f, 1.4f);
                 if (pilot instanceof Player player) player.displayClientMessage(Component.translatable("submarine.arm.tranquilizer.empty"), true);
                 return;
             }
-            armCooldown[arm] = SHOT_COOLDOWN;
             armImpact[arm] = SHOT_TICK;
         } else {
-            armCooldown[arm] = fitted == SeaTitanArm.ANCHOR ? ANCHOR_COOLDOWN : PUNCH_COOLDOWN;
-            armCooldown[1 - arm] = Math.max(armCooldown[1 - arm], PUNCH_CHAIN_DELAY);
             armImpact[arm] = PUNCH_IMPACT_TICK;
             this.playSound(SoundEvents.PISTON_EXTEND, 0.9f, 0.55f + this.random.nextFloat() * 0.1f);
         }
+        startCooldown(arm, fitted);
+        armTarget[arm] = fitted.isAssisted() ? findLock(pilot, fitted) : null;
+        announceBlow(right);
+    }
+
+    private void announceBlow(boolean right) {
         EntityDataAccessor<Integer> punches = right ? RIGHT_PUNCHES : LEFT_PUNCHES;
         this.entityData.set(punches, this.entityData.get(punches) + 1);
     }
 
+    private void startCooldown(int arm, SeaTitanArm fitted) {
+        int span = switch (fitted) {
+            case TRANQUILIZER -> SHOT_COOLDOWN;
+            case ANCHOR -> ANCHOR_COOLDOWN;
+            case PULSE -> PULSE_COOLDOWN;
+            default -> PUNCH_COOLDOWN;
+        };
+        armCooldown[arm] = span;
+        armCooldownSpan[arm] = span;
+        if (fitted == SeaTitanArm.TRANQUILIZER || fitted == SeaTitanArm.PULSE || armCooldown[1 - arm] >= PUNCH_CHAIN_DELAY) return;
+        SeaTitanArm other = getArm(1 - arm == armIndex(true));
+        if (other != null && other.isHeld()) return;
+        armCooldown[1 - arm] = PUNCH_CHAIN_DELAY;
+        armCooldownSpan[1 - arm] = PUNCH_CHAIN_DELAY;
+    }
+
+    public float getArmCooldown(boolean right, float partialTick) {
+        int arm = armIndex(right);
+        return Mth.clamp((armCooldown[arm] - partialTick) / armCooldownSpan[arm], 0.0f, 1.0f);
+    }
+
+    public int getArmCooldownTicks(boolean right) {
+        return armCooldown[armIndex(right)];
+    }
+
     public void releaseArm(boolean right) {
-        drills[armIndex(right)].setHeld(false);
+        int arm = armIndex(right);
+        if (armHeld[arm] && getArm(right) == SeaTitanArm.PULSE && workingPilot() != null) {
+            pulses[arm].release(this.getControllingPassenger(), right);
+            startCooldown(arm, SeaTitanArm.PULSE);
+            announceBlow(right);
+        }
+        armHeld[arm] = false;
+    }
+
+    @Nullable
+    private ServerPlayer workingPilot() {
+        return this.getControllingPassenger() instanceof ServerPlayer pilot && !isOff() && !isOverheated() && this.isAlive() ? pilot : null;
+    }
+
+    private void tickHeldArm(int arm) {
+        boolean right = arm == armIndex(true);
+        SeaTitanArm fitted = getArm(right);
+        ServerPlayer pilot = workingPilot();
+        if (pilot == null || fitted == null || !fitted.isHeld()) armHeld[arm] = false;
+        boolean held = armHeld[arm];
+        publish(ENGAGED, right, held);
+        drills[arm].tick(held && fitted == SeaTitanArm.DRILL ? pilot : null);
+        riveters[arm].tick(held && fitted == SeaTitanArm.RIVETER ? pilot : null);
+        shields[arm].tick(held && fitted == SeaTitanArm.SHIELD);
+        pulses[arm].tick(held && fitted == SeaTitanArm.PULSE);
+    }
+
+    public boolean isShieldedFrom(DamageSource source) {
+        for (SeaTitanShield shield : shields) {
+            if (shield.stops(source)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (!this.level().isClientSide && amount > 0.0f && this.isAlive()) {
+            for (SeaTitanShield shield : shields) {
+                if (!shield.stops(source)) continue;
+                shield.absorb(source, amount);
+                return false;
+            }
+        }
+        return super.hurt(source, amount);
+    }
+
+    void strainShield(int percent) {
+        this.entityData.set(SHIELD_STRAIN, this.entityData.get(SHIELD_STRAIN) + percent);
+    }
+
+    float easeBlow(float damage) {
+        return isShielding() ? damage * SHIELDED_BLOW : damage;
     }
 
     private void tickArms() {
@@ -446,10 +659,9 @@ public class SeaTitanEntity extends Submarine {
         }
         if (this.entityData.get(FITTED_ARMS) != fitted) this.entityData.set(FITTED_ARMS, fitted);
         for (int arm = 0; arm < ARM_SLOTS; arm++) {
-            if (armCooldown[arm] > 0) armCooldown[arm]--;
             if (armImpact[arm] > 0 && --armImpact[arm] == 0) triggerArm(arm == armIndex(true));
             anchors[arm].tick();
-            drills[arm].tick();
+            tickHeldArm(arm);
         }
     }
 
@@ -461,32 +673,72 @@ public class SeaTitanEntity extends Submarine {
             case BASIC -> {
                 if (strikeAlong(pilot, right, PUNCH_DAMAGE, PUNCH_KNOCKBACK)) this.playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.0f, 0.6f);
             }
-            case ANCHOR -> anchors[armIndex(right)].launch(shoulderInWorld(right), armDirection(pilot, right));
+            case ANCHOR -> {
+                LivingEntity prey = recallTarget(pilot, right, fitted);
+                anchors[armIndex(right)].launch(shoulderInWorld(right), throwDirection(pilot, right, prey), prey);
+            }
             case TRANQUILIZER -> fireDart(pilot, right);
             default -> { }
         }
     }
 
-    private ItemStack findDarts(LivingEntity pilot) {
+    ItemStack findAmmo(LivingEntity pilot, Item ammo) {
         for (int slot = 0; slot < getFirstArmSlot(); slot++) {
             ItemStack stack = getInventory().getStackInSlot(slot);
-            if (isHoldSlot(slot) && stack.is(OWItems.SEATITAN_TRANQUILIZER_DART.get())) return stack;
+            if (isHoldSlot(slot) && stack.is(ammo)) return stack;
         }
         if (!(pilot instanceof Player player)) return ItemStack.EMPTY;
         for (ItemStack stack : player.getInventory().items) {
-            if (stack.is(OWItems.SEATITAN_TRANQUILIZER_DART.get())) return stack;
+            if (stack.is(ammo)) return stack;
         }
-        return player.hasInfiniteMaterials() ? new ItemStack(OWItems.SEATITAN_TRANQUILIZER_DART.get()) : ItemStack.EMPTY;
+        return player.hasInfiniteMaterials() ? new ItemStack(ammo) : ItemStack.EMPTY;
     }
 
     private void fireDart(LivingEntity pilot, boolean right) {
-        ItemStack darts = findDarts(pilot);
+        ItemStack darts = findAmmo(pilot, OWItems.SEATITAN_TRANQUILIZER_DART.get());
         if (darts.isEmpty()) return;
         ItemStack loaded = darts.copyWithCount(1);
         darts.consume(1, pilot);
 
         Vec3 shoulder = shoulderInWorld(right);
         Vec3 aim = armDirection(pilot, right);
+        LivingEntity[] pressed = new LivingEntity[1];
+        Vec3 muzzle = findMuzzle(pilot, shoulder, aim, pressed);
+
+        LivingEntity prey = recallTarget(pilot, right, SeaTitanArm.TRANQUILIZER);
+        TranquilizerDart dart = new TranquilizerDart(pilot, this.level(), loaded, null, false);
+        dart.setHeavy(true);
+        dart.setPos(muzzle);
+        Vec3 path = pressed[0] == null ? shotDirection(muzzle, focusOn(pilot, SeaTitanArm.TRANQUILIZER, prey), prey, aim) : aim;
+        dart.shoot(path.x, path.y, path.z, SHOT_SPEED, 0.0f);
+        this.level().addFreshEntity(dart);
+
+        ServerLevel level = (ServerLevel) this.level();
+        level.sendParticles(this.isInWater() ? ParticleTypes.BUBBLE : ParticleTypes.POOF, muzzle.x, muzzle.y, muzzle.z, 8, 0.08, 0.08, 0.08, 0.03);
+        this.playSound(OWSounds.SYRINGE_RIFLE_SHOOT.get(), 1.0f, 0.75f + this.random.nextFloat() * 0.05f);
+        this.playSound(OWSounds.SYRINGE_RIFLE_CRACK.get(), 1.0f, 0.75f + this.random.nextFloat() * 0.05f);
+    }
+
+    void fireRivet(LivingEntity pilot, boolean right) {
+        Vec3 shoulder = shoulderInWorld(right);
+        Vec3 aim = armDirection(pilot, right);
+        LivingEntity[] pressed = new LivingEntity[1];
+        Vec3 muzzle = findMuzzle(pilot, shoulder, aim, pressed);
+        Vec3 line = focusOn(pilot, SeaTitanArm.RIVETER, null).subtract(muzzle).normalize();
+        Vec3 path = pressed[0] == null && line.dot(aim) > SHOT_ALIGNMENT ? line : aim;
+
+        SeaTitanRivet rivet = new SeaTitanRivet(pilot, this.level(), easeBlow(RIVET_DAMAGE));
+        rivet.setPos(muzzle);
+        rivet.shoot(path.x, path.y, path.z, RIVET_SPEED, RIVET_SPREAD);
+        this.level().addFreshEntity(rivet);
+
+        ServerLevel level = (ServerLevel) this.level();
+        level.sendParticles(this.isInWater() ? ParticleTypes.BUBBLE : ParticleTypes.SMOKE, muzzle.x, muzzle.y, muzzle.z, 2, 0.05, 0.05, 0.05, 0.02);
+        this.playSound(SoundEvents.PISTON_EXTEND, 0.45f, 1.7f + this.random.nextFloat() * 0.2f);
+        this.playSound(SoundEvents.CHAIN_BREAK, 0.5f, 0.8f + this.random.nextFloat() * 0.15f);
+    }
+
+    private Vec3 findMuzzle(LivingEntity pilot, Vec3 shoulder, Vec3 aim, LivingEntity[] struck) {
         Vec3 muzzle = shoulder.add(aim.scale(MUZZLE_REACH));
         HitResult wall = this.level().clip(new ClipContext(shoulder, muzzle, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
         if (wall.getType() != HitResult.Type.MISS) muzzle = wall.getLocation().subtract(aim.scale(MUZZLE_BACKOFF));
@@ -495,19 +747,8 @@ public class SeaTitanEntity extends Submarine {
             Vec3 behind = shoulder.subtract(aim.scale(MUZZLE_REACH));
             muzzle = pressed.getBoundingBox().inflate(DART_HIT_MARGIN).clip(behind, muzzle).orElse(behind).subtract(aim.scale(MUZZLE_BACKOFF));
         }
-
-        Vec3 line = findFocus(pilot, SeaTitanArm.TRANQUILIZER.sight).subtract(muzzle).normalize();
-        TranquilizerDart dart = new TranquilizerDart(pilot, this.level(), loaded, null, false);
-        dart.setHeavy(true);
-        dart.setPos(muzzle);
-        Vec3 path = pressed == null && line.dot(aim) > SHOT_ALIGNMENT ? line : aim;
-        dart.shoot(path.x, path.y, path.z, SHOT_SPEED, 0.0f);
-        this.level().addFreshEntity(dart);
-
-        ServerLevel level = (ServerLevel) this.level();
-        level.sendParticles(this.isInWater() ? ParticleTypes.BUBBLE : ParticleTypes.POOF, muzzle.x, muzzle.y, muzzle.z, 8, 0.08, 0.08, 0.08, 0.03);
-        this.playSound(OWSounds.SYRINGE_RIFLE_SHOOT.get(), 1.0f, 0.75f + this.random.nextFloat() * 0.05f);
-        this.playSound(OWSounds.SYRINGE_RIFLE_CRACK.get(), 1.0f, 0.75f + this.random.nextFloat() * 0.05f);
+        struck[0] = pressed;
+        return muzzle;
     }
 
     private static int armIndex(boolean right) {
@@ -520,7 +761,23 @@ public class SeaTitanEntity extends Submarine {
     }
 
     public boolean isDrilling(boolean right) {
-        return (this.entityData.get(DRILLING) & 1 << armIndex(right)) != 0;
+        return isWorking(SeaTitanArm.DRILL, right);
+    }
+
+    public boolean isEngaged(boolean right) {
+        return (this.entityData.get(ENGAGED) & 1 << armIndex(right)) != 0;
+    }
+
+    public boolean isFiring(boolean right) {
+        return (this.entityData.get(FIRING) & 1 << armIndex(right)) != 0;
+    }
+
+    public boolean isWorking(SeaTitanArm type, boolean right) {
+        return isEngaged(right) && getArm(right) == type;
+    }
+
+    public boolean isShielding() {
+        return isWorking(SeaTitanArm.SHIELD, true) || isWorking(SeaTitanArm.SHIELD, false);
     }
 
     public boolean isAnchorOut(boolean right) {
@@ -543,10 +800,14 @@ public class SeaTitanEntity extends Submarine {
         this.entityData.set(right ? RIGHT_ANCHOR_PHASE : LEFT_ANCHOR_PHASE, phase.ordinal());
     }
 
-    void publishDrilling(boolean right, boolean drilling) {
+    void publishFiring(boolean right, boolean firing) {
+        publish(FIRING, right, firing);
+    }
+
+    private void publish(EntityDataAccessor<Integer> flags, boolean right, boolean active) {
         int bit = 1 << armIndex(right);
-        int current = this.entityData.get(DRILLING);
-        this.entityData.set(DRILLING, drilling ? current | bit : current & ~bit);
+        int current = this.entityData.get(flags);
+        this.entityData.set(flags, active ? current | bit : current & ~bit);
     }
 
     SeaTitanDrill drillOf(boolean right) {
@@ -556,6 +817,14 @@ public class SeaTitanEntity extends Submarine {
     @Override
     public int getArmSlots() {
         return ARM_SLOTS;
+    }
+
+    @Override
+    protected boolean canFitArm(int slot, ItemStack stack) {
+        if (!super.canFitArm(slot, stack)) return false;
+        int other = getFirstArmSlot() + 1 - (slot - getFirstArmSlot());
+        SeaTitanArm fitted = SeaTitanArmItem.armOf(stack);
+        return fitted == null || !fitted.isUnique() || SeaTitanArmItem.armOf(getInventory().getStackInSlot(other)) != fitted;
     }
 
     @Override
@@ -581,10 +850,15 @@ public class SeaTitanEntity extends Submarine {
         return this.position().add(fromHull(shoulderOf(right)));
     }
 
-    private Vec3 findFocus(LivingEntity pilot, double sight) {
+    private Vec3 findFocus(LivingEntity pilot, SeaTitanArm fitted) {
+        return focusOn(pilot, fitted, fitted.isAssisted() ? findLock(pilot, fitted) : null);
+    }
+
+    private Vec3 focusOn(LivingEntity pilot, SeaTitanArm fitted, @Nullable LivingEntity prey) {
         Vec3 eye = pilot.getEyePosition();
-        Vec3 end = eye.add(Vec3.directionFromRotation(pilot.getXRot(), pilot.getYRot()).scale(sight));
-        end = this.level().clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getLocation();
+        Vec3 look = Vec3.directionFromRotation(pilot.getXRot(), pilot.getYRot());
+        if (prey != null) return lockSpot(prey.getBoundingBox(), eye, look);
+        Vec3 end = this.level().clip(new ClipContext(eye, eye.add(look.scale(fitted.sight)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getLocation();
         EntityHitResult seen = ProjectileUtil.getEntityHitResult(this.level(), this, eye, end, new AABB(eye, end).inflate(1.0),
                 target -> target instanceof LivingEntity living && canPunch(pilot, living), PUNCH_AIM_MARGIN);
         return seen == null ? end : seenSpot(seen.getEntity().getBoundingBox(), eye, end);
@@ -592,13 +866,84 @@ public class SeaTitanEntity extends Submarine {
 
     private static Vec3 seenSpot(AABB body, Vec3 eye, Vec3 end) {
         Vec3 spot = body.clip(eye, end).or(() -> body.inflate(PUNCH_AIM_MARGIN).clip(eye, end)).orElse(body.getCenter());
+        return clampInto(body, spot);
+    }
+
+    private static Vec3 lockSpot(AABB body, Vec3 eye, Vec3 look) {
+        Vec3 near = eye.add(look.scale(Math.max(0.0, body.getCenter().subtract(eye).dot(look))));
+        Vec3 spot = clampInto(body, near);
+        return spot.distanceToSqr(near) < 1.0E-6 ? spot : spot.lerp(body.getCenter(), LOCK_CENTERING);
+    }
+
+    static Vec3 clampInto(AABB body, Vec3 spot) {
         return new Vec3(Mth.clamp(spot.x, body.minX, body.maxX), Mth.clamp(spot.y, body.minY, body.maxY), Mth.clamp(spot.z, body.minZ, body.maxZ));
+    }
+
+    @Nullable
+    private LivingEntity findLock(LivingEntity pilot, SeaTitanArm fitted) {
+        double range = lockRange(fitted);
+        Vec3 eye = pilot.getEyePosition();
+        Vec3 look = Vec3.directionFromRotation(pilot.getXRot(), pilot.getYRot());
+        LivingEntity best = null;
+        double bestScore = Double.MAX_VALUE;
+        for (LivingEntity target : this.level().getEntitiesOfClass(LivingEntity.class, new AABB(eye, eye.add(look.scale(range))).inflate(LOCK_MAX_MARGIN + 1.0), living -> canPunch(pilot, living))) {
+            AABB body = target.getBoundingBox();
+            double along = body.getCenter().subtract(eye).dot(look);
+            if (along <= 0.0 || Math.sqrt(body.distanceToSqr(shoulderInWorld(true))) > range) continue;
+            Vec3 near = eye.add(look.scale(along));
+            double gap = near.distanceTo(clampInto(body, near));
+            double margin = Math.min(LOCK_MAX_MARGIN, LOCK_MARGIN + along * LOCK_SPREAD);
+            if (gap > margin) continue;
+            double score = gap > 0.0 ? 1.0 + gap / margin : along / (range * 2.0);
+            if (score >= bestScore || !isExposed(pilot, target)) continue;
+            best = target;
+            bestScore = score;
+        }
+        return best;
+    }
+
+    private double lockRange(SeaTitanArm fitted) {
+        if (fitted == SeaTitanArm.ANCHOR) return SeaTitanAnchor.RANGE;
+        return this.isInWater() ? WATER_LOCK_RANGE : LOCK_RANGE;
+    }
+
+    @Nullable
+    private LivingEntity recallTarget(LivingEntity pilot, boolean right, SeaTitanArm fitted) {
+        LivingEntity remembered = armTarget[armIndex(right)];
+        armTarget[armIndex(right)] = null;
+        LivingEntity seen = findLock(pilot, fitted);
+        if (seen != null || remembered == null || !canPunch(pilot, remembered)) return seen;
+        Vec3 towards = remembered.getBoundingBox().getCenter().subtract(pilot.getEyePosition());
+        boolean faced = towards.normalize().dot(Vec3.directionFromRotation(pilot.getXRot(), pilot.getYRot())) > LOCK_MEMORY_CONE;
+        return faced && towards.length() <= lockRange(fitted) && isExposed(pilot, remembered) ? remembered : null;
+    }
+
+    private static Vec3 driftOf(@Nullable LivingEntity prey) {
+        if (prey == null) return Vec3.ZERO;
+        return new Vec3(prey.getX() - prey.xo, prey.getY() - prey.yo, prey.getZ() - prey.zo);
+    }
+
+    private Vec3 throwDirection(LivingEntity pilot, boolean right, @Nullable LivingEntity prey) {
+        Vec3 shoulder = shoulderInWorld(right);
+        Vec3 aim = armDirection(pilot, right);
+        Vec3 spot = focusOn(pilot, SeaTitanArm.ANCHOR, prey);
+        Vec3 line = spot.add(driftOf(prey).scale(spot.distanceTo(shoulder) / SeaTitanAnchor.FLIGHT_SPEED)).subtract(shoulder).normalize();
+        return line.dot(aim) > SHOT_ALIGNMENT ? line : aim;
+    }
+
+    private Vec3 shotDirection(Vec3 muzzle, Vec3 spot, @Nullable LivingEntity prey, Vec3 aim) {
+        TranquilizerDart.Flight flight = TranquilizerDart.flightTo(muzzle, spot, SHOT_SPEED, this.isInWater());
+        Vec3 drift = driftOf(prey);
+        for (int pass = 0; pass < LEAD_PASSES && prey != null; pass++) {
+            flight = TranquilizerDart.flightTo(muzzle, spot.add(drift.scale(flight.ticks())), SHOT_SPEED, this.isInWater());
+        }
+        return flight.direction().dot(aim) > SHOT_ALIGNMENT ? flight.direction() : aim;
     }
 
     Vec3 aimArm(LivingEntity pilot, boolean right) {
         SeaTitanArm fitted = getArm(right);
         Vec3 shoulder = shoulderOf(right);
-        Vec3 aim = toHull(findFocus(pilot, fitted == null ? SeaTitanArm.BASIC.sight : fitted.sight).subtract(this.position())).subtract(shoulder);
+        Vec3 aim = toHull(findFocus(pilot, fitted == null ? SeaTitanArm.BASIC : fitted).subtract(this.position())).subtract(shoulder);
         double flat = aim.horizontalDistance();
         double turn = flat < PUNCH_BLIND_RADIUS ? 0.0 : Math.toDegrees(Math.atan2(-aim.x, aim.z));
         double outward = Mth.clamp(right ? turn : -turn, -PUNCH_INWARD_ANGLE, PUNCH_OUTWARD_ANGLE);
@@ -607,7 +952,7 @@ public class SeaTitanEntity extends Submarine {
         return shoulder.add(Vec3.directionFromRotation((float) -lift, (float) (right ? outward : -outward)).scale(length));
     }
 
-    private Vec3 armDirection(LivingEntity pilot, boolean right) {
+    Vec3 armDirection(LivingEntity pilot, boolean right) {
         return fromHull(aimArm(pilot, right).subtract(shoulderOf(right))).normalize();
     }
 
@@ -619,7 +964,7 @@ public class SeaTitanEntity extends Submarine {
         for (LivingEntity target : this.level().getEntitiesOfClass(LivingEntity.class, new AABB(shoulder, fist).inflate(PUNCH_RADIUS), living -> canPunch(pilot, living))) {
             AABB body = target.getBoundingBox().inflate(PUNCH_RADIUS);
             if (!body.contains(shoulder) && body.clip(shoulder, fist).isEmpty() || !isExposed(pilot, target)) continue;
-            if (!target.hurt(this.damageSources().mobAttack(this), damage)) continue;
+            if (!target.hurt(this.damageSources().mobAttack(this), easeBlow(damage))) continue;
             OWUtils.pushResisted(this, target, aim.x * knockback, (aim.y * 0.5 + PUNCH_LIFT) * knockback, aim.z * knockback);
             connected = true;
         }
@@ -655,7 +1000,7 @@ public class SeaTitanEntity extends Submarine {
         return first;
     }
 
-    private boolean isExposed(LivingEntity pilot, LivingEntity target) {
+    boolean isExposed(LivingEntity pilot, LivingEntity target) {
         Vec3 eye = pilot.getEyePosition();
         return isClear(eye, target.getBoundingBox().getCenter()) || isClear(eye, target.getEyePosition());
     }
@@ -675,7 +1020,7 @@ public class SeaTitanEntity extends Submarine {
     }
 
     boolean canPunch(LivingEntity pilot, LivingEntity target) {
-        if (target == this || !target.isAlive() || target instanceof ArmorStand || this.hasPassenger(target)) return false;
+        if (target == this || !target.isAlive() || target instanceof ArmorStand || this.hasIndirectPassenger(target)) return false;
         if (target instanceof Player player && (player.isSpectator() || pilot instanceof Player attacker && !attacker.canHarmPlayer(player))) return false;
         if (target instanceof TamableAnimal tamed) {
             UUID owner = tamed.getOwnerUUID();
@@ -688,7 +1033,15 @@ public class SeaTitanEntity extends Submarine {
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
         if ((RIGHT_PUNCHES.equals(key) || LEFT_PUNCHES.equals(key)) && motion != null && this.level().isClientSide && this.tickCount > 2) {
-            motion.startPunch(this, RIGHT_PUNCHES.equals(key));
+            boolean right = RIGHT_PUNCHES.equals(key);
+            if (getArm(right) != null) startCooldown(armIndex(right), getArm(right));
+            motion.startPunch(this, right);
+        }
+        if (SHIELD_STRAIN.equals(key) && motion != null && this.level().isClientSide) feelStrain(this.entityData.get(SHIELD_STRAIN));
+        if (OVERHEATS.equals(key) && motion != null && this.level().isClientSide && this.tickCount > 2 && !isOverheated()) {
+            beginOverheat();
+            motion.startOverheat(this);
+            onOverheat();
         }
         if (BOOSTS.equals(key) && motion != null && this.level().isClientSide && this.tickCount > 2) {
             int heading = this.entityData.get(BOOSTS) % HEADINGS;
@@ -698,6 +1051,14 @@ public class SeaTitanEntity extends Submarine {
             motion.startDoubleJump();
             onDoubleJump();
         }
+    }
+
+    private void feelStrain(int total) {
+        int added = total - feltStrain;
+        feltStrain = total;
+        if (this.tickCount <= 2 || added <= 0) return;
+        motion.flashShield();
+        if (!isPilotedElsewhere()) addHeat(added / 100.0f);
     }
 
     @Override
@@ -739,7 +1100,9 @@ public class SeaTitanEntity extends Submarine {
         builder.define(RIGHT_PUNCHES, 0);
         builder.define(LEFT_PUNCHES, 0);
         builder.define(FITTED_ARMS, DEFAULT_ARMS);
-        builder.define(DRILLING, 0);
+        builder.define(ENGAGED, 0);
+        builder.define(FIRING, 0);
+        builder.define(SHIELD_STRAIN, 0);
         builder.define(RIGHT_ANCHOR_PHASE, 0);
         builder.define(LEFT_ANCHOR_PHASE, 0);
         builder.define(RIGHT_ANCHOR_TIP, new Vector3f());
@@ -748,6 +1111,8 @@ public class SeaTitanEntity extends Submarine {
         builder.define(LEFT_ANCHOR_CATCH, -1);
         builder.define(BOOSTS, 0);
         builder.define(DOUBLE_JUMPS, 0);
+        builder.define(HEAT, 0);
+        builder.define(OVERHEATS, 0);
     }
 
     @Override
@@ -759,6 +1124,33 @@ public class SeaTitanEntity extends Submarine {
             spawnDashFlames(moved);
         } else if (motion.thrust >= 0.2f && !this.onGround()) {
             spawnJetFlames(moved);
+        }
+        spawnHeatHaze();
+    }
+
+    private void spawnHeatHaze() {
+        float glow = getHeat(1.0f);
+        if (glow < HEAT_SMOKE || this.random.nextFloat() > (glow - HEAT_SMOKE) / (1.0f - HEAT_SMOKE)) return;
+        SubmarineLamp vent = THRUSTERS[this.random.nextInt(THRUSTERS.length)];
+        Vec3 top = toWorld(vent, 1.0f).add(this.random.nextGaussian() * 0.12, 1.0, this.random.nextGaussian() * 0.12);
+        boolean stalled = isOverheated();
+        this.level().addParticle(this.isInWater() ? ParticleTypes.BUBBLE_COLUMN_UP : stalled ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE, top.x, top.y, top.z, 0.0, 0.06, 0.0);
+        if (stalled) {
+            this.level().addParticle(ParticleTypes.ELECTRIC_SPARK, this.getRandomX(0.5), this.getY() + 1.5 + this.random.nextDouble() * 2.5, this.getRandomZ(0.5),
+                    this.random.nextGaussian() * 0.2, this.random.nextGaussian() * 0.2, this.random.nextGaussian() * 0.2);
+        }
+    }
+
+    private void onOverheat() {
+        SubmarineClient.shakeFromStep(this, 0.7f);
+        boolean inWater = this.isInWater();
+        for (SubmarineLamp thruster : THRUSTERS) {
+            Vec3 vent = toWorld(thruster, 1.0f).add(0.0, 0.8, 0.0);
+            for (int i = 0; i < OVERHEAT_BURST; i++) {
+                this.level().addParticle(inWater ? ParticleTypes.BUBBLE_COLUMN_UP : i % 3 == 0 ? ParticleTypes.LARGE_SMOKE : ParticleTypes.CLOUD,
+                        vent.x + this.random.nextGaussian() * 0.2, vent.y + this.random.nextGaussian() * 0.3, vent.z + this.random.nextGaussian() * 0.2,
+                        this.random.nextGaussian() * 0.08, 0.05 + this.random.nextDouble() * 0.15, this.random.nextGaussian() * 0.08);
+            }
         }
     }
 
@@ -943,6 +1335,11 @@ public class SeaTitanEntity extends Submarine {
     @Override
     public double getHullPivotHeight() {
         return 2.2;
+    }
+
+    @Override
+    public double getWindowDistance() {
+        return 0.8;
     }
 
     @Override

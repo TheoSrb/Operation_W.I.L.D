@@ -31,13 +31,19 @@ public class OWFogEvents {
     private static final float AQUA_FAR   = 62f;
 
     private static final float[][] ABYSS_COLORS = {
-            {6f / 255f, 22f / 255f, 14f / 255f},
-            {4f / 255f, 10f / 255f, 30f / 255f}
+            {6f / 255f, 19f / 255f, 21f / 255f},
+            {5f / 255f, 20f / 255f, 12f / 255f}
     };
     private static final float ABYSS_TINT_RATE = 1.2f;
     private static final float[] abyssColor = ABYSS_COLORS[0].clone();
     private static final float ABYSS_NEAR  = -6f;
     private static final float ABYSS_FAR   = 44f;
+
+    private static final float[] MIST_COLOR = {17f / 255f, 56f / 255f, 23f / 255f};
+    private static final float MIST_NEAR = -3f;
+    private static final float MIST_FAR = 15f;
+    private static final float MIST_RATE = 5f;
+    private static final float OIL_LIGHT = 0.14f;
 
     private static final float SCARLET_RED   = 40f / 255f;
     private static final float SCARLET_GREEN = 104f / 255f;
@@ -55,6 +61,8 @@ public class OWFogEvents {
     private static float arenaBlend  = 0f;
     private static float aquaBlend   = 0f;
     private static float abyssBlend  = 0f;
+    private static float mistBlend = 0f;
+    private static float oilBlend = 0f;
     private static float scarletBlend = 0f;
     private static float scarletDaylight = 1f;
     private static long  lastNanos   = 0L;
@@ -81,6 +89,10 @@ public class OWFogEvents {
 
     public static float scarletLight() {
         return SCARLET_LIGHT * scarletBlend * scarletDaylight;
+    }
+
+    public static float oilLight() {
+        return OIL_LIGHT * oilBlend;
     }
 
     private static boolean inArena(Entity entity) {
@@ -112,6 +124,10 @@ public class OWFogEvents {
         }
         abyssBlend = advance(abyssBlend, underwater && inAbyss, dt);
 
+        boolean inMist = entity != null && OWOilAbyssHazards.isInMist(entity.level(), event.getCamera().getPosition());
+        oilBlend = advance(oilBlend, underwater && inAbyss && OWAbyssClimate.kindOf(cameraBiome) == OWAbyssClimate.Kind.OIL, dt);
+        mistBlend = advance(mistBlend, underwater && inMist, dt * MIST_RATE);
+
         scarletBlend = advance(scarletBlend, underwater && cameraBiome != null && cameraBiome.is(OWBiomes.SCARLET_OCEAN_BIOME), dt);
         if (scarletBlend > 0f && underwater && entity != null && entity.level() instanceof ClientLevel level) {
             scarletDaylight = Math.clamp(lerp(0.12f, 1f, (level.getSkyDarken(1f) - 0.2f) / 0.8f), 0.12f, 1f);
@@ -126,8 +142,13 @@ public class OWFogEvents {
             event.setRed(lerp(event.getRed(), abyssColor[0], abyssBlend));
             event.setGreen(lerp(event.getGreen(), abyssColor[1], abyssBlend));
             event.setBlue(lerp(event.getBlue(), abyssColor[2], abyssBlend));
-            return;
         }
+        if (mistBlend > 0f && underwater) {
+            event.setRed(lerp(event.getRed(), MIST_COLOR[0], mistBlend));
+            event.setGreen(lerp(event.getGreen(), MIST_COLOR[1], mistBlend));
+            event.setBlue(lerp(event.getBlue(), MIST_COLOR[2], mistBlend));
+        }
+        if (abyssBlend > 0f && underwater && entity != null) return;
 
         if (arenaBlend > 0f && !underwater) {
             event.setRed(lerp(event.getRed(), ARENA_RED, arenaBlend));
@@ -146,9 +167,11 @@ public class OWFogEvents {
     public static void onRenderFog(ViewportEvent.RenderFog event) {
         FogType fluid = event.getCamera().getFluidInCamera();
 
-        if (abyssBlend > 0f && fluid == FogType.WATER) {
-            event.setNearPlaneDistance(lerp(event.getNearPlaneDistance(), ABYSS_NEAR, abyssBlend));
-            event.setFarPlaneDistance(lerp(event.getFarPlaneDistance(), ABYSS_FAR, abyssBlend));
+        if ((abyssBlend > 0f || mistBlend > 0f) && fluid == FogType.WATER) {
+            float near = lerp(event.getNearPlaneDistance(), ABYSS_NEAR, abyssBlend);
+            float far = lerp(event.getFarPlaneDistance(), ABYSS_FAR, abyssBlend);
+            event.setNearPlaneDistance(lerp(near, MIST_NEAR, mistBlend));
+            event.setFarPlaneDistance(lerp(far, MIST_FAR, mistBlend));
             event.setCanceled(true);
             return;
         }

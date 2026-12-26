@@ -551,7 +551,9 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(Items.SUGAR_CANE)
                 .add(Items.LILY_PAD)
                 .add(Items.KELP)
+                .add(OWBlocks.ABYSSAL_KELP.get().asItem())
                 .add(Items.SEAGRASS)
+                .add(OWBlocks.ABYSSAL_ALGAE.get().asItem())
                 .add(OWBlocks.RED_ALGAE.get().asItem())
                 .add(OWBlocks.PURPLE_ALGAE.get().asItem())
                 .add(Items.CARROT)
@@ -782,6 +784,7 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(Items.HAY_BLOCK)
                 .add(Items.WHEAT)
                 .add(Items.KELP)
+                .add(OWBlocks.ABYSSAL_KELP.get().asItem())
                 .add(Items.DRIED_KELP)
                 .add(Items.BROWN_MUSHROOM)
                 .add(Items.RED_MUSHROOM);

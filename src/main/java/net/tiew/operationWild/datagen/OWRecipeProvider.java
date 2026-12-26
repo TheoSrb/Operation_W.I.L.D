@@ -79,6 +79,19 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
                 new String[]{" M ", "MBM", " M "}, 'M', Tags.Items.FOODS_RAW_MEAT, 'B', Ingredient.of(Items.BONE, giantBone));
     }
 
+    private void steelRecipes(RecipeOutput output) {
+        ItemLike ingot = OWItems.STEEL_INGOT.get();
+        ItemLike block = OWBlocks.STEEL_BLOCK.get();
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ingot)
+                .requires(Items.IRON_INGOT)
+                .requires(Items.COAL)
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT)).save(output);
+        shaped(output, RecipeCategory.BUILDING_BLOCKS, block, 1, ingot, "", new String[]{"SSS", "SSS", "SSS"}, 'S', ingot);
+        convert(output, block, ingot, 9);
+        shaped(output, RecipeCategory.MISC, OWItems.FUEL_CAN.get(), 2, OWItems.CRUDE_OIL.get(), "",
+                new String[]{" S ", "OOO", "OOO"}, 'S', ingot, 'O', OWItems.CRUDE_OIL.get());
+    }
+
     private void animalPartRecipes(RecipeOutput output) {
         String[] square = {"HH", "HH"};
         shaped(output, RecipeCategory.MISC, OWItems.THICK_LEATHER.get(), 1, Items.LEATHER, "", square, 'H', Items.LEATHER);
@@ -93,6 +106,9 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
         convert(output, OWItems.SCORPION_CLAW.get(), OWItems.CHITIN.get(), 2);
         convert(output, OWItems.SPIDER_CRAB_CLAW.get(), OWItems.CHITIN.get(), 2);
 
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, OWItems.SEATITAN_RIVET.get(), 16)
+                .requires(Items.IRON_INGOT).requires(Items.GUNPOWDER)
+                .unlockedBy(getHasName(OWItems.SEATITAN_RIVETER_ARM.get()), has(OWItems.SEATITAN_RIVETER_ARM.get())).save(output);
         shaped(output, RecipeCategory.COMBAT, Items.ARROW, 2, OWItems.PORCUPINE_QUILL.get(), "_from_porcupine_quill",
                 new String[]{"Q", "*", "P"}, 'Q', OWItems.PORCUPINE_QUILL.get(), '*', Items.STICK, 'P', Items.FEATHER);
         shaped(output, RecipeCategory.COMBAT, OWItems.VENOMOUS_ARROW.get(), 1, OWItems.SCORPION_STINGER.get(), "_from_sting",
@@ -166,6 +182,7 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
         ivoryRecipes(recipeOutput);
         craftedGearRecipes(recipeOutput);
         animalPartRecipes(recipeOutput);
+        steelRecipes(recipeOutput);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, OWItems.OPEN_DRAGON_FRUIT.get(), 2)
                 .requires(OWItems.DRAGON_FRUIT.get())

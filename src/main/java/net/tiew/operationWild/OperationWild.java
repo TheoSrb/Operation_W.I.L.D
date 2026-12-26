@@ -91,6 +91,7 @@ public class OperationWild {
         OWCreativeTabs.register(modEventBus);
         OWItems.register(modEventBus);
         OWBlocks.register(modEventBus);
+        net.tiew.operationWild.block.OWBlockEntities.register(modEventBus);
         OWSounds.register(modEventBus);
         OWMenuRegister.register(modEventBus);
         OWEffects.register(modEventBus);
@@ -318,6 +319,7 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.TARANTULA_HAIR.get(), net.tiew.operationWild.entity.client.render.TarantulaHairRenderer::new);
             EntityRenderers.register(OWEntityRegistry.OARFISH_WAVE.get(), net.tiew.operationWild.entity.client.render.OarfishWaveRenderer::new);
             EntityRenderers.register(OWEntityRegistry.COLOSSAL_SQUID.get(), net.tiew.operationWild.entity.client.render.ColossalSquidRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.FALLING_ROCK.get(), net.tiew.operationWild.entity.client.render.FallingRockRenderer::new);
             EntityRenderers.register(OWEntityRegistry.THROWN_ROCK.get(), net.tiew.operationWild.entity.client.render.ThrownRockRenderer::new);
             EntityRenderers.register(OWEntityRegistry.HEAL_SNACK.get(), net.tiew.operationWild.entity.client.render.HealSnackRenderer::new);
             EntityRenderers.register(OWEntityRegistry.FEAST_PILE.get(), net.tiew.operationWild.entity.client.render.FeastPileRenderer::new);
@@ -340,6 +342,7 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.WOODEN_STINGER.get(), WoodenStingerRenderer::new);
             EntityRenderers.register(OWEntityRegistry.TRANQUILIZER_WOODEN_STINGER.get(), TranquilizerWoodenStingerRenderer::new);
             EntityRenderers.register(OWEntityRegistry.TRANQUILIZER_DART.get(), TranquilizerDartRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.SEATITAN_RIVET.get(), net.tiew.operationWild.entity.client.render.misc.SeaTitanRivetRenderer::new);
             EntityRenderers.register(OWEntityRegistry.VENOMOUS_ARROW.get(), VenomousArrowRenderer::new);
             EntityRenderers.register(OWEntityRegistry.SLINGSHOT_PROJECTILE.get(), SlingshotProjectileRenderer::new);
 
@@ -425,6 +428,9 @@ public class OperationWild {
                     net.tiew.operationWild.particle.AimMarkerParticle.Provider::new);
             event.registerSpriteSet(OWParticles.FROST_PATCH.get(),
                     net.tiew.operationWild.particle.FrostPatchParticle.Provider::new);
+            event.registerSpriteSet(OWParticles.OIL_SMOKE.get(), sprites -> new net.tiew.operationWild.particle.HazeParticle.Provider(sprites, net.tiew.operationWild.particle.HazeParticle.Style.SMOKE));
+            event.registerSpriteSet(OWParticles.TOXIC_MIST.get(), sprites -> new net.tiew.operationWild.particle.HazeParticle.Provider(sprites, net.tiew.operationWild.particle.HazeParticle.Style.TOXIC));
+            event.registerSpriteSet(OWParticles.GROUND_HAZE.get(), sprites -> new net.tiew.operationWild.particle.HazeParticle.Provider(sprites, net.tiew.operationWild.particle.HazeParticle.Style.GROUND));
             event.registerSpriteSet(OWParticles.PLANT_EMPRESS_FX.get(),
                     net.tiew.operationWild.particle.EmpressFxParticle.Provider::new);
         }

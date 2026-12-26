@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "bare=false,tip=false": [
+      {
+        "model": "ow:block/abyssal_kelp_1"
+      },
+      {
+        "model": "ow:block/abyssal_kelp_2"
+      }
+    ],
+    "bare=false,tip=true": {
+      "model": "ow:block/abyssal_kelp_top"
+    },
+    "bare=true,tip=false": {
+      "model": "ow:block/abyssal_kelp_base"
+    },
+    "bare=true,tip=true": {
+      "model": "ow:block/abyssal_kelp_top"
+    }
+  }
+}

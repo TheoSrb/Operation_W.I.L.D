@@ -21,6 +21,18 @@ public class OWFeatures {
     public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWAbyssDetachedRockFeature> ABYSS_DETACHED_ROCK =
             FEATURES.register("abyss_detached_rock", () -> new net.tiew.operationWild.worldgen.feature.OWAbyssDetachedRockFeature(NoneFeatureConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWToxicLakeFeature> TOXIC_LAKE =
+            FEATURES.register("toxic_lake", () -> new net.tiew.operationWild.worldgen.feature.OWToxicLakeFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWOilDepositFeature> OIL_DEPOSIT =
+            FEATURES.register("oil_deposit", () -> new net.tiew.operationWild.worldgen.feature.OWOilDepositFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWAbyssSkeletonFeature> ABYSS_SKELETON =
+            FEATURES.register("abyss_skeleton", () -> new net.tiew.operationWild.worldgen.feature.OWAbyssSkeletonFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWOilMeadowFeature> OIL_MEADOW =
+            FEATURES.register("oil_meadow", () -> new net.tiew.operationWild.worldgen.feature.OWOilMeadowFeature(NoneFeatureConfiguration.CODEC));
+
     public static final DeferredHolder<Feature<?>, OWFallenLogFeature> FALLEN_LOG =
             FEATURES.register("fallen_log", () -> new OWFallenLogFeature(SimpleBlockConfiguration.CODEC));
 

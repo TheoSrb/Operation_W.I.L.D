@@ -23,7 +23,7 @@ public class DivingSuitEvents {
 
     @SubscribeEvent
     public static void onBreathe(LivingBreatheEvent event) {
-        if (!event.getEntity().isEyeInFluid(FluidTags.WATER) || !DivingSuitItem.isFullyWorn(event.getEntity())) return;
+        if (!event.getEntity().isEyeInFluid(FluidTags.WATER) || !DivingSuitItem.suppliesAir(event.getEntity())) return;
         event.setCanBreathe(true);
         event.setRefillAirAmount(AIR_REFILL);
     }

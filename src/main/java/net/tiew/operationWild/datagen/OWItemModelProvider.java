@@ -93,6 +93,10 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.SEATITAN_ANCHOR_ARM.get());
         basicItem(OWItems.SEATITAN_TRANQUILIZER_ARM.get());
         basicItem(OWItems.SEATITAN_DRILL_ARM.get());
+        basicItem(OWItems.SEATITAN_SHIELD_ARM.get());
+        basicItem(OWItems.SEATITAN_PULSE_ARM.get());
+        basicItem(OWItems.SEATITAN_RIVETER_ARM.get());
+        basicItem(OWItems.SEATITAN_RIVET.get());
         basicItem(OWItems.SEATITAN_TRANQUILIZER_DART.get());
 
         handheldItem(OWItems.JADE_SWORD);
@@ -178,6 +182,9 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.MOLE_CLAW.get());
         basicItem(OWItems.CASSOWARY_SPUR.get());
         basicItem(OWItems.TOPAZ.get());
+        basicItem(OWItems.STEEL_INGOT.get());
+        basicItem(OWItems.CRUDE_OIL.get());
+        basicItem(OWItems.FUEL_CAN.get());
         basicItem(OWItems.ANGLERFISH_LANTERN.get());
         basicItem(OWItems.TARANTULA_LEG.get());
 
@@ -349,7 +356,15 @@ public class OWItemModelProvider extends ItemModelProvider {
         saplingItem(OWBlocks.REDWOOD_SAPLING);
         buttonItem(OWBlocks.REDWOOD_BUTTON, OWBlocks.REDWOOD_PLANKS);
         fenceItem(OWBlocks.REDWOOD_FENCE, OWBlocks.REDWOOD_PLANKS);
+        basicItem(OWItems.BIOLUMINESCENT_BULB.get());
+        basicItem(OWBlocks.ABYSSAL_KELP.get().asItem());
         basicItem(OWBlocks.GLOWING_KELP.get().asItem());
+        basicItem(OWBlocks.ABYSSAL_ALGAE.get().asItem());
+        basicItem(OWBlocks.ABYSSAL_FERN.get().asItem());
+        basicItem(OWBlocks.TALL_ABYSSAL_ALGAE.get().asItem());
+        basicItem(OWBlocks.TALL_ABYSSAL_FERN.get().asItem());
+        basicItem(OWBlocks.ABYSSAL_FLOWER.get().asItem());
+        basicItem(OWBlocks.ABYSSAL_MUSHROOM.get().asItem());
         basicItem(OWBlocks.RED_ALGAE.get().asItem());
         basicItem(OWBlocks.PURPLE_ALGAE.get().asItem());
         basicItem(OWBlocks.REDWOOD_DOOR.asItem());

@@ -189,7 +189,8 @@ public class OWCreativeTabs {
                                 OWItems.SEABUG_COCKPIT,
                                 OWItems.SEABUG_HULL,
                                 OWItems.SEABUG_PORTHOLE,
-                                OWItems.BATTERY);
+                                OWItems.BATTERY,
+                                OWItems.FUEL_CAN);
 
                         add(output,
                                 OWItems.HULL_REINFORCEMENT_MODULE_1,
@@ -220,7 +221,11 @@ public class OWCreativeTabs {
                                 OWItems.SEATITAN_ANCHOR_ARM,
                                 OWItems.SEATITAN_TRANQUILIZER_ARM,
                                 OWItems.SEATITAN_DRILL_ARM,
-                                OWItems.SEATITAN_TRANQUILIZER_DART);
+                                OWItems.SEATITAN_SHIELD_ARM,
+                                OWItems.SEATITAN_PULSE_ARM,
+                                OWItems.SEATITAN_RIVETER_ARM,
+                                OWItems.SEATITAN_TRANQUILIZER_DART,
+                                OWItems.SEATITAN_RIVET);
                     }).build());
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> RESOURCES_TAB = CREATIVE_MODE_TABS.register("resources",
@@ -233,7 +238,9 @@ public class OWCreativeTabs {
                                 OWItems.PLANT_FIBER,
                                 OWItems.JADE,
                                 OWItems.RUBY,
-                                OWItems.TOPAZ);
+                                OWItems.TOPAZ,
+                                OWItems.STEEL_INGOT,
+                                OWItems.CRUDE_OIL);
 
                         add(output,
                                 OWItems.TIGER_FUR,
@@ -380,7 +387,10 @@ public class OWCreativeTabs {
                                 OWBlocks.RUBY_ORE,
                                 OWBlocks.DEEPSLATE_RUBY_ORE,
                                 OWBlocks.TOPAZ_ORE,
-                                OWBlocks.DEEPSLATE_TOPAZ_ORE);
+                                OWBlocks.DEEPSLATE_TOPAZ_ORE,
+                                OWBlocks.STEEL_BLOCK,
+                                OWBlocks.OIL_DEPOSIT,
+                                OWBlocks.DEPLETED_OIL_DEPOSIT);
 
                         add(output,
                                 OWBlocks.REDWOOD_LOG,
@@ -564,7 +574,15 @@ public class OWCreativeTabs {
                                 OWBlocks.LAVENDER,
                                 OWBlocks.CAMELLIA,
                                 OWBlocks.REED,
+                                OWBlocks.ABYSSAL_KELP,
                                 OWBlocks.GLOWING_KELP,
+                                OWItems.BIOLUMINESCENT_BULB,
+                                OWBlocks.ABYSSAL_ALGAE,
+                                OWBlocks.ABYSSAL_FERN,
+                                OWBlocks.TALL_ABYSSAL_ALGAE,
+                                OWBlocks.TALL_ABYSSAL_FERN,
+                                OWBlocks.ABYSSAL_FLOWER,
+                                OWBlocks.ABYSSAL_MUSHROOM,
                                 OWBlocks.RED_ALGAE,
                                 OWBlocks.PURPLE_ALGAE,
                                 OWItems.LAVENDER_BOUQUET);

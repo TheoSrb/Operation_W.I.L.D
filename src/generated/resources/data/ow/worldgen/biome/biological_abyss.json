@@ -26,8 +26,8 @@
       "probability": 0.012
     },
     "sky_color": 8103167,
-    "water_color": 1328430,
-    "water_fog_color": 398862
+    "water_color": 1326908,
+    "water_fog_color": 398360
   },
   "features": [
     [
@@ -70,6 +70,9 @@
     [],
     [
       "ow:abyss_kelp_placed",
+      "ow:abyss_fern_placed",
+      "ow:abyss_flower_placed",
+      "ow:abyss_mushroom_placed",
       "ow:algae_meadow_placed",
       "ow:abyss_seagrass_placed"
     ]

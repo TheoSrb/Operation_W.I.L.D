@@ -161,6 +161,11 @@ public class SeaCrawlerEntity extends Submarine {
     }
 
     @Override
+    public boolean isColossalSquidPrey() {
+        return false;
+    }
+
+    @Override
     protected double getSeatHeight() {
         return 1.32;
     }

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "burning=false": {
+      "model": "ow:block/oil_deposit"
+    },
+    "burning=true": {
+      "model": "ow:block/oil_deposit_burning"
+    }
+  }
+}

@@ -39,7 +39,7 @@ public class OWBiomes {
     public static final ResourceKey<Biome> ALPINE_FOREST_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "alpine_forest"));
     public static final ResourceKey<Biome> OASIS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "oasis"));
     public static final ResourceKey<Biome> BIOLOGICAL_ABYSS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "biological_abyss"));
-    public static final ResourceKey<Biome> ROCKY_ABYSS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "rocky_abyss"));
+    public static final ResourceKey<Biome> OIL_ABYSS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "oil_abyss"));
     public static final ResourceKey<Biome> SCARLET_OCEAN_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "scarlet_ocean"));
     public static final ResourceKey<Biome> ARENA_AQUATIC_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "arena_aquatic"));
 
@@ -65,7 +65,7 @@ public class OWBiomes {
         context.register(ALPINE_FOREST_BIOME, alpineForestBiome(context));
         context.register(OASIS_BIOME, oasisBiome(context));
         context.register(BIOLOGICAL_ABYSS_BIOME, biologicalAbyssBiome(context));
-        context.register(ROCKY_ABYSS_BIOME, rockyAbyssBiome(context));
+        context.register(OIL_ABYSS_BIOME, oilAbyssBiome(context));
         context.register(SCARLET_OCEAN_BIOME, scarletOceanBiome(context));
         context.register(ARENA_BIOME, arenaBiome(context));
         context.register(ARENA_AQUATIC_BIOME, arenaAquaticBiome(context));
@@ -541,7 +541,7 @@ public class OWBiomes {
     }
 
     public static boolean isAbyss(Holder<Biome> biome) {
-        return biome.is(BIOLOGICAL_ABYSS_BIOME) || biome.is(ROCKY_ABYSS_BIOME);
+        return biome.is(BIOLOGICAL_ABYSS_BIOME) || biome.is(OIL_ABYSS_BIOME);
     }
 
     public static Biome biologicalAbyssBiome(BootstrapContext<Biome> context) {
@@ -549,23 +549,27 @@ public class OWBiomes {
 
         BiomeGenerationSettings.Builder biomeBuilder = abyssGeneration(context);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_KELP_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_FERN_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_FLOWER_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_MUSHROOM_PLACED);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ALGAE_MEADOW_PLACED);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_SEAGRASS_PLACED);
 
-        return abyssBiome(biomeBuilder, spawnBuilder, 0x14452E, 0x06160E,
+        return abyssBiome(biomeBuilder, spawnBuilder, 0x143F3C, 0x061418,
                 new AmbientParticleSettings(ParticleTypes.UNDERWATER, 0.012f));
     }
 
-    public static Biome rockyAbyssBiome(BootstrapContext<Biome> context) {
+    public static Biome oilAbyssBiome(BootstrapContext<Biome> context) {
         MobSpawnSettings.Builder spawnBuilder = new MobSpawnSettings.Builder();
 
         BiomeGenerationSettings.Builder biomeBuilder = abyssGeneration(context);
-        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_DEEPSLATE_BOULDER_PLACED);
-        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_TUFF_BOULDER_PLACED);
-        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_LICHEN_PLACED);
-        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ROCKY_ABYSS_SEAGRASS_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.LAKES, OWPlacedFeatures.TOXIC_LAKE_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, OWPlacedFeatures.ABYSS_SKELETON_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, OWPlacedFeatures.OIL_DEPOSIT_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_MUSHROOM_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.OIL_MEADOW_PLACED);
 
-        return abyssBiome(biomeBuilder, spawnBuilder, 0x14285A, 0x040A1C,
+        return abyssBiome(biomeBuilder, spawnBuilder, 0x10301F, 0x04100A,
                 new AmbientParticleSettings(ParticleTypes.UNDERWATER, 0.012f));
     }
 

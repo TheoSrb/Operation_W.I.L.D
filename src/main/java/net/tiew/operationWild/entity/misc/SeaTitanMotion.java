@@ -25,6 +25,14 @@ public final class SeaTitanMotion {
     private static final float HOLD_RISE = 0.22f;
     private static final float HOLD_FALL = 0.12f;
     private static final float RECOIL_DECAY = 0.62f;
+    private static final float STALL_BLEND = 0.2f;
+    private static final float BARREL_SPIN = 1.6f;
+    private static final float BARREL_SPIN_UP = 0.12f;
+    private static final float RIVET_KICK = 0.35f;
+    private static final float CHARGE_FALL = 0.35f;
+    private static final float SHIELD_RISE = 0.2f;
+    private static final float SHIELD_FALL = 0.25f;
+    private static final float FLASH_DECAY = 0.75f;
     private static final float DRILL_SPIN = 1.15f;
     private static final float DRILL_SPIN_UP = 0.3f;
     private static final float DRILL_SPIN_DOWN = 0.1f;
@@ -41,10 +49,17 @@ public final class SeaTitanMotion {
     private final float[] spin = new float[2];
     private final float[] spinO = new float[2];
     private final float[] spinSpeed = new float[2];
+    private final float[] charge = new float[2];
+    private final float[] chargeO = new float[2];
+    private float shield;
+    private float shieldO;
+    private float flash;
+    private float flashO;
     private final Vec3[] anchorTip = {null, null};
     private final Vec3[] anchorTipO = {null, null};
     public final AnimationState landing = new AnimationState();
     public final AnimationState boost = new AnimationState();
+    public final AnimationState overheat = new AnimationState();
     public float boostForward;
     public float boostSide;
     public float landingStrength;
@@ -74,6 +89,9 @@ public final class SeaTitanMotion {
     private int leftPunchEnd;
     private int landingEnd;
     private int boostEnd;
+    private int overheatEnd;
+    private float stalled;
+    private float stalledO;
     private int boostTicks;
 
     public float walkCycle(float partialTick) {
@@ -125,8 +143,9 @@ public final class SeaTitanMotion {
     }
 
     private boolean isAiming(SeaTitanEntity titan, boolean right) {
+        if (titan.isOverheated()) return false;
         int fired = shotTick[right ? 0 : 1];
-        return titan.isDrilling(right) || titan.isAnchorOut(right) || fired >= 0 && titan.tickCount < fired + SHOT_AIM_TICKS;
+        return titan.isEngaged(right) || titan.isAnchorOut(right) || fired >= 0 && titan.tickCount < fired + SHOT_AIM_TICKS;
     }
 
     private void tickArm(SeaTitanEntity titan, boolean right) {
@@ -137,8 +156,14 @@ public final class SeaTitanMotion {
         boolean aiming = isAiming(titan, right);
         hold[arm] = Mth.approach(hold[arm], aiming ? 1.0f : 0.0f, aiming ? HOLD_RISE : HOLD_FALL);
         recoil[arm] = shotTick[arm] >= 0 && titan.tickCount == shotTick[arm] + SeaTitanEntity.SHOT_TICK ? 1.0f : recoil[arm] * RECOIL_DECAY;
+        if (titan.isFiring(right) && titan.tickCount % SeaTitanRiveter.SHOT_INTERVAL == 0) recoil[arm] = RIVET_KICK;
+        chargeO[arm] = charge[arm];
+        boolean charging = titan.isWorking(SeaTitanArm.PULSE, right);
+        charge[arm] = Mth.approach(charge[arm], charging ? 1.0f : 0.0f, charging ? 1.0f / SeaTitanPulse.CHARGE_TICKS : CHARGE_FALL);
         boolean drilling = titan.isDrilling(right);
-        spinSpeed[arm] += ((drilling ? DRILL_SPIN : 0.0f) - spinSpeed[arm]) * (drilling ? DRILL_SPIN_UP : DRILL_SPIN_DOWN);
+        boolean rolling = titan.isWorking(SeaTitanArm.RIVETER, right);
+        float wanted = drilling ? DRILL_SPIN : rolling ? BARREL_SPIN : 0.0f;
+        spinSpeed[arm] += (wanted - spinSpeed[arm]) * (drilling ? DRILL_SPIN_UP : rolling ? BARREL_SPIN_UP : DRILL_SPIN_DOWN);
         spin[arm] += spinSpeed[arm];
 
         if (titan.isAnchorOut(right)) {
@@ -160,6 +185,31 @@ public final class SeaTitanMotion {
         return Mth.lerp(partialTick, recoilO[arm], recoil[arm]);
     }
 
+    public float charge(boolean right, float partialTick) {
+        int arm = right ? 0 : 1;
+        return Mth.lerp(partialTick, chargeO[arm], charge[arm]);
+    }
+
+    public float shield(float partialTick) {
+        return Mth.lerp(partialTick, shieldO, shield);
+    }
+
+    public float shieldFlash(float partialTick) {
+        return Mth.lerp(partialTick, flashO, flash);
+    }
+
+    void flashShield() {
+        flash = 1.0f;
+    }
+
+    private void tickShield(SeaTitanEntity titan) {
+        shieldO = shield;
+        flashO = flash;
+        boolean raised = titan.isShielding() && !titan.isOverheated();
+        shield = Mth.approach(shield, raised ? 1.0f : 0.0f, raised ? SHIELD_RISE : SHIELD_FALL);
+        flash *= FLASH_DECAY;
+    }
+
     public float spin(boolean right, float partialTick) {
         int arm = right ? 0 : 1;
         return Mth.lerp(partialTick, spinO[arm], spin[arm]);
@@ -174,6 +224,8 @@ public final class SeaTitanMotion {
     void startPunch(SeaTitanEntity titan, boolean right) {
         if (titan.getArm(right) == SeaTitanArm.TRANQUILIZER) {
             shotTick[right ? 0 : 1] = titan.tickCount;
+        } else if (titan.getArm(right) == SeaTitanArm.PULSE) {
+            shotTick[right ? 0 : 1] = titan.tickCount + 1 - SeaTitanEntity.SHOT_TICK;
         } else if (right) {
             rightPunch.start(titan.tickCount);
             rightPunchEnd = titan.tickCount + PUNCH_TICKS;
@@ -192,6 +244,15 @@ public final class SeaTitanMotion {
         boost.start(titan.tickCount);
         boostEnd = titan.tickCount + BOOST_ANIMATION_TICKS;
         boostTicks = SeaTitanEntity.BOOST_TICKS;
+    }
+
+    void startOverheat(SeaTitanEntity titan) {
+        overheat.start(titan.tickCount);
+        overheatEnd = titan.tickCount + SeaTitanEntity.OVERHEAT_TICKS;
+    }
+
+    public float stalled(float partialTick) {
+        return Mth.lerp(partialTick, stalledO, stalled);
     }
 
     void startDoubleJump() {
@@ -217,7 +278,10 @@ public final class SeaTitanMotion {
         if (titan.tickCount >= leftPunchEnd) leftPunch.stop();
         if (titan.tickCount >= landingEnd) landing.stop();
         if (titan.tickCount >= boostEnd) boost.stop();
+        if (titan.tickCount >= overheatEnd) overheat.stop();
         if (boostTicks > 0) boostTicks--;
+        stalledO = stalled;
+        stalled = Mth.approach(stalled, titan.isOverheated() ? 1.0f : 0.0f, STALL_BLEND);
 
         power = Mth.approach(power, titan.isOff() ? 0.0f : 1.0f, 0.05f);
         clock += power;
@@ -226,6 +290,7 @@ public final class SeaTitanMotion {
             trackPunch(titan, right);
             tickArm(titan, right);
         }
+        tickShield(titan);
         tickAir(titan, moved);
         tickSteps(titan, moved);
     }

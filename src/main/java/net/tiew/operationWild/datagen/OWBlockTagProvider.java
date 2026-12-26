@@ -355,6 +355,7 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(OWBlocks.DEEPSLATE_TOPAZ_ORE.get());
         tag(BlockTags.NEEDS_STONE_TOOL)
                 .add(OWBlocks.JADE_ORE.get())
+                .add(OWBlocks.STEEL_BLOCK.get())
                 .add(OWBlocks.BEAR_TRAP.get());
 
 
@@ -391,6 +392,9 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(OWBlocks.DEEPSLATE_RUBY_ORE.get())
                 .add(OWBlocks.TOPAZ_ORE.get())
                 .add(OWBlocks.DEEPSLATE_TOPAZ_ORE.get())
+                .add(OWBlocks.STEEL_BLOCK.get())
+                .add(OWBlocks.OIL_DEPOSIT.get())
+                .add(OWBlocks.DEPLETED_OIL_DEPOSIT.get())
                 .add(OWBlocks.ANIMAL_CARCASS.get())
                 .add(OWBlocks.IVORY_BLOCK.get())
                 .add(OWBlocks.SMOOTH_IVORY.get())
@@ -451,6 +455,7 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .addTag(Tags.Blocks.STORAGE_BLOCKS_GOLD)
                 .addTag(Tags.Blocks.STORAGE_BLOCKS_COPPER)
                 .addTag(BlockTags.ANVIL)
+                .add(OWBlocks.STEEL_BLOCK.get())
                 .add(Blocks.IRON_BARS)
                 .add(Blocks.IRON_DOOR)
                 .add(Blocks.IRON_TRAPDOOR)

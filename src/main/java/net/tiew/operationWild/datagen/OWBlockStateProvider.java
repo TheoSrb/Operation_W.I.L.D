@@ -21,6 +21,7 @@ import net.tiew.operationWild.block.OWBlocks;
 import net.tiew.operationWild.block.custom.SavageBerryBushBlock;
 import net.tiew.operationWild.block.custom.MeatBlock;
 import net.tiew.operationWild.block.custom.ReedBlock;
+import net.tiew.operationWild.block.custom.AbyssalKelpBlock;
 import net.tiew.operationWild.block.custom.GlowingKelpBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -28,6 +29,10 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import java.util.function.Function;
 
 public class OWBlockStateProvider extends BlockStateProvider {
+    private static final int KELP_SHINE = 6;
+    private static final int MUSHROOM_SHINE = 8;
+    private static final int HEART_SHINE = 11;
+
     public OWBlockStateProvider(PackOutput output, ExistingFileHelper exFileHelper) {
         super(output, OperationWild.MOD_ID, exFileHelper);
     }
@@ -43,6 +48,11 @@ public class OWBlockStateProvider extends BlockStateProvider {
 
         blockWithItem(OWBlocks.TOPAZ_ORE);
         blockWithItem(OWBlocks.DEEPSLATE_TOPAZ_ORE);
+        blockWithItem(OWBlocks.STEEL_BLOCK);
+        blockWithItem(OWBlocks.DEPLETED_OIL_DEPOSIT);
+        oilDeposit();
+        tallAbyssalPlants();
+        toxicMist();
 
         ModelFile reedBottom = models().cross("reed_bottom", modLoc("block/reed_bottom")).renderType("cutout");
         ModelFile reedTop = models().cross("reed_top", modLoc("block/reed_top")).renderType("cutout");
@@ -53,6 +63,7 @@ public class OWBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(OWBlocks.POTTED_CAMELLIA.get(), models().singleTexture("potted_camellia", ResourceLocation.fromNamespaceAndPath("minecraft", "flower_pot_cross"), "plant", blockTexture(OWBlocks.CAMELLIA.get())).renderType("cutout"));
 
         glowingKelp();
+        abyssalPlants();
         algae("red", OWBlocks.RED_ALGAE.get(), OWBlocks.TALL_RED_ALGAE.get());
         algae("purple", OWBlocks.PURPLE_ALGAE.get(), OWBlocks.TALL_PURPLE_ALGAE.get());
 
@@ -418,32 +429,139 @@ public class OWBlockStateProvider extends BlockStateProvider {
     }
 
     private void glowingKelp() {
-        ResourceLocation plant = ResourceLocation.withDefaultNamespace("block/kelp_plant");
-        BlockModelBuilder model = models().getBuilder("glowing_kelp").ao(false).renderType("cutout")
-                .texture("particle", modLoc("block/glowing_kelp")).texture("plant", plant).texture("bulbs", modLoc("block/glowing_kelp"))
-                .texture("glow", modLoc("block/glowing_kelp_glow"));
-        crossPlanes(model, "#plant", false);
-        crossPlanes(model, "#bulbs", false);
-        crossPlanes(model, "#glow", true);
-        ModelFile stem = models().cross("glowing_kelp_stem", ResourceLocation.withDefaultNamespace("block/kelp_plant")).renderType("cutout");
-        ModelFile tip = models().cross("glowing_kelp_tip", ResourceLocation.withDefaultNamespace("block/kelp")).renderType("cutout");
-        getVariantBuilder(OWBlocks.GLOWING_KELP.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
-                .modelFile(state.getValue(GlowingKelpBlock.TIP) ? tip : state.getValue(GlowingKelpBlock.BULBS) ? model : stem).build(), GlowingKelpBlock.WATERLOGGED);
+        ModelFile[] stems = {wideKelp("abyssal_kelp_1", "a", "b", false), wideKelp("abyssal_kelp_2", "b", "a", false)};
+        ModelFile[] bulbs = {wideKelp("glowing_kelp_1", "a", "b", true), wideKelp("glowing_kelp_2", "b", "a", true)};
+        ModelFile base = wideKelp("abyssal_kelp_base", "base", "base", false);
+        ModelFile top = wideKelp("abyssal_kelp_top", "top", "top", false);
+        ModelFile glowingTop = wideKelp("glowing_kelp_top", "top", "top", true);
+        getVariantBuilder(OWBlocks.ABYSSAL_KELP.get()).forAllStatesExcept(state ->
+                kelpModels(state.getValue(AbyssalKelpBlock.TIP) ? new ModelFile[]{top} : state.getValue(AbyssalKelpBlock.BARE) ? new ModelFile[]{base} : stems), AbyssalKelpBlock.WATERLOGGED);
+        getVariantBuilder(OWBlocks.GLOWING_KELP.get()).forAllStatesExcept(state -> {
+            boolean lit = state.getValue(GlowingKelpBlock.BULBS);
+            if (state.getValue(AbyssalKelpBlock.TIP)) return kelpModels(lit ? glowingTop : top);
+            if (lit) return kelpModels(bulbs);
+            return state.getValue(AbyssalKelpBlock.BARE) ? kelpModels(base) : kelpModels(stems);
+        }, AbyssalKelpBlock.WATERLOGGED);
     }
 
-    private static void crossPlanes(BlockModelBuilder model, String texture, boolean glowing) {
-        ModelBuilder<BlockModelBuilder>.ElementBuilder first = model.element().from(0.8F, 0.0F, 8.0F).to(15.2F, 16.0F, 8.0F).shade(false);
-        first.rotation().origin(8.0F, 8.0F, 8.0F).axis(Direction.Axis.Y).angle(45.0F).rescale(true).end();
-        first.face(Direction.NORTH).uvs(0, 0, 16, 16).texture(texture).end();
-        first.face(Direction.SOUTH).uvs(0, 0, 16, 16).texture(texture).end();
-        ModelBuilder<BlockModelBuilder>.ElementBuilder second = model.element().from(8.0F, 0.0F, 0.8F).to(8.0F, 16.0F, 15.2F).shade(false);
-        second.rotation().origin(8.0F, 8.0F, 8.0F).axis(Direction.Axis.Y).angle(45.0F).rescale(true).end();
-        second.face(Direction.WEST).uvs(0, 0, 16, 16).texture(texture).end();
-        second.face(Direction.EAST).uvs(0, 0, 16, 16).texture(texture).end();
-        if (glowing) {
-            first.emissivity(15, 15);
-            second.emissivity(15, 15);
+    private static ConfiguredModel[] kelpModels(ModelFile... models) {
+        ConfiguredModel[] configured = new ConfiguredModel[models.length];
+        for (int i = 0; i < models.length; i++) configured[i] = new ConfiguredModel(models[i]);
+        return configured;
+    }
+
+    private ModelFile wideKelp(String name, String first, String second, boolean bulbs) {
+        BlockModelBuilder model = models().getBuilder(name).ao(false).renderType("cutout")
+                .texture("particle", modLoc("block/abyssal_kelp_base"))
+                .texture("plant_1", modLoc("block/abyssal_kelp_" + first)).texture("plant_2", modLoc("block/abyssal_kelp_" + second));
+        widePlanes(model, "#plant_1", "#plant_2", KELP_SHINE, 0);
+        if (bulbs) {
+            model.texture("bulbs_1", modLoc("block/glowing_kelp_" + first)).texture("bulbs_2", modLoc("block/glowing_kelp_" + second))
+                    .texture("glow_1", modLoc("block/glowing_kelp_glow_" + first)).texture("glow_2", modLoc("block/glowing_kelp_glow_" + second));
+            widePlanes(model, "#bulbs_1", "#bulbs_2", KELP_SHINE, -1);
+            widePlanes(model, "#glow_1", "#glow_2", 15, -1);
         }
+        return model;
+    }
+
+    private void abyssalPlants() {
+        BlockModelBuilder algae = abyssalPlant("abyssal_algae");
+        for (float offset : new float[]{4.0F, 12.0F}) {
+            shiningPlane(algae, "#plant", Direction.Axis.X, offset, 0.0F, KELP_SHINE, 0);
+            shiningPlane(algae, "#plant", Direction.Axis.Z, offset, 0.0F, KELP_SHINE, 0);
+        }
+        simpleBlock(OWBlocks.ABYSSAL_ALGAE.get(), algae);
+
+        BlockModelBuilder fern = abyssalPlant("abyssal_fern");
+        shiningCross(fern, "#plant", KELP_SHINE, 0);
+        simpleBlock(OWBlocks.ABYSSAL_FERN.get(), fern);
+
+        BlockModelBuilder flower = abyssalPlant("abyssal_flower").texture("heart", modLoc("block/abyssal_flower_heart"));
+        shiningCross(flower, "#plant", KELP_SHINE, 0);
+        shiningCross(flower, "#heart", HEART_SHINE, -1);
+        simpleBlock(OWBlocks.ABYSSAL_FLOWER.get(), flower);
+
+        BlockModelBuilder mushroom = abyssalPlant("abyssal_mushroom");
+        shiningCross(mushroom, "#plant", MUSHROOM_SHINE, 0);
+        simpleBlock(OWBlocks.ABYSSAL_MUSHROOM.get(), mushroom);
+    }
+
+    private void tallAbyssalPlants() {
+        ModelFile[] algae = new ModelFile[2];
+        ModelFile[] fern = new ModelFile[2];
+        for (int half = 0; half < 2; half++) {
+            String suffix = half == 0 ? "_bottom" : "_top";
+            BlockModelBuilder tendrils = abyssalPlant("tall_abyssal_algae" + suffix);
+            shiningCross(tendrils, "#plant", KELP_SHINE, -1);
+            algae[half] = tendrils;
+            BlockModelBuilder fronds = abyssalPlant("tall_abyssal_fern" + suffix);
+            shiningCross(fronds, "#plant", KELP_SHINE, -1);
+            fern[half] = fronds;
+        }
+        getVariantBuilder(OWBlocks.TALL_ABYSSAL_ALGAE.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(algae[state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER ? 1 : 0]).build());
+        getVariantBuilder(OWBlocks.TALL_ABYSSAL_FERN.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(fern[state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER ? 1 : 0]).build());
+    }
+
+    private void oilDeposit() {
+        ModelFile calm = models().cubeBottomTop("oil_deposit", modLoc("block/oil_deposit_side"), modLoc("block/depleted_oil_deposit"), modLoc("block/oil_deposit_top"));
+        ModelFile burning = models().cubeBottomTop("oil_deposit_burning", modLoc("block/oil_deposit_side_burning"), modLoc("block/depleted_oil_deposit"), modLoc("block/oil_deposit_top_burning"));
+        getVariantBuilder(OWBlocks.OIL_DEPOSIT.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(net.tiew.operationWild.block.custom.OilDepositBlock.BURNING) ? burning : calm).build(),
+                net.tiew.operationWild.block.custom.OilDepositBlock.RESERVE, net.tiew.operationWild.block.custom.OilDepositBlock.VENT);
+        simpleBlockItem(OWBlocks.OIL_DEPOSIT.get(), calm);
+    }
+
+    private void toxicMist() {
+        ModelFile inner = models().getBuilder("toxic_mist_inner").texture("particle", modLoc("block/toxic_mist"));
+        getVariantBuilder(OWBlocks.TOXIC_MIST.get()).forAllStates(state -> {
+            if (!state.getValue(net.tiew.operationWild.block.custom.ToxicMistBlock.SURFACE)) return ConfiguredModel.builder().modelFile(inner).build();
+            int x = state.getValue(net.tiew.operationWild.block.custom.ToxicMistBlock.TILE_X);
+            int z = state.getValue(net.tiew.operationWild.block.custom.ToxicMistBlock.TILE_Z);
+            BlockModelBuilder model = models().getBuilder("toxic_mist_" + x + "_" + z).ao(false).renderType("translucent")
+                    .texture("mist", modLoc("block/toxic_mist")).texture("particle", modLoc("block/toxic_mist"));
+            mistLayer(model, 12.0F, x, z);
+            mistLayer(model, 5.0F, (x + 2) % 4, (z + 1) % 4);
+            return ConfiguredModel.builder().modelFile(model).build();
+        });
+    }
+
+    private void mistLayer(BlockModelBuilder model, float height, int x, int z) {
+        var layer = model.element().from(0.0F, height, 0.0F).to(16.0F, height, 16.0F).shade(false);
+        layer.face(Direction.UP).uvs(x * 4.0F, z * 4.0F, x * 4.0F + 4.0F, z * 4.0F + 4.0F).texture("#mist").end();
+        layer.face(Direction.DOWN).uvs(x * 4.0F, z * 4.0F + 4.0F, x * 4.0F + 4.0F, z * 4.0F).texture("#mist").end();
+    }
+
+    private BlockModelBuilder abyssalPlant(String name) {
+        return models().getBuilder(name).ao(false).renderType("cutout")
+                .texture("particle", modLoc("block/" + name)).texture("plant", modLoc("block/" + name));
+    }
+
+    private static void shiningCross(BlockModelBuilder model, String texture, int shine, int tint) {
+        shiningPlane(model, texture, Direction.Axis.X, 8.0F, 45.0F, shine, tint);
+        shiningPlane(model, texture, Direction.Axis.Z, 8.0F, 45.0F, shine, tint);
+    }
+
+    private static void shiningPlane(BlockModelBuilder model, String texture, Direction.Axis normal, float offset, float angle, int shine, int tint) {
+        boolean x = normal == Direction.Axis.X;
+        ModelBuilder<BlockModelBuilder>.ElementBuilder plane = model.element().shade(false)
+                .from(x ? offset : 0.0F, 0.0F, x ? 0.0F : offset).to(x ? offset : 16.0F, 16.0F, x ? 16.0F : offset);
+        if (angle != 0.0F) plane.rotation().origin(8.0F, 8.0F, 8.0F).axis(Direction.Axis.Y).angle(angle).end();
+        plane.face(x ? Direction.WEST : Direction.SOUTH).uvs(0, 0, 16, 16).texture(texture).tintindex(tint).end();
+        plane.face(x ? Direction.EAST : Direction.NORTH).uvs(16, 0, 0, 16).texture(texture).tintindex(tint).end();
+        plane.emissivity(shine, 0);
+    }
+
+    private static void widePlanes(BlockModelBuilder model, String firstTexture, String secondTexture, int shine, int tint) {
+        ModelBuilder<BlockModelBuilder>.ElementBuilder first = model.element().from(-16.0F, 0.0F, 8.0F).to(32.0F, 16.0F, 8.0F).shade(false);
+        first.rotation().origin(8.0F, 8.0F, 8.0F).axis(Direction.Axis.Y).angle(45.0F).end();
+        first.face(Direction.NORTH).uvs(16, 0, 0, 16).texture(firstTexture).tintindex(tint).end();
+        first.face(Direction.SOUTH).uvs(0, 0, 16, 16).texture(firstTexture).tintindex(tint).end();
+        first.emissivity(shine, shine == 15 ? 15 : 0);
+        ModelBuilder<BlockModelBuilder>.ElementBuilder second = model.element().from(8.0F, 0.0F, -16.0F).to(8.0F, 16.0F, 32.0F).shade(false);
+        second.rotation().origin(8.0F, 8.0F, 8.0F).axis(Direction.Axis.Y).angle(45.0F).end();
+        second.face(Direction.WEST).uvs(0, 0, 16, 16).texture(secondTexture).tintindex(tint).end();
+        second.face(Direction.EAST).uvs(16, 0, 0, 16).texture(secondTexture).tintindex(tint).end();
+        second.emissivity(shine, shine == 15 ? 15 : 0);
     }
 
     private void blockItem(DeferredBlock<?> deferredBlock) {

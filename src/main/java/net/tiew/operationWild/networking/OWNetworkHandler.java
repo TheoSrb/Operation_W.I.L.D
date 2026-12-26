@@ -38,6 +38,7 @@ public class OWNetworkHandler {
         registrar.playToServer(OWSlidePacket.TYPE, OWSlidePacket.STREAM_CODEC, OWSlidePacket::handle);
         registrar.playToServer(SeaTitanArmPacket.TYPE, SeaTitanArmPacket.STREAM_CODEC, SeaTitanArmPacket::handle);
         registrar.playToServer(SeaTitanBoostPacket.TYPE, SeaTitanBoostPacket.STREAM_CODEC, SeaTitanBoostPacket::handle);
+        registrar.playToServer(SeaTitanHeatPacket.TYPE, SeaTitanHeatPacket.STREAM_CODEC, SeaTitanHeatPacket::handle);
         registrar.playToServer(SeaTitanDoubleJumpPacket.TYPE, SeaTitanDoubleJumpPacket.STREAM_CODEC, SeaTitanDoubleJumpPacket::handle);
         registrar.playToServer(SubmarineAbilityPacket.TYPE, SubmarineAbilityPacket.STREAM_CODEC, SubmarineAbilityPacket::handle);
         registrar.playToServer(SubmarineCrashPacket.TYPE, SubmarineCrashPacket.STREAM_CODEC, SubmarineCrashPacket::handle);

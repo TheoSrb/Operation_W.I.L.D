@@ -51,7 +51,7 @@ public class BoaConstrictGoal extends Goal {
         if (boa.isConstricting()) return true;             // serrage en cours : on continue
         if (boa.isVehicle()) return false;                 // chevauché hors serrage (monture) : on arrête
         if (boa.getConstrictCooldown() > 0) return false;  // relâchée sans la tuer (timeout) : cooldown armé → on arrête le goal
-        return target != null && target.isAlive() && boa.canConstrict(target);
+        return target != null && target.isAlive() && boa.sedationResponse.redirectTarget(target) == target && boa.canConstrict(target);
     }
 
     @Override

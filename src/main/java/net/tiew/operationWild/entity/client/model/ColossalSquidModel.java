@@ -36,6 +36,7 @@ public class ColossalSquidModel<T extends ColossalSquidEntity> extends OWComboMo
 	private static final Vector3f ANIM_VECTOR = new Vector3f();
 	private static final float SWIM_ANIM_SPEED = 1.0f;
 	private static final float SWIM_WEIGHT_FACTOR = 2.5f;
+	private static final float SEIZE_FADE_TICKS = 4f;
 	private static final float TURN_FADE_TICKS = 7f;
 	private static final float AIM_FADE_TICKS = 6f;
 	private static final float TURN_TO_SWIM_FADE_TICKS = 12f;
@@ -635,13 +636,20 @@ public class ColossalSquidModel<T extends ColossalSquidEntity> extends OWComboMo
 	private void animateAwake(T squid, float limbSwing, float limbSwingAmount, float ageInTicks) {
 		this.holdingPrey = squid.getGrabPhase() == ColossalSquidEntity.GRAB_HOLD;
 
-		if (squid.seabugJumpscareAnimationState.isStarted()) {
-			this.animate(squid.seabugJumpscareAnimationState, ColossalSquidAnimations.SEABUG_JUMPSCARE, ageInTicks, 1.0f);
+		if (squid.submarineSeizeAnimationState.isStarted()) {
+			float grip = smoothStep(Mth.clamp((ageInTicks - squid.submarinePhaseStartTick) / SEIZE_FADE_TICKS, 0f, 1f));
+			if (grip < 1f) this.animateCombatFacing(squid, limbSwing, limbSwingAmount, ageInTicks, 1f - grip);
+			this.animateWeighted(squid.submarineSeizeAnimationState, ColossalSquidAnimations.SUBMARINE_SEIZE, ageInTicks, 1.0f, grip);
 			return;
 		}
 
-		if (squid.seabugShakeAnimationState.isStarted()) {
-			this.animate(squid.seabugShakeAnimationState, ColossalSquidAnimations.SEABUG_SHAKE, ageInTicks, 1.0f);
+		if (squid.submarineShakeAnimationState.isStarted()) {
+			this.animate(squid.submarineShakeAnimationState, ColossalSquidAnimations.SUBMARINE_SHAKE, ageInTicks, 1.0f);
+			return;
+		}
+
+		if (squid.submarineFinaleAnimationState.isStarted()) {
+			this.animate(squid.submarineFinaleAnimationState, ColossalSquidAnimations.SUBMARINE_FINALE, ageInTicks, 1.0f);
 			return;
 		}
 

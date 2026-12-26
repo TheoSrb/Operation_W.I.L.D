@@ -105,6 +105,11 @@ public final class OWSubmarineClientEvents {
 
     @SubscribeEvent
     public static void onMovementInput(MovementInputUpdateEvent event) {
+        if (OWSquidTerror.isHeld()) {
+            event.getInput().shiftKeyDown = false;
+            sneakTicks = 0;
+            return;
+        }
         if (!isPilotingTitan(event.getEntity()) || !lightsShareExitKey(Minecraft.getInstance())) {
             sneakTicks = 0;
             return;

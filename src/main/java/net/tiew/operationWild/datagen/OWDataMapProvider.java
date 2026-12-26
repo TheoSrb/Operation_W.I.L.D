@@ -50,13 +50,22 @@ public class OWDataMapProvider extends DataMapProvider {
                 .add(ResourceKey.create(Registries.ITEM, OWItems.DATES.getId()), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.WILLOW_SAPLING), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.WILLOW_LEAVES), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.ABYSSAL_KELP), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.ABYSSAL_ALGAE), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.ABYSSAL_FERN), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.TALL_ABYSSAL_ALGAE), new Compostable(0.5F), false)
+                .add(itemKey(OWBlocks.TALL_ABYSSAL_FERN), new Compostable(0.5F), false)
+                .add(itemKey(OWBlocks.ABYSSAL_FLOWER), new Compostable(0.65F), false)
+                .add(itemKey(OWBlocks.ABYSSAL_MUSHROOM), new Compostable(0.65F), false)
                 .add(itemKey(OWBlocks.RED_ALGAE), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.PURPLE_ALGAE), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.REED), new Compostable(0.5F), false);
         this.builder(NeoForgeDataMaps.COMPOSTABLES)
                 .add(ResourceKey.create(Registries.ITEM, OWItems.ALPINE_BERRIES.getId()), new Compostable(0.3F), false);
         this.builder(NeoForgeDataMaps.FURNACE_FUELS)
-                .add(ResourceKey.create(Registries.ITEM, OWItems.WHALE_GREASE.getId()), new FurnaceFuel(24000), false);
+                .add(ResourceKey.create(Registries.ITEM, OWItems.WHALE_GREASE.getId()), new FurnaceFuel(24000), false)
+                .add(ResourceKey.create(Registries.ITEM, OWItems.CRUDE_OIL.getId()), new FurnaceFuel(8000), false)
+                .add(ResourceKey.create(Registries.ITEM, OWItems.FUEL_CAN.getId()), new FurnaceFuel(24000), false);
     }
 
     private static ResourceKey<Item> itemKey(DeferredBlock<?> block) {

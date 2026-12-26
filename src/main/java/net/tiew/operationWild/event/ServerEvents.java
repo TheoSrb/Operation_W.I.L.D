@@ -59,6 +59,7 @@ public class ServerEvents {
         int waterDepth = player.isInWater() ? (int) (player.level().getSeaLevel() - player.getY()) : -1;
         float waterPressure = net.tiew.operationWild.core.OWUtils.getWaterPressure(waterDepth);
         boolean inSubmarine = player.getRootVehicle() instanceof net.tiew.operationWild.entity.misc.Submarine
+                || player.getVehicle() instanceof net.tiew.operationWild.entity.misc.Submarine
                 || player.getVehicle() instanceof net.tiew.operationWild.entity.misc.EscapeBubbleEntity;
 
         if (waterPressure >= 4 && !player.isCreative() && !player.isSpectator() && !inSubmarine) {

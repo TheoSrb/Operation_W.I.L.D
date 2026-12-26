@@ -1164,7 +1164,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     }
 
     public boolean carriesTribeFlag() {
-        return this.currentTeam != null && this.currentTeam.isChampion(this.getUUID())
+        return this.canRepresentTribe() && this.currentTeam != null && this.currentTeam.isChampion(this.getUUID())
                 && this.isSaddled() && this.isShowTribeFlag()
                 && this.isTame() && this.isAlive()
                 && !this.isInvisible() && !this.isInResurrection();
@@ -3813,7 +3813,8 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     }
 
     @Override
-    public void setTarget(@Nullable LivingEntity target) {
+    public void setTarget(@Nullable LivingEntity wanted) {
+        LivingEntity target = this.sedationResponse == null ? wanted : this.sedationResponse.redirectTarget(wanted);
         boolean hasCamouflage = target != null && target.hasEffect(OWEffects.CAMOUFLAGE_EFFECT.getDelegate()) && target.isSteppingCarefully();
 
         if (target != null && target.isBaby()) {
@@ -3950,6 +3951,10 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     }
 
     public boolean canFightInArena() {
+        return true;
+    }
+
+    public boolean canRepresentTribe() {
         return true;
     }
 

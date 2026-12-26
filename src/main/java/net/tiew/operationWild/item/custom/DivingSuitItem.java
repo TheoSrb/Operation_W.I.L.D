@@ -24,9 +24,13 @@ public class DivingSuitItem extends ArmorItem {
         return TEXTURE;
     }
 
-    public static boolean isFullyWorn(LivingEntity entity) {
+    public static boolean suppliesAir(LivingEntity entity) {
         return entity.getItemBySlot(EquipmentSlot.HEAD).is(OWItems.PRIMITIVE_DIVING_HELMET.get())
-                && entity.getItemBySlot(EquipmentSlot.CHEST).is(OWItems.PRIMITIVE_DIVING_CHESTPLATE.get())
+                && entity.getItemBySlot(EquipmentSlot.CHEST).is(OWItems.PRIMITIVE_DIVING_CHESTPLATE.get());
+    }
+
+    public static boolean isFullyWorn(LivingEntity entity) {
+        return suppliesAir(entity)
                 && entity.getItemBySlot(EquipmentSlot.LEGS).is(OWItems.PRIMITIVE_DIVING_LEGGINGS.get())
                 && entity.getItemBySlot(EquipmentSlot.FEET).is(OWItems.PRIMITIVE_DIVING_BOOTS.get());
     }

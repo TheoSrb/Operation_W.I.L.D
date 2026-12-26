@@ -26,6 +26,9 @@ public class OWParticles {
     public static final Supplier<SimpleParticleType> DIZZY_STAR = PARTICLE_TYPES.register("dizzy_star", () -> new SimpleParticleType(true));
     public static final Supplier<SimpleParticleType> AIM_MARKER = PARTICLE_TYPES.register("aim_marker", () -> new SimpleParticleType(true));
     public static final Supplier<SimpleParticleType> FROST_PATCH = PARTICLE_TYPES.register("frost_patch", () -> new SimpleParticleType(true));
+    public static final Supplier<SimpleParticleType> OIL_SMOKE = PARTICLE_TYPES.register("oil_smoke", () -> new SimpleParticleType(true));
+    public static final Supplier<SimpleParticleType> TOXIC_MIST = PARTICLE_TYPES.register("toxic_mist", () -> new SimpleParticleType(false));
+    public static final Supplier<SimpleParticleType> GROUND_HAZE = PARTICLE_TYPES.register("ground_haze", () -> new SimpleParticleType(false));
     public static final Supplier<ParticleType<EmpressFxOptions>> PLANT_EMPRESS_FX = PARTICLE_TYPES.register("plant_empress_fx", () -> new ParticleType<EmpressFxOptions>(true) {
         @Override
         public MapCodec<EmpressFxOptions> codec() {

@@ -111,9 +111,13 @@ public class OWConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SCARLET_VENT = registerKey("scarlet_vent");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SCARLET_MEADOW = registerKey("scarlet_meadow");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ALGAE_MEADOW = registerKey("algae_meadow");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_DEEPSLATE_BOULDER = registerKey("abyss_deepslate_boulder");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_TUFF_BOULDER = registerKey("abyss_tuff_boulder");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_LICHEN = registerKey("abyss_lichen");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_FERN = registerKey("abyss_fern");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_FLOWER = registerKey("abyss_flower");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_MUSHROOM = registerKey("abyss_mushroom");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OIL_MEADOW = registerKey("oil_meadow");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TOXIC_LAKE = registerKey("toxic_lake");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OIL_DEPOSIT = registerKey("oil_deposit");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_SKELETON = registerKey("abyss_skeleton");
 
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         RuleTest stoneReplaceable = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
@@ -312,16 +316,15 @@ public class OWConfiguredFeatures {
         register(context, SCARLET_MEADOW, OWFeatures.SCARLET_MEADOW.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, ABYSS_KELP, OWFeatures.ABYSS_KELP.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, ABYSS_DETACHED_ROCK, OWFeatures.ABYSS_DETACHED_ROCK.get(), NoneFeatureConfiguration.INSTANCE);
-        register(context, ABYSS_SEAGRASS, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.SEAGRASS)));
-        register(context, ALGAE_MEADOW, Feature.RANDOM_PATCH, new RandomPatchConfiguration(56, 6, 2, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
-                new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.SEAGRASS)),
-                BlockPredicate.allOf(BlockPredicate.matchesBlocks(Blocks.WATER), BlockPredicate.wouldSurvive(Blocks.SEAGRASS.defaultBlockState(), net.minecraft.core.BlockPos.ZERO)))));
-        register(context, ABYSS_DEEPSLATE_BOULDER, Feature.FOREST_ROCK, new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(Blocks.COBBLED_DEEPSLATE.defaultBlockState()));
-        register(context, ABYSS_TUFF_BOULDER, Feature.FOREST_ROCK, new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(Blocks.TUFF.defaultBlockState()));
-        register(context, ABYSS_LICHEN, Feature.MULTIFACE_GROWTH, new net.minecraft.world.level.levelgen.feature.configurations.MultifaceGrowthConfiguration(
-                (net.minecraft.world.level.block.MultifaceBlock) Blocks.GLOW_LICHEN, 16, false, true, true, 0.35F,
-                net.minecraft.core.HolderSet.direct(net.minecraft.world.level.block.Block::builtInRegistryHolder,
-                        Blocks.STONE, Blocks.DEEPSLATE, Blocks.TUFF, Blocks.ANDESITE, Blocks.COBBLED_DEEPSLATE)));
+        register(context, ABYSS_SEAGRASS, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(OWBlocks.ABYSSAL_ALGAE.get())));
+        register(context, ALGAE_MEADOW, Feature.RANDOM_PATCH, abyssPatch(OWBlocks.ABYSSAL_ALGAE.get(), 56, 6));
+        register(context, ABYSS_FERN, Feature.RANDOM_PATCH, abyssPatch(OWBlocks.ABYSSAL_FERN.get(), 18, 4));
+        register(context, ABYSS_FLOWER, Feature.RANDOM_PATCH, abyssPatch(OWBlocks.ABYSSAL_FLOWER.get(), 12, 4));
+        register(context, ABYSS_MUSHROOM, Feature.RANDOM_PATCH, abyssPatch(OWBlocks.ABYSSAL_MUSHROOM.get(), 14, 3));
+        register(context, OIL_MEADOW, OWFeatures.OIL_MEADOW.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, TOXIC_LAKE, OWFeatures.TOXIC_LAKE.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, OIL_DEPOSIT, OWFeatures.OIL_DEPOSIT.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, ABYSS_SKELETON, OWFeatures.ABYSS_SKELETON.get(), NoneFeatureConfiguration.INSTANCE);
     }
 
     private static void createLavenderFields(BootstrapContext<ConfiguredFeature<?, ?>> context) {
@@ -456,4 +459,9 @@ public class OWConfiguredFeatures {
         context.register(key, new ConfiguredFeature<>(feature, config));
     }
 
+    private static RandomPatchConfiguration abyssPatch(net.minecraft.world.level.block.Block plant, int tries, int spread) {
+        return new RandomPatchConfiguration(tries, spread, 2, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(BlockStateProvider.simple(plant)),
+                BlockPredicate.allOf(BlockPredicate.matchesBlocks(Blocks.WATER), BlockPredicate.wouldSurvive(plant.defaultBlockState(), net.minecraft.core.BlockPos.ZERO))));
+    }
 }

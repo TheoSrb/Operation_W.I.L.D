@@ -121,6 +121,7 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.SeaCrawlerModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.SeaCrawlerModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.SeaTitanModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.SeaTitanModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.SeaTitanDartModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.SeaTitanDartModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.SeaTitanRivetModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.SeaTitanRivetModel::createBodyLayer);
         event.registerLayerDefinition(PlantEmpressModel.LAYER_LOCATION, PlantEmpressModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MorvethModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MorvethModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MayaGuardianModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MayaGuardianModel::createBodyLayer);

@@ -34,6 +34,32 @@ public class OWDamageSources {
         };
     }
 
+    public static DamageSource createFallingRockDamage(ServerLevel level) {
+        return new DamageSource(
+                level.registryAccess()
+                        .registryOrThrow(Registries.DAMAGE_TYPE)
+                        .getHolderOrThrow(DamageTypes.FALLING_BLOCK)
+        ) {
+            @Override
+            public Component getLocalizedDeathMessage(LivingEntity entity) {
+                return Component.translatable("death.attack.abyss_rock", entity.getDisplayName());
+            }
+        };
+    }
+
+    public static DamageSource createToxicMistDamage(ServerLevel level) {
+        return new DamageSource(
+                level.registryAccess()
+                        .registryOrThrow(Registries.DAMAGE_TYPE)
+                        .getHolderOrThrow(DamageTypes.GENERIC)
+        ) {
+            @Override
+            public Component getLocalizedDeathMessage(LivingEntity entity) {
+                return Component.translatable(random.nextBoolean() ? "death.attack.toxic_mist" : "death.attack.toxic_mist2", entity.getDisplayName());
+            }
+        };
+    }
+
     public static DamageSource createElectrifiedDamage(ServerLevel level, @Nullable Entity attacker) {
         return new DamageSource(
                 level.registryAccess()

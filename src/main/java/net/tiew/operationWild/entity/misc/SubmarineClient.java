@@ -13,6 +13,7 @@ import net.tiew.operationWild.event.ClientEvents;
 import net.tiew.operationWild.networking.OWNetworkHandler;
 import net.tiew.operationWild.networking.packets.to_server.SeaTitanBoostPacket;
 import net.tiew.operationWild.networking.packets.to_server.SeaTitanDoubleJumpPacket;
+import net.tiew.operationWild.networking.packets.to_server.SeaTitanHeatPacket;
 import net.tiew.operationWild.networking.packets.to_server.SubmarineAbilityPacket;
 import net.tiew.operationWild.networking.packets.to_server.SubmarineCrashPacket;
 
@@ -41,6 +42,10 @@ public final class SubmarineClient {
     static void onCrash(Submarine submarine, float impactSpeed, float severity) {
         shakeFromStep(submarine, Math.min(1.4f, 0.4f + severity * 0.8f));
         OWNetworkHandler.sendToServer(new SubmarineCrashPacket(impactSpeed));
+    }
+
+    static void reportHeat(int percent, boolean overheated) {
+        OWNetworkHandler.sendToServer(new SeaTitanHeatPacket(percent, overheated));
     }
 
     public static void shakeFromStep(Submarine submarine, float peak) {

@@ -1,4 +1,4 @@
-// 1.21	2026-12-26T17:03:45.5382827	Recipes
+// 1.21	2026-12-26T21:42:51.2766721	Recipes
 f33c002f0f4ef1baa4167f73e99e52613a4136f5 data/minecraft/advancement/recipes/misc/pink_dye.json
 e3f3a0b671388d6abdeedaefe2fd558cd9d00dac data/minecraft/recipe/pink_dye.json
 1c9513dc04d8dc379a0276cefc3aed3d52377e77 data/ow/advancement/recipes/building_blocks/baobab_planks.json
@@ -51,6 +51,7 @@ c70712c5e73530c8c1d02f4d98b11210ea277a4f data/ow/advancement/recipes/building_bl
 9be91870236a8bec095fae2a2260d66635967c05 data/ow/advancement/recipes/building_blocks/smooth_ivory_stairs.json
 36317bc9ac42133b0bd9eac7c448b89028a39d17 data/ow/advancement/recipes/building_blocks/smooth_ivory_stairs_from_ivory_block_stonecutting.json
 2e2c0a3358f1e2fe7c52c7b0d71b2d322d5a8040 data/ow/advancement/recipes/building_blocks/smooth_ivory_stairs_from_smooth_ivory_stonecutting.json
+b1b450c2bbdb0ec5c6117b9225fdf5a839ec881e data/ow/advancement/recipes/building_blocks/steel_block.json
 258f7ea6e67ea3a177f7c6390634cec7f2c0f323 data/ow/advancement/recipes/building_blocks/stripped_baobab_wood.json
 d236fa90b7a7ee54757275ad1332a5e97a7a9954 data/ow/advancement/recipes/building_blocks/stripped_cypress_wood.json
 f274d39f04439343ae33760071e82e56dd7958d8 data/ow/advancement/recipes/building_blocks/stripped_ebony_wood.json
@@ -78,6 +79,7 @@ b47340a68a4199345239a08edb32df11ea2918ec data/ow/advancement/recipes/combat/prim
 4c7d80702e90233b4f7f60d0342ac2f899534eda data/ow/advancement/recipes/combat/primitive_electric_mace.json
 49beb34c2d0e355432ba1d0767a808dd8c4a2092 data/ow/advancement/recipes/combat/primitive_hammer.json
 6313c9069df23bbcbacdb19bc577369da3d5d1a8 data/ow/advancement/recipes/combat/reptilian_shield.json
+983fd7d8662e17d1cd1d71c3d0e0a4f3fd06ed18 data/ow/advancement/recipes/combat/seatitan_rivet.json
 1b066e8a217870f5d85e0941dc3e0c208c69659f data/ow/advancement/recipes/combat/venomous_arrow_from_sting.json
 23449ec269df74bc1e43ca76f47b86a82eeda0a9 data/ow/advancement/recipes/decorations/baobab_fence.json
 0bf30768e05477607eb92f4bbf11630e7773b680 data/ow/advancement/recipes/decorations/baobab_hanging_sign.json
@@ -220,6 +222,7 @@ bc9be59acdc521429ad649760d2c95bd73eeaec4 data/ow/advancement/recipes/misc/chitin
 0a175ce99f58b4b1e18a2b18f0fdef4f8ee06ef0 data/ow/advancement/recipes/misc/chitin_from_spider_crab_claw.json
 5a3958dff1df00df3dc080bb342b918254e33f33 data/ow/advancement/recipes/misc/dark_oak_planks_from_scarified_log.json
 f68bb52431e92c9f15f319e96594077c85cc9e60 data/ow/advancement/recipes/misc/empty_syringe.json
+bcad7fab4f80fd4d1133e3788077634c13bb499b data/ow/advancement/recipes/misc/fuel_can.json
 0350661fdd39d0cd39f5f756c6527d20c276ed02 data/ow/advancement/recipes/misc/jade_axe.json
 4c779c6cc1293f7b995a648923e9830c8cd6482e data/ow/advancement/recipes/misc/jade_boots.json
 ed5d15ec5663b66106c71ebdae63439f6ad57055 data/ow/advancement/recipes/misc/jade_chestplate.json
@@ -248,6 +251,8 @@ f265edd4b09e2b17d826c86da8f4eab5f69920a9 data/ow/advancement/recipes/misc/ruby_p
 25b5497fcd15acf244c023c11f6741d36254c8a2 data/ow/advancement/recipes/misc/saddler.json
 bcc992495a57bdf8617cb208381366bbf7daa2a1 data/ow/advancement/recipes/misc/seabug.json
 2cbc700a6028387162e761e5d48c3f4a97f7de7f data/ow/advancement/recipes/misc/spruce_planks_from_scarified_log.json
+7c2ff57c0792dbabec99d574146d2f3e912e0632 data/ow/advancement/recipes/misc/steel_ingot.json
+4a0f57282e876ec608b8cfed0ce5e79b33f9bd35 data/ow/advancement/recipes/misc/steel_ingot_from_steel_block.json
 6fa0bfcc3e30254607f7b143aedde88bbf49ebd8 data/ow/advancement/recipes/misc/teddy_bear.json
 34830af845426753f0d7a7ea5970d80024d6b2ed data/ow/advancement/recipes/misc/thick_leather.json
 9c7e0fd9a9acc7ba47e21878e8f22c2cbf1d1662 data/ow/advancement/recipes/misc/tranquilizer_arrow.json
@@ -484,6 +489,7 @@ cc3b6d1ee1cc87644050db1ff640c72747710eec data/ow/recipe/ebony_slab.json
 78d466cd023a70b6c20d475a9ae6b1d53da56c80 data/ow/recipe/ebony_trapdoor.json
 8ac0e5d094f89f7b265ae4d4e2a4c8a818c5650c data/ow/recipe/ebony_wood.json
 e7c7a59513b2a20ebc941b944265a2379af6b550 data/ow/recipe/empty_syringe.json
+0771db2f6e2978ec7d701ddaae134e9e9965287c data/ow/recipe/fuel_can.json
 74e34857b99b45c999aadb93293b865faf3ab045 data/ow/recipe/giraffe_platform.json
 170b27968fd3a570f877362e0ec3cf24aebb4781 data/ow/recipe/ivory_block.json
 53d562670e7310917e5bf8e99067911a48678718 data/ow/recipe/ivory_bow.json
@@ -594,6 +600,7 @@ ac146fb26167a56c32f2f57f9e1011759c6d96b4 data/ow/recipe/royal_horn.json
 a244a011a34508266458af1eaea09ac6c2d24f3d data/ow/recipe/ruby_sword.json
 9cdc7b047bebbfb911bef1c390ac4eadfbe2b7d4 data/ow/recipe/saddler.json
 cbb84aa1e7608d831e4a953ff2e866032744df6d data/ow/recipe/seabug.json
+e4d994790c8a9a61c31c5d41740bb138e3676d96 data/ow/recipe/seatitan_rivet.json
 3cf7147dbe26029038698eb5766e823b777638c5 data/ow/recipe/shark_flippers.json
 518f0d091d26df6d32fa4b157c743da55acdb48b data/ow/recipe/smooth_ivory.json
 04b27224df8964c4ef19e6c80110d7aa02f34d11 data/ow/recipe/smooth_ivory_from_ivory_block_stonecutting.json
@@ -604,6 +611,9 @@ abb328a524b3f168425c9f598296ba14ae9de2b1 data/ow/recipe/smooth_ivory_stairs.json
 af99b96f42b0e9e174f3b461f16b778d2eecca8a data/ow/recipe/smooth_ivory_stairs_from_ivory_block_stonecutting.json
 ca32d5916c80817c10f01020b3d6d457c0c1fa8f data/ow/recipe/smooth_ivory_stairs_from_smooth_ivory_stonecutting.json
 bb2fb1d9dee709987d5923fb4a33b2dbd46b8b06 data/ow/recipe/spruce_planks_from_scarified_log.json
+aa1313e12ed7efed15310501437617702232e6e5 data/ow/recipe/steel_block.json
+bc786e92679bd88b52a428aaae1a176b8ca7ff8e data/ow/recipe/steel_ingot.json
+3e5283ee0b55da885af488e6d8a5ca9a8113d743 data/ow/recipe/steel_ingot_from_steel_block.json
 60748dfb9664a9508232a668f23b1e948f446f67 data/ow/recipe/stripped_baobab_wood.json
 7156d2442df982e028b017034d4a0ffe32902ec9 data/ow/recipe/stripped_cypress_wood.json
 49bcb5d9ac95f73ebba8ad5adf59ce04e575bbf2 data/ow/recipe/stripped_ebony_wood.json

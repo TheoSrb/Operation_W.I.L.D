@@ -171,6 +171,11 @@ public class SeaWraithEntity extends Submarine {
     }
 
     @Override
+    public double getWindowDistance() {
+        return 1.85;
+    }
+
+    @Override
     protected double getSeatHeight() {
         return 1.275;
     }

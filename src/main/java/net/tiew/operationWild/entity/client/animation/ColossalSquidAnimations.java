@@ -2359,823 +2359,6 @@ public class ColossalSquidAnimations {
 
 	public static final AnimationDefinition SEDATED_WAKE = SedatedWake.DEFINITION;
 
-	public static final AnimationDefinition SEABUG_JUMPSCARE = SeabugJumpscare.DEFINITION;
-
-	public static final AnimationDefinition SEABUG_SHAKE = SeabugShake.DEFINITION;
-
-	private static final class SeabugJumpscare {
-		private static final AnimationDefinition DEFINITION = AnimationDefinition.Builder.withLength(1.5F)
-			.addAnimation("ALL", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(3F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(-22F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-19F, 0F, 1.5F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.degreeVec(17F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(9F, 0F, -5F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(4F, 0F, 3F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(3F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("ALL", new AnimationChannel(AnimationChannel.Targets.POSITION, 
-				new Keyframe(0F, KeyframeAnimations.posVec(0F, 0.67F, -33F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.3334F, KeyframeAnimations.posVec(0F, 4.5F, -23F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.posVec(0F, 4F, -24F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6667F, KeyframeAnimations.posVec(0F, -1.5F, -47F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8334F, KeyframeAnimations.posVec(0F, 0F, -41F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0834F, KeyframeAnimations.posVec(0F, 1F, -35F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.posVec(0F, 0.67F, -33F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("head", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(0F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-14F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(14F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(-3F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(0F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("front_head", new AnimationChannel(AnimationChannel.Targets.SCALE, 
-				new Keyframe(0F, KeyframeAnimations.scaleVec(1F, 1F, 1F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.2917F, KeyframeAnimations.scaleVec(1.1F, 1.1F, 0.94F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.scaleVec(0.88F, 0.88F, 1.1F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8334F, KeyframeAnimations.scaleVec(1.04F, 1.04F, 0.97F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.scaleVec(1F, 1F, 1F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("front_head", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(1.69F, 0F, 0.3F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.3334F, KeyframeAnimations.degreeVec(-6F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(7F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(1.69F, 0F, 0.3F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_pupil", new AnimationChannel(AnimationChannel.Targets.SCALE, 
-				new Keyframe(0F, KeyframeAnimations.scaleVec(1F, 1F, 1F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.2917F, KeyframeAnimations.scaleVec(1.8F, 1.8F, 1.8F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4583F, KeyframeAnimations.scaleVec(1.8F, 1.8F, 1.8F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.scaleVec(0.55F, 0.55F, 0.55F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.scaleVec(1.2F, 1.2F, 1.2F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.scaleVec(1F, 1F, 1F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_pupil", new AnimationChannel(AnimationChannel.Targets.SCALE, 
-				new Keyframe(0F, KeyframeAnimations.scaleVec(1F, 1F, 1F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.2917F, KeyframeAnimations.scaleVec(1.8F, 1.8F, 1.8F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4583F, KeyframeAnimations.scaleVec(1.8F, 1.8F, 1.8F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.scaleVec(0.55F, 0.55F, 0.55F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.scaleVec(1.2F, 1.2F, 1.2F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.scaleVec(1F, 1F, 1F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("thick_left_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-13.49F, -41.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-23.49F, -72.15F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5416F, KeyframeAnimations.degreeVec(-20.49F, -76.15F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-7.42F, -14.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.875F, KeyframeAnimations.degreeVec(-8.33F, -18.45F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-13.49F, -41.23F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("thick_right_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-13.49F, 41.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-23.49F, 72.15F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5416F, KeyframeAnimations.degreeVec(-20.49F, 76.15F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-7.42F, 14.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.875F, KeyframeAnimations.degreeVec(-8.33F, 18.45F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-13.49F, 41.23F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("thick_left_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(9.52F, 39.04F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-9.81F, -17.57F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5833F, KeyframeAnimations.degreeVec(-9.81F, -17.57F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(15.23F, 60.51F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(14.38F, 57.29F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(9.52F, 39.04F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("thick_right_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(9.52F, -39.04F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-9.81F, 17.57F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5833F, KeyframeAnimations.degreeVec(-9.81F, 17.57F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(15.23F, -60.51F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(14.38F, -57.29F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(9.52F, -39.04F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("thick_left_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(7.38F, 39.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(-8.95F, -17.74F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.degreeVec(-8.95F, -17.74F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(11.81F, 61.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9584F, KeyframeAnimations.degreeVec(11.14F, 57.86F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(7.38F, 39.43F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("thick_right_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(7.38F, -39.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(-8.95F, 17.74F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.degreeVec(-8.95F, 17.74F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(11.81F, -61.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9584F, KeyframeAnimations.degreeVec(11.14F, -57.86F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(7.38F, -39.43F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-44F, -37.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-82F, -64.96F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5416F, KeyframeAnimations.degreeVec(-79F, -68.96F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-24.2F, -12.99F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.875F, KeyframeAnimations.degreeVec(-27.17F, -16.61F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-44F, -37.12F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-44F, 37.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-82F, 64.96F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5416F, KeyframeAnimations.degreeVec(-79F, 68.96F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-24.2F, 12.99F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.875F, KeyframeAnimations.degreeVec(-27.17F, 16.61F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-44F, 37.12F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(22.22F, 26.42F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-14.89F, -11.89F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5833F, KeyframeAnimations.degreeVec(-14.89F, -11.89F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(35.55F, 40.95F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(33.55F, 38.77F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(22.22F, 26.42F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(22.22F, -26.42F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-14.89F, 11.89F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5833F, KeyframeAnimations.degreeVec(-14.89F, 11.89F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(35.55F, -40.95F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(33.55F, -38.77F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(22.22F, -26.42F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(19.79F, 28.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(-13.92F, -12.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.degreeVec(-13.92F, -12.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(31.66F, 43.76F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9584F, KeyframeAnimations.degreeVec(29.88F, 41.43F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(19.79F, 28.23F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(19.79F, -28.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(-13.92F, 12.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.degreeVec(-13.92F, 12.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(31.66F, -43.76F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9584F, KeyframeAnimations.degreeVec(29.88F, -41.43F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(19.79F, -28.23F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(17.36F, 29.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-12.94F, -13.37F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6666F, KeyframeAnimations.degreeVec(-12.94F, -13.37F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(27.78F, 46.04F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(26.21F, 43.58F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(17.36F, 29.7F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(17.36F, -29.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-12.94F, 13.37F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6666F, KeyframeAnimations.degreeVec(-12.94F, 13.37F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(27.78F, -46.04F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(26.21F, -43.58F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(17.36F, -29.7F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_1_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(11.71F, -56.21F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(1.71F, -88F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5416F, KeyframeAnimations.degreeVec(4.71F, -92F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(6.44F, -19.67F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.875F, KeyframeAnimations.degreeVec(7.23F, -25.15F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(11.71F, -56.21F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_1_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(11.71F, 56.21F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(1.71F, 88F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5416F, KeyframeAnimations.degreeVec(4.71F, 92F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(6.44F, 19.67F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.875F, KeyframeAnimations.degreeVec(7.23F, 25.15F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(11.71F, 56.21F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_1_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-4.43F, 34.75F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-4.23F, -15.64F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5833F, KeyframeAnimations.degreeVec(-4.23F, -15.64F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-7.09F, 53.86F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-6.69F, 51.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-4.43F, 34.75F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_1_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-4.43F, -34.75F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-4.23F, 15.64F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5833F, KeyframeAnimations.degreeVec(-4.23F, 15.64F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-7.09F, -53.86F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-6.69F, -51.0F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-4.43F, -34.75F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_1_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-3.64F, 34.83F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(-4.54F, -15.67F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.degreeVec(-4.54F, -15.67F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-5.82F, 53.99F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9584F, KeyframeAnimations.degreeVec(-5.5F, 51.11F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-3.64F, 34.83F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_1_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-3.64F, -34.83F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(-4.54F, 15.67F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.degreeVec(-4.54F, 15.67F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-5.82F, -53.99F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9584F, KeyframeAnimations.degreeVec(-5.5F, -51.11F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-3.64F, -34.83F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_1_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-2.98F, 34.89F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-4.81F, -15.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6666F, KeyframeAnimations.degreeVec(-4.81F, -15.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-4.77F, 54.08F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-4.5F, 51.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-2.98F, 34.89F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_1_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-2.98F, -34.89F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-4.81F, 15.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6666F, KeyframeAnimations.degreeVec(-4.81F, 15.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-4.77F, -54.08F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-4.5F, -51.2F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-2.98F, -34.89F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_2_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(52.64F, -19.06F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(86F, -33.35F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5416F, KeyframeAnimations.degreeVec(89F, -37.35F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(28.95F, -6.67F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.875F, KeyframeAnimations.degreeVec(32.51F, -8.53F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(52.64F, -19.06F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_2_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(52.64F, 19.06F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(86F, 33.35F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5416F, KeyframeAnimations.degreeVec(89F, 37.35F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(28.95F, 6.67F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.875F, KeyframeAnimations.degreeVec(32.51F, 8.53F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(52.64F, 19.06F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_2_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-31.74F, 15.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(6.7F, -7.02F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5833F, KeyframeAnimations.degreeVec(6.7F, -7.02F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-50.78F, 24.18F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-47.93F, 22.89F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-31.74F, 15.6F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_2_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-31.74F, -15.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(6.7F, 7.02F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5833F, KeyframeAnimations.degreeVec(6.7F, 7.02F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-50.78F, -24.18F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-47.93F, -22.89F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-31.74F, -15.6F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_2_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-30.44F, 18.17F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(6.18F, -8.18F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.degreeVec(6.18F, -8.18F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-48.7F, 28.16F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9584F, KeyframeAnimations.degreeVec(-45.96F, 26.66F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-30.44F, 18.17F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_2_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-30.44F, -18.17F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(6.18F, 8.18F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.degreeVec(6.18F, 8.18F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-48.7F, -28.16F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9584F, KeyframeAnimations.degreeVec(-45.96F, -26.66F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-30.44F, -18.17F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_2_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-28.78F, 20.84F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(5.51F, -9.38F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6666F, KeyframeAnimations.degreeVec(5.51F, -9.38F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-46.05F, 32.3F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-43.46F, 30.58F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-28.78F, 20.84F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_2_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-28.78F, -20.84F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(5.51F, 9.38F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6666F, KeyframeAnimations.degreeVec(5.51F, 9.38F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-46.05F, -32.3F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-43.46F, -30.58F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-28.78F, -20.84F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-38F, -6.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(-34.0F, -2.53F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-78F, -42F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5833F, KeyframeAnimations.degreeVec(-82F, -42F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-18F, -10F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-16.4F, -10.31F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(-26.0F, -8.45F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-38F, -6.12F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-38F, 6.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(-34.0F, 2.53F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-78F, 42F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5833F, KeyframeAnimations.degreeVec(-82F, 42F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-18F, 10F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-16.4F, 10.31F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(-26.0F, 8.45F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-38F, 6.12F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(0F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(0.9F, 0.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4375F, KeyframeAnimations.degreeVec(-9F, -4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6041F, KeyframeAnimations.degreeVec(-13F, -4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7708F, KeyframeAnimations.degreeVec(10.0F, 0.0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9375F, KeyframeAnimations.degreeVec(10.8F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.1875F, KeyframeAnimations.degreeVec(6.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(0F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(0F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(0.9F, -0.4F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4375F, KeyframeAnimations.degreeVec(-9F, 4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6041F, KeyframeAnimations.degreeVec(-13F, 4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7708F, KeyframeAnimations.degreeVec(10.0F, -0.0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9375F, KeyframeAnimations.degreeVec(10.8F, -0.0F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.1875F, KeyframeAnimations.degreeVec(6.0F, -0.0F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(0F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(59.08F, 1.06F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.25F, KeyframeAnimations.degreeVec(65.89F, 1.57F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(-9F, -4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.degreeVec(-13F, -4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(83.85F, 1.27F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9584F, KeyframeAnimations.degreeVec(85.83F, 1.29F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.2084F, KeyframeAnimations.degreeVec(73.94F, 1.19F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(59.08F, 1.06F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(59.08F, -1.06F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.25F, KeyframeAnimations.degreeVec(65.89F, -1.57F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(-9F, 4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.degreeVec(-13F, 4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(83.85F, -1.27F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9584F, KeyframeAnimations.degreeVec(85.83F, -1.29F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.2084F, KeyframeAnimations.degreeVec(73.94F, -1.19F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(59.08F, -1.06F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(42.08F, -2.97F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.25F, KeyframeAnimations.degreeVec(47.19F, -2.87F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4792F, KeyframeAnimations.degreeVec(-9F, -4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6458F, KeyframeAnimations.degreeVec(-13F, -4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8125F, KeyframeAnimations.degreeVec(62.6F, -3.56F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9792F, KeyframeAnimations.degreeVec(64.24F, -3.61F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.2292F, KeyframeAnimations.degreeVec(54.39F, -3.33F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(42.08F, -2.97F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(42.08F, 2.97F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.25F, KeyframeAnimations.degreeVec(47.19F, 2.87F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4792F, KeyframeAnimations.degreeVec(-9F, 4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6458F, KeyframeAnimations.degreeVec(-13F, 4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8125F, KeyframeAnimations.degreeVec(62.6F, 3.56F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9792F, KeyframeAnimations.degreeVec(64.24F, 3.61F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.2292F, KeyframeAnimations.degreeVec(54.39F, 3.33F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(42.08F, 2.97F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_4", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(41.61F, -7.56F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.25F, KeyframeAnimations.degreeVec(46.67F, -7.92F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-9F, -4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6666F, KeyframeAnimations.degreeVec(-13F, -4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(62.01F, -9.07F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(63.64F, -9.19F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(53.85F, -8.47F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(41.61F, -7.56F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_4", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(41.61F, 7.56F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.25F, KeyframeAnimations.degreeVec(46.67F, 7.92F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-9F, 4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6666F, KeyframeAnimations.degreeVec(-13F, 4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(62.01F, 9.07F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(63.64F, 9.19F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(53.85F, 8.47F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(41.61F, 7.56F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_5", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(40.36F, -13.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.25F, KeyframeAnimations.degreeVec(45.3F, -14.37F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5209F, KeyframeAnimations.degreeVec(-9F, -4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6875F, KeyframeAnimations.degreeVec(-13F, -4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8542F, KeyframeAnimations.degreeVec(60.45F, -16.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0209F, KeyframeAnimations.degreeVec(62.06F, -16.33F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.2709F, KeyframeAnimations.degreeVec(52.41F, -15.04F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(40.36F, -13.43F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_5", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(40.36F, 13.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.25F, KeyframeAnimations.degreeVec(45.3F, 14.37F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5209F, KeyframeAnimations.degreeVec(-9F, 4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6875F, KeyframeAnimations.degreeVec(-13F, 4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8542F, KeyframeAnimations.degreeVec(60.45F, 16.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0209F, KeyframeAnimations.degreeVec(62.06F, 16.33F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.2709F, KeyframeAnimations.degreeVec(52.41F, 15.04F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(40.36F, 13.43F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_6", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(37.75F, -20.39F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(42.43F, -22.03F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(-9F, -4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-13F, -4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.875F, KeyframeAnimations.degreeVec(57.19F, -24.47F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(58.74F, -24.79F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.2917F, KeyframeAnimations.degreeVec(49.41F, -22.84F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(37.75F, -20.39F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_6", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(37.75F, 20.39F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(42.43F, 22.03F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(-9F, 4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-13F, 4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.875F, KeyframeAnimations.degreeVec(57.19F, 24.47F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(58.74F, 24.79F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.2917F, KeyframeAnimations.degreeVec(49.41F, 22.84F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(37.75F, 20.39F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_7", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(33.24F, -27.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(37.46F, -29.96F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5625F, KeyframeAnimations.degreeVec(-9F, -4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7291F, KeyframeAnimations.degreeVec(-13F, -4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8958F, KeyframeAnimations.degreeVec(51.55F, -33.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0625F, KeyframeAnimations.degreeVec(53.01F, -33.56F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.3125F, KeyframeAnimations.degreeVec(44.23F, -30.91F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(33.24F, -27.6F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_7", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(33.24F, 27.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(37.46F, 29.96F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5625F, KeyframeAnimations.degreeVec(-9F, 4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7291F, KeyframeAnimations.degreeVec(-13F, 4F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8958F, KeyframeAnimations.degreeVec(51.55F, 33.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0625F, KeyframeAnimations.degreeVec(53.01F, 33.56F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.3125F, KeyframeAnimations.degreeVec(44.23F, 30.91F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.5F, KeyframeAnimations.degreeVec(33.24F, 27.6F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.build();
-	}
-
-	private static final class SeabugShake {
-		private static final AnimationDefinition DEFINITION = AnimationDefinition.Builder.withLength(1.25F).looping()
-			.addAnimation("ALL", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(3F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(8F, 19F, -13F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.degreeVec(1F, 0F, 2F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(8F, -19F, 13F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(3F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("ALL", new AnimationChannel(AnimationChannel.Targets.POSITION, 
-				new Keyframe(0F, KeyframeAnimations.posVec(0F, 0.67F, -33F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.3334F, KeyframeAnimations.posVec(4.5F, 1.8F, -35.5F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.6667F, KeyframeAnimations.posVec(0F, -0.8F, -32F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9584F, KeyframeAnimations.posVec(-4.5F, 1.8F, -35.5F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.posVec(0F, 0.67F, -33F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("head", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(0F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(6F, -8F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-4F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(6F, 8F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(0F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("front_head", new AnimationChannel(AnimationChannel.Targets.SCALE, 
-				new Keyframe(0F, KeyframeAnimations.scaleVec(1F, 1F, 1F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.2917F, KeyframeAnimations.scaleVec(0.95F, 0.95F, 1.05F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.625F, KeyframeAnimations.scaleVec(1.04F, 1.04F, 0.97F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.9167F, KeyframeAnimations.scaleVec(0.95F, 0.95F, 1.05F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.scaleVec(1F, 1F, 1F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("thick_left_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-13.49F, -41.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-13.49F, -48.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-13.49F, -38.43F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-13.49F, -48.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-13.49F, -41.23F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("thick_right_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-13.49F, 41.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-13.49F, 48.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-13.49F, 38.43F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-13.49F, 48.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-13.49F, 41.23F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("thick_left_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(9.52F, 39.04F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(17.52F, 48.04F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(6.32F, 35.44F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(17.52F, 48.04F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(9.52F, 39.04F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("thick_right_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(9.52F, -39.04F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(17.52F, -48.04F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(6.32F, -35.44F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(17.52F, -48.04F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(9.52F, -39.04F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("thick_left_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(7.38F, 39.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(15.38F, 48.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(4.18F, 35.83F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0834F, KeyframeAnimations.degreeVec(15.38F, 48.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(7.38F, 39.43F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("thick_right_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(7.38F, -39.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(15.38F, -48.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(4.18F, -35.83F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0834F, KeyframeAnimations.degreeVec(15.38F, -48.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(7.38F, -39.43F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-44F, -37.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-44F, -44.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-44.0F, -34.32F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-44F, -44.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-44F, -37.12F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-44F, 37.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-44F, 44.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-44.0F, 34.32F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-44F, 44.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-44F, 37.12F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(22.22F, 26.42F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(30.22F, 35.42F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(19.02F, 22.82F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(30.22F, 35.42F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(22.22F, 26.42F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(22.22F, -26.42F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(30.22F, -35.42F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(19.02F, -22.82F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(30.22F, -35.42F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(22.22F, -26.42F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(19.79F, 28.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(27.79F, 37.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(16.59F, 24.63F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0834F, KeyframeAnimations.degreeVec(27.79F, 37.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(19.79F, 28.23F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(19.79F, -28.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(27.79F, -37.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(16.59F, -24.63F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0834F, KeyframeAnimations.degreeVec(27.79F, -37.23F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(19.79F, -28.23F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(17.36F, 29.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(25.36F, 38.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(14.16F, 26.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.125F, KeyframeAnimations.degreeVec(25.36F, 38.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(17.36F, 29.7F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(17.36F, -29.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(25.36F, -38.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(14.16F, -26.1F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.125F, KeyframeAnimations.degreeVec(25.36F, -38.7F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(17.36F, -29.7F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_1_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(11.71F, -56.21F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(11.71F, -63.21F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(11.71F, -53.41F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(11.71F, -63.21F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(11.71F, -56.21F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_1_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(11.71F, 56.21F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(11.71F, 63.21F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(11.71F, 53.41F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(11.71F, 63.21F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(11.71F, 56.21F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_1_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-4.43F, 34.75F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(3.57F, 43.75F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-7.63F, 31.15F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(3.57F, 43.75F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-4.43F, 34.75F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_1_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-4.43F, -34.75F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(3.57F, -43.75F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-7.63F, -31.15F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(3.57F, -43.75F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-4.43F, -34.75F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_1_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-3.64F, 34.83F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(4.36F, 43.83F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-6.84F, 31.23F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0834F, KeyframeAnimations.degreeVec(4.36F, 43.83F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-3.64F, 34.83F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_1_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-3.64F, -34.83F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(4.36F, -43.83F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-6.84F, -31.23F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0834F, KeyframeAnimations.degreeVec(4.36F, -43.83F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-3.64F, -34.83F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_1_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-2.98F, 34.89F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(5.02F, 43.89F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-6.18F, 31.29F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.125F, KeyframeAnimations.degreeVec(5.02F, 43.89F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-2.98F, 34.89F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_1_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-2.98F, -34.89F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(5.02F, -43.89F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-6.18F, -31.29F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.125F, KeyframeAnimations.degreeVec(5.02F, -43.89F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-2.98F, -34.89F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_2_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(52.64F, -19.06F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(52.64F, -26.06F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(52.64F, -16.26F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(52.64F, -26.06F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(52.64F, -19.06F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_2_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(52.64F, 19.06F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.375F, KeyframeAnimations.degreeVec(52.64F, 26.06F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(52.64F, 16.26F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0F, KeyframeAnimations.degreeVec(52.64F, 26.06F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(52.64F, 19.06F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_2_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-31.74F, 15.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-23.74F, 24.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-34.94F, 12.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(-23.74F, 24.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-31.74F, 15.6F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_2_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-31.74F, -15.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-23.74F, -24.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-34.94F, -12.0F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(-23.74F, -24.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-31.74F, -15.6F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_2_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-30.44F, 18.17F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(-22.44F, 27.17F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-33.64F, 14.57F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0834F, KeyframeAnimations.degreeVec(-22.44F, 27.17F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-30.44F, 18.17F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_2_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-30.44F, -18.17F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(-22.44F, -27.17F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-33.64F, -14.57F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0834F, KeyframeAnimations.degreeVec(-22.44F, -27.17F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-30.44F, -18.17F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("left_tentacle_2_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-28.78F, 20.84F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-20.78F, 29.84F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-31.98F, 17.24F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.125F, KeyframeAnimations.degreeVec(-20.78F, 29.84F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-28.78F, 20.84F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("right_tentacle_2_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-28.78F, -20.84F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-20.78F, -29.84F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-31.98F, -17.24F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.125F, KeyframeAnimations.degreeVec(-20.78F, -29.84F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-28.78F, -20.84F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-38F, -6.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-44F, -2.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-35.0F, -8.12F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(-44F, -2.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-38F, -6.12F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(-38F, 6.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-44F, 2.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-35.0F, 8.12F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(-44F, 2.12F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-38F, 6.12F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(0F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4375F, KeyframeAnimations.degreeVec(7F, -2F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7708F, KeyframeAnimations.degreeVec(-3.5F, 1.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0625F, KeyframeAnimations.degreeVec(7F, -2F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(0F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(0F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4375F, KeyframeAnimations.degreeVec(7F, 2F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7708F, KeyframeAnimations.degreeVec(-3.5F, -1.0F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0625F, KeyframeAnimations.degreeVec(7F, 2F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(0F, 0F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(59.08F, 1.06F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(66.08F, -0.94F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(55.58F, 2.06F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0834F, KeyframeAnimations.degreeVec(66.08F, -0.94F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(59.08F, 1.06F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(59.08F, -1.06F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4584F, KeyframeAnimations.degreeVec(66.08F, 0.94F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(55.58F, -2.06F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.0834F, KeyframeAnimations.degreeVec(66.08F, 0.94F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(59.08F, -1.06F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(42.08F, -2.97F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4792F, KeyframeAnimations.degreeVec(49.08F, -4.97F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8125F, KeyframeAnimations.degreeVec(38.58F, -1.97F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.1042F, KeyframeAnimations.degreeVec(49.08F, -4.97F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(42.08F, -2.97F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(42.08F, 2.97F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.4792F, KeyframeAnimations.degreeVec(49.08F, 4.97F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8125F, KeyframeAnimations.degreeVec(38.58F, 1.97F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.1042F, KeyframeAnimations.degreeVec(49.08F, 4.97F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(42.08F, 2.97F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_4", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(41.61F, -7.56F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(48.61F, -9.56F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(38.11F, -6.56F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.125F, KeyframeAnimations.degreeVec(48.61F, -9.56F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(41.61F, -7.56F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_4", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(41.61F, 7.56F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5F, KeyframeAnimations.degreeVec(48.61F, 9.56F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(38.11F, 6.56F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.125F, KeyframeAnimations.degreeVec(48.61F, 9.56F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(41.61F, 7.56F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_5", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(40.36F, -13.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5209F, KeyframeAnimations.degreeVec(47.36F, -15.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8542F, KeyframeAnimations.degreeVec(36.86F, -12.43F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.1459F, KeyframeAnimations.degreeVec(47.36F, -15.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(40.36F, -13.43F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_5", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(40.36F, 13.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5209F, KeyframeAnimations.degreeVec(47.36F, 15.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8542F, KeyframeAnimations.degreeVec(36.86F, 12.43F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.1459F, KeyframeAnimations.degreeVec(47.36F, 15.43F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(40.36F, 13.43F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_6", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(37.75F, -20.39F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(44.75F, -22.39F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.875F, KeyframeAnimations.degreeVec(34.25F, -19.39F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(44.75F, -22.39F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(37.75F, -20.39F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_6", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(37.75F, 20.39F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(44.75F, 22.39F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.875F, KeyframeAnimations.degreeVec(34.25F, 19.39F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(44.75F, 22.39F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(37.75F, 20.39F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_left_tentacle_0_7", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(33.24F, -27.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5625F, KeyframeAnimations.degreeVec(40.24F, -29.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8958F, KeyframeAnimations.degreeVec(29.74F, -26.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.1875F, KeyframeAnimations.degreeVec(40.24F, -29.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(33.24F, -27.6F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.addAnimation("long_right_tentacle_0_7", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
-				new Keyframe(0F, KeyframeAnimations.degreeVec(33.24F, 27.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.5625F, KeyframeAnimations.degreeVec(40.24F, 29.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(0.8958F, KeyframeAnimations.degreeVec(29.74F, 26.6F, -0.0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.1875F, KeyframeAnimations.degreeVec(40.24F, 29.6F, 0F), AnimationChannel.Interpolations.CATMULLROM),
-				new Keyframe(1.25F, KeyframeAnimations.degreeVec(33.24F, 27.6F, 0F), AnimationChannel.Interpolations.CATMULLROM)
-			))
-			.build();
-	}
 
 	private static final class MiscIdle {
 		private static final AnimationDefinition DEFINITION = AnimationDefinition.Builder.withLength(6.0F).looping()
@@ -12841,6 +12024,1706 @@ public class ColossalSquidAnimations {
 				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
 				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
 				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-1.97F, -0.17F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.build();
+	}
+
+	public static final AnimationDefinition SUBMARINE_SEIZE = SubmarineSeize.DEFINITION;
+	public static final AnimationDefinition SUBMARINE_SHAKE = SubmarineShake.DEFINITION;
+	public static final AnimationDefinition SUBMARINE_FINALE = SubmarineFinale.DEFINITION;
+
+	private static final class SubmarineSeize {
+		private static final AnimationDefinition DEFINITION = AnimationDefinition.Builder.withLength(2.0F)
+			.addAnimation("ALL", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-10.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.1667F, KeyframeAnimations.degreeVec(8.0F, 0.0F, 4.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-16.0F, -5.0F, -7.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(14.0F, 3.0F, 6.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(14.0F, 2.0F, 4.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(-16.0F, 6.0F, 9.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2917F, KeyframeAnimations.degreeVec(14.0F, -4.0F, -8.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(14.0F, -2.0F, -5.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(-6.0F, 0.0F, 3.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(3.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("ALL", new AnimationChannel(AnimationChannel.Targets.POSITION,
+				new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 4.0F, -6.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2083F, KeyframeAnimations.posVec(0.0F, 2.0F, -36.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.posVec(-2.0F, 6.0F, -16.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.posVec(1.0F, -1.0F, -50.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7917F, KeyframeAnimations.posVec(1.0F, -1.0F, -38.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.posVec(2.0F, 6.0F, -14.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.posVec(-1.0F, -1.0F, -49.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.posVec(-1.0F, -1.0F, -36.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.posVec(0.0F, 3.0F, -20.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.posVec(0.0F, 2.0F, -30.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("head", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-12.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(16.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(16.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-12.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(16.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_eye", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.1667F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(0.0F, 14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.0F, 20.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(0.0F, 14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(0.0F, 20.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_eye", new AnimationChannel(AnimationChannel.Targets.POSITION,
+				new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.posVec(1.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_pupil", new AnimationChannel(AnimationChannel.Targets.SCALE,
+				new Keyframe(0.0F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(0.1667F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(0.625F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(0.75F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.0417F, KeyframeAnimations.scaleVec(1.0F, 0.8F, 0.8F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.2917F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.4167F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.7083F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(2.0F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR)
+			))
+			.addAnimation("right_eye", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.1667F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(0.0F, -14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.0F, -20.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(0.0F, -14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(0.0F, -20.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_eye", new AnimationChannel(AnimationChannel.Targets.POSITION,
+				new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.posVec(-1.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_pupil", new AnimationChannel(AnimationChannel.Targets.SCALE,
+				new Keyframe(0.0F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(0.1667F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(0.625F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(0.75F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.0417F, KeyframeAnimations.scaleVec(1.0F, 0.8F, 0.8F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.2917F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.4167F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.7083F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(2.0F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR)
+			))
+			.addAnimation("thick_left_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(5.1F, -49.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.1667F, KeyframeAnimations.degreeVec(-18.2F, -51.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(25.2F, -44.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(-40.2F, -95.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-37.4F, -62.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(9.4F, -46.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2917F, KeyframeAnimations.degreeVec(-17.6F, -83.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(-21.7F, -58.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(3.8F, -31.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-6.6F, -50.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_left_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-1.7F, -2.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(-5.5F, 47.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-3.3F, -1.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-21.2F, 94.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-0.6F, 54.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-5.7F, -3.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-19.7F, 91.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(-9.8F, 48.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(-3.1F, 3.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-8.1F, 24.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_left_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-11.0F, -18.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(6.0F, 24.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-19.2F, -10.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-2.9F, 23.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(-15.6F, -6.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-0.9F, 28.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-6.2F, 21.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(2.8F, 37.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_right_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(5.1F, 49.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.1667F, KeyframeAnimations.degreeVec(-7.2F, 51.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(10.8F, 48.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(-18.3F, 92.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-23.3F, 63.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(27.1F, 40.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2917F, KeyframeAnimations.degreeVec(-41.6F, 100.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(-37.9F, 57.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(8.9F, 32.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-6.6F, 50.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_right_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-1.7F, 2.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(-12.9F, -47.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-7.4F, 4.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-22.0F, -98.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-10.7F, -56.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-2.3F, 1.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-22.6F, -94.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(2.3F, -47.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(-3.8F, -3.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-8.1F, -24.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_right_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-11.0F, 18.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(6.5F, -24.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-11.9F, -1.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-1.3F, -25.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(-18.6F, 15.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-1.9F, -25.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-9.5F, -21.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(2.8F, -37.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-23.9F, -25.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.1667F, KeyframeAnimations.degreeVec(-53.6F, -34.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(1.1F, -24.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(-32.4F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-77.6F, -101.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(-7.9F, -15.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2917F, KeyframeAnimations.degreeVec(-29.7F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(-62.1F, -74.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(-17.2F, -12.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-45.6F, -31.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-7.1F, -4.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(43.3F, 36.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-15.3F, -4.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-52.4F, 123.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-0.1F, 75.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-17.1F, -5.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-37.4F, 114.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(15.2F, 63.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(1.4F, -2.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(26.0F, 13.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-23.9F, -16.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(10.0F, 27.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(1.4F, 4.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(37.0F, 20.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-12.0F, 25.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(5.1F, -4.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.375F, KeyframeAnimations.degreeVec(14.7F, 30.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-5.0F, 27.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(19.1F, 4.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(22.4F, 23.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(23.0F, 3.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(3.8F, 17.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(35.8F, 27.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-13.2F, 21.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(43.1F, 12.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-9.1F, 26.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(23.9F, 16.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(14.8F, 24.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-23.9F, 25.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.1667F, KeyframeAnimations.degreeVec(-44.3F, 41.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-9.6F, 16.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(-28.1F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-62.9F, 89.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(4.2F, 21.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2917F, KeyframeAnimations.degreeVec(-35.1F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(-79.6F, 74.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(-14.3F, 16.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-45.6F, 31.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-7.1F, 4.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(33.2F, -41.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-19.7F, 7.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-39.1F, -115.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(3.1F, -73.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-11.9F, 4.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-54.1F, -120.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(25.4F, -65.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(1.1F, 2.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(26.0F, -13.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-23.9F, 16.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(7.2F, -29.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(16.5F, 1.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(18.6F, -31.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-7.6F, -26.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(-9.4F, 1.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.375F, KeyframeAnimations.degreeVec(37.4F, -20.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-7.5F, -26.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(17.6F, -7.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(22.4F, -23.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(23.0F, -3.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(1.9F, -17.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(40.6F, -15.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-10.5F, -24.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(36.1F, -27.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-11.3F, -25.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(21.9F, -19.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(14.8F, -24.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_1_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(33.8F, -55.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.1667F, KeyframeAnimations.degreeVec(16.3F, -59.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(50.5F, -53.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(9.7F, -52.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(2.3F, -54.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(34.8F, -61.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2917F, KeyframeAnimations.degreeVec(26.4F, -52.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(8.6F, -52.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(24.0F, -39.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(21.9F, -55.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_1_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-0.5F, -1.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(-2.5F, 57.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-1.4F, -0.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-20.6F, 79.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-4.5F, 56.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-2.1F, -0.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-20.5F, 81.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(-4.8F, 56.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(0.5F, 4.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(0.1F, 28.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_1_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-4.0F, -14.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(-9.5F, 27.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-12.2F, -2.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-18.1F, 27.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(-12.4F, -2.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.375F, KeyframeAnimations.degreeVec(-11.9F, 32.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-16.7F, 24.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(0.0F, 26.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-6.7F, 35.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_1_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(2.4F, -0.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(-11.3F, 26.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(5.8F, 40.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-10.5F, 15.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(13.6F, 41.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.375F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-16.3F, 21.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-7.6F, 27.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_1_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(33.8F, 55.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.1667F, KeyframeAnimations.degreeVec(26.9F, 55.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(37.5F, 64.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(10.1F, 55.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(51.7F, 45.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(-1.7F, 55.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(29.2F, 37.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(21.9F, 55.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_1_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-0.5F, 1.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(-9.1F, -55.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-2.7F, 0.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-20.5F, -83.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-6.5F, -61.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-1.1F, 0.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-16.6F, -79.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(-0.1F, -54.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(-0.2F, -4.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(0.1F, -28.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_1_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-4.0F, 14.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(-9.3F, -27.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-12.6F, -3.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-10.9F, -30.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(-10.1F, 7.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.375F, KeyframeAnimations.degreeVec(-11.6F, -25.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-6.7F, -35.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_1_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(2.4F, 0.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(-11.2F, -26.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(14.8F, -42.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-13.4F, -19.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(0.2F, -36.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.375F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-14.2F, -19.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-7.6F, -27.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_2_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(61.5F, -31.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.1667F, KeyframeAnimations.degreeVec(35.7F, -26.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(74.1F, -13.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(3.0F, -32.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(14.1F, -25.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(62.0F, -50.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2917F, KeyframeAnimations.degreeVec(15.6F, -17.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(43.0F, -15.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(47.5F, -18.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_2_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.9F, -1.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(-46.3F, 24.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-1.3F, -0.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-44.4F, 56.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-38.2F, 21.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-1.4F, -0.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-55.2F, 44.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(-39.1F, 9.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(-6.9F, -1.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-33.5F, 0.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_2_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(8.8F, -12.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(-17.0F, 27.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-11.9F, -4.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-6.7F, 16.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-20.7F, 26.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(-12.6F, 0.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.375F, KeyframeAnimations.degreeVec(-11.4F, 19.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-25.1F, 20.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-29.6F, 2.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-27.2F, 14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_2_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-14.6F, -3.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(-9.9F, 20.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-39.0F, 10.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(0.0F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-7.2F, 11.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(-26.2F, 33.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.375F, KeyframeAnimations.degreeVec(0.0F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-14.3F, 14.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-20.8F, 19.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-23.8F, 25.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_2_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(61.5F, 31.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.1667F, KeyframeAnimations.degreeVec(42.8F, 13.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(66.3F, 52.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(12.4F, 20.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(71.4F, 0.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2917F, KeyframeAnimations.degreeVec(3.5F, 35.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(45.4F, 7.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(47.5F, 18.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_2_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.9F, 1.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(-53.5F, -4.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-2.2F, 0.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-53.6F, -49.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-40.6F, -16.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-0.5F, 0.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-42.6F, -56.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(-34.1F, -16.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(-6.3F, 2.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-33.5F, -0.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_2_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(8.8F, 12.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(-24.7F, -20.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-16.6F, -5.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-9.2F, -17.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-25.0F, -24.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(-5.1F, 7.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-21.6F, -25.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-30.9F, 5.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-27.2F, -14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_2_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-14.6F, 3.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(-24.1F, -34.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(0.0F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-10.0F, -11.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(-39.9F, 1.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.375F, KeyframeAnimations.degreeVec(0.0F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-10.7F, -15.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-22.8F, -13.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-23.8F, -25.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-45.0F, -46.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(-52.9F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-37.2F, -57.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-39.8F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-56.6F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-54.4F, -45.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-39.3F, -128.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(-44.6F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(-59.2F, -71.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-61.2F, -85.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.6F, -0.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(-1.8F, -16.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(1.1F, -0.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-7.7F, -46.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(0.0F, 1.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-0.1F, 1.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(-0.4F, -9.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(8.3F, 5.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(3.6F, -4.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(0.6F, 11.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(6.3F, -3.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(2.1F, 22.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(5.9F, -7.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.375F, KeyframeAnimations.degreeVec(-0.4F, 12.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(6.5F, -0.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(27.5F, 18.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(10.0F, -16.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(-0.4F, 20.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(15.2F, -10.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-1.1F, 8.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(0.2F, 59.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(11.7F, -18.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.375F, KeyframeAnimations.degreeVec(-0.8F, 68.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-0.5F, 16.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(20.9F, -4.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(29.1F, 45.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_4", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(20.1F, -10.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(-0.7F, 34.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(25.3F, 3.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.875F, KeyframeAnimations.degreeVec(-16.4F, 34.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(26.1F, -6.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(-9.5F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.8333F, KeyframeAnimations.degreeVec(24.5F, 5.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(9.4F, 25.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_5", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(39.7F, 11.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(1.3F, 19.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(36.3F, 15.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.875F, KeyframeAnimations.degreeVec(-12.7F, 43.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(38.6F, -2.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(-8.5F, 41.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5417F, KeyframeAnimations.degreeVec(0.3F, 21.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.8333F, KeyframeAnimations.degreeVec(32.0F, 22.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(3.4F, 15.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_6", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(26.2F, 7.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(1.7F, 29.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(22.6F, 12.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(2.4F, 18.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.875F, KeyframeAnimations.degreeVec(-5.6F, 61.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(25.0F, -1.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(-2.8F, 63.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5417F, KeyframeAnimations.degreeVec(0.8F, 27.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.8333F, KeyframeAnimations.degreeVec(20.7F, 17.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-11.2F, 27.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_7", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(16.2F, 6.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(2.6F, 30.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(11.8F, 10.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.9F, 30.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(15.3F, 2.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5417F, KeyframeAnimations.degreeVec(1.6F, 30.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.8333F, KeyframeAnimations.degreeVec(10.7F, 12.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-19.9F, 39.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-45.0F, 46.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2083F, KeyframeAnimations.degreeVec(-47.7F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-54.7F, 50.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-39.9F, 131.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-43.8F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-44.7F, 64.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-41.1F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(-58.9F, 129.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(-49.9F, 57.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-57.3F, 90.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.6F, 0.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-0.1F, -1.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7917F, KeyframeAnimations.degreeVec(-0.8F, 13.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(1.4F, -0.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-8.8F, 48.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(0.0F, -1.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(1.8F, -2.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(3.6F, 4.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(0.3F, -8.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(6.7F, 6.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-0.9F, -12.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(8.1F, -1.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.375F, KeyframeAnimations.degreeVec(2.4F, -23.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(14.2F, -2.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(14.9F, -17.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(10.0F, 16.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.25F, KeyframeAnimations.degreeVec(0.4F, -22.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(15.3F, 17.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-2.8F, -66.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.8333F, KeyframeAnimations.degreeVec(-0.8F, -15.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(17.1F, -2.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.375F, KeyframeAnimations.degreeVec(-1.1F, -8.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(2.0F, -57.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(39.0F, -5.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(25.9F, -43.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_4", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(20.1F, 10.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(0.7F, -32.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(27.1F, 3.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-9.7F, -38.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(17.4F, -6.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5417F, KeyframeAnimations.degreeVec(-16.9F, -34.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.8333F, KeyframeAnimations.degreeVec(22.0F, -33.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-5.3F, -38.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_5", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(39.7F, -11.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(2.2F, -19.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(37.9F, -1.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-8.2F, -38.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.875F, KeyframeAnimations.degreeVec(0.3F, -23.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(24.4F, -14.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5417F, KeyframeAnimations.degreeVec(-13.0F, -43.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.8333F, KeyframeAnimations.degreeVec(17.2F, -31.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(3.6F, -54.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_6", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(26.2F, -7.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(2.8F, -29.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(24.2F, -1.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(-3.3F, -66.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.875F, KeyframeAnimations.degreeVec(1.0F, -25.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(27.4F, -16.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(2.1F, -18.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5417F, KeyframeAnimations.degreeVec(-5.8F, -61.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.8333F, KeyframeAnimations.degreeVec(31.1F, -52.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(7.0F, -49.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_7", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(16.2F, -6.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(3.7F, -29.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(15.3F, -4.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.875F, KeyframeAnimations.degreeVec(1.6F, -31.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(19.3F, -13.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(0.6F, -30.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5417F, KeyframeAnimations.degreeVec(3.2F, -17.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.8333F, KeyframeAnimations.degreeVec(15.4F, -20.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(3.7F, -12.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.build();
+	}
+
+	private static final class SubmarineShake {
+		private static final AnimationDefinition DEFINITION = AnimationDefinition.Builder.withLength(1.25F).looping()
+			.addAnimation("ALL", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(3.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(7.0F, 24.0F, -19.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-7.0F, 10.0F, -6.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(1.0F, 0.0F, 3.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(7.0F, -24.0F, 19.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-7.0F, -8.0F, 6.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(3.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("ALL", new AnimationChannel(AnimationChannel.Targets.POSITION,
+				new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 2.0F, -30.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.3333F, KeyframeAnimations.posVec(6.0F, 3.0F, -35.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.posVec(3.0F, 3.0F, -46.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.posVec(0.0F, 0.0F, -27.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.posVec(-6.0F, 3.0F, -35.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.posVec(-3.0F, 3.0F, -44.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.posVec(0.0F, 2.0F, -30.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("head", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.3333F, KeyframeAnimations.degreeVec(6.0F, -10.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-5.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(6.0F, 10.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_eye", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(0.0F, 20.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(0.0F, 20.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_eye", new AnimationChannel(AnimationChannel.Targets.POSITION,
+				new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.posVec(1.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.posVec(1.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_pupil", new AnimationChannel(AnimationChannel.Targets.SCALE,
+				new Keyframe(0.0F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(0.2917F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(0.625F, KeyframeAnimations.scaleVec(1.0F, 0.8F, 0.8F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(0.9167F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.0833F, KeyframeAnimations.scaleVec(1.0F, 0.65F, 0.65F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.25F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR)
+			))
+			.addAnimation("right_eye", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(0.0F, -20.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(0.0F, -20.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_eye", new AnimationChannel(AnimationChannel.Targets.POSITION,
+				new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.posVec(-1.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.posVec(-1.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_pupil", new AnimationChannel(AnimationChannel.Targets.SCALE,
+				new Keyframe(0.0F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(0.2917F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(0.625F, KeyframeAnimations.scaleVec(1.0F, 0.8F, 0.8F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(0.9167F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.0833F, KeyframeAnimations.scaleVec(1.0F, 0.65F, 0.65F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.25F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR)
+			))
+			.addAnimation("thick_left_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-6.6F, -50.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(8.1F, -61.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-31.3F, -29.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-6.3F, -64.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-6.6F, -50.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_left_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-8.1F, 24.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.3333F, KeyframeAnimations.degreeVec(-20.2F, 43.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(4.2F, 69.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-1.4F, 14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(-0.6F, 33.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(0.7F, 76.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-8.1F, 24.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_left_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(2.8F, 37.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(0.9F, 1.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(3.9F, 35.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(9.7F, 36.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(8.6F, 18.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(2.8F, 37.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_right_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-6.6F, 50.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(-31.3F, 29.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-7.7F, 64.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(-6.8F, 44.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(8.1F, 61.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-6.6F, 50.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_right_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-8.1F, -24.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.3333F, KeyframeAnimations.degreeVec(-0.6F, -33.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(1.7F, -80.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-4.1F, -14.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(-20.2F, -43.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(2.6F, -65.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-8.1F, -24.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_right_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(2.8F, -37.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(9.7F, -36.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(7.2F, -17.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(0.8F, -36.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(2.0F, -4.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(2.8F, -37.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-45.6F, -31.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(-28.9F, -63.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-13.8F, -39.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(-45.0F, -20.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-61.8F, 3.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-29.6F, -31.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-45.6F, -31.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(26.0F, 13.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.3333F, KeyframeAnimations.degreeVec(25.6F, 41.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(38.7F, 49.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(19.2F, 0.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(45.8F, 12.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(42.2F, 48.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(26.0F, 13.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(22.4F, 23.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(2.1F, 30.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(30.1F, 16.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(24.4F, 14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(12.2F, 29.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(22.4F, 23.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(14.8F, 24.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(19.1F, 19.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(20.8F, 20.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(1.9F, 5.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(14.8F, 24.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-45.6F, 31.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(-61.8F, -3.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-29.2F, 30.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(-40.8F, 27.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-28.9F, 63.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-15.0F, 36.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-45.6F, 31.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(26.0F, -13.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.3333F, KeyframeAnimations.degreeVec(45.8F, -12.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(43.3F, -53.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(17.8F, -4.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(25.6F, -41.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(37.4F, -41.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(26.0F, -13.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(22.4F, -23.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(24.4F, -14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(10.2F, -29.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(26.6F, -22.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(2.1F, -30.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(22.4F, -23.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(14.8F, -24.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(20.8F, -20.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(15.9F, -22.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(14.8F, -24.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_1_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(21.9F, -55.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(48.0F, -45.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(38.1F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(12.7F, -49.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-10.4F, -41.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(22.4F, -100.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(21.9F, -55.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_1_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.1F, 28.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.3333F, KeyframeAnimations.degreeVec(-37.9F, 37.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(41.9F, 103.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(5.0F, 19.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(11.5F, 40.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(25.5F, 86.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(0.1F, 28.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_1_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-6.7F, 35.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-17.0F, 26.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-4.1F, 35.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-6.7F, 35.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_1_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-7.6F, 27.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(-3.3F, 26.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-7.6F, 27.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_1_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(21.9F, 55.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(-10.4F, 41.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(20.9F, 105.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(19.2F, 47.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(48.0F, 45.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(51.3F, 115.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(21.9F, 55.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_1_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.1F, -28.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.3333F, KeyframeAnimations.degreeVec(11.5F, -40.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(28.5F, -92.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(2.5F, -20.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(-37.9F, -37.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(27.9F, -89.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(0.1F, -28.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_1_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-6.7F, -35.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(-1.4F, -32.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-17.0F, -26.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(4.7F, -28.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-6.7F, -35.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_1_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-7.6F, -27.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(-6.2F, -33.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-12.8F, -18.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(1.2F, -24.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-7.6F, -27.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_2_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(47.5F, -18.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(43.4F, 17.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(52.0F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(37.0F, -19.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(13.7F, -29.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(55.7F, -105.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(47.5F, -18.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_2_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-33.5F, 0.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.3333F, KeyframeAnimations.degreeVec(-25.7F, -63.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(65.4F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-22.5F, 0.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(-17.6F, 35.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(11.9F, 93.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-33.5F, 0.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_2_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-27.2F, 14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(-34.0F, -24.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-25.1F, 14.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-13.3F, 29.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(5.8F, 30.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-27.2F, 14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_2_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-23.8F, 25.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-26.4F, -11.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(-38.4F, 7.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-9.5F, 32.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(5.9F, 26.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-23.8F, 25.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_2_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(47.5F, 18.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.2917F, KeyframeAnimations.degreeVec(13.7F, 29.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(51.8F, 121.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.625F, KeyframeAnimations.degreeVec(40.5F, 11.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(43.4F, -17.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0833F, KeyframeAnimations.degreeVec(82.2F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(47.5F, 18.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_2_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-33.5F, -0.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.3333F, KeyframeAnimations.degreeVec(-17.6F, -35.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(25.3F, -104.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-22.5F, 6.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(-25.7F, 63.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(28.1F, -94.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-33.5F, -0.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_2_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-27.2F, -14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-13.3F, -29.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(2.4F, -29.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-28.8F, -9.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-28.4F, 11.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(13.1F, -29.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-27.2F, -14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_2_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-23.8F, -25.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(4.0F, -29.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-26.1F, -21.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-26.4F, 11.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(7.5F, -15.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-23.8F, -25.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-61.2F, -85.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.3333F, KeyframeAnimations.degreeVec(-36.2F, -127.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-64.3F, -125.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(-58.4F, -131.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-61.2F, -85.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(8.3F, 5.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(-0.9F, -8.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(8.3F, 5.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(27.5F, 18.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(13.8F, 36.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(1.3F, 5.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(-0.5F, 4.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(27.5F, 18.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(29.1F, 45.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5417F, KeyframeAnimations.degreeVec(12.2F, 54.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(5.0F, 19.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(-2.6F, 20.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(29.1F, 45.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_4", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(9.4F, 25.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-8.6F, 38.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(5.7F, 26.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(-12.7F, 28.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2083F, KeyframeAnimations.degreeVec(-3.9F, 34.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(9.4F, 25.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_5", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(3.4F, 15.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5833F, KeyframeAnimations.degreeVec(2.8F, 59.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(2.5F, 22.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(-6.1F, 19.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(3.4F, 15.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_6", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-11.2F, 27.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5833F, KeyframeAnimations.degreeVec(6.1F, 41.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(-8.1F, 28.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2083F, KeyframeAnimations.degreeVec(3.9F, 28.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-11.2F, 27.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_7", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-19.9F, 39.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(2.5F, 10.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(4.6F, 29.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(-6.5F, 29.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2083F, KeyframeAnimations.degreeVec(3.8F, 30.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-19.9F, 39.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-57.3F, 90.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.3333F, KeyframeAnimations.degreeVec(-64.3F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-58.9F, 119.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(-36.2F, 127.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.125F, KeyframeAnimations.degreeVec(-51.7F, 118.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-57.3F, 90.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(1.8F, -2.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.3333F, KeyframeAnimations.degreeVec(-0.9F, 8.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(1.8F, -2.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(14.9F, -17.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(1.9F, -5.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(16.3F, -36.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(14.9F, -17.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(25.9F, -43.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-7.0F, -14.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.7083F, KeyframeAnimations.degreeVec(7.3F, -19.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.1667F, KeyframeAnimations.degreeVec(13.7F, -53.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(25.9F, -43.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_4", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-5.3F, -38.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-12.7F, -28.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5833F, KeyframeAnimations.degreeVec(-5.6F, -37.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(8.6F, -26.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(-8.6F, -38.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(-5.3F, -38.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_5", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(3.6F, -54.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-6.1F, -19.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(4.5F, -21.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(0.2F, -59.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(3.6F, -54.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_6", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(7.0F, -49.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-8.1F, -28.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5833F, KeyframeAnimations.degreeVec(3.6F, -25.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(7.0F, -49.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_7", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(3.7F, -12.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-6.5F, -29.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.75F, KeyframeAnimations.degreeVec(7.2F, -30.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0417F, KeyframeAnimations.degreeVec(2.5F, -10.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.25F, KeyframeAnimations.degreeVec(3.7F, -12.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.build();
+	}
+
+	private static final class SubmarineFinale {
+		private static final AnimationDefinition DEFINITION = AnimationDefinition.Builder.withLength(3.2F)
+			.addAnimation("ALL", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(3.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.875F, KeyframeAnimations.degreeVec(0.0F, -28.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2917F, KeyframeAnimations.degreeVec(0.0F, -28.0F, -6.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(0.0F, -28.0F, -6.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5833F, KeyframeAnimations.degreeVec(14.0F, 3.0F, 6.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(14.0F, 2.0F, 4.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-4.0F, 0.0F, -4.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.3333F, KeyframeAnimations.degreeVec(-14.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5417F, KeyframeAnimations.degreeVec(16.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.8333F, KeyframeAnimations.degreeVec(-6.0F, 0.0F, -4.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("ALL", new AnimationChannel(AnimationChannel.Targets.POSITION,
+				new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 2.0F, -30.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.posVec(0.0F, 2.0F, -22.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.posVec(2.8F, 1.9F, -33.3F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.posVec(2.7F, 2.2F, -46.3F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.posVec(2.9F, 2.5F, -47.4F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.625F, KeyframeAnimations.posVec(1.0F, -1.0F, -50.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.posVec(1.0F, -1.0F, -36.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0417F, KeyframeAnimations.posVec(0.0F, 3.0F, -20.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.375F, KeyframeAnimations.posVec(0.0F, 6.0F, -12.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5833F, KeyframeAnimations.posVec(0.0F, -2.0F, -52.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.875F, KeyframeAnimations.posVec(0.0F, 2.0F, -24.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.posVec(0.0F, 0.0F, -32.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("head", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(0.0F, -46.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(0.0F, -46.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(0.0F, -46.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.625F, KeyframeAnimations.degreeVec(16.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(16.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0417F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.375F, KeyframeAnimations.degreeVec(8.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5833F, KeyframeAnimations.degreeVec(-10.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.875F, KeyframeAnimations.degreeVec(5.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-0.7F, -0.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_eye", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5833F, KeyframeAnimations.degreeVec(0.0F, 20.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(0.0F, 20.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.3333F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5417F, KeyframeAnimations.degreeVec(0.0F, 12.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.8333F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_eye", new AnimationChannel(AnimationChannel.Targets.POSITION,
+				new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.posVec(1.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_pupil", new AnimationChannel(AnimationChannel.Targets.SCALE,
+				new Keyframe(0.0F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(0.375F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.2917F, KeyframeAnimations.scaleVec(1.0F, 1.2F, 1.2F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.4167F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.7083F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(2.0F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(2.3333F, KeyframeAnimations.scaleVec(1.0F, 0.5F, 0.5F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(2.5417F, KeyframeAnimations.scaleVec(1.0F, 0.65F, 0.65F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(2.8333F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(3.2F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR)
+			))
+			.addAnimation("right_eye", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5833F, KeyframeAnimations.degreeVec(0.0F, -20.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(0.0F, -20.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.3333F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5417F, KeyframeAnimations.degreeVec(0.0F, -12.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.8333F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_eye", new AnimationChannel(AnimationChannel.Targets.POSITION,
+				new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.posVec(-1.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_pupil", new AnimationChannel(AnimationChannel.Targets.SCALE,
+				new Keyframe(0.0F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(0.375F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.2917F, KeyframeAnimations.scaleVec(1.0F, 1.2F, 1.2F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.4167F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(1.7083F, KeyframeAnimations.scaleVec(1.0F, 0.6F, 0.6F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(2.0F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(2.3333F, KeyframeAnimations.scaleVec(1.0F, 0.5F, 0.5F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(2.5417F, KeyframeAnimations.scaleVec(1.0F, 0.65F, 0.65F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(2.8333F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
+				new Keyframe(3.2F, KeyframeAnimations.scaleVec(1.0F, 1.0F, 1.0F), AnimationChannel.Interpolations.LINEAR)
+			))
+			.addAnimation("front_head", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.875F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.6F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_left_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-6.6F, -50.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-4.7F, -16.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.875F, KeyframeAnimations.degreeVec(-4.7F, -7.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2917F, KeyframeAnimations.degreeVec(-1.8F, -35.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(-1.6F, -34.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5833F, KeyframeAnimations.degreeVec(-40.2F, -95.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(-36.6F, -57.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(7.7F, -32.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.3333F, KeyframeAnimations.degreeVec(23.0F, -18.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5417F, KeyframeAnimations.degreeVec(-2.0F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.8333F, KeyframeAnimations.degreeVec(2.4F, -62.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-11.7F, -38.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_left_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-8.1F, 24.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-2.9F, 2.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-7.3F, 16.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-6.5F, 66.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(-5.9F, 68.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.625F, KeyframeAnimations.degreeVec(-21.2F, 94.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(1.5F, 47.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0417F, KeyframeAnimations.degreeVec(-3.9F, 3.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.375F, KeyframeAnimations.degreeVec(-1.7F, 0.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5833F, KeyframeAnimations.degreeVec(-0.8F, -18.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(2.5F, 16.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_left_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(2.8F, 37.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-5.2F, 21.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(6.4F, 34.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(-1.8F, 7.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-1.9F, 25.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(-17.8F, 3.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(-7.4F, 34.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(1.4F, 18.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_right_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-6.6F, 50.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-4.2F, 54.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.875F, KeyframeAnimations.degreeVec(-3.2F, 105.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(-8.0F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(-23.2F, 58.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.3333F, KeyframeAnimations.degreeVec(23.0F, 18.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5417F, KeyframeAnimations.degreeVec(-2.0F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.8333F, KeyframeAnimations.degreeVec(-7.7F, 60.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-10.3F, 41.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_right_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-8.1F, -24.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-4.3F, -7.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-15.3F, -65.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(-15.9F, -64.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.625F, KeyframeAnimations.degreeVec(-22.0F, -98.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(-9.0F, -48.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0417F, KeyframeAnimations.degreeVec(-2.9F, -3.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.375F, KeyframeAnimations.degreeVec(-1.7F, -0.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5833F, KeyframeAnimations.degreeVec(-0.8F, 18.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(5.0F, -13.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("thick_right_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(2.8F, -37.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-3.8F, -32.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(4.8F, -58.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(0.1F, -14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-1.0F, -28.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(-17.8F, -3.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(-7.4F, -34.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(2.7F, -17.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-45.6F, -31.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-30.3F, 2.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.875F, KeyframeAnimations.degreeVec(-44.9F, 26.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2917F, KeyframeAnimations.degreeVec(-52.0F, -11.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(-51.1F, -10.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5833F, KeyframeAnimations.degreeVec(-32.4F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(-78.4F, -75.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-16.4F, -17.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.3333F, KeyframeAnimations.degreeVec(10.4F, -7.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5417F, KeyframeAnimations.degreeVec(-20.6F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.8333F, KeyframeAnimations.degreeVec(-39.2F, -42.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-30.0F, -22.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(26.0F, 13.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(4.3F, -4.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(30.3F, -18.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(45.2F, 55.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(45.7F, 58.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.625F, KeyframeAnimations.degreeVec(-52.4F, 123.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(24.0F, 66.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0417F, KeyframeAnimations.degreeVec(1.4F, -1.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.375F, KeyframeAnimations.degreeVec(-0.3F, -0.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5833F, KeyframeAnimations.degreeVec(-5.5F, -58.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.875F, KeyframeAnimations.degreeVec(-0.9F, 1.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(6.8F, 4.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(22.4F, 23.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(24.0F, 4.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(28.7F, 11.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(1.2F, 29.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(37.0F, 20.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-7.8F, 26.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0833F, KeyframeAnimations.degreeVec(17.8F, 8.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(-2.0F, -6.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(-3.6F, 31.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9167F, KeyframeAnimations.degreeVec(28.3F, 21.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(6.4F, 2.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(14.8F, 24.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(23.5F, 15.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.375F, KeyframeAnimations.degreeVec(0.2F, 11.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(3.2F, 17.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-11.4F, 25.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0833F, KeyframeAnimations.degreeVec(21.2F, 20.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(20.8F, 13.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(-33.7F, 36.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9167F, KeyframeAnimations.degreeVec(23.9F, 33.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(9.1F, 0.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-45.6F, 31.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(-31.5F, 39.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.875F, KeyframeAnimations.degreeVec(-37.4F, 97.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2917F, KeyframeAnimations.degreeVec(-38.7F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5833F, KeyframeAnimations.degreeVec(-28.1F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(-63.4F, 74.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(-20.4F, 12.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.3333F, KeyframeAnimations.degreeVec(10.4F, 7.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5417F, KeyframeAnimations.degreeVec(-20.6F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.8333F, KeyframeAnimations.degreeVec(-46.9F, 32.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-28.1F, 25.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(26.0F, -13.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(6.1F, -1.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(8.8F, -42.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(-14.4F, -74.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.625F, KeyframeAnimations.degreeVec(-39.1F, -115.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(15.7F, -63.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0417F, KeyframeAnimations.degreeVec(1.8F, 3.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.375F, KeyframeAnimations.degreeVec(-0.3F, 0.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5833F, KeyframeAnimations.degreeVec(-5.5F, 58.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.875F, KeyframeAnimations.degreeVec(1.5F, 0.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(9.8F, -1.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(22.4F, -23.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(24.3F, -16.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(17.3F, -45.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(18.6F, -31.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-5.0F, -27.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0833F, KeyframeAnimations.degreeVec(19.9F, -3.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(-2.0F, 6.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(-3.6F, -31.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9167F, KeyframeAnimations.degreeVec(31.2F, -14.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(7.9F, -1.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(14.8F, -24.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(0.2F, -21.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-9.2F, -26.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0833F, KeyframeAnimations.degreeVec(24.0F, -16.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(20.8F, -13.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(-33.7F, -36.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9167F, KeyframeAnimations.degreeVec(30.7F, -28.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(6.8F, -3.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_1_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(21.9F, -55.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(16.2F, -19.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.875F, KeyframeAnimations.degreeVec(30.4F, -12.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(54.1F, -75.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5833F, KeyframeAnimations.degreeVec(9.7F, -52.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(-0.5F, -54.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(27.9F, -36.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.3333F, KeyframeAnimations.degreeVec(35.5F, -24.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5417F, KeyframeAnimations.degreeVec(21.1F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.8333F, KeyframeAnimations.degreeVec(35.7F, -70.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-2.3F, -28.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_1_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.1F, 28.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(0.6F, 4.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-8.0F, 26.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(16.4F, 84.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.625F, KeyframeAnimations.degreeVec(-20.6F, 79.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(-0.9F, 54.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0417F, KeyframeAnimations.degreeVec(-0.3F, 4.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.375F, KeyframeAnimations.degreeVec(-0.2F, 0.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5833F, KeyframeAnimations.degreeVec(0.7F, -11.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(0.6F, 10.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_1_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-6.7F, 35.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(-7.8F, 27.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(7.5F, 24.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-17.8F, 25.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(-1.4F, 9.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(2.8F, 29.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-0.9F, 9.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_1_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-7.6F, 27.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(-8.0F, 29.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(6.6F, 27.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-14.2F, 19.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(-8.7F, 25.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(8.4F, 48.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9167F, KeyframeAnimations.degreeVec(5.7F, 44.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-0.1F, 8.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_1_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(21.9F, 55.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(17.2F, 58.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.875F, KeyframeAnimations.degreeVec(19.7F, 108.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(12.9F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5833F, KeyframeAnimations.degreeVec(24.5F, 54.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(7.3F, 52.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.3333F, KeyframeAnimations.degreeVec(35.5F, 24.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5417F, KeyframeAnimations.degreeVec(21.1F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.8333F, KeyframeAnimations.degreeVec(25.7F, 70.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-1.5F, 31.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_1_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.1F, -28.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(1.0F, -8.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(16.6F, -41.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(17.0F, -37.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.625F, KeyframeAnimations.degreeVec(-20.5F, -83.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(-4.0F, -56.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0417F, KeyframeAnimations.degreeVec(0.6F, -4.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.375F, KeyframeAnimations.degreeVec(-0.2F, -0.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5833F, KeyframeAnimations.degreeVec(0.7F, 11.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(1.9F, -6.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_1_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-6.7F, -35.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-1.8F, -34.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(5.4F, -72.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(-10.9F, -30.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0833F, KeyframeAnimations.degreeVec(0.4F, -26.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(-1.4F, -9.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(2.8F, -29.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-0.3F, -8.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_1_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-7.6F, -27.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-1.0F, -31.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-16.3F, -21.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(-8.7F, -25.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(8.4F, -48.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9167F, KeyframeAnimations.degreeVec(6.4F, -44.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-1.1F, -11.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_2_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(47.5F, -18.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(32.1F, 8.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.875F, KeyframeAnimations.degreeVec(53.6F, 39.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.2917F, KeyframeAnimations.degreeVec(70.4F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(66.5F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5833F, KeyframeAnimations.degreeVec(3.0F, -32.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(13.3F, -22.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(42.9F, -6.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.3333F, KeyframeAnimations.degreeVec(46.5F, -5.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5417F, KeyframeAnimations.degreeVec(43.3F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.8333F, KeyframeAnimations.degreeVec(71.6F, -36.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(21.0F, -11.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_2_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-33.5F, 0.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-6.8F, -5.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-31.7F, -31.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(35.6F, -90.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(39.6F, -91.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.625F, KeyframeAnimations.degreeVec(-44.4F, 56.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(-34.7F, 15.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0417F, KeyframeAnimations.degreeVec(-6.0F, -3.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.375F, KeyframeAnimations.degreeVec(-1.8F, -0.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5833F, KeyframeAnimations.degreeVec(8.5F, -37.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.875F, KeyframeAnimations.degreeVec(-10.0F, 2.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-7.9F, 5.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_2_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-27.2F, 14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-27.7F, -3.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(-29.2F, -2.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-30.0F, -25.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(-6.7F, 16.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-22.0F, 25.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0833F, KeyframeAnimations.degreeVec(-30.1F, -6.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(-18.9F, -10.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(25.0F, 55.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9167F, KeyframeAnimations.degreeVec(-33.7F, 18.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-10.5F, 4.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("left_tentacle_2_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-23.8F, 25.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(-33.4F, 10.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.375F, KeyframeAnimations.degreeVec(-26.4F, -26.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-25.8F, -24.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(0.0F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-11.0F, 15.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0833F, KeyframeAnimations.degreeVec(-23.5F, 13.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(-27.9F, 14.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(10.2F, 39.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9167F, KeyframeAnimations.degreeVec(-28.8F, 33.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-11.3F, 2.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_2_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(47.5F, 18.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.375F, KeyframeAnimations.degreeVec(34.9F, 31.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.875F, KeyframeAnimations.degreeVec(49.1F, 94.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4167F, KeyframeAnimations.degreeVec(37.0F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5833F, KeyframeAnimations.degreeVec(12.4F, 20.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0F, KeyframeAnimations.degreeVec(39.7F, 15.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.3333F, KeyframeAnimations.degreeVec(46.5F, 5.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5417F, KeyframeAnimations.degreeVec(43.3F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.8333F, KeyframeAnimations.degreeVec(63.1F, 53.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(21.3F, 14.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_2_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-33.5F, -0.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-10.2F, 1.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-18.8F, -42.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(5.7F, -67.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.625F, KeyframeAnimations.degreeVec(-53.6F, -49.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(-38.5F, -10.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0417F, KeyframeAnimations.degreeVec(-6.7F, 1.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.375F, KeyframeAnimations.degreeVec(-1.8F, 0.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5833F, KeyframeAnimations.degreeVec(8.5F, 37.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.875F, KeyframeAnimations.degreeVec(-7.5F, -6.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-7.4F, -2.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_2_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-27.2F, -14.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-29.6F, -7.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(-9.0F, -52.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(-9.2F, -17.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-24.6F, -21.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(-18.9F, 10.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(25.0F, -55.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9167F, KeyframeAnimations.degreeVec(-25.4F, -29.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-10.2F, -2.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("right_tentacle_2_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-23.8F, -25.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(-21.3F, -18.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(-6.4F, -34.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(0.3F, -30.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(0.0F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-13.9F, -14.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0833F, KeyframeAnimations.degreeVec(-20.7F, -19.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(-27.9F, -14.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(10.2F, -39.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9167F, KeyframeAnimations.degreeVec(-16.7F, -40.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-11.6F, -5.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-61.2F, -85.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-57.2F, -50.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-70.0F, -46.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-56.5F, -103.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(-55.3F, -106.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(-49.6F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.375F, KeyframeAnimations.degreeVec(-56.5F, -60.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5833F, KeyframeAnimations.degreeVec(-38.3F, -131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.875F, KeyframeAnimations.degreeVec(-53.5F, -83.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-25.3F, -2.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(8.3F, 5.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(2.0F, 0.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(16.4F, 5.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(2.5F, 21.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.625F, KeyframeAnimations.degreeVec(-2.7F, -22.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0417F, KeyframeAnimations.degreeVec(0.9F, 0.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.375F, KeyframeAnimations.degreeVec(1.5F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5833F, KeyframeAnimations.degreeVec(-2.1F, -24.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.875F, KeyframeAnimations.degreeVec(1.0F, 0.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(2.6F, -1.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(27.5F, 18.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(17.4F, 6.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(37.5F, 14.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(5.2F, 54.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(0.4F, 20.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(8.5F, -0.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(1.3F, 14.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(1.1F, -1.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(29.1F, 45.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(38.5F, 21.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9583F, KeyframeAnimations.degreeVec(34.2F, 43.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(6.2F, 51.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(-2.5F, 68.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(-0.1F, 15.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0833F, KeyframeAnimations.degreeVec(16.3F, 15.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(18.1F, -2.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(1.3F, 11.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9167F, KeyframeAnimations.degreeVec(22.1F, 2.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(0.1F, -2.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_4", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(9.4F, 25.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(8.2F, 40.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(8.8F, 19.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5417F, KeyframeAnimations.degreeVec(-0.6F, 21.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(-9.5F, 38.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4583F, KeyframeAnimations.degreeVec(18.4F, 3.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.6667F, KeyframeAnimations.degreeVec(3.7F, 36.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9583F, KeyframeAnimations.degreeVec(23.6F, 10.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(0.2F, -2.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_5", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(3.4F, 15.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(16.4F, 51.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(5.3F, 15.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5417F, KeyframeAnimations.degreeVec(-1.7F, 16.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(-9.5F, 39.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.8333F, KeyframeAnimations.degreeVec(0.1F, 22.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4583F, KeyframeAnimations.degreeVec(26.1F, 11.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.6667F, KeyframeAnimations.degreeVec(4.1F, 32.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9583F, KeyframeAnimations.degreeVec(27.7F, 27.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(1.3F, -3.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_6", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-11.2F, 27.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(14.6F, 49.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5417F, KeyframeAnimations.degreeVec(-24.1F, 26.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(-4.3F, 66.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.8333F, KeyframeAnimations.degreeVec(0.4F, 26.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.125F, KeyframeAnimations.degreeVec(15.6F, 27.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4583F, KeyframeAnimations.degreeVec(29.6F, 12.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.6667F, KeyframeAnimations.degreeVec(3.7F, 33.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9583F, KeyframeAnimations.degreeVec(16.6F, 20.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(2.4F, -3.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_left_tentacle_0_7", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-19.9F, 39.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(5.9F, 14.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-13.4F, 36.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5417F, KeyframeAnimations.degreeVec(-25.4F, 28.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(4.5F, 23.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.8333F, KeyframeAnimations.degreeVec(1.2F, 30.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4583F, KeyframeAnimations.degreeVec(21.2F, 10.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.6667F, KeyframeAnimations.degreeVec(0.0F, 24.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(27.4F, -3.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_0", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-57.3F, 90.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-56.8F, 87.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(-51.0F, 124.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.4583F, KeyframeAnimations.degreeVec(-48.6F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.625F, KeyframeAnimations.degreeVec(-35.1F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(-51.0F, 115.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0417F, KeyframeAnimations.degreeVec(-54.3F, 54.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.375F, KeyframeAnimations.degreeVec(-56.5F, 60.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5833F, KeyframeAnimations.degreeVec(-38.3F, 131.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.875F, KeyframeAnimations.degreeVec(-62.1F, 80.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(-24.4F, 3.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_1", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(1.8F, -2.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.9167F, KeyframeAnimations.degreeVec(3.4F, -4.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.3333F, KeyframeAnimations.degreeVec(-4.4F, 29.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.625F, KeyframeAnimations.degreeVec(-1.7F, 22.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.75F, KeyframeAnimations.degreeVec(0.3F, -1.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.375F, KeyframeAnimations.degreeVec(1.5F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.5833F, KeyframeAnimations.degreeVec(-2.1F, 24.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.875F, KeyframeAnimations.degreeVec(1.0F, -0.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(3.9F, 2.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_2", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(14.9F, -17.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(9.2F, -5.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(10.2F, -48.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(0.3F, -11.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(3.0F, -16.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0833F, KeyframeAnimations.degreeVec(17.6F, -2.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(8.5F, 0.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(1.3F, -14.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(2.5F, 2.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_3", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(25.9F, -43.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.4583F, KeyframeAnimations.degreeVec(36.7F, -20.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5F, KeyframeAnimations.degreeVec(16.5F, -49.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.6667F, KeyframeAnimations.degreeVec(-1.3F, -10.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7917F, KeyframeAnimations.degreeVec(9.0F, -55.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.0833F, KeyframeAnimations.degreeVec(39.8F, -11.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4167F, KeyframeAnimations.degreeVec(18.1F, 2.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.625F, KeyframeAnimations.degreeVec(1.3F, -11.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9167F, KeyframeAnimations.degreeVec(22.2F, -0.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(1.0F, 2.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_4", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(-5.3F, -38.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(13.4F, -36.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5417F, KeyframeAnimations.degreeVec(19.6F, -40.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.8333F, KeyframeAnimations.degreeVec(-13.2F, -36.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.125F, KeyframeAnimations.degreeVec(18.9F, -37.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4583F, KeyframeAnimations.degreeVec(18.4F, -3.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.6667F, KeyframeAnimations.degreeVec(3.7F, -36.2F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9583F, KeyframeAnimations.degreeVec(24.3F, -9.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(0.3F, 1.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_5", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(3.6F, -54.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(2.7F, -15.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5417F, KeyframeAnimations.degreeVec(1.3F, -14.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.8333F, KeyframeAnimations.degreeVec(-9.4F, -44.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.125F, KeyframeAnimations.degreeVec(26.4F, -48.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4583F, KeyframeAnimations.degreeVec(26.1F, -11.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.6667F, KeyframeAnimations.degreeVec(4.1F, -32.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9583F, KeyframeAnimations.degreeVec(28.1F, -25.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(0.8F, 1.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_6", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(7.0F, -49.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(19.5F, -55.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-5.1F, -19.9F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(3.7F, -20.7F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.8333F, KeyframeAnimations.degreeVec(-2.5F, -61.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4583F, KeyframeAnimations.degreeVec(29.6F, -12.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.6667F, KeyframeAnimations.degreeVec(3.7F, -33.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.9583F, KeyframeAnimations.degreeVec(19.1F, -21.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(1.9F, 0.6F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
+			))
+			.addAnimation("long_right_tentacle_0_7", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+				new Keyframe(0.0F, KeyframeAnimations.degreeVec(3.7F, -12.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(0.5F, KeyframeAnimations.degreeVec(11.9F, -26.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.0F, KeyframeAnimations.degreeVec(-24.3F, -45.3F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.5417F, KeyframeAnimations.degreeVec(-27.2F, -42.8F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.7083F, KeyframeAnimations.degreeVec(2.4F, -31.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(1.8333F, KeyframeAnimations.degreeVec(3.7F, -17.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.4583F, KeyframeAnimations.degreeVec(21.2F, -10.1F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(2.6667F, KeyframeAnimations.degreeVec(0.0F, -24.5F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+				new Keyframe(3.2F, KeyframeAnimations.degreeVec(27.4F, 0.4F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)
 			))
 			.build();
 	}
