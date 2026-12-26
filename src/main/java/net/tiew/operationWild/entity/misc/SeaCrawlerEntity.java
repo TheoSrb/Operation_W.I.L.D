@@ -37,7 +37,7 @@ public class SeaCrawlerEntity extends Submarine {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Animal.createLivingAttributes().add(Attributes.MAX_HEALTH, 450.0D).add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.FOLLOW_RANGE, 10.0D).add(Attributes.ATTACK_DAMAGE, 0.0D).add(Attributes.KNOCKBACK_RESISTANCE, 1.0D);
+        return Animal.createLivingAttributes().add(Attributes.MAX_HEALTH, 250.0D).add(Attributes.MOVEMENT_SPEED, 0.2D).add(Attributes.FOLLOW_RANGE, 10.0D).add(Attributes.ATTACK_DAMAGE, 0.0D).add(Attributes.KNOCKBACK_RESISTANCE, 1.0D);
     }
 
     @Override
@@ -64,7 +64,7 @@ public class SeaCrawlerEntity extends Submarine {
         boolean parked = this.position().distanceTo(stationAnchor) < PARKED_DISTANCE;
         stationAnchor = this.position();
         if (!parked) return;
-        if (!rechargeFirst(getBatteryCount(), getFirstModuleSlot())) rechargeFirst(getFirstExtraHoldSlot(), getInventory().getSlots());
+        if (!rechargeFirst(getBatteryCount(), getFirstModuleSlot())) rechargeFirst(getFirstExtraHoldSlot(), getFirstArmSlot());
         for (Submarine docked : this.level().getEntitiesOfClass(Submarine.class, this.getBoundingBox().inflate(STATION_RADIUS), other -> other != this && other.isAlive())) {
             if (docked.rechargeBattery()) sparkOn(docked);
         }

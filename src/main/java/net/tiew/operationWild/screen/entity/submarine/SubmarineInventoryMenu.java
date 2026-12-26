@@ -4,15 +4,14 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
 import net.tiew.operationWild.entity.misc.Submarine;
 import net.tiew.operationWild.screen.OWMenuRegister;
+import net.tiew.operationWild.screen.OWQuickMoveMenu;
 import net.tiew.operationWild.sound.OWSounds;
 
-public class SubmarineInventoryMenu extends AbstractContainerMenu {
+public class SubmarineInventoryMenu extends OWQuickMoveMenu {
 
     public static final int SLOT_SIZE = 18;
     public static final int BATTERY_AREA_X = 61;
@@ -21,18 +20,19 @@ public class SubmarineInventoryMenu extends AbstractContainerMenu {
     public static final int HOLD_Y = 75;
     public static final int MODULE_PANEL_X = 178;
     public static final int MODULE_PANEL_SIZE = 50;
+    public static final int ARM_PANEL_X = -52;
+    public static final int ARM_PANEL_WIDTH = 50;
+    public static final int ARM_PANEL_HEIGHT = 32;
     private static final int MODULE_COLUMNS = 2;
     private static final int PLAYER_INVENTORY_GAP = 13;
-    private static final int HOTBAR_OFFSET = 58;
+    public static final int HOLD_PAGES = 2;
 
     private final Submarine submarine;
-    private final int submarineSlots;
     private int holdPage = 0;
 
     public SubmarineInventoryMenu(int containerId, Inventory playerInventory, Submarine submarine) {
         super(OWMenuRegister.SUBMARINE_INVENTORY_MENU.get(), containerId);
         this.submarine = submarine;
-        this.submarineSlots = submarine.getInventory().getSlots();
 
         int batteries = submarine.getBatteryCount();
         for (int slot = 0; slot < batteries; slot++) {
@@ -49,17 +49,15 @@ public class SubmarineInventoryMenu extends AbstractContainerMenu {
                     MODULE_PANEL_X + 8 + cell % MODULE_COLUMNS * SLOT_SIZE, 8 + cell / MODULE_COLUMNS * SLOT_SIZE));
         }
 
-        for (int slot = submarine.getFirstExtraHoldSlot(); slot < submarineSlots; slot++) {
+        for (int slot = submarine.getFirstExtraHoldSlot(); slot < submarine.getFirstArmSlot(); slot++) {
             this.addSlot(new HoldSlot(slot, slot - submarine.getFirstExtraHoldSlot(), 1));
         }
 
-        int playerY = holdBottom() + PLAYER_INVENTORY_GAP + 1;
-        for (int slot = 0; slot < 27; slot++) {
-            this.addSlot(new Slot(playerInventory, slot + 9, 8 + slot % 9 * SLOT_SIZE, playerY + slot / 9 * SLOT_SIZE));
+        for (int arm = 0; arm < submarine.getArmSlots(); arm++) {
+            this.addSlot(new ModuleSlot(submarine, submarine.getFirstArmSlot() + arm, ARM_PANEL_X + 8 + arm * SLOT_SIZE, 8));
         }
-        for (int slot = 0; slot < 9; slot++) {
-            this.addSlot(new Slot(playerInventory, slot, 8 + slot * SLOT_SIZE, playerY + HOTBAR_OFFSET));
-        }
+
+        this.addPlayerSlots(playerInventory, holdBottom() + PLAYER_INVENTORY_GAP + 1);
     }
 
     public static SubmarineInventoryMenu fromNetwork(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buffer) {
@@ -91,22 +89,24 @@ public class SubmarineInventoryMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public ItemStack quickMoveStack(Player player, int index) {
-        Slot slot = this.slots.get(index);
-        if (!slot.hasItem() || !slot.mayPickup(player)) return ItemStack.EMPTY;
+    public boolean clickMenuButton(Player player, int id) {
+        if (id < 0 || id >= HOLD_PAGES || !submarine.hasExtraHold()) return false;
+        setHoldPage(id);
+        return true;
+    }
 
-        ItemStack stack = slot.getItem();
-        ItemStack original = stack.copy();
-        boolean moved = index < submarineSlots
-                ? this.moveItemStackTo(stack, submarineSlots, this.slots.size(), true)
-                : this.moveItemStackTo(stack, submarine.getFirstModuleSlot(), submarine.getFirstExtraHoldSlot(), false)
-                || this.moveItemStackTo(stack, 0, submarine.getFirstModuleSlot(), false)
-                || submarine.hasExtraHold() && this.moveItemStackTo(stack, submarine.getFirstExtraHoldSlot(), submarineSlots, false);
-        if (!moved) return ItemStack.EMPTY;
+    @Override
+    protected void storeFromPlayer(ItemStack stack) {
+        fillSlots(stack, submarine.getFirstArmSlot(), submarine.getFirstArmSlot() + submarine.getArmSlots());
+        fillSlots(stack, submarine.getFirstModuleSlot(), submarine.getFirstExtraHoldSlot());
+        fillSlots(stack, 0, submarine.getBatteryCount());
+        storeInHold(stack, getHoldPage());
+        storeInHold(stack, HOLD_PAGES - 1 - getHoldPage());
+    }
 
-        if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);
-        else slot.setChanged();
-        return original;
+    private void storeInHold(ItemStack stack, int page) {
+        if (page == 0) fillSlots(stack, submarine.getBatteryCount(), submarine.getFirstModuleSlot());
+        else fillSlots(stack, submarine.getFirstExtraHoldSlot(), submarine.getFirstArmSlot());
     }
 
     @Override

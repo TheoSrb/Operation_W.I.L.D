@@ -10,12 +10,23 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.core.OWKeysBinding;
+import net.tiew.operationWild.entity.misc.SeaTitanEntity;
 import net.tiew.operationWild.entity.misc.Submarine;
 import net.tiew.operationWild.entity.misc.SubmarineModule;
 import net.tiew.operationWild.item.custom.SubmarineModuleItem;
 
 public class SubmarineOverlay {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/gui/seabug_gui.png");
+    private static final ResourceLocation THRUST_TEXTURE = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/gui/seatitan_thrust_bar.png");
+    private static final int THRUST_TEXTURE_WIDTH = 128;
+    private static final int THRUST_TEXTURE_HEIGHT = 32;
+    private static final int THRUST_BAR_WIDTH = 101;
+    private static final int THRUST_BAR_HEIGHT = 10;
+    private static final int THRUST_FILL_WIDTH = 93;
+    private static final int THRUST_FILL_HEIGHT = 4;
+    private static final int THRUST_FILL_V = 12;
+    private static final int THRUST_LOW_FILL_V = 17;
+    private static final float THRUST_LOW_RATIO = 0.25f;
     private static final KeyMapping[] ABILITY_KEYS = {OWKeysBinding.OW_ATTACK_1, OWKeysBinding.OW_SLIDE};
 
     public static void render(GuiGraphics graphics, int screenWidth, int screenHeight, float partialTick) {
@@ -44,7 +55,18 @@ public class SubmarineOverlay {
         int energyBar = (int) (24 * (submarine.getDisplayedEnergy() / 100.0f));
         graphics.blit(TEXTURE, panelX + 56, panelY + 9 + 24 - energyBar, 0, 42 + 24 - energyBar, 18, energyBar);
 
+        if (submarine instanceof SeaTitanEntity titan) renderThrust(graphics, titan, panelX, panelY - THRUST_BAR_HEIGHT - 2, partialTick);
         renderAbilities(graphics, font, submarine, panelX + 105, panelY + 4, partialTick);
+    }
+
+    private static void renderThrust(GuiGraphics graphics, SeaTitanEntity titan, int x, int y, float partialTick) {
+        float ratio = titan.getThrustRatio(partialTick);
+        if (ratio >= 1.0f && !titan.isInOperatingMedium()) return;
+        graphics.blit(THRUST_TEXTURE, x, y, 0, 0, THRUST_BAR_WIDTH, THRUST_BAR_HEIGHT, THRUST_TEXTURE_WIDTH, THRUST_TEXTURE_HEIGHT);
+        int fill = Mth.ceil(THRUST_FILL_WIDTH * ratio);
+        if (fill <= 0) return;
+        int fillV = ratio < THRUST_LOW_RATIO ? THRUST_LOW_FILL_V : THRUST_FILL_V;
+        graphics.blit(THRUST_TEXTURE, x + 4, y + 3, 0, fillV, fill, THRUST_FILL_HEIGHT, THRUST_TEXTURE_WIDTH, THRUST_TEXTURE_HEIGHT);
     }
 
     private static void renderAbilities(GuiGraphics graphics, Font font, Submarine submarine, int x, int y, float partialTick) {

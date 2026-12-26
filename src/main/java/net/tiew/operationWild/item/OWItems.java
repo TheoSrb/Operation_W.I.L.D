@@ -3,6 +3,7 @@ package net.tiew.operationWild.item;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.tiew.operationWild.entity.misc.SeaTitanArm;
 import net.tiew.operationWild.entity.misc.SubmarineModule;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.OperationWild;
@@ -80,6 +81,13 @@ public class OWItems {
     public static final DeferredHolder<Item, Item> HEAVY_SOLES_MODULE = ITEMS.register("heavy_soles_module", () -> new SubmarineModuleItem(SubmarineModule.HEAVY_SOLES, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> CAPACITOR_MODULE = ITEMS.register("capacitor_module", () -> new SubmarineModuleItem(SubmarineModule.CAPACITOR, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> DOUBLE_JUMP_MODULE = ITEMS.register("double_jump_module", () -> new SubmarineModuleItem(SubmarineModule.DOUBLE_JUMP, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> VERSATILITY_MODULE = ITEMS.register("versatility_module", () -> new SubmarineModuleItem(SubmarineModule.VERSATILITY, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> AUXILIARY_TANK_MODULE = ITEMS.register("auxiliary_tank_module", () -> new SubmarineModuleItem(SubmarineModule.AUXILIARY_TANK, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> SEATITAN_BASIC_ARM = ITEMS.register("seatitan_basic_arm", () -> new SeaTitanArmItem(SeaTitanArm.BASIC, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> SEATITAN_ANCHOR_ARM = ITEMS.register("seatitan_anchor_arm", () -> new SeaTitanArmItem(SeaTitanArm.ANCHOR, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> SEATITAN_TRANQUILIZER_ARM = ITEMS.register("seatitan_tranquilizer_arm", () -> new SeaTitanArmItem(SeaTitanArm.TRANQUILIZER, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> SEATITAN_DRILL_ARM = ITEMS.register("seatitan_drill_arm", () -> new SeaTitanArmItem(SeaTitanArm.DRILL, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> SEATITAN_TRANQUILIZER_DART = ITEMS.register("seatitan_tranquilizer_dart", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> TERRAIN_SCANNER_MODULE = ITEMS.register("terrain_scanner_module", () -> new SubmarineModuleItem(SubmarineModule.TERRAIN_SCANNER, new Item.Properties().stacksTo(1)));
 
 

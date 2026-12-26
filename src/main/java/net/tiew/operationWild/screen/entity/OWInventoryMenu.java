@@ -4,8 +4,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.Tags;
@@ -18,11 +16,16 @@ import net.tiew.operationWild.entity.animals.terrestrial.KangarooEntity;
 import net.tiew.operationWild.item.OWItems;
 import net.tiew.operationWild.item.custom.ElephantSaddle;
 import net.tiew.operationWild.screen.OWMenuRegister;
+import net.tiew.operationWild.screen.OWQuickMoveMenu;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class OWInventoryMenu extends AbstractContainerMenu {
+public class OWInventoryMenu extends OWQuickMoveMenu {
+
+    private static final int SADDLE_SLOT = 0;
+    private static final int FOOD_SLOT = 1;
+    private static final int SPECIAL_SLOT = 2;
 
     private OWEntity entity;
 
@@ -117,15 +120,7 @@ public class OWInventoryMenu extends AbstractContainerMenu {
             });
         }
 
-        for(int i1 = 0; i1 < 3; ++i1) {
-            for(int k1 = 0; k1 < 9; ++k1) {
-                this.addSlot(new Slot(playerInventory, k1 + i1 * 9 + 9, 8 + k1 * 18, 102 + i1 * 18 + -18));
-            }
-        }
-
-        for(int j1 = 0; j1 < 9; ++j1) {
-            this.addSlot(new Slot(playerInventory, j1, 8 + j1 * 18, 142));
-        }
+        this.addPlayerSlots(playerInventory, 84);
     }
 
     public OWInventoryMenu(int containerId, Inventory playerInventory) {
@@ -137,10 +132,11 @@ public class OWInventoryMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public ItemStack quickMoveStack(Player player, int id) {
-        return ItemStack.EMPTY;
+    protected void storeFromPlayer(ItemStack stack) {
+        fillSlots(stack, SADDLE_SLOT, FOOD_SLOT);
+        fillSlots(stack, SPECIAL_SLOT, ownSlotCount());
+        fillSlots(stack, FOOD_SLOT, SPECIAL_SLOT);
     }
-
 
     @Override
     public boolean stillValid(Player player) {

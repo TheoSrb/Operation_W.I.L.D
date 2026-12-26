@@ -2,7 +2,9 @@ package net.tiew.operationWild.entity.misc;
 
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 public final class SeaTitanMotion {
 
@@ -19,9 +21,28 @@ public final class SeaTitanMotion {
     private static final int PUNCH_TICKS = 22;
     private static final int BOOST_ANIMATION_TICKS = 20;
     private static final float DIAGONAL = 0.75f;
+    private static final int SHOT_AIM_TICKS = 26;
+    private static final float HOLD_RISE = 0.22f;
+    private static final float HOLD_FALL = 0.12f;
+    private static final float RECOIL_DECAY = 0.62f;
+    private static final float DRILL_SPIN = 1.15f;
+    private static final float DRILL_SPIN_UP = 0.3f;
+    private static final float DRILL_SPIN_DOWN = 0.1f;
 
     public final AnimationState rightPunch = new AnimationState();
     public final AnimationState leftPunch = new AnimationState();
+    private final Vec3[] punchTarget = {Vec3.ZERO, Vec3.ZERO};
+    private final Vec3[] punchTargetO = {Vec3.ZERO, Vec3.ZERO};
+    private final float[] hold = new float[2];
+    private final float[] holdO = new float[2];
+    private final int[] shotTick = {-1, -1};
+    private final float[] recoil = new float[2];
+    private final float[] recoilO = new float[2];
+    private final float[] spin = new float[2];
+    private final float[] spinO = new float[2];
+    private final float[] spinSpeed = new float[2];
+    private final Vec3[] anchorTip = {null, null};
+    private final Vec3[] anchorTipO = {null, null};
     public final AnimationState landing = new AnimationState();
     public final AnimationState boost = new AnimationState();
     public float boostForward;
@@ -87,14 +108,81 @@ public final class SeaTitanMotion {
         return Mth.lerp(partialTick, clockO, clock);
     }
 
+    public Vec3 punchTarget(boolean right, float partialTick) {
+        int arm = right ? 0 : 1;
+        return punchTargetO[arm].lerp(punchTarget[arm], partialTick);
+    }
+
+    private void trackPunch(SeaTitanEntity titan, boolean right) {
+        int arm = right ? 0 : 1;
+        punchTargetO[arm] = punchTarget[arm];
+        if (titan.isAnchorOut(right)) {
+            punchTarget[arm] = titan.toHull(titan.getAnchorTip(right).subtract(titan.position()));
+            return;
+        }
+        LivingEntity pilot = titan.getControllingPassenger();
+        if (pilot != null && ((right ? rightPunch : leftPunch).isStarted() || isAiming(titan, right))) punchTarget[arm] = titan.aimArm(pilot, right);
+    }
+
+    private boolean isAiming(SeaTitanEntity titan, boolean right) {
+        int fired = shotTick[right ? 0 : 1];
+        return titan.isDrilling(right) || titan.isAnchorOut(right) || fired >= 0 && titan.tickCount < fired + SHOT_AIM_TICKS;
+    }
+
+    private void tickArm(SeaTitanEntity titan, boolean right) {
+        int arm = right ? 0 : 1;
+        holdO[arm] = hold[arm];
+        recoilO[arm] = recoil[arm];
+        spinO[arm] = spin[arm];
+        boolean aiming = isAiming(titan, right);
+        hold[arm] = Mth.approach(hold[arm], aiming ? 1.0f : 0.0f, aiming ? HOLD_RISE : HOLD_FALL);
+        recoil[arm] = shotTick[arm] >= 0 && titan.tickCount == shotTick[arm] + SeaTitanEntity.SHOT_TICK ? 1.0f : recoil[arm] * RECOIL_DECAY;
+        boolean drilling = titan.isDrilling(right);
+        spinSpeed[arm] += ((drilling ? DRILL_SPIN : 0.0f) - spinSpeed[arm]) * (drilling ? DRILL_SPIN_UP : DRILL_SPIN_DOWN);
+        spin[arm] += spinSpeed[arm];
+
+        if (titan.isAnchorOut(right)) {
+            Vec3 tip = titan.getAnchorTip(right);
+            anchorTipO[arm] = anchorTip[arm] == null ? titan.shoulderInWorld(right) : anchorTip[arm];
+            anchorTip[arm] = tip;
+        } else {
+            anchorTip[arm] = null;
+        }
+    }
+
+    public float hold(boolean right, float partialTick) {
+        int arm = right ? 0 : 1;
+        return Mth.lerp(partialTick, holdO[arm], hold[arm]);
+    }
+
+    public float recoil(boolean right, float partialTick) {
+        int arm = right ? 0 : 1;
+        return Mth.lerp(partialTick, recoilO[arm], recoil[arm]);
+    }
+
+    public float spin(boolean right, float partialTick) {
+        int arm = right ? 0 : 1;
+        return Mth.lerp(partialTick, spinO[arm], spin[arm]);
+    }
+
+    @Nullable
+    public Vec3 anchorTip(boolean right, float partialTick) {
+        int arm = right ? 0 : 1;
+        return anchorTip[arm] == null ? null : anchorTipO[arm].lerp(anchorTip[arm], partialTick);
+    }
+
     void startPunch(SeaTitanEntity titan, boolean right) {
-        if (right) {
+        if (titan.getArm(right) == SeaTitanArm.TRANQUILIZER) {
+            shotTick[right ? 0 : 1] = titan.tickCount;
+        } else if (right) {
             rightPunch.start(titan.tickCount);
             rightPunchEnd = titan.tickCount + PUNCH_TICKS;
         } else {
             leftPunch.start(titan.tickCount);
             leftPunchEnd = titan.tickCount + PUNCH_TICKS;
         }
+        trackPunch(titan, right);
+        punchTargetO[right ? 0 : 1] = punchTarget[right ? 0 : 1];
     }
 
     void startBoost(SeaTitanEntity titan, int forward, int side) {
@@ -134,6 +222,10 @@ public final class SeaTitanMotion {
         power = Mth.approach(power, titan.isOff() ? 0.0f : 1.0f, 0.05f);
         clock += power;
 
+        for (boolean right : new boolean[]{true, false}) {
+            trackPunch(titan, right);
+            tickArm(titan, right);
+        }
         tickAir(titan, moved);
         tickSteps(titan, moved);
     }
@@ -198,7 +290,7 @@ public final class SeaTitanMotion {
         }
 
         boolean rising = isBoosting() || airborneTicks > 1 && moved.y > 0.02;
-        boolean thrusting = isBoosting() || rising && !leaping && titan.isInWater();
+        boolean thrusting = isBoosting() || rising && !leaping && titan.isInOperatingMedium() && !titan.isOff();
         air += ((isAirborne() ? 1.0f : 0.0f) - air) * (airborneTicks == 0 ? 0.45f : 0.2f);
         thrust += ((thrusting ? 1.0f : 0.0f) - thrust) * 0.22f;
         ascent += ((rising ? 1.0f : 0.0f) - ascent) * 0.22f;

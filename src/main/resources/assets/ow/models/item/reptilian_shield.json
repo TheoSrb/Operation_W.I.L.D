@@ -5,9 +5,6 @@
     "parent": "ow:item/reptilian_shield_3d"
   },
   "perspectives": {
-    "gui": {
-      "parent": "ow:item/reptilian_shield_2d"
-    },
     "ground": {
       "parent": "ow:item/reptilian_shield_2d"
     },

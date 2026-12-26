@@ -3,6 +3,7 @@ package net.tiew.operationWild.entity.client.render.misc;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -11,18 +12,31 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.tiew.operationWild.OperationWild;
+import net.tiew.operationWild.entity.client.model.SeaTitanDartModel;
 import net.tiew.operationWild.entity.misc.TranquilizerDart;
 
 public class TranquilizerDartRenderer extends EntityRenderer<TranquilizerDart> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/tranquilizer_dart/tranquilizer_dart.png");
     private static final ResourceLocation CONCENTRATED_TEXTURE = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/tranquilizer_dart/concentrated_tranquilizer_dart.png");
 
+    private static final ResourceLocation HEAVY_TEXTURE = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/tranquilizer_dart/seatitan_dart.png");
+    private static final float HEAVY_SCALE = 0.8F;
+
+    private final ModelPart heavyDart;
+
     public TranquilizerDartRenderer(EntityRendererProvider.Context context) {
         super(context);
+        this.heavyDart = context.bakeLayer(SeaTitanDartModel.LAYER_LOCATION);
     }
 
     @Override
     public void render(TranquilizerDart entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+        if (entity.isHeavy()) {
+            renderHeavy(entity, partialTicks, poseStack, buffer, packedLight);
+            super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
+            return;
+        }
+
         poseStack.pushPose();
 
         poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entity.yRotO, entity.getYRot()) - 90.0F));
@@ -61,8 +75,20 @@ public class TranquilizerDartRenderer extends EntityRenderer<TranquilizerDart> {
         super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
     }
 
+    private void renderHeavy(TranquilizerDart entity, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+        poseStack.pushPose();
+        poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entity.yRotO, entity.getYRot()) + 180.0F));
+        poseStack.mulPose(Axis.XP.rotationDegrees(Mth.lerp(partialTicks, entity.xRotO, entity.getXRot())));
+        float shakeTime = (float) entity.shakeTime - partialTicks;
+        if (shakeTime > 0.0F) poseStack.mulPose(Axis.XP.rotationDegrees(-Mth.sin(shakeTime * 3.0F) * shakeTime));
+        poseStack.scale(-HEAVY_SCALE, -HEAVY_SCALE, HEAVY_SCALE);
+        this.heavyDart.render(poseStack, buffer.getBuffer(RenderType.entityCutoutNoCull(HEAVY_TEXTURE)), packedLight, OverlayTexture.NO_OVERLAY);
+        poseStack.popPose();
+    }
+
     @Override
     public ResourceLocation getTextureLocation(TranquilizerDart entity) {
+        if (entity.isHeavy()) return HEAVY_TEXTURE;
         return entity.isConcentrated() ? CONCENTRATED_TEXTURE : TEXTURE;
     }
 

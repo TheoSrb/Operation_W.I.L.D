@@ -36,6 +36,7 @@ public class TranquilizerDart extends AbstractArrow {
     private static final int TRAIL_PARTICLES_PER_TICK = 4;
 
     private static final EntityDataAccessor<Boolean> CONCENTRATED = SynchedEntityData.defineId(TranquilizerDart.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> HEAVY = SynchedEntityData.defineId(TranquilizerDart.class, EntityDataSerializers.BOOLEAN);
 
     public TranquilizerDart(EntityType<? extends AbstractArrow> entityType, Level level) {
         super(entityType, level);
@@ -52,6 +53,7 @@ public class TranquilizerDart extends AbstractArrow {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(CONCENTRATED, false);
+        builder.define(HEAVY, false);
     }
 
     public boolean isConcentrated() {
@@ -60,6 +62,14 @@ public class TranquilizerDart extends AbstractArrow {
 
     public void setConcentrated(boolean concentrated) {
         this.entityData.set(CONCENTRATED, concentrated);
+    }
+
+    public boolean isHeavy() {
+        return this.entityData.get(HEAVY);
+    }
+
+    public void setHeavy(boolean heavy) {
+        this.entityData.set(HEAVY, heavy);
     }
 
     public int getTranquilizerEffectiveness() {
@@ -94,6 +104,7 @@ public class TranquilizerDart extends AbstractArrow {
 
     @Override
     protected ItemStack getDefaultPickupItem() {
+        if (this.isHeavy()) return new ItemStack(OWItems.SEATITAN_TRANQUILIZER_DART.get());
         return new ItemStack(this.isConcentrated() ? OWItems.CONCENTRATED_TRANQUILIZER_DART.get() : OWItems.TRANQUILIZER_DART.get());
     }
 
@@ -117,11 +128,13 @@ public class TranquilizerDart extends AbstractArrow {
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("Concentrated", this.isConcentrated());
+        compound.putBoolean("Heavy", this.isHeavy());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         this.setConcentrated(compound.getBoolean("Concentrated"));
+        this.setHeavy(compound.getBoolean("Heavy"));
     }
 }

@@ -38,6 +38,7 @@ public class ModClientEventBusEvents {
         event.register(OWKeysBinding.OW_SWITCH_ATTACK);
         event.register(OWKeysBinding.OW_SLIDE);
         event.register(OWKeysBinding.OW_SHOULDER_CAMERA);
+        event.register(OWKeysBinding.OW_SEATITAN_LIGHTS);
         event.register(OWKeysBinding.OW_CINEMATIC_ADD);
         event.register(OWKeysBinding.OW_CINEMATIC_PLAY);
     }
@@ -119,6 +120,7 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.SeaWraithModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.SeaWraithModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.SeaCrawlerModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.SeaCrawlerModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.SeaTitanModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.SeaTitanModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.SeaTitanDartModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.SeaTitanDartModel::createBodyLayer);
         event.registerLayerDefinition(PlantEmpressModel.LAYER_LOCATION, PlantEmpressModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MorvethModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MorvethModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MayaGuardianModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MayaGuardianModel::createBodyLayer);

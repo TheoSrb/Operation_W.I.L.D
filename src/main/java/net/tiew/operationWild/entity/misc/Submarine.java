@@ -44,6 +44,7 @@ import net.tiew.operationWild.entity.IOWWaypointEntity;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.OWEntityUtils;
 import net.tiew.operationWild.item.OWItems;
+import net.tiew.operationWild.item.custom.SeaTitanArmItem;
 import net.tiew.operationWild.item.custom.SubmarineModuleItem;
 import net.tiew.operationWild.screen.entity.submarine.SubmarineInventoryMenu;
 import net.tiew.operationWild.sound.OWSounds;
@@ -94,12 +95,13 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     private static final EntityDataAccessor<Long> SECOND_ABILITY_READY = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Boolean> JAMMED = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
 
-    private final ItemStackHandler inventory = new ItemStackHandler(getFirstExtraHoldSlot() + getExtraHoldSlots()) {
+    private final ItemStackHandler inventory = new ItemStackHandler(getFirstArmSlot() + getArmSlots()) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             if (slot < getBatteryCount()) return stack.is(OWItems.BATTERY.get());
             if (slot < getFirstModuleSlot()) return true;
-            return slot < getFirstExtraHoldSlot() ? canInstall(slot, stack) : hasExtraHold();
+            if (slot < getFirstExtraHoldSlot()) return canInstall(slot, stack);
+            return slot < getFirstArmSlot() ? hasExtraHold() : SeaTitanArmItem.armOf(stack) != null;
         }
     };
 
@@ -171,11 +173,15 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         return slot == 0 ? FIRST_ABILITY_READY : SECOND_ABILITY_READY;
     }
 
+    public boolean isInOperatingMedium() {
+        return this.isInWater();
+    }
+
     public void useAbility(int slot) {
         if (slot < 0 || slot >= SubmarineModule.ABILITY_SLOTS) return;
         SubmarineModule module = getAbility(slot);
         long now = this.level().getGameTime();
-        if (module == null || isOff() || !this.isAlive() || !this.isInWater() || this.entityData.get(abilityKey(slot)) > now) return;
+        if (module == null || isOff() || !this.isAlive() || !isInOperatingMedium() || this.entityData.get(abilityKey(slot)) > now) return;
         this.entityData.set(abilityKey(slot), now + module.getCooldown());
         triggerAbility(module);
     }
@@ -229,6 +235,13 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
 
     public int getExtraHoldSlots() {
         return 0;
+    }
+
+    public int getArmSlots() {
+        return 0;
+    }
+
+    protected void fitDefaultArms() {
     }
 
     public Steering getSteering() {
@@ -504,16 +517,35 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         return getFirstModuleSlot() + MODULE_SLOTS;
     }
 
+    public int getFirstArmSlot() {
+        return getFirstExtraHoldSlot() + getExtraHoldSlots();
+    }
+
     public boolean hasExtraHold() {
         return getExtraHoldSlots() > 0 && (installedModules(-1) & SubmarineModule.EXTENDED_HOLD.bit()) != 0;
     }
 
     public boolean canRemoveModule(int slot) {
         if (SubmarineModuleItem.moduleOf(inventory.getStackInSlot(slot)) != SubmarineModule.EXTENDED_HOLD) return true;
-        for (int extra = getFirstExtraHoldSlot(); extra < inventory.getSlots(); extra++) {
+        for (int extra = getFirstExtraHoldSlot(); extra < getFirstArmSlot(); extra++) {
             if (!inventory.getStackInSlot(extra).isEmpty()) return false;
         }
         return true;
+    }
+
+    protected boolean isHoldSlot(int slot) {
+        return slot >= getBatteryCount() && slot < getFirstModuleSlot() || slot >= getFirstExtraHoldSlot() && slot < getFirstArmSlot();
+    }
+
+    protected ItemStack storeInHold(ItemStack stack) {
+        ItemStack rest = stack;
+        for (boolean merging : new boolean[]{true, false}) {
+            for (int slot = 0; slot < getFirstArmSlot() && !rest.isEmpty(); slot++) {
+                if (!isHoldSlot(slot) || merging && inventory.getStackInSlot(slot).isEmpty()) continue;
+                rest = inventory.insertItem(slot, rest, false);
+            }
+        }
+        return rest;
     }
 
     private boolean canInstall(int slot, ItemStack stack) {
@@ -587,7 +619,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         return isLightSilent() ? factor * SILENT_LIGHT_DRAIN : factor;
     }
 
-    private void drainBattery() {
+    protected void drainBattery() {
         for (int slot = 0; slot < getBatteryCount(); slot++) {
             if (getBatteryCharge(slot) <= 0.0f) continue;
             ItemStack battery = inventory.getStackInSlot(slot);
@@ -618,6 +650,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
             if (fits) inventory.setStackInSlot(slot, stack);
             else ItemHandlerHelper.insertItem(inventory, stack, false);
         }
+        if (saved.getSlots() <= getFirstArmSlot()) fitDefaultArms();
     }
 
     private void tickPressure() {

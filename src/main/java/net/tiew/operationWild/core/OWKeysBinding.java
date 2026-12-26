@@ -73,6 +73,8 @@ public class OWKeysBinding {
     public static final String OW_SHOULDER_CAMERA_KEY = "key.ow.shoulder_camera";
     public static final KeyMapping OW_SHOULDER_CAMERA = new KeyMapping(OW_SHOULDER_CAMERA_KEY, KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, OW_CATEGORY);
 
+    public static final KeyMapping OW_SEATITAN_LIGHTS = new KeyMapping("key.ow.seatitan_lights", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_SHIFT, OW_CATEGORY);
+
     public static final KeyMapping OW_CINEMATIC_ADD = new KeyMapping("key.ow.cinematic_add", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, OW_CATEGORY);
     public static final KeyMapping OW_CINEMATIC_PLAY = new KeyMapping("key.ow.cinematic_play", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, OW_CATEGORY);
 }

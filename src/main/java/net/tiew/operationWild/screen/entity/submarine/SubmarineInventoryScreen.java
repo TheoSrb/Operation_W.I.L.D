@@ -35,8 +35,8 @@ public class SubmarineInventoryScreen extends AbstractContainerScreen<SubmarineI
     private static final int BOLT_HEIGHT = 10;
     private static final int ENERGY_Y = 22;
     private static final int MODULE_PANEL_V = 48;
+    private static final int ARM_PANEL_V = 204;
 
-    private static final int HOLD_PAGES = 2;
     private static final int TAB_X = 173;
     private static final int TAB_WIDTH = 22;
     private static final int TAB_HEIGHT = 24;
@@ -70,6 +70,11 @@ public class SubmarineInventoryScreen extends AbstractContainerScreen<SubmarineI
         graphics.blit(TEXTURE, leftPos + SubmarineInventoryMenu.MODULE_PANEL_X, topPos, SPRITES_U, MODULE_PANEL_V,
                 SubmarineInventoryMenu.MODULE_PANEL_SIZE, SubmarineInventoryMenu.MODULE_PANEL_SIZE);
 
+        if (submarine.getArmSlots() > 0) {
+            graphics.blit(TEXTURE, leftPos + SubmarineInventoryMenu.ARM_PANEL_X, topPos, SPRITES_U, ARM_PANEL_V,
+                    SubmarineInventoryMenu.ARM_PANEL_WIDTH, SubmarineInventoryMenu.ARM_PANEL_HEIGHT);
+        }
+
         renderTabs(graphics);
 
         int batteries = submarine.getBatteryCount();
@@ -86,12 +91,14 @@ public class SubmarineInventoryScreen extends AbstractContainerScreen<SubmarineI
     protected boolean hasClickedOutside(double mouseX, double mouseY, int left, int top, int button) {
         boolean onModulePanel = isHovering(SubmarineInventoryMenu.MODULE_PANEL_X, 0,
                 SubmarineInventoryMenu.MODULE_PANEL_SIZE, SubmarineInventoryMenu.MODULE_PANEL_SIZE, mouseX, mouseY);
-        return !onModulePanel && tabAt(mouseX, mouseY) < 0 && super.hasClickedOutside(mouseX, mouseY, left, top, button);
+        boolean onArmPanel = submarine.getArmSlots() > 0 && isHovering(SubmarineInventoryMenu.ARM_PANEL_X, 0,
+                SubmarineInventoryMenu.ARM_PANEL_WIDTH, SubmarineInventoryMenu.ARM_PANEL_HEIGHT, mouseX, mouseY);
+        return !onModulePanel && !onArmPanel && tabAt(mouseX, mouseY) < 0 && super.hasClickedOutside(mouseX, mouseY, left, top, button);
     }
 
     private void renderTabs(GuiGraphics graphics) {
         if (!submarine.hasExtraHold()) return;
-        for (int page = 0; page < HOLD_PAGES; page++) {
+        for (int page = 0; page < SubmarineInventoryMenu.HOLD_PAGES; page++) {
             boolean selected = menu.getHoldPage() == page;
             int x = leftPos + TAB_X;
             int y = topPos + SubmarineInventoryMenu.HOLD_Y + page * TAB_SPACING;
@@ -102,7 +109,7 @@ public class SubmarineInventoryScreen extends AbstractContainerScreen<SubmarineI
 
     private int tabAt(double mouseX, double mouseY) {
         if (!submarine.hasExtraHold()) return -1;
-        for (int page = 0; page < HOLD_PAGES; page++) {
+        for (int page = 0; page < SubmarineInventoryMenu.HOLD_PAGES; page++) {
             if (isHovering(TAB_X + 3, SubmarineInventoryMenu.HOLD_Y + page * TAB_SPACING, TAB_WIDTH - 3, TAB_HEIGHT, mouseX, mouseY)) return page;
         }
         return -1;
@@ -114,6 +121,7 @@ public class SubmarineInventoryScreen extends AbstractContainerScreen<SubmarineI
         if (page < 0) return super.mouseClicked(mouseX, mouseY, button);
         if (page != menu.getHoldPage()) {
             menu.setHoldPage(page);
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, page);
             minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f));
         }
         return true;

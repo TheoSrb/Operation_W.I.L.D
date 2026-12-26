@@ -85,8 +85,15 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.MOTHER_BEACON_MODULE.get());
         basicItem(OWItems.CAPACITOR_MODULE.get());
         basicItem(OWItems.DOUBLE_JUMP_MODULE.get());
+        basicItem(OWItems.VERSATILITY_MODULE.get());
+        basicItem(OWItems.AUXILIARY_TANK_MODULE.get());
         basicItem(OWItems.HEAVY_SOLES_MODULE.get());
         basicItem(OWItems.TERRAIN_SCANNER_MODULE.get());
+        basicItem(OWItems.SEATITAN_BASIC_ARM.get());
+        basicItem(OWItems.SEATITAN_ANCHOR_ARM.get());
+        basicItem(OWItems.SEATITAN_TRANQUILIZER_ARM.get());
+        basicItem(OWItems.SEATITAN_DRILL_ARM.get());
+        basicItem(OWItems.SEATITAN_TRANQUILIZER_DART.get());
 
         handheldItem(OWItems.JADE_SWORD);
         handheldItem(OWItems.JADE_PICKAXE);

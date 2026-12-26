@@ -184,10 +184,13 @@ public class ClientEvents {
         if (player != null) {
             Entity ridingEntity = player.getRootVehicle();
             if (ridingEntity instanceof Submarine) {
-                if (rightButtonIsPressed && canUseRightClick(minecraft)) {
+                boolean rightClick = rightButtonIsPressed && canUseRightClick(minecraft);
+                if (ridingEntity instanceof net.tiew.operationWild.entity.misc.SeaTitanEntity) {
+                    if (minecraft.screen == null && (leftButtonIsPressed || rightClick)) {
+                        net.tiew.operationWild.client.OWSubmarineClientEvents.pressArm(rightClick);
+                    }
+                } else if (rightClick) {
                     OWNetworkHandler.sendToServer(new ClientPressedRightClick());
-                } else if (leftButtonIsPressed && minecraft.screen == null && ridingEntity instanceof net.tiew.operationWild.entity.misc.SeaTitanEntity) {
-                    OWNetworkHandler.sendToServer(new net.tiew.operationWild.networking.packets.to_server.SeaTitanPunchPacket());
                 }
             } else if (ridingEntity instanceof OWEntity entity && entity.isAlive() && entity.isRideEquipped()) {
                 if (entity instanceof CrocodileEntity crocodile && crocodile.crocodileBehaviorHandler.isReadyForTaming() && !crocodile.isTame()) {
@@ -410,7 +413,7 @@ public class ClientEvents {
         }
     }
 
-    private static boolean canUseRightClick(Minecraft minecraft) {
+    public static boolean canUseRightClick(Minecraft minecraft) {
         return minecraft.player != null && !OWItemUseRestrictions.isUsableItem(minecraft.player.getMainHandItem())
                 && !(minecraft.player.getMainHandItem().getItem() instanceof MayaBlowpipeItem);
     }

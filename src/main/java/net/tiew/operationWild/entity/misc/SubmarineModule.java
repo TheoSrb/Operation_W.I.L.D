@@ -28,7 +28,9 @@ public enum SubmarineModule {
     HEAVY_SOLES(Fleet.TITAN),
     CAPACITOR(Fleet.TITAN),
     TERRAIN_SCANNER(Fleet.TITAN, 0, 300),
-    DOUBLE_JUMP(Fleet.TITAN);
+    DOUBLE_JUMP(Fleet.TITAN),
+    VERSATILITY(Fleet.TITAN),
+    AUXILIARY_TANK(Fleet.TITAN);
 
     public static final int ABILITY_SLOTS = 2;
     private static final int PASSIVE = -1;

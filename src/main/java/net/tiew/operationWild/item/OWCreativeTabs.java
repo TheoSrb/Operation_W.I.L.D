@@ -212,8 +212,15 @@ public class OWCreativeTabs {
                                 OWItems.MOTHER_BEACON_MODULE,
                                 OWItems.CAPACITOR_MODULE,
                                 OWItems.DOUBLE_JUMP_MODULE,
+                                OWItems.VERSATILITY_MODULE,
+                                OWItems.AUXILIARY_TANK_MODULE,
                                 OWItems.HEAVY_SOLES_MODULE,
-                                OWItems.TERRAIN_SCANNER_MODULE);
+                                OWItems.TERRAIN_SCANNER_MODULE,
+                                OWItems.SEATITAN_BASIC_ARM,
+                                OWItems.SEATITAN_ANCHOR_ARM,
+                                OWItems.SEATITAN_TRANQUILIZER_ARM,
+                                OWItems.SEATITAN_DRILL_ARM,
+                                OWItems.SEATITAN_TRANQUILIZER_DART);
                     }).build());
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> RESOURCES_TAB = CREATIVE_MODE_TABS.register("resources",
