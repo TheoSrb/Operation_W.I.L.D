@@ -18,8 +18,17 @@ import net.tiew.operationWild.item.OWItems;
 import net.tiew.operationWild.core.OWUtils;
 
 public class PrimitiveSickleItem extends Item {
+    private final int shortGrassOdds;
+    private final int tallGrassOdds;
+
     public PrimitiveSickleItem(Properties properties) {
+        this(properties, 10, 7);
+    }
+
+    public PrimitiveSickleItem(Properties properties, int shortGrassOdds, int tallGrassOdds) {
         super(properties);
+        this.shortGrassOdds = shortGrassOdds;
+        this.tallGrassOdds = tallGrassOdds;
     }
 
     @Override
@@ -32,8 +41,8 @@ public class PrimitiveSickleItem extends Item {
 
         int plantProvidenceLevel = enchantment.getLevel(plantProvidenceHolder);
 
-        int chance = blockState.getBlock() == Blocks.SHORT_GRASS ? (10 / (1 + (plantProvidenceLevel / 2))) : blockState.getBlock() == Blocks.TALL_GRASS ? (7 / (1 + (plantProvidenceLevel / 2))) : 0;
-        if (OWUtils.RANDOM(chance)) {
+        int odds = blockState.is(Blocks.SHORT_GRASS) ? this.shortGrassOdds : blockState.is(Blocks.TALL_GRASS) ? this.tallGrassOdds : 0;
+        if (odds > 0 && OWUtils.RANDOM(Math.max(1, odds / (1 + (plantProvidenceLevel / 2))))) {
             ItemEntity droppedItem = new ItemEntity(level, blockPos.getX(), blockPos.getY(), blockPos.getZ(), new ItemStack(OWItems.PLANT_FIBER.get()));
             level.addFreshEntity(droppedItem);
         }

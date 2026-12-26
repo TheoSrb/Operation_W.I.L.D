@@ -71,7 +71,8 @@ public record OWRunningPacket(boolean isSprintKeyDown) implements CustomPacketPa
 
                     if (canSprint && packet.isSprintKeyDown() && owEntity.getVitalEnergy() < owEntity.getVitalEnergyCapacity() && owEntity.isRideEquipped()
                             && owEntity.getControllingPassenger() != null
-                            && (piloted != null ? piloted.getPilotForward() > 0 : owEntity.getControllingPassenger().zza > 0)) {
+                            && (piloted != null ? piloted.getPilotForward() > 0 : owEntity.getControllingPassenger().zza > 0
+                                    || owEntity.ridesEvenlyAllWays() && (owEntity.getControllingPassenger().zza != 0 || owEntity.getControllingPassenger().xxa != 0))) {
                         owEntity.setRunning(true);
                         owEntity.setAcceleration(owEntity.getAcceleration() + owEntity.sprintAccelerationMultiplier());
                     } else {

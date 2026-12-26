@@ -1,5 +1,7 @@
 {
   "values": [
-    "ow:deepslate_jade_ore"
+    "ow:deepslate_jade_ore",
+    "ow:topaz_ore",
+    "ow:deepslate_topaz_ore"
   ]
 }

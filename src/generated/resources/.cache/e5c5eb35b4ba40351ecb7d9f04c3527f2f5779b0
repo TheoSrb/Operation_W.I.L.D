@@ -1,4 +1,4 @@
-// 1.21	2026-12-18T09:43:03.6235672	Advancements
+// 1.21	2026-12-25T22:05:04.4613309	Advancements
 5f4a990ce4ac0c73c205a14ee552ff4870dbf3c9 data/ow/advancement/abyssal_terror.json
 f6c2913288d4873232a96b7ab12ccd25760f41d3 data/ow/advancement/big_fuzzball.json
 84cc13b9f531d7af9ae87d111bdf32ac8f897d24 data/ow/advancement/bounty_hunter.json
@@ -30,6 +30,7 @@ ccb5f3fedc52136a3ebb3dd7bf132970e41bb2e2 data/ow/advancement/ow.json
 ac5353bdfc8080b6dda43ed4d5a455fdfee009bc data/ow/advancement/renowned_tamer.json
 2eb94cfc064609d94f67048926ac8a1f4e39aa38 data/ow/advancement/ribbon_of_the_abyss.json
 5d027d5ec8831af29860cfe58dfced665012887f data/ow/advancement/river_giant.json
+b16ffd8d63ac660a2965711074319ffe44300373 data/ow/advancement/silent_scythes.json
 9bd1da633f673040b53b46bef1c4f8fa607ce4f1 data/ow/advancement/slow_and_steady.json
 cd6a982fca7dbf6cbb1100fcac2a61f3459a2628 data/ow/advancement/tropical_crown.json
 4ea7f4e9b84f16ff114f49eb1bed406e52fc9bf1 data/ow/advancement/upgraded_arrows.json

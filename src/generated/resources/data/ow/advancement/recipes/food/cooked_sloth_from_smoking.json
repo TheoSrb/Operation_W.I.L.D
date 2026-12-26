@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_sloth": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:raw_sloth"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:cooked_sloth_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_sloth"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:cooked_sloth_from_smoking"
+    ]
+  }
+}

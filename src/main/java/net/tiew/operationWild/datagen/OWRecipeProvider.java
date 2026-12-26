@@ -4,12 +4,15 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.block.OWBlocks;
@@ -24,8 +27,150 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
         super(output, future);
     }
 
+    private static void shaped(RecipeOutput output, RecipeCategory category, ItemLike result, int count, ItemLike unlock, String suffix, String[] rows, Object... keys) {
+        ShapedRecipeBuilder builder = ShapedRecipeBuilder.shaped(category, result, count);
+        for (String row : rows) builder.pattern(row);
+        for (int i = 0; i < keys.length; i += 2) builder.define((Character) keys[i], ingredient(keys[i + 1]));
+        builder.unlockedBy(getHasName(unlock), has(unlock));
+        if (suffix.isEmpty()) builder.save(output);
+        else builder.save(output, OperationWild.MOD_ID + ":" + getItemName(result) + suffix);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Ingredient ingredient(Object source) {
+        if (source instanceof Ingredient ingredient) return ingredient;
+        if (source instanceof TagKey<?> tag) return Ingredient.of((TagKey<Item>) tag);
+        return Ingredient.of((ItemLike) source);
+    }
+
+    private static void convert(RecipeOutput output, ItemLike part, ItemLike result, int count) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, result, count)
+                .requires(part)
+                .unlockedBy(getHasName(part), has(part))
+                .save(output, OperationWild.MOD_ID + ":" + getItemName(result) + "_from_" + getItemName(part));
+    }
+
+    private void craftedGearRecipes(RecipeOutput output) {
+        ItemLike fiber = OWItems.PLANT_FIBER.get();
+        ItemLike thickLeather = OWItems.THICK_LEATHER.get();
+        ItemLike veryThickLeather = OWItems.VERY_THICK_LEATHER.get();
+        ItemLike giantBone = OWItems.GIANT_BONE.get();
+
+        shaped(output, RecipeCategory.COMBAT, OWItems.PRIMITIVE_DIVING_HELMET.get(), 1, Items.COPPER_INGOT, "",
+                new String[]{"CCC", "CGC", "ICI"}, 'C', Items.COPPER_INGOT, 'G', Items.GLASS, 'I', Items.IRON_INGOT);
+        shaped(output, RecipeCategory.COMBAT, OWItems.PRIMITIVE_DIVING_CHESTPLATE.get(), 1, thickLeather, "",
+                new String[]{"C C", "TIT", "TCT"}, 'C', Items.COPPER_INGOT, 'I', Items.IRON_INGOT, 'T', thickLeather);
+        shaped(output, RecipeCategory.COMBAT, OWItems.PRIMITIVE_DIVING_LEGGINGS.get(), 1, thickLeather, "",
+                new String[]{"TCT", "T T", "C C"}, 'C', Items.COPPER_INGOT, 'T', thickLeather);
+        shaped(output, RecipeCategory.COMBAT, OWItems.PRIMITIVE_DIVING_BOOTS.get(), 1, thickLeather, "",
+                new String[]{"T T", "C C", "I I"}, 'C', Items.COPPER_INGOT, 'I', Items.IRON_INGOT, 'T', thickLeather);
+
+        shaped(output, RecipeCategory.TOOLS, OWItems.PRIMITIVE_SICKLE.get(), 1, OWItems.MOOSE_ANTLER.get(), "",
+                new String[]{"A ", "F ", "* "}, 'A', OWItems.MOOSE_ANTLER.get(), 'F', fiber, '*', Items.STICK);
+        shaped(output, RecipeCategory.TOOLS, OWItems.MANTIS_SICKLE.get(), 1, OWItems.MANTIS_ARM.get(), "",
+                new String[]{"M ", "F ", "* "}, 'M', OWItems.MANTIS_ARM.get(), 'F', fiber, '*', Items.STICK);
+
+        shaped(output, RecipeCategory.TRANSPORTATION, OWItems.GIRAFFE_PLATFORM.get(), 1, OWItems.GIRAFFE_SADDLE.get(), "",
+                new String[]{"FSF", "PPP", "T T"}, 'F', fiber, 'S', OWItems.GIRAFFE_SADDLE.get(), 'P', ItemTags.PLANKS, 'T', thickLeather);
+        shaped(output, RecipeCategory.TRANSPORTATION, OWItems.WHALE_PLATFORM.get(), 1, OWItems.WHALE_SADDLE.get(), "",
+                new String[]{"FSF", "PPP", "VLV"}, 'F', fiber, 'S', OWItems.WHALE_SADDLE.get(), 'P', ItemTags.PLANKS, 'L', ItemTags.LOGS, 'V', veryThickLeather);
+
+        shaped(output, RecipeCategory.FOOD, OWBlocks.MEAT_BLOCK.get(), 1, Items.BONE, "",
+                new String[]{" M ", "MBM", " M "}, 'M', Tags.Items.FOODS_RAW_MEAT, 'B', Ingredient.of(Items.BONE, giantBone));
+    }
+
+    private void animalPartRecipes(RecipeOutput output) {
+        String[] square = {"HH", "HH"};
+        shaped(output, RecipeCategory.MISC, OWItems.THICK_LEATHER.get(), 1, Items.LEATHER, "", square, 'H', Items.LEATHER);
+        convert(output, OWItems.VERY_THICK_LEATHER.get(), Items.LEATHER, 9);
+        shaped(output, RecipeCategory.MISC, Items.LEATHER, 1, OWItems.SQUIRREL_HIDE.get(), "_from_squirrel_hide", square, 'H', OWItems.SQUIRREL_HIDE.get());
+        shaped(output, RecipeCategory.MISC, Items.LEATHER, 1, OWItems.BOA_SHED.get(), "_from_boa_shed", square, 'H', OWItems.BOA_SHED.get());
+        convert(output, OWItems.GIRAFFE_HIDE.get(), Items.LEATHER, 3);
+
+        convert(output, OWItems.GIANT_BONE.get(), Items.BONE, 6);
+        convert(output, OWItems.CENTIPEDE_CARAPACE.get(), OWItems.CHITIN.get(), 3);
+        convert(output, OWItems.BATHYNOMUS_SHELL.get(), OWItems.CHITIN.get(), 3);
+        convert(output, OWItems.SCORPION_CLAW.get(), OWItems.CHITIN.get(), 2);
+        convert(output, OWItems.SPIDER_CRAB_CLAW.get(), OWItems.CHITIN.get(), 2);
+
+        shaped(output, RecipeCategory.COMBAT, Items.ARROW, 2, OWItems.PORCUPINE_QUILL.get(), "_from_porcupine_quill",
+                new String[]{"Q", "*", "P"}, 'Q', OWItems.PORCUPINE_QUILL.get(), '*', Items.STICK, 'P', Items.FEATHER);
+        shaped(output, RecipeCategory.COMBAT, OWItems.VENOMOUS_ARROW.get(), 1, OWItems.SCORPION_STINGER.get(), "_from_sting",
+                new String[]{"  D", " * ", "P  "}, 'D', Ingredient.of(OWItems.SCORPION_STINGER.get(), OWItems.MANTA_STING.get()), '*', Items.STICK, 'P', OWItems.PEACOCK_FEATHER.get());
+        shaped(output, RecipeCategory.DECORATIONS, Items.CANDLE, 4, OWItems.WHALE_GREASE.get(), "_from_whale_grease",
+                new String[]{"S", "G"}, 'S', Items.STRING, 'G', OWItems.WHALE_GREASE.get());
+    }
+
+    private void ivoryRecipes(RecipeOutput recipeOutput) {
+        ItemLike ivory = OWBlocks.IVORY_BLOCK.get();
+        ItemLike smooth = OWBlocks.SMOOTH_IVORY.get();
+        ItemLike smoothStairs = OWBlocks.SMOOTH_IVORY_STAIRS.get();
+        ItemLike smoothSlab = OWBlocks.SMOOTH_IVORY_SLAB.get();
+        ItemLike bricks = OWBlocks.IVORY_BRICKS.get();
+        ItemLike brickStairs = OWBlocks.IVORY_BRICK_STAIRS.get();
+        ItemLike brickSlab = OWBlocks.IVORY_BRICK_SLAB.get();
+        ItemLike pillar = OWBlocks.IVORY_PILLAR.get();
+        ItemLike chiseled = OWBlocks.CHISELED_IVORY_BLOCK.get();
+        ItemLike frieze = OWBlocks.IVORY_FRIEZE.get();
+        String hasIvory = getHasName(ivory);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ivory)
+                .pattern("DD")
+                .pattern("DD")
+                .define('D', OWItems.TUSK.get())
+                .unlockedBy(getHasName(OWItems.TUSK.get()), has(OWItems.TUSK.get())).save(recipeOutput);
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ivory), RecipeCategory.BUILDING_BLOCKS, smooth, 0.1F, 200)
+                .unlockedBy(hasIvory, has(ivory)).save(recipeOutput);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, bricks, 4)
+                .pattern("II")
+                .pattern("II")
+                .define('I', ivory)
+                .unlockedBy(hasIvory, has(ivory)).save(recipeOutput);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, pillar, 2)
+                .pattern("I")
+                .pattern("I")
+                .define('I', ivory)
+                .unlockedBy(hasIvory, has(ivory)).save(recipeOutput);
+        chiseledBuilder(RecipeCategory.BUILDING_BLOCKS, chiseled, Ingredient.of(smoothSlab))
+                .unlockedBy(getHasName(smoothSlab), has(smoothSlab)).save(recipeOutput);
+
+        stairBuilder(smoothStairs, Ingredient.of(smooth)).unlockedBy(getHasName(smooth), has(smooth)).save(recipeOutput);
+        slab(recipeOutput, RecipeCategory.BUILDING_BLOCKS, smoothSlab, smooth);
+        stairBuilder(brickStairs, Ingredient.of(bricks)).unlockedBy(getHasName(bricks), has(bricks)).save(recipeOutput);
+        slab(recipeOutput, RecipeCategory.BUILDING_BLOCKS, brickSlab, bricks);
+
+        carve(recipeOutput, smooth, ivory, 1);
+        carve(recipeOutput, bricks, ivory, 1);
+        carve(recipeOutput, pillar, ivory, 1);
+        carve(recipeOutput, chiseled, ivory, 1);
+        carve(recipeOutput, frieze, ivory, 1);
+        carve(recipeOutput, smoothStairs, ivory, 1);
+        carve(recipeOutput, smoothSlab, ivory, 2);
+        carve(recipeOutput, brickStairs, ivory, 1);
+        carve(recipeOutput, brickSlab, ivory, 2);
+        carve(recipeOutput, smoothStairs, smooth, 1);
+        carve(recipeOutput, smoothSlab, smooth, 2);
+        carve(recipeOutput, brickStairs, bricks, 1);
+        carve(recipeOutput, brickSlab, bricks, 2);
+    }
+
+    private void carve(RecipeOutput recipeOutput, ItemLike result, ItemLike ingredient, int count) {
+        SingleItemRecipeBuilder.stonecutting(Ingredient.of(ingredient), RecipeCategory.BUILDING_BLOCKS, result, count)
+                .unlockedBy(getHasName(ingredient), has(ingredient))
+                .save(recipeOutput, OperationWild.MOD_ID + ":" + getConversionRecipeName(result, ingredient) + "_stonecutting");
+    }
+
     @Override
     protected void buildRecipes(RecipeOutput recipeOutput) {
+        ivoryRecipes(recipeOutput);
+        craftedGearRecipes(recipeOutput);
+        animalPartRecipes(recipeOutput);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, OWItems.OPEN_DRAGON_FRUIT.get(), 2)
+                .requires(OWItems.DRAGON_FRUIT.get())
+                .unlockedBy(getHasName(OWItems.DRAGON_FRUIT.get()), has(OWItems.DRAGON_FRUIT.get())).save(recipeOutput);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, OWItems.EMPTY_SYRINGE.get(), 2)
                 .pattern("  I")
                 .pattern(" G ")
@@ -307,6 +452,88 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .define('*', Items.STICK)
                 .unlockedBy(getHasName(OWItems.PLANT_FIBER.get()), has(OWItems.PLANT_FIBER.get())).save(recipeOutput);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, OWItems.CHITIN_HELMET.get(), 1)
+                .pattern("CCC")
+                .pattern("CFC")
+                .define('C', OWItems.CHITIN.get())
+                .define('F', OWItems.PLANT_FIBER.get())
+                .unlockedBy(getHasName(OWItems.CHITIN.get()), has(OWItems.CHITIN.get())).save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, OWItems.CHITIN_CHESTPLATE.get(), 1)
+                .pattern("C C")
+                .pattern("CFC")
+                .pattern("CCC")
+                .define('C', OWItems.CHITIN.get())
+                .define('F', OWItems.PLANT_FIBER.get())
+                .unlockedBy(getHasName(OWItems.CHITIN.get()), has(OWItems.CHITIN.get())).save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, OWItems.CHITIN_LEGGINGS.get(), 1)
+                .pattern("CCC")
+                .pattern("CFC")
+                .pattern("C C")
+                .define('C', OWItems.CHITIN.get())
+                .define('F', OWItems.PLANT_FIBER.get())
+                .unlockedBy(getHasName(OWItems.CHITIN.get()), has(OWItems.CHITIN.get())).save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, OWItems.CHITIN_BOOTS.get(), 1)
+                .pattern("CFC")
+                .pattern("C C")
+                .define('C', OWItems.CHITIN.get())
+                .define('F', OWItems.PLANT_FIBER.get())
+                .unlockedBy(getHasName(OWItems.CHITIN.get()), has(OWItems.CHITIN.get())).save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, OWItems.DOUBLE_MANTIS_BLADE.get(), 1)
+                .pattern(" FM")
+                .pattern(" S ")
+                .pattern("MF ")
+                .define('M', OWItems.MANTIS_ARM.get())
+                .define('F', OWItems.PLANT_FIBER.get())
+                .define('S', Items.STICK)
+                .unlockedBy(getHasName(OWItems.MANTIS_ARM.get()), has(OWItems.MANTIS_ARM.get())).save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, OWItems.IVORY_BOW.get(), 1)
+                .pattern(" TS")
+                .pattern("F S")
+                .pattern(" TS")
+                .define('T', OWItems.TUSK.get())
+                .define('F', OWItems.PLANT_FIBER.get())
+                .define('S', Items.STRING)
+                .unlockedBy(getHasName(OWItems.TUSK.get()), has(OWItems.TUSK.get())).save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, OWItems.REPTILIAN_SHIELD.get(), 1)
+                .pattern("CLC")
+                .pattern("CCC")
+                .pattern(" C ")
+                .define('C', OWItems.CROCODILE_SCALE.get())
+                .define('L', Items.LEATHER)
+                .unlockedBy(getHasName(OWItems.CROCODILE_SCALE.get()), has(OWItems.CROCODILE_SCALE.get())).save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, OWItems.CONDOR_GLIDER.get(), 1)
+                .pattern("PPP")
+                .pattern("F F")
+                .pattern(" * ")
+                .define('P', OWItems.CONDOR_FEATHER.get())
+                .define('F', OWItems.PLANT_FIBER.get())
+                .define('*', Items.STICK)
+                .unlockedBy(getHasName(OWItems.CONDOR_FEATHER.get()), has(OWItems.CONDOR_FEATHER.get())).save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, OWItems.SHARK_FLIPPERS.get(), 1)
+                .pattern("F F")
+                .pattern("L L")
+                .pattern("S S")
+                .define('F', OWItems.PLANT_FIBER.get())
+                .define('L', Items.LEATHER)
+                .define('S', OWItems.SHARK_FIN.get())
+                .unlockedBy(getHasName(OWItems.SHARK_FIN.get()), has(OWItems.SHARK_FIN.get())).save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, OWItems.ROYAL_HORN.get(), 1)
+                .pattern("  T")
+                .pattern("THT")
+                .pattern("TT ")
+                .define('T', OWItems.TOPAZ.get())
+                .define('H', OWItems.LION_HEART.get())
+                .unlockedBy(getHasName(OWItems.LION_HEART.get()), has(OWItems.LION_HEART.get())).save(recipeOutput);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, OWItems.PRIMITIVE_ELECTRIC_MACE.get(), 1)
                 .pattern("TLT")
                 .pattern("FTF")
@@ -316,6 +543,30 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .define('F', OWItems.PLANT_FIBER.get())
                 .define('*', Items.STICK)
                 .unlockedBy(getHasName(OWItems.STINGING_FILAMENT.get()), has(OWItems.STINGING_FILAMENT.get())).save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, OWItems.PRIMITIVE_HAMMER.get(), 1)
+                .pattern("FHF")
+                .pattern(" * ")
+                .pattern(" * ")
+                .define('H', OWItems.HAMMERHEAD_SHARK_HEAD.get())
+                .define('F', OWItems.PLANT_FIBER.get())
+                .define('*', Items.STICK)
+                .unlockedBy(getHasName(OWItems.HAMMERHEAD_SHARK_HEAD.get()), has(OWItems.HAMMERHEAD_SHARK_HEAD.get())).save(recipeOutput);
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWBlocks.MEAT_BLOCK.get()),
+                        RecipeCategory.FOOD, OWBlocks.COOKED_MEAT_BLOCK.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWBlocks.MEAT_BLOCK.get()), has(OWBlocks.MEAT_BLOCK.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_meat_block_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWBlocks.MEAT_BLOCK.get()),
+                        RecipeCategory.FOOD, OWBlocks.COOKED_MEAT_BLOCK.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWBlocks.MEAT_BLOCK.get()), has(OWBlocks.MEAT_BLOCK.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_meat_block_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWBlocks.MEAT_BLOCK.get()),
+                        RecipeCategory.FOOD, OWBlocks.COOKED_MEAT_BLOCK.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWBlocks.MEAT_BLOCK.get()), has(OWBlocks.MEAT_BLOCK.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_meat_block_from_campfire_cooking");
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, OWItems.PRIMITIVE_SLINGSHOT.get(), 1)
                 .pattern("* *")
@@ -516,6 +767,351 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
                         RecipeCategory.FOOD, OWItems.COOKED_RHINOCEROS.get(), 0.35F, 600)
                 .unlockedBy(getHasName(OWItems.RAW_RHINOCEROS.get()), has(OWItems.RAW_RHINOCEROS.get()))
                 .save(recipeOutput, OperationWild.MOD_ID + ":cooked_rhinoceros_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_LION.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_LION.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_LION.get()), has(OWItems.RAW_LION.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_lion_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_LION.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_LION.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_LION.get()), has(OWItems.RAW_LION.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_lion_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_LION.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_LION.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_LION.get()), has(OWItems.RAW_LION.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_lion_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_GORILLA.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_GORILLA.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_GORILLA.get()), has(OWItems.RAW_GORILLA.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_gorilla_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_GORILLA.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_GORILLA.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_GORILLA.get()), has(OWItems.RAW_GORILLA.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_gorilla_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_GORILLA.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_GORILLA.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_GORILLA.get()), has(OWItems.RAW_GORILLA.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_gorilla_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_ORANGUTAN.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_ORANGUTAN.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_ORANGUTAN.get()), has(OWItems.RAW_ORANGUTAN.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_orangutan_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_ORANGUTAN.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_ORANGUTAN.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_ORANGUTAN.get()), has(OWItems.RAW_ORANGUTAN.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_orangutan_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_ORANGUTAN.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_ORANGUTAN.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_ORANGUTAN.get()), has(OWItems.RAW_ORANGUTAN.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_orangutan_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_RED_PANDA.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_RED_PANDA.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_RED_PANDA.get()), has(OWItems.RAW_RED_PANDA.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_red_panda_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_RED_PANDA.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_RED_PANDA.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_RED_PANDA.get()), has(OWItems.RAW_RED_PANDA.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_red_panda_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_RED_PANDA.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_RED_PANDA.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_RED_PANDA.get()), has(OWItems.RAW_RED_PANDA.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_red_panda_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_SLOTH.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_SLOTH.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_SLOTH.get()), has(OWItems.RAW_SLOTH.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_sloth_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_SLOTH.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_SLOTH.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_SLOTH.get()), has(OWItems.RAW_SLOTH.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_sloth_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_SLOTH.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_SLOTH.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_SLOTH.get()), has(OWItems.RAW_SLOTH.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_sloth_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_MOLE.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_MOLE.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_MOLE.get()), has(OWItems.RAW_MOLE.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_mole_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_MOLE.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_MOLE.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_MOLE.get()), has(OWItems.RAW_MOLE.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_mole_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_MOLE.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_MOLE.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_MOLE.get()), has(OWItems.RAW_MOLE.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_mole_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_FENNEC.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_FENNEC.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_FENNEC.get()), has(OWItems.RAW_FENNEC.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_fennec_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_FENNEC.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_FENNEC.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_FENNEC.get()), has(OWItems.RAW_FENNEC.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_fennec_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_FENNEC.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_FENNEC.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_FENNEC.get()), has(OWItems.RAW_FENNEC.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_fennec_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_HIPPOPOTAMUS.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_HIPPOPOTAMUS.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_HIPPOPOTAMUS.get()), has(OWItems.RAW_HIPPOPOTAMUS.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_hippopotamus_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_HIPPOPOTAMUS.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_HIPPOPOTAMUS.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_HIPPOPOTAMUS.get()), has(OWItems.RAW_HIPPOPOTAMUS.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_hippopotamus_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_HIPPOPOTAMUS.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_HIPPOPOTAMUS.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_HIPPOPOTAMUS.get()), has(OWItems.RAW_HIPPOPOTAMUS.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_hippopotamus_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_CROCODILE.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_CROCODILE.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_CROCODILE.get()), has(OWItems.RAW_CROCODILE.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_crocodile_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_CROCODILE.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_CROCODILE.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_CROCODILE.get()), has(OWItems.RAW_CROCODILE.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_crocodile_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_CROCODILE.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_CROCODILE.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_CROCODILE.get()), has(OWItems.RAW_CROCODILE.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_crocodile_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_KOMODO_DRAGON.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_KOMODO_DRAGON.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_KOMODO_DRAGON.get()), has(OWItems.RAW_KOMODO_DRAGON.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_komodo_dragon_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_KOMODO_DRAGON.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_KOMODO_DRAGON.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_KOMODO_DRAGON.get()), has(OWItems.RAW_KOMODO_DRAGON.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_komodo_dragon_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_KOMODO_DRAGON.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_KOMODO_DRAGON.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_KOMODO_DRAGON.get()), has(OWItems.RAW_KOMODO_DRAGON.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_komodo_dragon_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_CHAMELEON.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_CHAMELEON.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_CHAMELEON.get()), has(OWItems.RAW_CHAMELEON.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_chameleon_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_CHAMELEON.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_CHAMELEON.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_CHAMELEON.get()), has(OWItems.RAW_CHAMELEON.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_chameleon_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_CHAMELEON.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_CHAMELEON.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_CHAMELEON.get()), has(OWItems.RAW_CHAMELEON.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_chameleon_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_PRAYING_MANTIS.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_PRAYING_MANTIS.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_PRAYING_MANTIS.get()), has(OWItems.RAW_PRAYING_MANTIS.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_praying_mantis_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_PRAYING_MANTIS.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_PRAYING_MANTIS.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_PRAYING_MANTIS.get()), has(OWItems.RAW_PRAYING_MANTIS.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_praying_mantis_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_PRAYING_MANTIS.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_PRAYING_MANTIS.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_PRAYING_MANTIS.get()), has(OWItems.RAW_PRAYING_MANTIS.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_praying_mantis_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_CASSOWARY.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_CASSOWARY.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_CASSOWARY.get()), has(OWItems.RAW_CASSOWARY.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_cassowary_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_CASSOWARY.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_CASSOWARY.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_CASSOWARY.get()), has(OWItems.RAW_CASSOWARY.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_cassowary_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_CASSOWARY.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_CASSOWARY.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_CASSOWARY.get()), has(OWItems.RAW_CASSOWARY.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_cassowary_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_CONDOR.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_CONDOR.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_CONDOR.get()), has(OWItems.RAW_CONDOR.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_condor_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_CONDOR.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_CONDOR.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_CONDOR.get()), has(OWItems.RAW_CONDOR.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_condor_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_CONDOR.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_CONDOR.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_CONDOR.get()), has(OWItems.RAW_CONDOR.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_condor_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_VULTURE.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_VULTURE.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_VULTURE.get()), has(OWItems.RAW_VULTURE.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_vulture_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_VULTURE.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_VULTURE.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_VULTURE.get()), has(OWItems.RAW_VULTURE.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_vulture_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_VULTURE.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_VULTURE.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_VULTURE.get()), has(OWItems.RAW_VULTURE.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_vulture_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_TOUCAN.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_TOUCAN.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_TOUCAN.get()), has(OWItems.RAW_TOUCAN.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_toucan_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_TOUCAN.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_TOUCAN.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_TOUCAN.get()), has(OWItems.RAW_TOUCAN.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_toucan_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_TOUCAN.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_TOUCAN.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_TOUCAN.get()), has(OWItems.RAW_TOUCAN.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_toucan_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_WALRUS.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_WALRUS.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_WALRUS.get()), has(OWItems.RAW_WALRUS.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_walrus_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_WALRUS.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_WALRUS.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_WALRUS.get()), has(OWItems.RAW_WALRUS.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_walrus_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_WALRUS.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_WALRUS.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_WALRUS.get()), has(OWItems.RAW_WALRUS.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_walrus_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_ORCA.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_ORCA.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_ORCA.get()), has(OWItems.RAW_ORCA.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_orca_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_ORCA.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_ORCA.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_ORCA.get()), has(OWItems.RAW_ORCA.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_orca_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_ORCA.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_ORCA.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_ORCA.get()), has(OWItems.RAW_ORCA.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_orca_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_WHALE.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_WHALE.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_WHALE.get()), has(OWItems.RAW_WHALE.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_whale_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_WHALE.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_WHALE.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_WHALE.get()), has(OWItems.RAW_WHALE.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_whale_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_WHALE.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_WHALE.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_WHALE.get()), has(OWItems.RAW_WHALE.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_whale_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_COLOSSAL_SQUID.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_COLOSSAL_SQUID.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_COLOSSAL_SQUID.get()), has(OWItems.RAW_COLOSSAL_SQUID.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_colossal_squid_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_COLOSSAL_SQUID.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_COLOSSAL_SQUID.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_COLOSSAL_SQUID.get()), has(OWItems.RAW_COLOSSAL_SQUID.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_colossal_squid_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_COLOSSAL_SQUID.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_COLOSSAL_SQUID.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_COLOSSAL_SQUID.get()), has(OWItems.RAW_COLOSSAL_SQUID.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_colossal_squid_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_HAMMERHEAD_SHARK.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_HAMMERHEAD_SHARK.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_HAMMERHEAD_SHARK.get()), has(OWItems.RAW_HAMMERHEAD_SHARK.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_hammerhead_shark_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_HAMMERHEAD_SHARK.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_HAMMERHEAD_SHARK.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_HAMMERHEAD_SHARK.get()), has(OWItems.RAW_HAMMERHEAD_SHARK.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_hammerhead_shark_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_HAMMERHEAD_SHARK.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_HAMMERHEAD_SHARK.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_HAMMERHEAD_SHARK.get()), has(OWItems.RAW_HAMMERHEAD_SHARK.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_hammerhead_shark_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_MANTA.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_MANTA.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_MANTA.get()), has(OWItems.RAW_MANTA.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_manta_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_MANTA.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_MANTA.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_MANTA.get()), has(OWItems.RAW_MANTA.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_manta_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_MANTA.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_MANTA.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_MANTA.get()), has(OWItems.RAW_MANTA.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_manta_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_OARFISH.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_OARFISH.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_OARFISH.get()), has(OWItems.RAW_OARFISH.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_oarfish_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_OARFISH.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_OARFISH.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_OARFISH.get()), has(OWItems.RAW_OARFISH.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_oarfish_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_OARFISH.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_OARFISH.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_OARFISH.get()), has(OWItems.RAW_OARFISH.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_oarfish_from_campfire_cooking");
 
 
     }

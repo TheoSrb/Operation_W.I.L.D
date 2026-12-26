@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_komodo_dragon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:raw_komodo_dragon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:cooked_komodo_dragon_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_komodo_dragon"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:cooked_komodo_dragon_from_smoking"
+    ]
+  }
+}

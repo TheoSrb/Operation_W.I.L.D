@@ -32,6 +32,7 @@ public final class OWDeathMessages {
             Map.entry("giraffe", 1),
             Map.entry("komodo_dragon", 1),
             Map.entry("cassowary", 1),
+            Map.entry("praying_mantis", 1),
             Map.entry("rhinoceros", 2),
             Map.entry("walrus", 1),
             Map.entry("vulture", 1),

@@ -321,7 +321,7 @@ public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IO
 
     @Override
     public Item acceptSaddle() {
-        return OWItems.TIGER_SADDLE.get();
+        return OWItems.GIRAFFE_SADDLE.get();
     }
 
     @Override

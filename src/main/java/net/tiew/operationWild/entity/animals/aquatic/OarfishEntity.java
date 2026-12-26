@@ -353,7 +353,7 @@ public class OarfishEntity extends OWWaterEntity implements IOWEntity, IOWTamabl
 
     @Override
     public Item acceptSaddle() {
-        return OWItems.ORCA_SADDLE.get();
+        return OWItems.OARFISH_SADDLE.get();
     }
 
     @Override

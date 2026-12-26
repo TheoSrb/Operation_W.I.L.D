@@ -1,9 +1,12 @@
 {
   "values": [
+    "ow:double_mantis_blade",
     "ow:primitive_spear",
     "ow:primitive_boomerang",
     "ow:primitive_electric_mace",
+    "ow:primitive_hammer",
     "ow:primitive_sickle",
+    "ow:mantis_sickle",
     "ow:primitive_slingshot",
     "ow:maya_blowpipe",
     "ow:jade_sword",

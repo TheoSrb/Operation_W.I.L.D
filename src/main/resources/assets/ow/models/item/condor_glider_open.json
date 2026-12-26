@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:item/handheld",
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "ow:item/condor_glider_open_3d"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "ow:item/condor_glider_2d"
+    },
+    "ground": {
+      "parent": "ow:item/condor_glider_2d"
+    },
+    "fixed": {
+      "parent": "ow:item/condor_glider_2d"
+    }
+  }
+}

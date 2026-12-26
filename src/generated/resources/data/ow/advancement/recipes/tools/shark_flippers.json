@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_shark_fin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:shark_fin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:shark_flippers"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_shark_fin"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:shark_flippers"
+    ]
+  }
+}

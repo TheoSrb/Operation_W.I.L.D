@@ -20,7 +20,7 @@ import java.util.function.Function;
 abstract class OWManuscriptTribe extends OWManuscriptLeaf {
 
     enum Tab {
-        DASHBOARD((canvas, x, y, size) -> canvas.banner(OWBannerLook.of(team()), x, y - 8.0F, 0.17F), OWManuscriptTribeHome::new),
+        DASHBOARD(OWManuscriptIcon.BANNER, OWManuscriptTribeHome::new),
         PERMISSIONS(sprite(24), OWManuscriptTribePermissions::new),
         REPUTATION(sprite(40), OWManuscriptTribeReputation::new),
         CHAMPIONS(sprite(104), OWManuscriptTribeChampions::new),

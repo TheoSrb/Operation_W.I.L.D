@@ -7,9 +7,9 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.core.OWUtils;
+import net.tiew.operationWild.effect.OWFear;
 import net.tiew.operationWild.entity.OWEntity;
 
 public class FearEffect extends MobEffect {
@@ -29,7 +29,7 @@ public class FearEffect extends MobEffect {
             mob.setAggressive(false);
 
             if (!mob.getNavigation().isInProgress()) {
-                Vec3 randomPos = DefaultRandomPos.getPos(mob, 30, 24);
+                Vec3 randomPos = OWFear.fleeDestination(mob, 30, 24);
                 if (randomPos != null) {
                     mob.getNavigation().moveTo(randomPos.x, randomPos.y, randomPos.z, 1.5f);
                 }

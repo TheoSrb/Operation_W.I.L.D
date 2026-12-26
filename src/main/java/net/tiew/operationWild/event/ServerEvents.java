@@ -419,6 +419,21 @@ public class ServerEvents {
     }
 
     @SubscribeEvent
+    public static void onMantisClingDamage(LivingIncomingDamageEvent event) {
+        LivingEntity victim = event.getEntity();
+        net.minecraft.world.entity.Entity bearer = victim instanceof net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity ? victim : victim.getVehicle();
+        if (!(bearer instanceof net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity mantis) || !mantis.isClinging()) return;
+
+        DamageSource source = event.getSource();
+        if (source.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL)
+                || source.is(net.minecraft.world.damagesource.DamageTypes.FLY_INTO_WALL)
+                || source.is(net.minecraft.world.damagesource.DamageTypes.CRAMMING)
+                || source.is(net.minecraft.world.damagesource.DamageTypes.FALL)) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
     public static void onSentinelShieldedDamage(LivingIncomingDamageEvent event) {
         LivingEntity victim = event.getEntity();
         if (victim.level().isClientSide() || event.getAmount() <= 0f) return;

@@ -330,16 +330,23 @@ public final class OWMountHud {
         return ramp;
     }
 
+    private static final int FIRST_EXTRA_SPACE = 35;
+    private static final int EXTRA_BAR_ROWS = 20;
+    private static final int EXTRA_BAR_U = 160;
+    private static final int EXTRA_BAR_V = 110;
+
     private static void loadRamps() {
         rampsLoaded = true;
         Minecraft mc = Minecraft.getInstance();
         try (InputStream in = mc.getResourceManager().open(OWEntityHud.HEALTH_BARS)) {
             NativeImage img = NativeImage.read(in);
             int rows = (img.getHeight() - 10) / 7;
-            for (int space = 0; space < rows; space++) {
-                int v = 10 + 7 * space;
+            for (int space = 0; space < rows + EXTRA_BAR_ROWS; space++) {
+                int extra = space - FIRST_EXTRA_SPACE;
+                int u = extra >= 0 ? EXTRA_BAR_U : 0;
+                int v = extra >= 0 ? EXTRA_BAR_V + 7 * extra : 10 + 7 * space;
                 List<int[]> colors = new ArrayList<>();
-                for (int x = 1; x < 80; x++) {
+                for (int x = u + 1; x < u + 80; x++) {
                     for (int y = v; y < v + 7 && y < img.getHeight(); y++) {
                         int abgr = img.getPixelRGBA(x, y);
                         if (((abgr >>> 24) & 0xFF) < 200) continue;

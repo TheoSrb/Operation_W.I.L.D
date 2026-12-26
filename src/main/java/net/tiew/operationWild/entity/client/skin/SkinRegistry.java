@@ -13,6 +13,7 @@ import net.tiew.operationWild.entity.variants.KangarooVariant;
 import net.tiew.operationWild.entity.variants.KodiakVariant;
 import net.tiew.operationWild.entity.variants.KomodoDragonVariant;
 import net.tiew.operationWild.entity.variants.CassowaryVariant;
+import net.tiew.operationWild.entity.variants.PrayingMantisVariant;
 import net.tiew.operationWild.entity.variants.RhinocerosVariant;
 import net.tiew.operationWild.entity.variants.OrangutanVariant;
 import net.tiew.operationWild.entity.variants.MantaVariant;
@@ -155,6 +156,37 @@ public final class SkinRegistry {
 
         public static CassowarySkin get(CassowaryVariant variant) {
             return REGISTRY.getOrDefault(variant, REGISTRY.get(CassowaryVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class PrayingMantisSkins {
+
+        private static final Map<PrayingMantisVariant, PrayingMantisSkin> REGISTRY = new EnumMap<>(PrayingMantisVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/praying_mantis/" + path);
+        }
+
+        static {
+            register(PrayingMantisVariant.DEFAULT, PrayingMantisSkin.base(tex("praying_mantis_default.png")));
+        }
+
+        public static void register(PrayingMantisVariant variant, PrayingMantisSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static PrayingMantisSkin get(PrayingMantisVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(PrayingMantisVariant.DEFAULT));
         }
 
         public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {

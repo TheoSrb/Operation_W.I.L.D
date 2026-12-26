@@ -812,6 +812,28 @@ public class OWAttacksInformation {
 
         ));
 
+        PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity.class, new EntityProfile(
+
+                new AttackSlot(100, 200, "LMB",
+                        title("ow.attacks.praying_mantis.combo.title"),
+                        e -> desc("ow.attacks.praying_mantis.combo.desc",
+                                val("0.6"), val(e.getDamageToClient() / 3))
+                ),
+
+                new AttackSlot(120, 200, "RMB",
+                        title("ow.attacks.praying_mantis.secondary.title"),
+                        e -> desc("ow.attacks.praying_mantis.secondary.desc")
+                ),
+
+                new AttackSlot(140, 200, "X",
+                        title("ow.attacks.praying_mantis.ultimate.title"),
+                        e -> desc("ow.attacks.praying_mantis.ultimate.desc")
+                ),
+
+                null
+
+        ));
+
         PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.FennecEntity.class, new EntityProfile(
 
                 null,

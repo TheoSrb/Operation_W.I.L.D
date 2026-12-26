@@ -18,7 +18,7 @@ public enum OWManuscriptSection {
     VEHICLES(OWManuscriptIcon.item(OWItems.SEABUG), OWManuscriptLedger.NEWS_VEHICLE, OWManuscriptVehiclePage::new),
     BIOMES(OWManuscriptIcon.item(() -> Items.GRASS_BLOCK), OWManuscriptLedger.NEWS_BIOME, OWManuscriptBiomePage::new),
     BOSSES(OWManuscriptIcon.item(OWItems.PREDATOR_TOOTH), OWManuscriptLedger.NEWS_BOSS, OWManuscriptBossPage::new),
-    TRIBE(OWManuscriptIcon.item(() -> Items.GREEN_BANNER), OWManuscriptLedger.NEWS_TRIBE, OWManuscriptTribe::front),
+    TRIBE(OWManuscriptIcon.BANNER, OWManuscriptLedger.NEWS_TRIBE, OWManuscriptTribe::front),
     QUESTS(OWManuscriptIcon.item(() -> Items.MAP), OWManuscriptLedger.NEWS_QUEST, OWManuscriptQuests::new),
     SETTINGS(OWManuscriptIcon.GEAR, null, null);
 

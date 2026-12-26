@@ -59,6 +59,9 @@ public class SeaTitanEntity extends Submarine {
     private static final int BOOST_TRAIL_BUBBLES = 26;
     private static final int BOOST_EXHAUST_BUBBLES = 6;
 
+    private static final int JUMP_JET_PARTICLES = 14;
+    private static final int JUMP_RING_POINTS = 28;
+
     private static final double STOMP_MIN_DROP = 6.0;
     private static final double STOMP_MAX_DROP = 20.0;
     private static final float STOMP_MIN_DAMAGE = 8.0f;
@@ -88,6 +91,7 @@ public class SeaTitanEntity extends Submarine {
 
     private static final EntityDataAccessor<Integer> PUNCHES = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> BOOSTS = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DOUBLE_JUMPS = SynchedEntityData.defineId(SeaTitanEntity.class, EntityDataSerializers.INT);
 
     public final SeaTitanMotion motion = new SeaTitanMotion();
     private Matrix4f cockpitPose;
@@ -96,6 +100,8 @@ public class SeaTitanEntity extends Submarine {
     private boolean propelledInWater = false;
     private int airTicks = 0;
     private int jumpRecovery = 0;
+    private boolean doubleJumping = false;
+    private boolean doubleJumpSpent = false;
     private int punchCooldown = 0;
     private int punchImpact = 0;
     private int boostDebt = 0;
@@ -165,7 +171,7 @@ public class SeaTitanEntity extends Submarine {
     }
 
     public boolean canBoost() {
-        return hasModule(SubmarineModule.HORIZONTAL_BOOST) && this.isInWater() && !isOff() && this.isAlive();
+        return this.isInWater() && !isOff() && this.isAlive();
     }
 
     public boolean startBoost(float forward, float strafe) {
@@ -182,12 +188,37 @@ public class SeaTitanEntity extends Submarine {
         return boostDebt <= spare + leniency;
     }
 
+    private boolean canDoubleJump() {
+        return hasModule(SubmarineModule.DOUBLE_JUMP) && !doubleJumpSpent && !isOff() && this.isAlive();
+    }
+
+    public boolean startDoubleJump() {
+        if (!canDoubleJump() || this.onGround() || airTicks <= JUMP_COYOTE_TICKS) return false;
+        doubleJumpSpent = true;
+        doubleJumping = true;
+        boostTicks = 0;
+        return true;
+    }
+
+    public void doubleJump() {
+        if (!canDoubleJump()) return;
+        doubleJumpSpent = true;
+        this.entityData.set(DOUBLE_JUMPS, this.entityData.get(DOUBLE_JUMPS) + 1);
+        if (this.isInWater()) {
+            this.playSound(SoundEvents.TRIDENT_RIPTIDE_1.value(), 0.7f, 0.85f + this.random.nextFloat() * 0.08f);
+            this.playSound(SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE, 1.0f, 1.0f);
+        } else {
+            this.playSound(SoundEvents.BREEZE_JUMP, 1.0f, 0.6f + this.random.nextFloat() * 0.08f);
+        }
+    }
+
     private void tickFall() {
         boolean grounded = this.level().getBlockCollisions(this, this.getBoundingBox().expandTowards(0, -0.1, 0)).iterator().hasNext();
         if (!grounded) {
             peakY = Math.max(peakY, this.getY());
             return;
         }
+        doubleJumpSpent = false;
         double drop = peakY - this.getY();
         peakY = this.getY();
         if (drop >= STOMP_MIN_DROP && hasModule(SubmarineModule.HEAVY_SOLES) && !isOff()) stomp(drop);
@@ -238,6 +269,11 @@ public class SeaTitanEntity extends Submarine {
     private double verticalVelocity(boolean inWater, float rise) {
         tickFooting();
         thrusting = false;
+        if (doubleJumping) {
+            doubleJumping = false;
+            leaping = true;
+            return JUMP_VELOCITY;
+        }
         if (rise > 0 && !leaping && jumpRecovery == 0 && airTicks <= JUMP_COYOTE_TICKS) {
             leaping = true;
             airTicks = JUMP_COYOTE_TICKS + 1;
@@ -261,6 +297,7 @@ public class SeaTitanEntity extends Submarine {
         if (this.onGround()) {
             if (airTicks > JUMP_COYOTE_TICKS) jumpRecovery = JUMP_RECOVERY_TICKS;
             airTicks = 0;
+            doubleJumpSpent = false;
         } else {
             airTicks++;
         }
@@ -320,6 +357,10 @@ public class SeaTitanEntity extends Submarine {
             int heading = this.entityData.get(BOOSTS) % HEADINGS;
             motion.startBoost(this, heading / 3 - 1, heading % 3 - 1);
         }
+        if (DOUBLE_JUMPS.equals(key) && motion != null && this.level().isClientSide && this.tickCount > 2) {
+            motion.startDoubleJump();
+            onDoubleJump();
+        }
     }
 
     @Override
@@ -351,6 +392,7 @@ public class SeaTitanEntity extends Submarine {
         super.defineSynchedData(builder);
         builder.define(PUNCHES, 0);
         builder.define(BOOSTS, 0);
+        builder.define(DOUBLE_JUMPS, 0);
     }
 
     @Override
@@ -374,6 +416,26 @@ public class SeaTitanEntity extends Submarine {
                         point.x + this.random.nextGaussian() * 0.15, point.y + this.random.nextGaussian() * 0.15, point.z + this.random.nextGaussian() * 0.15,
                         -moved.x * 0.6, 0.0, -moved.z * 0.6);
             }
+        }
+    }
+
+    private void onDoubleJump() {
+        SubmarineClient.shakeFromStep(this, 0.4f);
+        boolean inWater = this.isInWater();
+        for (SubmarineLamp thruster : THRUSTERS) {
+            Vec3 exhaust = toWorld(thruster, 1.0f);
+            for (int i = 0; i < JUMP_JET_PARTICLES; i++) {
+                this.level().addParticle(inWater ? ParticleTypes.BUBBLE : ParticleTypes.CLOUD,
+                        exhaust.x + this.random.nextGaussian() * 0.15, exhaust.y - this.random.nextDouble() * 1.2, exhaust.z + this.random.nextGaussian() * 0.15,
+                        this.random.nextGaussian() * 0.04, -0.3 - this.random.nextDouble() * 0.3, this.random.nextGaussian() * 0.04);
+            }
+        }
+        for (int i = 0; i < JUMP_RING_POINTS; i++) {
+            double angle = Mth.TWO_PI * i / JUMP_RING_POINTS;
+            double x = Math.cos(angle);
+            double z = Math.sin(angle);
+            this.level().addParticle(inWater ? ParticleTypes.BUBBLE : ParticleTypes.CLOUD,
+                    this.getX() + x * 0.8, this.getY() + 0.1, this.getZ() + z * 0.8, x * 0.25, -0.05, z * 0.25);
         }
     }
 

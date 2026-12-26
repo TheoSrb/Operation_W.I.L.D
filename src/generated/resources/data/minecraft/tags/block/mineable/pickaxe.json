@@ -4,7 +4,19 @@
     "ow:deepslate_jade_ore",
     "ow:ruby_ore",
     "ow:deepslate_ruby_ore",
+    "ow:topaz_ore",
+    "ow:deepslate_topaz_ore",
     "ow:animal_carcass",
+    "ow:ivory_block",
+    "ow:smooth_ivory",
+    "ow:smooth_ivory_stairs",
+    "ow:smooth_ivory_slab",
+    "ow:ivory_bricks",
+    "ow:ivory_brick_stairs",
+    "ow:ivory_brick_slab",
+    "ow:ivory_pillar",
+    "ow:chiseled_ivory_block",
+    "ow:ivory_frieze",
     "ow:bear_trap"
   ]
 }

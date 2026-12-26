@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_crocodile_scale": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:crocodile_scale"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:reptilian_shield"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_crocodile_scale"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:reptilian_shield"
+    ]
+  }
+}

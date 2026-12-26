@@ -360,7 +360,7 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
 
     @Override
     public Item acceptSaddle() {
-        return OWItems.KODIAK_SADDLE.get();
+        return OWItems.ORANGUTAN_SADDLE.get();
     }
 
     private static final List<OWSaddleShield> SADDLE_SHIELDS = List.of(

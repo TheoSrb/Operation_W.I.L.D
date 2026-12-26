@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/handheld",
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "ow:item/reptilian_shield_3d"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "ow:item/reptilian_shield_2d"
+    },
+    "ground": {
+      "parent": "ow:item/reptilian_shield_2d"
+    },
+    "fixed": {
+      "parent": "ow:item/reptilian_shield_2d"
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "minecraft:blocking": 1
+      },
+      "model": "ow:item/reptilian_shield_blocking"
+    }
+  ]
+}

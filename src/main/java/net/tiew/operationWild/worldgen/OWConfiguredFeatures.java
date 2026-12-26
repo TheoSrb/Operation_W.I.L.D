@@ -64,8 +64,13 @@ import net.tiew.operationWild.worldgen.tree.foliage.ParasolFoliagePlacer;
 public class OWConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> JADE_ORE = registerKey("jade_ore");
     public static final ResourceKey<ConfiguredFeature<?, ?>> RUBY_ORE = registerKey("ruby_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TOPAZ_ORE = registerKey("topaz_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TOPAZ_ORE_MEDIUM = registerKey("topaz_ore_medium");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TOPAZ_ORE_LARGE = registerKey("topaz_ore_large");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TOPAZ_ORE_BURIED = registerKey("topaz_ore_buried");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> SAVAGE_BERRY_BUSH = registerKey("savage_berry_bush");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ALPINE_BERRY_BUSH = registerKey("alpine_berry_bush");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> REDWOOD = registerKey("redwood");
     public static final ResourceKey<ConfiguredFeature<?, ?>> EBONY = registerKey("ebony");
@@ -124,10 +129,20 @@ public class OWConfiguredFeatures {
                 OreConfiguration.target(deepslateReplaceable, OWBlocks.DEEPSLATE_RUBY_ORE.get().defaultBlockState())
         );
 
+        List<OreConfiguration.TargetBlockState> topazOres = List.of(
+                OreConfiguration.target(stoneReplaceable, OWBlocks.TOPAZ_ORE.get().defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceable, OWBlocks.DEEPSLATE_TOPAZ_ORE.get().defaultBlockState())
+        );
+
         register(context, JADE_ORE, Feature.ORE, new OreConfiguration(jadeOres, 5));    // countPerVeins
         register(context, RUBY_ORE, Feature.ORE, new OreConfiguration(rubyOres, 3));
+        register(context, TOPAZ_ORE, Feature.ORE, new OreConfiguration(topazOres, 4, 0.5f));
+        register(context, TOPAZ_ORE_MEDIUM, Feature.ORE, new OreConfiguration(topazOres, 8, 0.5f));
+        register(context, TOPAZ_ORE_LARGE, Feature.ORE, new OreConfiguration(topazOres, 12, 0.7f));
+        register(context, TOPAZ_ORE_BURIED, Feature.ORE, new OreConfiguration(topazOres, 8, 1.0f));
 
         register(context, SAVAGE_BERRY_BUSH, Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(OWBlocks.SAVAGE_BERRY_BUSH.get().defaultBlockState().setValue(SavageBerryBushBlock.AGE, Integer.valueOf(3)))), List.of(Blocks.GRASS_BLOCK)));
+        register(context, ALPINE_BERRY_BUSH, Feature.RANDOM_PATCH, FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(OWBlocks.ALPINE_BERRY_BUSH.get().defaultBlockState().setValue(SavageBerryBushBlock.AGE, Integer.valueOf(3)))), List.of(Blocks.GRASS_BLOCK)));
 
 
         createTree(context);

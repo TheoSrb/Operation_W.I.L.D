@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "*": {
+      "item": "minecraft:stick"
+    },
+    "A": {
+      "item": "ow:moose_antler"
+    },
+    "F": {
+      "item": "ow:plant_fiber"
+    }
+  },
+  "pattern": [
+    "A ",
+    "F ",
+    "* "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:primitive_sickle"
+  }
+}

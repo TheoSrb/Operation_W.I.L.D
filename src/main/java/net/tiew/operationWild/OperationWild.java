@@ -292,6 +292,7 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.GIRAFFE.get(), net.tiew.operationWild.entity.client.render.GiraffeRenderer::new);
             EntityRenderers.register(OWEntityRegistry.KOMODO_DRAGON.get(), net.tiew.operationWild.entity.client.render.KomodoDragonRenderer::new);
             EntityRenderers.register(OWEntityRegistry.CASSOWARY.get(), net.tiew.operationWild.entity.client.render.CassowaryRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.PRAYING_MANTIS.get(), net.tiew.operationWild.entity.client.render.PrayingMantisRenderer::new);
             EntityRenderers.register(OWEntityRegistry.RHINOCEROS.get(), net.tiew.operationWild.entity.client.render.RhinocerosRenderer::new);
             EntityRenderers.register(OWEntityRegistry.WALRUS.get(), net.tiew.operationWild.entity.client.render.WalrusRenderer::new);
             EntityRenderers.register(OWEntityRegistry.VULTURE.get(), net.tiew.operationWild.entity.client.render.VultureRenderer::new);
@@ -366,9 +367,27 @@ public class OperationWild {
                                     || mc.player.getOffhandItem() == stack;
                             return isHeld ? 1.0f : 0.0f;
                         });
+                ItemProperties.register(OWItems.BANANA.get(),
+                        ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "ripeness"),
+                        (stack, level, entity, seed) -> net.tiew.operationWild.item.custom.BananaItem.getRipeness(stack).getModelValue());
                 ItemProperties.register(OWItems.PRIMITIVE_SPEAR.get(),
                         ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "throwing"),
                         (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+                ItemProperties.register(OWItems.IVORY_BOW.get(),
+                        ResourceLocation.withDefaultNamespace("pull"),
+                        (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? net.tiew.operationWild.item.custom.IvoryBowItem.drawProgress(stack, entity) : 0.0f);
+                ItemProperties.register(OWItems.IVORY_BOW.get(),
+                        ResourceLocation.withDefaultNamespace("pulling"),
+                        (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+                ItemProperties.register(OWItems.REPTILIAN_SHIELD.get(),
+                        ResourceLocation.withDefaultNamespace("blocking"),
+                        (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+                ItemProperties.register(OWItems.ROYAL_HORN.get(),
+                        ResourceLocation.withDefaultNamespace("tooting"),
+                        (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+                ItemProperties.register(OWItems.CONDOR_GLIDER.get(),
+                        ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "gliding"),
+                        (stack, level, entity, seed) -> net.tiew.operationWild.item.custom.CondorGliderItem.isOpen(stack) ? 1.0f : 0.0f);
                 ItemProperties.register(OWItems.PRIMITIVE_ELECTRIC_MACE.get(),
                         ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "recharging"),
                         (stack, level, entity, seed) -> net.tiew.operationWild.item.custom.PrimitiveElectricMaceItem.isRecharging(stack, Minecraft.getInstance().level) ? 1.0f : 0.0f);

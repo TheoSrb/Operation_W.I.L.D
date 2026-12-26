@@ -78,6 +78,8 @@ IDs d'attaque déjà pris :
  73 → Fennec FENNEC_HEARING (Ouïe du Désert — ultime, touche X, AUCUN kill requis : cooldown de 90 s ; entités et objets vus à travers les blocs 15 s à 48 blocs)
  74 → Casoar CASSOWARY_SECONDARY (carte de clic droit conservée, inerte : attaque à venir)
  75 → Casoar CASSOWARY_ULTIMATE (carte d'ultime conservée, inerte et verrouillée : ultime à venir)
+ 76 → Mante religieuse PRAYING_MANTIS_SECONDARY (carte de clic droit conservée, inerte : attaque à venir)
+ 77 → Mante religieuse PRAYING_MANTIS_ULTIMATE (carte d'ultime conservée, inerte et verrouillée : ultime à venir)
 
 ------------------------------------------------------------
 ARCHITECTURE — CLIENT vs SERVEUR

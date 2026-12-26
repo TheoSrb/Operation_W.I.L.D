@@ -535,7 +535,8 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                                 entity instanceof net.tiew.operationWild.entity.animals.aquatic.WhaleEntity voyagingWhale
                                         && voyagingWhale.startVoyage(player);
                         case OWAttackIds.ORANGUTAN_ULTIMATE, OWAttackIds.VULTURE_ULTIMATE,
-                             OWAttackIds.CASSOWARY_SECONDARY, OWAttackIds.CASSOWARY_ULTIMATE -> false;
+                             OWAttackIds.CASSOWARY_SECONDARY, OWAttackIds.CASSOWARY_ULTIMATE,
+                             OWAttackIds.PRAYING_MANTIS_SECONDARY, OWAttackIds.PRAYING_MANTIS_ULTIMATE -> false;
                         default -> true;
                     };
 

@@ -29,6 +29,8 @@ public class OWItemTagProvider extends ItemTagsProvider {
         copy(OWTags.Blocks.REDWOOD_LOGS, OWTags.Items.REDWOOD_LOGS);
         tag(ItemTags.LOGS_THAT_BURN).addTag(OWTags.Items.REDWOOD_LOGS);
         tag(ItemTags.PLANKS).add(OWBlocks.REDWOOD_PLANKS.get().asItem());
+        tag(ItemTags.STAIRS).add(OWBlocks.SMOOTH_IVORY_STAIRS.get().asItem()).add(OWBlocks.IVORY_BRICK_STAIRS.get().asItem());
+        tag(ItemTags.SLABS).add(OWBlocks.SMOOTH_IVORY_SLAB.get().asItem()).add(OWBlocks.IVORY_BRICK_SLAB.get().asItem());
         tag(ItemTags.WOODEN_STAIRS).add(OWBlocks.REDWOOD_STAIRS.get().asItem());
         tag(ItemTags.WOODEN_SLABS).add(OWBlocks.REDWOOD_SLAB.get().asItem());
         tag(ItemTags.WOODEN_FENCES).add(OWBlocks.REDWOOD_FENCE.get().asItem());
@@ -168,13 +170,19 @@ public class OWItemTagProvider extends ItemTagsProvider {
 
 
 
-        tag(ItemTags.ARROWS)
+        tag(OWTags.Items.IVORY_BOW_ARROWS)
                 .add(OWItems.TRANQUILIZER_ARROW.get())
                 .add(OWItems.VENOMOUS_ARROW.get());
 
 
 
+        tag(ItemTags.FOOT_ARMOR_ENCHANTABLE).add(OWItems.SHARK_FLIPPERS.get());
+        tag(ItemTags.EQUIPPABLE_ENCHANTABLE).add(OWItems.SHARK_FLIPPERS.get());
+        tag(ItemTags.BOW_ENCHANTABLE).add(OWItems.IVORY_BOW.get());
+        tag(Tags.Items.TOOLS_BOW).add(OWItems.IVORY_BOW.get());
+        tag(Tags.Items.TOOLS_SHIELD).add(OWItems.REPTILIAN_SHIELD.get());
         tag(ItemTags.SWORDS)
+                .add(OWItems.DOUBLE_MANTIS_BLADE.get())
                 .add(OWItems.JADE_SWORD.get())
                 .add(OWItems.RUBY_SWORD.get())
                 .add(OWItems.REPTILIAN_DAGGER.get());
@@ -189,23 +197,28 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(OWItems.RUBY_SHOVEL.get());
         tag(ItemTags.HOES)
                 .add(OWItems.PRIMITIVE_SICKLE.get())
+                .add(OWItems.MANTIS_SICKLE.get())
                 .add(OWItems.JADE_HOE.get())
                 .add(OWItems.RUBY_HOE.get());
 
 
         tag(ItemTags.HEAD_ARMOR)
+                .add(OWItems.CHITIN_HELMET.get())
                 .add(OWItems.JADE_HELMET.get())
                 .add(OWItems.CAMOUFLAGE_HELMET.get())
                 .add(OWItems.PRIMITIVE_DIVING_HELMET.get());
         tag(ItemTags.CHEST_ARMOR)
+                .add(OWItems.CHITIN_CHESTPLATE.get())
                 .add(OWItems.JADE_CHESTPLATE.get())
                 .add(OWItems.CAMOUFLAGE_CHESTPLATE.get())
                 .add(OWItems.PRIMITIVE_DIVING_CHESTPLATE.get());
         tag(ItemTags.LEG_ARMOR)
+                .add(OWItems.CHITIN_LEGGINGS.get())
                 .add(OWItems.JADE_LEGGINGS.get())
                 .add(OWItems.CAMOUFLAGE_LEGGINGS.get())
                 .add(OWItems.PRIMITIVE_DIVING_LEGGINGS.get());
         tag(ItemTags.FOOT_ARMOR)
+                .add(OWItems.CHITIN_BOOTS.get())
                 .add(OWItems.JADE_BOOTS.get())
                 .add(OWItems.CAMOUFLAGE_BOOTS.get())
                 .add(OWItems.PRIMITIVE_DIVING_BOOTS.get());
@@ -213,18 +226,28 @@ public class OWItemTagProvider extends ItemTagsProvider {
 
 
         tag(ItemTags.DURABILITY_ENCHANTABLE)
+                .add(OWItems.DOUBLE_MANTIS_BLADE.get())
+                .add(OWItems.IVORY_BOW.get())
+                .add(OWItems.REPTILIAN_SHIELD.get())
+                .add(OWItems.CONDOR_GLIDER.get())
+                .add(OWItems.SHARK_FLIPPERS.get())
                 .add(OWItems.PRIMITIVE_SPEAR.get())
                 .add(OWItems.PRIMITIVE_BOOMERANG.get())
                 .add(OWItems.PRIMITIVE_ELECTRIC_MACE.get())
+                .add(OWItems.PRIMITIVE_HAMMER.get())
                 .add(OWItems.PRIMITIVE_SICKLE.get())
+                .add(OWItems.MANTIS_SICKLE.get())
                 .add(OWItems.PRIMITIVE_SLINGSHOT.get())
                 .add(OWItems.MAYA_BLOWPIPE.get())
                 .add(OWItems.REPTILIAN_DAGGER.get());
         tag(ItemTags.WEAPON_ENCHANTABLE)
+                .add(OWItems.DOUBLE_MANTIS_BLADE.get())
                 .add(OWItems.PRIMITIVE_SPEAR.get())
                 .add(OWItems.PRIMITIVE_BOOMERANG.get())
                 .add(OWItems.PRIMITIVE_ELECTRIC_MACE.get())
+                .add(OWItems.PRIMITIVE_HAMMER.get())
                 .add(OWItems.PRIMITIVE_SICKLE.get())
+                .add(OWItems.MANTIS_SICKLE.get())
                 .add(OWItems.PRIMITIVE_SLINGSHOT.get())
                 .add(OWItems.MAYA_BLOWPIPE.get())
                 .add(OWItems.JADE_SWORD.get())
@@ -239,6 +262,11 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(OWItems.JADE_HOE.get())
                 .add(OWItems.RUBY_HOE.get());
         tag(ItemTags.ARMOR_ENCHANTABLE)
+                .add(OWItems.CHITIN_HELMET.get())
+                .add(OWItems.CHITIN_CHESTPLATE.get())
+                .add(OWItems.CHITIN_LEGGINGS.get())
+                .add(OWItems.CHITIN_BOOTS.get())
+                .add(OWItems.SHARK_FLIPPERS.get())
                 .add(OWItems.JADE_CHESTPLATE.get())
                 .add(OWItems.CAMOUFLAGE_CHESTPLATE.get())
                 .add(OWItems.JADE_BOOTS.get())
@@ -253,6 +281,59 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(OWItems.PRIMITIVE_DIVING_BOOTS.get());
 
         tag(Tags.Items.FOODS)
+                .add(OWItems.ALPINE_BERRIES.get())
+                .add(OWItems.BAOBAB_FRUIT.get())
+                .add(OWItems.DRAGON_FRUIT.get())
+                .add(OWItems.OPEN_DRAGON_FRUIT.get())
+                .add(OWItems.MANGO.get())
+                .add(OWItems.BANANA.get())
+                .add(OWItems.WHALE_GREASE.get())
+                .add(OWItems.RAW_LION.get())
+                .add(OWItems.RAW_GORILLA.get())
+                .add(OWItems.RAW_ORANGUTAN.get())
+                .add(OWItems.RAW_RED_PANDA.get())
+                .add(OWItems.RAW_SLOTH.get())
+                .add(OWItems.RAW_MOLE.get())
+                .add(OWItems.RAW_FENNEC.get())
+                .add(OWItems.RAW_HIPPOPOTAMUS.get())
+                .add(OWItems.RAW_CROCODILE.get())
+                .add(OWItems.RAW_KOMODO_DRAGON.get())
+                .add(OWItems.RAW_CHAMELEON.get())
+                .add(OWItems.RAW_PRAYING_MANTIS.get())
+                .add(OWItems.RAW_CASSOWARY.get())
+                .add(OWItems.RAW_CONDOR.get())
+                .add(OWItems.RAW_VULTURE.get())
+                .add(OWItems.RAW_TOUCAN.get())
+                .add(OWItems.RAW_WALRUS.get())
+                .add(OWItems.RAW_ORCA.get())
+                .add(OWItems.RAW_WHALE.get())
+                .add(OWItems.RAW_COLOSSAL_SQUID.get())
+                .add(OWItems.RAW_HAMMERHEAD_SHARK.get())
+                .add(OWItems.RAW_MANTA.get())
+                .add(OWItems.RAW_OARFISH.get())
+                .add(OWItems.COOKED_LION.get())
+                .add(OWItems.COOKED_GORILLA.get())
+                .add(OWItems.COOKED_ORANGUTAN.get())
+                .add(OWItems.COOKED_RED_PANDA.get())
+                .add(OWItems.COOKED_SLOTH.get())
+                .add(OWItems.COOKED_MOLE.get())
+                .add(OWItems.COOKED_FENNEC.get())
+                .add(OWItems.COOKED_HIPPOPOTAMUS.get())
+                .add(OWItems.COOKED_CROCODILE.get())
+                .add(OWItems.COOKED_KOMODO_DRAGON.get())
+                .add(OWItems.COOKED_CHAMELEON.get())
+                .add(OWItems.COOKED_PRAYING_MANTIS.get())
+                .add(OWItems.COOKED_CASSOWARY.get())
+                .add(OWItems.COOKED_CONDOR.get())
+                .add(OWItems.COOKED_VULTURE.get())
+                .add(OWItems.COOKED_TOUCAN.get())
+                .add(OWItems.COOKED_WALRUS.get())
+                .add(OWItems.COOKED_ORCA.get())
+                .add(OWItems.COOKED_WHALE.get())
+                .add(OWItems.COOKED_COLOSSAL_SQUID.get())
+                .add(OWItems.COOKED_HAMMERHEAD_SHARK.get())
+                .add(OWItems.COOKED_MANTA.get())
+                .add(OWItems.COOKED_OARFISH.get())
                 .add(OWItems.RAW_ELEPHANT.get())
                 .add(OWItems.RAW_GIRAFFE.get())
                 .add(OWItems.RAW_HYENA.get())
@@ -274,6 +355,26 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(OWItems.SAVAGE_BERRIES.get());
 
         tag(Tags.Items.FOODS_RAW_MEAT)
+                .add(OWItems.RAW_LION.get())
+                .add(OWItems.RAW_GORILLA.get())
+                .add(OWItems.RAW_ORANGUTAN.get())
+                .add(OWItems.RAW_RED_PANDA.get())
+                .add(OWItems.RAW_SLOTH.get())
+                .add(OWItems.RAW_MOLE.get())
+                .add(OWItems.RAW_FENNEC.get())
+                .add(OWItems.RAW_HIPPOPOTAMUS.get())
+                .add(OWItems.RAW_CROCODILE.get())
+                .add(OWItems.RAW_KOMODO_DRAGON.get())
+                .add(OWItems.RAW_CHAMELEON.get())
+                .add(OWItems.RAW_PRAYING_MANTIS.get())
+                .add(OWItems.RAW_CASSOWARY.get())
+                .add(OWItems.RAW_CONDOR.get())
+                .add(OWItems.RAW_VULTURE.get())
+                .add(OWItems.RAW_TOUCAN.get())
+                .add(OWItems.RAW_WALRUS.get())
+                .add(OWItems.RAW_ORCA.get())
+                .add(OWItems.RAW_WHALE.get())
+                .add(OWItems.RAW_COLOSSAL_SQUID.get())
                 .add(OWItems.RAW_ELEPHANT.get())
                 .add(OWItems.RAW_GIRAFFE.get())
                 .add(OWItems.RAW_HYENA.get())
@@ -285,6 +386,26 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(OWItems.RAW_BOA.get());
 
         tag(Tags.Items.FOODS_COOKED_MEAT)
+                .add(OWItems.COOKED_LION.get())
+                .add(OWItems.COOKED_GORILLA.get())
+                .add(OWItems.COOKED_ORANGUTAN.get())
+                .add(OWItems.COOKED_RED_PANDA.get())
+                .add(OWItems.COOKED_SLOTH.get())
+                .add(OWItems.COOKED_MOLE.get())
+                .add(OWItems.COOKED_FENNEC.get())
+                .add(OWItems.COOKED_HIPPOPOTAMUS.get())
+                .add(OWItems.COOKED_CROCODILE.get())
+                .add(OWItems.COOKED_KOMODO_DRAGON.get())
+                .add(OWItems.COOKED_CHAMELEON.get())
+                .add(OWItems.COOKED_PRAYING_MANTIS.get())
+                .add(OWItems.COOKED_CASSOWARY.get())
+                .add(OWItems.COOKED_CONDOR.get())
+                .add(OWItems.COOKED_VULTURE.get())
+                .add(OWItems.COOKED_TOUCAN.get())
+                .add(OWItems.COOKED_WALRUS.get())
+                .add(OWItems.COOKED_ORCA.get())
+                .add(OWItems.COOKED_WHALE.get())
+                .add(OWItems.COOKED_COLOSSAL_SQUID.get())
                 .add(OWItems.COOKED_ELEPHANT.get())
                 .add(OWItems.COOKED_GIRAFFE.get())
                 .add(OWItems.COOKED_HYENA.get())
@@ -296,6 +417,46 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(OWItems.COOKED_BOA.get());
 
         tag(ItemTags.MEAT)
+                .add(OWItems.RAW_LION.get())
+                .add(OWItems.RAW_GORILLA.get())
+                .add(OWItems.RAW_ORANGUTAN.get())
+                .add(OWItems.RAW_RED_PANDA.get())
+                .add(OWItems.RAW_SLOTH.get())
+                .add(OWItems.RAW_MOLE.get())
+                .add(OWItems.RAW_FENNEC.get())
+                .add(OWItems.RAW_HIPPOPOTAMUS.get())
+                .add(OWItems.RAW_CROCODILE.get())
+                .add(OWItems.RAW_KOMODO_DRAGON.get())
+                .add(OWItems.RAW_CHAMELEON.get())
+                .add(OWItems.RAW_PRAYING_MANTIS.get())
+                .add(OWItems.RAW_CASSOWARY.get())
+                .add(OWItems.RAW_CONDOR.get())
+                .add(OWItems.RAW_VULTURE.get())
+                .add(OWItems.RAW_TOUCAN.get())
+                .add(OWItems.RAW_WALRUS.get())
+                .add(OWItems.RAW_ORCA.get())
+                .add(OWItems.RAW_WHALE.get())
+                .add(OWItems.RAW_COLOSSAL_SQUID.get())
+                .add(OWItems.COOKED_LION.get())
+                .add(OWItems.COOKED_GORILLA.get())
+                .add(OWItems.COOKED_ORANGUTAN.get())
+                .add(OWItems.COOKED_RED_PANDA.get())
+                .add(OWItems.COOKED_SLOTH.get())
+                .add(OWItems.COOKED_MOLE.get())
+                .add(OWItems.COOKED_FENNEC.get())
+                .add(OWItems.COOKED_HIPPOPOTAMUS.get())
+                .add(OWItems.COOKED_CROCODILE.get())
+                .add(OWItems.COOKED_KOMODO_DRAGON.get())
+                .add(OWItems.COOKED_CHAMELEON.get())
+                .add(OWItems.COOKED_PRAYING_MANTIS.get())
+                .add(OWItems.COOKED_CASSOWARY.get())
+                .add(OWItems.COOKED_CONDOR.get())
+                .add(OWItems.COOKED_VULTURE.get())
+                .add(OWItems.COOKED_TOUCAN.get())
+                .add(OWItems.COOKED_WALRUS.get())
+                .add(OWItems.COOKED_ORCA.get())
+                .add(OWItems.COOKED_WHALE.get())
+                .add(OWItems.COOKED_COLOSSAL_SQUID.get())
                 .add(OWItems.RAW_ELEPHANT.get())
                 .add(OWItems.RAW_GIRAFFE.get())
                 .add(OWItems.RAW_HYENA.get())
@@ -314,6 +475,35 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(OWItems.COOKED_KODIAK.get())
                 .add(OWItems.COOKED_TIGER.get())
                 .add(OWItems.COOKED_BOA.get());
+
+        tag(Tags.Items.FOODS_RAW_FISH)
+                .add(OWItems.RAW_HAMMERHEAD_SHARK.get())
+                .add(OWItems.RAW_MANTA.get())
+                .add(OWItems.RAW_OARFISH.get());
+
+        tag(Tags.Items.FOODS_COOKED_FISH)
+                .add(OWItems.COOKED_HAMMERHEAD_SHARK.get())
+                .add(OWItems.COOKED_MANTA.get())
+                .add(OWItems.COOKED_OARFISH.get());
+
+        tag(ItemTags.FISHES)
+                .add(OWItems.RAW_HAMMERHEAD_SHARK.get())
+                .add(OWItems.COOKED_HAMMERHEAD_SHARK.get())
+                .add(OWItems.RAW_MANTA.get())
+                .add(OWItems.COOKED_MANTA.get())
+                .add(OWItems.RAW_OARFISH.get())
+                .add(OWItems.COOKED_OARFISH.get());
+
+        tag(Tags.Items.FOODS_FRUIT)
+                .add(OWItems.DATES.get())
+                .add(OWItems.BAOBAB_FRUIT.get())
+                .add(OWItems.DRAGON_FRUIT.get())
+                .add(OWItems.OPEN_DRAGON_FRUIT.get())
+                .add(OWItems.MANGO.get())
+                .add(OWItems.BANANA.get());
+
+        tag(Tags.Items.FOODS_BERRY)
+                .add(OWItems.ALPINE_BERRIES.get());
 
         tag(Tags.Items.FOODS_VEGETABLE)
                 .add(OWItems.SAVAGE_BERRIES.get());
@@ -500,6 +690,12 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(Items.SALMON);
 
         tag(OWTags.Items.TARANTULA_FOOD)
+                .add(Items.SPIDER_EYE)
+                .add(Items.FERMENTED_SPIDER_EYE)
+                .add(Items.CHICKEN)
+                .add(Items.RABBIT);
+
+        tag(OWTags.Items.PRAYING_MANTIS_FOOD)
                 .add(Items.SPIDER_EYE)
                 .add(Items.FERMENTED_SPIDER_EYE)
                 .add(Items.CHICKEN)

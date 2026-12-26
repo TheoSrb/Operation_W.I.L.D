@@ -469,7 +469,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
 
     @Override
     public Item acceptSaddle() {
-        return OWItems.TIGER_SADDLE.get();
+        return OWItems.COLOSSAL_SQUID_SADDLE.get();
     }
 
     @Override

@@ -46,6 +46,7 @@ public final class OWRitualRules {
             Map.entry("giraffe", 2),
             Map.entry("boa", 2),
             Map.entry("cassowary", 2),
+            Map.entry("praying_mantis", 2),
             Map.entry("kangaroo", 2),
             Map.entry("manta", 2),
             Map.entry("oarfish", 2),

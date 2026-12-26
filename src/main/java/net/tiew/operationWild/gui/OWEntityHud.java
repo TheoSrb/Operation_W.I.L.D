@@ -181,6 +181,7 @@ public class OWEntityHud {
             case "HammerheadSharkEntity": return 28;
             case "KomodoDragonEntity": return 26;
             case "CassowaryEntity": return 22;
+            case "PrayingMantisEntity": return 35;
             case "RhinocerosEntity": return 19;
             case "VultureEntity": return 24;
             case "ToucanEntity": return 23;
@@ -255,6 +256,8 @@ public class OWEntityHud {
             return new EntityIconData(161, 170, 24, 31, -(24 / 2), -22);
         } else if (type == OWEntityRegistry.CASSOWARY.get()) {
             return new EntityIconData(207, 170, 10, 19, -(10 / 2), -10);
+        } else if (type == OWEntityRegistry.PRAYING_MANTIS.get()) {
+            return new EntityIconData(85, 0, 17, 23, -(17 / 2), -14);
         } else if (type == OWEntityRegistry.KOMODO_DRAGON.get()) {
             return new EntityIconData(208, 125, 18, 9, -(18 / 2), 0);
         } else if (type == OWEntityRegistry.WHALE.get()) {

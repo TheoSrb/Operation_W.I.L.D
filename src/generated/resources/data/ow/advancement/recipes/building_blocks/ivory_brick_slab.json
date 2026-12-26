@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ivory_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:ivory_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:ivory_brick_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ivory_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:ivory_brick_slab"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft:patch_berry_bush",
+  "feature": "ow:alpine_berry_bush",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

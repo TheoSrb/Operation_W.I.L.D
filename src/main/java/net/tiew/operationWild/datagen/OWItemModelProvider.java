@@ -54,10 +54,15 @@ public class OWItemModelProvider extends ItemModelProvider {
 
 
         basicItem(OWItems.SAVAGE_BERRIES.get());
+        basicItem(OWItems.ALPINE_BERRIES.get());
+        basicItem(OWItems.BAOBAB_FRUIT.get());
+        basicItem(OWItems.DRAGON_FRUIT.get());
+        basicItem(OWItems.OPEN_DRAGON_FRUIT.get());
+        basicItem(OWItems.MANGO.get());
+        bananaItem();
 
         basicItem(OWItems.JADE.get());
         basicItem(OWItems.RUBY.get());
-        basicItem(OWItems.PLATINUM_INGOT.get());
 
         basicItem(OWItems.BATTERY.get());
         basicItem(OWItems.HULL_REINFORCEMENT_MODULE_1.get());
@@ -78,8 +83,8 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.CHARGING_STATION_MODULE.get());
         basicItem(OWItems.OXYGEN_HALO_MODULE.get());
         basicItem(OWItems.MOTHER_BEACON_MODULE.get());
-        basicItem(OWItems.HORIZONTAL_BOOST_MODULE.get());
         basicItem(OWItems.CAPACITOR_MODULE.get());
+        basicItem(OWItems.DOUBLE_JUMP_MODULE.get());
         basicItem(OWItems.HEAVY_SOLES_MODULE.get());
         basicItem(OWItems.TERRAIN_SCANNER_MODULE.get());
 
@@ -95,11 +100,12 @@ public class OWItemModelProvider extends ItemModelProvider {
         handheldItem(OWItems.RUBY_SHOVEL);
         handheldItem(OWItems.RUBY_HOE);
 
-        handheldItem(OWItems.PLATINUM_PLATED_RUBY_SWORD);
 
         handheldItem(OWItems.PRIMITIVE_SLINGSHOT);
         handheldItem(OWItems.PRIMITIVE_BOOMERANG);
         handheldItem(OWItems.PRIMITIVE_SICKLE);
+        handheldItem(OWItems.MANTIS_SICKLE);
+        handheldItem(OWItems.PRIMITIVE_HAMMER);
         handheldItem(OWItems.MAYA_BLOWPIPE);
         rifleItem(OWItems.SYRINGE_RIFLE, "primitive_syringe_rifle");
         rifleItem(OWItems.SYRINGE_RIFLE_SPY_GLASS, "primitive_syringe_rifle_spy_glass");
@@ -121,10 +127,52 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.VENOMOUS_GLANDS.get());
         basicItem(OWItems.PEACOCK_FEATHER.get());
         basicItem(OWItems.SHARK_FIN.get());
+        basicItem(OWItems.HOOKED_TENTACLE.get());
+        basicItem(OWItems.HAMMERHEAD_SHARK_HEAD.get());
+        basicItem(OWItems.LION_FUR.get());
+        basicItem(OWItems.SCAVENGER_BEAK.get());
+        basicItem(OWItems.KERATIN.get());
+        basicItem(OWItems.MANTIS_WING.get());
+        basicItem(OWItems.ORCA_FIN.get());
+        basicItem(OWItems.PRIMATE_HAND.get());
+        basicItem(OWItems.MANTA_STING.get());
+        basicItem(OWItems.FELINE_CLAW.get());
+        basicItem(OWItems.BOA_SHED.get());
+        basicItem(OWItems.CHAMELEON_ESSENCE.get());
+        basicItem(OWItems.PORCUPINE_QUILL.get());
+        basicItem(OWItems.SPIDER_CRAB_CLAW.get());
+        basicItem(OWItems.SQUIRREL_HIDE.get());
+        basicItem(OWItems.CENTIPEDE_CARAPACE.get());
+        basicItem(OWItems.CHAMELEON_TONGUE.get());
+        basicItem(OWItems.FLAMINGO_FEATHER.get());
+        basicItem(OWItems.SCORPION_CLAW.get());
+        basicItem(OWItems.SCORPION_STINGER.get());
+        basicItem(OWItems.BATHYNOMUS_SHELL.get());
+        basicItem(OWItems.OWL_EYE.get());
         basicItem(OWItems.STINGING_FILAMENT.get());
         basicItem(OWItems.BIOLUMINESCENT_JELLY.get());
         basicItem(OWItems.KODIAK_COAT.get());
         basicItem(OWItems.CROCODILE_SCALE.get());
+        basicItem(OWItems.CONDOR_FEATHER.get());
+        basicItem(OWItems.TOUCAN_BEAK.get());
+        basicItem(OWItems.CHITIN.get());
+        basicItem(OWItems.MANTIS_ARM.get());
+        basicItem(OWItems.WHALE_GREASE.get());
+        basicItem(OWItems.GIRAFFE_HIDE.get());
+        basicItem(OWItems.THICK_LEATHER.get());
+        basicItem(OWItems.VERY_THICK_LEATHER.get());
+        basicItem(OWItems.GIANT_BONE.get());
+        basicItem(OWItems.MOOSE_ANTLER.get());
+        basicItem(OWItems.LION_HEART.get());
+        basicItem(OWItems.FENNEC_EAR.get());
+        basicItem(OWItems.KANGAROO_FOOT.get());
+        basicItem(OWItems.TUSK.get());
+        basicItem(OWItems.COLOSSAL_SQUID_EYE.get());
+        basicItem(OWItems.MOLE_CLAW.get());
+        basicItem(OWItems.CASSOWARY_SPUR.get());
+        basicItem(OWItems.TOPAZ.get());
+        basicItem(OWItems.ANGLERFISH_LANTERN.get());
+        basicItem(OWItems.TARANTULA_LEG.get());
 
         basicItem(OWItems.ANIMAL_SOUL.get());
 
@@ -138,6 +186,22 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.ELEPHANT_SADDLE.get());
         basicItem(OWItems.CROCODILE_SADDLE.get());
         basicItem(OWItems.ORCA_SADDLE.get());
+        basicItem(OWItems.CASSOWARY_SADDLE.get());
+        basicItem(OWItems.COLOSSAL_SQUID_SADDLE.get());
+        basicItem(OWItems.CONDOR_SADDLE.get());
+        basicItem(OWItems.GIRAFFE_SADDLE.get());
+        basicItem(OWItems.HAMMERHEAD_SHARK_SADDLE.get());
+        basicItem(OWItems.HIPPOPOTAMUS_SADDLE.get());
+        basicItem(OWItems.KANGAROO_SADDLE.get());
+        basicItem(OWItems.KOMODO_DRAGON_SADDLE.get());
+        basicItem(OWItems.LION_SADDLE.get());
+        basicItem(OWItems.MANTA_SADDLE.get());
+        basicItem(OWItems.OARFISH_SADDLE.get());
+        basicItem(OWItems.ORANGUTAN_SADDLE.get());
+        basicItem(OWItems.PRAYING_MANTIS_SADDLE.get());
+        basicItem(OWItems.RHINOCEROS_SADDLE.get());
+        basicItem(OWItems.WALRUS_SADDLE.get());
+        basicItem(OWItems.WHALE_SADDLE.get());
         basicItem(OWItems.BOXING_GLOVES.get());
 
         trimmedArmorItem(OWItems.CAMOUFLAGE_HELMET);
@@ -146,6 +210,12 @@ public class OWItemModelProvider extends ItemModelProvider {
         trimmedArmorItem(OWItems.CAMOUFLAGE_BOOTS);
 
         regularArmorItem(OWItems.RESURRECTION_AMULET);
+
+        trimmedArmorItem(OWItems.CHITIN_HELMET);
+        trimmedArmorItem(OWItems.CHITIN_CHESTPLATE);
+        trimmedArmorItem(OWItems.CHITIN_LEGGINGS);
+        trimmedArmorItem(OWItems.CHITIN_BOOTS);
+        regularArmorItem(OWItems.SHARK_FLIPPERS);
 
         regularArmorItem(OWItems.PRIMITIVE_DIVING_HELMET);
         regularArmorItem(OWItems.PRIMITIVE_DIVING_CHESTPLATE);
@@ -183,6 +253,52 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.COOKED_KANGAROO.get());
         basicItem(OWItems.RAW_RHINOCEROS.get());
         basicItem(OWItems.COOKED_RHINOCEROS.get());
+        basicItem(OWItems.RAW_LION.get());
+        basicItem(OWItems.COOKED_LION.get());
+        basicItem(OWItems.RAW_GORILLA.get());
+        basicItem(OWItems.COOKED_GORILLA.get());
+        basicItem(OWItems.RAW_ORANGUTAN.get());
+        basicItem(OWItems.COOKED_ORANGUTAN.get());
+        basicItem(OWItems.RAW_RED_PANDA.get());
+        basicItem(OWItems.COOKED_RED_PANDA.get());
+        basicItem(OWItems.RAW_SLOTH.get());
+        basicItem(OWItems.COOKED_SLOTH.get());
+        basicItem(OWItems.RAW_MOLE.get());
+        basicItem(OWItems.COOKED_MOLE.get());
+        basicItem(OWItems.RAW_FENNEC.get());
+        basicItem(OWItems.COOKED_FENNEC.get());
+        basicItem(OWItems.RAW_HIPPOPOTAMUS.get());
+        basicItem(OWItems.COOKED_HIPPOPOTAMUS.get());
+        basicItem(OWItems.RAW_CROCODILE.get());
+        basicItem(OWItems.COOKED_CROCODILE.get());
+        basicItem(OWItems.RAW_KOMODO_DRAGON.get());
+        basicItem(OWItems.COOKED_KOMODO_DRAGON.get());
+        basicItem(OWItems.RAW_CHAMELEON.get());
+        basicItem(OWItems.COOKED_CHAMELEON.get());
+        basicItem(OWItems.RAW_PRAYING_MANTIS.get());
+        basicItem(OWItems.COOKED_PRAYING_MANTIS.get());
+        basicItem(OWItems.RAW_CASSOWARY.get());
+        basicItem(OWItems.COOKED_CASSOWARY.get());
+        basicItem(OWItems.RAW_CONDOR.get());
+        basicItem(OWItems.COOKED_CONDOR.get());
+        basicItem(OWItems.RAW_VULTURE.get());
+        basicItem(OWItems.COOKED_VULTURE.get());
+        basicItem(OWItems.RAW_TOUCAN.get());
+        basicItem(OWItems.COOKED_TOUCAN.get());
+        basicItem(OWItems.RAW_WALRUS.get());
+        basicItem(OWItems.COOKED_WALRUS.get());
+        basicItem(OWItems.RAW_ORCA.get());
+        basicItem(OWItems.COOKED_ORCA.get());
+        basicItem(OWItems.RAW_WHALE.get());
+        basicItem(OWItems.COOKED_WHALE.get());
+        basicItem(OWItems.RAW_COLOSSAL_SQUID.get());
+        basicItem(OWItems.COOKED_COLOSSAL_SQUID.get());
+        basicItem(OWItems.RAW_HAMMERHEAD_SHARK.get());
+        basicItem(OWItems.COOKED_HAMMERHEAD_SHARK.get());
+        basicItem(OWItems.RAW_MANTA.get());
+        basicItem(OWItems.COOKED_MANTA.get());
+        basicItem(OWItems.RAW_OARFISH.get());
+        basicItem(OWItems.COOKED_OARFISH.get());
 
         simpleBlockItemBlockTexture(OWBlocks.CAMELLIA);
         simpleBlockItemBlockTexture(OWBlocks.LAVENDER);
@@ -219,6 +335,7 @@ public class OWItemModelProvider extends ItemModelProvider {
         withExistingParent(OWItems.TOUCAN_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.KOMODO_DRAGON_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.CASSOWARY_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(OWItems.PRAYING_MANTIS_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.COLOSSAL_SQUID_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
 
 
@@ -394,6 +511,20 @@ public class OWItemModelProvider extends ItemModelProvider {
                                 ResourceLocation.fromNamespaceAndPath(MOD_ID,
                                         "item/" + itemRegistryObject.getId().getPath()));
             });
+        }
+    }
+
+    private void bananaItem() {
+        ItemModelBuilder banana = withExistingParent(OWItems.BANANA.getId().getPath(), "minecraft:item/generated")
+                .texture("layer0", ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "item/banana_green"));
+        for (net.tiew.operationWild.item.custom.BananaItem.Ripeness ripeness : net.tiew.operationWild.item.custom.BananaItem.Ripeness.values()) {
+            if (ripeness == net.tiew.operationWild.item.custom.BananaItem.Ripeness.GREEN) continue;
+            String name = "banana_" + ripeness.getId();
+            banana.override()
+                    .predicate(ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "ripeness"), ripeness.getModelValue())
+                    .model(withExistingParent(name, "minecraft:item/generated")
+                            .texture("layer0", ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "item/" + name)))
+                    .end();
         }
     }
 

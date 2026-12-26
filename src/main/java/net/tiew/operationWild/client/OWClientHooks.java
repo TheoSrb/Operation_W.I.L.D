@@ -85,6 +85,11 @@ public final class OWClientHooks {
                 new net.tiew.operationWild.networking.packets.to_server.OrangutanCanopyPacket(mode, face, event));
     }
 
+    public static void sendMantisCling(int mode, org.joml.Quaternionf orientation, int event) {
+        net.tiew.operationWild.networking.OWNetworkHandler.sendToServer(
+                new net.tiew.operationWild.networking.packets.to_server.MantisClingPacket(mode, orientation, event));
+    }
+
     public static void sendGlide(int action) {
         net.tiew.operationWild.networking.OWNetworkHandler.sendToServer(
                 new net.tiew.operationWild.networking.packets.to_server.OWGlidePacket(action));

@@ -1,4 +1,5 @@
-// 1.21	2026-12-23T21:13:38.32222	Block States: ow
+// 1.21	2026-12-26T17:09:28.3035022	Block States: ow
+e64bec07bea19f793540bf7fa7abde8390e9f6d4 assets/ow/blockstates/alpine_berry_bush.json
 953fb6eaf325b35f92dc7e42a201d01ff88ca950 assets/ow/blockstates/baobab_button.json
 d00b50583e8349b6ddad65db819c8be99aab820c assets/ow/blockstates/baobab_door.json
 716ca1bd546ad83535fcb60e69988cbf555e8abe assets/ow/blockstates/baobab_fence.json
@@ -17,6 +18,8 @@ d64191c401ae362ac8b49ea72858d4de59d539e7 assets/ow/blockstates/baobab_wall_hangi
 38d838d186eca93d59b4198ff526e6b8c55cc39f assets/ow/blockstates/baobab_wall_sign.json
 05502a30f3ce4f656c49e95a9854c0da953287cc assets/ow/blockstates/baobab_wood.json
 ceaa355b5caf44fa63b88de4f2aac0935a35e399 assets/ow/blockstates/camellia.json
+29f2db9b8fa0d883b23ba94a4ca13cf5e97ea509 assets/ow/blockstates/chiseled_ivory_block.json
+0504ec49260e72fa62a1481161ea831e19bbe144 assets/ow/blockstates/cooked_meat_block.json
 6e3eda5423dd2daa67a311c13f00a2e11049d6ce assets/ow/blockstates/cypress_button.json
 c1c89c8602d9bbb94bcb682617f7a5ca5f95b37d assets/ow/blockstates/cypress_door.json
 44dcce7deeac0232016b5b2dae077a5c38ddc2f1 assets/ow/blockstates/cypress_fence.json
@@ -37,6 +40,7 @@ f631b180c93ba92c54d46034e7ae3ec1a20e43ab assets/ow/blockstates/cypress_stairs.js
 97c69429ee2140046f20019444e84f17ab9cbeb0 assets/ow/blockstates/date_cluster.json
 9e60ddf097fd28b0f6b1e5eb55d534550e5d73db assets/ow/blockstates/deepslate_jade_ore.json
 9d2d0ce3d34e6d961ee83222f20c8c6fb808caf5 assets/ow/blockstates/deepslate_ruby_ore.json
+3ab8d83388c7971783dacd2cd195ea2d7f4047e8 assets/ow/blockstates/deepslate_topaz_ore.json
 f8e0d6aa602bfe692681d0f3c6079d6f23069c90 assets/ow/blockstates/dna_analyser.json
 a2a57c849a78f43fd4b5e3eee8b726a0f3eb1b6b assets/ow/blockstates/ebony_button.json
 87c772ebbe5a92b0f4d1545a01a499faca7b2999 assets/ow/blockstates/ebony_door.json
@@ -56,6 +60,12 @@ c3eb9d78faafb037a1d173ea222797b579568e0e assets/ow/blockstates/ebony_wall_hangin
 a64d45a052a64c0b777d70edb55784ccae585775 assets/ow/blockstates/ebony_wall_sign.json
 5f5618227e56dfb8c62ae2fdca132a25fe74f1fe assets/ow/blockstates/ebony_wood.json
 368975747be69333cdecfed84620e4752372357a assets/ow/blockstates/glowing_kelp.json
+e8759050c5c56271c6631b6f22d68fedc681872c assets/ow/blockstates/ivory_block.json
+a8de28b813711fd64094c5c800e4581078755cee assets/ow/blockstates/ivory_bricks.json
+8c56cd2210591faaa2e91d84b0a76ce9cbe99f10 assets/ow/blockstates/ivory_brick_slab.json
+a232a2fadee3d4eaacede7015671f8a279ebce75 assets/ow/blockstates/ivory_brick_stairs.json
+a6f6e87fd889e4c745c36f805a53dbc69c62300e assets/ow/blockstates/ivory_frieze.json
+6ea71c85784ce67150e78647d43cc64b14a81b51 assets/ow/blockstates/ivory_pillar.json
 9b71712e69bb8e8c9a811bca39d98a17ffffb837 assets/ow/blockstates/jade_ore.json
 cc303aac433b36d9aee599780ff6963ac4b8cc98 assets/ow/blockstates/larch_button.json
 cf1b125ccb9c809293a1670cab18a81a4ccc2759 assets/ow/blockstates/larch_door.json
@@ -76,6 +86,7 @@ cd6e3ca03da6b0f77277c2a03a5750b1a80aef89 assets/ow/blockstates/larch_wall_hangin
 e8c3fb8d744f1979f871095b8621f69fd224f785 assets/ow/blockstates/larch_wood.json
 435074691ba8330a507f2a107a15745b3fe3b4e6 assets/ow/blockstates/lavender.json
 c61181eec08c93a6efe8adf7671a7a19613e85db assets/ow/blockstates/marked_mud.json
+18a479d5cc7bcc4de375f06122e429a9f6c1f6b3 assets/ow/blockstates/meat_block.json
 537aa3f9d8d994ee9af90be5ce9de60d570be59a assets/ow/blockstates/palm_button.json
 b5d30706f49a07e7826b75e0d162ebedee7ea1ac assets/ow/blockstates/palm_door.json
 c537712ce8e893a0a41e08964a1f6d206b0e607c assets/ow/blockstates/palm_fence.json
@@ -142,6 +153,9 @@ f9db0f1ef6a895c84c5b6d912420993b54790b0b assets/ow/blockstates/redwood_wall_hang
 5e6722e43cc90961708ee916a384376d4cd63c7a assets/ow/blockstates/reed.json
 da0ec9028e8f3d17e50290dd68fd95d915e63dab assets/ow/blockstates/ruby_ore.json
 a0e5b5ba4b686e003ad069a12a8d124b7127ff83 assets/ow/blockstates/savage_berry_bush.json
+0ecb2d67a62b8c1d1314a7bd3fbbad28f3a1a650 assets/ow/blockstates/smooth_ivory.json
+cd02b8162166eedfb449b8bd33e4783bae53bf4e assets/ow/blockstates/smooth_ivory_slab.json
+0383b72eea3e5669a57e4cd9c008914ba18e0c51 assets/ow/blockstates/smooth_ivory_stairs.json
 48be691971a81bf85bfe771b8ddbd3c8a0091878 assets/ow/blockstates/stripped_baobab_log.json
 e0abbda83b4e00d60beea76a5cf351c40d8f9e85 assets/ow/blockstates/stripped_baobab_wood.json
 0102714d27eba904a676d87e8b699b0b06e876c7 assets/ow/blockstates/stripped_cypress_log.json
@@ -160,6 +174,7 @@ e8e6718c603995156b3492fa57969fe1c3344b41 assets/ow/blockstates/stripped_redwood_
 7a735755f491f054cba606f2b828676dcd72ead5 assets/ow/blockstates/stripped_willow_wood.json
 43162b700e536e0b37563a4abd04cec04fe1e245 assets/ow/blockstates/tall_purple_algae.json
 63e5323b6c65e441138cc3c40cdea65ada92ca47 assets/ow/blockstates/tall_red_algae.json
+d2f1d86bfa033e7d9c28d5dfd5585f4d2f362d11 assets/ow/blockstates/topaz_ore.json
 3698b3dd3ec995f38023e7ef741fd5aac82ae068 assets/ow/blockstates/willow_button.json
 29a5d0933bff442503c2a3d2cef292b0ea238d84 assets/ow/blockstates/willow_door.json
 0dedf85d6f03aa337541796c38a7e58bc17220a7 assets/ow/blockstates/willow_fence.json
@@ -177,6 +192,10 @@ ec1a5acaaec8524c25445be7ab0517db07b636ea assets/ow/blockstates/willow_stairs.jso
 8d8819c52a5ca07d9a0b9ee45af7e29af217a374 assets/ow/blockstates/willow_wall_hanging_sign.json
 500a11cf0ac5131a90f063e1290e15d58826f94c assets/ow/blockstates/willow_wall_sign.json
 9337b9dc670b42b4f8e5f50b0613d9ffb3274940 assets/ow/blockstates/willow_wood.json
+2ba469148b7e993cfb3fb5e1340b93e34b33f8c6 assets/ow/models/block/alpine_berry_bush_stage0.json
+8638c50833c6b741b3707ec5c976b6d29c9fdf63 assets/ow/models/block/alpine_berry_bush_stage1.json
+98adc0b9c810c8cd3dc169aa794a2ca52edeeffe assets/ow/models/block/alpine_berry_bush_stage2.json
+7a0bd5371309cc4c5220997912c14cc7d0a7bd4b assets/ow/models/block/alpine_berry_bush_stage3.json
 a366112b25e886710d81bac91aed5ff038810425 assets/ow/models/block/baobab_button.json
 95df8a56035619ba492771bb24361e21b25175f1 assets/ow/models/block/baobab_button_pressed.json
 130556b7b9318ef1b3adef2e4d6ef209d4671367 assets/ow/models/block/baobab_door_bottom_left.json
@@ -213,6 +232,11 @@ e40a94a7bedece2d2c861b7baa2e2902519656e6 assets/ow/models/block/baobab_trapdoor_
 a5770ed002dd6ee0df2774b8ac9822afbf48fe1b assets/ow/models/block/baobab_wood.json
 f2e18a8003011c1a37a0ff122f7c415ea46aeb14 assets/ow/models/block/baobab_wood_horizontal.json
 6f488cb37e7a2cf1aa53eebee5646ac51635aea2 assets/ow/models/block/camellia.json
+0ca4dcbf246ad75ea3e1889d4dbc9116c67a88af assets/ow/models/block/chiseled_ivory_block.json
+d5e004d17a80bf2b43790e21062fa9dd447cef49 assets/ow/models/block/cooked_meat_block.json
+91a3685fb7921af4d2ef27db5588036510f5e819 assets/ow/models/block/cooked_meat_block_slice1.json
+cdf1b399ed5c30f6974cdd3a5d0c5b0d813f9ba6 assets/ow/models/block/cooked_meat_block_slice2.json
+25d7fa3bdd4e48c317ab2f0183f3fb195fd108c1 assets/ow/models/block/cooked_meat_block_slice3.json
 fd023287574cecfa1d95954735458b285eeced69 assets/ow/models/block/cypress_button.json
 7e5f3b787c723f5dd61c9b1837f237c8b607b232 assets/ow/models/block/cypress_button_pressed.json
 63da7c1ccb5758f9d8d86f908d9c14de10d5b04a assets/ow/models/block/cypress_door_bottom_left.json
@@ -253,6 +277,7 @@ a8e6d1e46554205de1d1135876105e86346ca095 assets/ow/models/block/cypress_wood_hor
 e5680783f116387e3f5fe236e409f7a82bdd7e50 assets/ow/models/block/date_cluster_stage2.json
 79851242e693b612d6f1f11a6feefe91ecf66c22 assets/ow/models/block/deepslate_jade_ore.json
 9580ab4ccfe449c8b2634f9a6d31ff5a3e8c0468 assets/ow/models/block/deepslate_ruby_ore.json
+602b8b1d2f0b4b8f3338489f571dc0821cfbd2d4 assets/ow/models/block/deepslate_topaz_ore.json
 c1f4e7fc0305c31c75cd9f8f0adde7be507600c3 assets/ow/models/block/dna_analyser.json
 a58ae87f6460cf39cf61d6e1195fae88899cfd49 assets/ow/models/block/ebony_button.json
 af9db302afe080e8293b68a74cce9e17b39df0ef assets/ow/models/block/ebony_button_pressed.json
@@ -292,6 +317,16 @@ b598dcf63d86abebadbf554aae0e82590e9a0603 assets/ow/models/block/ebony_trapdoor_t
 a8ea5c23896c44b6a7882fa4b0fea6be153b5ec7 assets/ow/models/block/glowing_kelp.json
 3592de6c24955a0db6e4f047cedd63e7bfa9bbf9 assets/ow/models/block/glowing_kelp_stem.json
 05a52babe8602eca242a1f2e25c9f346fbc2ceea assets/ow/models/block/glowing_kelp_tip.json
+239a1aefebb3d18edf1743557690a9d06dd511d8 assets/ow/models/block/ivory_block.json
+a01321623059521f779cb149eca5cead0fb4822b assets/ow/models/block/ivory_bricks.json
+1b82b434ab102eb7817546be38ab50efba15ea2a assets/ow/models/block/ivory_brick_slab.json
+0def1c35ecdc74a72bc53d98da8f0301db94b17a assets/ow/models/block/ivory_brick_slab_top.json
+5efaf9cf7b2546748abffcf4782c0e578ebd8e6d assets/ow/models/block/ivory_brick_stairs.json
+cbceb5cf92590e3aa39f4e39506dcdef918cd8fe assets/ow/models/block/ivory_brick_stairs_inner.json
+ec39c79b7f1892b3eca28f81d925d05ba1fda5d9 assets/ow/models/block/ivory_brick_stairs_outer.json
+c3bc70bc2f0dcea3c5dc75884b0b28963a46892e assets/ow/models/block/ivory_frieze.json
+b8f7708d9b4b9db292a6abf2d8e6214e48cd53bf assets/ow/models/block/ivory_pillar.json
+151d9176977078318a0fd3d2784b65dda9e20921 assets/ow/models/block/ivory_pillar_horizontal.json
 4b6cd070cf797369b8d604a5893400064624bd12 assets/ow/models/block/jade_ore.json
 55fe729dfdd36b934b42fc4a05360a2fcff51b0c assets/ow/models/block/larch_button.json
 3250584c829eb182fa8966d681e442f75835dbb6 assets/ow/models/block/larch_button_pressed.json
@@ -330,6 +365,10 @@ ac8b0108db852d56fc7a487a46916f3ebdf1242d assets/ow/models/block/larch_stairs.jso
 89fd91a267ca900fd4ac0a839b4c15479268de1e assets/ow/models/block/larch_wood_horizontal.json
 484c015f2f6e29726929ecb1d99beb40a4b4d480 assets/ow/models/block/lavender.json
 9c0ba8b299eb7cf7278f48ad67f328fd61ec5d15 assets/ow/models/block/marked_mud.json
+8529f99abfbd09400e18677633c6b8e5ed14dbf8 assets/ow/models/block/meat_block.json
+da4ca931e9d0844206b2ae0946334147ab59fabf assets/ow/models/block/meat_block_slice1.json
+1c3c516c3ce3bb9a1df2f5f06193ed69d1a41e37 assets/ow/models/block/meat_block_slice2.json
+888bb0eeffdd4fb98517df04406eac637cd457a9 assets/ow/models/block/meat_block_slice3.json
 3da9cb39f98736657ebf41c6510c93b578ae908a assets/ow/models/block/palm_button.json
 8b818fe1d41330b60e9c76e7d4d8907ae794e64e assets/ow/models/block/palm_button_pressed.json
 6be574523e251e219fb134df273ff803775b47e4 assets/ow/models/block/palm_door_bottom_left.json
@@ -454,6 +493,12 @@ cf800aeecdbdc3ee5745da7d130796da6e567b98 assets/ow/models/block/savage_berry_bus
 20c6597e286b4ab92d8d7af939bd0111430d3aac assets/ow/models/block/savage_berry_bush_stage1.json
 9f7ca0fec697c6d72c7b7c4fb492a9301e572fb0 assets/ow/models/block/savage_berry_bush_stage2.json
 8630b182ca552ca90cbb55482cd9292df25d4c50 assets/ow/models/block/savage_berry_bush_stage3.json
+48600d379420eb71841591b55000eb36713dcd90 assets/ow/models/block/smooth_ivory.json
+9a39b7b432a6b761d391b34beee2a59b8dbc2a49 assets/ow/models/block/smooth_ivory_slab.json
+c5770935e923bfe085f2387a8e2d07b09308636b assets/ow/models/block/smooth_ivory_slab_top.json
+37639c6cbbd9576b9793dca23fef3d809b5f5f0b assets/ow/models/block/smooth_ivory_stairs.json
+5b6c61127502434a5219b2d4ece156020e87e4ab assets/ow/models/block/smooth_ivory_stairs_inner.json
+1b13cf32aa8cc556f9878d5cda136d743be05d83 assets/ow/models/block/smooth_ivory_stairs_outer.json
 0b70ecba997220ae9ad856f11ce36331c1d3cc34 assets/ow/models/block/stripped_baobab_log.json
 e4caa8b1b2d00eaee39765cc9192b27153664fad assets/ow/models/block/stripped_baobab_log_horizontal.json
 99b1b546b7b5b491dee53e99309022f5834a6f82 assets/ow/models/block/stripped_baobab_wood.json
@@ -490,6 +535,7 @@ e897daa8d4b27087312c44a33bebb2c5810bd51a assets/ow/models/block/stripped_willow_
 dfb3fa9e276a245d08a24b3ad51fda2be0290094 assets/ow/models/block/tall_purple_algae_top.json
 929b0eff564b3e2a0e3c93ccfbfb710f8f11fe26 assets/ow/models/block/tall_red_algae_bottom.json
 28ef970fd3a73df264adae56b95699081390c35a assets/ow/models/block/tall_red_algae_top.json
+cda72b71443131f45d090f428190f877332031df assets/ow/models/block/topaz_ore.json
 b80969bff22e860e5a50dc2f5f291e2d55808433 assets/ow/models/block/willow_button.json
 df148d81e470d75a93cbff0de2398913d968c4a3 assets/ow/models/block/willow_button_pressed.json
 74fc1a78fae19da5f50a8eb6fe57062d7887f45f assets/ow/models/block/willow_door_bottom_left.json
@@ -535,6 +581,8 @@ a227b423bda7bec73c5880e70b4fe48617e3f99d assets/ow/models/item/baobab_pressure_p
 efdd491b29655a9ecd647f79b89636e2a40921e8 assets/ow/models/item/baobab_trapdoor.json
 fee7769d88bd97eff74f1b2003335450f6895de9 assets/ow/models/item/baobab_wood.json
 66fffd940c9c06e1250b0ff513902e00dfb30e10 assets/ow/models/item/camellia.json
+8dd17ceffb04583eb5abdd3bac922482cb2d339f assets/ow/models/item/chiseled_ivory_block.json
+f53cfcd88d470d810247b69c2408b38058470177 assets/ow/models/item/cooked_meat_block.json
 0570af6113afdfdb41e6ab636e7dc7e8eed813a7 assets/ow/models/item/cypress_fence_gate.json
 e4c607037c63a14b8ad166ed52a62df515720958 assets/ow/models/item/cypress_leaves.json
 5fb84e349f6bbac1b5ee939c444a42dce2719901 assets/ow/models/item/cypress_log.json
@@ -546,6 +594,7 @@ cdf605e37d67e247b26d6ed277fd12e60bda0539 assets/ow/models/item/cypress_trapdoor.
 e4c59999792ac6431bde8653c38a49055fd65731 assets/ow/models/item/cypress_wood.json
 40998513fb9bbd656d8659844fc7f02622d41294 assets/ow/models/item/deepslate_jade_ore.json
 abf55b302383e9a7136049ea0509f1747f72a85d assets/ow/models/item/deepslate_ruby_ore.json
+eaca0c4adc61ca8ab87c59cc98d18160c34f50d9 assets/ow/models/item/deepslate_topaz_ore.json
 dc903579650700b90803a9c1ee31d853ff7b96c4 assets/ow/models/item/dna_analyser.json
 fdb53c30f4adf21925efbf91d1778266b9e81d7a assets/ow/models/item/ebony_fence_gate.json
 c84621e3a66783486f4d7c53b0d96294eba2c7d3 assets/ow/models/item/ebony_leaves.json
@@ -556,6 +605,12 @@ ba8791bae862acebe619b2685f895394da0c6928 assets/ow/models/item/ebony_log.json
 5a5eb3300ccd5052344c1df32c5b35f4315843a8 assets/ow/models/item/ebony_stairs.json
 7de800791c3eaf8a99efa20fb16dffc84d1f4120 assets/ow/models/item/ebony_trapdoor.json
 9a84e23683d91bb13ec152f9479c493e654a35dd assets/ow/models/item/ebony_wood.json
+ea0e95752bdaa06453d287ad4361da32c0fc7230 assets/ow/models/item/ivory_block.json
+b5efeed44a28a606a9510e2859d1e6f8cbf3c459 assets/ow/models/item/ivory_bricks.json
+577595ce039e76a92264145d8689aeebf8ab7377 assets/ow/models/item/ivory_brick_slab.json
+21b7c5a6e6727340bd148b473a1bc3cd268f1771 assets/ow/models/item/ivory_brick_stairs.json
+3668a1e4e505296dc40fe6da67734b2f546ab0ef assets/ow/models/item/ivory_frieze.json
+5ed9070a00e206bfe1264cbe272f45a2f4ab13ef assets/ow/models/item/ivory_pillar.json
 3ccfc45f55076bce04d0a4624cb87bac632d3ffe assets/ow/models/item/jade_ore.json
 6cd6208c56bbdab5dea46fe790b583478f361c0c assets/ow/models/item/larch_fence_gate.json
 c81f18444b9ba750a46b7a83645a64a505b19222 assets/ow/models/item/larch_leaves.json
@@ -568,6 +623,7 @@ d26dcc3c4e0347b45b294b5ddc009d0f02e74e82 assets/ow/models/item/larch_trapdoor.js
 a2687c1bea27b45f3c6ab82fb10b319b7d9930bd assets/ow/models/item/larch_wood.json
 a3f3a652d228ceb8f8b97fa00704999a230bddfe assets/ow/models/item/lavender.json
 b41a178981e094c0db28e9655b3d49f8d2721dfb assets/ow/models/item/marked_mud.json
+7e918b5953ac278a15cf5ab8412d4f2816baec4f assets/ow/models/item/meat_block.json
 ce1da8bf8cd4d88dd1d2f6dae2438949839bb969 assets/ow/models/item/palm_fence_gate.json
 1391ca22bd24e07bb5710104bc4beb7b028eb155 assets/ow/models/item/palm_leaves.json
 232beae1f230e58da630f04134af2f4fe7fb6f1f assets/ow/models/item/palm_log.json
@@ -598,6 +654,9 @@ e681a8f26e3af58ae67fa2082441e5e59eb4dc3f assets/ow/models/item/redwood_planks.js
 28db44f3dbde2a6a389b3a5c557bab7f967d1f14 assets/ow/models/item/redwood_trapdoor.json
 be667625a8473a6c0846b41553420ae95f6ef75c assets/ow/models/item/redwood_wood.json
 79df86b7bad685707360ae9bce0ebe1189612883 assets/ow/models/item/ruby_ore.json
+4f5e018209c02ef9f4786ea0c98f271f52cce701 assets/ow/models/item/smooth_ivory.json
+c803f054fe371374c80d3aa22a9e0f4da1cd6a97 assets/ow/models/item/smooth_ivory_slab.json
+af831f6ef92f7021c22aaf2c6132564930d4b2fe assets/ow/models/item/smooth_ivory_stairs.json
 ec732aef897edae51d0bd032dc31b3d8dd2667d5 assets/ow/models/item/stripped_baobab_log.json
 26f664d98eba9a0825dbb3d0ee15553d22ff5df8 assets/ow/models/item/stripped_baobab_wood.json
 9ecdb48de3cb0ee5e88b6160163604f7f9bfec43 assets/ow/models/item/stripped_cypress_log.json
@@ -614,6 +673,7 @@ b2d8eff40db3dbcc237793393fba88028cb80607 assets/ow/models/item/stripped_pine_log
 eb08061f39dddc6d681de09e11a21c8a6949bf9f assets/ow/models/item/stripped_redwood_wood.json
 eea20e425b6057a4c8e3a73083a08301631fa49a assets/ow/models/item/stripped_willow_log.json
 3a058ebd925d9a31b64cf11969b05ca5c565fc30 assets/ow/models/item/stripped_willow_wood.json
+69273c5d392430b5f5e1fe65ca0f175119e66e0d assets/ow/models/item/topaz_ore.json
 5a1b31c9bb6f5c7d5232fb05db4e13ad28ba9e52 assets/ow/models/item/willow_fence_gate.json
 37379fd55b43bb70a73e5a2198a8237ec58f218c assets/ow/models/item/willow_leaves.json
 d6d086484cc15ebd0c1cab9cb6730cee5d869e01 assets/ow/models/item/willow_log.json

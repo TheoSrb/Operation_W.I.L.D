@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "ow:chitin"
+    },
+    "F": {
+      "item": "ow:plant_fiber"
+    }
+  },
+  "pattern": [
+    "C C",
+    "CFC",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:chitin_chestplate"
+  }
+}

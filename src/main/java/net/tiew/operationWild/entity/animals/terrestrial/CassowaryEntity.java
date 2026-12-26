@@ -282,7 +282,7 @@ public class CassowaryEntity extends OWEntity implements IOWEntity, IOWTamable, 
 
     @Override
     public Item acceptSaddle() {
-        return OWItems.TIGER_SADDLE.get();
+        return OWItems.CASSOWARY_SADDLE.get();
     }
 
     private static final List<OWSaddleShield> SADDLE_SHIELDS = List.of(

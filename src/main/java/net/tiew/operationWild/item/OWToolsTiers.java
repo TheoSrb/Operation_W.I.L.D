@@ -24,6 +24,15 @@ public class OWToolsTiers {
             () -> Ingredient.of(OWItems.RUBY.get())
     );
 
+    public static final Tier MANTIS = new SimpleTier(
+            OWTags.Blocks.INCORRECT_FOR_PRIMITIVE_TOOL,
+            500,
+            5f,
+            2f,
+            12,
+            () -> Ingredient.of(OWItems.MANTIS_ARM.get())
+    );
+
     public static final Tier PRIMITIVE = new SimpleTier(
             OWTags.Blocks.INCORRECT_FOR_PRIMITIVE_TOOL,
             211,

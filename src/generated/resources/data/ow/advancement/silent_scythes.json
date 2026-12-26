@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_praying_mantis": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:praying_mantis"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.silent_scythes.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:praying_mantis_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.silent_scythes.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_praying_mantis"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

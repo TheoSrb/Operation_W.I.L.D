@@ -2149,4 +2149,18 @@ public class OWAttacksConstants {
         public static final int RAPTOR_STRIDE_TICKS = 60;
         public static final float RAPTOR_STRIDE_SPEED_BONUS = 0.2f;
     }
+
+    public static class PrayingMantis {
+        public static final int COMBO_TIME_MAX = 17;
+        public static final int COMBO_HIT_TICK_1 = 8;
+        public static final int COMBO_HIT_TICK_2 = 8;
+        public static final int SCYTHES_TIME_MAX = 24;
+        public static final int SCYTHES_HIT_TICK = 13;
+        public static final int COMBO_CARD_TIMER = SCYTHES_HIT_TICK + 2;
+        public static final double COMBO_WIDTH = 3.0;
+        public static final double COMBO_HEIGHT = 3.0;
+        public static final double COMBO_REACH = 1.9;
+        public static final float COMBO_KNOCKBACK = 0.6f;
+        public static final float SCYTHES_KNOCKBACK = 1.5f;
+    }
 }

@@ -341,7 +341,7 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
 
     @Override
     public Item acceptSaddle() {
-        return OWItems.KODIAK_SADDLE.get();
+        return OWItems.WALRUS_SADDLE.get();
     }
 
     @Override

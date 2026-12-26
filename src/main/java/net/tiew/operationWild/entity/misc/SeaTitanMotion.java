@@ -106,6 +106,11 @@ public final class SeaTitanMotion {
         boostTicks = SeaTitanEntity.BOOST_TICKS;
     }
 
+    void startDoubleJump() {
+        leaping = true;
+        thrust = 1.0f;
+    }
+
     boolean isBoosting() {
         return boostTicks > 0;
     }

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_squirrel_hide": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:squirrel_hide"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:leather_from_squirrel_hide"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_squirrel_hide"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:leather_from_squirrel_hide"
+    ]
+  }
+}

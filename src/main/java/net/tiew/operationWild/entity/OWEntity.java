@@ -3120,11 +3120,23 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         return false;
     }
 
+    public boolean ridesEvenlyAllWays() {
+        return false;
+    }
+
+    protected float riddenReverseSpeed() {
+        return this.getSpeed() * RIDDEN_REVERSE_SPEED_RATIO;
+    }
+
+    protected float riddenStrafeSpeed(Player player) {
+        return this.getSpeed() * RIDDEN_REVERSE_SPEED_RATIO;
+    }
+
     private Vec3 riddenStrafeMovement(Player player, double speedDivider) {
         float target = 0f;
         if (this.canStrafeRidden() && player.xxa != 0 && !this.isSitting() && !this.jumping
                 && !OWStun.isStunned(this) && !net.tiew.operationWild.entity.misc.SlothStatus.isOutOfTime(this) && !this.isImmobile() && !this.brakesRidden()) {
-            target = Math.signum(player.xxa) * this.getSpeed() * RIDDEN_REVERSE_SPEED_RATIO;
+            target = Math.signum(player.xxa) * this.riddenStrafeSpeed(player);
         }
         currentStrafeSpeed += (target - currentStrafeSpeed) * RIDDEN_SPEED_RESPONSE;
         if (Math.abs(currentStrafeSpeed) < 1.0e-4f) currentStrafeSpeed = 0f;
@@ -3158,10 +3170,11 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             return glide;
         }
 
-        final boolean reversing = player.zza < 0 && !isRunning();
-        final boolean idle = player.zza == 0 && !this.isCombo();
+        final boolean evenly = this.ridesEvenlyAllWays();
+        final boolean reversing = player.zza < 0 && (evenly || !isRunning());
+        final boolean idle = player.zza == 0 && (!this.isCombo() || evenly && player.xxa != 0);
 
-        if (!reversing && !idle && !this.onGround() && !this.isInWater()) return this.getSpeed();
+        if (!evenly && !reversing && !idle && !this.onGround() && !this.isInWater()) return this.getSpeed();
 
         if (!reversing && !idle && isCombo()) {
             if ((this instanceof BoaEntity || this instanceof KangarooEntity) && this.isTame() && player.zza == 0)
@@ -3181,7 +3194,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
 
         float target;
         if (reversing) {
-            target = -this.getSpeed() * RIDDEN_REVERSE_SPEED_RATIO;
+            target = -this.riddenReverseSpeed();
         } else if (idle) {
             target = 0f;
         } else if (isRunning()) {
@@ -4130,6 +4143,11 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
     }
 
     public org.joml.Matrix4f riderBoneMatrix() {
+        return null;
+    }
+
+    @Nullable
+    public org.joml.Quaternionf riderSurfaceRotation(float partialTick) {
         return null;
     }
 
@@ -6215,8 +6233,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         return false;
     }
 
-    public void attackEntitiesInFront(float attackDamage, SoundEvent sound, double width, double height, double reach, float $$1) {
-        float pitch = (float) OWUtils.generateRandomInterval(0.8, 1.1f);
+    protected AABB strikeBox(double width, double height, double reach) {
         double yaw = Math.toRadians(this.getYRot());
 
         double centerX = this.getX() - Math.sin(yaw) * reach;
@@ -6225,10 +6242,15 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
 
         double extendedHeight = height * 2;
 
-        AABB attackBox = withUnderfootReach(new AABB(
+        return withUnderfootReach(new AABB(
                 centerX - width / 2, centerY - extendedHeight / 2, centerZ - width / 2,
                 centerX + width / 2, centerY + extendedHeight / 2, centerZ + width / 2
         ));
+    }
+
+    public void attackEntitiesInFront(float attackDamage, SoundEvent sound, double width, double height, double reach, float $$1) {
+        float pitch = (float) OWUtils.generateRandomInterval(0.8, 1.1f);
+        AABB attackBox = strikeBox(width, height, reach);
 
         List<Entity> entitiesInRange = this.level().getEntities(
                 this,

@@ -346,7 +346,7 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
 
     @Override
     public Item acceptSaddle() {
-        return OWItems.KODIAK_SADDLE.get();
+        return OWItems.RHINOCEROS_SADDLE.get();
     }
 
     private static final List<OWSaddleShield> SADDLE_SHIELDS = List.of(

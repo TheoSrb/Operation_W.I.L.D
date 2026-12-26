@@ -24,6 +24,10 @@ import java.util.List;
 public class OWPlacedFeatures {
     public static final ResourceKey<PlacedFeature> JADE_ORE_PLACED = registerKey("jade_ore_placed");
     public static final ResourceKey<PlacedFeature> RUBY_ORE_PLACED = registerKey("ruby_ore_placed");
+    public static final ResourceKey<PlacedFeature> TOPAZ_ORE_PLACED = registerKey("topaz_ore_placed");
+    public static final ResourceKey<PlacedFeature> TOPAZ_ORE_MEDIUM_PLACED = registerKey("topaz_ore_medium_placed");
+    public static final ResourceKey<PlacedFeature> TOPAZ_ORE_LARGE_PLACED = registerKey("topaz_ore_large_placed");
+    public static final ResourceKey<PlacedFeature> TOPAZ_ORE_BURIED_PLACED = registerKey("topaz_ore_buried_placed");
 
     public static final ResourceKey<PlacedFeature> SAVAGE_BERRY_BUSH_PLACED = registerKey("savage_berry_bush_placed");
 
@@ -143,8 +147,18 @@ public class OWPlacedFeatures {
         register(context, RUBY_ORE_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.RUBY_ORE),
                 OWOrePlacement.commonOrePlacement(6, HeightRangePlacement.triangle(VerticalAnchor.absolute(-50), VerticalAnchor.absolute(10))));
 
+        register(context, TOPAZ_ORE_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.TOPAZ_ORE),
+                OWOrePlacement.commonOrePlacement(7, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-80), VerticalAnchor.aboveBottom(80))));
+        register(context, TOPAZ_ORE_MEDIUM_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.TOPAZ_ORE_MEDIUM),
+                OWOrePlacement.commonOrePlacement(2, HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(-4))));
+        register(context, TOPAZ_ORE_LARGE_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.TOPAZ_ORE_LARGE),
+                OWOrePlacement.rareOrePlacement(9, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-80), VerticalAnchor.aboveBottom(80))));
+        register(context, TOPAZ_ORE_BURIED_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.TOPAZ_ORE_BURIED),
+                OWOrePlacement.commonOrePlacement(4, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-80), VerticalAnchor.aboveBottom(80))));
+
         register(context, SAVAGE_BERRY_BUSH_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.SAVAGE_BERRY_BUSH),
-                List.of(RarityFilter.onAverageOnceEvery(32), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
+                List.of(RarityFilter.onAverageOnceEvery(6), InSquarePlacement.spread(),
+                        HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), BiomeFilter.biome()));
 
         register(context, REDWOOD_TREE_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.REDWOOD),
                 List.of(
@@ -270,7 +284,7 @@ public class OWPlacedFeatures {
                 groundPlacement(8));
         register(context, ALPINE_LARGE_FERN_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
                 groundPlacement(3));
-        register(context, ALPINE_BERRY_BUSH_PLACED, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_BERRY_BUSH),
+        register(context, ALPINE_BERRY_BUSH_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ALPINE_BERRY_BUSH),
                 List.of(RarityFilter.onAverageOnceEvery(6), InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES), BiomeFilter.biome()));
         register(context, ALPINE_MOSS_CARPET_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.RAINFOREST_MOSS_CARPET),

@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "ow:item/banana_underripe",
+      "predicate": {
+        "ow:ripeness": 0.2
+      }
+    },
+    {
+      "model": "ow:item/banana_ripe",
+      "predicate": {
+        "ow:ripeness": 0.4
+      }
+    },
+    {
+      "model": "ow:item/banana_speckled",
+      "predicate": {
+        "ow:ripeness": 0.6
+      }
+    },
+    {
+      "model": "ow:item/banana_spotted",
+      "predicate": {
+        "ow:ripeness": 0.8
+      }
+    },
+    {
+      "model": "ow:item/banana_overripe",
+      "predicate": {
+        "ow:ripeness": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "ow:item/banana_green"
+  }
+}

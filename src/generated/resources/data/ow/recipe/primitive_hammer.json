@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "*": {
+      "item": "minecraft:stick"
+    },
+    "F": {
+      "item": "ow:plant_fiber"
+    },
+    "H": {
+      "item": "ow:hammerhead_shark_head"
+    }
+  },
+  "pattern": [
+    "FHF",
+    " * ",
+    " * "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:primitive_hammer"
+  }
+}

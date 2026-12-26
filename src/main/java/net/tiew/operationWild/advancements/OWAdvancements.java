@@ -33,6 +33,7 @@ public class OWAdvancements {
     public static final ResourceLocation SLOTH_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "slow_and_steady");
     public static final ResourceLocation KOMODO_DRAGON_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "living_venom");
     public static final ResourceLocation CASSOWARY_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "living_dagger");
+    public static final ResourceLocation PRAYING_MANTIS_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "silent_scythes");
     public static final ResourceLocation ORANGUTAN_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "lord_of_the_canopy");
     public static final ResourceLocation RHINOCEROS_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "living_ram");
     public static final ResourceLocation VULTURE_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "eyes_in_the_sky");

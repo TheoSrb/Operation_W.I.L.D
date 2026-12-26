@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_giraffe_saddle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:giraffe_saddle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:giraffe_platform"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_giraffe_saddle"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:giraffe_platform"
+    ]
+  }
+}

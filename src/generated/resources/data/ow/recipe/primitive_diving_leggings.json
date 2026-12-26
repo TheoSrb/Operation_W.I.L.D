@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "T": {
+      "item": "ow:thick_leather"
+    }
+  },
+  "pattern": [
+    "TCT",
+    "T T",
+    "C C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:primitive_diving_leggings"
+  }
+}

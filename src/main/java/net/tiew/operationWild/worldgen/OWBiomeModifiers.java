@@ -31,8 +31,8 @@ import java.util.function.Supplier;
 public class OWBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_JADE_ORE = registerKey("add_jade_ore");
     public static final ResourceKey<BiomeModifier> ADD_RUBY_ORE = registerKey("add_ruby_ore");
+    public static final ResourceKey<BiomeModifier> ADD_TOPAZ_ORE = registerKey("add_topaz_ore");
 
-    public static final ResourceKey<BiomeModifier> ADD_SAVAGE_BERRY_BUSH = registerKey("add_savage_berry_bush");
 
     public record SpawnRule(ResourceKey<BiomeModifier> modifier,
                             Supplier<? extends EntityType<?>> entity,
@@ -144,6 +144,7 @@ public class OWBiomeModifiers {
                 GenerationStep.Decoration.UNDERGROUND_ORES));
 
         context.register(ADD_RUBY_ORE, new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(BiomeTags.IS_OVERWORLD), HolderSet.direct(placedFeature.getOrThrow(OWPlacedFeatures.RUBY_ORE_PLACED)), GenerationStep.Decoration.UNDERGROUND_ORES));
+        context.register(ADD_TOPAZ_ORE, new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(BiomeTags.IS_OVERWORLD), HolderSet.direct(placedFeature.getOrThrow(OWPlacedFeatures.TOPAZ_ORE_PLACED), placedFeature.getOrThrow(OWPlacedFeatures.TOPAZ_ORE_MEDIUM_PLACED), placedFeature.getOrThrow(OWPlacedFeatures.TOPAZ_ORE_LARGE_PLACED), placedFeature.getOrThrow(OWPlacedFeatures.TOPAZ_ORE_BURIED_PLACED)), GenerationStep.Decoration.UNDERGROUND_ORES));
 
 
 
@@ -151,12 +152,6 @@ public class OWBiomeModifiers {
             spawnEntity(context, rule);
         }
 
-
-
-        context.register(ADD_SAVAGE_BERRY_BUSH, new BiomeModifiers.AddFeaturesBiomeModifier(
-                HolderSet.direct(biomes.getOrThrow(Biomes.SPARSE_JUNGLE), biomes.getOrThrow(Biomes.FOREST)),
-                HolderSet.direct(placedFeature.getOrThrow(OWPlacedFeatures.SAVAGE_BERRY_BUSH_PLACED)),
-                GenerationStep.Decoration.VEGETAL_DECORATION));
     }
 
     private static void spawnEntity(BootstrapContext<BiomeModifier> context, SpawnRule rule) {

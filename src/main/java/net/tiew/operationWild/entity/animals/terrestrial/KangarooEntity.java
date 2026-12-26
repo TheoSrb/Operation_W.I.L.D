@@ -77,6 +77,7 @@ import net.tiew.operationWild.entity.skin.OWSkinFx;
 public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRideable, IOWGrabberEntity, PlayerRideableJumping, NeutralMob {
 
     public static final double TAMING_EXPERIENCE = 65.0;
+    public static final int ENTITY_COLOR = 0xd7b17d;
     public static final int MAX_SOMNOLENCE = 1300;
     public static final int SOMNOLENCE_LOSS_INTERVAL = 3;
     public static final int SOMNOLENCE_LOSS_INTERVAL_ASLEEP = 6;
@@ -261,7 +262,7 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
 
     @Override
     public int getEntityColor() {
-        return 0xd7b17d;
+        return ENTITY_COLOR;
     }
 
     @Override
@@ -357,7 +358,7 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
 
     @Override
     public Item acceptSaddle() {
-        return OWItems.TIGER_SADDLE.get();
+        return OWItems.KANGAROO_SADDLE.get();
     }
 
     @Override

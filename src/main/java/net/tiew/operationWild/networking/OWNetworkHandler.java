@@ -38,10 +38,12 @@ public class OWNetworkHandler {
         registrar.playToServer(OWSlidePacket.TYPE, OWSlidePacket.STREAM_CODEC, OWSlidePacket::handle);
         registrar.playToServer(SeaTitanPunchPacket.TYPE, SeaTitanPunchPacket.STREAM_CODEC, SeaTitanPunchPacket::handle);
         registrar.playToServer(SeaTitanBoostPacket.TYPE, SeaTitanBoostPacket.STREAM_CODEC, SeaTitanBoostPacket::handle);
+        registrar.playToServer(SeaTitanDoubleJumpPacket.TYPE, SeaTitanDoubleJumpPacket.STREAM_CODEC, SeaTitanDoubleJumpPacket::handle);
         registrar.playToServer(SubmarineAbilityPacket.TYPE, SubmarineAbilityPacket.STREAM_CODEC, SubmarineAbilityPacket::handle);
         registrar.playToServer(SubmarineCrashPacket.TYPE, SubmarineCrashPacket.STREAM_CODEC, SubmarineCrashPacket::handle);
         registrar.playToServer(OWGlidePacket.TYPE, OWGlidePacket.STREAM_CODEC, OWGlidePacket::handle);
         registrar.playToServer(net.tiew.operationWild.networking.packets.to_server.OrangutanCanopyPacket.TYPE, net.tiew.operationWild.networking.packets.to_server.OrangutanCanopyPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_server.OrangutanCanopyPacket::handle);
+        registrar.playToServer(net.tiew.operationWild.networking.packets.to_server.MantisClingPacket.TYPE, net.tiew.operationWild.networking.packets.to_server.MantisClingPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_server.MantisClingPacket::handle);
         registrar.playToServer(OWFlightPacket.TYPE, OWFlightPacket.STREAM_CODEC, OWFlightPacket::handle);
         registrar.playToServer(OWRemotePilotMovePacket.TYPE, OWRemotePilotMovePacket.STREAM_CODEC, OWRemotePilotMovePacket::handle);
         registrar.playToServer(SaddleShieldPosePacket.TYPE, SaddleShieldPosePacket.STREAM_CODEC, SaddleShieldPosePacket::handle);

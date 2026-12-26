@@ -398,7 +398,7 @@ public class MantaEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
 
     @Override
     public Item acceptSaddle() {
-        return OWItems.ORCA_SADDLE.get();
+        return OWItems.MANTA_SADDLE.get();
     }
 
     @Override

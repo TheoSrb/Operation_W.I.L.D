@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "ow:block/ivory_brick_slab"
+    },
+    "type=double": {
+      "model": "ow:block/ivory_bricks"
+    },
+    "type=top": {
+      "model": "ow:block/ivory_brick_slab_top"
+    }
+  }
+}

@@ -34,6 +34,7 @@ public class OWEnchantments {
     public static final ResourceKey<Enchantment> REPTILIAN_CALAMITY = ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "reptilian_calamity"));
     public static final ResourceKey<Enchantment> PLANT_PROVIDENCE = ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "plant_providence"));
     public static final ResourceKey<Enchantment> REBOUND = ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "rebound"));
+    public static final ResourceKey<Enchantment> POUNCE = ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "pounce"));
 
     public static final float[] SLIDING_ARMOR_MULTIPLIERS = {
             5.0f, 10.0f, 7.5f, 2.5f
@@ -165,6 +166,15 @@ public class OWEnchantments {
                 4,
                 Enchantment.dynamicCost(5, 9),
                 Enchantment.dynamicCost(25, 9),
+                2,
+                EquipmentSlotGroup.MAINHAND)));
+
+        register(context, POUNCE, Enchantment.enchantment(Enchantment.definition(
+                HolderSet.direct(items.getOrThrow(OWItems.DOUBLE_MANTIS_BLADE.getKey())),
+                4,
+                2,
+                Enchantment.dynamicCost(5, 12),
+                Enchantment.dynamicCost(30, 12),
                 2,
                 EquipmentSlotGroup.MAINHAND)));
 

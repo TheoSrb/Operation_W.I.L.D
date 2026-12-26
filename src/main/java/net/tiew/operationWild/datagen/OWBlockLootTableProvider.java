@@ -21,6 +21,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePrope
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.tiew.operationWild.block.OWBlocks;
+import net.tiew.operationWild.block.custom.MeatBlock;
 import net.tiew.operationWild.block.custom.SavageBerryBushBlock;
 import net.tiew.operationWild.item.OWItems;
 
@@ -33,6 +34,30 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
         super(Set.of(), FeatureFlags.REGISTRY.allFlags(), provider);
     }
 
+    private LootTable.Builder berryBush(Block block, Item berries) {
+        HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
+        return this.applyExplosionDecay(
+                block,LootTable.lootTable().withPool(LootPool.lootPool().when(
+                                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SavageBerryBushBlock.AGE, 3))
+                                ).add(LootItem.lootTableItem(berries))
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 3.0F)))
+                                .apply(ApplyBonusCount.addUniformBonusCount(registrylookup.getOrThrow(Enchantments.FORTUNE)))
+                ).withPool(LootPool.lootPool().when(
+                                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SavageBerryBushBlock.AGE, 2))
+                                ).add(LootItem.lootTableItem(berries))
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                                .apply(ApplyBonusCount.addUniformBonusCount(registrylookup.getOrThrow(Enchantments.FORTUNE)))
+                ));
+    }
+
+    private LootTable.Builder intactMeat(Block block) {
+        return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().add(LootItem.lootTableItem(block)
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(MeatBlock.BITES, 0))))));
+    }
+
     @Override
     protected void generate() {
         /*dropSelf(OWBlocks.JADE_ORE.get());
@@ -43,6 +68,9 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
 
         this.add(OWBlocks.RUBY_ORE.get(), block -> createMultipleOreDrops(OWBlocks.RUBY_ORE.get(), OWItems.RUBY.get(), 1, 1));
         this.add(OWBlocks.DEEPSLATE_RUBY_ORE.get(), block -> createMultipleOreDrops(OWBlocks.DEEPSLATE_RUBY_ORE.get(), OWItems.RUBY.get(), 1, 1));
+
+        this.add(OWBlocks.TOPAZ_ORE.get(), block -> createMultipleOreDrops(OWBlocks.TOPAZ_ORE.get(), OWItems.TOPAZ.get(), 1, 1));
+        this.add(OWBlocks.DEEPSLATE_TOPAZ_ORE.get(), block -> createMultipleOreDrops(OWBlocks.DEEPSLATE_TOPAZ_ORE.get(), OWItems.TOPAZ.get(), 1, 1));
 
         dropSelf(OWBlocks.SADDLER.get());
         dropSelf(OWBlocks.DNA_ANALYSER.get());
@@ -233,6 +261,18 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(OWBlocks.PEACOCK_EGG.get());
 
         dropSelf(OWBlocks.TEDDY_BEAR.get());
+        dropSelf(OWBlocks.IVORY_BLOCK.get());
+        dropSelf(OWBlocks.SMOOTH_IVORY.get());
+        dropSelf(OWBlocks.SMOOTH_IVORY_STAIRS.get());
+        dropSelf(OWBlocks.IVORY_BRICKS.get());
+        dropSelf(OWBlocks.IVORY_BRICK_STAIRS.get());
+        dropSelf(OWBlocks.IVORY_PILLAR.get());
+        dropSelf(OWBlocks.CHISELED_IVORY_BLOCK.get());
+        dropSelf(OWBlocks.IVORY_FRIEZE.get());
+        this.add(OWBlocks.SMOOTH_IVORY_SLAB.get(), this::createSlabItemTable);
+        this.add(OWBlocks.IVORY_BRICK_SLAB.get(), this::createSlabItemTable);
+        this.add(OWBlocks.MEAT_BLOCK.get(), this::intactMeat);
+        this.add(OWBlocks.COOKED_MEAT_BLOCK.get(), this::intactMeat);
 
         dropSelf(OWBlocks.BEAR_TRAP.get());
 
@@ -250,24 +290,8 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
         this.add(OWBlocks.POTTED_LAVENDER.get(), createPotFlowerItemTable(OWBlocks.LAVENDER.get()));
         this.add(OWBlocks.POTTED_CAMELLIA.get(), createPotFlowerItemTable(OWBlocks.CAMELLIA.get()));
 
-
-
-        HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
-
-        this.add(OWBlocks.SAVAGE_BERRY_BUSH.get(), block -> this.applyExplosionDecay(
-                block,LootTable.lootTable().withPool(LootPool.lootPool().when(
-                                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(OWBlocks.SAVAGE_BERRY_BUSH.get())
-                                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SavageBerryBushBlock.AGE, 3))
-                                ).add(LootItem.lootTableItem(OWItems.SAVAGE_BERRIES.get()))
-                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 3.0F)))
-                                .apply(ApplyBonusCount.addUniformBonusCount(registrylookup.getOrThrow(Enchantments.FORTUNE)))
-                ).withPool(LootPool.lootPool().when(
-                                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(OWBlocks.SAVAGE_BERRY_BUSH.get())
-                                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SavageBerryBushBlock.AGE, 2))
-                                ).add(LootItem.lootTableItem(OWItems.SAVAGE_BERRIES.get()))
-                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
-                                .apply(ApplyBonusCount.addUniformBonusCount(registrylookup.getOrThrow(Enchantments.FORTUNE)))
-                )));
+        this.add(OWBlocks.SAVAGE_BERRY_BUSH.get(), block -> berryBush(block, OWItems.SAVAGE_BERRIES.get()));
+        this.add(OWBlocks.ALPINE_BERRY_BUSH.get(), block -> berryBush(block, OWItems.ALPINE_BERRIES.get()));
 
 
 

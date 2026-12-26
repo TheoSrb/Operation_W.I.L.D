@@ -780,7 +780,17 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
                 break;
             }
         }
-        this.setSitting(!ownerFound);
+        if (!ownerFound) this.ejectPassengers();
+    }
+
+    @Override
+    public void setSitting(boolean sitting) {
+        super.setSitting(false);
+    }
+
+    @Override
+    protected boolean isSittingToggleLocked() {
+        return true;
     }
 
     @Override
@@ -1037,7 +1047,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         this.setSaddle(true);
         if (!this.level().isClientSide && this.getOwnerUUID() == null) this.setOwnerUUID(player.getUUID());
-        player.startRiding(this);
+        if (!player.isSteppingCarefully()) player.startRiding(this);
         return super.mobInteract(player, hand);
     }
 
@@ -1115,6 +1125,8 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        this.setSitting(false);
+        this.setInSittingPose(false);
         this.setLevel(Math.min(1, this.getLevel()));
         this.setLevelPoints(0);
         this.setXp(0);

@@ -153,8 +153,8 @@ public class SaddlerScreen extends AbstractContainerScreen<SaddlerMenu> {
         int shown = Math.min(VISIBLE_ROWS, recipes.size());
 
         for (int i = 0; i < shown; i++) {
-            int index = scroll + i;
-            if (index >= recipes.size()) break;
+            if (scroll + i >= recipes.size()) break;
+            int index = OWSaddleRecipes.displayOrder().get(scroll + i);
             drawRow(graphics, recipes.get(index), index, listX, listY + i * ROW_H, ROW_W, mouseX, mouseY);
         }
 
@@ -417,8 +417,8 @@ public class SaddlerScreen extends AbstractContainerScreen<SaddlerMenu> {
         List<OWSaddleRecipe> recipes = OWSaddleRecipes.all();
         int shown = Math.min(VISIBLE_ROWS, recipes.size());
         for (int i = 0; i < shown; i++) {
-            int index = scroll + i;
-            if (index >= recipes.size()) break;
+            if (scroll + i >= recipes.size()) break;
+            int index = OWSaddleRecipes.displayOrder().get(scroll + i);
             if (!isInside(mouseX, mouseY, listX, listY + i * ROW_H, ROW_W, ROW_H)) continue;
 
             OWSaddleRecipe hovered = recipes.get(index);
@@ -454,8 +454,8 @@ public class SaddlerScreen extends AbstractContainerScreen<SaddlerMenu> {
 
             int shown = Math.min(VISIBLE_ROWS, recipes.size());
             for (int i = 0; i < shown; i++) {
-                int index = scroll + i;
-                if (index >= recipes.size()) break;
+                if (scroll + i >= recipes.size()) break;
+                int index = OWSaddleRecipes.displayOrder().get(scroll + i);
                 if (!isInside((int) mouseX, (int) mouseY, listX, listY + i * ROW_H, ROW_W, ROW_H)) continue;
                 if (!this.menu.isUnlocked(index)) return true;
 
@@ -522,8 +522,9 @@ public class SaddlerScreen extends AbstractContainerScreen<SaddlerMenu> {
 
     private void ensureVisible(int index) {
         int maxScroll = Math.max(0, OWSaddleRecipes.size() - VISIBLE_ROWS);
-        if (index < scroll) scroll = index;
-        else if (index >= scroll + VISIBLE_ROWS) scroll = index - VISIBLE_ROWS + 1;
+        int row = OWSaddleRecipes.displayOrder().indexOf(index);
+        if (row < scroll) scroll = row;
+        else if (row >= scroll + VISIBLE_ROWS) scroll = row - VISIBLE_ROWS + 1;
         scroll = Mth.clamp(scroll, 0, maxScroll);
     }
 

@@ -79,6 +79,8 @@ public final class OWAttackIds {
     public static final int FENNEC_HEARING = 73;
     public static final int CASSOWARY_SECONDARY = 74;
     public static final int CASSOWARY_ULTIMATE = 75;
+    public static final int PRAYING_MANTIS_SECONDARY = 76;
+    public static final int PRAYING_MANTIS_ULTIMATE = 77;
 
     private static final Set<Integer> ULTIMATES = Set.of(
             SHADOW_STRIKE,
@@ -113,7 +115,8 @@ public final class OWAttackIds {
             TARANTULA_HAIR_STORM,
             TOUCAN_SERENADE,
             FENNEC_HEARING,
-            CASSOWARY_ULTIMATE
+            CASSOWARY_ULTIMATE,
+            PRAYING_MANTIS_ULTIMATE
     );
 
     public static boolean isUltimate(int id) {

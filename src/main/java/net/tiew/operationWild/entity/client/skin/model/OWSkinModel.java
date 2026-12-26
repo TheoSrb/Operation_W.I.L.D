@@ -31,7 +31,8 @@ public final class OWSkinModel {
     private static final float TICKS_PER_FRAME = 3f;
     private static final float WALK_AMPLITUDE = 0.6f;
     private static final String CUBES_PREFIX = "ow_skin_cubes_";
-    private static final String RIDER_HIDDEN_PREFIX = CUBES_PREFIX + "rider_";
+    private static final String RIDER_HIDDEN = "rider_";
+    private static final String GLOVES_HIDDEN = "gloves_";
 
     private record Bone(String name, ModelPart part, List<Bone> children, boolean added) {
     }
@@ -39,11 +40,14 @@ public final class OWSkinModel {
     private record Track(ModelPart part, boolean rotation, float[] times, float[][] values, boolean linear) {
     }
 
+    private record Hideable(ModelPart part, boolean rider, boolean gloves) {
+    }
+
     public final boolean overlay;
     public final boolean glow;
     public final boolean translucent;
     public final int width;
-    private final List<ModelPart> riderHidden = new ArrayList<>();
+    private final List<Hideable> hideables = new ArrayList<>();
     private final ResourceLocation[] textures;
     private final ResourceLocation[] glowTextures;
     private final Bone root;
@@ -63,7 +67,7 @@ public final class OWSkinModel {
         this.textures = frames(path, frames);
         this.glowTextures = this.glow ? frames(path + "_glowing", frames) : new ResourceLocation[0];
         index(root);
-        collectRiderHidden(root);
+        collectHideables(root);
     }
 
     private static ResourceLocation[] frames(String path, int count) {
@@ -79,9 +83,18 @@ public final class OWSkinModel {
         bone.children().forEach(this::index);
     }
 
-    private void collectRiderHidden(Bone bone) {
-        if (bone.name().startsWith(RIDER_HIDDEN_PREFIX)) this.riderHidden.add(bone.part());
-        bone.children().forEach(this::collectRiderHidden);
+    private void collectHideables(Bone bone) {
+        if (bone.name().startsWith(CUBES_PREFIX)) {
+            String name = bone.name().substring(CUBES_PREFIX.length());
+            boolean rider = name.startsWith(RIDER_HIDDEN);
+            boolean gloves = name.startsWith(GLOVES_HIDDEN, rider ? RIDER_HIDDEN.length() : 0);
+            if (rider || gloves) this.hideables.add(new Hideable(bone.part(), rider, gloves));
+        }
+        bone.children().forEach(this::collectHideables);
+    }
+
+    private static String cubesPrefix(JsonObject cube) {
+        return CUBES_PREFIX + (cube.has("rider_hidden") ? RIDER_HIDDEN : "") + (cube.has("gloves_hidden") ? GLOVES_HIDDEN : "");
     }
 
     public static OWSkinModel bake(JsonObject json, LayerDefinition base) {
@@ -103,30 +116,28 @@ public final class OWSkinModel {
             added.add(name);
         }
 
-        Map<String, CubeListBuilder> straight = new HashMap<>();
-        Map<String, CubeListBuilder> straightHidden = new HashMap<>();
+        Map<String, Map<String, CubeListBuilder>> straight = new HashMap<>();
         int rotated = 0;
         for (JsonElement element : json.getAsJsonArray("cubes")) {
             JsonObject cube = element.getAsJsonObject();
             String bone = cube.get("bone").getAsString();
             float[] boneOrigin = vector(cube, "boneOrigin");
-            boolean hidden = cube.has("rider_hidden");
+            String prefix = cubesPrefix(cube);
             if (!cube.has("rotation")) {
-                addCube((hidden ? straightHidden : straight).computeIfAbsent(bone, key -> CubeListBuilder.create()), cube, boneOrigin);
+                addCube(straight.computeIfAbsent(prefix, key -> new HashMap<>()).computeIfAbsent(bone, key -> CubeListBuilder.create()), cube, boneOrigin);
                 continue;
             }
             float[] origin = vector(cube, "origin");
             float[] rotation = vector(cube, "rotation");
             CubeListBuilder builder = CubeListBuilder.create();
             addCube(builder, cube, origin);
-            String name = (hidden ? RIDER_HIDDEN_PREFIX : CUBES_PREFIX) + "r" + rotated++;
+            String name = prefix + "r" + rotated++;
             added.add(name);
             require(parts, bone, json).addOrReplaceChild(name, builder, PartPose.offsetAndRotation(
                     boneOrigin[0] - origin[0], boneOrigin[1] - origin[1], origin[2] - boneOrigin[2],
                     -rotation[0] * Mth.DEG_TO_RAD, -rotation[1] * Mth.DEG_TO_RAD, rotation[2] * Mth.DEG_TO_RAD));
         }
-        attach(straight, CUBES_PREFIX, parts, added, json);
-        attach(straightHidden, RIDER_HIDDEN_PREFIX, parts, added, json);
+        straight.forEach((prefix, cubes) -> attach(cubes, prefix, parts, added, json));
 
         ModelPart baked = LayerDefinition.create(mesh, json.get("width").getAsInt(), json.get("height").getAsInt()).bakeRoot();
         String rootName = ((PartDefinitionAccessor) mesh.getRoot()).ow$children().keySet().iterator().next();
@@ -274,8 +285,10 @@ public final class OWSkinModel {
         return count == 1 ? 0 : Math.floorMod((int) (ageInTicks / TICKS_PER_FRAME), count);
     }
 
-    public void setRiderView(boolean riding) {
-        for (ModelPart part : this.riderHidden) part.visible = !riding;
+    public void setHidden(boolean riderView, boolean gloves) {
+        for (Hideable hideable : this.hideables) {
+            hideable.part().visible = !(hideable.rider() && riderView) && !(hideable.gloves() && gloves);
+        }
     }
 
     public ModelPart root() {

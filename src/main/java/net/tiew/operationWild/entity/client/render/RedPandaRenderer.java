@@ -259,7 +259,7 @@ public class RedPandaRenderer extends OWEntityRenderer<RedPandaEntity, RedPandaM
                                              PoseStack poseStack, boolean firstPerson, Vec3 offset) {
         double dx = offset.x, dy = offset.y, dz = offset.z;
 
-        Vec3 seatFix = OWRiderSmoothing.seatCorrection(carrier, mount, partialTicks);
+        Vec3 seatFix = OWRiderSmoothing.bodyCorrection(carrier, mount, partialTicks);
 
         // Appelée quoi qu'il arrive, même sans emploi : c'est cet appel qui arrête l'orientation du
         // cavalier pour l'image entière, contrat que le mod tient déjà depuis la caméra.

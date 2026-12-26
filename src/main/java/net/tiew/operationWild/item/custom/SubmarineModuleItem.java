@@ -19,7 +19,7 @@ import java.util.Map;
 
 public class SubmarineModuleItem extends Item {
 
-    private static final String BOOST_KEY = "key.sprint";
+    private static final String JUMP_KEY = "key.jump";
     private static final String[] ABILITY_KEYS = {"key.ow.attack_1", "key.ow.slide"};
     private static final Map<SubmarineModule, Item> ITEMS = new EnumMap<>(SubmarineModule.class);
 
@@ -58,7 +58,7 @@ public class SubmarineModuleItem extends Item {
 
     private MutableComponent description() {
         String key = "submarine.module." + module.id();
-        if (module == SubmarineModule.HORIZONTAL_BOOST) return Component.translatable(key, Component.keybind(BOOST_KEY));
+        if (module == SubmarineModule.DOUBLE_JUMP) return Component.translatable(key, Component.keybind(JUMP_KEY));
         int slot = module.getAbilitySlot();
         return slot < 0 ? Component.translatable(key) : Component.translatable(key, Component.keybind(ABILITY_KEYS[slot]));
     }

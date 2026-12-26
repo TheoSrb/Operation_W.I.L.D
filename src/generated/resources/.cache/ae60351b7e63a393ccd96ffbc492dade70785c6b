@@ -1,4 +1,4 @@
-// 1.21	2026-12-23T17:38:06.7523058	Tags for minecraft:block mod id ow
+// 1.21	2026-12-26T17:09:28.3007235	Tags for minecraft:block mod id ow
 cf3608bd187922aeb48c566c19e8482b0dca34c7 data/minecraft/tags/block/animals_spawnable_on.json
 b4479201ff82e169c96ccd194377a357b51ef8d1 data/minecraft/tags/block/ceiling_hanging_signs.json
 f97c7cc6c9e31f7e533c6bb88ef41db96a824f51 data/minecraft/tags/block/fence_gates.json
@@ -8,13 +8,15 @@ d724f85ea6e788d224d6fdf2ff5fc12200316469 data/minecraft/tags/block/leaves.json
 0ff0afae4bb6504f1fea9893a9db9038570b0c19 data/minecraft/tags/block/logs_that_burn.json
 9ca9b60104efc5cadf867e00b4176497e7adc9b9 data/minecraft/tags/block/mineable/axe.json
 5132f62c55b05e045ceeb898eada4c8c9d23152c data/minecraft/tags/block/mineable/hoe.json
-469053fff86f247f93efb9513d81138c4c9596ef data/minecraft/tags/block/mineable/pickaxe.json
+5a65c608c78a0b0284eb4118b1a396c2d4724096 data/minecraft/tags/block/mineable/pickaxe.json
 445664a23f28bc62c5cc6b9f62941659c66af719 data/minecraft/tags/block/needs_diamond_tool.json
-e9859171bfd2c026d313b51e73fe6405b7632e12 data/minecraft/tags/block/needs_iron_tool.json
+b685955e0ec3129139dfb6d645f095965f7b190c data/minecraft/tags/block/needs_iron_tool.json
 61d97644e8a9939a69f21f8ef1c91fde08ac0f6a data/minecraft/tags/block/needs_stone_tool.json
 9c5837e57a583ebf0cf66bdd74842f49774c3709 data/minecraft/tags/block/planks.json
 09e4d38a2a153f67333341278f98922f09283b48 data/minecraft/tags/block/replaceable_by_trees.json
 c52bf40db57a7f486f070d99bcfa56b3e47ee7ba data/minecraft/tags/block/saplings.json
+8ddb033b1d30de49efb0a7c0edda8485b19347d0 data/minecraft/tags/block/slabs.json
+8b00bb1ead4208c5265425bb8b091c22144b4c21 data/minecraft/tags/block/stairs.json
 ef91004579b9f457380e4cf91bda0a93fbe13dbd data/minecraft/tags/block/standing_signs.json
 09e4d38a2a153f67333341278f98922f09283b48 data/minecraft/tags/block/sword_efficient.json
 3abaf4a7a771e267416880f5e289f9a5c75aeaff data/minecraft/tags/block/wall_hanging_signs.json

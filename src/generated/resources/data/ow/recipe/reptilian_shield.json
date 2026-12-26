@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "ow:crocodile_scale"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    "CLC",
+    "CCC",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:reptilian_shield"
+  }
+}

@@ -36,7 +36,7 @@ final class OWManuscriptDraft {
     private static final int MAX_UNDO = 30;
     private static final int NO_POINT = Integer.MIN_VALUE;
 
-    final int[] tints = {0xD12020, 0x2050D1, 0x30B030};
+    final int[] tints = {OWBannerLook.DEFAULT.primary(), OWBannerLook.DEFAULT.secondary(), OWBannerLook.DEFAULT.tertiary()};
     final float[][] tones = new float[TINTS][];
     OWTeamBannerShape shape = OWTeamBannerShape.CLASSIC;
     OWTeamMosaicPattern pattern = OWTeamMosaicPattern.GRADIENT_DOWN;

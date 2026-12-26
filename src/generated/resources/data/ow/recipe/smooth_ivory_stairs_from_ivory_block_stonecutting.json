@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "ow:ivory_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "ow:smooth_ivory_stairs"
+  }
+}

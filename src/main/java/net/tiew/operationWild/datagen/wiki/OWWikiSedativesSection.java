@@ -4,7 +4,6 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.tiew.operationWild.entity.OWEntity;
@@ -13,6 +12,7 @@ import net.tiew.operationWild.entity.misc.TranquilizerArrow;
 import net.tiew.operationWild.entity.misc.TranquilizerDart;
 import net.tiew.operationWild.entity.misc.TranquilizerWoodenStinger;
 import net.tiew.operationWild.item.OWItems;
+import net.tiew.operationWild.item.custom.IvoryBowItem;
 import net.tiew.operationWild.item.custom.MayaBlowpipeItem;
 import net.tiew.operationWild.item.custom.PrimitiveSlingshotItem;
 import net.tiew.operationWild.item.custom.SyringeRifleItem;
@@ -48,8 +48,8 @@ public final class OWWikiSedativesSection {
     }
 
     private static JsonObject bow(OWWikiLang lang) {
-        JsonObject bow = weapon("bow", "damage", Items.BOW, OWItems.TRANQUILIZER_ARROW.get(),
-                TranquilizerArrow.TRANQUILIZER_EFFECTIVENESS, fullDrawTicks(BowItem::getPowerForTime), lang);
+        JsonObject bow = weapon("bow", "damage", OWItems.IVORY_BOW.get(), OWItems.TRANQUILIZER_ARROW.get(),
+                TranquilizerArrow.TRANQUILIZER_EFFECTIVENESS, IvoryBowItem.DRAW_TICKS, lang);
         bow.addProperty("base_damage", TranquilizerArrow.BASE_DAMAGE);
         bow.addProperty("full_draw_speed", FULL_DRAW_ARROW_SPEED);
         bow.addProperty("crit_on_full_draw", true);

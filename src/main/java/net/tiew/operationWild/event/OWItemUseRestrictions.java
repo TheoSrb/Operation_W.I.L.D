@@ -22,6 +22,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.misc.Submarine;
+import net.tiew.operationWild.item.custom.DoubleMantisBladeItem;
 import net.tiew.operationWild.item.custom.SyringeRifleItem;
 
 @EventBusSubscriber(modid = OperationWild.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
@@ -50,7 +51,7 @@ public class OWItemUseRestrictions {
     private static final java.util.Map<Class<?>, Boolean> OVERRIDES_USE = new java.util.concurrent.ConcurrentHashMap<>();
 
     public static boolean hasRightClickUse(ItemStack stack) {
-        if (stack.isEmpty()) return false;
+        if (stack.isEmpty() || stack.getItem() instanceof DoubleMantisBladeItem) return false;
         if (isUsableItem(stack)) return true;
         return OVERRIDES_USE.computeIfAbsent(stack.getItem().getClass(), OWItemUseRestrictions::overridesUse);
     }

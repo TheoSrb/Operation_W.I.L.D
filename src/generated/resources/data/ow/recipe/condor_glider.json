@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "*": {
+      "item": "minecraft:stick"
+    },
+    "F": {
+      "item": "ow:plant_fiber"
+    },
+    "P": {
+      "item": "ow:condor_feather"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "F F",
+    " * "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:condor_glider"
+  }
+}

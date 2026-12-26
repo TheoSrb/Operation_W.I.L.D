@@ -1,4 +1,4 @@
-// 1.21	2026-12-18T18:39:13.5905355	Operation W.I.L.D head hitboxes
+// 1.21	2026-12-25T22:05:04.459809	Operation W.I.L.D head hitboxes
 43068e8644cd5b45ae1678b64399ac30d29253c6 data/ow/head_hitbox/boa.json
 0a3ea0dcfca1b9fcdb382630d0f79bd14f777b11 data/ow/head_hitbox/cassowary.json
 56e6f2104498ddd3fd7ddde8ba0aa5c7f0996667 data/ow/head_hitbox/chameleon.json
@@ -24,6 +24,7 @@ f57c53f7e3473dc590d93edb47c07b334d9ad6a1 data/ow/head_hitbox/morveth.json
 45bfd16c6468a584c2b02f4d3b6a117fa3539c87 data/ow/head_hitbox/orca.json
 c1ce3f699adf01c647fd53eb5c70738c68599a10 data/ow/head_hitbox/peacock.json
 144d5c2c2e34eab1e77480af53f143cb28c86630 data/ow/head_hitbox/plant_empress.json
+94c9829197dbd5cd0e94f43615603abc97090841 data/ow/head_hitbox/praying_mantis.json
 0399c1932cfa5ad3d433b312c3c7043bcdaa6a29 data/ow/head_hitbox/red_panda.json
 ea68fa80f50e75424761e964263fea791b1f9702 data/ow/head_hitbox/rhinoceros.json
 d30f4fa837cc30a5ef3ed1c946a176596f866bf9 data/ow/head_hitbox/sloth.json

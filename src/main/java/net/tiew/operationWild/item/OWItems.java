@@ -9,7 +9,6 @@ import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.block.OWBlocks;
 import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.item.custom.*;
-import net.tiew.operationWild.item.custom.platinum_tools.PlatinumPlatedSwordItem;
 import net.tiew.operationWild.item.custom.projectile.TranquilizerArrowItem;
 import net.tiew.operationWild.item.custom.projectile.TranquilizerDartItem;
 import net.tiew.operationWild.item.custom.projectile.TranquilizerWoodenStingerItem;
@@ -57,12 +56,10 @@ public class OWItems {
 
     public static final DeferredHolder<Item, Item> JADE = ITEMS.register("jade", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> RUBY = ITEMS.register("ruby", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> PLATINUM_INGOT = ITEMS.register("platinum_ingot", () -> new Item(new Item.Properties()));
 
 
     public static final DeferredHolder<Item, Item> BATTERY = ITEMS.register("battery", () -> new Item(new Item.Properties().stacksTo(16).durability(100)));
     public static final DeferredHolder<Item, Item> HULL_REINFORCEMENT_MODULE_1 = ITEMS.register("hull_reinforcement_module_1", () -> new SubmarineModuleItem(SubmarineModule.HULL_REINFORCEMENT_1, new Item.Properties().stacksTo(1)));
-    public static final DeferredHolder<Item, Item> HORIZONTAL_BOOST_MODULE = ITEMS.register("horizontal_boost_module", () -> new SubmarineModuleItem(SubmarineModule.HORIZONTAL_BOOST, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> HULL_REINFORCEMENT_MODULE_2 = ITEMS.register("hull_reinforcement_module_2", () -> new SubmarineModuleItem(SubmarineModule.HULL_REINFORCEMENT_2, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> ELECTRIC_INSULATION_MODULE = ITEMS.register("electric_insulation_module", () -> new SubmarineModuleItem(SubmarineModule.ELECTRIC_INSULATION, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> POWER_SAVER_MODULE = ITEMS.register("power_saver_module", () -> new SubmarineModuleItem(SubmarineModule.POWER_SAVER, new Item.Properties().stacksTo(1)));
@@ -82,6 +79,7 @@ public class OWItems {
     public static final DeferredHolder<Item, Item> MOTHER_BEACON_MODULE = ITEMS.register("mother_beacon_module", () -> new SubmarineModuleItem(SubmarineModule.MOTHER_BEACON, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> HEAVY_SOLES_MODULE = ITEMS.register("heavy_soles_module", () -> new SubmarineModuleItem(SubmarineModule.HEAVY_SOLES, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> CAPACITOR_MODULE = ITEMS.register("capacitor_module", () -> new SubmarineModuleItem(SubmarineModule.CAPACITOR, new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> DOUBLE_JUMP_MODULE = ITEMS.register("double_jump_module", () -> new SubmarineModuleItem(SubmarineModule.DOUBLE_JUMP, new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> TERRAIN_SCANNER_MODULE = ITEMS.register("terrain_scanner_module", () -> new SubmarineModuleItem(SubmarineModule.TERRAIN_SCANNER, new Item.Properties().stacksTo(1)));
 
 
@@ -99,11 +97,15 @@ public class OWItems {
 
 
 
-    public static final DeferredHolder<Item, Item> PLATINUM_PLATED_RUBY_SWORD = ITEMS.register("platinum_plated_ruby_sword", () -> new PlatinumPlatedSwordItem(OWToolsTiers.RUBY,  new Item.Properties().attributes(SwordItem.createAttributes(OWToolsTiers.RUBY, 3, -2.4f))));
-    public static final DeferredHolder<Item, Item> PLATINUM_PLATED_RUBY_PICKAXE = ITEMS.register("platinum_plated_ruby_pickaxe", () -> new PickaxeItem(OWToolsTiers.RUBY,  new Item.Properties().attributes(PickaxeItem.createAttributes(OWToolsTiers.RUBY, 1, -2.8f))));
 
 
     public static final DeferredHolder<Item, Item> SAVAGE_BERRIES = ITEMS.register("savage_berries", () -> new ItemNameBlockItem(OWBlocks.SAVAGE_BERRY_BUSH.get(), new Item.Properties().food(OWFoodsProperties.SAVAGE_BERRIES)));
+    public static final DeferredHolder<Item, Item> ALPINE_BERRIES = ITEMS.register("alpine_berries", () -> new ItemNameBlockItem(OWBlocks.ALPINE_BERRY_BUSH.get(), new Item.Properties().food(OWFoodsProperties.ALPINE_BERRIES)));
+    public static final DeferredHolder<Item, Item> BAOBAB_FRUIT = ITEMS.register("baobab_fruit", () -> new Item(new Item.Properties().food(OWFoodsProperties.BAOBAB_FRUIT)));
+    public static final DeferredHolder<Item, Item> DRAGON_FRUIT = ITEMS.register("dragon_fruit", () -> new Item(new Item.Properties().food(OWFoodsProperties.DRAGON_FRUIT)));
+    public static final DeferredHolder<Item, Item> OPEN_DRAGON_FRUIT = ITEMS.register("open_dragon_fruit", () -> new Item(new Item.Properties().food(OWFoodsProperties.OPEN_DRAGON_FRUIT)));
+    public static final DeferredHolder<Item, Item> MANGO = ITEMS.register("mango", () -> new Item(new Item.Properties().food(OWFoodsProperties.MANGO)));
+    public static final DeferredHolder<Item, Item> BANANA = ITEMS.register("banana", () -> new net.tiew.operationWild.item.custom.BananaItem(new Item.Properties().food(OWFoodsProperties.GREEN_BANANA)));
 
 
 
@@ -121,10 +123,52 @@ public class OWItems {
     public static final DeferredHolder<Item, Item> VENOMOUS_GLANDS = ITEMS.register("venomous_glands", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> PEACOCK_FEATHER = ITEMS.register("peacock_feather", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> SHARK_FIN = ITEMS.register("shark_fin", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> HOOKED_TENTACLE = ITEMS.register("hooked_tentacle", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> HAMMERHEAD_SHARK_HEAD = ITEMS.register("hammerhead_shark_head", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LION_FUR = ITEMS.register("lion_fur", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> SCAVENGER_BEAK = ITEMS.register("scavenger_beak", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> KERATIN = ITEMS.register("keratin", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> MANTIS_WING = ITEMS.register("mantis_wing", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> ORCA_FIN = ITEMS.register("orca_fin", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PRIMATE_HAND = ITEMS.register("primate_hand", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> MANTA_STING = ITEMS.register("manta_sting", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> FELINE_CLAW = ITEMS.register("feline_claw", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> BOA_SHED = ITEMS.register("boa_shed", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CHAMELEON_ESSENCE = ITEMS.register("chameleon_essence", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PORCUPINE_QUILL = ITEMS.register("porcupine_quill", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> SPIDER_CRAB_CLAW = ITEMS.register("spider_crab_claw", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> SQUIRREL_HIDE = ITEMS.register("squirrel_hide", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CENTIPEDE_CARAPACE = ITEMS.register("centipede_carapace", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CHAMELEON_TONGUE = ITEMS.register("chameleon_tongue", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> FLAMINGO_FEATHER = ITEMS.register("flamingo_feather", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> SCORPION_CLAW = ITEMS.register("scorpion_claw", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> SCORPION_STINGER = ITEMS.register("scorpion_stinger", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> BATHYNOMUS_SHELL = ITEMS.register("bathynomus_shell", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> OWL_EYE = ITEMS.register("owl_eye", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> STINGING_FILAMENT = ITEMS.register("stinging_filament", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> BIOLUMINESCENT_JELLY = ITEMS.register("bioluminescent_jelly", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> KODIAK_COAT = ITEMS.register("kodiak_coat", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> CROCODILE_SCALE = ITEMS.register("crocodile_scale", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CONDOR_FEATHER = ITEMS.register("condor_feather", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TOUCAN_BEAK = ITEMS.register("toucan_beak", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CHITIN = ITEMS.register("chitin", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> MANTIS_ARM = ITEMS.register("mantis_arm", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> WHALE_GREASE = ITEMS.register("whale_grease", () -> new Item(new Item.Properties().food(OWFoodsProperties.WHALE_GREASE)));
+    public static final DeferredHolder<Item, Item> GIRAFFE_HIDE = ITEMS.register("giraffe_hide", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> THICK_LEATHER = ITEMS.register("thick_leather", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> VERY_THICK_LEATHER = ITEMS.register("very_thick_leather", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> GIANT_BONE = ITEMS.register("giant_bone", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> MOOSE_ANTLER = ITEMS.register("moose_antler", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> LION_HEART = ITEMS.register("lion_heart", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> FENNEC_EAR = ITEMS.register("fennec_ear", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> KANGAROO_FOOT = ITEMS.register("kangaroo_foot", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TUSK = ITEMS.register("tusk", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> COLOSSAL_SQUID_EYE = ITEMS.register("colossal_squid_eye", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> MOLE_CLAW = ITEMS.register("mole_claw", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> CASSOWARY_SPUR = ITEMS.register("cassowary_spur", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TOPAZ = ITEMS.register("topaz", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> ANGLERFISH_LANTERN = ITEMS.register("anglerfish_lantern", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> TARANTULA_LEG = ITEMS.register("tarantula_leg", () -> new Item(new Item.Properties()));
 
     public static final DeferredHolder<Item, Item> ANIMAL_SOUL = ITEMS.register("animal_soul", () -> new AnimalSoulItem(new Item.Properties().stacksTo(1).fireResistant()));
 
@@ -138,6 +182,22 @@ public class OWItems {
     public static final DeferredHolder<Item, Item> KODIAK_SADDLE = ITEMS.register("kodiak_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> CROCODILE_SADDLE = ITEMS.register("crocodile_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> ORCA_SADDLE = ITEMS.register("orca_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> CASSOWARY_SADDLE = ITEMS.register("cassowary_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> COLOSSAL_SQUID_SADDLE = ITEMS.register("colossal_squid_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> CONDOR_SADDLE = ITEMS.register("condor_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> GIRAFFE_SADDLE = ITEMS.register("giraffe_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> HAMMERHEAD_SHARK_SADDLE = ITEMS.register("hammerhead_shark_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> HIPPOPOTAMUS_SADDLE = ITEMS.register("hippopotamus_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> KANGAROO_SADDLE = ITEMS.register("kangaroo_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> KOMODO_DRAGON_SADDLE = ITEMS.register("komodo_dragon_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> LION_SADDLE = ITEMS.register("lion_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> MANTA_SADDLE = ITEMS.register("manta_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> OARFISH_SADDLE = ITEMS.register("oarfish_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> ORANGUTAN_SADDLE = ITEMS.register("orangutan_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> PRAYING_MANTIS_SADDLE = ITEMS.register("praying_mantis_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> RHINOCEROS_SADDLE = ITEMS.register("rhinoceros_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> WALRUS_SADDLE = ITEMS.register("walrus_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, Item> WHALE_SADDLE = ITEMS.register("whale_saddle", () -> new Item(new Item.Properties().stacksTo(1)));
 
     public static final DeferredHolder<Item, Item> BOXING_GLOVES = ITEMS.register("boxing_gloves", () -> new Item(new Item.Properties().stacksTo(1)));
 
@@ -154,6 +214,12 @@ public class OWItems {
     public static final DeferredHolder<Item, Item> JADE_LEGGINGS = ITEMS.register("jade_leggings", () -> new OWArmorItem(OWArmorMaterials.JADE_ARMOR_MATERIAL, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(24))));
     public static final DeferredHolder<Item, Item> JADE_BOOTS = ITEMS.register("jade_boots", () -> new OWArmorItem(OWArmorMaterials.JADE_ARMOR_MATERIAL, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(24))));
 
+    public static final DeferredHolder<Item, Item> CHITIN_HELMET = ITEMS.register("chitin_helmet", () -> new ArmorItem(OWArmorMaterials.CHITIN_ARMOR_MATERIAL, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(18))));
+    public static final DeferredHolder<Item, Item> CHITIN_CHESTPLATE = ITEMS.register("chitin_chestplate", () -> new ArmorItem(OWArmorMaterials.CHITIN_ARMOR_MATERIAL, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(18))));
+    public static final DeferredHolder<Item, Item> CHITIN_LEGGINGS = ITEMS.register("chitin_leggings", () -> new ArmorItem(OWArmorMaterials.CHITIN_ARMOR_MATERIAL, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(18))));
+    public static final DeferredHolder<Item, Item> CHITIN_BOOTS = ITEMS.register("chitin_boots", () -> new ArmorItem(OWArmorMaterials.CHITIN_ARMOR_MATERIAL, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(18))));
+    public static final DeferredHolder<Item, Item> SHARK_FLIPPERS = ITEMS.register("shark_flippers", () -> new SharkFlippersItem(OWArmorMaterials.SHARK_FLIPPERS_ARMOR_MATERIAL, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(15))));
+
     public static final DeferredHolder<Item, Item> PRIMITIVE_DIVING_HELMET = ITEMS.register("primitive_diving_helmet", () -> new DivingSuitItem(OWArmorMaterials.PRIMITIVE_DIVING_SUIT_ARMOR_MATERIAL, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(15))));
     public static final DeferredHolder<Item, Item> PRIMITIVE_DIVING_CHESTPLATE = ITEMS.register("primitive_diving_chestplate", () -> new DivingSuitItem(OWArmorMaterials.PRIMITIVE_DIVING_SUIT_ARMOR_MATERIAL, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(15))));
     public static final DeferredHolder<Item, Item> PRIMITIVE_DIVING_LEGGINGS = ITEMS.register("primitive_diving_leggings", () -> new DivingSuitItem(OWArmorMaterials.PRIMITIVE_DIVING_SUIT_ARMOR_MATERIAL, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(15))));
@@ -163,8 +229,15 @@ public class OWItems {
     public static final DeferredHolder<Item, Item> PRIMITIVE_SPEAR = ITEMS.register("primitive_spear", () -> new PrimitiveSpearItem(new Item.Properties().stacksTo(1).durability(211).attributes(SwordItem.createAttributes(OWToolsTiers.PRIMITIVE, 5, -3.0f))));
     public static final DeferredHolder<Item, Item> PRIMITIVE_BOOMERANG = ITEMS.register("primitive_boomerang", () -> new PrimitiveBoomerangItem(new Item.Properties().stacksTo(1).durability(211)));
     public static final DeferredHolder<Item, Item> PRIMITIVE_ELECTRIC_MACE = ITEMS.register("primitive_electric_mace", () -> new net.tiew.operationWild.item.custom.PrimitiveElectricMaceItem(new Item.Properties().stacksTo(1).durability(211).attributes(SwordItem.createAttributes(OWToolsTiers.PRIMITIVE, 4, -3.0f))));
+    public static final DeferredHolder<Item, Item> PRIMITIVE_HAMMER = ITEMS.register("primitive_hammer", () -> new net.tiew.operationWild.item.custom.PrimitiveHammerItem(new Item.Properties().stacksTo(1).durability(211).attributes(SwordItem.createAttributes(OWToolsTiers.PRIMITIVE, 6, -3.2f))));
     public static final DeferredHolder<Item, Item> PRIMITIVE_SLINGSHOT = ITEMS.register("primitive_slingshot", () -> new PrimitiveSlingshotItem(new Item.Properties().stacksTo(1).durability(211)));
     public static final DeferredHolder<Item, Item> PRIMITIVE_SICKLE = ITEMS.register("primitive_sickle", () -> new PrimitiveSickleItem(new Item.Properties().stacksTo(1).durability(211)));
+    public static final DeferredHolder<Item, Item> MANTIS_SICKLE = ITEMS.register("mantis_sickle", () -> new PrimitiveSickleItem(new Item.Properties().stacksTo(1).durability(500), 5, 4));
+    public static final DeferredHolder<Item, Item> DOUBLE_MANTIS_BLADE = ITEMS.register("double_mantis_blade", () -> new DoubleMantisBladeItem(OWToolsTiers.MANTIS, new Item.Properties().attributes(SwordItem.createAttributes(OWToolsTiers.MANTIS, 2, -2.2f))));
+    public static final DeferredHolder<Item, Item> IVORY_BOW = ITEMS.register("ivory_bow", () -> new IvoryBowItem(new Item.Properties().durability(500)));
+    public static final DeferredHolder<Item, Item> REPTILIAN_SHIELD = ITEMS.register("reptilian_shield", () -> new ReptilianShieldItem(new Item.Properties().durability(ReptilianShieldItem.DURABILITY)));
+    public static final DeferredHolder<Item, Item> CONDOR_GLIDER = ITEMS.register("condor_glider", () -> new CondorGliderItem(new Item.Properties().durability(300)));
+    public static final DeferredHolder<Item, Item> ROYAL_HORN = ITEMS.register("royal_horn", () -> new RoyalHornItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredHolder<Item, Item> MAYA_BLOWPIPE = ITEMS.register("maya_blowpipe", () -> new MayaBlowpipeItem(new Item.Properties().stacksTo(1).durability(211)));
     public static final DeferredHolder<Item, Item> SYRINGE_RIFLE = ITEMS.register("syringe_rifle", () -> new SyringeRifleItem(new Item.Properties().stacksTo(1).durability(211), false));
     public static final DeferredHolder<Item, Item> SYRINGE_RIFLE_SPY_GLASS = ITEMS.register("syringe_rifle_spy_glass", () -> new SyringeRifleItem(new Item.Properties().stacksTo(1).durability(211), true));
@@ -207,6 +280,75 @@ public class OWItems {
 
     public static final DeferredHolder<Item, Item> RAW_RHINOCEROS = ITEMS.register("raw_rhinoceros", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_RHINOCEROS)));
     public static final DeferredHolder<Item, Item> COOKED_RHINOCEROS = ITEMS.register("cooked_rhinoceros", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_RHINOCEROS)));
+
+    public static final DeferredHolder<Item, Item> RAW_LION = ITEMS.register("raw_lion", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_LION)));
+    public static final DeferredHolder<Item, Item> COOKED_LION = ITEMS.register("cooked_lion", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_LION)));
+
+    public static final DeferredHolder<Item, Item> RAW_GORILLA = ITEMS.register("raw_gorilla", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_GORILLA)));
+    public static final DeferredHolder<Item, Item> COOKED_GORILLA = ITEMS.register("cooked_gorilla", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_GORILLA)));
+
+    public static final DeferredHolder<Item, Item> RAW_ORANGUTAN = ITEMS.register("raw_orangutan", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_ORANGUTAN)));
+    public static final DeferredHolder<Item, Item> COOKED_ORANGUTAN = ITEMS.register("cooked_orangutan", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_ORANGUTAN)));
+
+    public static final DeferredHolder<Item, Item> RAW_RED_PANDA = ITEMS.register("raw_red_panda", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_RED_PANDA)));
+    public static final DeferredHolder<Item, Item> COOKED_RED_PANDA = ITEMS.register("cooked_red_panda", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_RED_PANDA)));
+
+    public static final DeferredHolder<Item, Item> RAW_SLOTH = ITEMS.register("raw_sloth", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_SLOTH)));
+    public static final DeferredHolder<Item, Item> COOKED_SLOTH = ITEMS.register("cooked_sloth", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_SLOTH)));
+
+    public static final DeferredHolder<Item, Item> RAW_MOLE = ITEMS.register("raw_mole", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_MOLE)));
+    public static final DeferredHolder<Item, Item> COOKED_MOLE = ITEMS.register("cooked_mole", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_MOLE)));
+
+    public static final DeferredHolder<Item, Item> RAW_FENNEC = ITEMS.register("raw_fennec", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_FENNEC)));
+    public static final DeferredHolder<Item, Item> COOKED_FENNEC = ITEMS.register("cooked_fennec", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_FENNEC)));
+
+    public static final DeferredHolder<Item, Item> RAW_HIPPOPOTAMUS = ITEMS.register("raw_hippopotamus", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_HIPPOPOTAMUS)));
+    public static final DeferredHolder<Item, Item> COOKED_HIPPOPOTAMUS = ITEMS.register("cooked_hippopotamus", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_HIPPOPOTAMUS)));
+
+    public static final DeferredHolder<Item, Item> RAW_CROCODILE = ITEMS.register("raw_crocodile", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_CROCODILE)));
+    public static final DeferredHolder<Item, Item> COOKED_CROCODILE = ITEMS.register("cooked_crocodile", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_CROCODILE)));
+
+    public static final DeferredHolder<Item, Item> RAW_KOMODO_DRAGON = ITEMS.register("raw_komodo_dragon", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_KOMODO_DRAGON)));
+    public static final DeferredHolder<Item, Item> COOKED_KOMODO_DRAGON = ITEMS.register("cooked_komodo_dragon", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_KOMODO_DRAGON)));
+
+    public static final DeferredHolder<Item, Item> RAW_CHAMELEON = ITEMS.register("raw_chameleon", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_CHAMELEON)));
+    public static final DeferredHolder<Item, Item> COOKED_CHAMELEON = ITEMS.register("cooked_chameleon", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_CHAMELEON)));
+
+    public static final DeferredHolder<Item, Item> RAW_PRAYING_MANTIS = ITEMS.register("raw_praying_mantis", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_PRAYING_MANTIS)));
+    public static final DeferredHolder<Item, Item> COOKED_PRAYING_MANTIS = ITEMS.register("cooked_praying_mantis", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_PRAYING_MANTIS)));
+
+    public static final DeferredHolder<Item, Item> RAW_CASSOWARY = ITEMS.register("raw_cassowary", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_CASSOWARY)));
+    public static final DeferredHolder<Item, Item> COOKED_CASSOWARY = ITEMS.register("cooked_cassowary", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_CASSOWARY)));
+
+    public static final DeferredHolder<Item, Item> RAW_CONDOR = ITEMS.register("raw_condor", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_CONDOR)));
+    public static final DeferredHolder<Item, Item> COOKED_CONDOR = ITEMS.register("cooked_condor", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_CONDOR)));
+
+    public static final DeferredHolder<Item, Item> RAW_VULTURE = ITEMS.register("raw_vulture", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_VULTURE)));
+    public static final DeferredHolder<Item, Item> COOKED_VULTURE = ITEMS.register("cooked_vulture", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_VULTURE)));
+
+    public static final DeferredHolder<Item, Item> RAW_TOUCAN = ITEMS.register("raw_toucan", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_TOUCAN)));
+    public static final DeferredHolder<Item, Item> COOKED_TOUCAN = ITEMS.register("cooked_toucan", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_TOUCAN)));
+
+    public static final DeferredHolder<Item, Item> RAW_WALRUS = ITEMS.register("raw_walrus", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_WALRUS)));
+    public static final DeferredHolder<Item, Item> COOKED_WALRUS = ITEMS.register("cooked_walrus", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_WALRUS)));
+
+    public static final DeferredHolder<Item, Item> RAW_ORCA = ITEMS.register("raw_orca", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_ORCA)));
+    public static final DeferredHolder<Item, Item> COOKED_ORCA = ITEMS.register("cooked_orca", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_ORCA)));
+
+    public static final DeferredHolder<Item, Item> RAW_WHALE = ITEMS.register("raw_whale", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_WHALE)));
+    public static final DeferredHolder<Item, Item> COOKED_WHALE = ITEMS.register("cooked_whale", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_WHALE)));
+
+    public static final DeferredHolder<Item, Item> RAW_COLOSSAL_SQUID = ITEMS.register("raw_colossal_squid", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_COLOSSAL_SQUID)));
+    public static final DeferredHolder<Item, Item> COOKED_COLOSSAL_SQUID = ITEMS.register("cooked_colossal_squid", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_COLOSSAL_SQUID)));
+
+    public static final DeferredHolder<Item, Item> RAW_HAMMERHEAD_SHARK = ITEMS.register("raw_hammerhead_shark", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_HAMMERHEAD_SHARK)));
+    public static final DeferredHolder<Item, Item> COOKED_HAMMERHEAD_SHARK = ITEMS.register("cooked_hammerhead_shark", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_HAMMERHEAD_SHARK)));
+
+    public static final DeferredHolder<Item, Item> RAW_MANTA = ITEMS.register("raw_manta", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_MANTA)));
+    public static final DeferredHolder<Item, Item> COOKED_MANTA = ITEMS.register("cooked_manta", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_MANTA)));
+
+    public static final DeferredHolder<Item, Item> RAW_OARFISH = ITEMS.register("raw_oarfish", () -> new Item(new Item.Properties().food(OWFoodsProperties.RAW_OARFISH)));
+    public static final DeferredHolder<Item, Item> COOKED_OARFISH = ITEMS.register("cooked_oarfish", () -> new Item(new Item.Properties().food(OWFoodsProperties.COOKED_OARFISH)));
 
 
     // Mob Spawn Eggs
@@ -266,6 +408,8 @@ public class OWItems {
             () -> new DeferredSpawnEggItem(OWEntityRegistry.HAMMERHEAD_SHARK, 0x767265, 0xd6d1c2, new Item.Properties()));
     public static final DeferredHolder<Item, Item> CASSOWARY_SPAWN_EGG = ITEMS.register("cassowary_spawn_egg",
             () -> new DeferredSpawnEggItem(OWEntityRegistry.CASSOWARY, 0x474C57, 0x68B9D4, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> PRAYING_MANTIS_SPAWN_EGG = ITEMS.register("praying_mantis_spawn_egg",
+            () -> new DeferredSpawnEggItem(OWEntityRegistry.PRAYING_MANTIS, 0x7fae58, 0xbd6c39, new Item.Properties()));
     public static final DeferredHolder<Item, Item> KOMODO_DRAGON_SPAWN_EGG = ITEMS.register("komodo_dragon_spawn_egg",
             () -> new DeferredSpawnEggItem(OWEntityRegistry.KOMODO_DRAGON, 0x817b74, 0x5e575b, new Item.Properties()));
     public static final DeferredHolder<Item, Item> RHINOCEROS_SPAWN_EGG = ITEMS.register("rhinoceros_spawn_egg",

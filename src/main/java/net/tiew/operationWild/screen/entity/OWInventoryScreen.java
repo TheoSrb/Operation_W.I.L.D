@@ -34,10 +34,12 @@ import net.tiew.operationWild.core.OWUtils;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
 @OnlyIn(Dist.CLIENT)
+
 public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> {
     private static final ResourceLocation OW_INVENTORY_LOCATION = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/gui/ow_inventory_gui.png");
     private static final ResourceLocation MISC_LOCATION = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/gui/mob_types.png");
@@ -176,6 +178,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             case "CrocodileEntity" -> entityScale = 18;
             case "KomodoDragonEntity" -> entityScale = 18;
             case "CassowaryEntity" -> entityScale = 20;
+            case "PrayingMantisEntity" -> entityScale = 18;
             case "RhinocerosEntity" -> entityScale = 15;
             case "WalrusEntity" -> entityScale = 16;
             case "VultureEntity" -> entityScale = 26;
@@ -318,7 +321,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
         }
 
         if (entity.requiresSaddleToRide()) {
-            guiGraphics.blit(OW_INVENTORY_LOCATION, i + 6, j + 18, 240, entitySaddleCoords(), 16, 16);
+            renderSaddleGhost(guiGraphics, i + 6, j + 18);
         } else if (this.entity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity) {
             guiGraphics.blit(OW_INVENTORY_LOCATION, i + 5, j + 35, 5, 17, 18, 18);
         } else {
@@ -493,6 +496,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
         }
     }
 
+    private static final int SADDLE_SLOT_INDEX = 0;
     private static final int FOOD_SLOT_INDEX = 1;
     private static final int VEGETARIAN_ICON_U = 20;
     private static final int VEGETARIAN_ICON_V = 225;
@@ -503,44 +507,36 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
         return entity.requiresSaddleToRide() ? 35 : 17;
     }
 
-    private int entitySaddleCoords() {
-        switch (entity.getClass().getSimpleName()) {
-            case "HippopotamusEntity":
-                return 240;
-            case "LionEntity":
-                return 240;
-            case "ColossalSquidEntity":
-                return 240;
-            case "TigerEntity":
-            case "GiraffeEntity":
-            case "CassowaryEntity":
-                return 240;
-            case "BoaEntity":
-                return 224;
-            case "PeacockEntity":
-            case "CondorEntity":
-                return 208;
-            case "TigerSharkEntity":
-                return 192;
-            case "ElephantEntity":
-                return 176;
-            case "KodiakEntity":
-            case "RhinocerosEntity":
-            case "OrangutanEntity":
-            case "WalrusEntity":
-                return 160;
-            case "CrocodileEntity":
-            case "KomodoDragonEntity":
-                return 144;
-            case "OrcaEntity":
-            case "WhaleEntity":
-            case "MantaEntity":
-            case "OarfishEntity":
-            case "HammerheadSharkEntity":
-                return 128;
-            default:
-                return 0;
-        }
+    private static final Map<String, int[]> SADDLE_GHOSTS = Map.ofEntries(
+            Map.entry("OrcaEntity", new int[]{240, 128}),
+            Map.entry("CrocodileEntity", new int[]{240, 144}),
+            Map.entry("KodiakEntity", new int[]{240, 160}),
+            Map.entry("ElephantEntity", new int[]{240, 176}),
+            Map.entry("TigerSharkEntity", new int[]{240, 192}),
+            Map.entry("PeacockEntity", new int[]{240, 208}),
+            Map.entry("BoaEntity", new int[]{240, 224}),
+            Map.entry("TigerEntity", new int[]{240, 240}),
+            Map.entry("HippopotamusEntity", new int[]{224, 0}),
+            Map.entry("LionEntity", new int[]{224, 16}),
+            Map.entry("ColossalSquidEntity", new int[]{224, 32}),
+            Map.entry("GiraffeEntity", new int[]{224, 48}),
+            Map.entry("CassowaryEntity", new int[]{224, 64}),
+            Map.entry("PrayingMantisEntity", new int[]{224, 80}),
+            Map.entry("CondorEntity", new int[]{224, 96}),
+            Map.entry("RhinocerosEntity", new int[]{224, 112}),
+            Map.entry("OrangutanEntity", new int[]{224, 128}),
+            Map.entry("WalrusEntity", new int[]{224, 144}),
+            Map.entry("KomodoDragonEntity", new int[]{224, 160}),
+            Map.entry("WhaleEntity", new int[]{224, 176}),
+            Map.entry("MantaEntity", new int[]{224, 192}),
+            Map.entry("OarfishEntity", new int[]{224, 208}),
+            Map.entry("HammerheadSharkEntity", new int[]{224, 224}),
+            Map.entry("KangarooEntity", new int[]{224, 240}));
+
+    private void renderSaddleGhost(GuiGraphics guiGraphics, int x, int y) {
+        int[] ghost = SADDLE_GHOSTS.get(entity.getClass().getSimpleName());
+        if (ghost == null || this.menu.getSlot(SADDLE_SLOT_INDEX).hasItem()) return;
+        guiGraphics.blit(OW_INVENTORY_LOCATION, x, y, ghost[0], ghost[1], 16, 16);
     }
 
     @Override

@@ -13,6 +13,7 @@ public class ClientConfig {
     public static final ModConfigSpec.BooleanValue FEAR_EFFECTS;
     public static final ModConfigSpec.EnumValue<ShoulderCamera> MOUNTED_SHOULDER_CAMERA;
     public static final ModConfigSpec.BooleanValue MOUNTED_RETICLE;
+    public static final ModConfigSpec.BooleanValue FULL_SKIN_FIRST_PERSON;
 
     public enum ShoulderCamera implements net.neoforged.neoforge.common.TranslatableEnum {
         NONE, LEFT, RIGHT;
@@ -59,6 +60,10 @@ public class ClientConfig {
                 .comment("Réticule de visée à la troisième personne sur une monture")
                 .translation("config.ow.mounted_reticle")
                 .define("mountedReticle", true);
+        FULL_SKIN_FIRST_PERSON = builder
+                .comment("Skin de la monture affiché en entier à la première personne, même les pièces qui gênent la vue")
+                .translation("config.ow.full_skin_first_person")
+                .define("fullSkinFirstPerson", false);
 
         SPEC = builder.build();
     }

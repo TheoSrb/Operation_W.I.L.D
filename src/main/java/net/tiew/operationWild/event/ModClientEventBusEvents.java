@@ -19,6 +19,7 @@ import net.tiew.operationWild.entity.client.render.CrocodileTailPartRenderer;
 import net.tiew.operationWild.entity.client.skin.SkinRegistry;
 import net.tiew.operationWild.item.OWItems;
 import net.tiew.operationWild.item.client.DivingSuitClientExtensions;
+import net.tiew.operationWild.item.client.SharkFlippersClientExtensions;
 import net.tiew.operationWild.item.client.SyringeRifleClientExtensions;
 
 @OnlyIn(Dist.CLIENT)
@@ -46,11 +47,13 @@ public class ModClientEventBusEvents {
         event.registerItem(new SyringeRifleClientExtensions(), OWItems.SYRINGE_RIFLE.get(), OWItems.SYRINGE_RIFLE_SPY_GLASS.get());
         event.registerItem(new DivingSuitClientExtensions(), OWItems.PRIMITIVE_DIVING_HELMET.get(), OWItems.PRIMITIVE_DIVING_CHESTPLATE.get(),
                 OWItems.PRIMITIVE_DIVING_LEGGINGS.get(), OWItems.PRIMITIVE_DIVING_BOOTS.get());
+        event.registerItem(new SharkFlippersClientExtensions(), OWItems.SHARK_FLIPPERS.get());
     }
 
     @SubscribeEvent
     public static void addChameleonCamouflageLayers(EntityRenderersEvent.AddLayers event) {
         DivingSuitClientExtensions.bake(event);
+        SharkFlippersClientExtensions.bake(event);
         for (net.minecraft.client.resources.PlayerSkin.Model skin : event.getSkins()) {
             if (event.getSkin(skin) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer playerRenderer) {
                 playerRenderer.addLayer(new net.tiew.operationWild.entity.client.layer.ChameleonCamouflageLayer<>(playerRenderer));
@@ -73,6 +76,7 @@ public class ModClientEventBusEvents {
     @SubscribeEvent
     public static void registerLayer(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(DivingSuitModel.LAYER_LOCATION, DivingSuitModel::createBodyLayer);
+        event.registerLayerDefinition(SharkFlippersModel.LAYER_LOCATION, SharkFlippersModel::createBodyLayer);
         event.registerLayerDefinition(CrocodileModel.LAYER_LOCATION, CrocodileModel::createBodyLayer);
         event.registerLayerDefinition(OrcaModel.LAYER_LOCATION, OrcaModel::createBodyLayer);
         event.registerLayerDefinition(KodiakModel.LAYER_LOCATION, KodiakModel::createBodyLayer);
@@ -92,6 +96,7 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.GiraffeModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.GiraffeModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.KomodoDragonModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.KomodoDragonModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.CassowaryModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.CassowaryModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.PrayingMantisModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.PrayingMantisModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.RhinocerosModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.RhinocerosModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.WalrusModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.WalrusModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.VultureModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.VultureModel::createBodyLayer);
@@ -156,6 +161,7 @@ public class ModClientEventBusEvents {
         SkinRegistry.LionSkins.registerAllLayerDefinitions(event);
         SkinRegistry.KomodoDragonSkins.registerAllLayerDefinitions(event);
         SkinRegistry.CassowarySkins.registerAllLayerDefinitions(event);
+        SkinRegistry.PrayingMantisSkins.registerAllLayerDefinitions(event);
         SkinRegistry.RhinocerosSkins.registerAllLayerDefinitions(event);
         SkinRegistry.WalrusSkins.registerAllLayerDefinitions(event);
         SkinRegistry.MantaSkins.registerAllLayerDefinitions(event);

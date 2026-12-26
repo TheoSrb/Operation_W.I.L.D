@@ -76,7 +76,7 @@ public final class FennecPounceAimPreview {
         for (Vec3[] arm : arms) edge(buffer, matrix, cam, arm[0], arm[1], TARGET, alpha);
     }
 
-    private static void boxEdges(BufferBuilder buffer, Matrix4f matrix, Vec3 cam, AABB box, float[] c, float a) {
+    static void boxEdges(BufferBuilder buffer, Matrix4f matrix, Vec3 cam, AABB box, float[] c, float a) {
         Vec3[] corners = {
                 new Vec3(box.minX, box.minY, box.minZ), new Vec3(box.maxX, box.minY, box.minZ),
                 new Vec3(box.maxX, box.minY, box.maxZ), new Vec3(box.minX, box.minY, box.maxZ),

@@ -19,6 +19,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.block.OWBlocks;
 import net.tiew.operationWild.block.custom.SavageBerryBushBlock;
+import net.tiew.operationWild.block.custom.MeatBlock;
 import net.tiew.operationWild.block.custom.ReedBlock;
 import net.tiew.operationWild.block.custom.GlowingKelpBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
@@ -40,6 +41,9 @@ public class OWBlockStateProvider extends BlockStateProvider {
         blockWithItem(OWBlocks.RUBY_ORE);
         blockWithItem(OWBlocks.DEEPSLATE_RUBY_ORE);
 
+        blockWithItem(OWBlocks.TOPAZ_ORE);
+        blockWithItem(OWBlocks.DEEPSLATE_TOPAZ_ORE);
+
         ModelFile reedBottom = models().cross("reed_bottom", modLoc("block/reed_bottom")).renderType("cutout");
         ModelFile reedTop = models().cross("reed_top", modLoc("block/reed_top")).renderType("cutout");
         getVariantBuilder(OWBlocks.REED.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER ? reedTop : reedBottom).build(), ReedBlock.WATERLOGGED);
@@ -53,9 +57,27 @@ public class OWBlockStateProvider extends BlockStateProvider {
         algae("purple", OWBlocks.PURPLE_ALGAE.get(), OWBlocks.TALL_PURPLE_ALGAE.get());
 
         makeBush(((SavageBerryBushBlock) OWBlocks.SAVAGE_BERRY_BUSH.get()), "savage_berry_bush_stage", "savage_berry_bush_stage");
+        makeBush(((SavageBerryBushBlock) OWBlocks.ALPINE_BERRY_BUSH.get()), "alpine_berry_bush_stage", "alpine_berry_bush_stage");
 
         blockWithItem(OWBlocks.MARKED_MUD);
         blockWithItem(OWBlocks.DNA_ANALYSER);
+        blockWithItem(OWBlocks.IVORY_BLOCK);
+        blockWithItem(OWBlocks.SMOOTH_IVORY);
+        blockWithItem(OWBlocks.IVORY_BRICKS);
+        blockWithItem(OWBlocks.CHISELED_IVORY_BLOCK);
+        simpleBlockWithItem(OWBlocks.IVORY_FRIEZE.get(), models().cubeColumn("ivory_frieze", modLoc("block/ivory_frieze"), modLoc("block/ivory_frieze_top")));
+        axisBlock(OWBlocks.IVORY_PILLAR.get(), modLoc("block/ivory_pillar"), modLoc("block/ivory_pillar_top"));
+        stairsBlock(OWBlocks.SMOOTH_IVORY_STAIRS.get(), blockTexture(OWBlocks.SMOOTH_IVORY.get()));
+        slabBlock(OWBlocks.SMOOTH_IVORY_SLAB.get(), blockTexture(OWBlocks.SMOOTH_IVORY.get()), blockTexture(OWBlocks.SMOOTH_IVORY.get()));
+        stairsBlock(OWBlocks.IVORY_BRICK_STAIRS.get(), blockTexture(OWBlocks.IVORY_BRICKS.get()));
+        slabBlock(OWBlocks.IVORY_BRICK_SLAB.get(), blockTexture(OWBlocks.IVORY_BRICKS.get()), blockTexture(OWBlocks.IVORY_BRICKS.get()));
+        blockItem(OWBlocks.IVORY_PILLAR);
+        blockItem(OWBlocks.SMOOTH_IVORY_STAIRS);
+        blockItem(OWBlocks.SMOOTH_IVORY_SLAB);
+        blockItem(OWBlocks.IVORY_BRICK_STAIRS);
+        blockItem(OWBlocks.IVORY_BRICK_SLAB);
+        meatBlock(OWBlocks.MEAT_BLOCK);
+        meatBlock(OWBlocks.COOKED_MEAT_BLOCK);
 
 
 
@@ -98,6 +120,32 @@ public class OWBlockStateProvider extends BlockStateProvider {
         larchBlocks();
         palmBlocks();
         willowBlocks();
+    }
+
+    private void meatBlock(DeferredBlock<Block> block) {
+        String name = block.getId().getPath();
+        ResourceLocation side = modLoc("block/" + name + "_side");
+        ModelFile[] slices = new ModelFile[MeatBlock.MAX_BITES + 1];
+        for (int bites = 0; bites < slices.length; bites++) {
+            int start = bites * MeatBlock.SLICE;
+            BlockModelBuilder model = models().withExistingParent(bites == 0 ? name : name + "_slice" + bites, mcLoc("block/block"))
+                    .texture("particle", side).texture("side", side).texture("end", modLoc("block/" + name + "_end"));
+            model.element().from(0, 0, start).to(16, 16, 16).allFaces((face, builder) -> {
+                switch (face) {
+                    case NORTH, SOUTH -> builder.texture("#end").uvs(0, 0, 16, 16);
+                    case EAST -> builder.texture("#side").uvs(0, 0, 16 - start, 16);
+                    case WEST -> builder.texture("#side").uvs(start, 0, 16, 16);
+                    default -> builder.texture("#side").uvs(start, 0, 16, 16).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90);
+                }
+                if (face != Direction.NORTH || start == 0) builder.cullface(face);
+            }).end();
+            slices[bites] = model;
+        }
+        getVariantBuilder(block.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(slices[state.getValue(MeatBlock.BITES)])
+                .rotationY(((int) state.getValue(MeatBlock.FACING).toYRot() + 180) % 360)
+                .build());
+        simpleBlockItem(block.get(), slices[0]);
     }
 
     private void ebonyBlocks() {

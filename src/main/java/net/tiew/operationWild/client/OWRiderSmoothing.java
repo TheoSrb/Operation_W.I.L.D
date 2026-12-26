@@ -145,6 +145,16 @@ public final class OWRiderSmoothing {
         return computed;
     }
 
+    public static Vec3 bodyCorrection(Entity rider, OWEntity mount, float partialTick) {
+        Vec3 seat = seatCorrection(rider, mount, partialTick);
+        org.joml.Quaternionf surface = mount.riderSurfaceRotation(partialTick);
+        if (surface == null) return seat;
+        float eye = rider.getEyeHeight();
+        org.joml.Vector3f leaned = surface.transform(new org.joml.Vector3f(0f, eye, 0f));
+        Vec3 shift = new Vec3(-leaned.x, eye - leaned.y, -leaned.z);
+        return seat == null ? shift : seat.add(shift);
+    }
+
     private static Vec3 computeSeatCorrection(Entity rider, OWEntity mount, float partialTick) {
 
         // Le calcul de siège fait tourner son décalage par le lacet de la monture. Celui-ci vaut, au

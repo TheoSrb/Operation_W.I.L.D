@@ -493,7 +493,7 @@ public class LionEntity extends OWEntity implements IOWEntity, IOWTamable, IOWRi
 
     @Override
     public Item acceptSaddle() {
-        return OWItems.TIGER_SADDLE.get();
+        return OWItems.LION_SADDLE.get();
     }
 
     @Override

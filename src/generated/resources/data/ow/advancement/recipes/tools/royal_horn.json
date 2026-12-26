@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_lion_heart": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:lion_heart"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:royal_horn"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lion_heart"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:royal_horn"
+    ]
+  }
+}

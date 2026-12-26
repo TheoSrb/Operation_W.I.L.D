@@ -30,7 +30,9 @@ public class ColorEvents {
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tintIndex) -> {
             return FoliageColor.getDefaultColor();
-        }, OWBlocks.REDWOOD_LEAVES.get(), OWBlocks.EBONY_LEAVES.get(), OWBlocks.CYPRESS_LEAVES.get(), OWBlocks.PINE_LEAVES.get(), OWBlocks.LARCH_LEAVES.get(), OWBlocks.PALM_LEAVES.get(), OWBlocks.WILLOW_LEAVES.get());
-        event.register((stack, tintIndex) -> 0xFF62702F, OWBlocks.BAOBAB_LEAVES.get());
+        }, OWBlocks.REDWOOD_LEAVES.get(), OWBlocks.EBONY_LEAVES.get(), OWBlocks.PINE_LEAVES.get(), OWBlocks.LARCH_LEAVES.get(), OWBlocks.PALM_LEAVES.get());
+        event.register((stack, tintIndex) -> 0xFF5E7450, OWBlocks.CYPRESS_LEAVES.get());
+        event.register((stack, tintIndex) -> 0xFF587A3A, OWBlocks.BAOBAB_LEAVES.get());
+        event.register((stack, tintIndex) -> 0xFF9CB85C, OWBlocks.WILLOW_LEAVES.get());
     }
 }

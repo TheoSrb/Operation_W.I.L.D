@@ -31,6 +31,7 @@ public class OWInventoryMenu extends AbstractContainerMenu {
         if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity) return item.is(net.tiew.operationWild.core.OWTags.Items.ORANGUTAN_FOOD);
         if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.FennecEntity) return item.is(net.tiew.operationWild.core.OWTags.Items.FENNEC_FOOD);
         if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity) return item.is(net.tiew.operationWild.core.OWTags.Items.MOLE_FOOD) || item.is(ItemTags.MEAT);
+        if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity) return item.is(net.tiew.operationWild.core.OWTags.Items.PRAYING_MANTIS_FOOD) || item.is(ItemTags.MEAT);
         if (entity.isOmnivorous()) {
             return item.is(ItemTags.MEAT) || item.is(ItemTags.FISHES) || item.is(Tags.Items.FOODS_VEGETABLE) || item.is(Tags.Items.FOODS_FRUIT);
         }

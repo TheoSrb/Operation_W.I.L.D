@@ -19,7 +19,8 @@ public class SaddlerMenu extends AbstractContainerMenu {
 
     private final ContainerLevelAccess access;
     private final Player player;
-    private final DataSlot unlockMask = DataSlot.standalone();
+    private final DataSlot unlockMaskLow = DataSlot.standalone();
+    private final DataSlot unlockMaskHigh = DataSlot.standalone();
     private int inventorySignature = Integer.MIN_VALUE;
 
     public SaddlerMenu(int containerId, Inventory playerInventory) {
@@ -31,25 +32,31 @@ public class SaddlerMenu extends AbstractContainerMenu {
         this.access = access;
         this.player = playerInventory.player;
 
-        this.addDataSlot(unlockMask);
+        this.addDataSlot(unlockMaskLow);
+        this.addDataSlot(unlockMaskHigh);
 
         if (!this.player.level().isClientSide()) {
-            unlockMask.set(OWSaddlerUnlocks.refresh(this.player));
+            setUnlockMask(OWSaddlerUnlocks.refresh(this.player));
         }
     }
 
     public int getUnlockMask() {
-        return unlockMask.get();
+        return (unlockMaskHigh.get() & 0xFFFF) << 16 | (unlockMaskLow.get() & 0xFFFF);
+    }
+
+    private void setUnlockMask(int mask) {
+        unlockMaskLow.set(mask & 0xFFFF);
+        unlockMaskHigh.set(mask >>> 16);
     }
 
     public boolean isUnlocked(int index) {
-        return OWSaddlerUnlocks.isUnlocked(unlockMask.get(), index);
+        return OWSaddlerUnlocks.isUnlocked(getUnlockMask(), index);
     }
 
     @Override
     public void broadcastChanges() {
         if (!player.level().isClientSide()) {
-            unlockMask.set(OWSaddlerUnlocks.getMask(player));
+            setUnlockMask(OWSaddlerUnlocks.getMask(player));
 
             int signature = inventorySignature(player);
             if (signature != inventorySignature) {
@@ -78,7 +85,7 @@ public class SaddlerMenu extends AbstractContainerMenu {
         if (clicker.level().isClientSide()) return true;
         if (!stillValid(clicker)) return false;
 
-        unlockMask.set(OWSaddlerUnlocks.refresh(clicker));
+        setUnlockMask(OWSaddlerUnlocks.refresh(clicker));
         if (!OWSaddleCrafting.craft(clicker, index, primaryColor, secondaryColor)) return false;
 
         access.execute((level, pos) -> level.playSound(null, pos,

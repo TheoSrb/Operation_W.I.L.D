@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_hammerhead_shark": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:raw_hammerhead_shark"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:cooked_hammerhead_shark_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_hammerhead_shark"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:cooked_hammerhead_shark_from_smoking"
+    ]
+  }
+}

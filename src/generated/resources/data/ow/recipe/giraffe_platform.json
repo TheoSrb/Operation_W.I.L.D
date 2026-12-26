@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "ow:plant_fiber"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "ow:giraffe_saddle"
+    },
+    "T": {
+      "item": "ow:thick_leather"
+    }
+  },
+  "pattern": [
+    "FSF",
+    "PPP",
+    "T T"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:giraffe_platform"
+  }
+}

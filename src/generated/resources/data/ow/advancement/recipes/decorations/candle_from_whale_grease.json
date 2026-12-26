@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:candle_from_whale_grease"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_whale_grease": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:whale_grease"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_whale_grease"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:candle_from_whale_grease"
+    ]
+  }
+}

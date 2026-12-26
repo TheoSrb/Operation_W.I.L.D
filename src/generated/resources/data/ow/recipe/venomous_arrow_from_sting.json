@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "*": {
+      "item": "minecraft:stick"
+    },
+    "D": [
+      {
+        "item": "ow:scorpion_stinger"
+      },
+      {
+        "item": "ow:manta_sting"
+      }
+    ],
+    "P": {
+      "item": "ow:peacock_feather"
+    }
+  },
+  "pattern": [
+    "  D",
+    " * ",
+    "P  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:venomous_arrow"
+  }
+}

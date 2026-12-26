@@ -9,6 +9,7 @@ import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.data.DataMapProvider;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
+import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import net.tiew.operationWild.block.OWBlocks;
 
@@ -41,12 +42,21 @@ public class OWDataMapProvider extends DataMapProvider {
                 .add(itemKey(OWBlocks.LARCH_LEAVES), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.PALM_SAPLING), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.PALM_LEAVES), new Compostable(0.3F), false)
+                .add(ResourceKey.create(Registries.ITEM, OWItems.BAOBAB_FRUIT.getId()), new Compostable(0.65F), false)
+                .add(ResourceKey.create(Registries.ITEM, OWItems.DRAGON_FRUIT.getId()), new Compostable(0.65F), false)
+                .add(ResourceKey.create(Registries.ITEM, OWItems.OPEN_DRAGON_FRUIT.getId()), new Compostable(0.65F), false)
+                .add(ResourceKey.create(Registries.ITEM, OWItems.MANGO.getId()), new Compostable(0.65F), false)
+                .add(ResourceKey.create(Registries.ITEM, OWItems.BANANA.getId()), new Compostable(0.65F), false)
                 .add(ResourceKey.create(Registries.ITEM, OWItems.DATES.getId()), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.WILLOW_SAPLING), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.WILLOW_LEAVES), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.RED_ALGAE), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.PURPLE_ALGAE), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.REED), new Compostable(0.5F), false);
+        this.builder(NeoForgeDataMaps.COMPOSTABLES)
+                .add(ResourceKey.create(Registries.ITEM, OWItems.ALPINE_BERRIES.getId()), new Compostable(0.3F), false);
+        this.builder(NeoForgeDataMaps.FURNACE_FUELS)
+                .add(ResourceKey.create(Registries.ITEM, OWItems.WHALE_GREASE.getId()), new FurnaceFuel(24000), false);
     }
 
     private static ResourceKey<Item> itemKey(DeferredBlock<?> block) {

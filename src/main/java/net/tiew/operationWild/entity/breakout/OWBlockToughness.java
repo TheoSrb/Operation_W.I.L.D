@@ -6,6 +6,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.NodeEvaluator;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -39,7 +40,7 @@ public final class OWBlockToughness {
         return NodeEvaluator.isBurningBlock(state)
                 || state.getFluidState().is(FluidTags.LAVA)
                 || state.is(Blocks.CACTUS)
-                || state.is(Blocks.SWEET_BERRY_BUSH)
+                || state.getBlock() instanceof SweetBerryBushBlock
                 || state.is(Blocks.POWDER_SNOW)
                 || state.is(Blocks.WITHER_ROSE);
     }

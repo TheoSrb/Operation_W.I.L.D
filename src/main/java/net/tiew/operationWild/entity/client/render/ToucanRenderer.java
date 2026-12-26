@@ -115,7 +115,7 @@ public class ToucanRenderer extends OWEntityRenderer<ToucanEntity, ToucanModel<T
     }
 
     private static void applyCarrierRidingTransform(Player carrier, OWEntity mount, float partialTicks, PoseStack poseStack, Vec3 offset) {
-        Vec3 seatFix = OWRiderSmoothing.seatCorrection(carrier, mount, partialTicks);
+        Vec3 seatFix = OWRiderSmoothing.bodyCorrection(carrier, mount, partialTicks);
         Quaternionf tilt = ClientEvents.riderBodyRotation(carrier, mount, partialTicks);
 
         poseStack.translate(-offset.x, -offset.y, -offset.z);

@@ -379,7 +379,7 @@ public class HippopotamusEntity extends OWSemiWaterEntity implements IOWEntity, 
 
     @Override
     public Item acceptSaddle() {
-        return OWItems.TIGER_SADDLE.get();
+        return OWItems.HIPPOPOTAMUS_SADDLE.get();
     }
 
     @Override

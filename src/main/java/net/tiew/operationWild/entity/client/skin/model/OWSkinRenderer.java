@@ -12,7 +12,9 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.tiew.operationWild.ClientConfig;
 import net.tiew.operationWild.entity.OWEntity;
+import net.tiew.operationWild.entity.animals.terrestrial.KangarooEntity;
 import net.tiew.operationWild.entity.client.render.OWEntityRenderer;
 import net.tiew.operationWild.entity.client.render.misc.ChameleonCamouflage;
 import net.tiew.operationWild.entity.skin.OWCosmeticSkin;
@@ -55,12 +57,17 @@ public final class OWSkinRenderer {
         OWSkinModel model = active(entity);
         if (model == null) return;
         model.copyPose(source);
-        model.setRiderView(isRiderView(entity));
+        model.setHidden(isRiderView(entity), wearsGloves(entity));
         model.animate(ageInTicks, walk, attackTicks(entity, ageInTicks));
         draw(entity, model, model.root(), poseStack, buffers, packedLight, LivingEntityRenderer.getOverlayCoords(entity, 0f), ageInTicks);
     }
 
+    private static boolean wearsGloves(Entity entity) {
+        return entity instanceof KangarooEntity kangaroo && kangaroo.isWearingBoxingGloves();
+    }
+
     private static boolean isRiderView(OWEntity entity) {
+        if (ClientConfig.get(ClientConfig.FULL_SKIN_FIRST_PERSON)) return false;
         Minecraft minecraft = Minecraft.getInstance();
         return minecraft.player != null && minecraft.options.getCameraType().isFirstPerson()
                 && minecraft.getCameraEntity() == minecraft.player && minecraft.player.getRootVehicle() == entity;
@@ -70,7 +77,7 @@ public final class OWSkinRenderer {
                                         MultiBufferSource buffers, int packedLight, int packedOverlay, float ageInTicks) {
         OWSkinModel model = active(owner);
         if (model == null) return false;
-        model.setRiderView(isRiderView((OWEntity) owner));
+        model.setHidden(isRiderView((OWEntity) owner), wearsGloves(owner));
         ModelPart segment = model.copySegment(bone, nextSegmentPrefix, source);
         if (segment == null) return false;
         OWEntity entity = (OWEntity) owner;

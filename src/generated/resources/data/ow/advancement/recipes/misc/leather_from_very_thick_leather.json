@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:leather_from_very_thick_leather"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_very_thick_leather": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:very_thick_leather"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_very_thick_leather"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:leather_from_very_thick_leather"
+    ]
+  }
+}

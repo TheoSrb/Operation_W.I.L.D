@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_scorpion_stinger": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:scorpion_stinger"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:venomous_arrow_from_sting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_scorpion_stinger"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:venomous_arrow_from_sting"
+    ]
+  }
+}

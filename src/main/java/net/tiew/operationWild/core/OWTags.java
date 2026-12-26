@@ -69,6 +69,7 @@ public class OWTags {
         public static final TagKey<Item> ACCEPT_PUTRID = tag("accept_putrid");
         public static final TagKey<Item> ACCEPT_EFFECTIVE_WEEDING = tag("accept_effective_weeding");
         public static final TagKey<Item> SLINGSHOT_PROJECTILES = tag("slingshot_projectiles");
+        public static final TagKey<Item> IVORY_BOW_ARROWS = tag("ivory_bow_arrows");
         public static final TagKey<Item> BLOWPIPE_PROJECTILES = tag("blowpipe_projectiles");
 
         public static final TagKey<Item> OW_EGGS = tag("ow_eggs");
@@ -120,6 +121,7 @@ public class OWTags {
 
         public static final TagKey<Item> KOMODO_DRAGON_FOOD = tag("komodo_dragon_food");
         public static final TagKey<Item> CASSOWARY_FOOD = tag("cassowary_food");
+        public static final TagKey<Item> PRAYING_MANTIS_FOOD = tag("praying_mantis_food");
 
         public static final TagKey<Item> RHINOCEROS_FOOD = tag("rhinoceros_food");
         public static final TagKey<Item> ORANGUTAN_FOOD = tag("orangutan_food");

@@ -481,6 +481,9 @@ public class OWRendererUtils {
             case "CassowaryEntity" -> {
                 return "entity.ow.cassowary";
             }
+            case "PrayingMantisEntity" -> {
+                return "entity.ow.praying_mantis";
+            }
             case "KomodoDragonEntity" -> {
                 return "entity.ow.komodo_dragon";
             }

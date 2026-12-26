@@ -1,5 +1,14 @@
 {
   "values": {
+    "ow:alpine_berries": {
+      "chance": 0.3
+    },
+    "ow:banana": {
+      "chance": 0.65
+    },
+    "ow:baobab_fruit": {
+      "chance": 0.65
+    },
     "ow:baobab_leaves": {
       "chance": 0.3
     },
@@ -15,6 +24,9 @@
     "ow:dates": {
       "chance": 0.3
     },
+    "ow:dragon_fruit": {
+      "chance": 0.65
+    },
     "ow:ebony_leaves": {
       "chance": 0.3
     },
@@ -26,6 +38,12 @@
     },
     "ow:larch_sapling": {
       "chance": 0.3
+    },
+    "ow:mango": {
+      "chance": 0.65
+    },
+    "ow:open_dragon_fruit": {
+      "chance": 0.65
     },
     "ow:palm_leaves": {
       "chance": 0.3

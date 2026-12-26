@@ -333,7 +333,7 @@ public class CondorEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
 
     @Override
     public Item acceptSaddle() {
-        return OWItems.PEACOCK_SADDLE.get();
+        return OWItems.CONDOR_SADDLE.get();
     }
 
     @Override

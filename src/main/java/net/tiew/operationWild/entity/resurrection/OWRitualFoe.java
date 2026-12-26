@@ -18,6 +18,7 @@ public enum OWRitualFoe {
     CREEPER(() -> EntityType.CREEPER, 2.0f, 2),
     WITCH(() -> EntityType.WITCH, 2.5f, 2),
     CASSOWARY(() -> OWEntityRegistry.CASSOWARY.get(), 2.5f, 2),
+    PRAYING_MANTIS(() -> OWEntityRegistry.PRAYING_MANTIS.get(), 2.5f, 2),
     KOMODO_DRAGON(() -> OWEntityRegistry.KOMODO_DRAGON.get(), 3.0f, 2),
     VINDICATOR(() -> EntityType.VINDICATOR, 3.0f, 3),
     PILLAGER(() -> EntityType.PILLAGER, 2.5f, 3),

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": {
+      "item": "ow:lion_heart"
+    },
+    "T": {
+      "item": "ow:topaz"
+    }
+  },
+  "pattern": [
+    "  T",
+    "THT",
+    "TT "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:royal_horn"
+  }
+}

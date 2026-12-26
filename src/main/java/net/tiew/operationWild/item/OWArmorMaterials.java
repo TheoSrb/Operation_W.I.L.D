@@ -47,6 +47,24 @@ public class OWArmorMaterials {
                 attribute.put(ArmorItem.Type.BODY, 5);
             }), 18, 0f, 0f, () -> OWItems.JADE.get(), SoundEvents.ARMOR_EQUIP_IRON);
 
+    public static final Holder<ArmorMaterial> CHITIN_ARMOR_MATERIAL = register("chitin", Util.make(new EnumMap<>(ArmorItem.Type.class),
+            attribute -> {
+                attribute.put(ArmorItem.Type.BOOTS, 2);
+                attribute.put(ArmorItem.Type.LEGGINGS, 6);
+                attribute.put(ArmorItem.Type.CHESTPLATE, 7);
+                attribute.put(ArmorItem.Type.HELMET, 3);
+                attribute.put(ArmorItem.Type.BODY, 5);
+            }), 12, 1f, 0f, () -> OWItems.CHITIN.get(), SoundEvents.ARMOR_EQUIP_TURTLE);
+
+    public static final Holder<ArmorMaterial> SHARK_FLIPPERS_ARMOR_MATERIAL = register("shark_flippers", Util.make(new EnumMap<>(ArmorItem.Type.class),
+            attribute -> {
+                attribute.put(ArmorItem.Type.BOOTS, 1);
+                attribute.put(ArmorItem.Type.LEGGINGS, 1);
+                attribute.put(ArmorItem.Type.CHESTPLATE, 1);
+                attribute.put(ArmorItem.Type.HELMET, 1);
+                attribute.put(ArmorItem.Type.BODY, 1);
+            }), 9, 0f, 0f, () -> OWItems.SHARK_FIN.get(), SoundEvents.ARMOR_EQUIP_LEATHER);
+
     public static final Holder<ArmorMaterial> PRIMITIVE_DIVING_SUIT_ARMOR_MATERIAL = register("primitive_diving_suit", Util.make(new EnumMap<>(ArmorItem.Type.class),
             attribute -> {
                 attribute.put(ArmorItem.Type.BOOTS, 1);

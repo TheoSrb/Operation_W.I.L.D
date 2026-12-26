@@ -306,7 +306,7 @@ public class KomodoDragonEntity extends OWEntity implements IOWEntity, IOWTamabl
 
     @Override
     public Item acceptSaddle() {
-        return OWItems.CROCODILE_SADDLE.get();
+        return OWItems.KOMODO_DRAGON_SADDLE.get();
     }
 
     private static final List<OWSaddleShield> SADDLE_SHIELDS = List.of(

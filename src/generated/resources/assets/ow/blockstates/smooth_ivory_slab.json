@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "ow:block/smooth_ivory_slab"
+    },
+    "type=double": {
+      "model": "ow:block/smooth_ivory"
+    },
+    "type=top": {
+      "model": "ow:block/smooth_ivory_slab_top"
+    }
+  }
+}

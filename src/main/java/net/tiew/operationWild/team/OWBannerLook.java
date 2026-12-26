@@ -14,6 +14,9 @@ public record OWBannerLook(
         int patternId, int shapeId, byte[] paint
 ) {
 
+    public static final OWBannerLook DEFAULT = new OWBannerLook(0xD12020, 0x2050D1, 0x30B030, false,
+            OWTeamMosaicPattern.GRADIENT_DOWN.getId(), OWTeamBannerShape.CLASSIC.getId(), new byte[0]);
+
     public static final StreamCodec<ByteBuf, OWBannerLook> STREAM_CODEC = StreamCodec.of(
             (buf, look) -> {
                 ByteBufCodecs.INT.encode(buf, look.primary());

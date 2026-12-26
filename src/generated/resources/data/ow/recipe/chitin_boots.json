@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "ow:chitin"
+    },
+    "F": {
+      "item": "ow:plant_fiber"
+    }
+  },
+  "pattern": [
+    "CFC",
+    "C C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:chitin_boots"
+  }
+}

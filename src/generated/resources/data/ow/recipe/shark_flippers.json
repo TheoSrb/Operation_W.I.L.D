@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": {
+      "item": "ow:plant_fiber"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "S": {
+      "item": "ow:shark_fin"
+    }
+  },
+  "pattern": [
+    "F F",
+    "L L",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:shark_flippers"
+  }
+}

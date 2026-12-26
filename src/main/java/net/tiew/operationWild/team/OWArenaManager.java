@@ -1540,6 +1540,7 @@ public final class OWArenaManager {
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.LION.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.KOMODO_DRAGON.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.CASSOWARY.get(),
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.PRAYING_MANTIS.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.RHINOCEROS.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.WALRUS.get(),    // TANK, terre et eau
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.VULTURE.get(),

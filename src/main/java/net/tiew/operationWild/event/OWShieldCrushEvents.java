@@ -18,6 +18,8 @@ import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.breakout.OWBreakLevel;
+import net.tiew.operationWild.item.OWItems;
+import net.tiew.operationWild.item.custom.ReptilianShieldItem;
 
 @EventBusSubscriber(modid = OperationWild.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
 public class OWShieldCrushEvents {
@@ -50,6 +52,10 @@ public class OWShieldCrushEvents {
             case OWBreakLevel.STONE -> crush(event, attacker, player, shield, STONE_MIN_HITS, STONE_MAX_HITS);
             case OWBreakLevel.METAL -> crush(event, attacker, player, shield, METAL_MIN_HITS, METAL_MAX_HITS);
             case OWBreakLevel.OBSIDIAN -> {
+                if (shield.is(OWItems.REPTILIAN_SHIELD.get())) {
+                    crush(event, attacker, player, shield, 1f, 1f);
+                    return;
+                }
                 event.setShieldDamage(0f);
                 shatter(player, shield);
             }
@@ -62,6 +68,7 @@ public class OWShieldCrushEvents {
         float strength = Mth.clamp(event.getOriginalBlockedDamage() / Math.max(attacker.getCombatDamage(), 0.01f), MIN_STRENGTH, MAX_STRENGTH);
         float roll = Mth.clamp(player.getRandom().nextFloat() * ROLL_SPREAD + ROLL_FLOOR + (strength - 1f) * STRENGTH_WEIGHT, 0f, 1f);
         float hits = Mth.lerp(roll, maxHits, minHits);
+        if (shield.is(OWItems.REPTILIAN_SHIELD.get())) hits *= ReptilianShieldItem.CRUSH_RESISTANCE;
         int durabilityLoss = Math.max(1, Math.round(shield.getMaxDamage() / hits));
         event.setShieldDamage(Math.max(MIN_VANILLA_SHIELD_DAMAGE, durabilityLoss - 1));
     }

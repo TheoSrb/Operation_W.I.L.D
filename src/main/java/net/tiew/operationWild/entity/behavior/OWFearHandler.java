@@ -4,9 +4,9 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.effect.OWEffects;
+import net.tiew.operationWild.effect.OWFear;
 import net.tiew.operationWild.entity.OWEntity;
 
 public class OWFearHandler {
@@ -121,7 +121,7 @@ public class OWFearHandler {
     private void flee(int amplifier) {
         if (--this.fleeCooldown > 0 && this.entity.getNavigation().isInProgress()) return;
 
-        Vec3 destination = DefaultRandomPos.getPos(this.entity, FLEE_RANGE, FLEE_VERTICAL);
+        Vec3 destination = OWFear.fleeDestination(this.entity, FLEE_RANGE, FLEE_VERTICAL);
         if (destination != null) {
             float speed = this.entity.getSpeed() * 20f * (1.15f + 0.15f * amplifier);
             this.entity.getNavigation().moveTo(destination.x, destination.y, destination.z, speed);

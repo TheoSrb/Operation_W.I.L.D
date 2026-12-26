@@ -4,6 +4,7 @@ import net.minecraft.world.entity.EntityType;
 import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.screen.entity.skins.BoaSkinsScreen;
 import net.tiew.operationWild.screen.entity.skins.CassowarySkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.PrayingMantisSkinsScreen;
 import net.tiew.operationWild.screen.entity.skins.CrocodileSkinsScreen;
 import net.tiew.operationWild.screen.entity.skins.ElephantSkinsScreen;
 import net.tiew.operationWild.screen.entity.skins.FennecSkinsScreen;
@@ -61,6 +62,7 @@ public final class OWSkinScreens {
             SCREENS.put(OWEntityRegistry.VULTURE.get(), VultureSkinsScreen::new);
             SCREENS.put(OWEntityRegistry.KOMODO_DRAGON.get(), KomodoDragonSkinsScreen::new);
             SCREENS.put(OWEntityRegistry.CASSOWARY.get(), CassowarySkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.PRAYING_MANTIS.get(), PrayingMantisSkinsScreen::new);
             SCREENS.put(OWEntityRegistry.RED_PANDA.get(), RedPandaSkinsScreen::new);
             SCREENS.put(OWEntityRegistry.ORCA.get(), () -> new OWCosmeticSkinsScreen("orca", 7, 24));
             SCREENS.put(OWEntityRegistry.COLOSSAL_SQUID.get(), () -> new OWCosmeticSkinsScreen("colossal_squid", 0, 12));

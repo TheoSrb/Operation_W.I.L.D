@@ -195,6 +195,7 @@ public class OWBiomes {
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.RAINFOREST_GRASS_PLACED);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.RAINFOREST_LARGE_FERN_PLACED);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.RAINFOREST_MOSS_CARPET_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.SAVAGE_BERRY_BUSH_PLACED);
         BiomeDefaultFeatures.addDefaultMushrooms(biomeBuilder);
         BiomeDefaultFeatures.addDefaultExtraVegetation(biomeBuilder);
         BiomeDefaultFeatures.addJungleVines(biomeBuilder);
@@ -260,7 +261,7 @@ public class OWBiomes {
                         .skyColor(OWBiomeUtils.calculateSkyColor(2.0f))
                         .fogColor(0xDCD3B4)
                         .grassColorOverride(0xC9B24A)
-                        .foliageColorOverride(0x62702F)
+                        .foliageColorOverride(0x587A3A)
                         .ambientParticle(new AmbientParticleSettings(ParticleTypes.WHITE_ASH, 0.002f))
                         .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
                         .build())
@@ -390,7 +391,7 @@ public class OWBiomes {
                         .skyColor(OWBiomeUtils.calculateSkyColor(0.8f))
                         .fogColor(0xC0D8FF)
                         .grassColorOverride(0x79C05A)
-                        .foliageColorOverride(0x7FA35A)
+                        .foliageColorOverride(0x9CB85C)
                         .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
                         .build())
                 .build();
@@ -436,7 +437,7 @@ public class OWBiomes {
                         .skyColor(OWBiomeUtils.calculateSkyColor(0.8f))
                         .fogColor(0xB8CCC2)
                         .grassColorOverride(0x757C40)
-                        .foliageColorOverride(0x757C40)
+                        .foliageColorOverride(0x5E7450)
                         .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_SWAMP))
                         .build())
@@ -470,6 +471,7 @@ public class OWBiomes {
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.KARST_LARGE_FERN_PLACED);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.KARST_LILY_PAD_PLACED);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.KARST_SEAGRASS_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.SAVAGE_BERRY_BUSH_PLACED);
         BiomeDefaultFeatures.addDefaultMushrooms(biomeBuilder);
         BiomeDefaultFeatures.addDefaultExtraVegetation(biomeBuilder);
         BiomeDefaultFeatures.addJungleVines(biomeBuilder);

@@ -1390,7 +1390,7 @@ public class ClientEvents {
         // Calculé AVANT de fixer les rotations ci-dessous, et non après : il rejoue positionRider,
         // qui écrit lui-même dans yBodyRot du cavalier. Fait ensuite, il écrasait ce qu'on vient de
         // poser et rendait l'interpolation incohérente.
-        Vec3 seatFix = net.tiew.operationWild.client.OWRiderSmoothing.seatCorrection(
+        Vec3 seatFix = net.tiew.operationWild.client.OWRiderSmoothing.bodyCorrection(
                 player, owVehicle, event.getPartialTick());
         if (seatFix != null) poseStack.translate(seatFix.x, seatFix.y, seatFix.z);
 
@@ -1438,6 +1438,8 @@ public class ClientEvents {
             player.setXRot(0f);
             player.xRotO = 0f;
         }
+
+        leanRiderHead(player, owVehicle, event.getPartialTick());
 
         if (owVehicle instanceof Submarine && owVehicle.riderBoneMatrix() != null) {
             poseStack.pushPose();
@@ -1526,6 +1528,26 @@ public class ClientEvents {
             net.tiew.operationWild.client.HippopotamusRiderBalance.applyBodySway(poseStack, player, hippo, event.getPartialTick());
         }
     }
+
+    private static void leanRiderHead(Player player, OWEntity vehicle, float partialTick) {
+        Quaternionf surface = vehicle.riderSurfaceRotation(partialTick);
+        SavedRots look = SAVED_PLAYER_ROTS.get(player.getUUID());
+        if (surface == null || look == null) return;
+        float bodyYaw = vehicle.getPreciseBodyRotation(partialTick);
+        org.joml.Vector3f seen = Vec3.directionFromRotation(Mth.lerp(partialTick, look.xRotO(), look.xRot()),
+                Mth.rotLerp(partialTick, look.yHeadO(), look.yHead())).toVector3f();
+        new Quaternionf(surface).invert().transform(seen);
+        float yaw = (float) (Mth.atan2(seen.z, seen.x) * Mth.RAD_TO_DEG) - 90f;
+        float pitch = (float) (-Math.asin(Mth.clamp(seen.y, -1f, 1f)) * Mth.RAD_TO_DEG);
+        float turned = bodyYaw + Mth.clamp(Mth.wrapDegrees(yaw - bodyYaw), -RIDER_HEAD_FREEDOM, RIDER_HEAD_FREEDOM)
+                * Mth.clamp((1f - Math.abs(seen.y)) * 2f, 0f, 1f);
+        player.setYHeadRot(turned);
+        player.yHeadRotO = turned;
+        player.setXRot(Mth.clamp(pitch, -RIDER_HEAD_FREEDOM, RIDER_HEAD_FREEDOM));
+        player.xRotO = player.getXRot();
+    }
+
+    private static final float RIDER_HEAD_FREEDOM = 50f;
 
     @SubscribeEvent
     public static void onPlayerRenderPost(RenderPlayerEvent.Post event) {
@@ -1665,7 +1687,9 @@ public class ClientEvents {
             frame.mul(Axis.ZP.rotationDegrees(180f));
 
             Quaternionf inverse = new Quaternionf(frame).invert();
-            return new Quaternionf(frame).mul(boneRotation).mul(inverse);
+            Quaternionf rotation = new Quaternionf(frame).mul(boneRotation).mul(inverse);
+            Quaternionf surface = vehicle.riderSurfaceRotation(partialTick);
+            return surface == null ? rotation : new Quaternionf(surface).mul(rotation);
         }
 
         float outerYaw;

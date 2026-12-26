@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ow:centipede_carapace"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "ow:chitin"
+  }
+}

@@ -89,6 +89,7 @@ public class OWEntityConfig {
                 java.util.Map.entry(ANIMALS + "terrestrial.LionEntity", FIGHTER),
                 java.util.Map.entry(ANIMALS + "terrestrial.KomodoDragonEntity", FIGHTER),
                 java.util.Map.entry(ANIMALS + "terrestrial.CassowaryEntity", FIGHTER),
+                java.util.Map.entry(ANIMALS + "terrestrial.PrayingMantisEntity", FIGHTER),
                 java.util.Map.entry(ANIMALS + "terrestrial.RhinocerosEntity", HYBRID),
                 java.util.Map.entry(ANIMALS + "aquatic.WalrusEntity", FIGHTER),
                 java.util.Map.entry(ANIMALS + "aquatic.ColossalSquidEntity", FIGHTER),

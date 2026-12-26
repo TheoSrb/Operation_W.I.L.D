@@ -48,10 +48,12 @@ public class OWDataComponentTypes {
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<Item>>> SADDLE_WOOLS = register("saddle_wools", builder -> builder.persistent(Codec.list(BuiltInRegistries.ITEM.byNameCodec())).networkSynchronized(ByteBufCodecs.collection(ArrayList::new, ByteBufCodecs.registry(Registries.ITEM))));
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> PLATINUM_RANDOM_ATTRIBUTES = register("platinum_random_attributes", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
-
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> SYRINGE_RIFLE_LAST_SHOT = register("syringe_rifle_last_shot", builder -> builder.networkSynchronized(ByteBufCodecs.VAR_LONG));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> SYRINGE_RIFLE_RELOAD_END = register("syringe_rifle_reload_end", builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> GLIDER_OPEN = register("glider_open", builder -> builder.networkSynchronized(ByteBufCodecs.BOOL));
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> BANANA_RIPENESS = register("banana_ripeness", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> ELECTRIC_MACE_RECHARGE_END = register("electric_mace_recharge_end", builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
 

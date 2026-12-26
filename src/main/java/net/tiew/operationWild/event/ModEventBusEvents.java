@@ -57,6 +57,7 @@ public class ModEventBusEvents {
         event.put(OWEntityRegistry.GIRAFFE.get(), net.tiew.operationWild.entity.animals.terrestrial.GiraffeEntity.createAttributes().build());
         event.put(OWEntityRegistry.KOMODO_DRAGON.get(), net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.createAttributes().build());
         event.put(OWEntityRegistry.CASSOWARY.get(), net.tiew.operationWild.entity.animals.terrestrial.CassowaryEntity.createAttributes().build());
+        event.put(OWEntityRegistry.PRAYING_MANTIS.get(), net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity.createAttributes().build());
         event.put(OWEntityRegistry.RHINOCEROS.get(), net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity.createAttributes().build());
         event.put(OWEntityRegistry.WALRUS.get(), net.tiew.operationWild.entity.animals.aquatic.WalrusEntity.createAttributes().build());
         event.put(OWEntityRegistry.MANTA.get(), net.tiew.operationWild.entity.animals.aquatic.MantaEntity.createAttributes().build());
@@ -123,6 +124,7 @@ public class ModEventBusEvents {
         place(event, OWEntityRegistry.RHINOCEROS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModEventBusEvents::openGround);
         place(event, OWEntityRegistry.KOMODO_DRAGON.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModEventBusEvents::openGround);
         place(event, OWEntityRegistry.CASSOWARY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModEventBusEvents::openGround);
+        place(event, OWEntityRegistry.PRAYING_MANTIS.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModEventBusEvents::openGround);
         place(event, OWEntityRegistry.FENNEC.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModEventBusEvents::openGround);
         place(event, OWEntityRegistry.MOLE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, level, spawnType, pos, random) -> level.getBlockState(pos.below()).is(BlockTags.DIRT) && OWSpawnConditions.openGround(level, pos));

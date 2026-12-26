@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "ow:block/ivory_pillar_top",
+    "side": "ow:block/ivory_pillar"
+  }
+}

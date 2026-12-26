@@ -58,6 +58,7 @@ public final class OWSkinModels {
         BASES.put("orangutan", OrangutanModel::createBodyLayer);
         BASES.put("orca", OrcaModel::createBodyLayer);
         BASES.put("peacock", PeacockModel::createBodyLayer);
+        BASES.put("praying_mantis", net.tiew.operationWild.entity.client.model.PrayingMantisModel::createBodyLayer);
         BASES.put("red_panda", RedPandaModel::createBodyLayer);
         BASES.put("rhinoceros", RhinocerosModel::createBodyLayer);
         BASES.put("sloth", SlothModel::createBodyLayer);

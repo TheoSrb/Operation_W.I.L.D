@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": {
+      "item": "ow:plant_fiber"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "T": {
+      "item": "ow:tusk"
+    }
+  },
+  "pattern": [
+    " TS",
+    "F S",
+    " TS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:ivory_bow"
+  }
+}

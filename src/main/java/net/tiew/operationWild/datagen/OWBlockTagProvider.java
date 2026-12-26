@@ -350,7 +350,9 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(OWBlocks.RUBY_ORE.get())
                 .add(OWBlocks.DEEPSLATE_RUBY_ORE.get());
         tag(BlockTags.NEEDS_IRON_TOOL)
-                .add(OWBlocks.DEEPSLATE_JADE_ORE.get());
+                .add(OWBlocks.DEEPSLATE_JADE_ORE.get())
+                .add(OWBlocks.TOPAZ_ORE.get())
+                .add(OWBlocks.DEEPSLATE_TOPAZ_ORE.get());
         tag(BlockTags.NEEDS_STONE_TOOL)
                 .add(OWBlocks.JADE_ORE.get())
                 .add(OWBlocks.BEAR_TRAP.get());
@@ -380,12 +382,26 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(OWBlocks.SCARIFIED_DARK_OAK_LOG.get())
                 .add(OWBlocks.SCARIFIED_MANGROVE_LOG.get())
                 .add(OWBlocks.SCARIFIED_SPRUCE_LOG.get());
+        tag(BlockTags.STAIRS).add(OWBlocks.SMOOTH_IVORY_STAIRS.get()).add(OWBlocks.IVORY_BRICK_STAIRS.get());
+        tag(BlockTags.SLABS).add(OWBlocks.SMOOTH_IVORY_SLAB.get()).add(OWBlocks.IVORY_BRICK_SLAB.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(OWBlocks.JADE_ORE.get())
                 .add(OWBlocks.DEEPSLATE_JADE_ORE.get())
                 .add(OWBlocks.RUBY_ORE.get())
                 .add(OWBlocks.DEEPSLATE_RUBY_ORE.get())
+                .add(OWBlocks.TOPAZ_ORE.get())
+                .add(OWBlocks.DEEPSLATE_TOPAZ_ORE.get())
                 .add(OWBlocks.ANIMAL_CARCASS.get())
+                .add(OWBlocks.IVORY_BLOCK.get())
+                .add(OWBlocks.SMOOTH_IVORY.get())
+                .add(OWBlocks.SMOOTH_IVORY_STAIRS.get())
+                .add(OWBlocks.SMOOTH_IVORY_SLAB.get())
+                .add(OWBlocks.IVORY_BRICKS.get())
+                .add(OWBlocks.IVORY_BRICK_STAIRS.get())
+                .add(OWBlocks.IVORY_BRICK_SLAB.get())
+                .add(OWBlocks.IVORY_PILLAR.get())
+                .add(OWBlocks.CHISELED_IVORY_BLOCK.get())
+                .add(OWBlocks.IVORY_FRIEZE.get())
                 .add(OWBlocks.BEAR_TRAP.get());
 
 

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_porcupine_quill": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:porcupine_quill"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:arrow_from_porcupine_quill"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_porcupine_quill"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:arrow_from_porcupine_quill"
+    ]
+  }
+}

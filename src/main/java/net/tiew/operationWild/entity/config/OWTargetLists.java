@@ -193,4 +193,13 @@ public final class OWTargetLists {
     public static final List<Class<?>> TARANTULA = List.of(
             net.minecraft.world.entity.monster.Silverfish.class, net.minecraft.world.entity.monster.Endermite.class
     );
+
+    public static final List<Class<?>> PRAYING_MANTIS = List.of(
+            net.minecraft.world.entity.monster.Spider.class,
+            net.minecraft.world.entity.monster.Silverfish.class, net.minecraft.world.entity.monster.Endermite.class,
+            net.minecraft.world.entity.animal.Bee.class,
+            Chicken.class, Rabbit.class,
+            net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity.class,
+            net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity.class
+    );
 }

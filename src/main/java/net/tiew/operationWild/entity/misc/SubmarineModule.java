@@ -8,7 +8,6 @@ import java.util.Locale;
 
 public enum SubmarineModule {
     HULL_REINFORCEMENT_1(Fleet.DIVERS),
-    HORIZONTAL_BOOST(Fleet.TITAN),
     HULL_REINFORCEMENT_2(Fleet.DIVERS),
     ELECTRIC_INSULATION(Fleet.ALL),
     POWER_SAVER(Fleet.ALL),
@@ -28,7 +27,8 @@ public enum SubmarineModule {
     MOTHER_BEACON(Fleet.CRAWLER),
     HEAVY_SOLES(Fleet.TITAN),
     CAPACITOR(Fleet.TITAN),
-    TERRAIN_SCANNER(Fleet.TITAN, 0, 300);
+    TERRAIN_SCANNER(Fleet.TITAN, 0, 300),
+    DOUBLE_JUMP(Fleet.TITAN);
 
     public static final int ABILITY_SLOTS = 2;
     private static final int PASSIVE = -1;

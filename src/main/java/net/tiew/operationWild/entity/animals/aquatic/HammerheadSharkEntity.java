@@ -359,7 +359,7 @@ public class HammerheadSharkEntity extends OWWaterEntity implements IOWEntity, I
 
     @Override
     public Item acceptSaddle() {
-        return OWItems.ORCA_SADDLE.get();
+        return OWItems.HAMMERHEAD_SHARK_SADDLE.get();
     }
 
     @Override

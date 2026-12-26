@@ -42,6 +42,7 @@ public class AnimalSoulItem extends Item {
             case "giraffe" -> 0xE0AF7B;
             case "komodo_dragon" -> 0x706964;
             case "cassowary" -> 0x474C57;
+            case "praying_mantis" -> 0x7FAE58;
             case "rhinoceros" -> 0x6F7680;
             case "walrus" -> 0x915C48;
             case "vulture" -> 0x694235;

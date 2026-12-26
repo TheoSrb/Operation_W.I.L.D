@@ -46,7 +46,7 @@ final class OWManuscriptTaming extends OWManuscriptSpeciesChapter {
     private static final List<Ammo> AMMO = List.of(
             new Ammo(OWEntityRegistry.SLINGSHOT_PROJECTILE, () -> Items.COBBLESTONE, OWItems.PRIMITIVE_SLINGSHOT, 35),
             new Ammo(OWEntityRegistry.TRANQUILIZER_WOODEN_STINGER, OWItems.TRANQUILIZER_WOODEN_STINGER, OWItems.MAYA_BLOWPIPE, 60),
-            new Ammo(OWEntityRegistry.TRANQUILIZER_ARROW, OWItems.TRANQUILIZER_ARROW, () -> Items.BOW, 60),
+            new Ammo(OWEntityRegistry.TRANQUILIZER_ARROW, OWItems.TRANQUILIZER_ARROW, OWItems.IVORY_BOW, 60),
             new Ammo(OWEntityRegistry.TRANQUILIZER_DART, OWItems.TRANQUILIZER_DART, OWItems.SYRINGE_RIFLE, 120),
             new Ammo(OWEntityRegistry.TRANQUILIZER_DART, OWItems.CONCENTRATED_TRANQUILIZER_DART, OWItems.SYRINGE_RIFLE, 160));
 

@@ -125,6 +125,8 @@ public class OWAttacksHandler {
     public static final int FENNEC_HEARING_ID = OWAttackIds.FENNEC_HEARING;
     public static final int CASSOWARY_SECONDARY_ID = OWAttackIds.CASSOWARY_SECONDARY;
     public static final int CASSOWARY_ULTIMATE_ID = OWAttackIds.CASSOWARY_ULTIMATE;
+    public static final int PRAYING_MANTIS_SECONDARY_ID = OWAttackIds.PRAYING_MANTIS_SECONDARY;
+    public static final int PRAYING_MANTIS_ULTIMATE_ID = OWAttackIds.PRAYING_MANTIS_ULTIMATE;
 
 
     public static void register(Class<? extends OWEntity> entityClass, OWAttack attack) {
@@ -329,6 +331,11 @@ public class OWAttacksHandler {
         registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.CassowaryEntity.class, OWAttacksConstants.Cassowary.COMBO_CARD_TIMER);
         register(net.tiew.operationWild.entity.animals.terrestrial.CassowaryEntity.class, CassowaryAttacks.SECONDARY);
         register(net.tiew.operationWild.entity.animals.terrestrial.CassowaryEntity.class, CassowaryAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity.class, 100, 200);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity.class, OWAttacksConstants.PrayingMantis.COMBO_CARD_TIMER);
+        register(net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity.class, PrayingMantisAttacks.SECONDARY);
+        register(net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity.class, PrayingMantisAttacks.ULTIMATE);
     }
 
     public static List<OWAttack> getAttacks(Class<?> entityClass) {
@@ -788,6 +795,26 @@ public class OWAttacksHandler {
 
         public static final OWAttack ULTIMATE = new OWAttack(
                 CASSOWARY_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
+    }
+
+    public static class PrayingMantisAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                PRAYING_MANTIS_SECONDARY_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                PRAYING_MANTIS_ULTIMATE_ID,
                 OW_ATTACK_1,
                 0,
                 entity -> { },

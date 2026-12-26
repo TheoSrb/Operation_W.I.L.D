@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_manta": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:raw_manta"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:cooked_manta_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_manta"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:cooked_manta_from_smoking"
+    ]
+  }
+}

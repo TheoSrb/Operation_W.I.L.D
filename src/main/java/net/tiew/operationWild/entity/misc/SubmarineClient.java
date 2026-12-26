@@ -12,6 +12,7 @@ import net.tiew.operationWild.core.OWKeysBinding;
 import net.tiew.operationWild.event.ClientEvents;
 import net.tiew.operationWild.networking.OWNetworkHandler;
 import net.tiew.operationWild.networking.packets.to_server.SeaTitanBoostPacket;
+import net.tiew.operationWild.networking.packets.to_server.SeaTitanDoubleJumpPacket;
 import net.tiew.operationWild.networking.packets.to_server.SubmarineAbilityPacket;
 import net.tiew.operationWild.networking.packets.to_server.SubmarineCrashPacket;
 
@@ -20,6 +21,7 @@ public final class SubmarineClient {
 
     private static SubmarineEngineSound moveSound;
     private static boolean boostSpent;
+    private static boolean jumpHeld;
     private static boolean firstAbilityHeld;
 
     private SubmarineClient() {
@@ -62,6 +64,14 @@ public final class SubmarineClient {
         }
     }
 
+    private static void tickDoubleJump(Submarine submarine, boolean active, boolean jumpDown) {
+        boolean pressed = jumpDown && !jumpHeld;
+        jumpHeld = jumpDown;
+        if (active && pressed && submarine instanceof SeaTitanEntity titan && titan.startDoubleJump()) {
+            OWNetworkHandler.sendToServer(new SeaTitanDoubleJumpPacket());
+        }
+    }
+
     public static void tickAbilities(Submarine submarine, boolean secondPressed) {
         Minecraft mc = Minecraft.getInstance();
         boolean firstDown = OWKeysBinding.OW_ATTACK_1.isDown();
@@ -96,6 +106,7 @@ public final class SubmarineClient {
         float side = active ? axis(options.keyRight, options.keyLeft) : 0.0f;
         float rise = active ? riseInput(submarine, options, forward, side) : 0.0f;
         tickBoost(submarine, active && options.keySprint.isDown(), forward, side);
+        tickDoubleJump(submarine, active, options.keyJump.isDown());
 
         if (submarine.getSteering() == Submarine.Steering.HELM) {
             submarine.steerHelm(side);

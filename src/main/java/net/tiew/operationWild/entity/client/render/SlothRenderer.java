@@ -81,7 +81,7 @@ public class SlothRenderer extends OWEntityRenderer<SlothEntity, SlothModel<Slot
     }
 
     private static void applyCarrierRidingTransform(Player carrier, OWEntity mount, float partialTicks, PoseStack poseStack, Vec3 offset) {
-        Vec3 seatFix = net.tiew.operationWild.client.OWRiderSmoothing.seatCorrection(carrier, mount, partialTicks);
+        Vec3 seatFix = net.tiew.operationWild.client.OWRiderSmoothing.bodyCorrection(carrier, mount, partialTicks);
         org.joml.Quaternionf tilt = net.tiew.operationWild.event.ClientEvents.riderBodyRotation(carrier, mount, partialTicks);
 
         poseStack.translate(-offset.x, -offset.y, -offset.z);

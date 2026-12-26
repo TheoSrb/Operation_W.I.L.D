@@ -19,6 +19,7 @@ import net.tiew.operationWild.entity.animals.flying.ToucanEntity;
 import net.tiew.operationWild.entity.animals.flying.VultureEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.BoaEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.CassowaryEntity;
+import net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.ElephantEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.FennecEntity;
@@ -134,6 +135,8 @@ public record OWManuscriptSpecies(String id, Supplier<? extends EntityType<? ext
                 of("komodo_dragon", OWEntityRegistry.KOMODO_DRAGON, Realm.LAND, KomodoDragonEntity.MAX_SOMNOLENCE, KomodoDragonEntity.FOOD_WANTED_MIN, KomodoDragonEntity.FOOD_WANTED_MAX,
                         "default", "green", "red"),
                 of("cassowary", OWEntityRegistry.CASSOWARY, Realm.LAND, CassowaryEntity.MAX_SOMNOLENCE, CassowaryEntity.FOOD_WANTED_MIN, CassowaryEntity.FOOD_WANTED_MAX,
+                        "default"),
+                of("praying_mantis", OWEntityRegistry.PRAYING_MANTIS, Realm.LAND, PrayingMantisEntity.MAX_SOMNOLENCE, PrayingMantisEntity.FOOD_WANTED_MIN, PrayingMantisEntity.FOOD_WANTED_MAX,
                         "default"),
                 of("peacock", OWEntityRegistry.PEACOCK, Realm.LAND, PeacockEntity.MAX_SOMNOLENCE, PeacockEntity.FOOD_WANTED_MIN, PeacockEntity.FOOD_WANTED_MAX,
                         "default", "green", "purple", "cameo", "albino"),

@@ -35,6 +35,10 @@
     {
       "id": "ow:rebound",
       "required": false
+    },
+    {
+      "id": "ow:pounce",
+      "required": false
     }
   ]
 }

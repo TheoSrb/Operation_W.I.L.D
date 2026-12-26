@@ -15,6 +15,7 @@
     "PlayerAttackMixin",
     "PlayerModelRotationMixin",
     "SubmarineArmMixin",
+    "MantisBladeFlipMixin",
     "SubmarineMixin",
     "CameraMixin",
     "MimicryRendererMixin",
