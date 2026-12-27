@@ -8,6 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.tiew.operationWild.entity.misc.SeaBugEntity;
 import net.tiew.operationWild.entity.misc.SeaCrawlerEntity;
+import net.tiew.operationWild.entity.misc.SeaTitanEntity;
 import net.tiew.operationWild.entity.misc.SeaWraithEntity;
 import net.tiew.operationWild.entity.misc.Submarine;
 import net.tiew.operationWild.entity.misc.SubmarineModule;
@@ -17,10 +18,10 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-public class SubmarineModuleItem extends Item {
+public class SubmarineModuleItem extends Item implements OWVehicleUpgrade {
 
     private static final String JUMP_KEY = "key.jump";
-    private static final String[] ABILITY_KEYS = {"key.ow.attack_1", "key.ow.slide"};
+    private static final String[] ABILITY_KEYS = {"key.ow.attack_1", "key.ow.slide", "key.ow.attack_1"};
     private static final Map<SubmarineModule, Item> ITEMS = new EnumMap<>(SubmarineModule.class);
 
     private final SubmarineModule module;
@@ -46,14 +47,24 @@ public class SubmarineModuleItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        switch (module) {
-            case HULL_REINFORCEMENT_1 -> addDepthLines(tooltip, 1);
-            case HULL_REINFORCEMENT_2 -> addDepthLines(tooltip, Submarine.SECOND_HULL_FACTOR);
-            default -> {
-                tooltip.add(description().withStyle(ChatFormatting.AQUA));
-                tooltip.add(vehicleNames().withStyle(ChatFormatting.GRAY));
-            }
-        }
+        List<MutableComponent> effects = effects();
+        tooltip.add(effects.getFirst().withStyle(ChatFormatting.AQUA));
+        effects.stream().skip(1).forEach(effect -> tooltip.add(effect.withStyle(ChatFormatting.GRAY)));
+        if (effects.size() == 1) tooltip.add(vehicleNames().withStyle(ChatFormatting.GRAY));
+    }
+
+    @Override
+    public List<String> vehicles() {
+        return module.getVehicles();
+    }
+
+    @Override
+    public List<MutableComponent> effects() {
+        return switch (module) {
+            case HULL_REINFORCEMENT_1 -> depthEffects(1);
+            case HULL_REINFORCEMENT_2 -> depthEffects(Submarine.SECOND_HULL_FACTOR);
+            default -> List.of(description());
+        };
     }
 
     private MutableComponent description() {
@@ -72,14 +83,16 @@ public class SubmarineModuleItem extends Item {
         return names;
     }
 
-    private static void addDepthLines(List<Component> tooltip, int factor) {
-        tooltip.add(Component.translatable("submarine.module.max_depth").withStyle(ChatFormatting.AQUA));
-        tooltip.add(depthBonus("entity.ow.seabug", SeaBugEntity.REINFORCED_DEPTH_BONUS * factor));
-        tooltip.add(depthBonus("entity.ow.seawraith", SeaWraithEntity.REINFORCED_DEPTH_BONUS * factor));
-        tooltip.add(depthBonus("entity.ow.seacrawler", SeaCrawlerEntity.REINFORCED_DEPTH_BONUS * factor));
+    private static List<MutableComponent> depthEffects(int factor) {
+        return List.of(
+                Component.translatable("submarine.module.max_depth"),
+                depthBonus("entity.ow.seabug", SeaBugEntity.REINFORCED_DEPTH_BONUS * factor),
+                depthBonus("entity.ow.seawraith", SeaWraithEntity.REINFORCED_DEPTH_BONUS * factor),
+                depthBonus("entity.ow.seacrawler", SeaCrawlerEntity.REINFORCED_DEPTH_BONUS * factor),
+                depthBonus("entity.ow.seatitan", SeaTitanEntity.REINFORCED_DEPTH_BONUS * factor));
     }
 
-    private static Component depthBonus(String vehicle, int bonus) {
-        return Component.translatable("submarine.module.depth_bonus", Component.translatable(vehicle), bonus).withStyle(ChatFormatting.GRAY);
+    private static MutableComponent depthBonus(String vehicle, int bonus) {
+        return Component.translatable("submarine.module.depth_bonus", Component.translatable(vehicle), bonus);
     }
 }

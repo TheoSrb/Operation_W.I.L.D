@@ -97,13 +97,9 @@ public class OWWaypointData extends SavedData {
         if (entity == null || entity.level().isClientSide()) return;
         UUID id = entity.getUUID();
         UUID owner = entity.getOwnerUUID();
-        // Le sous-marin et ses dérivés n'ont jamais eu de repère à l'écran : les inscrire ici les y
-        // ferait apparaître dès qu'ils sortent du champ du client, ce qui serait un ajout, pas une
-        // correction.
         boolean beacon = entity instanceof Submarine submarine && submarine.broadcastsPosition();
-        boolean eligible = (beacon || entity.isTame()) && owner != null
-                && entity.isAlive() && !entity.isDeadOrDying() && !entity.isRemoved()
-                && (beacon || !(entity instanceof Submarine));
+        boolean eligible = (entity instanceof Submarine || entity.isTame()) && owner != null
+                && entity.isAlive() && !entity.isDeadOrDying() && !entity.isRemoved();
         if (!eligible || !(entity instanceof IOWWaypointEntity w)) {
             remove(id);
             return;

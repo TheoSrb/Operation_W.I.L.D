@@ -1,0 +1,26 @@
+{
+  "parent": "ow:growing_wings",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.above_the_clouds.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:condor_feather"
+    },
+    "title": {
+      "translate": "ow.advancements.above_the_clouds.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

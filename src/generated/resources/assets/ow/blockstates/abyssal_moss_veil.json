@@ -1,0 +1,138 @@
+{
+  "multipart": [
+    {
+      "apply": [
+        {
+          "model": "ow:block/abyssal_moss_veil",
+          "x": 90
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_1",
+          "x": 90
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_2",
+          "x": 90
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_3",
+          "x": 90
+        }
+      ],
+      "when": {
+        "down": "true"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "ow:block/abyssal_moss_veil",
+          "x": 270
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_1",
+          "x": 270
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_2",
+          "x": 270
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_3",
+          "x": 270
+        }
+      ],
+      "when": {
+        "up": "true"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "ow:block/abyssal_moss_veil"
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_1"
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_2"
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_3"
+        }
+      ],
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "ow:block/abyssal_moss_veil",
+          "y": 180
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_1",
+          "y": 180
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_2",
+          "y": 180
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_3",
+          "y": 180
+        }
+      ],
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "ow:block/abyssal_moss_veil",
+          "y": 270
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_1",
+          "y": 270
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_2",
+          "y": 270
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_3",
+          "y": 270
+        }
+      ],
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "ow:block/abyssal_moss_veil",
+          "y": 90
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_1",
+          "y": 90
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_2",
+          "y": 90
+        },
+        {
+          "model": "ow:block/abyssal_moss_veil_3",
+          "y": 90
+        }
+      ],
+      "when": {
+        "east": "true"
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 package net.tiew.operationWild.quests.story;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -176,6 +178,7 @@ public final class OWExpeditionManager {
         OWExpeditionData.Progress progress = data.progress(player.getUUID());
         boolean first = !progress.completed().contains(quest);
         data.setProgress(player.getUUID(), progress.withCompleted(quest));
+        OWAdvancementAwards.grant(player, OWAdvancements.MISSION_ACCOMPLISHED);
         if (first) {
             OWCurrency.grantWildCoins(player, quest.coinReward());
             OWTamingXp.grantTamingXp(player, quest.tamingXpReward());

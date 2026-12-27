@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_anglerfish": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:anglerfish"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.light_in_the_dark.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:anglerfish_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.light_in_the_dark.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_anglerfish"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

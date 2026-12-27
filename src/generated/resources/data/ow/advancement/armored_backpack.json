@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_bathynome": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:bathynome"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.armored_backpack.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:bathynome_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.armored_backpack.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_bathynome"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

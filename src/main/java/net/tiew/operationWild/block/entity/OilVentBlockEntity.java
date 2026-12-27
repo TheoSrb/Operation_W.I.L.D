@@ -17,7 +17,7 @@ public class OilVentBlockEntity extends BlockEntity {
     }
 
     public static void smoke(Level level, BlockPos pos, BlockState state) {
-        int reserve = state.getValue(OilDepositBlock.RESERVE);
+        int reserve = state.hasProperty(OilDepositBlock.RESERVE) ? state.getValue(OilDepositBlock.RESERVE) : OilDepositBlock.MAX_RESERVE;
         if ((level.getGameTime() + pos.hashCode()) % (6 - reserve) != 0) return;
         if (level.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(), REACH, null) == null || level.getBlockState(pos.above()).isSolid()) return;
         RandomSource random = level.random;

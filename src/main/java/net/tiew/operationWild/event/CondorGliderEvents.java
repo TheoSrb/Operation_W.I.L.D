@@ -8,22 +8,34 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.component.OWDataComponentTypes;
 import net.tiew.operationWild.item.custom.CondorGliderItem;
 
+import java.util.Map;
+import java.util.WeakHashMap;
+
 @EventBusSubscriber(modid = OperationWild.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
 public class CondorGliderEvents {
+
+    private static final double LONG_GLIDE = 100.0;
+    private static final Map<ServerPlayer, Double> TAKEOFF_HEIGHTS = new WeakHashMap<>();
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Pre event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         ItemStack glider = CondorGliderItem.held(player);
-        if (glider.isEmpty()) return;
+        if (glider.isEmpty()) {
+            TAKEOFF_HEIGHTS.remove(player);
+            return;
+        }
 
         boolean open = CondorGliderItem.isOpen(glider);
         if (!CondorGliderItem.canGlide(player)) {
             if (open) glider.remove(OWDataComponentTypes.GLIDER_OPEN.get());
+            TAKEOFF_HEIGHTS.remove(player);
             return;
         }
         if (!open) {
@@ -33,6 +45,9 @@ public class CondorGliderEvents {
         }
 
         player.resetFallDistance();
+        if (TAKEOFF_HEIGHTS.merge(player, player.getY(), Math::max) - player.getY() >= LONG_GLIDE) {
+            OWAdvancementAwards.grant(player, OWAdvancements.GROWING_WINGS);
+        }
         if (player.tickCount % CondorGliderItem.WEAR_INTERVAL_TICKS == 0) {
             glider.hurtAndBreak(1, player, glider == player.getMainHandItem() ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         }

@@ -1,0 +1,26 @@
+{
+  "parent": "ow:captain",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.fender_bender.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:seabug_porthole"
+    },
+    "title": {
+      "translate": "ow.advancements.fender_bender.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -3112,6 +3112,17 @@ public class OWAttackLogic {
             return;
         }
 
+        if (owEntity instanceof net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity bathynome && bathynome.isCarried()
+                || owEntity instanceof net.tiew.operationWild.entity.animals.aquatic.AnglerfishEntity anglerfish && anglerfish.isEscorting()) {
+            if (event.getButton() != GLFW.GLFW_MOUSE_BUTTON_RIGHT || event.getAction() != GLFW.GLFW_PRESS) return;
+            if (net.tiew.operationWild.event.OWItemUseRestrictions.holdsRightClickItem(mc.player)) return;
+            if (mc.hitResult != null && mc.hitResult.getType() == net.minecraft.world.phys.HitResult.Type.ENTITY) return;
+            if (!mc.player.isShiftKeyDown() || !mc.player.getMainHandItem().isEmpty()) return;
+            PacketDistributor.sendToServer(new net.tiew.operationWild.networking.packets.to_server.RedPandaDismountPacket());
+            event.setCanceled(true);
+            return;
+        }
+
         if (owEntity instanceof net.tiew.operationWild.entity.animals.terrestrial.SlothEntity sloth && sloth.isCarried()) {
             if (event.getButton() != GLFW.GLFW_MOUSE_BUTTON_RIGHT || event.getAction() != GLFW.GLFW_PRESS) return;
             if (net.tiew.operationWild.event.OWItemUseRestrictions.holdsRightClickItem(mc.player)) return;

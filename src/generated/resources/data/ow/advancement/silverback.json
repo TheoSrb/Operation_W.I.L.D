@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_gorilla": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:gorilla"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.silverback.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:gorilla_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.silverback.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_gorilla"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

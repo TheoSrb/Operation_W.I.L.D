@@ -59,7 +59,7 @@ public abstract class MultiNoiseBiomeSourceMixin {
         Holder<Biome> biome = ow$find(target, x, y, z);
         if (abyss != null) {
             if (y <= OWAbyssClimate.TOP_QUART_Y && OWAbyssClimate.contains(target)) {
-                biome = abyss[OWAbyssClimate.kind(target).ordinal()];
+                biome = abyss[OWAbyssClimate.kind(target, y).ordinal()];
             } else if (OWBiomes.isAbyss(biome)) {
                 biome = ow$raw(x, OWAbyssClimate.SURFACE_QUART_Y, z, sampler);
                 if (OWBiomes.isAbyss(biome)) biome = ow$raw(x, OWAbyssClimate.FALLBACK_QUART_Y, z, sampler);

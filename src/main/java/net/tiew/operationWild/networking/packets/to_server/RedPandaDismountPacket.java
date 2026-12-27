@@ -39,6 +39,7 @@ public record RedPandaDismountPacket() implements CustomPacketPayload {
             if (net.tiew.operationWild.entity.OWCarriedCompanions.getCarried(player)
                     instanceof net.tiew.operationWild.entity.IOWCarriedCompanion companion) {
                 if (companion instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity jellyfish && jellyfish.isDried()) return;
+                if (companion instanceof net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity bathynome && bathynome.isDried()) return;
                 companion.dismountFromCarrier();
             }
         });

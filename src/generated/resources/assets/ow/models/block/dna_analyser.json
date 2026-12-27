@@ -1,6 +1,12 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "all": "ow:block/dna_analyser"
+    "down": "ow:block/dna_analyser_bottom",
+    "east": "ow:block/dna_analyser_side",
+    "north": "ow:block/dna_analyser_front",
+    "particle": "ow:block/dna_analyser_front",
+    "south": "ow:block/dna_analyser_front",
+    "up": "ow:block/dna_analyser_top",
+    "west": "ow:block/dna_analyser_side"
   }
 }

@@ -1,9 +1,12 @@
-// 1.21	2026-12-26T21:53:22.7488724	Loot Tables
-32b71ed293f64f849f32290ab726102bcccc22d2 data/ow/loot_table/blocks/abyssal_algae.json
-1cf5be7ddfba53034f77e29e22dbb26d4f95b6f5 data/ow/loot_table/blocks/abyssal_fern.json
+// 1.21	2026-12-27T15:42:43.0563527	Loot Tables
+bee29fbe5e1360281a9d258102f00d3a3279f53b data/ow/loot_table/blocks/abyssal_algae.json
+02dda85bc8402dcbf60491d34f1d8be033c9f3c2 data/ow/loot_table/blocks/abyssal_fern.json
 e87ad218d37265da53965f503e38bd5dac9291fe data/ow/loot_table/blocks/abyssal_flower.json
 abd89274eaf86c9d9cb16fb46ec4a6bb69fcac2c data/ow/loot_table/blocks/abyssal_kelp.json
+47f795b1c21b975b399eac7e85d3cacb751dc4ec data/ow/loot_table/blocks/abyssal_moss.json
+b648fdba9d08917d3d3d331c56496fd8397c6f0e data/ow/loot_table/blocks/abyssal_moss_veil.json
 6c29d1104f2c1c7c662083c2ce8bb1634ac85d61 data/ow/loot_table/blocks/abyssal_mushroom.json
+50f17165cc3fe58cee8edcfb5e8ec26ae3cc5b21 data/ow/loot_table/blocks/abyssal_tendon.json
 28c5f285b94ae5c9ebfe950de46a03ad48f290b6 data/ow/loot_table/blocks/alpine_berry_bush.json
 39411953e31428b0099044fec99043fae3ff3335 data/ow/loot_table/blocks/animal_carcass.json
 ee6d669483fd7fd0639b55976c64096e706cb8e4 data/ow/loot_table/blocks/baobab_button.json
@@ -22,6 +25,8 @@ eac0025eef0ab5717221599290cf61f0690172e5 data/ow/loot_table/blocks/baobab_saplin
 8d8522f50bb615e8ee4a0353681c3dadb82b363d data/ow/loot_table/blocks/baobab_trapdoor.json
 a41d28314a0ecc603072d5af9abe5a8b850ee985 data/ow/loot_table/blocks/baobab_wood.json
 21b0793ae3d401beeb314311ffbd4936db7dfe6d data/ow/loot_table/blocks/bear_trap.json
+5f262a5c70a493ed4da73dbbbbf28015669cac01 data/ow/loot_table/blocks/black_smoker.json
+30588f2a4768eead601f6cfd7da2e45b587d2d54 data/ow/loot_table/blocks/blazing_coral.json
 6f82ac1c1d6f229b28ecea4374dcfb2416e64f22 data/ow/loot_table/blocks/camellia.json
 5254d08aa9d101d25bfe6b8a52d622c235131678 data/ow/loot_table/blocks/chiseled_ivory_block.json
 4485d0270b06ba44f415de82e57d6dbfcc11986b data/ow/loot_table/blocks/cooked_meat_block.json
@@ -46,6 +51,7 @@ d7a3c237e744c524283a757f8bbc22bbbf8d737f data/ow/loot_table/blocks/cypress_trapd
 a987e6e23ea4b656f15e67c34f6a5effcce077b9 data/ow/loot_table/blocks/deepslate_topaz_ore.json
 6e249f14627aadce57fd671a43cdb54777ada3f9 data/ow/loot_table/blocks/depleted_oil_deposit.json
 9810de7ea8e97fae1bd66dc9bfcafcf30a4ce53b data/ow/loot_table/blocks/dna_analyser.json
+388959ce0c0dc2e63bdad4548180a80684fac30b data/ow/loot_table/blocks/dragon_fruit.json
 32e7d5edcc0f0f4b708a093fd7add5994848db85 data/ow/loot_table/blocks/ebony_button.json
 26fec0992387af796f9525784c266553f5e0ca15 data/ow/loot_table/blocks/ebony_door.json
 34a79de8444a32b8ad58578585fb8f216426b7f1 data/ow/loot_table/blocks/ebony_fence.json
@@ -61,7 +67,9 @@ feb1b40a3435972ce6351d51211080c54aeafee3 data/ow/loot_table/blocks/ebony_sign.js
 4076fbafb513122fd4b77803a745a62cd6013495 data/ow/loot_table/blocks/ebony_stairs.json
 d68a5ec13df7d5848738c7193b87e120c5a6ad08 data/ow/loot_table/blocks/ebony_trapdoor.json
 762ef9076a6abea7c763949188163437fe9a4fd1 data/ow/loot_table/blocks/ebony_wood.json
-1291e8482d11d556d2b352e9e55f77729869f8a4 data/ow/loot_table/blocks/glowing_kelp.json
+0748ddc06cff61f0efc36da9be47a161448cdbcf data/ow/loot_table/blocks/giant_tube_worms.json
+ed9db7ef7b2b6f2fe36fae523a096f45c57869f6 data/ow/loot_table/blocks/glowing_kelp.json
+a8b333300f793e0e22f5d6e44dfeed0f52ad02d3 data/ow/loot_table/blocks/incandescent_rock.json
 0b96e9f4087e9a54ba8826746b9811b826671854 data/ow/loot_table/blocks/ivory_block.json
 dea19d2dcfb3f81222acc97b40b7f095f66b1cc5 data/ow/loot_table/blocks/ivory_bricks.json
 ecfe1df342a96c337edbaf8d9dd0fb0570974243 data/ow/loot_table/blocks/ivory_brick_slab.json
@@ -87,6 +95,12 @@ db4212240140454dbcd1cc8d0f5fff691ac0f3cc data/ow/loot_table/blocks/larch_trapdoo
 89d10d9f29a2364dfaac3519c5beedeb4a189a20 data/ow/loot_table/blocks/lavender.json
 86ca0c3208280e76f5dd11f0e9112c54070b41eb data/ow/loot_table/blocks/marked_mud.json
 d97aca124d834e1d6d3b6f8cb3cc343886bcc6ee data/ow/loot_table/blocks/meat_block.json
+6287287373b32aad86004eeb0a1d9a1442947c60 data/ow/loot_table/blocks/midnight_algae.json
+42a2470803a1fbd017c4ef2794cd0d9231370ff7 data/ow/loot_table/blocks/midnight_anemone.json
+fef321a32167fad305149aacf627d9d20dfcb899 data/ow/loot_table/blocks/midnight_flower.json
+75412e605ed23542e2f51736dc9b1117d5d274ad data/ow/loot_table/blocks/midnight_mushroom_gills.json
+348da9f21e4a73be39dbc844da7ec3edd61de2e7 data/ow/loot_table/blocks/midnight_mushroom_stem.json
+fe5dea8f8757ee7a4eac72fbd523d7996845c24d data/ow/loot_table/blocks/midnight_rock.json
 e766c10fda36011cd2f1aa5b0cdb8e6f23375b8f data/ow/loot_table/blocks/oil_deposit.json
 a017ada560d1ef13dff0b99780299c1051dfade2 data/ow/loot_table/blocks/palm_button.json
 93a9031bbfeed355f4eb5dd674a8f1ed297c1b70 data/ow/loot_table/blocks/palm_door.json
@@ -119,6 +133,7 @@ c72907091afdfc74a0077726b6f530e614c48081 data/ow/loot_table/blocks/pine_pressure
 e0a8e0c9238ef5b6c2349a78b659e3ea53339dbb data/ow/loot_table/blocks/pine_stairs.json
 24d71039c21f523582716ce1af102659254c77eb data/ow/loot_table/blocks/pine_trapdoor.json
 372237027c29a6eb998c85fb6b18dce8563e4803 data/ow/loot_table/blocks/pine_wood.json
+4cec69282b4df20dd9a5efb83a5afec33fac05d0 data/ow/loot_table/blocks/pink_midnight_mushroom_block.json
 039bf5489faaac9350cda96504c8b085f26468f1 data/ow/loot_table/blocks/potted_baobab_sapling.json
 f153345ba251e42d4f98c012380b83a543500022 data/ow/loot_table/blocks/potted_camellia.json
 e3b89bc119578268de1339df2f183b7c4a086e1a data/ow/loot_table/blocks/potted_cypress_sapling.json
@@ -158,6 +173,7 @@ b24bafc5cbed78e626c6b2b5c7b9e39a6629d7ab data/ow/loot_table/blocks/scarified_dar
 4ceb6fb3de16d477a9682b207c13e33edfc3a136 data/ow/loot_table/blocks/scarified_mangrove_log.json
 4571134ec5a3e4ee60bc3dc37fff53bb5611b3ae data/ow/loot_table/blocks/scarified_oak_log.json
 199f85874368768d2b1d81a165893d9e2084d66c data/ow/loot_table/blocks/scarified_spruce_log.json
+6231534e484cd80a7e76afd01eaee96b8e02e873 data/ow/loot_table/blocks/scorched_rock.json
 b5410c28966cb0046ba2d9d671896dbef4781ba1 data/ow/loot_table/blocks/smooth_ivory.json
 e75d80d534b827b2962c8acde54aa10c463dd549 data/ow/loot_table/blocks/smooth_ivory_slab.json
 bd9303fe71a7f469080b96b7fcd231b5a0725a1b data/ow/loot_table/blocks/smooth_ivory_stairs.json
@@ -178,12 +194,15 @@ b4e80d6c8b14a690aaea323308e6791366ae22be data/ow/loot_table/blocks/stripped_larc
 1c457b93eaec97aedfd1ae2c58459efc4b40e1b1 data/ow/loot_table/blocks/stripped_redwood_wood.json
 6e79054996509eaa29ffff93ed8bf65a1f03befc data/ow/loot_table/blocks/stripped_willow_log.json
 9107738fa747fbea460741c350c380c29cd46e50 data/ow/loot_table/blocks/stripped_willow_wood.json
-e7fdb080bf706b30022a49f589b072ed7e2d9888 data/ow/loot_table/blocks/tall_abyssal_algae.json
-a49270036bd9c86cdabf99d662c8ddb717d7fddd data/ow/loot_table/blocks/tall_abyssal_fern.json
+5893841eed7bb248bc3044a7154fd659c1c2b228 data/ow/loot_table/blocks/sulfur_sponge.json
+ac822172f7b7ed2bed4ab0e2453b0e9e871a3b05 data/ow/loot_table/blocks/tall_abyssal_algae.json
+1074364bbea1ea9f0ed53f5c1635548f5597186a data/ow/loot_table/blocks/tall_abyssal_fern.json
+0f1b2551b8de5f930e0bc821d520b0c8727a3677 data/ow/loot_table/blocks/tall_midnight_algae.json
 c76de78b4d528793a53b2f91397c8b589c28c2da data/ow/loot_table/blocks/tall_purple_algae.json
 0f6ae7a6ede76c3b4443541fc030b85063b0fa0e data/ow/loot_table/blocks/tall_red_algae.json
 13d7679ab22070b0d9b56beb22aa65670ebd584c data/ow/loot_table/blocks/teddy_bear.json
 b0a0b3c69f7c04e6f0866b13b2eda25a699616d2 data/ow/loot_table/blocks/topaz_ore.json
+dc2def328f5730f8db088f844f0d6c0be5db8e9a data/ow/loot_table/blocks/violet_midnight_mushroom_block.json
 4f241b90e1af212f30f1775079378533375ac40b data/ow/loot_table/blocks/willow_button.json
 8bf06f910511250c281b6e31a253383862162c77 data/ow/loot_table/blocks/willow_door.json
 41b63643b3db3782f3bc0a345b13164e6b28b8b4 data/ow/loot_table/blocks/willow_fence.json
@@ -209,6 +228,8 @@ c0e8e870cedadc85c986c82fcf360b4db6934f2c data/ow/loot_table/chests/arena_jade_la
 2e6233f805e99964cf55e986eb4a1a5759945d0b data/ow/loot_table/chests/arena_ruby_normal.json
 5cbfe47834e91c984cf61abb42414608bb695098 data/ow/loot_table/chests/arena_ruby_small.json
 fd55caab0ddfed3c2c86ac1792b6b612d4342086 data/ow/loot_table/chests/arena_tribe.json
+4e59e1882a6453ce4025a8112990b7470dcf0c69 data/ow/loot_table/entities/anglerfish.json
+9e612aef9323994056b19663b62a28ba453e5390 data/ow/loot_table/entities/bathynome.json
 28eb13ea62f70ccef8a61848650f1d164e1ea3b6 data/ow/loot_table/entities/boa.json
 7e3b6d9fe3e3f4519ddd5f44913ede647046e06a data/ow/loot_table/entities/cassowary.json
 f5294851fd2218bb4c3dc18e171e833ce777fdce data/ow/loot_table/entities/chameleon.json
@@ -218,6 +239,7 @@ daee1acbe0295c85fceceef9407ce7b3b5f3df04 data/ow/loot_table/entities/colossal_sq
 d9d5c9216b24deb947a782ca35d4a672443c5e06 data/ow/loot_table/entities/elephant.json
 02136bad0f8e45f001c00f4766a883b1d8aed11f data/ow/loot_table/entities/fennec.json
 664a4ee633e56574873207fb8eab6fc5b9903626 data/ow/loot_table/entities/giraffe.json
+f21fcdbb653836d763caaeb7f9edbaa47fa4029a data/ow/loot_table/entities/goblin_shark.json
 5246e9619d500ce1c20ee57f28c6fb7a68f1c832 data/ow/loot_table/entities/gorilla.json
 24dd46cfa484984154d94a55ded90e412d2e5edf data/ow/loot_table/entities/hammerhead_shark.json
 b321d3e651ff6067562b2f9c7b074c4964a7e252 data/ow/loot_table/entities/hippopotamus.json

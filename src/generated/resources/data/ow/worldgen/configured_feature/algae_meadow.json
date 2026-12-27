@@ -24,6 +24,22 @@
                 "blocks": "minecraft:water"
               },
               {
+                "type": "minecraft:not",
+                "predicate": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": [
+                    "ow:midnight_rock",
+                    "ow:scorched_rock",
+                    "ow:incandescent_rock"
+                  ],
+                  "offset": [
+                    0,
+                    -1,
+                    0
+                  ]
+                }
+              },
+              {
                 "type": "minecraft:would_survive",
                 "state": {
                   "Name": "ow:abyssal_algae"

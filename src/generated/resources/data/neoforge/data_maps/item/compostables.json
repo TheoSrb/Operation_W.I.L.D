@@ -12,6 +12,12 @@
     "ow:abyssal_kelp": {
       "chance": 0.3
     },
+    "ow:abyssal_moss": {
+      "chance": 0.65
+    },
+    "ow:abyssal_moss_veil": {
+      "chance": 0.3
+    },
     "ow:abyssal_mushroom": {
       "chance": 0.65
     },
@@ -28,6 +34,9 @@
       "chance": 0.3
     },
     "ow:baobab_sapling": {
+      "chance": 0.3
+    },
+    "ow:blazing_coral": {
       "chance": 0.3
     },
     "ow:cypress_leaves": {
@@ -48,6 +57,9 @@
     "ow:ebony_sapling": {
       "chance": 0.3
     },
+    "ow:giant_tube_worms": {
+      "chance": 0.3
+    },
     "ow:larch_leaves": {
       "chance": 0.3
     },
@@ -56,6 +68,21 @@
     },
     "ow:mango": {
       "chance": 0.65
+    },
+    "ow:midnight_algae": {
+      "chance": 0.3
+    },
+    "ow:midnight_anemone": {
+      "chance": 0.3
+    },
+    "ow:midnight_flower": {
+      "chance": 0.3
+    },
+    "ow:midnight_mushroom_gills": {
+      "chance": 0.85
+    },
+    "ow:midnight_mushroom_stem": {
+      "chance": 0.85
     },
     "ow:open_dragon_fruit": {
       "chance": 0.65
@@ -72,6 +99,9 @@
     "ow:pine_sapling": {
       "chance": 0.3
     },
+    "ow:pink_midnight_mushroom_block": {
+      "chance": 0.85
+    },
     "ow:purple_algae": {
       "chance": 0.3
     },
@@ -87,11 +117,20 @@
     "ow:reed": {
       "chance": 0.5
     },
+    "ow:sulfur_sponge": {
+      "chance": 0.3
+    },
     "ow:tall_abyssal_algae": {
       "chance": 0.5
     },
     "ow:tall_abyssal_fern": {
       "chance": 0.5
+    },
+    "ow:tall_midnight_algae": {
+      "chance": 0.3
+    },
+    "ow:violet_midnight_mushroom_block": {
+      "chance": 0.85
     },
     "ow:willow_leaves": {
       "chance": 0.3

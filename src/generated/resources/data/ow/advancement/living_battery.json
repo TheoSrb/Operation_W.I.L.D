@@ -1,0 +1,26 @@
+{
+  "parent": "ow:shoulder_perch",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.living_battery.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:redstone_lamp"
+    },
+    "title": {
+      "translate": "ow.advancements.living_battery.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

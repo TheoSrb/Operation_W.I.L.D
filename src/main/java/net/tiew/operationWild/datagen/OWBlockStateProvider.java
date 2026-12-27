@@ -1,6 +1,7 @@
 package net.tiew.operationWild.datagen;
 
 import net.tiew.operationWild.block.custom.DateClusterBlock;
+import net.tiew.operationWild.block.custom.DragonFruitBlock;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.core.Direction;
@@ -30,6 +31,10 @@ import java.util.function.Function;
 
 public class OWBlockStateProvider extends BlockStateProvider {
     private static final int KELP_SHINE = 6;
+    private static final int CAP_SHINE = 13;
+    private static final int PETAL_SHINE = 13;
+    private static final int GILL_SHINE = 14;
+    private static final int ALGAE_SHINE = 10;
     private static final int MUSHROOM_SHINE = 8;
     private static final int HEART_SHINE = 11;
 
@@ -52,7 +57,10 @@ public class OWBlockStateProvider extends BlockStateProvider {
         blockWithItem(OWBlocks.DEPLETED_OIL_DEPOSIT);
         oilDeposit();
         tallAbyssalPlants();
-        toxicMist();
+        mist("toxic_mist", OWBlocks.TOXIC_MIST.get());
+        mist("midnight_vapor", OWBlocks.MIDNIGHT_VAPOR.get());
+        midnightAbyss();
+        incandescentAbyss();
 
         ModelFile reedBottom = models().cross("reed_bottom", modLoc("block/reed_bottom")).renderType("cutout");
         ModelFile reedTop = models().cross("reed_top", modLoc("block/reed_top")).renderType("cutout");
@@ -71,7 +79,9 @@ public class OWBlockStateProvider extends BlockStateProvider {
         makeBush(((SavageBerryBushBlock) OWBlocks.ALPINE_BERRY_BUSH.get()), "alpine_berry_bush_stage", "alpine_berry_bush_stage");
 
         blockWithItem(OWBlocks.MARKED_MUD);
-        blockWithItem(OWBlocks.DNA_ANALYSER);
+        simpleBlockWithItem(OWBlocks.DNA_ANALYSER.get(), models().cube("dna_analyser", modLoc("block/dna_analyser_bottom"), modLoc("block/dna_analyser_top"),
+                modLoc("block/dna_analyser_front"), modLoc("block/dna_analyser_front"), modLoc("block/dna_analyser_side"), modLoc("block/dna_analyser_side"))
+                .texture("particle", modLoc("block/dna_analyser_front")));
         blockWithItem(OWBlocks.IVORY_BLOCK);
         blockWithItem(OWBlocks.SMOOTH_IVORY);
         blockWithItem(OWBlocks.IVORY_BRICKS);
@@ -89,6 +99,7 @@ public class OWBlockStateProvider extends BlockStateProvider {
         blockItem(OWBlocks.IVORY_BRICK_SLAB);
         meatBlock(OWBlocks.MEAT_BLOCK);
         meatBlock(OWBlocks.COOKED_MEAT_BLOCK);
+        dragonFruit();
 
 
 
@@ -131,6 +142,15 @@ public class OWBlockStateProvider extends BlockStateProvider {
         larchBlocks();
         palmBlocks();
         willowBlocks();
+    }
+
+    private void dragonFruit() {
+        ModelFile whole = models().getExistingFile(modLoc("block/dragon_fruit"));
+        ModelFile half = models().getExistingFile(modLoc("block/dragon_fruit_half"));
+        getVariantBuilder(OWBlocks.DRAGON_FRUIT.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(DragonFruitBlock.HALVED) ? half : whole)
+                .rotationY((int) state.getValue(DragonFruitBlock.FACING).toYRot())
+                .build());
     }
 
     private void meatBlock(DeferredBlock<Block> block) {
@@ -511,18 +531,222 @@ public class OWBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(OWBlocks.OIL_DEPOSIT.get(), calm);
     }
 
-    private void toxicMist() {
-        ModelFile inner = models().getBuilder("toxic_mist_inner").texture("particle", modLoc("block/toxic_mist"));
-        getVariantBuilder(OWBlocks.TOXIC_MIST.get()).forAllStates(state -> {
-            if (!state.getValue(net.tiew.operationWild.block.custom.ToxicMistBlock.SURFACE)) return ConfiguredModel.builder().modelFile(inner).build();
-            int x = state.getValue(net.tiew.operationWild.block.custom.ToxicMistBlock.TILE_X);
-            int z = state.getValue(net.tiew.operationWild.block.custom.ToxicMistBlock.TILE_Z);
-            BlockModelBuilder model = models().getBuilder("toxic_mist_" + x + "_" + z).ao(false).renderType("translucent")
-                    .texture("mist", modLoc("block/toxic_mist")).texture("particle", modLoc("block/toxic_mist"));
+    private void mist(String name, Block block) {
+        ModelFile inner = models().getBuilder(name + "_inner").texture("particle", modLoc("block/" + name));
+        getVariantBuilder(block).forAllStates(state -> {
+            if (!state.getValue(net.tiew.operationWild.block.custom.AbyssMistBlock.SURFACE)) return ConfiguredModel.builder().modelFile(inner).build();
+            int x = state.getValue(net.tiew.operationWild.block.custom.AbyssMistBlock.TILE_X);
+            int z = state.getValue(net.tiew.operationWild.block.custom.AbyssMistBlock.TILE_Z);
+            BlockModelBuilder model = models().getBuilder(name + "_" + x + "_" + z).ao(false).renderType("translucent")
+                    .texture("mist", modLoc("block/" + name)).texture("particle", modLoc("block/" + name));
             mistLayer(model, 12.0F, x, z);
             mistLayer(model, 5.0F, (x + 2) % 4, (z + 1) % 4);
             return ConfiguredModel.builder().modelFile(model).build();
         });
+    }
+
+    private static final int EMBER_SHINE = 14;
+    private static final int WORM_SHINE = 3;
+    private static final int MOSS_SHINE = 6;
+    private static final int TENDON_SHINE = 5;
+
+    private void midnightAbyss() {
+        ConfiguredModel[] rocks = new ConfiguredModel[4];
+        for (int i = 0; i < rocks.length; i++) {
+            String name = i == 0 ? "midnight_rock" : "midnight_rock_" + i;
+            rocks[i] = new ConfiguredModel(models().cubeAll(name, modLoc("block/" + name)));
+        }
+        getVariantBuilder(OWBlocks.MIDNIGHT_ROCK.get()).partialState().setModels(rocks);
+        simpleBlockItem(OWBlocks.MIDNIGHT_ROCK.get(), rocks[0].model);
+        shiningCube("violet_midnight_mushroom_block", OWBlocks.VIOLET_MIDNIGHT_MUSHROOM_BLOCK.get(), CAP_SHINE);
+        shiningCube("pink_midnight_mushroom_block", OWBlocks.PINK_MIDNIGHT_MUSHROOM_BLOCK.get(), CAP_SHINE);
+        shiningCube("midnight_mushroom_gills", OWBlocks.MIDNIGHT_MUSHROOM_GILLS.get(), GILL_SHINE);
+        shiningCube("midnight_mushroom_stem", OWBlocks.MIDNIGHT_MUSHROOM_STEM.get(), 2);
+
+        BlockModelBuilder strands = abyssalPlant("midnight_algae");
+        shiningCross(strands, "#plant", ALGAE_SHINE, 0);
+        BlockModelBuilder tip = abyssalPlant("midnight_algae_tip");
+        shiningCross(tip, "#plant", ALGAE_SHINE, 0);
+        getVariantBuilder(OWBlocks.MIDNIGHT_ALGAE.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(net.tiew.operationWild.block.custom.MidnightAlgaeBlock.TIP) ? tip : strands).build(), net.tiew.operationWild.block.custom.MidnightAlgaeBlock.WATERLOGGED);
+        ModelFile[] algae = new ModelFile[2];
+        for (int half = 0; half < 2; half++) {
+            BlockModelBuilder stalks = abyssalPlant("tall_midnight_algae" + (half == 0 ? "_bottom" : "_top"));
+            shiningCross(stalks, "#plant", ALGAE_SHINE, 0);
+            algae[half] = stalks;
+        }
+        getVariantBuilder(OWBlocks.TALL_MIDNIGHT_ALGAE.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(algae[state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER ? 1 : 0]).build());
+        BlockModelBuilder anemone = abyssalPlant("midnight_anemone");
+        shiningCross(anemone, "#plant", CAP_SHINE, 0);
+        simpleBlock(OWBlocks.MIDNIGHT_ANEMONE.get(), anemone);
+        BlockModelBuilder flower = abyssalPlant("midnight_flower");
+        shiningCross(flower, "#plant", PETAL_SHINE, 0);
+        simpleBlock(OWBlocks.MIDNIGHT_FLOWER.get(), flower);
+    }
+
+    private void incandescentAbyss() {
+        livingAbyss();
+        shiningVariants("scorched_rock", OWBlocks.SCORCHED_ROCK.get(), 0);
+        simpleBlockWithItem(OWBlocks.BLACK_SMOKER.get(), models().cubeBottomTop("black_smoker", modLoc("block/black_smoker_side"), modLoc("block/scorched_rock"), modLoc("block/black_smoker_top")));
+
+        ModelFile[][] falling = new ModelFile[4][4];
+        ModelFile[][][] still = new ModelFile[4][4][4];
+        ModelFile[][][] rock = new ModelFile[4][4][4];
+        for (int x = 0; x < 4; x++) {
+            for (int z = 0; z < 4; z++) {
+                falling[x][z] = lavaFall("abyssal_lava_falling_" + x + "_" + z, x, z);
+                still[0][x][z] = lavaCube("abyssal_lava_" + x + "_" + z, "abyssal_lava", 16.0F, x, z, 4.0F);
+                still[1][x][z] = lavaCube("abyssal_lava_surface_" + x + "_" + z, "abyssal_lava", 14.0F, x, z, 4.0F);
+                still[2][x][z] = lavaCube("abyssal_lava_flow_1_" + x + "_" + z, "abyssal_lava", 9.0F, x, z, 4.0F);
+                still[3][x][z] = lavaCube("abyssal_lava_flow_2_" + x + "_" + z, "abyssal_lava", 5.0F, x, z, 4.0F);
+                for (int y = 0; y < 4; y++) rock[x][y][z] = tiledRock("incandescent_rock_" + x + "_" + y + "_" + z, "incandescent_rock", x, y, z);
+            }
+        }
+        getVariantBuilder(OWBlocks.ABYSSAL_LAVA.get()).forAllStatesExcept(state -> {
+            int x = state.getValue(net.tiew.operationWild.block.custom.AbyssalLavaBlock.TILE_X);
+            int z = state.getValue(net.tiew.operationWild.block.custom.AbyssalLavaBlock.TILE_Z);
+            int layer = state.getValue(net.tiew.operationWild.block.custom.AbyssalLavaBlock.SURFACE) ? 1 + state.getValue(net.tiew.operationWild.block.custom.AbyssalLavaBlock.FLOW) : 0;
+            return ConfiguredModel.builder().modelFile(state.getValue(net.tiew.operationWild.block.custom.AbyssalLavaBlock.FALLING) ? falling[x][z] : still[layer][x][z]).build();
+        }, net.tiew.operationWild.block.custom.AbyssalLavaBlock.WATERLOGGED);
+        getVariantBuilder(OWBlocks.INCANDESCENT_ROCK.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(rock[state.getValue(net.tiew.operationWild.block.custom.IncandescentRockBlock.TILE_X)][state.getValue(net.tiew.operationWild.block.custom.IncandescentRockBlock.TILE_Y)][state.getValue(net.tiew.operationWild.block.custom.IncandescentRockBlock.TILE_Z)]).build());
+        simpleBlockItem(OWBlocks.INCANDESCENT_ROCK.get(), rock[1][1][1]);
+
+        ModelFile[] worms = new ModelFile[2];
+        for (int half = 0; half < 2; half++) {
+            BlockModelBuilder tubes = abyssalPlant("giant_tube_worms" + (half == 0 ? "_bottom" : "_top"));
+            shiningCross(tubes, "#plant", WORM_SHINE, -1);
+            worms[half] = tubes;
+        }
+        getVariantBuilder(OWBlocks.GIANT_TUBE_WORMS.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(worms[state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER ? 1 : 0]).build());
+        BlockModelBuilder coral = abyssalPlant("blazing_coral");
+        shiningCross(coral, "#plant", EMBER_SHINE, -1);
+        simpleBlock(OWBlocks.BLAZING_CORAL.get(), coral);
+        BlockModelBuilder sponge = abyssalPlant("sulfur_sponge");
+        shiningCross(sponge, "#plant", WORM_SHINE, -1);
+        simpleBlock(OWBlocks.SULFUR_SPONGE.get(), sponge);
+    }
+
+    private void livingAbyss() {
+        shiningVariants("abyssal_moss", OWBlocks.ABYSSAL_MOSS.get(), MOSS_SHINE);
+        ConfiguredModel[][] veils = new ConfiguredModel[6][4];
+        for (int i = 0; i < 4; i++) {
+            String name = "abyssal_moss_veil" + (i == 0 ? "" : "_" + i);
+            BlockModelBuilder veil = models().getBuilder(name).ao(false).renderType("cutout").texture("particle", modLoc("block/" + name)).texture("veil", modLoc("block/" + name));
+            veil.element().from(0.0F, 0.0F, 0.1F).to(16.0F, 16.0F, 0.1F).face(Direction.NORTH).uvs(16.0F, 0.0F, 0.0F, 16.0F).texture("#veil").tintindex(0).end().face(Direction.SOUTH).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#veil").tintindex(0).end().emissivity(MOSS_SHINE, 0);
+            for (Direction side : Direction.values()) {
+                int tilt = side == Direction.UP ? 270 : side == Direction.DOWN ? 90 : 0;
+                int turn = side.getAxis().isVertical() ? 0 : ((int) side.toYRot() + 180) % 360;
+                veils[side.ordinal()][i] = new ConfiguredModel(veil, tilt, turn, false);
+            }
+        }
+        var multipart = getMultipartBuilder(OWBlocks.ABYSSAL_MOSS_VEIL.get());
+        for (Direction side : Direction.values()) {
+            var part = multipart.part();
+            for (int i = 0; i < 4; i++) {
+                part = part.modelFile(veils[side.ordinal()][i].model).rotationX(veils[side.ordinal()][i].rotationX).rotationY(veils[side.ordinal()][i].rotationY);
+                if (i < 3) part = part.nextModel();
+            }
+            part.addModel().condition(net.minecraft.world.level.block.MultifaceBlock.getFaceProperty(side), true).end();
+        }
+        itemModels().withExistingParent("abyssal_moss_veil", mcLoc("item/generated")).texture("layer0", modLoc("block/abyssal_moss_veil"));
+
+        ModelFile[][][][] tendons = new ModelFile[3][4][4][4];
+        for (Direction.Axis axis : Direction.Axis.values()) {
+            for (int x = 0; x < 4; x++) for (int y = 0; y < 4; y++) for (int z = 0; z < 4; z++) tendons[axis.ordinal()][x][y][z] = tendon(axis, x, y, z);
+        }
+        getVariantBuilder(OWBlocks.ABYSSAL_TENDON.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(tendons[state.getValue(net.tiew.operationWild.block.custom.AbyssalTendonBlock.AXIS).ordinal()][state.getValue(net.tiew.operationWild.block.custom.AbyssalTendonBlock.TILE_X)][state.getValue(net.tiew.operationWild.block.custom.AbyssalTendonBlock.TILE_Y)][state.getValue(net.tiew.operationWild.block.custom.AbyssalTendonBlock.TILE_Z)]).build());
+        simpleBlockItem(OWBlocks.ABYSSAL_TENDON.get(), tendons[Direction.Axis.Y.ordinal()][0][1][0]);
+    }
+
+    private ModelFile tendon(Direction.Axis axis, int x, int y, int z) {
+        BlockModelBuilder model = models().withExistingParent("abyssal_tendon_" + axis.getName() + "_" + x + "_" + y + "_" + z, mcLoc("block/block")).renderType("cutout").texture("particle", modLoc("block/abyssal_tendon_end"));
+        for (String part : new String[]{"skin", "side", "end"}) {
+            String texture = "block/abyssal_tendon" + (part.equals("skin") ? "" : "_" + part);
+            model.texture(part, modLoc(texture));
+            if (!part.equals("end")) model.texture(part + "_glow", modLoc(texture + "_glow"));
+        }
+        for (int layer = 0; layer < 2; layer++) {
+            String suffix = layer == 0 ? "" : "_glow";
+            ModelBuilder<BlockModelBuilder>.ElementBuilder cube = model.element().from(0.0F, 0.0F, 0.0F).to(16.0F, 16.0F, 16.0F).shade(layer == 0);
+            for (Direction direction : Direction.values()) {
+                boolean end = direction.getAxis() == axis;
+                if (end && layer == 1) continue;
+                var face = cube.face(direction).cullface(direction);
+                if (end) {
+                    face.uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#end");
+                    continue;
+                }
+                boolean mirrored = direction == Direction.NORTH || direction == Direction.EAST;
+                boolean lying = direction.getAxis() == Direction.Axis.X ? axis == Direction.Axis.Z : axis == Direction.Axis.X;
+                float left = (direction.getAxis() == Direction.Axis.X ? z : x) * 4.0F;
+                float top = (direction == Direction.UP ? z : direction == Direction.DOWN ? 3 - z : 3 - y) * 4.0F;
+                face.uvs(mirrored ? left + 4.0F : left, top, mirrored ? left : left + 4.0F, top + 4.0F).texture((lying ? "#side" : "#skin") + suffix);
+            }
+            cube.emissivity(layer == 0 ? TENDON_SHINE : 15, 0);
+        }
+        return model;
+    }
+
+    private ModelFile tiledRock(String name, String texture, int x, int y, int z) {
+        BlockModelBuilder model = models().withExistingParent(name, mcLoc("block/block")).texture("particle", modLoc("block/" + texture)).texture("all", modLoc("block/" + texture));
+        ModelBuilder<BlockModelBuilder>.ElementBuilder cube = model.element().from(0.0F, 0.0F, 0.0F).to(16.0F, 16.0F, 16.0F);
+        cube.allFaces((direction, face) -> {
+            boolean mirrored = direction == Direction.NORTH || direction == Direction.EAST;
+            float left = (direction.getAxis() == Direction.Axis.X ? z : x) * 4.0F;
+            float top = (direction == Direction.UP ? z : direction == Direction.DOWN ? 3 - z : 3 - y) * 4.0F;
+            face.uvs(mirrored ? left + 4.0F : left, top, mirrored ? left : left + 4.0F, top + 4.0F).texture("#all").cullface(direction);
+        });
+        cube.emissivity(EMBER_SHINE, 0);
+        return model;
+    }
+
+    private ModelFile lavaFall(String name, int across, int height) {
+        BlockModelBuilder model = models().getBuilder(name).ao(false).texture("particle", modLoc("block/abyssal_lava_flow")).texture("lava", modLoc("block/abyssal_lava_flow"));
+        ModelBuilder<BlockModelBuilder>.ElementBuilder cube = model.element().from(0.0F, 0.0F, 0.0F).to(16.0F, 16.0F, 16.0F).shade(false);
+        float left = across * 4.0F;
+        float top = (3 - height) * 4.0F;
+        cube.allFaces((direction, face) -> {
+            boolean mirrored = direction == Direction.NORTH || direction == Direction.EAST;
+            face.uvs(mirrored ? left + 4.0F : left, top, mirrored ? left : left + 4.0F, top + 4.0F).texture("#lava").cullface(direction);
+        });
+        cube.emissivity(15, 0);
+        return model;
+    }
+
+    private ModelFile lavaCube(String name, String texture, float height, int x, int z, float tile) {
+        BlockModelBuilder model = models().getBuilder(name).ao(false).texture("particle", modLoc("block/" + texture)).texture("lava", modLoc("block/" + texture));
+        ModelBuilder<BlockModelBuilder>.ElementBuilder cube = model.element().from(0.0F, 0.0F, 0.0F).to(16.0F, height, 16.0F).shade(false);
+        cube.allFaces((direction, face) -> {
+            float top = z * tile + (direction.getAxis().isVertical() ? 0.0F : (16.0F - height) / 16.0F * tile);
+            face.uvs(x * tile, top, x * tile + tile, z * tile + tile).texture("#lava");
+            if (direction != Direction.UP || height == 16.0F) face.cullface(direction);
+        });
+        cube.emissivity(15, 0);
+        return model;
+    }
+
+    private void shiningVariants(String name, Block block, int shine) {
+        ConfiguredModel[] rocks = new ConfiguredModel[4];
+        for (int i = 0; i < rocks.length; i++) {
+            String variant = i == 0 ? name : name + "_" + i;
+            BlockModelBuilder model = models().withExistingParent(variant, mcLoc("block/block")).texture("particle", modLoc("block/" + variant)).texture("all", modLoc("block/" + variant));
+            ModelBuilder<BlockModelBuilder>.ElementBuilder cube = model.element().from(0.0F, 0.0F, 0.0F).to(16.0F, 16.0F, 16.0F);
+            cube.allFaces((direction, face) -> face.uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#all").tintindex(shine > 0 ? 0 : -1).cullface(direction));
+            if (shine > 0) cube.emissivity(shine, 0);
+            rocks[i] = new ConfiguredModel(model);
+        }
+        getVariantBuilder(block).partialState().setModels(rocks);
+        simpleBlockItem(block, rocks[0].model);
+    }
+
+    private void shiningCube(String name, Block block, int shine) {
+        BlockModelBuilder model = models().withExistingParent(name, mcLoc("block/block")).texture("particle", modLoc("block/" + name)).texture("all", modLoc("block/" + name));
+        ModelBuilder<BlockModelBuilder>.ElementBuilder cube = model.element().from(0.0F, 0.0F, 0.0F).to(16.0F, 16.0F, 16.0F);
+        cube.allFaces((direction, face) -> face.uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#all").tintindex(0).cullface(direction));
+        cube.emissivity(shine, 0);
+        simpleBlockWithItem(block, model);
     }
 
     private void mistLayer(BlockModelBuilder model, float height, int x, int z) {

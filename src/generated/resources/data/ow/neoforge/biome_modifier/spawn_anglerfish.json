@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "ow:biological_abyss",
+    "ow:oil_abyss",
+    "ow:incandescent_abyss"
+  ],
+  "spawners": {
+    "type": "ow:anglerfish",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 5
+  }
+}

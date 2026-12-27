@@ -24,6 +24,7 @@ public final class OWClientManuscript {
     private static Set<String> bosses = Set.of();
     private static Set<ResourceLocation> biomes = Set.of();
     private static Set<String> vehicles = Set.of();
+    private static Set<ResourceLocation> upgrades = Set.of();
     private static Set<String> news = new HashSet<>();
     private static int saddles;
     private static int revision;
@@ -41,6 +42,7 @@ public final class OWClientManuscript {
         bosses = Set.copyOf(packet.finds().bosses());
         biomes = Set.copyOf(packet.finds().biomes());
         vehicles = Set.copyOf(packet.finds().vehicles());
+        upgrades = Set.copyOf(packet.finds().upgrades());
         news = new HashSet<>(packet.news());
         saddles = packet.saddles();
         revision++;
@@ -61,6 +63,7 @@ public final class OWClientManuscript {
         bosses = Set.of();
         biomes = Set.of();
         vehicles = Set.of();
+        upgrades = Set.of();
         news = new HashSet<>();
         saddles = 0;
         revision++;
@@ -112,6 +115,18 @@ public final class OWClientManuscript {
 
     public static void markSeenVehicle(String vehicle) {
         markSeen(OWManuscriptLedger.NEWS_VEHICLE + vehicle);
+    }
+
+    public static boolean isUpgradeKnown(ResourceLocation upgrade) {
+        return upgrades.contains(upgrade);
+    }
+
+    public static boolean isNewUpgrade(ResourceLocation upgrade) {
+        return isNew(OWManuscriptLedger.NEWS_UPGRADE + upgrade);
+    }
+
+    public static void markSeenUpgrade(ResourceLocation upgrade) {
+        markSeen(OWManuscriptLedger.NEWS_UPGRADE + upgrade);
     }
 
     public static int saddles() {

@@ -12,6 +12,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.tiew.operationWild.block.OWBlocks;
+import net.tiew.operationWild.worldgen.OWDeepCaverns;
 import net.tiew.operationWild.worldgen.OWOilAbyss;
 
 public class OWOilMeadowFeature extends Feature<NoneFeatureConfiguration> {
@@ -40,7 +41,7 @@ public class OWOilMeadowFeature extends Feature<NoneFeatureConfiguration> {
             BlockPos lower = new BlockPos(x, floor + 1, z);
             boolean fern = random.nextFloat() < MIXED != ferns;
             BlockState plant = (fern ? OWBlocks.TALL_ABYSSAL_FERN : OWBlocks.TALL_ABYSSAL_ALGAE).get().defaultBlockState();
-            if (level.getBlockState(lower.below()).is(OWBlocks.OIL_DEPOSIT.get()) || !level.getBlockState(lower).is(Blocks.WATER) || !level.getBlockState(lower.above()).is(Blocks.WATER) || !plant.canSurvive(level, lower)) continue;
+            if (level.getBlockState(lower.below()).is(OWBlocks.OIL_DEPOSIT.get()) || OWDeepCaverns.isDeepRock(level.getBlockState(lower.below())) || !level.getBlockState(lower).is(Blocks.WATER) || !level.getBlockState(lower.above()).is(Blocks.WATER) || !plant.canSurvive(level, lower)) continue;
             level.setBlock(lower, plant, 2);
             level.setBlock(lower.above(), plant.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER), 2);
             placed = true;

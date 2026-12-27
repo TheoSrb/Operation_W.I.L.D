@@ -261,11 +261,6 @@ public class SeaWraithEntity extends Submarine {
     }
 
     @Override
-    public int getWaypointMaxDistance() {
-        return 600;
-    }
-
-    @Override
     public float getWaypointMinDistance() {
         return 9.0f;
     }
@@ -278,10 +273,5 @@ public class SeaWraithEntity extends Submarine {
     @Override
     public float getWaypointMinOpacity() {
         return 0.25f;
-    }
-
-    @Override
-    public float getWaypointDistanceFontScale() {
-        return 0.75f;
     }
 }

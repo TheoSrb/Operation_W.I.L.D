@@ -1,0 +1,27 @@
+{
+  "parent": "ow:ow",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.weed_killer.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "ow:plant_empress_music_disc"
+    },
+    "title": {
+      "translate": "ow.advancements.weed_killer.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

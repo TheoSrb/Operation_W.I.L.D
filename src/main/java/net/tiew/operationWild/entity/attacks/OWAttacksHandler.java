@@ -127,6 +127,12 @@ public class OWAttacksHandler {
     public static final int CASSOWARY_ULTIMATE_ID = OWAttackIds.CASSOWARY_ULTIMATE;
     public static final int PRAYING_MANTIS_SECONDARY_ID = OWAttackIds.PRAYING_MANTIS_SECONDARY;
     public static final int PRAYING_MANTIS_ULTIMATE_ID = OWAttackIds.PRAYING_MANTIS_ULTIMATE;
+    public static final int GOBLIN_SHARK_SECONDARY_ID = OWAttackIds.GOBLIN_SHARK_SECONDARY;
+    public static final int GOBLIN_SHARK_ULTIMATE_ID = OWAttackIds.GOBLIN_SHARK_ULTIMATE;
+    public static final int ANGLERFISH_SECONDARY_ID = OWAttackIds.ANGLERFISH_SECONDARY;
+    public static final int ANGLERFISH_ULTIMATE_ID = OWAttackIds.ANGLERFISH_ULTIMATE;
+    public static final int BATHYNOME_SECONDARY_ID = OWAttackIds.BATHYNOME_SECONDARY;
+    public static final int BATHYNOME_ULTIMATE_ID = OWAttackIds.BATHYNOME_ULTIMATE;
 
 
     public static void register(Class<? extends OWEntity> entityClass, OWAttack attack) {
@@ -336,6 +342,19 @@ public class OWAttacksHandler {
         registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity.class, OWAttacksConstants.PrayingMantis.COMBO_CARD_TIMER);
         register(net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity.class, PrayingMantisAttacks.SECONDARY);
         register(net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity.class, PrayingMantisAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity.class, 0, 256);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity.class, OWAttacksConstants.GoblinShark.COMBO_TIME_TO_HIT + 2);
+        register(net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity.class, GoblinSharkAttacks.SECONDARY);
+        register(net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity.class, GoblinSharkAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.aquatic.AnglerfishEntity.class, -20, 276);
+        register(net.tiew.operationWild.entity.animals.aquatic.AnglerfishEntity.class, AnglerfishAttacks.SECONDARY);
+        register(net.tiew.operationWild.entity.animals.aquatic.AnglerfishEntity.class, AnglerfishAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity.class, -20, 296);
+        register(net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity.class, BathynomeAttacks.SECONDARY);
+        register(net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity.class, BathynomeAttacks.ULTIMATE);
     }
 
     public static List<OWAttack> getAttacks(Class<?> entityClass) {
@@ -815,6 +834,66 @@ public class OWAttacksHandler {
 
         public static final OWAttack ULTIMATE = new OWAttack(
                 PRAYING_MANTIS_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
+    }
+
+    public static class GoblinSharkAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                GOBLIN_SHARK_SECONDARY_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                GOBLIN_SHARK_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
+    }
+
+    public static class AnglerfishAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                ANGLERFISH_SECONDARY_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                ANGLERFISH_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
+    }
+
+    public static class BathynomeAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                BATHYNOME_SECONDARY_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                BATHYNOME_ULTIMATE_ID,
                 OW_ATTACK_1,
                 0,
                 entity -> { },

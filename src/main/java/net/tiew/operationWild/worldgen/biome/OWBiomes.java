@@ -40,6 +40,8 @@ public class OWBiomes {
     public static final ResourceKey<Biome> OASIS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "oasis"));
     public static final ResourceKey<Biome> BIOLOGICAL_ABYSS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "biological_abyss"));
     public static final ResourceKey<Biome> OIL_ABYSS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "oil_abyss"));
+    public static final ResourceKey<Biome> MIDNIGHT_ABYSS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "midnight_abyss"));
+    public static final ResourceKey<Biome> INCANDESCENT_ABYSS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "incandescent_abyss"));
     public static final ResourceKey<Biome> SCARLET_OCEAN_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "scarlet_ocean"));
     public static final ResourceKey<Biome> ARENA_AQUATIC_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "arena_aquatic"));
 
@@ -66,6 +68,8 @@ public class OWBiomes {
         context.register(OASIS_BIOME, oasisBiome(context));
         context.register(BIOLOGICAL_ABYSS_BIOME, biologicalAbyssBiome(context));
         context.register(OIL_ABYSS_BIOME, oilAbyssBiome(context));
+        context.register(MIDNIGHT_ABYSS_BIOME, midnightAbyssBiome(context));
+        context.register(INCANDESCENT_ABYSS_BIOME, incandescentAbyssBiome(context));
         context.register(SCARLET_OCEAN_BIOME, scarletOceanBiome(context));
         context.register(ARENA_BIOME, arenaBiome(context));
         context.register(ARENA_AQUATIC_BIOME, arenaAquaticBiome(context));
@@ -541,13 +545,16 @@ public class OWBiomes {
     }
 
     public static boolean isAbyss(Holder<Biome> biome) {
-        return biome.is(BIOLOGICAL_ABYSS_BIOME) || biome.is(OIL_ABYSS_BIOME);
+        return biome.is(BIOLOGICAL_ABYSS_BIOME) || biome.is(OIL_ABYSS_BIOME) || biome.is(MIDNIGHT_ABYSS_BIOME) || biome.is(INCANDESCENT_ABYSS_BIOME);
     }
 
     public static Biome biologicalAbyssBiome(BootstrapContext<Biome> context) {
         MobSpawnSettings.Builder spawnBuilder = new MobSpawnSettings.Builder();
 
         BiomeGenerationSettings.Builder biomeBuilder = abyssGeneration(context);
+        biomeBuilder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, OWPlacedFeatures.ABYSS_MOSS_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, OWPlacedFeatures.ABYSS_TENDON_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.TOP_LAYER_MODIFICATION, OWPlacedFeatures.ABYSS_MOSS_VEIL_PLACED);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_KELP_PLACED);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_FERN_PLACED);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_FLOWER_PLACED);
@@ -573,6 +580,33 @@ public class OWBiomes {
                 new AmbientParticleSettings(ParticleTypes.UNDERWATER, 0.012f));
     }
 
+    public static Biome midnightAbyssBiome(BootstrapContext<Biome> context) {
+        MobSpawnSettings.Builder spawnBuilder = new MobSpawnSettings.Builder();
+
+        BiomeGenerationSettings.Builder biomeBuilder =
+                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
+        biomeBuilder.addFeature(GenerationStep.Decoration.LAKES, OWPlacedFeatures.MIDNIGHT_VAPOR_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, OWPlacedFeatures.MIDNIGHT_MUSHROOM_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.MIDNIGHT_ALGAE_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.MIDNIGHT_MEADOW_PLACED);
+
+        return abyssBiome(biomeBuilder, spawnBuilder, 0x0A0D2A, 0x03040E,
+                new AmbientParticleSettings(ParticleTypes.UNDERWATER, 0.012f));
+    }
+
+    public static Biome incandescentAbyssBiome(BootstrapContext<Biome> context) {
+        BiomeGenerationSettings.Builder biomeBuilder =
+                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
+        biomeBuilder.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, OWPlacedFeatures.BASALT_MONUMENT_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, OWPlacedFeatures.BLACK_SMOKER_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.FLUID_SPRINGS, OWPlacedFeatures.ABYSSAL_LAVA_FALL_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.INCANDESCENT_MEADOW_PLACED);
+
+        return abyssBiome(biomeBuilder, new MobSpawnSettings.Builder(), 0x3A2430, 0x0D070B, 0x050305,
+                new AmbientParticleSettings(ParticleTypes.UNDERWATER, 0.012f),
+                AmbientMoodSettings.LEGACY_CAVE_SETTINGS, new AmbientAdditionsSettings(SoundEvents.AMBIENT_CAVE, 0.0008D));
+    }
+
     private static BiomeGenerationSettings.Builder abyssGeneration(BootstrapContext<Biome> context) {
         BiomeGenerationSettings.Builder biomeBuilder =
                 new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
@@ -592,6 +626,12 @@ public class OWBiomes {
 
     private static Biome abyssBiome(BiomeGenerationSettings.Builder biomeBuilder, MobSpawnSettings.Builder spawnBuilder,
                                     int waterColor, int waterFogColor, AmbientParticleSettings particles) {
+        return abyssBiome(biomeBuilder, spawnBuilder, waterColor, waterFogColor, 0x020607, particles,
+                new AmbientMoodSettings(SoundEvents.AMBIENT_SOUL_SAND_VALLEY_MOOD, 3000, 8, 2.0D), new AmbientAdditionsSettings(SoundEvents.AMBIENT_SOUL_SAND_VALLEY_ADDITIONS, 0.006D));
+    }
+
+    private static Biome abyssBiome(BiomeGenerationSettings.Builder biomeBuilder, MobSpawnSettings.Builder spawnBuilder, int waterColor, int waterFogColor, int fogColor,
+                                    AmbientParticleSettings particles, AmbientMoodSettings mood, AmbientAdditionsSettings additions) {
         return new Biome.BiomeBuilder()
                 .hasPrecipitation(false)
                 .temperature(0.5f)
@@ -602,10 +642,10 @@ public class OWBiomes {
                         .waterColor(waterColor)
                         .waterFogColor(waterFogColor)
                         .skyColor(OWBiomeUtils.calculateSkyColor(0.5f))
-                        .fogColor(0x020607)
+                        .fogColor(fogColor)
                         .ambientParticle(particles)
-                        .ambientMoodSound(new AmbientMoodSettings(SoundEvents.AMBIENT_SOUL_SAND_VALLEY_MOOD, 3000, 8, 2.0D))
-                        .ambientAdditionsSound(new AmbientAdditionsSettings(SoundEvents.AMBIENT_SOUL_SAND_VALLEY_ADDITIONS, 0.006D))
+                        .ambientMoodSound(mood)
+                        .ambientAdditionsSound(additions)
                         .backgroundMusic(Musics.createGameMusic(SoundEvents.MUSIC_BIOME_DEEP_DARK))
                         .build())
                 .build();

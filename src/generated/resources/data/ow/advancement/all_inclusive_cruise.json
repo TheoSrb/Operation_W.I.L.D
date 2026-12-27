@@ -1,0 +1,27 @@
+{
+  "parent": "ow:unleashed",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.all_inclusive_cruise.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:whale_saddle"
+    },
+    "title": {
+      "translate": "ow.advancements.all_inclusive_cruise.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -48,6 +48,7 @@ import java.util.UUID;
 
 public class SeaTitanEntity extends Submarine {
 
+    public static final int REINFORCED_DEPTH_BONUS = 30;
     public static final int MAX_DEPTH = 260;
 
     private static final double SINK_ACCELERATION = 0.04;
@@ -1283,6 +1284,11 @@ public class SeaTitanEntity extends Submarine {
     }
 
     @Override
+    protected int getReinforcedDepthBonus() {
+        return REINFORCED_DEPTH_BONUS;
+    }
+
+    @Override
     public int getBatteryCount() {
         return 3;
     }
@@ -1413,11 +1419,6 @@ public class SeaTitanEntity extends Submarine {
     }
 
     @Override
-    public int getWaypointMaxDistance() {
-        return 800;
-    }
-
-    @Override
     public float getWaypointMinDistance() {
         return 12.0f;
     }
@@ -1430,10 +1431,5 @@ public class SeaTitanEntity extends Submarine {
     @Override
     public float getWaypointMinOpacity() {
         return 0.25f;
-    }
-
-    @Override
-    public float getWaypointDistanceFontScale() {
-        return 0.75f;
     }
 }

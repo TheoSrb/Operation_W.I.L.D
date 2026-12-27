@@ -13,7 +13,7 @@ public abstract class AbyssalVisionLightMixin {
 
     @Unique
     private static float ow$boost() {
-        return Math.max(OWSpeciesPassivesClient.abyssalLight(), Math.max(OWFogEvents.scarletLight(), OWFogEvents.oilLight()));
+        return Math.max(OWSpeciesPassivesClient.abyssalLight(), Math.max(OWFogEvents.scarletLight(), OWFogEvents.abyssLight()));
     }
 
     @ModifyExpressionValue(method = "updateLightTexture(F)V", require = 0,

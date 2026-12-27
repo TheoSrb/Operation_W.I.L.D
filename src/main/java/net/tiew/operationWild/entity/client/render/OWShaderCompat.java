@@ -9,6 +9,7 @@ public final class OWShaderCompat {
     private static boolean resolved;
     private static Object irisApi;
     private static Method shaderPackInUse;
+    private static Method packName;
 
     private OWShaderCompat() {
     }
@@ -24,6 +25,16 @@ public final class OWShaderCompat {
         }
     }
 
+    public static boolean isPackNamed(String part) {
+        if (!isShaderPackInUse() || packName == null) return false;
+        try {
+            return packName.invoke(null) instanceof String name && name.toLowerCase(java.util.Locale.ROOT).contains(part);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            packName = null;
+            return false;
+        }
+    }
+
     private static void resolve() {
         resolved = true;
         try {
@@ -33,6 +44,11 @@ public final class OWShaderCompat {
         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             irisApi = null;
             shaderPackInUse = null;
+        }
+        try {
+            packName = Class.forName("net.irisshaders.iris.Iris").getMethod("getCurrentPackName");
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+            packName = null;
         }
     }
 }

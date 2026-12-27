@@ -200,6 +200,15 @@ public class OWEntityLootTableProvider extends EntityLootSubProvider {
                 .withPool(createBasicPool(OWItems.PREDATOR_TOOTH.get(), 0.0F, 2.0F, true))
                 .withPool(createRarePool(OWItems.HAMMERHEAD_SHARK_HEAD.get(), 0.25F, 1, false))
         );
+        this.add(OWEntityRegistry.GOBLIN_SHARK.get(), LootTable.lootTable()
+                .withPool(createBasicPool(OWItems.PREDATOR_TOOTH.get(), 1.0F, 3.0F, true))
+        );
+        this.add(OWEntityRegistry.ANGLERFISH.get(), LootTable.lootTable()
+                .withPool(createRarePool(OWItems.ANGLERFISH_LANTERN.get(), 0.5F, 1, false))
+        );
+        this.add(OWEntityRegistry.BATHYNOME.get(), LootTable.lootTable()
+                .withPool(createBasicPool(OWItems.BATHYNOMUS_SHELL.get(), 1.0F, 1.0F, true))
+        );
         this.add(OWEntityRegistry.VULTURE.get(), LootTable.lootTable()
                 .withPool(createBasicPool(OWItems.RAW_VULTURE.get(), 1.0F, 2.0F, true, true))
                 .withPool(createRarePool(OWItems.SCAVENGER_BEAK.get(), 0.5F, 1, false))

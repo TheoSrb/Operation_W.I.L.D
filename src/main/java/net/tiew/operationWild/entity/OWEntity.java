@@ -1,6 +1,5 @@
 package net.tiew.operationWild.entity;
 
-import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -75,6 +74,8 @@ import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.entity.skin.OWSkinEffects;
 import net.tiew.operationWild.component.OWDataComponentTypes;
 import net.tiew.operationWild.component.SoulData;
@@ -986,6 +987,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         }
 
         grantQuestReward(id);
+        OWAdvancementAwards.grant(this.getOwner(), OWAdvancements.HOMEWORK_DONE);
 
         if (this.getControllingPassenger() instanceof ServerPlayer rider
                 && rider.getUUID().equals(this.getOwnerUUID())) {
@@ -1581,6 +1583,8 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
                 && this.getOwner() instanceof ServerPlayer owner) {
             net.tiew.operationWild.core.OWCurrency.grantWildCoins(owner, 1);
         }
+
+        if (this.getLevel() >= 50) OWAdvancementAwards.grant(this.getOwner(), OWAdvancements.PEAK_CONDITION);
 
         notifyLevelUpClient();
 
@@ -3624,6 +3628,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
                 this.setActualSleepingBarTo(this.getActualSleepingBar() + this.sedativePower(directEntity, amount, headshotFactor));
                 if (getActualSleepingBar() >= getMaxSleepingBar()) {
                     fallAsleepFromSedation();
+                    if (headshotFactor > 1f) OWAdvancementAwards.grant(damageSource.getEntity(), OWAdvancements.BULLSEYE);
                 }
             } else if (this.isKnockedOut()) {
                 this.aggressiveTaming.onHit(damageSource);
@@ -5894,10 +5899,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         this.applyTame(player.getUUID(), player.getName().getString());
 
         if (player instanceof ServerPlayer serverPlayer) {
-            AdvancementHolder advancement = player.getServer().getAdvancements().get(this.getTamingAdvancement());
-            if (advancement != null) {
-                serverPlayer.getAdvancements().award(advancement, "tamed_" + this.getClass().getSimpleName().toLowerCase().split("entity")[0]);
-            }
+            OWAdvancementAwards.grantTaming(serverPlayer, this.getType(), this.getTamingAdvancement());
         }
 
         if (this.getOwner() != null && !this.skipNameSelection) {

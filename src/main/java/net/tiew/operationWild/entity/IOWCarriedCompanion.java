@@ -13,4 +13,8 @@ public interface IOWCarriedCompanion {
     default int awayCarrierId() {
         return -1;
     }
+
+    default boolean escortsCarrier() {
+        return false;
+    }
 }

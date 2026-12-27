@@ -1,5 +1,6 @@
 package net.tiew.operationWild.entity.animals.aquatic;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.core.BlockPos;
@@ -698,7 +699,9 @@ public class JellyfishEntity extends OWWaterEntity implements IOWEntity, IOWTama
             setArcChain(new int[0]);
             if (arcTicks % ARC_SOUND_INTERVAL == 0) playArcCrackle(reach, hitBlock ? 0.6f : 0.45f, hitBlock ? 1.1f : 1.3f);
             if (hitBlock && this.level() instanceof ServerLevel serverLevel) {
+                net.minecraft.world.level.block.state.BlockState idle = serverLevel.getBlockState(block.getBlockPos());
                 net.tiew.operationWild.entity.misc.JellyfishRedstone.energize(serverLevel, block.getBlockPos());
+                if (serverLevel.getBlockState(block.getBlockPos()) != idle) OWAdvancementAwards.grant(carrier, OWAdvancements.LIVING_BATTERY);
                 if (arcTicks % 6 == 0) {
                     serverLevel.sendParticles(OWSkinFx.tint(this, ParticleTypes.ELECTRIC_SPARK), reach.x, reach.y, reach.z, 3, 0.08, 0.08, 0.08, 0.06);
                 }

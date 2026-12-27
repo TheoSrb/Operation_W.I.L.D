@@ -1,5 +1,6 @@
 package net.tiew.operationWild.entity.animals.aquatic;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -2111,6 +2112,7 @@ public class OrcaEntity extends OWWaterEntity implements IOWEntity, IOWTamable, 
                 prey.hurtMarked = true;
                 this.level().playSound(null, getX(), getY(), getZ(),
                         net.minecraft.sounds.SoundEvents.DOLPHIN_ATTACK, SoundSource.HOSTILE, 1.5f, 0.69f);
+                if (prey.isAlive()) OWAdvancementAwards.grant(prey, OWAdvancements.JONAH);
             }
         }
         mouthTargetWasInvisible = false;

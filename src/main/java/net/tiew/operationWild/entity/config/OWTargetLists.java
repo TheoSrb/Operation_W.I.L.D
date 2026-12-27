@@ -178,6 +178,21 @@ public final class OWTargetLists {
             net.tiew.operationWild.entity.animals.aquatic.MantaEntity.class
     );
 
+    public static final List<Class<?>> GOBLIN_SHARK = List.of(
+            Player.class,
+            Cod.class, Salmon.class, TropicalFish.class, Pufferfish.class,
+            Squid.class, GlowSquid.class,
+            net.tiew.operationWild.entity.animals.aquatic.AnglerfishEntity.class,
+            net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity.class,
+            net.tiew.operationWild.entity.animals.aquatic.MantaEntity.class,
+            net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.class
+    );
+
+    public static final List<Class<?>> ANGLERFISH = List.of(
+            Player.class,
+            Cod.class, Salmon.class, TropicalFish.class, Pufferfish.class
+    );
+
     public static final List<Class<?>> JELLYFISH = List.of(
             Player.class,
             Cod.class, Salmon.class, TropicalFish.class, Pufferfish.class,

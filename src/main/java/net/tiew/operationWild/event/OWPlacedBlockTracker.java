@@ -1,10 +1,14 @@
 package net.tiew.operationWild.event;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.BlockGrowFeatureEvent;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.core.OWPlacedBlocks;
 
@@ -35,5 +39,17 @@ public class OWPlacedBlockTracker {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
 
         OWPlacedBlocks.get(level).forget(event.getPos());
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onTreeGrown(BlockGrowFeatureEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel level)) return;
+
+        BlockPos pos = event.getPos();
+        BlockState planted = level.getBlockState(pos);
+        OWPlacedBlocks placed = OWPlacedBlocks.get(level);
+        for (BlockPos near : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 0, 1))) {
+            if (level.getBlockState(near).is(planted.getBlock())) placed.forget(near);
+        }
     }
 }

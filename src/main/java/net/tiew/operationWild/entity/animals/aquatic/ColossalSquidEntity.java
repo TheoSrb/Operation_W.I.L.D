@@ -44,6 +44,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.advancements.OWAdvancements;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.tiew.operationWild.core.OWTags;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.OWEntityRegistry;
@@ -192,6 +193,8 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
     private int lastSubmarinePhase = SUBMARINE_NONE;
     private int submarinePhaseTicks = 0;
     private int submarineCooldown = 0;
+    private int scaldTicks = 0;
+    private Vec3 scaldOrigin = Vec3.ZERO;
     private boolean submarineThrown = false;
     public int maelstromStartTick = -1000;
     private int lastMaelstromId = 0;
@@ -333,6 +336,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         super.registerGoals();
 
         this.goalSelector.addGoal(0, new TryFindWaterGoal(this));
+        this.goalSelector.addGoal(0, new net.tiew.operationWild.entity.goals.colossal_squid.ColossalSquidScaldFleeGoal(this));
         this.goalSelector.addGoal(1, new net.tiew.operationWild.entity.goals.colossal_squid.ColossalSquidSubmarineAmbushGoal(this));
         this.goalSelector.addGoal(1, new ColossalSquidWildGrabGoal(this));
         this.goalSelector.addGoal(2, new OWAttackGoal(this, this.getSpeed() * 11f, 20, 5, false));
@@ -804,7 +808,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         boolean swimming = length > 1.0E-4 && attribute > 1.0E-4 && this.getSubmarinePhase() == SUBMARINE_NONE;
         if (swimming) {
             double modifier = length / attribute;
-            boolean panic = this.isSedatedFleeing();
+            boolean panic = this.isSedatedFleeing() || this.isScalded();
             double cruise = Math.min(WILD_CRUISE_SPEED * Math.pow(modifier, WILD_SPEED_EXPONENT) * (panic ? WILD_PANIC_BOOST : 1.0),
                     panic ? WILD_PANIC_MAX_SPEED : WILD_MAX_SPEED) * combatSpeedFactor();
             boolean strokes = !this.isCombatFacing() && !isPivoting();
@@ -1702,6 +1706,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
 
     private void tickSubmarineAssault() {
         if (this.submarineCooldown > 0) this.submarineCooldown--;
+        if (this.scaldTicks > 0) this.scaldTicks--;
         int phase = this.getSubmarinePhase();
         if (phase == SUBMARINE_NONE) {
             for (Entity passenger : List.copyOf(this.getPassengers())) {
@@ -1776,6 +1781,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
             }
         }
         if (this.submarinePhaseTicks >= OWAttacksConstants.ColossalSquid.SUBMARINE_FINALE_TICKS) {
+            OWAdvancementAwards.grantToPassengers(submarine, OWAdvancements.LET_GO_OF_MY_SUBMARINE);
             endSubmarineAssault(OWAttacksConstants.ColossalSquid.SUBMARINE_COOLDOWN_TICKS);
         }
     }
@@ -1794,6 +1800,28 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         submarine.stopRiding();
         submarine.setDeltaMovement(net.tiew.operationWild.entity.misc.Submarine.throwVelocity(this.yBodyRot));
         submarine.hurtMarked = true;
+    }
+
+    public void scaldBySteam(net.tiew.operationWild.entity.misc.Submarine submarine) {
+        if (submarine.getVehicle() != this) return;
+        Vec3 away = this.position().subtract(submarine.position()).multiply(1, 0, 1).normalize();
+        OWAdvancementAwards.grantToPassengers(submarine, OWAdvancements.LET_GO_OF_MY_SUBMARINE);
+        endSubmarineAssault(OWAttacksConstants.ColossalSquid.SUBMARINE_COOLDOWN_TICKS);
+        this.scaldTicks = OWAttacksConstants.ColossalSquid.STEAM_FLEE_TICKS;
+        this.scaldOrigin = submarine.position();
+        this.setTarget(null);
+        this.invulnerableTime = 0;
+        this.hurt(this.damageSources().hotFloor(), this.getMaxHealth() * OWAttacksConstants.ColossalSquid.STEAM_DAMAGE_RATIO);
+        this.setDeltaMovement(away.scale(OWAttacksConstants.ColossalSquid.STEAM_RECOIL));
+        requestFacing(false);
+    }
+
+    public boolean isScalded() {
+        return this.scaldTicks > 0;
+    }
+
+    public Vec3 getScaldOrigin() {
+        return this.scaldOrigin;
     }
 
     public void abandonSubmarineHunt() {
@@ -2120,7 +2148,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
     @Override
     public void setTarget(@Nullable LivingEntity target) {
         if (this.isNapping() || this.isBaby()) return;
-        super.setTarget(target);
+        super.setTarget(this.isScalded() ? null : target);
     }
 
     @Override

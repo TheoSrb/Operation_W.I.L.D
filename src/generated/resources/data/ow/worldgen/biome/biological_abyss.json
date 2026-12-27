@@ -34,9 +34,13 @@
       "ow:abyss_detached_rock_placed"
     ],
     [],
+    [
+      "ow:abyss_moss_placed"
+    ],
     [],
-    [],
-    [],
+    [
+      "ow:abyss_tendon_placed"
+    ],
     [],
     [
       "minecraft:ore_dirt",
@@ -75,6 +79,9 @@
       "ow:abyss_mushroom_placed",
       "ow:algae_meadow_placed",
       "ow:abyss_seagrass_placed"
+    ],
+    [
+      "ow:abyss_moss_veil_placed"
     ]
   ],
   "has_precipitation": false,
@@ -85,6 +92,7 @@
     "creature": [],
     "misc": [],
     "monster": [],
+    "ow:abyss_creature": [],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []

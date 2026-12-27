@@ -1,5 +1,7 @@
 package net.tiew.operationWild.item.custom;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -65,6 +67,7 @@ public class PrimitiveElectricMaceItem extends Item {
             if (beast.isSleeping()) return;
         }
         OWStun.stun(target, STUN_TICKS, false);
+        OWAdvancementAwards.grant(attacker, OWAdvancements.THUNDERSTRUCK);
     }
 
     @Override

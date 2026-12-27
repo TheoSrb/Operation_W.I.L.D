@@ -4,6 +4,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.networking.OWNetworkHandler;
 import net.tiew.operationWild.networking.packets.to_client.ClearOWTeamPacket;
@@ -85,6 +87,7 @@ public final class OWTribeManager {
         int reputation = team != null
                 ? net.tiew.operationWild.core.OWReputation.compute(OWReputationData.get(server), team) : 0;
         OWNetworkHandler.sendToClient(SyncPlayerTribePacket.of(team, reputation), player);
+        if (team != null) OWAdvancementAwards.grant(player, OWAdvancements.STRENGTH_IN_NUMBERS);
         // Greffé ici plutôt qu'à chaque appelant : tous les chemins qui rafraîchissent l'écran de
         // tribu (connexion, ouverture du menu, changement d'effectif) doivent aussi rafraîchir les
         // champions, et il y en a une dizaine.

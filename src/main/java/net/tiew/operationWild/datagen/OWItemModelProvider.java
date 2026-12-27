@@ -31,6 +31,7 @@ public class OWItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
 
+        basicItem(OWItems.CRUSTED_LAVA_BUCKET.get());
         basicItem(OWItems.MEDAL_0.get());
         basicItem(OWItems.MEDAL_1.get());
         basicItem(OWItems.MEDAL_2.get());
@@ -79,6 +80,7 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.SILENT_ENGINE_MODULE.get());
         basicItem(OWItems.SONAR_MODULE.get());
         basicItem(OWItems.INK_CLOUD_MODULE.get());
+        basicItem(OWItems.STEAM_PURGE_MODULE.get());
         basicItem(OWItems.EXTENDED_HOLD_MODULE.get());
         basicItem(OWItems.CHARGING_STATION_MODULE.get());
         basicItem(OWItems.OXYGEN_HALO_MODULE.get());
@@ -117,6 +119,12 @@ public class OWItemModelProvider extends ItemModelProvider {
         handheldItem(OWItems.PRIMITIVE_SICKLE);
         handheldItem(OWItems.MANTIS_SICKLE);
         handheldItem(OWItems.PRIMITIVE_HAMMER);
+        handheldItem(OWItems.BEAVER_CHAINSAW).override()
+                .predicate(ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "sawing"), 1.0f)
+                .model(withExistingParent("beaver_chainsaw_running", "minecraft:item/handheld")
+                        .texture("layer0", ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "item/beaver_chainsaw_running")))
+                .end();
+        handheldItem(OWItems.CRAB_CLAW_WRENCH);
         handheldItem(OWItems.MAYA_BLOWPIPE);
         rifleItem(OWItems.SYRINGE_RIFLE, "primitive_syringe_rifle");
         rifleItem(OWItems.SYRINGE_RIFLE_SPY_GLASS, "primitive_syringe_rifle_spy_glass");
@@ -148,6 +156,7 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.PRIMATE_HAND.get());
         basicItem(OWItems.MANTA_STING.get());
         basicItem(OWItems.FELINE_CLAW.get());
+        basicItem(OWItems.BEAVER_TOOTH.get());
         basicItem(OWItems.BOA_SHED.get());
         basicItem(OWItems.CHAMELEON_ESSENCE.get());
         basicItem(OWItems.PORCUPINE_QUILL.get());
@@ -205,6 +214,8 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.CONDOR_SADDLE.get());
         basicItem(OWItems.GIRAFFE_SADDLE.get());
         basicItem(OWItems.HAMMERHEAD_SHARK_SADDLE.get());
+        itemOrStandIn(OWItems.GOBLIN_SHARK_SADDLE.getId(), mcLoc("item/saddle"));
+        itemOrStandIn(OWItems.BATHYNOME_BUCKET.getId(), mcLoc("item/cod_bucket"));
         basicItem(OWItems.HIPPOPOTAMUS_SADDLE.get());
         basicItem(OWItems.KANGAROO_SADDLE.get());
         basicItem(OWItems.KOMODO_DRAGON_SADDLE.get());
@@ -345,6 +356,9 @@ public class OWItemModelProvider extends ItemModelProvider {
         withExistingParent(OWItems.MOLE_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.FENNEC_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.HAMMERHEAD_SHARK_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(OWItems.GOBLIN_SHARK_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(OWItems.ANGLERFISH_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(OWItems.BATHYNOME_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.VULTURE_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.TOUCAN_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.KOMODO_DRAGON_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
@@ -365,6 +379,13 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWBlocks.TALL_ABYSSAL_FERN.get().asItem());
         basicItem(OWBlocks.ABYSSAL_FLOWER.get().asItem());
         basicItem(OWBlocks.ABYSSAL_MUSHROOM.get().asItem());
+        basicItem(OWBlocks.MIDNIGHT_ALGAE.get().asItem());
+        basicItem(OWBlocks.TALL_MIDNIGHT_ALGAE.get().asItem());
+        basicItem(OWBlocks.MIDNIGHT_ANEMONE.get().asItem());
+        basicItem(OWBlocks.MIDNIGHT_FLOWER.get().asItem());
+        basicItem(OWBlocks.GIANT_TUBE_WORMS.get().asItem());
+        basicItem(OWBlocks.BLAZING_CORAL.get().asItem());
+        basicItem(OWBlocks.SULFUR_SPONGE.get().asItem());
         basicItem(OWBlocks.RED_ALGAE.get().asItem());
         basicItem(OWBlocks.PURPLE_ALGAE.get().asItem());
         basicItem(OWBlocks.REDWOOD_DOOR.asItem());
@@ -548,6 +569,12 @@ public class OWItemModelProvider extends ItemModelProvider {
                             .texture("layer0", ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "item/" + name)))
                     .end();
         }
+    }
+
+    private void itemOrStandIn(ResourceLocation item, ResourceLocation standIn) {
+        ResourceLocation own = item.withPrefix("item/");
+        boolean painted = existingFileHelper.exists(own, PackType.CLIENT_RESOURCES, ".png", "textures");
+        withExistingParent(item.getPath(), mcLoc("item/generated")).texture("layer0", painted ? own : standIn);
     }
 
     private void regularArmorItem(DeferredHolder<Item, Item> itemRegistryObject) {

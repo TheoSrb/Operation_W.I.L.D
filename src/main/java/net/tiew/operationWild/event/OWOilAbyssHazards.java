@@ -15,22 +15,28 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.tiew.operationWild.OperationWild;
+import net.tiew.operationWild.block.custom.AbyssMistBlock;
+import net.tiew.operationWild.block.custom.AbyssalLavaBlock;
+import net.tiew.operationWild.block.custom.BlackSmokerBlock;
+import net.tiew.operationWild.block.custom.MidnightVaporBlock;
 import net.tiew.operationWild.block.custom.OilDepositBlock;
 import net.tiew.operationWild.block.custom.ToxicMistBlock;
 import net.tiew.operationWild.core.OWDamageSources;
 import net.tiew.operationWild.entity.misc.Submarine;
+import org.jetbrains.annotations.Nullable;
 
 @EventBusSubscriber(modid = OperationWild.MOD_ID)
 public final class OWOilAbyssHazards {
     private static final int INTERVAL = 20;
     private static final float BODY_DAMAGE = 2.0F;
     private static final float HULL_DAMAGE = 0.025F;
+    private static final float HULL_LAVA_DAMAGE = 0.05F;
     private static final double FIRE_HEIGHT = 2.5D;
     private static final double FIRE_REACH = 0.5D;
     private static final float BLAST_REACH = 1.5F;
 
     public enum Hazard {
-        NONE, TOXIC, FIRE
+        NONE, TOXIC, FIRE, LAVA
     }
 
     private OWOilAbyssHazards() {
@@ -39,18 +45,28 @@ public final class OWOilAbyssHazards {
     public static Hazard hazardAt(Level level, AABB body) {
         AABB heat = body.inflate(FIRE_REACH, 0.0D, FIRE_REACH).expandTowards(0.0D, -FIRE_HEIGHT, 0.0D);
         boolean toxic = false;
+        boolean fire = false;
         for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(heat.minX, heat.minY, heat.minZ), BlockPos.containing(heat.maxX, heat.maxY, heat.maxZ))) {
             BlockState state = level.getBlockState(pos);
-            if (OilDepositBlock.isBurning(state)) return Hazard.FIRE;
+            if (AbyssalLavaBlock.touches(body, pos, state)) return Hazard.LAVA;
+            if (OilDepositBlock.isBurning(state) || state.getBlock() instanceof BlackSmokerBlock) fire = true;
             if (!toxic && state.getBlock() instanceof ToxicMistBlock) toxic = body.intersects(mist(pos, state));
         }
-        return toxic ? Hazard.TOXIC : Hazard.NONE;
+        return fire ? Hazard.FIRE : toxic ? Hazard.TOXIC : Hazard.NONE;
     }
 
     public static boolean isInMist(Level level, Vec3 point) {
+        return mistAt(level, point) instanceof ToxicMistBlock;
+    }
+
+    public static boolean isInVapor(Level level, Vec3 point) {
+        return mistAt(level, point) instanceof MidnightVaporBlock;
+    }
+
+    private static @Nullable AbyssMistBlock mistAt(Level level, Vec3 point) {
         BlockPos pos = BlockPos.containing(point);
         BlockState state = level.getBlockState(pos);
-        return state.getBlock() instanceof ToxicMistBlock && mist(pos, state).contains(point);
+        return state.getBlock() instanceof AbyssMistBlock block && mist(pos, state).contains(point) ? block : null;
     }
 
     private static AABB mist(BlockPos pos, BlockState state) {
@@ -69,10 +85,15 @@ public final class OWOilAbyssHazards {
         Entity exposed = exposed(player);
         Hazard hazard = hazardAt(level, exposed.getBoundingBox());
         if (hazard == Hazard.NONE) return;
-        DamageSource source = hazard == Hazard.FIRE ? level.damageSources().inFire() : OWDamageSources.createToxicMistDamage(level);
+        if (hazard == Hazard.LAVA && !(exposed instanceof Submarine)) return;
+        DamageSource source = switch (hazard) {
+            case LAVA -> level.damageSources().lava();
+            case FIRE -> level.damageSources().inFire();
+            default -> OWDamageSources.createToxicMistDamage(level);
+        };
         exposed.invulnerableTime = 0;
         if (exposed instanceof Submarine submarine) {
-            submarine.hurt(source, submarine.getMaxHealth() * HULL_DAMAGE);
+            submarine.hurt(source, submarine.getMaxHealth() * (hazard == Hazard.LAVA ? HULL_LAVA_DAMAGE : HULL_DAMAGE));
             return;
         }
         player.hurt(source, BODY_DAMAGE);

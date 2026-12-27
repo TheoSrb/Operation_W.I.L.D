@@ -38,7 +38,10 @@ public class SubmarineOverlay {
     private static final int COOLDOWN_SHADE = 0xA0101820;
     private static final int TICKS_PER_SECOND = 20;
     private static final float COOLDOWN_TEXT_DEPTH = 300.0f;
-    private static final KeyMapping[] ABILITY_KEYS = {OWKeysBinding.OW_ATTACK_1, OWKeysBinding.OW_SLIDE};
+    private static final KeyMapping[] ABILITY_KEYS = {OWKeysBinding.OW_ATTACK_1, OWKeysBinding.OW_SLIDE, OWKeysBinding.OW_ATTACK_1};
+    private static final int ABILITY_STEP = 19;
+    private static final int ABILITIES_BESIDE_PANEL = 2;
+    private static final int PURGE_TEXT_OFFSET = 44;
 
     public static void render(GuiGraphics graphics, int screenWidth, int screenHeight, float partialTick) {
         Minecraft mc = Minecraft.getInstance();
@@ -74,12 +77,13 @@ public class SubmarineOverlay {
             renderArm(graphics, font, titan, true, panelX - 20, panelY + 14, partialTick);
         }
         renderAbilities(graphics, font, submarine, panelX + 105, panelY + 4, partialTick);
+        renderPurgePrompt(graphics, font, submarine, screenWidth / 2, screenHeight / 2 + PURGE_TEXT_OFFSET);
     }
 
     private static void renderHazard(GuiGraphics graphics, Font font, Submarine submarine, int centerX) {
         OWOilAbyssHazards.Hazard hazard = OWOilAbyssClient.hazard();
         if (hazard == OWOilAbyssHazards.Hazard.NONE || submarine.tickCount / HAZARD_BLINK_TICKS % 2 == 0) return;
-        boolean fire = hazard == OWOilAbyssHazards.Hazard.FIRE;
+        boolean fire = hazard == OWOilAbyssHazards.Hazard.FIRE || hazard == OWOilAbyssHazards.Hazard.LAVA;
         Component warning = Component.translatable(fire ? "hud.ow.submarine.fire" : "hud.ow.submarine.toxic");
         graphics.drawCenteredString(font, warning, centerX, HAZARD_TEXT_Y, fire ? 0xFF8A3C : 0x8CF070);
     }
@@ -113,15 +117,34 @@ public class SubmarineOverlay {
         graphics.pose().popPose();
     }
 
+    private static void renderPurgePrompt(GuiGraphics graphics, Font font, Submarine submarine, int centerX, int y) {
+        SubmarineModule purge = SubmarineModule.STEAM_PURGE;
+        if (!submarine.isAbilityArmed(purge.getAbilitySlot()) || submarine.getAbilityCooldown(purge, 0.0f) > 0.0f) return;
+        boolean ready = submarine.hasSteamPressure();
+        Component prompt = ready
+                ? Component.translatable("hud.ow.submarine.purge", ABILITY_KEYS[purge.getAbilitySlot()].getTranslatedKeyMessage())
+                : Component.translatable("hud.ow.submarine.purge.no_energy");
+        graphics.drawCenteredString(font, prompt, centerX, y, ready ? 0xFFFFFF : 0xFF8A3C);
+    }
+
+    private static int countAbilities(Submarine submarine) {
+        int count = 0;
+        for (int slot = 0; slot < SubmarineModule.ABILITY_SLOTS; slot++) {
+            if (submarine.getAbility(slot) != null) count++;
+        }
+        return count;
+    }
+
     private static void renderAbilities(GuiGraphics graphics, Font font, Submarine submarine, int x, int y, float partialTick) {
+        y -= Math.max(0, countAbilities(submarine) - ABILITIES_BESIDE_PANEL) * ABILITY_STEP;
         for (int slot = 0; slot < SubmarineModule.ABILITY_SLOTS; slot++) {
             SubmarineModule module = submarine.getAbility(slot);
             if (module == null) continue;
             graphics.renderItem(SubmarineModuleItem.iconOf(module), x, y);
             float cooldown = submarine.getAbilityCooldown(module, partialTick);
             renderCooldown(graphics, font, cooldown, cooldown * module.getCooldown(), x, y);
-            graphics.drawString(font, ABILITY_KEYS[slot].getTranslatedKeyMessage(), x + 20, y + 4, 0xFFFFFF);
-            y += 19;
+            if (submarine.isAbilityArmed(slot)) graphics.drawString(font, ABILITY_KEYS[slot].getTranslatedKeyMessage(), x + 20, y + 4, 0xFFFFFF);
+            y += ABILITY_STEP;
         }
     }
 }

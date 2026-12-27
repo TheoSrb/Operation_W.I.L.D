@@ -1,0 +1,27 @@
+{
+  "parent": "ow:made_to_measure",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.room_with_a_view.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:giraffe_platform"
+    },
+    "title": {
+      "translate": "ow.advancements.room_with_a_view.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

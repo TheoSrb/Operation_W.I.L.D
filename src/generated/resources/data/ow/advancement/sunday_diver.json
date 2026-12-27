@@ -1,0 +1,42 @@
+{
+  "parent": "ow:ow",
+  "criteria": {
+    "primitive_diving_suit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:primitive_diving_helmet"
+          },
+          {
+            "items": "ow:primitive_diving_chestplate"
+          },
+          {
+            "items": "ow:primitive_diving_leggings"
+          },
+          {
+            "items": "ow:primitive_diving_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.sunday_diver.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:primitive_diving_helmet"
+    },
+    "title": {
+      "translate": "ow.advancements.sunday_diver.title"
+    }
+  },
+  "requirements": [
+    [
+      "primitive_diving_suit"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

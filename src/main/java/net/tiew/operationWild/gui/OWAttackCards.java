@@ -17,6 +17,10 @@ public final class OWAttackCards {
             OperationWild.MOD_ID, "textures/overlay/ow_entity_attacks_cards.png");
     private static final ResourceLocation GREYED_ATLAS = ResourceLocation.fromNamespaceAndPath(
             OperationWild.MOD_ID, "dynamic/ow_entity_attacks_cards_greyed");
+    public static final ResourceLocation ATLAS_2 = ResourceLocation.fromNamespaceAndPath(
+            OperationWild.MOD_ID, "textures/overlay/ow_entity_attacks_cards_2.png");
+    private static final ResourceLocation GREYED_ATLAS_2 = ResourceLocation.fromNamespaceAndPath(
+            OperationWild.MOD_ID, "dynamic/ow_entity_attacks_cards_2_greyed");
 
     public static final int CARD_SIZE = 20;
     public static final int TEX_SIZE = 256;
@@ -39,24 +43,27 @@ public final class OWAttackCards {
     }
 
     public static void draw(GuiGraphics g, int x, int y, int texX, int texY, int greyedRows) {
-        g.blit(ATLAS, x, y, texX, texY, CARD_SIZE, CARD_SIZE, TEX_SIZE, TEX_SIZE);
+        boolean secondSheet = texY >= TEX_SIZE;
+        int sheetY = secondSheet ? texY - TEX_SIZE : texY;
+        g.blit(secondSheet ? ATLAS_2 : ATLAS, x, y, texX, sheetY, CARD_SIZE, CARD_SIZE, TEX_SIZE, TEX_SIZE);
 
         int contentRows = Mth.clamp(Math.round(greyedRows * (float) CONTENT_SIZE / CARD_SIZE), 0, CONTENT_SIZE);
         if (contentRows <= 0) return;
 
-        g.blit(greyedAtlas(),
+        g.blit(greyedAtlas(secondSheet),
                 x + CONTENT_INSET, y + CONTENT_INSET,
-                texX + CONTENT_INSET, texY + CONTENT_INSET,
+                texX + CONTENT_INSET, sheetY + CONTENT_INSET,
                 CONTENT_SIZE, contentRows,
                 TEX_SIZE, TEX_SIZE);
     }
 
-    private static ResourceLocation greyedAtlas() {
+    private static ResourceLocation greyedAtlas(boolean secondSheet) {
         if (!greyedRegistered) {
-            Minecraft.getInstance().getTextureManager().register(GREYED_ATLAS, new GreyedAtlasTexture());
+            Minecraft.getInstance().getTextureManager().register(GREYED_ATLAS, new GreyedAtlasTexture(ATLAS));
+            Minecraft.getInstance().getTextureManager().register(GREYED_ATLAS_2, new GreyedAtlasTexture(ATLAS_2));
             greyedRegistered = true;
         }
-        return GREYED_ATLAS;
+        return secondSheet ? GREYED_ATLAS_2 : GREYED_ATLAS;
     }
 
     private static void greyOut(NativeImage image) {
@@ -77,8 +84,8 @@ public final class OWAttackCards {
 
     private static final class GreyedAtlasTexture extends SimpleTexture {
 
-        GreyedAtlasTexture() {
-            super(ATLAS);
+        GreyedAtlasTexture(ResourceLocation source) {
+            super(source);
         }
 
         @Override

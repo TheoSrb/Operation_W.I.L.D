@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#ow:mole_diggable",
+    "#minecraft:base_stone_overworld",
+    "minecraft:mud",
+    "minecraft:basalt",
+    "minecraft:smooth_basalt",
+    "minecraft:calcite",
+    "ow:scorched_rock",
+    "ow:incandescent_rock",
+    "ow:midnight_rock"
+  ]
+}

@@ -35,7 +35,8 @@ public class HazeParticle extends TextureSheetParticle {
     public enum Style {
         SMOKE(0.075f, 0.080f, 0.085f, 0.62f, 0.35f, 1.35f, 90, 60, 0.985f, 0),
         TOXIC(0.30f, 0.62f, 0.26f, 0.38f, 0.9f, 1.7f, 70, 50, 0.97f, 150),
-        GROUND(0.26f, 0.40f, 0.29f, 0.40f, 1.3f, 2.4f, 100, 60, 0.97f, 110);
+        GROUND(0.26f, 0.40f, 0.29f, 0.40f, 1.3f, 2.4f, 100, 60, 0.97f, 110),
+        VAPOR(0.15f, 0.15f, 0.33f, 0.42f, 1.5f, 3.4f, 110, 70, 0.985f, 150);
 
         private final float red;
         private final float green;
@@ -77,7 +78,8 @@ public class HazeParticle extends TextureSheetParticle {
         this.hasPhysics = false;
         this.lifetime = style.life + this.random.nextInt(style.lifeJitter);
         float shade = 0.8f + this.random.nextFloat() * 0.4f;
-        this.setColor(style.red * shade, style.green * shade, style.blue * shade);
+        float blue = style == Style.VAPOR ? this.random.nextFloat() : 0f;
+        this.setColor(style.red * shade * (1f - blue * 0.6f), style.green * shade, style.blue * shade);
         this.scale = (style == Style.SMOKE ? 0.6f + (float) Math.min(vy, 0.12D) * 7.0f : 1.0f) * (0.8f + this.random.nextFloat() * 0.4f);
         this.spin = (this.random.nextFloat() - 0.5f) * 0.02f;
         this.roll = this.random.nextFloat() * Mth.TWO_PI;

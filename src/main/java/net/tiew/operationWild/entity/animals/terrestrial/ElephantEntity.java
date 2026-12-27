@@ -1,5 +1,6 @@
 package net.tiew.operationWild.entity.animals.terrestrial;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -1207,7 +1208,7 @@ public class ElephantEntity extends OWEntity implements IOWEntity, IOWTamable, I
 
         MobCategory category = target.getType().getCategory();
         if (category == MobCategory.WATER_CREATURE || category == MobCategory.WATER_AMBIENT
-                || category == MobCategory.UNDERGROUND_WATER_CREATURE) return false;
+                || category == MobCategory.UNDERGROUND_WATER_CREATURE || category == net.tiew.operationWild.entity.OWMobCategories.ABYSS_CREATURE) return false;
 
         if (target.isInWater() || target.isInLava()) return false;
 
@@ -2268,11 +2269,13 @@ public class ElephantEntity extends OWEntity implements IOWEntity, IOWTamable, I
         if (state.is(BlockTags.FIRE)) {
             level.removeBlock(pos, false);
             level.levelEvent(null, 1009, pos, 0);
+            OWAdvancementAwards.grant(this.getControllingPassenger(), OWAdvancements.VOLUNTEER_FIREFIGHTER);
         } else if (state.getBlock() instanceof net.minecraft.world.level.block.CampfireBlock
                 && state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)) {
             level.setBlockAndUpdate(pos, state.setValue(
                     net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT, false));
             level.levelEvent(null, 1009, pos, 0);
+            OWAdvancementAwards.grant(this.getControllingPassenger(), OWAdvancements.VOLUNTEER_FIREFIGHTER);
         }
     }
 

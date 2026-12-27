@@ -1,5 +1,7 @@
 package net.tiew.operationWild.entity;
 
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -94,5 +96,20 @@ public final class OWSpawnConditions {
             }
         }
         return false;
+    }
+
+    public static <T extends OWEntity> boolean hasRoom(ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, Class<T> species, double radius, int limit) {
+        if (spawnType != MobSpawnType.NATURAL) return true;
+        return level.getEntitiesOfClass(species, new AABB(pos).inflate(radius), other -> !other.isTame()).size() < limit;
+    }
+
+    public static BlockPos seafloorBelow(LevelAccessor level, BlockPos pos, int limit) {
+        BlockPos.MutableBlockPos cursor = pos.mutable();
+        for (int depth = 0; depth < limit; depth++) {
+            cursor.move(Direction.DOWN);
+            if (level.getFluidState(cursor).is(FluidTags.WATER) && level.getBlockState(cursor).getCollisionShape(level, cursor).isEmpty()) continue;
+            return level.getBlockState(cursor).isFaceSturdy(level, cursor, Direction.UP) ? cursor.above().immutable() : null;
+        }
+        return null;
     }
 }

@@ -131,11 +131,22 @@ public final class SubmarineLightGeometry {
         if (frame % 200 == 0) evict();
     }
 
+    @FunctionalInterface
+    interface SectionFilter {
+        boolean reaches(double centerX, double centerY, double centerZ);
+    }
+
     List<Section> collect(SubmarineSpotlight light) {
+        return collect(light.center, light.range + 2.0, light::reachesSection);
+    }
+
+    List<Section> collect(Vec3 center, double reach) {
+        return collect(center, reach, (x, y, z) -> true);
+    }
+
+    private List<Section> collect(Vec3 center, double reach, SectionFilter filter) {
         List<Section> found = new ArrayList<>();
         if (level == null) return found;
-        double reach = light.range + 2.0;
-        Vec3 center = light.center;
         int minX = SectionPos.blockToSectionCoord(center.x - reach), maxX = SectionPos.blockToSectionCoord(center.x + reach);
         int minZ = SectionPos.blockToSectionCoord(center.z - reach), maxZ = SectionPos.blockToSectionCoord(center.z + reach);
         int minY = Math.max(level.getMinSection(), SectionPos.blockToSectionCoord(center.y - reach));
@@ -144,7 +155,7 @@ public final class SubmarineLightGeometry {
             for (int z = minZ; z <= maxZ; z++) {
                 if (!level.hasChunk(x, z)) continue;
                 for (int y = minY; y <= maxY; y++) {
-                    if (!light.reachesSection((x << 4) + 8, (y << 4) + 8, (z << 4) + 8)) continue;
+                    if (!filter.reaches((x << 4) + 8, (y << 4) + 8, (z << 4) + 8)) continue;
                     long key = SectionPos.asLong(x, y, z);
                     Section section = sections.get(key);
                     if (section == null) {

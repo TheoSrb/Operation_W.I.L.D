@@ -1,14 +1,15 @@
-// 1.21	2026-12-26T21:42:51.2756656	Tags for minecraft:block mod id ow
+// 1.21	2026-12-27T15:42:43.0617846	Tags for minecraft:block mod id ow
 cf3608bd187922aeb48c566c19e8482b0dca34c7 data/minecraft/tags/block/animals_spawnable_on.json
 b4479201ff82e169c96ccd194377a357b51ef8d1 data/minecraft/tags/block/ceiling_hanging_signs.json
+ef2814bfea43b6456d94b1c6f4e6ce052c902c8b data/minecraft/tags/block/deepslate_ore_replaceables.json
 f97c7cc6c9e31f7e533c6bb88ef41db96a824f51 data/minecraft/tags/block/fence_gates.json
 eba175f7114288254179f8875e26507ec761301c data/minecraft/tags/block/flowers.json
 33310bee09ae349af9b22571641bef5aac8f296a data/minecraft/tags/block/flower_pots.json
 d724f85ea6e788d224d6fdf2ff5fc12200316469 data/minecraft/tags/block/leaves.json
 0ff0afae4bb6504f1fea9893a9db9038570b0c19 data/minecraft/tags/block/logs_that_burn.json
-9ca9b60104efc5cadf867e00b4176497e7adc9b9 data/minecraft/tags/block/mineable/axe.json
-5132f62c55b05e045ceeb898eada4c8c9d23152c data/minecraft/tags/block/mineable/hoe.json
-820a31989190a5bc2c321df105d5fa0bff1bf313 data/minecraft/tags/block/mineable/pickaxe.json
+4462ce606893f7d8786b7cfdf803f079bd936cc2 data/minecraft/tags/block/mineable/axe.json
+8c911d802c14091a9250984b127626181b669bbd data/minecraft/tags/block/mineable/hoe.json
+737010126d31a40dfc2b62dad6feac2c6e0b22ad data/minecraft/tags/block/mineable/pickaxe.json
 445664a23f28bc62c5cc6b9f62941659c66af719 data/minecraft/tags/block/needs_diamond_tool.json
 b685955e0ec3129139dfb6d645f095965f7b190c data/minecraft/tags/block/needs_iron_tool.json
 5356a1a607417dd04379ba98345246b3377d5ae0 data/minecraft/tags/block/needs_stone_tool.json
@@ -29,6 +30,7 @@ c3bd37029591954043673acb26c656a6d1e8518d data/minecraft/tags/block/wall_signs.js
 383c69fb74d344b3a93f3534ff35402225d1addf data/minecraft/tags/block/wooden_stairs.json
 7e9b189737a71eab5b5389dedeb7783dc37f4a13 data/minecraft/tags/block/wooden_trapdoors.json
 dc1d1eca31fda5bb8a714c53325a90d718151d71 data/ow/tags/block/baobab_logs.json
+8e379ef9fcd5e84e6ff9405e82ad0bd0cab36b59 data/ow/tags/block/bathynome_diggable.json
 bfdfab925d3aae515709e426b963be6ae6fc0d4b data/ow/tags/block/beast_proof.json
 90a8eca10aa4d6465c73f912801033637d794fcf data/ow/tags/block/beast_toughness/metal.json
 f8949e9844bac3cffa52fe7785cedd41805bac4c data/ow/tags/block/beast_toughness/obsidian.json

@@ -53,6 +53,9 @@ public class AnimalSoulItem extends Item {
             case "manta" -> 0x3D4C60;
             case "oarfish" -> 0x7F869F;
             case "jellyfish" -> 0x84C1D2;
+            case "goblin_shark" -> 0xB58A8C;
+            case "anglerfish" -> 0x6B4A3E;
+            case "bathynome" -> 0x9A7F70;
             case "sloth" -> 0x756657;
             case "hammerhead_shark" -> 0x767265;
             default -> 0xFFFFFF;

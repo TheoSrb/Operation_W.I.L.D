@@ -48,6 +48,9 @@ public final class OWSkinModels {
         BASES.put("hammerhead_shark", HammerheadSharkModel::createBodyLayer);
         BASES.put("hippopotamus", HippopotamusModel::createBodyLayer);
         BASES.put("jellyfish", JellyfishModel::createBodyLayer);
+        BASES.put("goblin_shark", net.tiew.operationWild.entity.client.model.GoblinSharkModel::createBodyLayer);
+        BASES.put("anglerfish", net.tiew.operationWild.entity.client.model.AnglerfishModel::createBodyLayer);
+        BASES.put("bathynome", net.tiew.operationWild.entity.client.model.BathynomeModel::createBodyLayer);
         BASES.put("kangaroo", KangarooModel::createBodyLayer);
         BASES.put("kodiak", KodiakModel::createBodyLayer);
         BASES.put("komodo_dragon", KomodoDragonModel::createBodyLayer);

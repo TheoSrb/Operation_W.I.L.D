@@ -1,0 +1,27 @@
+{
+  "parent": "ow:shoulder_perch",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.nose_for_treasure.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:mole_claw"
+    },
+    "title": {
+      "translate": "ow.advancements.nose_for_treasure.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

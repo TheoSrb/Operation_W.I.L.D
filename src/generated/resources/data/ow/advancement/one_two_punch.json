@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_kangaroo": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:kangaroo"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.one_two_punch.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:kangaroo_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.one_two_punch.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_kangaroo"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

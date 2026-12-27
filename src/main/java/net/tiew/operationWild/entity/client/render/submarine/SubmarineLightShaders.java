@@ -31,6 +31,7 @@ public final class SubmarineLightShaders {
     static ShaderInstance surface;
     static ShaderInstance volume;
     static ShaderInstance sonar;
+    static ShaderInstance lure;
 
     private SubmarineLightShaders() {
     }
@@ -45,6 +46,7 @@ public final class SubmarineLightShaders {
         event.registerShader(new ShaderInstance(event.getResourceProvider(), id("submarine_surface"), FORMAT), shader -> surface = shader);
         event.registerShader(new ShaderInstance(event.getResourceProvider(), id("submarine_volume"), DefaultVertexFormat.POSITION), shader -> volume = shader);
         event.registerShader(new ShaderInstance(event.getResourceProvider(), id("submarine_sonar"), DefaultVertexFormat.POSITION), shader -> sonar = shader);
+        event.registerShader(new ShaderInstance(event.getResourceProvider(), id("lure_glow"), FORMAT), shader -> lure = shader);
     }
 
     @SubscribeEvent

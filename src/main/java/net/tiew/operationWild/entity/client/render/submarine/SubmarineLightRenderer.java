@@ -107,12 +107,13 @@ public final class SubmarineLightRenderer {
     }
 
     public static int brighten(int packedLight, Vec3 point, boolean checkOcclusion) {
-        if (LIGHTS.isEmpty()) return packedLight;
+        if (LIGHTS.isEmpty() && !AnglerfishLightRenderer.isActive()) return packedLight;
         int block = LightTexture.block(packedLight);
         float strength = block / 15.0f;
         for (SubmarineSpotlight light : LIGHTS) {
             strength = Math.max(strength, light.strengthAt(point, strength, checkOcclusion));
         }
+        strength = Math.max(strength, AnglerfishLightRenderer.strengthAt(point));
         int boosted = Math.min(15, Math.round(strength * 15.0f));
         return boosted <= block ? packedLight : LightTexture.pack(boosted, LightTexture.sky(packedLight));
     }
@@ -122,7 +123,7 @@ public final class SubmarineLightRenderer {
         if (mc.level == null || !SubmarineLightShaders.ready()) return;
         SubmarineLightGeometry geometry = SubmarineLightGeometry.INSTANCE;
         if (LIGHTS.isEmpty()) {
-            geometry.idle();
+            if (!AnglerfishLightRenderer.isActive()) geometry.idle();
             return;
         }
 
@@ -189,7 +190,7 @@ public final class SubmarineLightRenderer {
     }
 
     public static void captureOpaqueDepth() {
-        if (LIGHTS.isEmpty() && !SubmarineSonar.isActive() && !(OWShaderCompat.isShaderPackInUse() && KelpGlowRenderer.isActive())) return;
+        if (LIGHTS.isEmpty() && !SubmarineSonar.isActive() && !AnglerfishLightRenderer.isActive() && !(OWShaderCompat.isShaderPackInUse() && KelpGlowRenderer.isActive())) return;
         int draw = GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
         int read = GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING);
         opaqueDepth = copyDepth(Minecraft.getInstance().getMainRenderTarget(), opaqueDepth);

@@ -60,7 +60,10 @@ public record OWWikiSpecies(EntityType<?> type, Class<? extends OWEntity> implem
                 of(OWEntityRegistry.ORANGUTAN.get(), net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.class),
                 of(OWEntityRegistry.MOLE.get(), net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.class),
                 of(OWEntityRegistry.FENNEC.get(), net.tiew.operationWild.entity.animals.terrestrial.FennecEntity.class),
-                of(OWEntityRegistry.HAMMERHEAD_SHARK.get(), net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.class));
+                of(OWEntityRegistry.HAMMERHEAD_SHARK.get(), net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.class),
+                of(OWEntityRegistry.GOBLIN_SHARK.get(), net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity.class),
+                of(OWEntityRegistry.ANGLERFISH.get(), net.tiew.operationWild.entity.animals.aquatic.AnglerfishEntity.class),
+                of(OWEntityRegistry.BATHYNOME.get(), net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity.class));
     }
 
     private static OWWikiSpecies of(EntityType<?> type, Class<? extends OWEntity> implementation) {

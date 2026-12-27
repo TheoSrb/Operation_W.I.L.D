@@ -1,0 +1,92 @@
+{
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "east": {
+          "texture": "#plant",
+          "tintindex": 0,
+          "uv": [
+            16.0,
+            0.0,
+            0.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#plant",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        8,
+        0,
+        0
+      ],
+      "neoforge_data": {
+        "block_light": 10
+      },
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "shade": false,
+      "to": [
+        8,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#plant",
+          "tintindex": 0,
+          "uv": [
+            16.0,
+            0.0,
+            0.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#plant",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        0,
+        8
+      ],
+      "neoforge_data": {
+        "block_light": 10
+      },
+      "rotation": {
+        "angle": 45.0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "shade": false,
+      "to": [
+        16,
+        16,
+        8
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "ow:block/tall_midnight_algae_bottom",
+    "plant": "ow:block/tall_midnight_algae_bottom"
+  }
+}

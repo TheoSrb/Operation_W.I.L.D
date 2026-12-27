@@ -28,6 +28,7 @@ public class OWSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> SYRINGE_RIFLE_LOAD_START = registerSoundEvent("syringe_rifle_load_start");
     public static final DeferredHolder<SoundEvent, SoundEvent> SYRINGE_RIFLE_LOAD_MIDDLE = registerSoundEvent("syringe_rifle_load_middle");
     public static final DeferredHolder<SoundEvent, SoundEvent> SYRINGE_RIFLE_LOADED = registerSoundEvent("syringe_rifle_loaded");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHAINSAW_ENGINE = registerSoundEvent("chainsaw_engine");
     public static final DeferredHolder<SoundEvent, SoundEvent> TRANQUILIZER_DART_HIT = registerSoundEvent("tranquilizer_dart_hit");
 
     public static final DeferredHolder<SoundEvent, SoundEvent> BEAR_TRAP_CLOSED = registerSoundEvent("bear_trap_closed");

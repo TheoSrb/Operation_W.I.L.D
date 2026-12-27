@@ -19,6 +19,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.core.OWArena;
 import net.tiew.operationWild.core.OWReputation;
 import net.tiew.operationWild.entity.OWEntity;
@@ -945,6 +947,10 @@ public final class OWArenaManager {
         data.putTribe(winner);
         data.putTribe(loser);
 
+        for (UUID member : winner.getPlayerUUIDs()) {
+            OWAdvancementAwards.grant(server.getPlayerList().getPlayer(member), OWAdvancements.GLORY_TO_THE_ARENA);
+        }
+
         announce(server, winner, Component.translatable("owteams.arena.result.win",
                 loser.getTeamName(), gain, prestige).setStyle(Style.EMPTY.withColor(0x7ddd73)));
         announce(server, loser, Component.translatable("owteams.arena.result.loss",
@@ -1553,6 +1559,9 @@ public final class OWArenaManager {
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.MANTA.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.OARFISH.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.JELLYFISH.get(),
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.GOBLIN_SHARK.get(),
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.ANGLERFISH.get(),
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.BATHYNOME.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.SLOTH.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.ORANGUTAN.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.MOLE.get(),

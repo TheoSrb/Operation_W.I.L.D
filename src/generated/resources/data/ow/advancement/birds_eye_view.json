@@ -1,0 +1,27 @@
+{
+  "parent": "ow:shoulder_perch",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.birds_eye_view.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:scavenger_beak"
+    },
+    "title": {
+      "translate": "ow.advancements.birds_eye_view.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

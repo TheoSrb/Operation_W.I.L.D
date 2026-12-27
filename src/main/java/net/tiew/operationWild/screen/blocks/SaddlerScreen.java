@@ -2,11 +2,12 @@ package net.tiew.operationWild.screen.blocks;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.DyeColor;
@@ -14,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.tiew.operationWild.OperationWild;
+import net.tiew.operationWild.component.OWDataComponentTypes;
 import net.tiew.operationWild.core.OWSaddleCrafting;
 import net.tiew.operationWild.core.OWSaddleRecipe;
 import net.tiew.operationWild.core.OWSaddleRecipes;
@@ -21,64 +23,63 @@ import net.tiew.operationWild.core.OWWoolColors;
 import net.tiew.operationWild.networking.ClientTamingData;
 import net.tiew.operationWild.networking.OWNetworkHandler;
 import net.tiew.operationWild.networking.packets.to_server.OWCraftSaddlePacket;
+import org.lwjgl.glfw.GLFW;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @OnlyIn(Dist.CLIENT)
 public class SaddlerScreen extends AbstractContainerScreen<SaddlerMenu> {
 
-    private static final ResourceLocation PANEL =
-            ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/gui/ow_options_screen.png");
+    private static final ResourceLocation TEXTURE =
+            ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/gui/saddler.png");
     private static final ResourceLocation TAMING_TEXTURE =
             ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID,
                     "textures/gui/mob_page/misc/ow_entity_journal_interface_taming_experience_gui.png");
+    private static final ResourceLocation SCROLLER =
+            ResourceLocation.withDefaultNamespace("container/stonecutter/scroller");
+    private static final ResourceLocation SCROLLER_DISABLED =
+            ResourceLocation.withDefaultNamespace("container/stonecutter/scroller_disabled");
 
-    private static final ResourceLocation LOCK_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/gui/ow_teams_interface.png");
-
-    private static final ResourceLocation BUTTON = ResourceLocation.withDefaultNamespace("widget/button");
-    private static final ResourceLocation BUTTON_HOVER = ResourceLocation.withDefaultNamespace("widget/button_highlighted");
-    private static final ResourceLocation BUTTON_OFF = ResourceLocation.withDefaultNamespace("widget/button_disabled");
-
-    private static final int TEXT = 0x3F3F3F;
+    private static final int TEXT = 0x404040;
     private static final int TEXT_MUTED = 0x7C7C7C;
     private static final int TEXT_OK = 0x2E7D32;
-    private static final int TEXT_PENDING = 0x707070;
-    private static final int TAMING_COLOR = 0xC08A26;
+    private static final int TEXT_MISSING = 0xA83232;
+    private static final int TEXT_TAMING = 0x9A6A12;
 
-    private static final int LIST_BG = 0xFF17171B;
-    private static final int LIST_TEXT = 0xE6E6E6;
-    private static final int LIST_LOCKED = 0xD07A68;
+    private static final int CELL = 18;
+    private static final int GRID_X = 8, GRID_Y = 18;
+    private static final int GRID_COLS = 8, GRID_ROWS = 3;
+    private static final int GRID_W = GRID_COLS * CELL, GRID_H = GRID_ROWS * CELL;
 
-    private static final int CONTENT_Y = 20;
-    private static final int CONTENT_H = 138;
-    private static final int LIST_X = 5;
-    private static final int LIST_W = 66;
-    private static final int SCROLLBAR_W = 5;
-    private static final int ROW_W = LIST_W - SCROLLBAR_W - 1;
-    private static final int ROW_H = 23;
-    private static final int VISIBLE_ROWS = 6;
-    private static final int DETAIL_X = 73;
-    private static final int DETAIL_W = 98;
-    private static final int NEEDS_Y = 48;
-    private static final int NEEDS_PITCH = 18;
+    private static final int WOOL_X = 8, WOOL_Y = 27;
+    private static final int WOOL_COLS = 8;
 
-    private int listX, listY;
-    private int detailX, detailY;
-    private int buttonX, buttonY, buttonW, buttonH;
+    private static final int SCROLLER_X = 156;
+    private static final int SCROLLER_W = 12, SCROLLER_H = 15;
 
-    private int selected = -1;
-    private int scroll = 0;
-    private boolean draggingThumb = false;
+    private static final int PAW_X = 158, PAW_SIZE = 11;
+    private static final int NAME_Y = 79;
+
+    private static final int NEEDS_X = 7, NEEDS_Y = 91;
+    private static final int NEEDS_COLS = 2;
+    private static final int NEEDS_PITCH_X = 58, NEEDS_PITCH_Y = 20;
+
+    private static final int ARROW_X = 125, ARROW_Y = 102;
+    private static final int RESULT_X = 143, RESULT_Y = 97, RESULT_SIZE = 26;
+
+    private static final int CELL_U = 176, CELL_V = 32;
+    private static final int STATE_NORMAL = 0, STATE_HOVERED = 1, STATE_SELECTED = 2, STATE_LOCKED = 3;
+
+    private static final int NONE = OWSaddleRecipe.NO_COLOR_SLOT;
 
     private static DyeColor primaryColor = DyeColor.WHITE;
     private static DyeColor secondaryColor = DyeColor.LIGHT_GRAY;
-    private int pickerSlot = -1;
 
-    private static final int SWATCH_W = 16, SWATCH_H = 11, SWATCH_GAP = 1, SWATCH_COLS = 4;
-    private static final int PICKER_W = SWATCH_COLS * (SWATCH_W + SWATCH_GAP) - SWATCH_GAP + 6;
-    private static final int PICKER_H = 4 * (SWATCH_H + SWATCH_GAP) - SWATCH_GAP + 6;
+    private Button craftButton;
+    private int selected = -1;
+    private int scrollRow = 0;
+    private boolean scrolling = false;
+    private int woolSlot = NONE;
 
     public SaddlerScreen(SaddlerMenu menu, Inventory inventory, Component component) {
         super(menu, inventory, component);
@@ -89,416 +90,262 @@ public class SaddlerScreen extends AbstractContainerScreen<SaddlerMenu> {
     @Override
     protected void init() {
         super.init();
-
-        listX = leftPos + LIST_X;
-        listY = topPos + CONTENT_Y;
-        detailX = leftPos + DETAIL_X;
-        detailY = topPos + CONTENT_Y;
-
-        buttonX = detailX;
-        buttonY = detailY + CONTENT_H - 16;
-        buttonW = DETAIL_W;
-        buttonH = 16;
-
-        if (selected >= 0) ensureVisible(selected);
+        this.craftButton = this.addRenderableWidget(
+                Button.builder(Component.translatable("saddler.button.craft"), button -> craft())
+                        .bounds(this.leftPos + 7, this.topPos + 139, 162, 20)
+                        .build());
+        refreshState();
     }
 
-    @Override
-    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.fill(0, 0, this.width, this.height, 0xA0000000);
-        this.renderBg(graphics, partialTick, mouseX, mouseY);
+    private void refreshState() {
+        if (selected >= 0 && !this.menu.isUnlocked(selected)) {
+            selected = -1;
+            woolSlot = NONE;
+        }
+
+        OWSaddleRecipe recipe = OWSaddleRecipes.byIndex(selected);
+        boolean ready = recipe != null && hasAllMaterials(recipe);
+        this.craftButton.active = ready;
+        this.craftButton.setMessage(Component.translatable(
+                recipe == null || ready ? "saddler.button.craft" : "saddler.button.missing"));
     }
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+        graphics.drawString(this.font, this.title, 8, 6, TEXT, false);
     }
 
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        if (selected >= 0 && !this.menu.isUnlocked(selected)) selected = -1;
+        refreshState();
 
-        graphics.blit(PANEL, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+        graphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
+        drawTamingValue(graphics, ClientTamingData.tamingXp, 4);
 
-        drawHeader(graphics);
-        drawList(graphics, mouseX, mouseY);
-        drawDetail(graphics, mouseX, mouseY);
+        if (woolSlot == NONE) drawSaddles(graphics, mouseX, mouseY);
+        else drawWools(graphics, mouseX, mouseY);
+
+        drawScroller(graphics);
+        drawRecipe(graphics, mouseX, mouseY);
+    }
+
+    private void drawTamingValue(GuiGraphics graphics, double value, int y) {
+        String amount = formatXp(value);
+        graphics.blit(TAMING_TEXTURE, this.leftPos + PAW_X, this.topPos + y, 110, 12, PAW_SIZE, PAW_SIZE);
+        graphics.drawString(this.font, amount, this.leftPos + PAW_X - 3 - this.font.width(amount),
+                this.topPos + y + 2, TEXT_TAMING, false);
+    }
+
+    private void drawSaddles(GuiGraphics graphics, int mouseX, int mouseY) {
+        int hovered = saddleAt(mouseX, mouseY);
+
+        for (int cell = 0; cell < GRID_COLS * GRID_ROWS; cell++) {
+            int index = saddleInCell(cell);
+            if (index < 0) break;
+
+            int x = this.leftPos + GRID_X + cell % GRID_COLS * CELL;
+            int y = this.topPos + GRID_Y + cell / GRID_COLS * CELL;
+            ItemStack saddle = new ItemStack(OWSaddleRecipes.byIndex(index).result().get());
+
+            if (this.menu.isUnlocked(index)) {
+                drawCell(graphics, x, y, index == selected ? STATE_SELECTED
+                        : index == hovered ? STATE_HOVERED : STATE_NORMAL);
+                graphics.renderItem(saddle, x + 1, y + 1);
+                continue;
+            }
+
+            drawCell(graphics, x, y, STATE_LOCKED);
+            graphics.setColor(0.16F, 0.16F, 0.16F, 1.0F);
+            graphics.renderItem(saddle, x + 1, y + 1);
+            graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+
+            graphics.pose().pushPose();
+            graphics.pose().translate(0, 0, 200);
+            graphics.blit(TEXTURE, x + 10, y + 9, 176, 16, 7, 8);
+            graphics.pose().popPose();
+        }
+    }
+
+    private void drawWools(GuiGraphics graphics, int mouseX, int mouseY) {
+        DyeColor hovered = woolAt(mouseX, mouseY);
+
+        for (DyeColor color : DyeColor.values()) {
+            int x = this.leftPos + WOOL_X + color.getId() % WOOL_COLS * CELL;
+            int y = this.topPos + WOOL_Y + color.getId() / WOOL_COLS * CELL;
+
+            drawCell(graphics, x, y, color == colorFor(woolSlot) ? STATE_SELECTED
+                    : color == hovered ? STATE_HOVERED : STATE_NORMAL);
+            graphics.renderItem(new ItemStack(OWWoolColors.wool(color)), x + 1, y + 1);
+        }
+    }
+
+    private void drawCell(GuiGraphics graphics, int x, int y, int state) {
+        graphics.blit(TEXTURE, x, y, CELL_U + state * CELL, CELL_V, CELL, CELL);
+    }
+
+    private void drawScroller(GuiGraphics graphics) {
+        int offset = maxScrollRow() == 0 ? 0 : (GRID_H - SCROLLER_H) * scrollRow / maxScrollRow();
+        graphics.blitSprite(canScroll() ? SCROLLER : SCROLLER_DISABLED,
+                this.leftPos + SCROLLER_X, this.topPos + GRID_Y + offset, SCROLLER_W, SCROLLER_H);
+    }
+
+    private void drawRecipe(GuiGraphics graphics, int mouseX, int mouseY) {
+        int nameX = this.leftPos + 8;
+        int nameY = this.topPos + NAME_Y;
+
+        OWSaddleRecipe recipe = OWSaddleRecipes.byIndex(selected);
+        if (recipe == null) {
+            graphics.drawString(this.font, fit(Component.translatable("saddler.no_selection"), 160),
+                    nameX, nameY, TEXT_MUTED, false);
+            return;
+        }
+
+        ItemStack result = resultStack(recipe);
+        if (woolSlot != NONE) {
+            graphics.drawString(this.font, fit(woolLabel(recipe), 160), nameX, nameY, TEXT, false);
+        } else {
+            int available = PAW_X - 3 - this.font.width(formatXp(recipe.tamingThreshold())) - 4 - 8;
+            Component name = result.getHoverName();
+            if (this.font.width(name) > available) name = Component.translatable(recipe.entityKey());
+            graphics.drawString(this.font, fit(name, available), nameX, nameY, TEXT, false);
+            drawTamingValue(graphics, recipe.tamingThreshold(), NAME_Y - 2);
+        }
+
+        int hovered = needAt(recipe, mouseX, mouseY);
+        for (int i = 0; i < recipe.needs().size(); i++) {
+            drawNeed(graphics, recipe.needs().get(i), needX(i), needY(i), i == hovered);
+        }
+
+        if (!this.craftButton.active) {
+            graphics.blit(TEXTURE, this.leftPos + ARROW_X, this.topPos + ARROW_Y, 176, 0, 16, 15);
+        }
+
+        int resultX = this.leftPos + RESULT_X + 5;
+        int resultY = this.topPos + RESULT_Y + 5;
+        graphics.renderItem(result, resultX, resultY);
+        if (isOverResult(mouseX, mouseY)) renderSlotHighlight(graphics, resultX, resultY, 0);
+    }
+
+    private void drawNeed(GuiGraphics graphics, OWSaddleRecipe.Need need, int x, int y, boolean hovered) {
+        boolean wool = need.colorSlot() != NONE;
+        if (wool) {
+            drawCell(graphics, x, y, need.colorSlot() == woolSlot ? STATE_SELECTED
+                    : hovered ? STATE_HOVERED : STATE_NORMAL);
+        }
+
+        graphics.renderItem(displayStack(need), x + 1, y + 1);
+        if (hovered && !wool) renderSlotHighlight(graphics, x + 1, y + 1, 0);
+
+        int owned = countOwned(need);
+        String counter = (owned < 1000 ? String.valueOf(owned) : owned / 1000 + "k") + "/" + need.count();
+        graphics.drawString(this.font, counter, x + CELL + 3, y + 5,
+                owned >= need.count() ? TEXT_OK : TEXT_MISSING, false);
     }
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
-        renderHoverTooltips(graphics, mouseX, mouseY);
+        renderHoverTooltip(graphics, mouseX, mouseY);
     }
 
-    // ── Bandeau ──────────────────────────────────────────────────────────────
-
-    private void drawHeader(GuiGraphics graphics) {
-        graphics.drawString(this.font, this.title, leftPos + 7, topPos + 6, TEXT, false);
-
-        String balance = formatXp(ClientTamingData.tamingXp);
-        int iconX = leftPos + imageWidth - 7 - 9;
-        graphics.blit(TAMING_TEXTURE, iconX, topPos + 5, 9, 9, 110f, 12f, 11, 11, 256, 256);
-        graphics.drawString(this.font, balance, iconX - 3 - this.font.width(balance), topPos + 6, TAMING_COLOR, false);
-
-        graphics.fill(leftPos + 6, topPos + 17, leftPos + imageWidth - 6, topPos + 18, 0x33000000);
-    }
-
-    // ── Liste des selles ─────────────────────────────────────────────────────
-
-    private void drawList(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.fill(listX - 1, listY - 1, listX + LIST_W + 1, listY + CONTENT_H + 1, 0xFF000000);
-        graphics.fill(listX, listY, listX + LIST_W, listY + CONTENT_H, LIST_BG);
-
-        List<OWSaddleRecipe> recipes = OWSaddleRecipes.all();
-        int shown = Math.min(VISIBLE_ROWS, recipes.size());
-
-        for (int i = 0; i < shown; i++) {
-            if (scroll + i >= recipes.size()) break;
-            int index = OWSaddleRecipes.displayOrder().get(scroll + i);
-            drawRow(graphics, recipes.get(index), index, listX, listY + i * ROW_H, ROW_W, mouseX, mouseY);
-        }
-
-        drawScrollbar(graphics, recipes.size());
-    }
-
-    private void drawScrollbar(GuiGraphics graphics, int total) {
-        int trackX = listX + LIST_W - SCROLLBAR_W;
-        graphics.fill(trackX, listY, trackX + SCROLLBAR_W, listY + CONTENT_H, 0xFF0A0A0C);
-
-        if (total <= VISIBLE_ROWS) {
-            graphics.fill(trackX + 1, listY + 1, trackX + SCROLLBAR_W - 1, listY + CONTENT_H - 1, 0xFF3C3C40);
+    private void renderHoverTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
+        if (isInside(mouseX, mouseY, 130, 3, 39, 13)) {
+            graphics.renderTooltip(this.font, Component.translatable("ow.manuscript.reward"), mouseX, mouseY);
             return;
         }
 
-        int thumbH = Math.max(16, CONTENT_H * VISIBLE_ROWS / total);
-        int thumbY = listY + (CONTENT_H - thumbH) * scroll / (total - VISIBLE_ROWS);
-
-        graphics.fill(trackX + 1, thumbY, trackX + SCROLLBAR_W - 1, thumbY + thumbH, 0xFF8B8B8B);
-        graphics.fill(trackX + 1, thumbY, trackX + SCROLLBAR_W - 1, thumbY + 1, 0xFFC8C8C8);
-        graphics.fill(trackX + 1, thumbY + thumbH - 1, trackX + SCROLLBAR_W - 1, thumbY + thumbH, 0xFF4A4A4A);
-    }
-
-    private void scrollToPointer(double mouseY, int total) {
-        int maxScroll = total - VISIBLE_ROWS;
-        if (maxScroll <= 0) return;
-
-        int thumbH = Math.max(16, CONTENT_H * VISIBLE_ROWS / total);
-        int travel = CONTENT_H - thumbH;
-        if (travel <= 0) return;
-
-        double offset = mouseY - listY - thumbH / 2.0;
-        scroll = Mth.clamp((int) Math.round(offset / travel * maxScroll), 0, maxScroll);
-    }
-
-    private void drawRow(GuiGraphics graphics, OWSaddleRecipe recipe, int index,
-                         int x, int y, int w, int mouseX, int mouseY) {
-        boolean unlocked = this.menu.isUnlocked(index);
-        boolean active = unlocked && index == selected;
-        boolean hovered = unlocked && isInside(mouseX, mouseY, x, y, w, ROW_H);
-        int accent = unlocked ? 0xFF000000 | readableOnDark(recipe.accentColor()) : 0xFF4E4E54;
-
-        if (active) graphics.fill(x, y, x + w, y + ROW_H, 0x38FFFFFF);
-        else if (hovered) graphics.fill(x, y, x + w, y + ROW_H, 0x1CFFFFFF);
-        graphics.fill(x, y + ROW_H - 1, x + w, y + ROW_H, 0x1AFFFFFF);
-
-        graphics.fill(x, y, x + 3, y + ROW_H - 1, accent);
-        if (active) {
-            graphics.fill(x, y, x + w, y + 1, accent);
-            graphics.fill(x, y + ROW_H - 1, x + w, y + ROW_H, accent);
-            graphics.fill(x + w - 1, y, x + w, y + ROW_H, accent);
+        DyeColor wool = woolAt(mouseX, mouseY);
+        if (wool != null) {
+            graphics.renderTooltip(this.font, new ItemStack(OWWoolColors.wool(wool)), mouseX, mouseY);
+            return;
         }
 
-        ItemStack icon = new ItemStack(recipe.result().get());
-        graphics.renderItem(icon, x + 5, y + 3);
-
-        Component label = unlocked
-                ? Component.translatable(recipe.entityKey())
-                : Component.translatable("saddler.locked");
-        fitText(graphics, label, x + 23, y + 3, w - 25, unlocked ? LIST_TEXT : LIST_LOCKED);
-
-        String threshold = formatXp(recipe.tamingThreshold());
-        graphics.drawString(this.font, threshold, x + 23, y + 13, TAMING_COLOR, false);
-        graphics.blit(TAMING_TEXTURE, x + 25 + this.font.width(threshold), y + 12,
-                8, 8, 110f, 12f, 11, 11, 256, 256);
-
-        if (!unlocked) {
-            graphics.pose().pushPose();
-            graphics.pose().translate(0, 0, 220);
-            graphics.fill(x + 3, y, x + w, y + ROW_H - 1, 0x8C15151A);
-            graphics.pose().popPose();
-            drawLockBadge(graphics, x + 12, y + 8, 10, 12);
+        int saddle = saddleAt(mouseX, mouseY);
+        if (saddle >= 0) {
+            renderSaddleTooltip(graphics, saddle, mouseX, mouseY);
+            return;
         }
-    }
 
-    // ── Fiche de la selle sélectionnée ───────────────────────────────────────
-
-    private void drawDetail(GuiGraphics graphics, int mouseX, int mouseY) {
         OWSaddleRecipe recipe = OWSaddleRecipes.byIndex(selected);
-        if (recipe == null) {
-            List<FormattedCharSequence> hint =
-                    this.font.split(Component.translatable("saddler.no_selection"), DETAIL_W - 6);
-            int hintY = detailY + (CONTENT_H - hint.size() * 10) / 2;
+        if (recipe == null) return;
 
-            for (FormattedCharSequence line : hint) {
-                graphics.drawString(this.font, line,
-                        detailX + (DETAIL_W - this.font.width(line)) / 2, hintY, TEXT_MUTED, false);
-                hintY += 10;
+        int hovered = needAt(recipe, mouseX, mouseY);
+        if (hovered >= 0) {
+            OWSaddleRecipe.Need need = recipe.needs().get(hovered);
+            ItemStack stack = displayStack(need);
+            if (need.labelKey() == null) {
+                graphics.renderTooltip(this.font, stack, mouseX, mouseY);
+            } else {
+                graphics.renderComponentTooltip(this.font, List.of(Component.translatable(need.labelKey()),
+                        stack.getHoverName().copy().withStyle(ChatFormatting.GRAY)), mouseX, mouseY);
             }
-            return;
+        } else if (isOverResult(mouseX, mouseY)) {
+            graphics.renderTooltip(this.font, resultStack(recipe), mouseX, mouseY);
+        } else if (woolSlot == NONE && isInside(mouseX, mouseY, 130, NAME_Y - 3, 39, 13)) {
+            graphics.renderTooltip(this.font, requirement(recipe), mouseX, mouseY);
         }
-
-        int px = detailX, py = detailY;
-
-        ItemStack icon = new ItemStack(recipe.result().get());
-        graphics.renderItem(icon, px + 1, py + 3);
-
-        fitText(graphics, icon.getHoverName(), px + 20, py + 4, DETAIL_W - 22, TEXT);
-        fitText(graphics, Component.translatable("saddler.unlocked"),
-                px + 20, py + 16, DETAIL_W - 22, TEXT_OK);
-
-        int wellTop = py + 30;
-        int wellBottom = buttonY - 3;
-        graphics.fill(px, wellTop, px + DETAIL_W, wellBottom, 0x30000000);
-        graphics.fill(px, wellTop, px + DETAIL_W, wellTop + 1, 0x22000000);
-        graphics.fill(px, wellBottom - 1, px + DETAIL_W, wellBottom, 0x1AFFFFFF);
-
-        graphics.drawString(this.font, Component.translatable("saddler.materials"), px + 3, py + 36, TEXT, false);
-
-        drawNeeds(graphics, recipe, px, py + NEEDS_Y);
-        drawCraftButton(graphics, recipe, mouseX, mouseY);
-
-        if (pickerSlot != OWSaddleRecipe.NO_COLOR_SLOT) drawColorPicker(graphics, mouseX, mouseY);
     }
 
-    private int pickerX() {
-        return detailX + (DETAIL_W - PICKER_W) / 2;
+    private void renderSaddleTooltip(GuiGraphics graphics, int index, int mouseX, int mouseY) {
+        OWSaddleRecipe recipe = OWSaddleRecipes.byIndex(index);
+
+        List<Component> lines = this.menu.isUnlocked(index)
+                ? List.of(new ItemStack(recipe.result().get()).getHoverName(),
+                Component.translatable("saddler.unlocked").withStyle(ChatFormatting.GREEN))
+                : List.of(Component.translatable("saddler.locked").withStyle(ChatFormatting.RED),
+                requirement(recipe),
+                Component.literal(formatXp(ClientTamingData.tamingXp) + "/" + formatXp(recipe.tamingThreshold()))
+                        .withStyle(ChatFormatting.GRAY));
+        graphics.renderComponentTooltip(this.font, lines, mouseX, mouseY);
     }
 
-    private int pickerY() {
-        return detailY + (CONTENT_H - PICKER_H) / 2;
-    }
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        scrolling = false;
+        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
 
-    private void drawColorPicker(GuiGraphics graphics, int mouseX, int mouseY) {
-        int x = pickerX(), y = pickerY();
+        OWSaddleRecipe recipe = OWSaddleRecipes.byIndex(selected);
+        int need = recipe == null ? -1 : needAt(recipe, mouseX, mouseY);
+        int clickedWoolSlot = need < 0 ? NONE : recipe.needs().get(need).colorSlot();
 
-        graphics.pose().pushPose();
-        graphics.pose().translate(0, 0, 260);
-
-        graphics.fill(x - 1, y - 1, x + PICKER_W + 1, y + PICKER_H + 1, 0xFF16161A);
-        graphics.fill(x, y, x + PICKER_W, y + PICKER_H, 0xFF2E2E34);
-
-        DyeColor current = colorFor(pickerSlot);
-        DyeColor other = colorFor(pickerSlot == 0 ? 1 : 0);
-
-        for (DyeColor color : DyeColor.values()) {
-            int i = color.getId();
-            int sx = x + 3 + (i % SWATCH_COLS) * (SWATCH_W + SWATCH_GAP);
-            int sy = y + 3 + (i / SWATCH_COLS) * (SWATCH_H + SWATCH_GAP);
-            boolean hovered = isInside(mouseX, mouseY, sx, sy, SWATCH_W, SWATCH_H);
-
-            graphics.fill(sx, sy, sx + SWATCH_W, sy + SWATCH_H, 0xFF000000 | OWWoolColors.rgb(color));
-            if (color == other) graphics.fill(sx, sy, sx + SWATCH_W, sy + SWATCH_H, 0x99000000);
-
-            if (color == current) {
-                graphics.fill(sx - 1, sy - 1, sx + SWATCH_W + 1, sy, 0xFFFFFFFF);
-                graphics.fill(sx - 1, sy + SWATCH_H, sx + SWATCH_W + 1, sy + SWATCH_H + 1, 0xFFFFFFFF);
-                graphics.fill(sx - 1, sy, sx, sy + SWATCH_H, 0xFFFFFFFF);
-                graphics.fill(sx + SWATCH_W, sy, sx + SWATCH_W + 1, sy + SWATCH_H, 0xFFFFFFFF);
-            } else if (hovered) {
-                graphics.fill(sx, sy, sx + SWATCH_W, sy + 1, 0x88FFFFFF);
-                graphics.fill(sx, sy + SWATCH_H - 1, sx + SWATCH_W, sy + SWATCH_H, 0x88FFFFFF);
-            }
-        }
-
-        graphics.pose().popPose();
-    }
-
-    private boolean colorPickerClicked(double mouseX, double mouseY) {
-        int x = pickerX(), y = pickerY();
-
-        for (DyeColor color : DyeColor.values()) {
-            int i = color.getId();
-            int sx = x + 3 + (i % SWATCH_COLS) * (SWATCH_W + SWATCH_GAP);
-            int sy = y + 3 + (i / SWATCH_COLS) * (SWATCH_H + SWATCH_GAP);
-            if (!isInside((int) mouseX, (int) mouseY, sx, sy, SWATCH_W, SWATCH_H)) continue;
-
-            DyeColor other = colorFor(pickerSlot == 0 ? 1 : 0);
-            if (color == other) {
-                DyeColor previous = colorFor(pickerSlot);
-                if (pickerSlot == 0) secondaryColor = previous;
-                else primaryColor = previous;
-            }
-            if (pickerSlot == 0) primaryColor = color;
-            else secondaryColor = color;
-
-            pickerSlot = OWSaddleRecipe.NO_COLOR_SLOT;
+        if (clickedWoolSlot != NONE) {
+            woolSlot = clickedWoolSlot == woolSlot ? NONE : clickedWoolSlot;
             playClick();
             return true;
         }
 
-        pickerSlot = OWSaddleRecipe.NO_COLOR_SLOT;
-        return true;
-    }
-
-    private void drawNeeds(GuiGraphics graphics, OWSaddleRecipe recipe, int px, int y) {
-        List<OWSaddleRecipe.Need> needs = recipe.needs();
-
-        for (int i = 0; i < needs.size(); i++) {
-            OWSaddleRecipe.Need need = needs.get(i);
-            int rowY = y + i * NEEDS_PITCH;
-
-            ItemStack display = displayStack(need);
-            boolean colored = need.colorSlot() != OWSaddleRecipe.NO_COLOR_SLOT;
-
-            if (colored) {
-                graphics.fill(px + 2, rowY - 1, px + 20, rowY + 16, 0x33000000);
-                graphics.fill(px + 2, rowY - 1, px + 4, rowY + 16,
-                        0xFF000000 | OWWoolColors.rgb(colorFor(need.colorSlot())));
-                renderItemScaled(graphics, display, px + 5, rowY + 1, 13);
-            } else {
-                graphics.renderItem(display, px + 3, rowY);
-            }
-
-            int owned = countOwned(need);
-            boolean enough = owned >= need.count();
-
-            String counter = owned + "/" + need.count();
-            int counterX = px + DETAIL_W - 3 - this.font.width(counter);
-
-            Component label = need.labelKey() != null
-                    ? Component.translatable(need.labelKey())
-                    : display.getHoverName();
-            fitText(graphics, label, px + 22, rowY + 4, counterX - (px + 22) - 3,
-                    enough ? TEXT : TEXT_MUTED);
-
-            graphics.drawString(this.font, counter, counterX, rowY + 4, enough ? TEXT_OK : TEXT_PENDING, false);
-        }
-    }
-
-    private void drawCraftButton(GuiGraphics graphics, OWSaddleRecipe recipe, int mouseX, int mouseY) {
-        boolean ready = hasAllMaterials(recipe);
-        boolean hovered = ready && isInside(mouseX, mouseY, buttonX, buttonY, buttonW, buttonH);
-
-        graphics.blitSprite(ready ? (hovered ? BUTTON_HOVER : BUTTON) : BUTTON_OFF,
-                buttonX, buttonY, buttonW, buttonH);
-
-        Component label = ready
-                ? Component.translatable("saddler.button.craft")
-                : Component.translatable("saddler.button.missing");
-
-        int labelW = this.font.width(label);
-        int available = buttonW - 6;
-        float scale = labelW > available ? Math.max(0.65f, available / (float) labelW) : 1f;
-
-        graphics.pose().pushPose();
-        graphics.pose().translate(buttonX + (buttonW - labelW * scale) / 2f,
-                buttonY + (buttonH - 8 * scale) / 2f, 0);
-        graphics.pose().scale(scale, scale, 1f);
-        graphics.drawString(this.font, label, 0, 0, ready ? 0xFFFFFF : 0xA0A0A0, ready);
-        graphics.pose().popPose();
-    }
-
-    // ── Survols ──────────────────────────────────────────────────────────────
-
-    private void renderHoverTooltips(GuiGraphics graphics, int mouseX, int mouseY) {
-        if (pickerSlot != OWSaddleRecipe.NO_COLOR_SLOT) return;
-
-        OWSaddleRecipe recipe = OWSaddleRecipes.byIndex(selected);
-        if (recipe != null) {
-            List<OWSaddleRecipe.Need> needs = recipe.needs();
-            for (int i = 0; i < needs.size(); i++) {
-                int rowY = detailY + NEEDS_Y + i * NEEDS_PITCH;
-                if (!isInside(mouseX, mouseY, detailX + 2, rowY - 1, 18, 17)) continue;
-                graphics.renderTooltip(this.font, displayStack(needs.get(i)), mouseX, mouseY);
-                return;
-            }
-        }
-
-        List<OWSaddleRecipe> recipes = OWSaddleRecipes.all();
-        int shown = Math.min(VISIBLE_ROWS, recipes.size());
-        for (int i = 0; i < shown; i++) {
-            if (scroll + i >= recipes.size()) break;
-            int index = OWSaddleRecipes.displayOrder().get(scroll + i);
-            if (!isInside(mouseX, mouseY, listX, listY + i * ROW_H, ROW_W, ROW_H)) continue;
-
-            OWSaddleRecipe hovered = recipes.get(index);
-            List<Component> lines = new ArrayList<>();
-            if (this.menu.isUnlocked(index)) {
-                lines.add(new ItemStack(hovered.result().get()).getHoverName());
-                lines.add(Component.translatable("saddler.unlocked").withStyle(ChatFormatting.GREEN));
-            } else {
-                lines.add(Component.translatable("saddler.locked").withStyle(ChatFormatting.RED));
-                lines.add(Component.translatable("saddler.tooltip.requirement", formatXp(hovered.tamingThreshold()))
-                        .withStyle(ChatFormatting.GOLD));
-            }
-            graphics.renderComponentTooltip(this.font, lines, mouseX, mouseY);
-            return;
-        }
-    }
-
-    // ── Interaction ──────────────────────────────────────────────────────────
-
-    @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 0) {
-            if (pickerSlot != OWSaddleRecipe.NO_COLOR_SLOT) return colorPickerClicked(mouseX, mouseY);
-
-            List<OWSaddleRecipe> recipes = OWSaddleRecipes.all();
-
-            if (isInside((int) mouseX, (int) mouseY,
-                    listX + LIST_W - SCROLLBAR_W, listY, SCROLLBAR_W, CONTENT_H)) {
-                draggingThumb = true;
-                scrollToPointer(mouseY, recipes.size());
-                return true;
-            }
-
-            int shown = Math.min(VISIBLE_ROWS, recipes.size());
-            for (int i = 0; i < shown; i++) {
-                if (scroll + i >= recipes.size()) break;
-                int index = OWSaddleRecipes.displayOrder().get(scroll + i);
-                if (!isInside((int) mouseX, (int) mouseY, listX, listY + i * ROW_H, ROW_W, ROW_H)) continue;
-                if (!this.menu.isUnlocked(index)) return true;
-
-                if (selected != index) {
-                    selected = index;
-                    playClick();
-                }
-                return true;
-            }
-
-            OWSaddleRecipe recipe = OWSaddleRecipes.byIndex(selected);
-            if (recipe == null || !this.menu.isUnlocked(selected)) {
-                return super.mouseClicked(mouseX, mouseY, button);
-            }
-
-            List<OWSaddleRecipe.Need> needs = recipe.needs();
-            for (int i = 0; i < needs.size(); i++) {
-                OWSaddleRecipe.Need need = needs.get(i);
-                if (need.colorSlot() == OWSaddleRecipe.NO_COLOR_SLOT) continue;
-
-                int rowY = detailY + NEEDS_Y + i * NEEDS_PITCH;
-                if (!isInside((int) mouseX, (int) mouseY, detailX + 2, rowY - 1, DETAIL_W - 4, 17)) continue;
-
-                pickerSlot = need.colorSlot();
+        if (woolSlot != NONE) {
+            DyeColor color = woolAt(mouseX, mouseY);
+            if (color != null) {
+                pickWool(color);
                 playClick();
-                return true;
             }
-
-            if (isInside((int) mouseX, (int) mouseY, buttonX, buttonY, buttonW, buttonH)
-                    && hasAllMaterials(recipe)) {
-                OWNetworkHandler.sendToServer(new OWCraftSaddlePacket(selected,
-                        primaryColor.getId(), secondaryColor.getId()));
-                playClick();
-                return true;
-            }
+            woolSlot = NONE;
+            return true;
         }
+
+        if (canScroll() && isInside(mouseX, mouseY, SCROLLER_X, GRID_Y, SCROLLER_W, GRID_H)) {
+            scrolling = true;
+            scrollToPointer(mouseY);
+            return true;
+        }
+
+        int saddle = saddleAt(mouseX, mouseY);
+        if (saddle >= 0) {
+            if (this.menu.isUnlocked(saddle) && saddle != selected) {
+                selected = saddle;
+                playClick();
+            }
+            return true;
+        }
+
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
-        if (draggingThumb && button == 0) {
-            scrollToPointer(mouseY, OWSaddleRecipes.size());
+        if (scrolling && button == 0) {
+            scrollToPointer(mouseY);
             return true;
         }
         return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
@@ -506,125 +353,160 @@ public class SaddlerScreen extends AbstractContainerScreen<SaddlerMenu> {
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        if (button == 0) draggingThumb = false;
+        if (button == 0) scrolling = false;
         return super.mouseReleased(mouseX, mouseY, button);
     }
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        int maxScroll = OWSaddleRecipes.size() - VISIBLE_ROWS;
-        if (maxScroll > 0 && isInside((int) mouseX, (int) mouseY, listX, listY, LIST_W, CONTENT_H)) {
-            scroll = Mth.clamp(scroll - (int) Math.signum(scrollY), 0, maxScroll);
+        if (canScroll()) {
+            scrollRow = Mth.clamp(scrollRow - (int) Math.signum(scrollY), 0, maxScrollRow());
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
-    private void ensureVisible(int index) {
-        int maxScroll = Math.max(0, OWSaddleRecipes.size() - VISIBLE_ROWS);
-        int row = OWSaddleRecipes.displayOrder().indexOf(index);
-        if (row < scroll) scroll = row;
-        else if (row >= scroll + VISIBLE_ROWS) scroll = row - VISIBLE_ROWS + 1;
-        scroll = Mth.clamp(scroll, 0, maxScroll);
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (woolSlot != NONE && keyCode == GLFW.GLFW_KEY_ESCAPE) {
+            woolSlot = NONE;
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    private void craft() {
+        OWSaddleRecipe recipe = OWSaddleRecipes.byIndex(selected);
+        if (recipe == null || !this.menu.isUnlocked(selected) || !hasAllMaterials(recipe)) return;
+
+        OWNetworkHandler.sendToServer(new OWCraftSaddlePacket(selected,
+                primaryColor.getId(), secondaryColor.getId()));
+    }
+
+    private void pickWool(DyeColor color) {
+        DyeColor previous = colorFor(woolSlot);
+        if (woolSlot == 0) {
+            if (color == secondaryColor) secondaryColor = previous;
+            primaryColor = color;
+        } else {
+            if (color == primaryColor) primaryColor = previous;
+            secondaryColor = color;
+        }
     }
 
     private void playClick() {
-        if (this.minecraft != null && this.minecraft.getSoundManager() != null) {
-            this.minecraft.getSoundManager().play(
-                    net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F));
-        }
+        this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
     }
 
-    // ── Outils ───────────────────────────────────────────────────────────────
+    private int maxScrollRow() {
+        return Math.max(0, Mth.positiveCeilDiv(OWSaddleRecipes.size(), GRID_COLS) - GRID_ROWS);
+    }
+
+    private boolean canScroll() {
+        return woolSlot == NONE && maxScrollRow() > 0;
+    }
+
+    private void scrollToPointer(double mouseY) {
+        double progress = (mouseY - this.topPos - GRID_Y - SCROLLER_H / 2.0) / (GRID_H - SCROLLER_H);
+        scrollRow = Mth.clamp((int) Math.round(progress * maxScrollRow()), 0, maxScrollRow());
+    }
+
+    private int saddleInCell(int cell) {
+        List<Integer> order = OWSaddleRecipes.displayOrder();
+        int position = scrollRow * GRID_COLS + cell;
+        return position < order.size() ? order.get(position) : -1;
+    }
+
+    private int saddleAt(double mouseX, double mouseY) {
+        if (woolSlot != NONE || !isInside(mouseX, mouseY, GRID_X, GRID_Y, GRID_W, GRID_H)) return -1;
+
+        int column = (int) (mouseX - this.leftPos - GRID_X) / CELL;
+        int row = (int) (mouseY - this.topPos - GRID_Y) / CELL;
+        return saddleInCell(row * GRID_COLS + column);
+    }
+
+    private DyeColor woolAt(double mouseX, double mouseY) {
+        if (woolSlot == NONE || !isInside(mouseX, mouseY, WOOL_X, WOOL_Y, WOOL_COLS * CELL, 2 * CELL)) return null;
+
+        int column = (int) (mouseX - this.leftPos - WOOL_X) / CELL;
+        int row = (int) (mouseY - this.topPos - WOOL_Y) / CELL;
+        return DyeColor.byId(row * WOOL_COLS + column);
+    }
+
+    private int needX(int i) {
+        return this.leftPos + NEEDS_X + i % NEEDS_COLS * NEEDS_PITCH_X;
+    }
+
+    private int needY(int i) {
+        return this.topPos + NEEDS_Y + i / NEEDS_COLS * NEEDS_PITCH_Y;
+    }
+
+    private int needAt(OWSaddleRecipe recipe, double mouseX, double mouseY) {
+        for (int i = 0; i < recipe.needs().size(); i++) {
+            if (isInside(mouseX, mouseY, needX(i) - this.leftPos, needY(i) - this.topPos, CELL, CELL)) return i;
+        }
+        return -1;
+    }
+
+    private boolean isOverResult(double mouseX, double mouseY) {
+        return isInside(mouseX, mouseY, RESULT_X, RESULT_Y, RESULT_SIZE, RESULT_SIZE);
+    }
+
+    private boolean isInside(double mouseX, double mouseY, int x, int y, int w, int h) {
+        double localX = mouseX - this.leftPos;
+        double localY = mouseY - this.topPos;
+        return localX >= x && localX < x + w && localY >= y && localY < y + h;
+    }
 
     private boolean hasAllMaterials(OWSaddleRecipe recipe) {
-        for (OWSaddleRecipe.Need need : recipe.needs()) {
-            if (countOwned(need) < need.count()) return false;
-        }
-        return true;
+        return OWSaddleCrafting.hasMaterials(this.minecraft.player, recipe, primaryColor, secondaryColor);
     }
 
     private int countOwned(OWSaddleRecipe.Need need) {
-        return this.minecraft == null || this.minecraft.player == null
-                ? 0 : OWSaddleCrafting.countIn(this.minecraft.player,
+        return OWSaddleCrafting.countIn(this.minecraft.player,
                 OWSaddleCrafting.resolve(need, primaryColor, secondaryColor));
     }
 
-    private DyeColor colorFor(int slot) {
+    private static DyeColor colorFor(int slot) {
         return slot == 0 ? primaryColor : secondaryColor;
     }
 
-    private ItemStack displayStack(OWSaddleRecipe.Need need) {
-        if (need.colorSlot() != OWSaddleRecipe.NO_COLOR_SLOT) {
-            return new ItemStack(OWWoolColors.wool(colorFor(need.colorSlot())));
+    private Component woolLabel(OWSaddleRecipe recipe) {
+        for (OWSaddleRecipe.Need need : recipe.needs()) {
+            if (need.colorSlot() == woolSlot && need.labelKey() != null) return Component.translatable(need.labelKey());
         }
+        return Component.empty();
+    }
+
+    private static Component requirement(OWSaddleRecipe recipe) {
+        return Component.translatable("saddler.tooltip.requirement", formatXp(recipe.tamingThreshold()))
+                .withStyle(ChatFormatting.GOLD);
+    }
+
+    private static ItemStack resultStack(OWSaddleRecipe recipe) {
+        ItemStack result = new ItemStack(recipe.result().get());
+        if (recipe.needsColors()) {
+            result.set(OWDataComponentTypes.SADDLE_WOOLS.get(),
+                    List.of(OWWoolColors.wool(primaryColor), OWWoolColors.wool(secondaryColor)));
+        }
+        return result;
+    }
+
+    private static ItemStack displayStack(OWSaddleRecipe.Need need) {
+        if (need.colorSlot() != NONE) return new ItemStack(OWWoolColors.wool(colorFor(need.colorSlot())));
 
         ItemStack[] options = need.ingredient().getItems();
         if (options.length == 0) return ItemStack.EMPTY;
-        int index = options.length == 1 ? 0 : (int) ((System.currentTimeMillis() / 1000L) % options.length);
-        return options[index];
+        return options[(int) (System.currentTimeMillis() / 1000L % options.length)];
     }
 
     private static String formatXp(double value) {
         return String.valueOf(Math.round(value));
     }
 
-    private static boolean isInside(int mouseX, int mouseY, int x, int y, int w, int h) {
-        return mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h;
-    }
-
-    private void fitText(GuiGraphics graphics, Component text, int x, int y, int maxWidth, int color) {
-        int width = this.font.width(text);
-        if (maxWidth <= 0) return;
-
-        if (width <= maxWidth) {
-            graphics.drawString(this.font, text, x, y, color, false);
-            return;
-        }
-
-        float scale = maxWidth / (float) width;
-        if (scale >= 0.75f) {
-            graphics.pose().pushPose();
-            graphics.pose().translate(x, y + (8f - 8f * scale) / 2f, 0);
-            graphics.pose().scale(scale, scale, 1f);
-            graphics.drawString(this.font, text, 0, 0, color, false);
-            graphics.pose().popPose();
-            return;
-        }
-
-        String plain = this.font.plainSubstrByWidth(text.getString(), Mth.floor(maxWidth / 0.75f) - 4);
-        graphics.pose().pushPose();
-        graphics.pose().translate(x, y + 1f, 0);
-        graphics.pose().scale(0.75f, 0.75f, 1f);
-        graphics.drawString(this.font, plain + "…", 0, 0, color, false);
-        graphics.pose().popPose();
-    }
-
-    private void renderItemScaled(GuiGraphics graphics, ItemStack stack, int x, int y, int size) {
-        float scale = size / 16f;
-        graphics.pose().pushPose();
-        graphics.pose().translate(x, y, 0);
-        graphics.pose().scale(scale, scale, 1f);
-        graphics.renderItem(stack, 0, 0);
-        graphics.pose().popPose();
-    }
-
-    private void drawLockBadge(GuiGraphics graphics, int x, int y, int w, int h) {
-        graphics.pose().pushPose();
-        graphics.pose().translate(0, 0, 240);
-        graphics.blit(LOCK_TEXTURE, x, y, w, h, 53f, 167f, 12, 14, 256, 256);
-        graphics.pose().popPose();
-    }
-
-    private static int readableOnDark(int rgb) {
-        int r = (rgb >> 16) & 0xFF, g = (rgb >> 8) & 0xFF, b = rgb & 0xFF;
-        float luminance = 0.299f * r + 0.587f * g + 0.114f * b;
-        if (luminance >= 110f) return rgb;
-
-        float t = Mth.clamp((110f - luminance) / 160f, 0f, 0.6f);
-        r = Math.round(r + (255 - r) * t);
-        g = Math.round(g + (255 - g) * t);
-        b = Math.round(b + (255 - b) * t);
-        return (r << 16) | (g << 8) | b;
+    private String fit(Component text, int maxWidth) {
+        String plain = text.getString();
+        if (this.font.width(plain) <= maxWidth) return plain;
+        return this.font.plainSubstrByWidth(plain, maxWidth - this.font.width("…")) + "…";
     }
 }

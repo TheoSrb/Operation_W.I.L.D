@@ -35,11 +35,11 @@ public class OWDataGenerators {
         generator.addProvider(event.includeServer(), new OWDataMapProvider(packOutput, lookupProvider));
 
         generator.addProvider(event.includeClient(), new OWItemModelProvider(packOutput, existingFileHelper));
-        generator.addProvider(event.includeServer(), new OWDatapackEntries(packOutput, lookupProvider));
+        OWDatapackEntries datapackEntries = generator.addProvider(event.includeServer(), new OWDatapackEntries(packOutput, lookupProvider));
 
         generator.addProvider(event.includeClient(), new OWBlockStateProvider(packOutput, existingFileHelper));
 
-        generator.addProvider(event.includeServer(), new OWAdvancementProvider(packOutput, lookupProvider, existingFileHelper));
+        generator.addProvider(event.includeServer(), new OWAdvancementProvider(packOutput, datapackEntries.getRegistryProvider(), existingFileHelper));
 
         OWBlockTagProvider blockTagProvider = generator.addProvider(event.includeServer(), new OWBlockTagProvider(packOutput, lookupProvider, existingFileHelper));
         generator.addProvider(event.includeClient(), new OWItemTagProvider(packOutput, lookupProvider, blockTagProvider.contentsGetter(), existingFileHelper));

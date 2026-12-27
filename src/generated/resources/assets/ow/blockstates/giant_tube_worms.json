@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "ow:block/giant_tube_worms_bottom"
+    },
+    "half=upper": {
+      "model": "ow:block/giant_tube_worms_top"
+    }
+  }
+}

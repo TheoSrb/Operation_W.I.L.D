@@ -5,21 +5,30 @@ import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.entity.OWEntity;
+import net.tiew.operationWild.manuscript.OWManuscriptLedger;
+import net.tiew.operationWild.manuscript.OWManuscriptUpgrades;
 import net.tiew.operationWild.networking.packets.to_client.SyncOWTeamPacket;
 import net.tiew.operationWild.team.OWTeam;
 import net.tiew.operationWild.team.OWTeamInvites;
+
+import java.util.List;
 
 public class OWCommands {
 
@@ -782,6 +791,46 @@ public class OWCommands {
                                 player.getName().getString(), Math.round(amount))
                         .setStyle(Style.EMPTY.withColor(0x7ddd73)), true);
             } catch (Exception ignored) {}
+            return 1;
+        }
+    }
+
+    public static class VehicleUpgradeCommand {
+        private static final SuggestionProvider<CommandSourceStack> UPGRADES = (context, builder) ->
+                SharedSuggestionProvider.suggestResource(OWManuscriptUpgrades.all().stream().map(OWManuscriptUpgrades::id), builder);
+
+        public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+            dispatcher.register(Commands.literal("owvehicleupgrade")
+                    .requires(source -> source.hasPermission(2))
+                    .then(branch("give", true))
+                    .then(branch("take", false)));
+        }
+
+        private static LiteralArgumentBuilder<CommandSourceStack> branch(String name, boolean known) {
+            return Commands.literal(name).then(Commands.argument("player", EntityArgument.player())
+                    .then(Commands.literal("all").executes(context -> {
+                        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+                        OWManuscriptLedger.get(player.server).setUpgrades(player, OWManuscriptUpgrades.all(), known);
+                        return confirm(context, player, known, Component.translatable("ow.manuscript.vehicle_upgrades"));
+                    }))
+                    .then(Commands.argument("upgrade", ResourceLocationArgument.id()).suggests(UPGRADES).executes(context -> {
+                        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+                        ResourceLocation id = ResourceLocationArgument.getId(context, "upgrade");
+                        Item upgrade = OWManuscriptUpgrades.byId(id);
+                        if (upgrade == null) {
+                            context.getSource().sendFailure(Component.translatable("owvehicleupgrade.command.unknown", id.toString()));
+                            return 0;
+                        }
+                        OWManuscriptLedger ledger = OWManuscriptLedger.get(player.server);
+                        if (known) ledger.discoverUpgrade(player, upgrade);
+                        else ledger.setUpgrades(player, List.of(upgrade), false);
+                        return confirm(context, player, known, upgrade.getDescription());
+                    })));
+        }
+
+        private static int confirm(CommandContext<CommandSourceStack> context, ServerPlayer player, boolean known, Component subject) {
+            context.getSource().sendSuccess(() -> Component.translatable(known ? "owvehicleupgrade.command.give" : "owvehicleupgrade.command.take",
+                    player.getName(), subject).setStyle(Style.EMPTY.withColor(0x7ddd73)), true);
             return 1;
         }
     }

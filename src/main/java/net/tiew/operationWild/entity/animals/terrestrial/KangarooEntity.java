@@ -363,7 +363,7 @@ public class KangarooEntity extends OWEntity implements IOWEntity, IOWTamable, I
 
     @Override
     public ResourceLocation getTamingAdvancement() {
-        return OWAdvancements.TIGER_TAMED_ADVANCEMENT;
+        return OWAdvancements.KANGAROO_TAMED_ADVANCEMENT;
     }
 
     @Override

@@ -6,12 +6,14 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.tiew.operationWild.block.OWBlocks;
 import net.tiew.operationWild.block.custom.ToxicMistBlock;
 import net.tiew.operationWild.worldgen.OWAbyssCaverns;
+import net.tiew.operationWild.worldgen.OWDeepCaverns;
 import net.tiew.operationWild.worldgen.OWOilAbyss;
 import net.tiew.operationWild.worldgen.biome.OWBiomes;
 
@@ -21,6 +23,8 @@ public class OWToxicLakeFeature extends Feature<NoneFeatureConfiguration> {
     private static final int SEARCH_TOP = OWOilAbyss.LAKE_LEVEL + 20;
     private static final int SPIKE_HEIGHT = OWOilAbyss.LAKE_LEVEL + 13;
     private static final double SHORE = 0.5D;
+    private static final double CREVASSE_EDGE = 5.0D;
+    private static final double CREVASSE_SHORE = 3.0D;
     private static final double BANK = 0.35D;
     private static final double SLOPE_TOP = 8.0D;
     private static final double SLOPE_DEPTH = 9.0D;
@@ -43,17 +47,22 @@ public class OWToxicLakeFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         if (!any) return false;
+        RandomState randomState = level.getLevel().getChunkSource().randomState();
         boolean placed = false;
         for (int lx = 0; lx < 16; lx++) {
             for (int lz = 0; lz < 16; lz++) {
                 int i = lx >> 2;
                 int j = lz >> 2;
                 double share = Mth.lerp2((lx & 3) / 4.0D, (lz & 3) / 4.0D, inside[i][j], inside[i + 1][j], inside[i][j + 1], inside[i + 1][j + 1]);
-                double lake = OWOilAbyss.lake(level.getSeed(), minX + lx, minZ + lz, share);
+                double lake = OWOilAbyss.lake(level.getSeed(), minX + lx, minZ + lz, share) - crevasse(randomState, minX + lx, minZ + lz);
                 if (lake > 0.0D) placed |= shape(level, minX + lx, minZ + lz, Math.min(1.0D, lake));
             }
         }
         return placed;
+    }
+
+    private static double crevasse(RandomState randomState, int x, int z) {
+        return CREVASSE_SHORE * Mth.clamp((CREVASSE_EDGE - OWDeepCaverns.crevasse(randomState, x + 0.5D, z + 0.5D)) / 2.0D, 0.0D, 1.0D);
     }
 
     private static double inside(WorldGenLevel level, int x, int z) {

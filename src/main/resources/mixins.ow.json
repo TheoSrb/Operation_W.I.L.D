@@ -35,6 +35,8 @@
     "SonarGlowMixin",
     "SonarEchoMixin",
     "AbyssalVisionLightMixin",
+    "AbyssSkyMixin",
+    "ShaderEyeInWaterMixin",
     "ScarletHorizonMixin",
     "TranceDanceModelMixin",
     "TranceZombieDanceMixin",

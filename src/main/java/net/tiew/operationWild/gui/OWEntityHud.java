@@ -46,7 +46,9 @@ public class OWEntityHud {
                 if (shoulderPanda != null && shoulderPanda.isTame()) {
                     createHUD(guiGraphics, shoulderPanda, screenWidth, screenHeight);
                     if (shoulderPanda instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity jellyfish) {
-                        createJellyfishMoisture(guiGraphics, jellyfish, screenWidth);
+                        createMoisture(guiGraphics, jellyfish, jellyfish.isDried(), screenWidth);
+                    } else if (shoulderPanda instanceof net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity bathynome) {
+                        createMoisture(guiGraphics, bathynome, bathynome.isDried(), screenWidth);
                     }
                 }
                 return;
@@ -182,6 +184,9 @@ public class OWEntityHud {
             case "KomodoDragonEntity": return 26;
             case "CassowaryEntity": return 22;
             case "PrayingMantisEntity": return 35;
+            case "GoblinSharkEntity": return 36;
+            case "AnglerfishEntity": return 37;
+            case "BathynomeEntity": return 38;
             case "RhinocerosEntity": return 19;
             case "VultureEntity": return 24;
             case "ToucanEntity": return 23;
@@ -258,6 +263,20 @@ public class OWEntityHud {
             return new EntityIconData(207, 170, 10, 19, -(10 / 2), -10);
         } else if (type == OWEntityRegistry.PRAYING_MANTIS.get()) {
             return new EntityIconData(85, 0, 17, 23, -(17 / 2), -14);
+        } else if (type == OWEntityRegistry.GOBLIN_SHARK.get()) {
+            return new EntityIconData(134, 0, 16, 17, -(16 / 2), -8);
+        } else if (type == OWEntityRegistry.ANGLERFISH.get()) {
+            return new EntityIconData(152, 0, 17, 24, -(17 / 2), -15);
+        } else if (type == OWEntityRegistry.BATHYNOME.get()) {
+            return new EntityIconData(104, 0, 28, 11, -(28 / 2), -5);
+        } else if (type == OWEntityRegistry.SEABUG.get()) {
+            return new EntityIconData(0, 32, 25, 22, -(25 / 2), -13);
+        } else if (type == OWEntityRegistry.SEAWRAITH.get()) {
+            return new EntityIconData(27, 32, 23, 23, -(23 / 2), -14);
+        } else if (type == OWEntityRegistry.SEACRAWLER.get()) {
+            return new EntityIconData(52, 32, 25, 27, -(25 / 2), -18);
+        } else if (type == OWEntityRegistry.SEATITAN.get()) {
+            return new EntityIconData(79, 32, 25, 31, -(25 / 2), -22);
         } else if (type == OWEntityRegistry.KOMODO_DRAGON.get()) {
             return new EntityIconData(208, 125, 18, 9, -(18 / 2), 0);
         } else if (type == OWEntityRegistry.WHALE.get()) {
@@ -285,12 +304,12 @@ public class OWEntityHud {
     }
 
 
-    private static void createJellyfishMoisture(GuiGraphics guiGraphics, net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity jellyfish, int screenWidth) {
-        if (jellyfish.isDried() || jellyfish.getAirSupply() >= jellyfish.getMaxAirSupply()) {
+    private static void createMoisture(GuiGraphics guiGraphics, OWEntity companion, boolean dried, int screenWidth) {
+        if (dried || companion.getAirSupply() >= companion.getMaxAirSupply()) {
             airRowWasVisible = false;
             return;
         }
-        createEntityAirBubbles(guiGraphics, jellyfish, screenWidth, false);
+        createEntityAirBubbles(guiGraphics, companion, screenWidth, false);
     }
 
     private static void renderPressureWarning(GuiGraphics guiGraphics, int screenWidth, int tickCount) {

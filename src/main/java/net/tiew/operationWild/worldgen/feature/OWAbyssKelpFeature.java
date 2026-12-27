@@ -14,6 +14,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 import net.tiew.operationWild.block.OWBlocks;
+import net.tiew.operationWild.worldgen.OWDeepCaverns;
 import net.tiew.operationWild.block.custom.AbyssalKelpBlock;
 import net.tiew.operationWild.block.custom.GlowingKelpBlock;
 
@@ -63,7 +64,7 @@ public class OWAbyssKelpFeature extends Feature<NoneFeatureConfiguration> {
         if (!isWater(level, cursor)) return null;
         BlockPos below = cursor.below();
         BlockState ground = level.getBlockState(below);
-        if (ground.is(Blocks.KELP) || ground.is(Blocks.KELP_PLANT) || ground.getBlock() instanceof AbyssalKelpBlock) return null;
+        if (OWDeepCaverns.isDeepRock(ground) || ground.is(Blocks.KELP) || ground.is(Blocks.KELP_PLANT) || ground.getBlock() instanceof AbyssalKelpBlock) return null;
         if (!ground.isFaceSturdy(level, below, Direction.UP)) return null;
         return cursor.immutable();
     }

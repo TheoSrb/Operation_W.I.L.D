@@ -32,6 +32,7 @@ public class OWBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_JADE_ORE = registerKey("add_jade_ore");
     public static final ResourceKey<BiomeModifier> ADD_RUBY_ORE = registerKey("add_ruby_ore");
     public static final ResourceKey<BiomeModifier> ADD_TOPAZ_ORE = registerKey("add_topaz_ore");
+    public static final ResourceKey<BiomeModifier> ADD_DEEP_ORES = registerKey("add_deep_ores");
 
 
     public record SpawnRule(ResourceKey<BiomeModifier> modifier,
@@ -115,7 +116,12 @@ public class OWBiomeModifiers {
             rule("spawn_jellyfish", OWEntityRegistry.JELLYFISH, OWSpawnRarity.COMMON, 6, 3, 3, 6, Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN),
             rule("spawn_oarfish", OWEntityRegistry.OARFISH, OWSpawnRarity.MODERATE, 4, 6, 1, 1, OWBiomes.SCARLET_OCEAN_BIOME),
             rule("spawn_manta", OWEntityRegistry.MANTA, OWSpawnRarity.COMMON, 6, 3, 1, 2, Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN),
-            rule("spawn_hammerhead_shark", OWEntityRegistry.HAMMERHEAD_SHARK, OWSpawnRarity.RARE, 3, 12, 1, 1, Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_COLD_OCEAN));
+            rule("spawn_hammerhead_shark", OWEntityRegistry.HAMMERHEAD_SHARK, OWSpawnRarity.RARE, 3, 12, 1, 1, Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_COLD_OCEAN),
+            rule("spawn_goblin_shark_1", OWEntityRegistry.GOBLIN_SHARK, OWSpawnRarity.COMMON, 6, 3, 1, 1, OWBiomes.BIOLOGICAL_ABYSS_BIOME),
+            rule("spawn_goblin_shark_2", OWEntityRegistry.GOBLIN_SHARK, OWSpawnRarity.RARE, 3, 12, 1, 1, OWBiomes.OIL_ABYSS_BIOME),
+            rule("spawn_goblin_shark_3", OWEntityRegistry.GOBLIN_SHARK, OWSpawnRarity.VERY_RARE, 2, 24, 1, 1, OWBiomes.INCANDESCENT_ABYSS_BIOME),
+            rule("spawn_anglerfish", OWEntityRegistry.ANGLERFISH, OWSpawnRarity.MODERATE, 5, 3, 1, 2, OWBiomes.BIOLOGICAL_ABYSS_BIOME, OWBiomes.OIL_ABYSS_BIOME, OWBiomes.INCANDESCENT_ABYSS_BIOME),
+            rule("spawn_bathynome", OWEntityRegistry.BATHYNOME, OWSpawnRarity.COMMON, 12, 1, 1, 3, OWBiomes.BIOLOGICAL_ABYSS_BIOME, OWBiomes.OIL_ABYSS_BIOME, OWBiomes.INCANDESCENT_ABYSS_BIOME));
 
     public static boolean passesChunkFilter(EntityType<?> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos) {
         if (spawnType != MobSpawnType.NATURAL && spawnType != MobSpawnType.CHUNK_GENERATION) return true;
@@ -145,6 +151,7 @@ public class OWBiomeModifiers {
 
         context.register(ADD_RUBY_ORE, new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(BiomeTags.IS_OVERWORLD), HolderSet.direct(placedFeature.getOrThrow(OWPlacedFeatures.RUBY_ORE_PLACED)), GenerationStep.Decoration.UNDERGROUND_ORES));
         context.register(ADD_TOPAZ_ORE, new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(BiomeTags.IS_OVERWORLD), HolderSet.direct(placedFeature.getOrThrow(OWPlacedFeatures.TOPAZ_ORE_PLACED), placedFeature.getOrThrow(OWPlacedFeatures.TOPAZ_ORE_MEDIUM_PLACED), placedFeature.getOrThrow(OWPlacedFeatures.TOPAZ_ORE_LARGE_PLACED), placedFeature.getOrThrow(OWPlacedFeatures.TOPAZ_ORE_BURIED_PLACED)), GenerationStep.Decoration.UNDERGROUND_ORES));
+        context.register(ADD_DEEP_ORES, new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(BiomeTags.IS_OVERWORLD), HolderSet.direct(OWPlacedFeatures.DEEP_ORES.stream().map(placedFeature::getOrThrow).toList()), GenerationStep.Decoration.UNDERGROUND_ORES));
 
 
 

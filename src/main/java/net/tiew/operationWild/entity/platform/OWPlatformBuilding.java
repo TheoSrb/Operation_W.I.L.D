@@ -28,6 +28,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.networking.packets.to_server.PlatformActionPacket;
 
 import javax.annotation.Nullable;
@@ -144,6 +146,7 @@ public final class OWPlatformBuilding {
         OWPlatformPhysics.keepSleeperOnBed(serverPlayer);
         serverPlayer.awardStat(net.minecraft.stats.Stats.SLEEP_IN_BED);
         net.minecraft.advancements.CriteriaTriggers.SLEPT_IN_BED.trigger(serverPlayer);
+        OWAdvancementAwards.grant(serverPlayer, OWAdvancements.ROOM_WITH_A_VIEW);
         serverLevel.updateSleepingPlayerList();
         return true;
     }

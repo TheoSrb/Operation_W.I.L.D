@@ -1,0 +1,78 @@
+{
+  "parent": "ow:into_the_unknown",
+  "criteria": {
+    "biological_abyss": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "ow:biological_abyss"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "incandescent_abyss": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "ow:incandescent_abyss"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
+    "oil_abyss": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "ow:oil_abyss"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.bottom_of_the_abyss.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:anglerfish_lantern"
+    },
+    "title": {
+      "translate": "ow.advancements.bottom_of_the_abyss.title"
+    }
+  },
+  "requirements": [
+    [
+      "oil_abyss"
+    ],
+    [
+      "biological_abyss"
+    ],
+    [
+      "incandescent_abyss"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

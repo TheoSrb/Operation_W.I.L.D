@@ -75,7 +75,7 @@ public class OWOverworldRegion extends Region {
             }
         }
         for (OWAbyssClimate.Kind kind : OWAbyssClimate.Kind.values()) {
-            this.addBiome(mapper, OWAbyssClimate.point(kind), kind.key());
+            if (kind.isGenerated()) this.addBiome(mapper, OWAbyssClimate.point(kind), kind.key());
         }
     }
 

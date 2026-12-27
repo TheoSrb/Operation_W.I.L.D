@@ -1,0 +1,27 @@
+{
+  "parent": "ow:made_to_measure",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.unleashed.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:tiger_saddle"
+    },
+    "title": {
+      "translate": "ow.advancements.unleashed.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

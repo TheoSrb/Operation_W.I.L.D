@@ -17,6 +17,7 @@ public enum OWManuscriptNotice {
     BOSS(OWManuscriptLedger.NEWS_BOSS),
     BIOME(OWManuscriptLedger.NEWS_BIOME),
     VEHICLE(OWManuscriptLedger.NEWS_VEHICLE),
+    UPGRADE(OWManuscriptLedger.NEWS_UPGRADE),
     SADDLE(null),
     QUEST(OWManuscriptLedger.NEWS_QUEST),
     INVITE(OWManuscriptLedger.NEWS_TRIBE),

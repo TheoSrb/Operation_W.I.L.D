@@ -7,6 +7,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.animals.aquatic.CrocodileEntity;
@@ -536,13 +538,17 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                                         && voyagingWhale.startVoyage(player);
                         case OWAttackIds.ORANGUTAN_ULTIMATE, OWAttackIds.VULTURE_ULTIMATE,
                              OWAttackIds.CASSOWARY_SECONDARY, OWAttackIds.CASSOWARY_ULTIMATE,
-                             OWAttackIds.PRAYING_MANTIS_SECONDARY, OWAttackIds.PRAYING_MANTIS_ULTIMATE -> false;
+                             OWAttackIds.PRAYING_MANTIS_SECONDARY, OWAttackIds.PRAYING_MANTIS_ULTIMATE,
+                             OWAttackIds.GOBLIN_SHARK_SECONDARY, OWAttackIds.GOBLIN_SHARK_ULTIMATE,
+                             OWAttackIds.ANGLERFISH_SECONDARY, OWAttackIds.ANGLERFISH_ULTIMATE,
+                             OWAttackIds.BATHYNOME_SECONDARY, OWAttackIds.BATHYNOME_ULTIMATE -> false;
                         default -> true;
                     };
 
                     // Le serveur reste seul juge de l'énergie et du déverrouillage : quand il refuse,
                     // le client doit défaire sa prédiction (temps de recharge, jauge de drain, effet
                     // de déclenchement) au lieu de laisser croire au joueur que le coup est parti.
+                    if (started && ultimate) OWAdvancementAwards.grant(player, OWAdvancements.UNLEASHED);
                     if (!started && ultimate) {
                         PacketDistributor.sendToPlayer(player,
                                 new OWAttackRejectedPacket(entity.getId(), packet.attackId()));

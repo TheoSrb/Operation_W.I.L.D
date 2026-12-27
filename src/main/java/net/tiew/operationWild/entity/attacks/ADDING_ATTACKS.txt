@@ -80,6 +80,12 @@ IDs d'attaque déjà pris :
  75 → Casoar CASSOWARY_ULTIMATE (carte d'ultime conservée, inerte et verrouillée : ultime à venir)
  76 → Mante religieuse PRAYING_MANTIS_SECONDARY (carte de clic droit conservée, inerte : attaque à venir)
  77 → Mante religieuse PRAYING_MANTIS_ULTIMATE (carte d'ultime conservée, inerte et verrouillée : ultime à venir)
+ 78 → Requin gobelin GOBLIN_SHARK_SECONDARY (carte de clic droit posée, inerte : attaque à venir)
+ 79 → Requin gobelin GOBLIN_SHARK_ULTIMATE (carte d'ultime posée, inerte et verrouillée : ultime à venir)
+ 80 → Poisson-lanterne ANGLERFISH_SECONDARY (carte de clic droit posée, inerte : attaque à venir)
+ 81 → Poisson-lanterne ANGLERFISH_ULTIMATE (carte d'ultime posée, inerte et verrouillée : ultime à venir)
+ 82 → Bathynome BATHYNOME_SECONDARY (carte de clic droit posée, inerte : attaque à venir)
+ 83 → Bathynome BATHYNOME_ULTIMATE (carte d'ultime posée, inerte et verrouillée : ultime à venir)
 
 ------------------------------------------------------------
 ARCHITECTURE — CLIENT vs SERVEUR

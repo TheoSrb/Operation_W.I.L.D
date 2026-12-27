@@ -1,5 +1,6 @@
 package net.tiew.operationWild.entity.animals.terrestrial;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -1605,6 +1606,7 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
         if (held.isEmpty() || this.hasMouthItem()) return false;
         ItemStack taken = held.split(1);
         this.entityData.set(DATA_MOUTH_ITEM, taken);
+        OWAdvancementAwards.grant(player, OWAdvancements.STOP_THIEF);
         mouthItemTicks = MOUTH_ITEM_MIN_TICKS + this.random.nextInt(MOUTH_ITEM_MAX_TICKS - MOUTH_ITEM_MIN_TICKS);
         this.setPersistenceRequired();
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.NEUTRAL, 0.9f, 0.7f);

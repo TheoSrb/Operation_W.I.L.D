@@ -7,7 +7,7 @@ import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import org.slf4j.Logger;
 
 public final class OWWorldDepth {
-    public static final int MIN_Y = -160;
+    public static final int MIN_Y = -256;
     public static final int REFERENCE_MIN_Y = -64;
     public static final int EXTENSION = REFERENCE_MIN_Y - MIN_Y;
     private static final Logger LOGGER = LogUtils.getLogger();

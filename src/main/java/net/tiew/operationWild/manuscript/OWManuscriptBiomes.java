@@ -21,7 +21,7 @@ public final class OWManuscriptBiomes {
             OWBiomes.REDWOOD_FOREST_BIOME, OWBiomes.ALPINE_FOREST_BIOME, OWBiomes.LAVENDER_FIELDS_BIOME, OWBiomes.TEMPERATE_PRAIRIE_BIOME,
             OWBiomes.BAOBAB_SAVANNA_BIOME, OWBiomes.OASIS_BIOME, OWBiomes.CANOPY_RAINFOREST_BIOME, OWBiomes.CYPRESS_MARSH_BIOME,
             OWBiomes.FLOODPLAIN_BIOME, OWBiomes.KARST_SPIRES_BIOME, OWBiomes.VOLCANIC_ARCHIPELAGO_BIOME, OWBiomes.SCARLET_OCEAN_BIOME);
-    private static final List<ResourceKey<Biome>> DEEP = List.of(OWBiomes.OIL_ABYSS_BIOME, OWBiomes.BIOLOGICAL_ABYSS_BIOME);
+    private static final List<ResourceKey<Biome>> DEEP = List.of(OWBiomes.OIL_ABYSS_BIOME, OWBiomes.BIOLOGICAL_ABYSS_BIOME, OWBiomes.INCANDESCENT_ABYSS_BIOME);
     private static final List<ResourceLocation> ALL = java.util.stream.Stream.concat(SURFACE.stream(), DEEP.stream())
             .map(ResourceKey::location).toList();
 
@@ -32,8 +32,12 @@ public final class OWManuscriptBiomes {
         return ALL;
     }
 
-    static List<ResourceLocation> surface() {
+    public static List<ResourceLocation> surface() {
         return SURFACE.stream().map(ResourceKey::location).toList();
+    }
+
+    public static List<ResourceLocation> deep() {
+        return DEEP.stream().map(ResourceKey::location).toList();
     }
 
     @SubscribeEvent

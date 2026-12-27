@@ -1,0 +1,26 @@
+{
+  "parent": "ow:ow",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.watch_your_step.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:bear_trap"
+    },
+    "title": {
+      "translate": "ow.advancements.watch_your_step.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

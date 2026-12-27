@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "overrides": [
+    {
+      "model": "ow:item/beaver_chainsaw_running",
+      "predicate": {
+        "ow:sawing": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "ow:item/beaver_chainsaw"
+  }
+}

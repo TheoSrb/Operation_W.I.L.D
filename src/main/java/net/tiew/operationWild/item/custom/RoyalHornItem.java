@@ -20,6 +20,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.effect.OWFear;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.bosses.OWBossEntity;
@@ -31,6 +33,7 @@ public class RoyalHornItem extends Item {
     public static final int FEAR_TICKS = 160;
     public static final int BLOW_TICKS = 60;
     public static final int COOLDOWN_TICKS = 600;
+    private static final int ROYAL_AUDIENCE = 5;
 
     public RoyalHornItem(Properties properties) {
         super(properties);
@@ -51,10 +54,13 @@ public class RoyalHornItem extends Item {
 
     private static void blow(ServerLevel level, Player player) {
         Vec3 origin = player.position();
+        int scared = 0;
         for (Mob mob : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(RADIUS),
                 mob -> mob.distanceTo(player) <= RADIUS && canScare(mob))) {
             OWFear.scareAway(mob, origin, FEAR_TICKS);
+            scared++;
         }
+        if (scared >= ROYAL_AUDIENCE) OWAdvancementAwards.grant(player, OWAdvancements.CALL_OF_THE_KING);
     }
 
     public static boolean canScare(Mob mob) {

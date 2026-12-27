@@ -20,6 +20,8 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.core.OWUtils;
 import net.tiew.operationWild.sound.OWSounds;
 
@@ -82,6 +84,7 @@ public class BearTrapBlock extends HorizontalDirectionalBlock {
 
             if (entity instanceof LivingEntity livingEntity) {
                 livingEntity.hurt(level.damageSources().generic(), 4.0F);
+                OWAdvancementAwards.grant(livingEntity, OWAdvancements.WATCH_YOUR_STEP);
 
                 float pitch = (float) (OWUtils.generateRandomInterval(0.9, 1.1));
 

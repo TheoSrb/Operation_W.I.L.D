@@ -34,6 +34,8 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.entity.PartEntity;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.effect.OWStun;
 import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.entity.bosses.OWBossEntity;
@@ -84,6 +86,8 @@ public class PrimitiveBoomerangEntity extends Projectile {
     private int bouncesLeft;
     private int bounceTargetId = -1;
     private int lastStruckId = -1;
+    private static final int RICOCHET_TARGETS = 4;
+
     private final Set<Integer> struck = new HashSet<>();
 
     public PrimitiveBoomerangEntity(EntityType<? extends PrimitiveBoomerangEntity> type, Level level) {
@@ -331,6 +335,7 @@ public class PrimitiveBoomerangEntity extends Projectile {
             }
         }
         player.take(this, 1);
+        if (this.struck.size() >= RICOCHET_TARGETS) OWAdvancementAwards.grant(player, OWAdvancements.RICOCHET);
         this.discard();
     }
 

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "ow:block/midnight_algae"
+    },
+    "tip=true": {
+      "model": "ow:block/midnight_algae_tip"
+    }
+  }
+}

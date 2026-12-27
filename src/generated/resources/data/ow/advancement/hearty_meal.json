@@ -1,0 +1,26 @@
+{
+  "parent": "ow:made_to_measure",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.hearty_meal.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:boa_shed"
+    },
+    "title": {
+      "translate": "ow.advancements.hearty_meal.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,5 +1,7 @@
 package net.tiew.operationWild.item.custom;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -67,6 +69,12 @@ public class BananaItem extends Item {
         int stage = getRipeness(stack).ordinal();
         if (stage >= Ripeness.LAST || level.getRandom().nextInt(AVERAGE_TICKS_PER_STAGE) != 0) return;
         withRipeness(stack, Ripeness.STAGES[stage + 1]);
+    }
+
+    @Override
+    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+        if (getRipeness(stack) == Ripeness.OVERRIPE) OWAdvancementAwards.grant(entity, OWAdvancements.OVERRIPE);
+        return super.finishUsingItem(stack, level, entity);
     }
 
     @Override

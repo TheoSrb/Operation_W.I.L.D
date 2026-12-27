@@ -57,6 +57,19 @@ public class OWDataMapProvider extends DataMapProvider {
                 .add(itemKey(OWBlocks.TALL_ABYSSAL_FERN), new Compostable(0.5F), false)
                 .add(itemKey(OWBlocks.ABYSSAL_FLOWER), new Compostable(0.65F), false)
                 .add(itemKey(OWBlocks.ABYSSAL_MUSHROOM), new Compostable(0.65F), false)
+                .add(itemKey(OWBlocks.MIDNIGHT_ALGAE), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.TALL_MIDNIGHT_ALGAE), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.MIDNIGHT_ANEMONE), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.MIDNIGHT_FLOWER), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.GIANT_TUBE_WORMS), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.BLAZING_CORAL), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.SULFUR_SPONGE), new Compostable(0.3F), false)
+                .add(itemKey(OWBlocks.VIOLET_MIDNIGHT_MUSHROOM_BLOCK), new Compostable(0.85F), false)
+                .add(itemKey(OWBlocks.PINK_MIDNIGHT_MUSHROOM_BLOCK), new Compostable(0.85F), false)
+                .add(itemKey(OWBlocks.MIDNIGHT_MUSHROOM_GILLS), new Compostable(0.85F), false)
+                .add(itemKey(OWBlocks.MIDNIGHT_MUSHROOM_STEM), new Compostable(0.85F), false)
+                .add(itemKey(OWBlocks.ABYSSAL_MOSS), new Compostable(0.65F), false)
+                .add(itemKey(OWBlocks.ABYSSAL_MOSS_VEIL), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.RED_ALGAE), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.PURPLE_ALGAE), new Compostable(0.3F), false)
                 .add(itemKey(OWBlocks.REED), new Compostable(0.5F), false);
@@ -64,6 +77,7 @@ public class OWDataMapProvider extends DataMapProvider {
                 .add(ResourceKey.create(Registries.ITEM, OWItems.ALPINE_BERRIES.getId()), new Compostable(0.3F), false);
         this.builder(NeoForgeDataMaps.FURNACE_FUELS)
                 .add(ResourceKey.create(Registries.ITEM, OWItems.WHALE_GREASE.getId()), new FurnaceFuel(24000), false)
+                .add(ResourceKey.create(Registries.ITEM, OWItems.CRUSTED_LAVA_BUCKET.getId()), new FurnaceFuel(24000), false)
                 .add(ResourceKey.create(Registries.ITEM, OWItems.CRUDE_OIL.getId()), new FurnaceFuel(8000), false)
                 .add(ResourceKey.create(Registries.ITEM, OWItems.FUEL_CAN.getId()), new FurnaceFuel(24000), false);
     }

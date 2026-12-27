@@ -1,5 +1,7 @@
 package net.tiew.operationWild.entity.bosses;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.particle.EmpressFx;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -1048,6 +1050,10 @@ public class PlantEmpressEntity extends OWBossEntity {
     }
 
     private void finalDeath(DamageSource source) {
+        if (!this.level().isClientSide()) {
+            for (Player fighter : fighters(LEASH_RADIUS)) OWAdvancementAwards.grant(fighter, OWAdvancements.WEED_KILLER);
+            OWAdvancementAwards.grant(source.getEntity(), OWAdvancements.WEED_KILLER);
+        }
         if (this.level() instanceof ServerLevel serverLevel) brain.reset(serverLevel);
         for (int chain = 0; chain < 3; chain++) if (!isChainDead(chain)) setChainAction(chain, ACTION_NONE, 0f);
         setBodyAction(null, 0f);

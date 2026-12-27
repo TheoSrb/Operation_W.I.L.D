@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,halved=false": {
+      "model": "ow:block/dragon_fruit",
+      "y": 270
+    },
+    "facing=east,halved=true": {
+      "model": "ow:block/dragon_fruit_half",
+      "y": 270
+    },
+    "facing=north,halved=false": {
+      "model": "ow:block/dragon_fruit",
+      "y": 180
+    },
+    "facing=north,halved=true": {
+      "model": "ow:block/dragon_fruit_half",
+      "y": 180
+    },
+    "facing=south,halved=false": {
+      "model": "ow:block/dragon_fruit"
+    },
+    "facing=south,halved=true": {
+      "model": "ow:block/dragon_fruit_half"
+    },
+    "facing=west,halved=false": {
+      "model": "ow:block/dragon_fruit",
+      "y": 90
+    },
+    "facing=west,halved=true": {
+      "model": "ow:block/dragon_fruit_half",
+      "y": 90
+    }
+  }
+}

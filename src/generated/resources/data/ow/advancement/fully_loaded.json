@@ -1,0 +1,27 @@
+{
+  "parent": "ow:giant_robot",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.fully_loaded.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:auto_repair_module"
+    },
+    "title": {
+      "translate": "ow.advancements.fully_loaded.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

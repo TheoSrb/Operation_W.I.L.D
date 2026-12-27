@@ -1,0 +1,87 @@
+{
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#lava",
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            4.0
+          ]
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#lava",
+          "uv": [
+            8.0,
+            0.0,
+            4.0,
+            4.0
+          ]
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#lava",
+          "uv": [
+            8.0,
+            0.0,
+            4.0,
+            4.0
+          ]
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#lava",
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            4.0
+          ]
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#lava",
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            4.0
+          ]
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#lava",
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            4.0
+          ]
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "neoforge_data": {
+        "block_light": 15
+      },
+      "shade": false,
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "lava": "ow:block/abyssal_lava_flow",
+    "particle": "ow:block/abyssal_lava_flow"
+  }
+}

@@ -1,4 +1,4 @@
-// 1.21	2026-12-26T21:53:22.7434845	Item Models: ow
+// 1.21	2026-12-27T15:54:34.4675178	Item Models: ow
 0a31e65220b760a5426ebfb3a875e914b1b30513 assets/ow/models/item/abyssal_algae.json
 45ddf31fb3814d04a9a0e9323ef2e74ca2335bc6 assets/ow/models/item/abyssal_fern.json
 b02109504e22bb4bc766c24e71bf9f83d1f9bc62 assets/ow/models/item/abyssal_flower.json
@@ -6,6 +6,7 @@ b02109504e22bb4bc766c24e71bf9f83d1f9bc62 assets/ow/models/item/abyssal_flower.js
 9548d81c6a8f77898c9ccc81ebaff517fddadba2 assets/ow/models/item/abyssal_mushroom.json
 8eddced45cbed9cf28bdbdd1efc29bafa762b24e assets/ow/models/item/alpine_berries.json
 b882ea069a1ba231a382623df76b7a1fdf143263 assets/ow/models/item/anglerfish_lantern.json
+63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/ow/models/item/anglerfish_spawn_egg.json
 515a36edd6deee455fe5fe3630bc0752e57c7fa7 assets/ow/models/item/animal_soul.json
 1e2e4054bd53e6571594fa5acc4304fde27b94b1 assets/ow/models/item/auto_repair_module.json
 b57d34a229fcea0db3c0558f51f1d8e641230360 assets/ow/models/item/auxiliary_tank_module.json
@@ -24,10 +25,16 @@ cc6189516964aa4fdaa011a9074fd2c9b861c528 assets/ow/models/item/baobab_chest_boat
 2ea1c8e6bf53c4f15eea8c0041c9bb8e72a63bcf assets/ow/models/item/baobab_hanging_sign.json
 5cd1171be250d5c61e6cceb5651c9c93fa6d28dc assets/ow/models/item/baobab_sapling.json
 b92408bcdc8220815b635483453906cb8dca2a55 assets/ow/models/item/baobab_sign.json
+87ec02773afb3ac9ad1181e551df7cae571403e0 assets/ow/models/item/bathynome_bucket.json
+63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/ow/models/item/bathynome_spawn_egg.json
 5ac9ea263bb5d32954f5f17d556f721974b842b8 assets/ow/models/item/bathynomus_shell.json
 c45cf69d02d3d1fe9aacf71eee3240c3ef68696a assets/ow/models/item/battery.json
+bb0795c9a106140b9430f29efd82a0290911d388 assets/ow/models/item/beaver_chainsaw.json
+31f0ea65c012a2cef90b0b30fda3890d73c23d97 assets/ow/models/item/beaver_chainsaw_running.json
+938f8f685364b5ea049e92fb192f8f6d14d7c9b8 assets/ow/models/item/beaver_tooth.json
 82affae75bc004b5afeb93b4f54d844e6bb02c90 assets/ow/models/item/bioluminescent_bulb.json
 ce4bd18df05ef02d56e59a95e571cb0e08fbc046 assets/ow/models/item/bioluminescent_jelly.json
+dfe98e0b3d5bc3b88e311e48b86434b885fc68b4 assets/ow/models/item/blazing_coral.json
 a9c13ea75651eca2d72ea382a65a8c81cf3eb50f assets/ow/models/item/bloody_syringe.json
 b0d713a4fcaeee3e3f8c82f5ae5b8d42ccfcf53e assets/ow/models/item/boa_saddle.json
 5869e1756ee114849531dc900bf55f079647575d assets/ow/models/item/boa_shed.json
@@ -176,6 +183,7 @@ fa72e074ec310f3d900e767456f113100289be12 assets/ow/models/item/cooked_whale.json
 1184f114f6e7dd71c8d373c687162b35754da065 assets/ow/models/item/crocodile_scale.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/ow/models/item/crocodile_spawn_egg.json
 34473264640a2d509b554d6bfe035a0abeb86007 assets/ow/models/item/crude_oil.json
+9239fd925ecc8d483862624512694ccf2e7619a8 assets/ow/models/item/crusted_lava_bucket.json
 42ed0644bb8a85ac52b36a4c57a2f51918778c70 assets/ow/models/item/cypress_boat.json
 3126933278ef641f54b62e7dc7e5f7b09dd6ed90 assets/ow/models/item/cypress_button.json
 b23634d3cb54d30e6b52bfbee616a41aaf67ae38 assets/ow/models/item/cypress_chest_boat.json
@@ -207,11 +215,14 @@ e82cbba2d2eb73007227b5adc7843b8ddcbf69f2 assets/ow/models/item/emergency_ejectio
 59537515f54d912647d44d77f628c1836756fb0e assets/ow/models/item/flamingo_feather.json
 f4d4bf4d71ffa06a1609cc2d393b447237b4d2de assets/ow/models/item/fuel_can.json
 e01bde1960c38914323640f158e11f9d6b142bd3 assets/ow/models/item/giant_bone.json
+177892c5eb2eeb6b0ed40ee1b9270d74d800fa2b assets/ow/models/item/giant_tube_worms.json
 78ffa95be1253a9de04bf8a55bc984fb29eadaef assets/ow/models/item/giraffe_hide.json
 e06f256dbfea62f9e3064e6774eb6bbde7b4fe6d assets/ow/models/item/giraffe_platform.json
 48b4a82894a8f1ca9b087c211a40d236fc5cce52 assets/ow/models/item/giraffe_saddle.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/ow/models/item/giraffe_spawn_egg.json
 14b4963a456bc2daaf5ef587d0793c20022e4030 assets/ow/models/item/glowing_kelp.json
+8bf6445f7f0a87b57350b37174b408f1a3939fcb assets/ow/models/item/goblin_shark_saddle.json
+63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/ow/models/item/goblin_shark_spawn_egg.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/ow/models/item/gorilla_spawn_egg.json
 7c175ec28ee345cde55392d10b0846c2b1095598 assets/ow/models/item/hammerhead_shark_head.json
 9f1d6aa77fab2fea5f8b2db35e7995b05ba34281 assets/ow/models/item/hammerhead_shark_saddle.json
@@ -311,6 +322,9 @@ f94892944bf882fbffc77b9d01f152025e6bb4ba assets/ow/models/item/mantis_arm.json
 41ad72e4d465aec64d751126ed1f211cf496eed3 assets/ow/models/item/medal_1.json
 1936813bc6c4ea1c3cc7cd0f365729675030afc1 assets/ow/models/item/medal_2.json
 47888553d069304abe1dd165eec254be5ec30c27 assets/ow/models/item/medal_3.json
+cc2eb8fcfac2bbbe715f7b588a918eb8e1dc0dba assets/ow/models/item/midnight_algae.json
+eacc93303aed54b6bd04a5b739f1ef2bbccd2498 assets/ow/models/item/midnight_anemone.json
+b9f8817017174560382f9bf9339ddeea490aed41 assets/ow/models/item/midnight_flower.json
 ffc12ef77b1fb0afaec9a674aa4fd81a54507af5 assets/ow/models/item/mole_claw.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/ow/models/item/mole_spawn_egg.json
 324b3ea368da077d48184e66cbbfced752cd2ccc assets/ow/models/item/moose_antler.json
@@ -441,12 +455,15 @@ e1f5186e5883a4a61d57d95767913691ed4a14b2 assets/ow/models/item/silent_lights_mod
 6a1bc03b0b45df0719b173ad96f0d6c4e6f892de assets/ow/models/item/sonar_module.json
 bf52fdd4f23cf5082abeafd04007fedc6d0303eb assets/ow/models/item/spider_crab_claw.json
 7ba79ee65999e4ee92d5053a66fc8afcadd7b713 assets/ow/models/item/squirrel_hide.json
+30e0e10deddfcccbaa85bb558519bce4447ae6f7 assets/ow/models/item/steam_purge_module.json
 ade526279c231bc3944fedc04434bb02c9e15cd5 assets/ow/models/item/steel_ingot.json
 88cb16b3596abed1dffc5f5ae241dfe863aa1958 assets/ow/models/item/stinging_filament.json
+46ea528ef4ce925663d6d088aaf374c69f4e7a2a assets/ow/models/item/sulfur_sponge.json
 e9def00c6c9c2a63a57f544374eba5f2ac846839 assets/ow/models/item/syringe_rifle.json
 4a36a16f3aaf53ea593b38beab474341c0819da7 assets/ow/models/item/syringe_rifle_spy_glass.json
 0ecf4c17f3d28a9df9551a7acab6e837774cfe2a assets/ow/models/item/tall_abyssal_algae.json
 8c8e37fed7e8085873c5a51939f2bbe77222335f assets/ow/models/item/tall_abyssal_fern.json
+ced687dc5261d29872767ba680fea33104a6ac6b assets/ow/models/item/tall_midnight_algae.json
 5286d70ad6968374cb0625854e6cc86463624411 assets/ow/models/item/tarantula_leg.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/ow/models/item/tarantula_spawn_egg.json
 26763a0b24875dfe4460c38b9d7396daf3674e59 assets/ow/models/item/terrain_scanner_module.json

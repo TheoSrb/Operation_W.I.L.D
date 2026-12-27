@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_crocodile": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:crocodile"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.predatory_smile.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:crocodile_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.predatory_smile.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_crocodile"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

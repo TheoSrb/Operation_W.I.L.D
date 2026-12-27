@@ -132,6 +132,7 @@
         "weight": 5
       }
     ],
+    "ow:abyss_creature": [],
     "underground_water_creature": [
       {
         "type": "minecraft:glow_squid",

@@ -87,7 +87,7 @@ public class ColossalSquidLightLureGoal extends Goal {
 
     @Nullable
     private SubmarineDecoyEntity findDecoy() {
-        return SubmarineDecoyEntity.nearest(this.squid, OWAttacksConstants.ColossalSquid.LIGHT_LURE_RANGE);
+        return SubmarineDecoyEntity.nearest(this.squid, OWAttacksConstants.ColossalSquid.DECOY_LURE_RANGE);
     }
 
     private void startApproach() {

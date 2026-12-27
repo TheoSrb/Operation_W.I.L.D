@@ -1,0 +1,26 @@
+{
+  "parent": "ow:ow",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.growing_wings.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:condor_glider"
+    },
+    "title": {
+      "translate": "ow.advancements.growing_wings.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

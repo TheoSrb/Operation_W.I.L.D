@@ -4,6 +4,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
 import net.tiew.operationWild.client.OWClientManuscript;
 import net.tiew.operationWild.entity.misc.Submarine;
+import net.tiew.operationWild.item.OWItems;
+import net.tiew.operationWild.manuscript.OWManuscriptLedger;
 import net.tiew.operationWild.manuscript.OWManuscriptVehicles;
 
 import java.util.List;
@@ -33,11 +35,25 @@ final class OWManuscriptVehiclePage extends OWManuscriptChapter {
         return (int) OWManuscriptVehicles.types().stream().filter(OWManuscriptVehiclePage::isOwned).count();
     }
 
-    private static boolean isOwned(EntityType<?> vehicle) {
+    static List<OWManuscriptMark> marks(OWManuscriptScreen book, boolean upgrades) {
+        boolean newVehicle = OWManuscriptVehicles.types().stream().anyMatch(type -> OWClientManuscript.isNewVehicle(OWManuscriptVehicles.id(type)));
+        return List.of(
+                new OWManuscriptMark(OWManuscriptSection.VEHICLES.icon(), OWManuscriptSection.VEHICLES.label(), !upgrades,
+                        upgrades && newVehicle, () -> book.leaf(new OWManuscriptVehiclePage(book), false)),
+                new OWManuscriptMark(OWManuscriptIcon.item(OWItems.HULL_REINFORCEMENT_MODULE_1), OWManuscriptUpgradePage.LABEL, upgrades,
+                        !upgrades && OWClientManuscript.hasNews(OWManuscriptLedger.NEWS_UPGRADE), () -> book.leaf(new OWManuscriptUpgradePage(book), true)));
+    }
+
+    @Override
+    List<OWManuscriptMark> marks() {
+        return marks(book, false);
+    }
+
+    static boolean isOwned(EntityType<?> vehicle) {
         return OWClientManuscript.isVehicleOwned(OWManuscriptVehicles.id(vehicle));
     }
 
-    private static Component name(EntityType<?> vehicle) {
+    static Component name(EntityType<?> vehicle) {
         return isOwned(vehicle) ? vehicle.getDescription() : Component.literal("???");
     }
 

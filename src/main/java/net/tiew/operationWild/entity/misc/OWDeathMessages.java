@@ -42,6 +42,9 @@ public final class OWDeathMessages {
             Map.entry("manta", 2),
             Map.entry("jellyfish", 2),
             Map.entry("hammerhead_shark", 3),
+            Map.entry("goblin_shark", 1),
+            Map.entry("anglerfish", 1),
+            Map.entry("bathynome", 1),
             Map.entry("orangutan", 1),
             Map.entry("mole", 1),
             Map.entry("fennec", 1)

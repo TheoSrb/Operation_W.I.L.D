@@ -1,12 +1,12 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "north": "ow:block/saddler_side",
-    "south": "ow:block/saddler_side",
+    "north": "ow:block/saddler_front",
+    "south": "ow:block/saddler_front",
     "east": "ow:block/saddler_side",
     "west": "ow:block/saddler_side",
     "up": "ow:block/saddler_top",
-    "down": "ow:block/saddler_top",
-    "particle": "ow:block/saddler_side"
+    "down": "ow:block/saddler_bottom",
+    "particle": "ow:block/saddler_front"
   }
 }

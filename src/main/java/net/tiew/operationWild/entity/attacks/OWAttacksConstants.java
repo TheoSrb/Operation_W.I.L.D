@@ -1161,10 +1161,11 @@ public class OWAttacksConstants {
         public static final float NIBBLE_BITE_DAMAGE = 1.0f;
         public static final float NIBBLE_ESCAPE_PROGRESS = 0.85f;
         public static final double STRUGGLE_SEARCH_RADIUS = 48.0;
-        public static final double LIGHT_LURE_RANGE = 80.0;
-        public static final double SILENT_LIGHT_LURE_RANGE = 25.0;
-        public static final double SUBMARINE_DETECT_RANGE = 32.0;
-        public static final double SUBMARINE_TURN_RANGE = 26.0;
+        public static final double LIGHT_LURE_RANGE = 48.0;
+        public static final double SILENT_LIGHT_LURE_RANGE = 12.0;
+        public static final double DECOY_LURE_RANGE = 80.0;
+        public static final double SUBMARINE_DETECT_RANGE = 28.0;
+        public static final double SUBMARINE_TURN_RANGE = 17.0;
         public static final double SUBMARINE_SEIZE_REACH = 5.0;
         public static final int SUBMARINE_LUNGE_MAX_TICKS = 200;
         public static final int SUBMARINE_SEIZE_TICKS = 40;
@@ -1178,12 +1179,15 @@ public class OWAttacksConstants {
         public static final float SUBMARINE_THRASH_DEGREES = 24f;
         public static final int SUBMARINE_DAMAGE_INTERVAL = 20;
         public static final int SUBMARINE_GROWL_INTERVAL = 33;
-        public static final float SUBMARINE_DAMAGE_RATIO = 0.05f;
-        public static final float SUBMARINE_STRIKE_DAMAGE_RATIO = 0.1f;
-        public static final float SUBMARINE_THROW_DAMAGE_RATIO = 0.2f;
+        public static final float SUBMARINE_DAMAGE_RATIO = 0.024f;
+        public static final float SUBMARINE_STRIKE_DAMAGE_RATIO = 0.08f;
+        public static final float SUBMARINE_THROW_DAMAGE_RATIO = 0.12f;
         public static final double SUBMARINE_DIVE_STEP = 14.0;
         public static final int SUBMARINE_COOLDOWN_TICKS = 2400;
         public static final int SUBMARINE_ABANDON_COOLDOWN_TICKS = 600;
+        public static final float STEAM_DAMAGE_RATIO = 0.15f;
+        public static final int STEAM_FLEE_TICKS = 120;
+        public static final double STEAM_RECOIL = 0.9;
 
         public static final float MAELSTROM_ENERGY = 70f;
         public static final int MAELSTROM_TICKS = 60;
@@ -2168,5 +2172,29 @@ public class OWAttacksConstants {
         public static final double COMBO_REACH = 1.9;
         public static final float COMBO_KNOCKBACK = 0.6f;
         public static final float SCYTHES_KNOCKBACK = 1.5f;
+    }
+
+    public static class GoblinShark {
+        public static final double MELEE_REACH = 3.4;
+        public static final int COMBO_WINDOW = 12;
+        public static final int COMBO_TIME_TO_HIT = 10;
+        public static final int COMBO_FINISHER_TIME_TO_HIT = 14;
+        public static final double COMBO_WIDTH = 3.2;
+        public static final double COMBO_HEIGHT = 2.2;
+        public static final double COMBO_REACH = 2.3;
+        public static final float COMBO_KNOCKBACK = 0.35f;
+        public static final float COMBO_FINISHER_KNOCKBACK = 0.6f;
+    }
+
+    public static class Anglerfish {
+        public static final double MELEE_REACH = 1.6;
+        public static final int COMBO_WINDOW = 10;
+        public static final int COMBO_TIME_TO_HIT = 10;
+        public static final int COMBO_FINISHER_TIME_TO_HIT = 18;
+        public static final double COMBO_WIDTH = 1.6;
+        public static final double COMBO_HEIGHT = 1.4;
+        public static final double COMBO_REACH = 1.2;
+        public static final float COMBO_KNOCKBACK = 0.2f;
+        public static final float COMBO_FINISHER_KNOCKBACK = 0.35f;
     }
 }

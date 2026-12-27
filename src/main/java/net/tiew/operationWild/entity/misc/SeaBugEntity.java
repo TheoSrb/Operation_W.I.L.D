@@ -200,11 +200,6 @@ public class SeaBugEntity extends Submarine {
     }
 
     @Override
-    public int getWaypointMaxDistance() {
-        return 500;
-    }
-
-    @Override
     public float getWaypointMinDistance() {
         return 7.0f;
     }
@@ -217,11 +212,6 @@ public class SeaBugEntity extends Submarine {
     @Override
     public float getWaypointMinOpacity() {
         return 0.25f;
-    }
-
-    @Override
-    public float getWaypointDistanceFontScale() {
-        return 0.75f;
     }
 
     @Override

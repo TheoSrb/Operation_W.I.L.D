@@ -233,6 +233,36 @@
       }
     },
     {
+      "constant": "GOBLIN_SHARK_TAMED_ADVANCEMENT",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé un Requin gobelin !"
+      },
+      "id": "ow:jaws_of_the_abyss",
+      "title": {
+        "fr_fr": "Mâchoires des Abysses"
+      }
+    },
+    {
+      "constant": "ANGLERFISH_TAMED_ADVANCEMENT",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé un Poisson-lanterne !"
+      },
+      "id": "ow:light_in_the_dark",
+      "title": {
+        "fr_fr": "Lumière dans le Noir"
+      }
+    },
+    {
+      "constant": "BATHYNOME_TAMED_ADVANCEMENT",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé un Bathynome !"
+      },
+      "id": "ow:armored_backpack",
+      "title": {
+        "fr_fr": "Sac à Dos Blindé"
+      }
+    },
+    {
       "constant": "SLOTH_TAMED_ADVANCEMENT",
       "description": {
         "fr_fr": "Vous avez apprivoisé un Paresseux !"
@@ -331,6 +361,516 @@
       "title": {
         "fr_fr": "Couronne tropicale"
       }
+    },
+    {
+      "constant": "KANGAROO_TAMED_ADVANCEMENT",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé un Kangourou !"
+      },
+      "id": "ow:one_two_punch",
+      "title": {
+        "fr_fr": "Droite, gauche, K.-O. !"
+      }
+    },
+    {
+      "constant": "INTO_THE_UNKNOWN",
+      "description": {
+        "fr_fr": "Vous êtes entré dans une abysse pour la première fois."
+      },
+      "id": "ow:into_the_unknown",
+      "title": {
+        "fr_fr": "Un pas dans l'inconnu"
+      }
+    },
+    {
+      "constant": "BOTTOM_OF_THE_ABYSS",
+      "description": {
+        "fr_fr": "Vous avez visité les abysses biologique, pétrolifère et incandescente."
+      },
+      "id": "ow:bottom_of_the_abyss",
+      "title": {
+        "fr_fr": "Jusqu'au fond du gouffre"
+      }
+    },
+    {
+      "constant": "TRAVEL_LOG",
+      "description": {
+        "fr_fr": "Vous avez visité tous les biomes de surface d'Operation W.I.L.D."
+      },
+      "id": "ow:travel_log",
+      "title": {
+        "fr_fr": "Carnet de voyage"
+      }
+    },
+    {
+      "constant": "ALL_INCLUSIVE_CRUISE",
+      "description": {
+        "fr_fr": "Vous êtes arrivé à destination grâce à la Grande Traversée de votre Baleine."
+      },
+      "id": "ow:all_inclusive_cruise",
+      "title": {
+        "fr_fr": "Croisière tout confort"
+      }
+    },
+    {
+      "constant": "GROWING_WINGS",
+      "description": {
+        "fr_fr": "Vous avez descendu 100 blocs en un seul vol de planeur."
+      },
+      "id": "ow:growing_wings",
+      "title": {
+        "fr_fr": "Pousser des ailes"
+      }
+    },
+    {
+      "constant": "LET_GO_OF_MY_SUBMARINE",
+      "description": {
+        "fr_fr": "Votre sous-marin a survécu à l'étreinte d'un Calamar Colossal."
+      },
+      "id": "ow:let_go_of_my_submarine",
+      "title": {
+        "fr_fr": "Lâche mon sous-marin !"
+      }
+    },
+    {
+      "constant": "NOT_TODAY",
+      "description": {
+        "fr_fr": "Votre Paresseux a remonté le temps pour vous sauver de la mort."
+      },
+      "id": "ow:not_today",
+      "title": {
+        "fr_fr": "Pas aujourd'hui"
+      }
+    },
+    {
+      "constant": "ROOM_WITH_A_VIEW",
+      "description": {
+        "fr_fr": "Vous avez dormi dans un lit posé sur la plateforme d'un animal."
+      },
+      "id": "ow:room_with_a_view",
+      "title": {
+        "fr_fr": "Chambre avec vue"
+      }
+    },
+    {
+      "constant": "BULLSEYE",
+      "description": {
+        "fr_fr": "Vous avez endormi un animal d'un tir sédatif à la tête."
+      },
+      "id": "ow:bullseye",
+      "title": {
+        "fr_fr": "Dans le mille"
+      }
+    },
+    {
+      "constant": "RICOCHET",
+      "description": {
+        "fr_fr": "Vous avez touché 4 cibles d'un seul lancer de boomerang, puis vous l'avez rattrapé."
+      },
+      "id": "ow:ricochet",
+      "title": {
+        "fr_fr": "Ricochet"
+      }
+    },
+    {
+      "constant": "WELL_FILLED_NOTEBOOK",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé toutes les créatures d'Opération W.I.L.D."
+      },
+      "id": "ow:nice_book",
+      "title": {
+        "fr_fr": "Un carnet bien rempli."
+      }
+    },
+    {
+      "constant": "STRENGTH_IN_NUMBERS",
+      "description": {
+        "fr_fr": "Vous avez fondé ou rejoint une tribu."
+      },
+      "id": "ow:strength_in_numbers",
+      "title": {
+        "fr_fr": "L'union fait la force"
+      }
+    },
+    {
+      "constant": "GLORY_TO_THE_ARENA",
+      "description": {
+        "fr_fr": "Votre tribu a remporté un combat d'arène."
+      },
+      "id": "ow:glory_to_the_arena",
+      "title": {
+        "fr_fr": "Gloire à l'arène"
+      }
+    },
+    {
+      "constant": "PEAK_CONDITION",
+      "description": {
+        "fr_fr": "Un de vos animaux a atteint le niveau 50."
+      },
+      "id": "ow:peak_condition",
+      "title": {
+        "fr_fr": "Au sommet de sa forme"
+      }
+    },
+    {
+      "constant": "SLIPPERY",
+      "description": {
+        "fr_fr": "Vous vous êtes débattu jusqu'à échapper à la prise d'un animal."
+      },
+      "id": "ow:slippery",
+      "title": {
+        "fr_fr": "Insaisissable"
+      }
+    },
+    {
+      "constant": "UNLEASHED",
+      "description": {
+        "fr_fr": "Vous avez déclenché l'attaque ultime d'un animal."
+      },
+      "id": "ow:unleashed",
+      "title": {
+        "fr_fr": "Déchaîné"
+      }
+    },
+    {
+      "constant": "MADE_TO_MEASURE",
+      "description": {
+        "fr_fr": "Vous avez fabriqué une selle chez le Sellier."
+      },
+      "id": "ow:made_to_measure",
+      "title": {
+        "fr_fr": "Sur mesure"
+      }
+    },
+    {
+      "constant": "SUNDAY_DIVER",
+      "description": {
+        "fr_fr": "Vous avez réuni un scaphandre primitif complet."
+      },
+      "id": "ow:sunday_diver",
+      "title": {
+        "fr_fr": "Scaphandrier du dimanche"
+      }
+    },
+    {
+      "constant": "EXOSKELETON",
+      "description": {
+        "fr_fr": "Vous avez réuni une armure de chitine complète."
+      },
+      "id": "ow:exoskeleton",
+      "title": {
+        "fr_fr": "Exosquelette"
+      }
+    },
+    {
+      "constant": "CALL_OF_THE_KING",
+      "description": {
+        "fr_fr": "Vous avez fait fuir 5 créatures d'un seul coup de cor royal."
+      },
+      "id": "ow:call_of_the_king",
+      "title": {
+        "fr_fr": "L'appel du roi"
+      }
+    },
+    {
+      "constant": "BLACK_GOLD",
+      "description": {
+        "fr_fr": "Vous avez récolté du pétrole brut."
+      },
+      "id": "ow:black_gold",
+      "title": {
+        "fr_fr": "Or noir"
+      }
+    },
+    {
+      "constant": "STEEL_AGE",
+      "description": {
+        "fr_fr": "Vous avez fabriqué un lingot d'acier."
+      },
+      "id": "ow:steel_age",
+      "title": {
+        "fr_fr": "L'âge de l'acier"
+      }
+    },
+    {
+      "constant": "HOT_EVEN_UNDERWATER",
+      "description": {
+        "fr_fr": "Vous avez rempli un seau de lave encroûtée."
+      },
+      "id": "ow:hot_even_underwater",
+      "title": {
+        "fr_fr": "Brûlant même sous l'eau"
+      }
+    },
+    {
+      "constant": "BLOOD_TEST",
+      "description": {
+        "fr_fr": "Vous avez prélevé le sang d'une créature avec une seringue."
+      },
+      "id": "ow:blood_test",
+      "title": {
+        "fr_fr": "Prise de sang"
+      }
+    },
+    {
+      "constant": "WATCH_YOUR_STEP",
+      "description": {
+        "fr_fr": "Vous avez marché dans un piège à ours."
+      },
+      "id": "ow:watch_your_step",
+      "title": {
+        "fr_fr": "Regarde où tu marches"
+      }
+    },
+    {
+      "constant": "ABOVE_THE_CLOUDS",
+      "description": {
+        "fr_fr": "Vous avez dépassé les nuages à dos de Condor."
+      },
+      "id": "ow:above_the_clouds",
+      "title": {
+        "fr_fr": "Au-dessus des nuages"
+      }
+    },
+    {
+      "constant": "SHOULDER_PERCH",
+      "description": {
+        "fr_fr": "Vous avez porté un compagnon sur vous."
+      },
+      "id": "ow:shoulder_perch",
+      "title": {
+        "fr_fr": "Bien perché"
+      }
+    },
+    {
+      "constant": "STRIKE",
+      "description": {
+        "fr_fr": "Le rocher de votre Gorille a touché 3 cibles d'un coup."
+      },
+      "id": "ow:strike",
+      "title": {
+        "fr_fr": "Strike !"
+      }
+    },
+    {
+      "constant": "NEW_LOOK",
+      "description": {
+        "fr_fr": "Vous avez acheté une apparence pour un de vos animaux."
+      },
+      "id": "ow:new_look",
+      "title": {
+        "fr_fr": "Nouvelle garde-robe"
+      }
+    },
+    {
+      "constant": "HOMEWORK_DONE",
+      "description": {
+        "fr_fr": "Un de vos animaux a terminé une quête quotidienne."
+      },
+      "id": "ow:homework_done",
+      "title": {
+        "fr_fr": "Devoir accompli"
+      }
+    },
+    {
+      "constant": "JONAH",
+      "description": {
+        "fr_fr": "Vous êtes ressorti vivant de la gueule d'une Orque."
+      },
+      "id": "ow:jonah",
+      "title": {
+        "fr_fr": "Jonas"
+      }
+    },
+    {
+      "constant": "LIVING_BATTERY",
+      "description": {
+        "fr_fr": "Votre Méduse a activé un mécanisme de redstone avec son arc électrique."
+      },
+      "id": "ow:living_battery",
+      "title": {
+        "fr_fr": "Pile vivante"
+      }
+    },
+    {
+      "constant": "STOP_THIEF",
+      "description": {
+        "fr_fr": "Un Orang-outan vous a volé l'objet que vous teniez."
+      },
+      "id": "ow:stop_thief",
+      "title": {
+        "fr_fr": "Au voleur !"
+      }
+    },
+    {
+      "constant": "CONTRACT_FULFILLED",
+      "description": {
+        "fr_fr": "Votre Requin-marteau a éliminé la cible de son contrat."
+      },
+      "id": "ow:contract_fulfilled",
+      "title": {
+        "fr_fr": "Contrat rempli"
+      }
+    },
+    {
+      "constant": "HEARTY_MEAL",
+      "description": {
+        "fr_fr": "Votre Boa a tué et avalé une proie d'au moins 20 points de vie."
+      },
+      "id": "ow:hearty_meal",
+      "title": {
+        "fr_fr": "Repas copieux"
+      }
+    },
+    {
+      "constant": "BIRDS_EYE_VIEW",
+      "description": {
+        "fr_fr": "Vous avez vu à travers les yeux de votre Vautour à 100 blocs de votre corps."
+      },
+      "id": "ow:birds_eye_view",
+      "title": {
+        "fr_fr": "À vol d'oiseau"
+      }
+    },
+    {
+      "constant": "NOSE_FOR_TREASURE",
+      "description": {
+        "fr_fr": "Votre Taupe a déterré une trouvaille précieuse."
+      },
+      "id": "ow:nose_for_treasure",
+      "title": {
+        "fr_fr": "Nez creux"
+      }
+    },
+    {
+      "constant": "HONEY_THIEF",
+      "description": {
+        "fr_fr": "Votre Kodiak a vidé une ruche pleine sous vos ordres."
+      },
+      "id": "ow:honey_thief",
+      "title": {
+        "fr_fr": "Voleur de miel"
+      }
+    },
+    {
+      "constant": "CLEAR_THE_WAY",
+      "description": {
+        "fr_fr": "Votre Rhinocéros a renversé 4 cibles en une seule charge."
+      },
+      "id": "ow:clear_the_way",
+      "title": {
+        "fr_fr": "Dégagez le passage !"
+      }
+    },
+    {
+      "constant": "VOLUNTEER_FIREFIGHTER",
+      "description": {
+        "fr_fr": "Vous avez éteint un feu avec la trompe de votre Éléphant."
+      },
+      "id": "ow:volunteer_firefighter",
+      "title": {
+        "fr_fr": "Pompier volontaire"
+      }
+    },
+    {
+      "constant": "WEED_KILLER",
+      "description": {
+        "fr_fr": "Vous avez vaincu l'Impératrice Végétale."
+      },
+      "id": "ow:weed_killer",
+      "title": {
+        "fr_fr": "Désherbage"
+      }
+    },
+    {
+      "constant": "BACK_FROM_THE_DEAD",
+      "description": {
+        "fr_fr": "Vous avez ramené un animal à la vie grâce au rituel de résurrection."
+      },
+      "id": "ow:back_from_the_dead",
+      "title": {
+        "fr_fr": "Retour parmi les vivants"
+      }
+    },
+    {
+      "constant": "TIMBER",
+      "description": {
+        "fr_fr": "Vous avez abattu un arbre d'au moins 30 bûches d'un seul coup de tronçonneuse."
+      },
+      "id": "ow:timber",
+      "title": {
+        "fr_fr": "Ça va tomber !"
+      }
+    },
+    {
+      "constant": "GIANT_ROBOT",
+      "description": {
+        "fr_fr": "Vous avez pris les commandes d'un SeaTitan."
+      },
+      "id": "ow:giant_robot",
+      "title": {
+        "fr_fr": "Robot géant"
+      }
+    },
+    {
+      "constant": "FULLY_LOADED",
+      "description": {
+        "fr_fr": "Vous avez piloté un véhicule dont tous les emplacements de module sont remplis."
+      },
+      "id": "ow:fully_loaded",
+      "title": {
+        "fr_fr": "Toutes options"
+      }
+    },
+    {
+      "constant": "THUNDERSTRUCK",
+      "description": {
+        "fr_fr": "Vous avez étourdi une cible avec la massue électrique primitive."
+      },
+      "id": "ow:thunderstruck",
+      "title": {
+        "fr_fr": "Coup de foudre"
+      }
+    },
+    {
+      "constant": "HEADS_UP",
+      "description": {
+        "fr_fr": "Vous avez survécu à la chute d'un rocher dans l'abysse pétrolifère."
+      },
+      "id": "ow:heads_up",
+      "title": {
+        "fr_fr": "Attention à la tête"
+      }
+    },
+    {
+      "constant": "OVERRIPE",
+      "description": {
+        "fr_fr": "Vous avez mangé une banane trop mûre."
+      },
+      "id": "ow:overripe",
+      "title": {
+        "fr_fr": "Trop tard"
+      }
+    },
+    {
+      "constant": "FENDER_BENDER",
+      "description": {
+        "fr_fr": "Vous avez percuté un obstacle avec votre sous-marin."
+      },
+      "id": "ow:fender_bender",
+      "title": {
+        "fr_fr": "Constat à l'amiable"
+      }
+    },
+    {
+      "constant": "MISSION_ACCOMPLISHED",
+      "description": {
+        "fr_fr": "Vous avez terminé une expédition."
+      },
+      "id": "ow:mission_accomplished",
+      "title": {
+        "fr_fr": "Mission accomplie"
+      }
     }
   ],
   "blocks": [
@@ -360,7 +900,7 @@
       "friction": 0.6,
       "id": "ow:abyssal_kelp",
       "names": {
-        "fr_fr": "Algue abyssale"
+        "fr_fr": "Laminaire abyssale"
       },
       "translation_key": "block.ow.abyssal_kelp"
     },
@@ -370,7 +910,7 @@
       "friction": 0.6,
       "id": "ow:glowing_kelp",
       "names": {
-        "fr_fr": "Algue abyssale luminescente"
+        "fr_fr": "Laminaire à braises"
       },
       "translation_key": "block.ow.glowing_kelp"
     },
@@ -380,7 +920,7 @@
       "friction": 0.6,
       "id": "ow:abyssal_algae",
       "names": {
-        "fr_fr": "Petite algue abyssale"
+        "fr_fr": "Herbe des fonds"
       },
       "translation_key": "block.ow.abyssal_algae"
     },
@@ -390,7 +930,7 @@
       "friction": 0.6,
       "id": "ow:abyssal_fern",
       "names": {
-        "fr_fr": "Fougère abyssale"
+        "fr_fr": "Fougère des ombres"
       },
       "translation_key": "block.ow.abyssal_fern"
     },
@@ -400,7 +940,7 @@
       "friction": 0.6,
       "id": "ow:tall_abyssal_algae",
       "names": {
-        "fr_fr": "Grande algue abyssale"
+        "fr_fr": "Vrille des suies"
       },
       "translation_key": "block.ow.tall_abyssal_algae"
     },
@@ -410,7 +950,7 @@
       "friction": 0.6,
       "id": "ow:tall_abyssal_fern",
       "names": {
-        "fr_fr": "Grande fougère abyssale"
+        "fr_fr": "Fougère des suies"
       },
       "translation_key": "block.ow.tall_abyssal_fern"
     },
@@ -420,7 +960,7 @@
       "friction": 0.6,
       "id": "ow:abyssal_flower",
       "names": {
-        "fr_fr": "Fleur abyssale"
+        "fr_fr": "Cœur-de-sang"
       },
       "translation_key": "block.ow.abyssal_flower"
     },
@@ -430,7 +970,7 @@
       "friction": 0.6,
       "id": "ow:abyssal_mushroom",
       "names": {
-        "fr_fr": "Champignon abyssal"
+        "fr_fr": "Champignon spectral"
       },
       "translation_key": "block.ow.abyssal_mushroom"
     },
@@ -767,6 +1307,206 @@
         "fr_fr": "Fumée toxique"
       },
       "translation_key": "block.ow.toxic_mist"
+    },
+    {
+      "class": "AbyssalLavaBlock",
+      "explosion_resistance": 100.0,
+      "friction": 0.6,
+      "id": "ow:abyssal_lava",
+      "names": {
+        "fr_fr": "Lave encroûtée"
+      },
+      "translation_key": "block.ow.abyssal_lava"
+    },
+    {
+      "class": "Block",
+      "explosion_resistance": 6.0,
+      "friction": 0.6,
+      "id": "ow:scorched_rock",
+      "names": {
+        "fr_fr": "Roche calcinée"
+      },
+      "translation_key": "block.ow.scorched_rock"
+    },
+    {
+      "class": "IncandescentRockBlock",
+      "explosion_resistance": 6.0,
+      "friction": 0.6,
+      "id": "ow:incandescent_rock",
+      "names": {
+        "fr_fr": "Roche incandescente"
+      },
+      "translation_key": "block.ow.incandescent_rock"
+    },
+    {
+      "class": "Block",
+      "explosion_resistance": 0.3,
+      "friction": 0.6,
+      "id": "ow:abyssal_moss",
+      "names": {
+        "fr_fr": "Mousse abyssale"
+      },
+      "translation_key": "block.ow.abyssal_moss"
+    },
+    {
+      "class": "GlowLichenBlock",
+      "explosion_resistance": 0.1,
+      "friction": 0.6,
+      "id": "ow:abyssal_moss_veil",
+      "names": {
+        "fr_fr": "Voile de mousse abyssale"
+      },
+      "translation_key": "block.ow.abyssal_moss_veil"
+    },
+    {
+      "class": "AbyssalTendonBlock",
+      "explosion_resistance": 1.2,
+      "friction": 0.6,
+      "id": "ow:abyssal_tendon",
+      "names": {
+        "fr_fr": "Tendon abyssal"
+      },
+      "translation_key": "block.ow.abyssal_tendon"
+    },
+    {
+      "class": "BlackSmokerBlock",
+      "explosion_resistance": 6.0,
+      "friction": 0.6,
+      "id": "ow:black_smoker",
+      "names": {
+        "fr_fr": "Fumeur noir"
+      },
+      "translation_key": "block.ow.black_smoker"
+    },
+    {
+      "class": "OWTallAlgaeBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:giant_tube_worms",
+      "names": {
+        "fr_fr": "Vers tubicoles géants"
+      },
+      "translation_key": "block.ow.giant_tube_worms"
+    },
+    {
+      "class": "AbyssalPlantBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:blazing_coral",
+      "names": {
+        "fr_fr": "Corail ardent"
+      },
+      "translation_key": "block.ow.blazing_coral"
+    },
+    {
+      "class": "AbyssalPlantBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:sulfur_sponge",
+      "names": {
+        "fr_fr": "Éponge de soufre"
+      },
+      "translation_key": "block.ow.sulfur_sponge"
+    },
+    {
+      "class": "MidnightVaporBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:midnight_vapor",
+      "names": {
+        "fr_fr": "Vapeur de minuit"
+      },
+      "translation_key": "block.ow.midnight_vapor"
+    },
+    {
+      "class": "Block",
+      "explosion_resistance": 6.0,
+      "friction": 0.6,
+      "id": "ow:midnight_rock",
+      "names": {
+        "fr_fr": "Roche de minuit"
+      },
+      "translation_key": "block.ow.midnight_rock"
+    },
+    {
+      "class": "Block",
+      "explosion_resistance": 0.4,
+      "friction": 0.6,
+      "id": "ow:violet_midnight_mushroom_block",
+      "names": {
+        "fr_fr": "Bloc de champignon de minuit indigo"
+      },
+      "translation_key": "block.ow.violet_midnight_mushroom_block"
+    },
+    {
+      "class": "Block",
+      "explosion_resistance": 0.4,
+      "friction": 0.6,
+      "id": "ow:pink_midnight_mushroom_block",
+      "names": {
+        "fr_fr": "Bloc de champignon de minuit prune"
+      },
+      "translation_key": "block.ow.pink_midnight_mushroom_block"
+    },
+    {
+      "class": "Block",
+      "explosion_resistance": 0.4,
+      "friction": 0.6,
+      "id": "ow:midnight_mushroom_gills",
+      "names": {
+        "fr_fr": "Lamelles de champignon de minuit"
+      },
+      "translation_key": "block.ow.midnight_mushroom_gills"
+    },
+    {
+      "class": "Block",
+      "explosion_resistance": 0.6,
+      "friction": 0.6,
+      "id": "ow:midnight_mushroom_stem",
+      "names": {
+        "fr_fr": "Pied de champignon de minuit"
+      },
+      "translation_key": "block.ow.midnight_mushroom_stem"
+    },
+    {
+      "class": "MidnightAlgaeBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:midnight_algae",
+      "names": {
+        "fr_fr": "Rideau de minuit"
+      },
+      "translation_key": "block.ow.midnight_algae"
+    },
+    {
+      "class": "OWTallAlgaeBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:tall_midnight_algae",
+      "names": {
+        "fr_fr": "Plume de minuit"
+      },
+      "translation_key": "block.ow.tall_midnight_algae"
+    },
+    {
+      "class": "AbyssalPlantBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:midnight_anemone",
+      "names": {
+        "fr_fr": "Orgue de minuit"
+      },
+      "translation_key": "block.ow.midnight_anemone"
+    },
+    {
+      "class": "AbyssalPlantBlock",
+      "explosion_resistance": 0.0,
+      "friction": 0.6,
+      "id": "ow:midnight_flower",
+      "names": {
+        "fr_fr": "Lys de minuit"
+      },
+      "translation_key": "block.ow.midnight_flower"
     },
     {
       "class": "SaddlerBlock",
@@ -2299,6 +3039,16 @@
       "translation_key": "block.ow.date_cluster"
     },
     {
+      "class": "DragonFruitBlock",
+      "explosion_resistance": 0.4,
+      "friction": 0.6,
+      "id": "ow:dragon_fruit",
+      "names": {
+        "fr_fr": "Fruit du dragon"
+      },
+      "translation_key": "block.ow.dragon_fruit"
+    },
+    {
       "class": "OWFlammableRotatedPillarBlock",
       "explosion_resistance": 2.0,
       "friction": 0.6,
@@ -3397,9 +4147,9 @@
         "created": "2026-11-13T18:47:02.5023786+01:00",
         "created_date": "2026-11-13",
         "file": "src/main/java/net/tiew/operationWild/entity/bosses/PlantEmpressEntity.java",
-        "last_modified": "2026-12-24T17:17:22.9912308+01:00",
-        "last_modified_date": "2026-12-24",
-        "size_bytes": 60425
+        "last_modified": "2026-12-27T15:52:43.9881786+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 60817
       },
       "id": "ow:plant_empress",
       "names": {
@@ -5457,6 +6207,12 @@
               "items": [
                 "ow:plant_fiber"
               ]
+            },
+            {
+              "count": 5,
+              "items": [
+                "ow:keratin"
+              ]
             }
           ],
           "needs_colors": false,
@@ -6241,9 +6997,9 @@
         "created": "2026-12-05T14:26:39.552817+01:00",
         "created_date": "2026-12-05",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/KodiakEntity.java",
-        "last_modified": "2026-12-25T18:05:24.1496512+01:00",
-        "last_modified_date": "2026-12-25",
-        "size_bytes": 77705
+        "last_modified": "2026-12-27T15:52:43.9862902+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 77864
       },
       "id": "ow:kodiak",
       "loot": {
@@ -9083,6 +9839,12 @@
               "items": [
                 "ow:plant_fiber"
               ]
+            },
+            {
+              "count": 7,
+              "items": [
+                "ow:keratin"
+              ]
             }
           ],
           "needs_colors": false,
@@ -9663,9 +10425,9 @@
         "created": "2026-12-04T17:53:23.6712886+01:00",
         "created_date": "2026-12-04",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/BoaEntity.java",
-        "last_modified": "2026-12-04T18:09:45.2022078+01:00",
-        "last_modified_date": "2026-12-04",
-        "size_bytes": 62893
+        "last_modified": "2026-12-27T15:52:43.9857796+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 63256
       },
       "id": "ow:boa",
       "loot": {
@@ -11326,9 +12088,9 @@
         "created": "2026-12-11T17:38:14.6153633+01:00",
         "created_date": "2026-12-11",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/OrcaEntity.java",
-        "last_modified": "2026-12-25T18:05:39.9931978+01:00",
-        "last_modified_date": "2026-12-25",
-        "size_bytes": 102821
+        "last_modified": "2026-12-27T15:52:43.9847743+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 102978
       },
       "id": "ow:orca",
       "loot": {
@@ -12298,9 +13060,9 @@
         "created": "2026-12-04T17:51:38.9223221+01:00",
         "created_date": "2026-12-04",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/ElephantEntity.java",
-        "last_modified": "2026-12-25T18:05:39.9826008+01:00",
-        "last_modified_date": "2026-12-25",
-        "size_bytes": 139866
+        "last_modified": "2026-12-27T16:13:48.1106724+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 140224
       },
       "id": "ow:elephant",
       "loot": {
@@ -13362,9 +14124,9 @@
         "created": "2026-12-06T18:39:35.4781508+01:00",
         "created_date": "2026-12-06",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/KangarooEntity.java",
-        "last_modified": "2026-12-26T12:10:06.3729607+01:00",
-        "last_modified_date": "2026-12-26",
-        "size_bytes": 73873
+        "last_modified": "2026-12-27T15:41:41.2615501+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 73876
       },
       "id": "ow:kangaroo",
       "loot": {
@@ -13575,7 +14337,7 @@
         }
       ],
       "taming": {
-        "advancement": "ow:wild_meow",
+        "advancement": "ow:one_two_punch",
         "breakout": {
           "babies_break": false,
           "below_percent": 80,
@@ -27640,6 +28402,12 @@
               "items": [
                 "ow:plant_fiber"
               ]
+            },
+            {
+              "count": 10,
+              "items": [
+                "ow:chitin"
+              ]
             }
           ],
           "needs_colors": false,
@@ -28219,9 +28987,9 @@
         "created": "2026-12-02T16:59:02.6805027+01:00",
         "created_date": "2026-12-02",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/RhinocerosEntity.java",
-        "last_modified": "2026-12-26T12:10:06.3688968+01:00",
-        "last_modified_date": "2026-12-26",
-        "size_bytes": 73805
+        "last_modified": "2026-12-27T15:52:43.9872957+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 74124
       },
       "id": "ow:rhinoceros",
       "loot": {
@@ -31207,9 +31975,9 @@
         "created": "2026-12-02T21:43:15.0863401+01:00",
         "created_date": "2026-12-02",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/flying/VultureEntity.java",
-        "last_modified": "2026-12-25T18:05:39.9921926+01:00",
-        "last_modified_date": "2026-12-25",
-        "size_bytes": 74717
+        "last_modified": "2026-12-27T15:52:43.9862902+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 74957
       },
       "id": "ow:vulture",
       "loot": {
@@ -34961,6 +35729,12 @@
               "items": [
                 "ow:plant_fiber"
               ]
+            },
+            {
+              "count": 5,
+              "items": [
+                "ow:keratin"
+              ]
             }
           ],
           "needs_colors": false,
@@ -35149,6 +35923,7 @@
       },
       "attack_constants": {
         "COMBO_STRIKE_ENERGY": 10.0,
+        "DECOY_LURE_RANGE": 80.0,
         "GRAB_AIM_MAX_TICKS": 200,
         "GRAB_AIM_RANGE_SLACK": 1.25,
         "GRAB_CATCH_TICK": 7,
@@ -35188,7 +35963,7 @@
         "INK_RADIUS": 16.0,
         "INK_SPEED_BONUS": 0.8,
         "INK_SPEED_TICKS": 160,
-        "LIGHT_LURE_RANGE": 80.0,
+        "LIGHT_LURE_RANGE": 48.0,
         "MAELSTROM_DAMAGE_RATIO": 0.3,
         "MAELSTROM_ENERGY": 70.0,
         "MAELSTROM_FIRST_PULSE": 14,
@@ -35201,23 +35976,29 @@
         "NIBBLE_BITE_INTERVAL": 5,
         "NIBBLE_ESCAPE_PROGRESS": 0.85,
         "NIBBLE_TICKS": 20,
-        "SEABUG_COOLDOWN_TICKS": 2400,
-        "SEABUG_DAMAGE_INTERVAL": 20,
-        "SEABUG_DAMAGE_RATIO": 0.05,
-        "SEABUG_DETECT_RANGE": 28.0,
-        "SEABUG_DIVE_STEP": 14.0,
-        "SEABUG_JUMPSCARE_TICKS": 30,
-        "SEABUG_LUNGE_MAX_TICKS": 200,
-        "SEABUG_RELEASE_PUSH": 0.9,
-        "SEABUG_SEIZE_REACH": 5.0,
-        "SEABUG_SHAKE_TICKS": 200,
-        "SEABUG_STRIKE_DAMAGE_RATIO": 0.1,
-        "SEABUG_STRIKE_TICK": 13,
-        "SEABUG_THRASH_DEGREES": 19.0,
-        "SEABUG_THRASH_PERIOD": 25,
-        "SEABUG_TURN_RANGE": 12.0,
-        "SILENT_LIGHT_LURE_RANGE": 25.0,
+        "SILENT_LIGHT_LURE_RANGE": 12.0,
         "STRUGGLE_SEARCH_RADIUS": 48.0,
+        "SUBMARINE_ABANDON_COOLDOWN_TICKS": 600,
+        "SUBMARINE_COOLDOWN_TICKS": 2400,
+        "SUBMARINE_DAMAGE_INTERVAL": 20,
+        "SUBMARINE_DAMAGE_RATIO": 0.024,
+        "SUBMARINE_DETECT_RANGE": 28.0,
+        "SUBMARINE_DIVE_STEP": 14.0,
+        "SUBMARINE_FINALE_STRIKE_TICK": 32,
+        "SUBMARINE_FINALE_TICKS": 64,
+        "SUBMARINE_GROWL_INTERVAL": 33,
+        "SUBMARINE_LUNGE_MAX_TICKS": 200,
+        "SUBMARINE_SECOND_STRIKE_TICK": 26,
+        "SUBMARINE_SEIZE_REACH": 5.0,
+        "SUBMARINE_SEIZE_TICKS": 40,
+        "SUBMARINE_SHAKE_TICKS": 100,
+        "SUBMARINE_STRIKE_DAMAGE_RATIO": 0.08,
+        "SUBMARINE_STRIKE_TICK": 13,
+        "SUBMARINE_THRASH_DEGREES": 24.0,
+        "SUBMARINE_THRASH_PERIOD": 25,
+        "SUBMARINE_THROW_DAMAGE_RATIO": 0.12,
+        "SUBMARINE_THROW_TICK": 51,
+        "SUBMARINE_TURN_RANGE": 17.0,
         "TURN_BACK_IDLE_TICKS": 60,
         "TURN_BACK_MOVE_GRACE_TICKS": 6,
         "TURN_TICKS": 26,
@@ -35325,16 +36106,6 @@
             "seconds": 0.5833
           },
           {
-            "looping": false,
-            "name": "DEFINITION",
-            "seconds": 1.5
-          },
-          {
-            "looping": true,
-            "name": "DEFINITION",
-            "seconds": 1.25
-          },
-          {
             "looping": true,
             "name": "DEFINITION",
             "seconds": 6.0
@@ -35428,6 +36199,21 @@
             "looping": false,
             "name": "DEFINITION",
             "seconds": 2.0
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 2.0
+          },
+          {
+            "looping": true,
+            "name": "DEFINITION",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "DEFINITION",
+            "seconds": 3.2
           }
         ],
         "layers": [
@@ -35450,12 +36236,13 @@
         "GRAB_PULL": 3,
         "GRAB_RELEASE": 5,
         "MAX_SOMNOLENCE": 7000,
-        "SEABUG_JUMPSCARE": 2,
-        "SEABUG_LUNGE": 1,
-        "SEABUG_NONE": 0,
-        "SEABUG_SHAKE": 3,
         "SOMNOLENCE_LOSS_INTERVAL": 3,
         "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 3,
+        "SUBMARINE_FINALE": 4,
+        "SUBMARINE_LUNGE": 1,
+        "SUBMARINE_NONE": 0,
+        "SUBMARINE_SEIZE": 2,
+        "SUBMARINE_SHAKE": 3,
         "TAMING_EXPERIENCE": 500.0,
         "TIP_COUNT": 10
       },
@@ -35551,12 +36338,12 @@
         "walk_speed_blocks_per_second": 3.4000000000000004
       },
       "history": {
-        "created": "2026-12-25T17:31:56.0162498+01:00",
-        "created_date": "2026-12-25",
+        "created": "2026-12-26T22:57:30.853624+01:00",
+        "created_date": "2026-12-26",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/ColossalSquidEntity.java",
-        "last_modified": "2026-12-26T12:10:06.3719555+01:00",
-        "last_modified_date": "2026-12-26",
-        "size_bytes": 114064
+        "last_modified": "2026-12-27T15:52:43.9842674+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 118741
       },
       "id": "ow:colossal_squid",
       "loot": {
@@ -36424,6 +37211,12 @@
               "items": [
                 "ow:plant_fiber"
               ]
+            },
+            {
+              "count": 16,
+              "items": [
+                "ow:chitin"
+              ]
             }
           ],
           "needs_colors": false,
@@ -36457,7 +37250,6 @@
         "textures/entity/colossal_squid/colossal_squid_bloody_stage_2.png",
         "textures/entity/colossal_squid/colossal_squid_default.png",
         "textures/entity/colossal_squid/colossal_squid_eyes_default.png",
-        "textures/entity/colossal_squid/colossal_squid_maw.png",
         "textures/entity/colossal_squid/colossal_squid_saddle.png",
         "textures/entity/colossal_squid/skins/colossal_squid_skin_gold.png",
         "textures/entity/colossal_squid/skins/colossal_squid_skin_gold_glowing.png",
@@ -36498,7 +37290,7 @@
       ],
       "wild_behaviors": [
         "ColossalSquidLightLureGoal",
-        "ColossalSquidSeabugAmbushGoal",
+        "ColossalSquidSubmarineAmbushGoal",
         "ColossalSquidWanderGoal",
         "ColossalSquidWildGrabGoal"
       ]
@@ -36932,9 +37724,9 @@
         "created": "2026-12-12T22:01:50.3069301+01:00",
         "created_date": "2026-12-12",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/WhaleEntity.java",
-        "last_modified": "2026-12-26T12:10:06.3704263+01:00",
-        "last_modified_date": "2026-12-26",
-        "size_bytes": 73168
+        "last_modified": "2026-12-27T15:41:41.2625536+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 73420
       },
       "id": "ow:whale",
       "loot": {
@@ -37830,6 +38622,12 @@
               "count": 42,
               "items": [
                 "ow:plant_fiber"
+              ]
+            },
+            {
+              "count": 10,
+              "items": [
+                "ow:keratin"
               ]
             }
           ],
@@ -39113,6 +39911,12 @@
               "count": 18,
               "items": [
                 "ow:plant_fiber"
+              ]
+            },
+            {
+              "count": 5,
+              "items": [
+                "ow:chitin"
               ]
             }
           ],
@@ -40773,9 +41577,9 @@
         "created": "2026-12-24T16:04:36.136252+01:00",
         "created_date": "2026-12-24",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/JellyfishEntity.java",
-        "last_modified": "2026-12-25T18:05:24.1790117+01:00",
-        "last_modified_date": "2026-12-25",
-        "size_bytes": 65654
+        "last_modified": "2026-12-27T15:52:43.9847743+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 65981
       },
       "id": "ow:jellyfish",
       "loot": {
@@ -43714,9 +44518,9 @@
         "created": "2026-12-11T17:54:18.2048498+01:00",
         "created_date": "2026-12-11",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/OrangutanEntity.java",
-        "last_modified": "2026-12-26T12:10:06.3643544+01:00",
-        "last_modified_date": "2026-12-26",
-        "size_bytes": 85537
+        "last_modified": "2026-12-27T15:52:43.9847743+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 85671
       },
       "id": "ow:orangutan",
       "loot": {
@@ -45080,9 +45884,9 @@
         "created": "2026-12-24T16:04:36.1583679+01:00",
         "created_date": "2026-12-24",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/MoleEntity.java",
-        "last_modified": "2026-12-25T18:05:39.9800899+01:00",
-        "last_modified_date": "2026-12-25",
-        "size_bytes": 109228
+        "last_modified": "2026-12-27T15:52:43.9862902+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 109518
       },
       "id": "ow:mole",
       "loot": {
@@ -48420,9 +49224,9 @@
         "created": "2026-12-03T21:17:51.740195+01:00",
         "created_date": "2026-12-03",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/HammerheadSharkEntity.java",
-        "last_modified": "2026-12-26T12:10:06.3648807+01:00",
-        "last_modified_date": "2026-12-26",
-        "size_bytes": 58038
+        "last_modified": "2026-12-27T15:52:43.9847743+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 58215
       },
       "id": "ow:hammerhead_shark",
       "loot": {
@@ -49314,6 +50118,12 @@
               "items": [
                 "ow:plant_fiber"
               ]
+            },
+            {
+              "count": 7,
+              "items": [
+                "ow:chitin"
+              ]
             }
           ],
           "needs_colors": false,
@@ -49428,6 +50238,3240 @@
           "ordinal": 2
         }
       ]
+    },
+    {
+      "abilities": {
+        "cards": [
+          {
+            "desc": {
+              "key": "ow.attacks.goblin_shark.secondary.desc",
+              "plain": "Attaque à venir, encore vide.",
+              "translations": {
+                "fr_fr": "Attaque à venir, encore vide."
+              }
+            },
+            "slug": "secondary",
+            "title": {
+              "key": "ow.attacks.goblin_shark.secondary.title",
+              "plain": "Attaque à venir",
+              "translations": {
+                "fr_fr": "Attaque à venir"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.goblin_shark.ultimate.desc",
+              "plain": "Ultime à venir, encore verrouillé.",
+              "translations": {
+                "fr_fr": "Ultime à venir, encore verrouillé."
+              }
+            },
+            "slug": "ultimate",
+            "title": {
+              "key": "ow.attacks.goblin_shark.ultimate.title",
+              "plain": "Ultime à venir",
+              "translations": {
+                "fr_fr": "Ultime à venir"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.goblin_shark.combo.desc",
+              "plain": "Votre requin gobelin mord toutes les %s s : %s dégâts par coup. Deux morsures rapides, puis les mâchoires jaillissent et projettent la proie.",
+              "translations": {
+                "fr_fr": "Votre requin gobelin mord toutes les %s s : %s dégâts par coup. Deux morsures rapides, puis les mâchoires jaillissent et projettent la proie."
+              }
+            },
+            "slug": "combo",
+            "title": {
+              "key": "ow.attacks.goblin_shark.combo.title",
+              "plain": "Mâchoires Catapultes",
+              "translations": {
+                "fr_fr": "Mâchoires Catapultes"
+              }
+            }
+          }
+        ]
+      },
+      "attack_constants": {
+        "COMBO_FINISHER_KNOCKBACK": 0.6,
+        "COMBO_FINISHER_TIME_TO_HIT": 14,
+        "COMBO_HEIGHT": 2.2,
+        "COMBO_KNOCKBACK": 0.35,
+        "COMBO_REACH": 2.3,
+        "COMBO_TIME_TO_HIT": 10,
+        "COMBO_WIDTH": 3.2,
+        "COMBO_WINDOW": 12,
+        "MELEE_REACH": 3.4
+      },
+      "attributes": {
+        "minecraft:generic.armor": 0.0,
+        "minecraft:generic.armor_toughness": 0.0,
+        "minecraft:generic.attack_damage": 10.0,
+        "minecraft:generic.attack_knockback": 0.0,
+        "minecraft:generic.burning_time": 1.0,
+        "minecraft:generic.explosion_knockback_resistance": 0.0,
+        "minecraft:generic.fall_damage_multiplier": 1.0,
+        "minecraft:generic.follow_range": 36.0,
+        "minecraft:generic.gravity": 0.08,
+        "minecraft:generic.jump_strength": 0.41999998688697815,
+        "minecraft:generic.knockback_resistance": 0.5,
+        "minecraft:generic.max_absorption": 0.0,
+        "minecraft:generic.max_health": 42.0,
+        "minecraft:generic.movement_efficiency": 0.0,
+        "minecraft:generic.movement_speed": 0.2,
+        "minecraft:generic.oxygen_bonus": 0.0,
+        "minecraft:generic.safe_fall_distance": 3.0,
+        "minecraft:generic.scale": 1.0,
+        "minecraft:generic.step_height": 0.6,
+        "minecraft:generic.water_movement_efficiency": 0.0,
+        "neoforge:nametag_distance": 64.0,
+        "neoforge:swim_speed": 1.0
+      },
+      "class": "net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity",
+      "classification": {
+        "boss": false,
+        "family": "aquatic",
+        "friendly": true,
+        "hierarchy": [
+          "GoblinSharkEntity",
+          "AbyssPredatorEntity",
+          "OWWaterEntity",
+          "OWEntity",
+          "TamableAnimal",
+          "Animal",
+          "AgeableMob",
+          "PathfinderMob",
+          "Mob",
+          "LivingEntity",
+          "Entity",
+          "AttachmentHolder"
+        ],
+        "interfaces": [
+          "IOWRideable"
+        ],
+        "max_instances_per_chunk": 40,
+        "mob_category": "ow:abyss_creature",
+        "persistent": false
+      },
+      "client": {
+        "animations": [
+          {
+            "looping": true,
+            "name": "MISC_IDLE",
+            "seconds": 4.5
+          },
+          {
+            "looping": true,
+            "name": "MOVE_SWIM",
+            "seconds": 1.6667
+          },
+          {
+            "looping": true,
+            "name": "MOVE_SWIM_FAST",
+            "seconds": 0.8333
+          },
+          {
+            "looping": true,
+            "name": "MOVE_SWIM_FAST_BITE",
+            "seconds": 1.6667
+          },
+          {
+            "looping": false,
+            "name": "MISC_SCAN",
+            "seconds": 4.0
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE",
+            "seconds": 1.125
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_2",
+            "seconds": 1.125
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_3",
+            "seconds": 1.6667
+          },
+          {
+            "looping": true,
+            "name": "MISC_FLOP",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_FALL",
+            "seconds": 2.5
+          },
+          {
+            "looping": true,
+            "name": "SEDATED_REST",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_WAKE",
+            "seconds": 1.9167
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_FALL_LAND",
+            "seconds": 1.8333
+          },
+          {
+            "looping": true,
+            "name": "SEDATED_REST_LAND",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_WAKE_LAND",
+            "seconds": 1.9167
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_SIT",
+            "seconds": 1.4167
+          },
+          {
+            "looping": true,
+            "name": "SIT",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_SIT_IDLE",
+            "seconds": 1.1667
+          }
+        ],
+        "layers": [
+          "GoblinSharkLayer"
+        ],
+        "model": "GoblinSharkModel",
+        "renderer": "GoblinSharkRenderer"
+      },
+      "constants": {
+        "BASE_DAMAGE": 10.0,
+        "BASE_HEALTH": 42.0,
+        "BASE_SPEED": 0.2,
+        "ENTITY_COLOR": 11897484,
+        "FOOD_WANTED_MAX": 13,
+        "FOOD_WANTED_MIN": 9,
+        "MAX_SOMNOLENCE": 4200,
+        "SOMNOLENCE_LOSS_INTERVAL": 2,
+        "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 4,
+        "TAMING_EXPERIENCE": 180.0
+      },
+      "crafting_uses": [
+        {
+          "type": "minecraft:crafting_shaped",
+          "id": "ow:bear_trap",
+          "ingredients": [
+            "minecraft:iron_ingot",
+            "minecraft:redstone",
+            "ow:predator_tooth"
+          ],
+          "result": "ow:bear_trap",
+          "result_count": 1
+        },
+        {
+          "type": "minecraft:crafting_shaped",
+          "id": "ow:primitive_spear",
+          "ingredients": [
+            "ow:predator_tooth",
+            "minecraft:stick",
+            "ow:tiger_fur"
+          ],
+          "result": "ow:primitive_spear",
+          "result_count": 1,
+          "result_names": {
+            "fr_fr": "Lance primitive"
+          }
+        },
+        {
+          "type": "minecraft:crafting_shaped",
+          "id": "ow:reptilian_dagger",
+          "ingredients": [
+            "ow:crocodile_scale",
+            "ow:predator_tooth"
+          ],
+          "result": "ow:reptilian_dagger",
+          "result_count": 1,
+          "result_names": {
+            "fr_fr": "Dague reptilienne"
+          }
+        },
+        {
+          "type": "minecraft:crafting_shaped",
+          "id": "ow:venomous_tooth",
+          "ingredients": [
+            "ow:predator_tooth",
+            "ow:venomous_glands"
+          ],
+          "result": "ow:venomous_tooth",
+          "result_count": 1,
+          "result_names": {
+            "fr_fr": "Dent envenimée"
+          }
+        }
+      ],
+      "gameplay": {
+        "allows_unowned_piloting": false,
+        "archetype": {
+          "damage_multiplier": 1.1,
+          "energy_multiplier": 1.0,
+          "health_multiplier": 0.9,
+          "name": "MARAUDER",
+          "speed_multiplier": 1.25
+        },
+        "arena_terrain_mask": 2,
+        "bank_max_angle": 36.0,
+        "can_lean": false,
+        "category": {
+          "id": "fighter",
+          "name": "FIGHTER"
+        },
+        "combo_pause_delay": 2,
+        "default_skin_index": 0,
+        "diet": {
+          "name": "CARNIVOROUS",
+          "saturation_multiplier": 1.0
+        },
+        "entity_color": 11897484,
+        "entity_color_hex": "#B58A8C",
+        "fights_in_arena": true,
+        "follow_owner_speed_factor": 5.0,
+        "initial_variant": 0,
+        "max_depth": 400,
+        "mounted_speed_blocks_per_second": 5.714285714285714,
+        "nap_particle_forward": 1.25,
+        "nap_particle_height": 1.15,
+        "pitch_max_angle": 50.0,
+        "prefers_cooked_meat": false,
+        "prefers_raw_meat": true,
+        "prefers_vegetables": false,
+        "rider_camera_follows_body_tilt": false,
+        "rider_seat_frame_accurate": true,
+        "rolling_figure": false,
+        "secondary_attack_count": 1,
+        "secondary_cooldown_ticks": 0,
+        "taming_experience": 180.0,
+        "teleports_to_owner": false,
+        "temperament": "AGGRESSIVE",
+        "theoretical_scale": 12.0,
+        "unresolved": [
+          "getRotationSpeed",
+          "maxUpStep",
+          "getDefaultGravity"
+        ],
+        "walk_speed_blocks_per_second": 4.0
+      },
+      "history": {
+        "created": "2026-12-27T15:44:37.0232958+01:00",
+        "created_date": "2026-12-27",
+        "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/GoblinSharkEntity.java",
+        "last_modified": "2026-12-27T16:15:05.2215197+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 14662
+      },
+      "id": "ow:goblin_shark",
+      "loot": {
+        "drops": [
+          {
+            "item": "ow:predator_tooth",
+            "looting_bonus": true,
+            "max": 3.0,
+            "min": 1.0,
+            "rolls": 1.0
+          }
+        ],
+        "table": "ow:entities/goblin_shark",
+        "table_json": {
+          "type": "minecraft:entity",
+          "pools": [
+            {
+              "bonus_rolls": 0.0,
+              "entries": [
+                {
+                  "type": "minecraft:item",
+                  "functions": [
+                    {
+                      "add": false,
+                      "count": {
+                        "type": "minecraft:uniform",
+                        "max": 3.0,
+                        "min": 1.0
+                      },
+                      "function": "minecraft:set_count"
+                    },
+                    {
+                      "count": {
+                        "type": "minecraft:uniform",
+                        "max": 1.0,
+                        "min": 0.0
+                      },
+                      "enchantment": "minecraft:looting",
+                      "function": "minecraft:enchanted_count_increase"
+                    }
+                  ],
+                  "name": "ow:predator_tooth"
+                }
+              ],
+              "rolls": 1.0
+            }
+          ]
+        }
+      },
+      "mount": {
+        "base_rider_y_offset": 0.5259999999999999,
+        "changes_speed_during_combo": false,
+        "combo_speed_multiplier": -1.0,
+        "increases_speed_during_sprint": false,
+        "leaping_vehicle": false,
+        "max_vital_energy": 340.0,
+        "needs_saddle": true,
+        "rideable": true,
+        "rider_anim_y_offset": 0.0,
+        "run_speed_multiplier": 2.5,
+        "saddle_item": "ow:goblin_shark_saddle",
+        "vital_energy_level_gain": 0.5,
+        "vital_energy_recuperation": 1.1,
+        "walk_speed_multiplier": 2.0,
+        "water_speed_divider": 0.6
+      },
+      "names": {
+        "fr_fr": "Requin gobelin"
+      },
+      "path": "goblin_shark",
+      "piste": {
+        "available": true,
+        "node_count": 42,
+        "nodes": [
+          {
+            "type": "START",
+            "children": [
+              1
+            ],
+            "cost": 0,
+            "exclusive_fork": false,
+            "id": 0,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 31,
+            "required_level": 41,
+            "requires_all": false,
+            "reward": 12,
+            "x": 175,
+            "y": 0
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 28,
+            "required_level": 4,
+            "requires_all": false,
+            "reward": 25,
+            "x": 214,
+            "y": 67
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 30,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 138,
+            "y": 87
+          },
+          {
+            "type": "COINS",
+            "children": [
+              30,
+              31
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 16,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 87
+          },
+          {
+            "type": "STEP",
+            "children": [
+              26
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 14,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [
+              14,
+              15,
+              16
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 8,
+            "required_level": 42,
+            "requires_all": false,
+            "reward": 65,
+            "x": 175,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [
+              27,
+              28,
+              29
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 15,
+            "required_level": 48,
+            "requires_all": false,
+            "reward": 6,
+            "x": 214,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 27,
+            "required_level": 50,
+            "requires_all": true,
+            "reward": 250,
+            "x": 280,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 23,
+            "required_level": 34,
+            "requires_all": false,
+            "reward": 12,
+            "x": 87,
+            "y": 173
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 29,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 214,
+            "y": 173
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 26,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 22,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 0,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              22,
+              23
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 12,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 199
+          },
+          {
+            "type": "XP",
+            "children": [
+              12,
+              13
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 7,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 120,
+            "y": 199
+          },
+          {
+            "type": "COINS",
+            "children": [
+              7,
+              8
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 5,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              3
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 2,
+            "required_level": 6,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [
+              2
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 1,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 24,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 249
+          },
+          {
+            "type": "XP",
+            "children": [
+              24,
+              25
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 13,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 120,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 25,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 152,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [
+              5,
+              6
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 4,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 175,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [
+              4
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 3,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 32,
+            "required_level": 13,
+            "requires_all": false,
+            "reward": 4,
+            "x": 65,
+            "y": 264
+          },
+          {
+            "type": "XP",
+            "children": [
+              32,
+              33
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 17,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 104,
+            "y": 264
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 33,
+            "required_level": 26,
+            "requires_all": false,
+            "reward": 5,
+            "x": 138,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 39,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 214,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              39,
+              40
+            ],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 20,
+            "required_level": 33,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 40,
+            "required_level": 36,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              17,
+              18
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 9,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              9,
+              10,
+              11
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 6,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              19,
+              20
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 10,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              37,
+              38
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 19,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 295,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 37,
+            "required_level": 39,
+            "requires_all": false,
+            "reward": 6,
+            "x": 320,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              21
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 11,
+            "required_level": 15,
+            "requires_all": false,
+            "reward": 4,
+            "x": 175,
+            "y": 338
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 34,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 24,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              34,
+              35,
+              36
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 18,
+            "required_level": 19,
+            "requires_all": false,
+            "reward": 45,
+            "x": 104,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 35,
+            "required_level": 24,
+            "requires_all": false,
+            "reward": 60,
+            "x": 138,
+            "y": 374
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 38,
+            "required_level": 44,
+            "requires_all": false,
+            "reward": 6,
+            "x": 295,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              41
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 21,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 175,
+            "y": 389
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 41,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 255,
+            "y": 389
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 25,
+            "exclusive_fork": false,
+            "id": 36,
+            "required_level": 46,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 456
+          }
+        ],
+        "start_node": 0,
+        "total_cost": 410
+      },
+      "probe_resolved": true,
+      "rarity": {
+        "spawns_naturally": false,
+        "tier": "none"
+      },
+      "simple_class": "GoblinSharkEntity",
+      "size": {
+        "eye_height": 1.0200001,
+        "fixed": false,
+        "height": 1.2,
+        "theoretical_scale": 12.0,
+        "width": 1.7
+      },
+      "sounds": [],
+      "spawn": {
+        "biome_modifier": "ow:spawn_goblin_shark_1",
+        "biomes": [
+          "ow:biological_abyss"
+        ],
+        "chunk_one_in": 3,
+        "max_count": 1,
+        "min_count": 1,
+        "rarity": "common",
+        "weight": 6
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_goblin_shark_1",
+          "biomes": [
+            "ow:biological_abyss"
+          ],
+          "chunk_one_in": 3,
+          "max_count": 1,
+          "min_count": 1,
+          "rarity": "common",
+          "weight": 6
+        },
+        {
+          "biome_modifier": "ow:spawn_goblin_shark_2",
+          "biomes": [
+            "ow:oil_abyss"
+          ],
+          "chunk_one_in": 12,
+          "max_count": 1,
+          "min_count": 1,
+          "rarity": "rare",
+          "weight": 3
+        },
+        {
+          "biome_modifier": "ow:spawn_goblin_shark_3",
+          "biomes": [
+            "ow:incandescent_abyss"
+          ],
+          "chunk_one_in": 24,
+          "max_count": 1,
+          "min_count": 1,
+          "rarity": "very_rare",
+          "weight": 2
+        }
+      ],
+      "taming": {
+        "advancement": "ow:jaws_of_the_abyss",
+        "breakout": {
+          "babies_break": false,
+          "below_percent": 80,
+          "level": 2,
+          "level_name": "wood",
+          "respects_mob_griefing": true
+        },
+        "experience": 180.0,
+        "feeding": {
+          "food_wanted_max": 13,
+          "food_wanted_min": 9,
+          "meal_interval_seconds_max": 90.0,
+          "meal_interval_seconds_min": 20.0,
+          "meal_interval_ticks_max": 1800,
+          "meal_interval_ticks_min": 400,
+          "somnolence_meal_interval_seconds_max": 45.0,
+          "somnolence_meal_interval_seconds_min": 10.0,
+          "somnolence_meal_interval_ticks_max": 900,
+          "somnolence_meal_interval_ticks_min": 200
+        },
+        "food_tags": [
+          {
+            "constant": "GOBLIN_SHARK_FOOD",
+            "entries": [
+              "minecraft:cod",
+              "minecraft:salmon",
+              "minecraft:tropical_fish",
+              "minecraft:pufferfish"
+            ],
+            "id": "ow:goblin_shark_food"
+          }
+        ],
+        "food_tiers": [
+          {
+            "items_from": "food_tags",
+            "kind": "diet",
+            "portions": 1,
+            "tier": 1
+          },
+          {
+            "item": "minecraft:pufferfish",
+            "kind": "preferred",
+            "portions": 2,
+            "tier": 2
+          },
+          {
+            "item": "minecraft:salmon",
+            "kind": "adored",
+            "portions": 3,
+            "tier": 3
+          }
+        ],
+        "knockout": {
+          "bonus_lost_on_player_hit_only": false,
+          "flee_threshold_percent": 80,
+          "leash_drag_slack_blocks": 3.0,
+          "leash_drag_snap_blocks": 10.0,
+          "max_bonus_points": 5,
+          "meal_announce_seconds": 3.0,
+          "wake_warning_percent": 15
+        },
+        "saddle_recipe": {
+          "accent_color": "#B58A8C",
+          "entity_key": "entity.ow.goblin_shark",
+          "id": "goblin_shark",
+          "needs": [
+            {
+              "count": 16,
+              "items": [
+                "minecraft:leather"
+              ]
+            },
+            {
+              "count": 12,
+              "items": [
+                "minecraft:iron_ingot"
+              ]
+            },
+            {
+              "count": 22,
+              "items": [
+                "ow:plant_fiber"
+              ]
+            },
+            {
+              "count": 6,
+              "items": [
+                "ow:chitin"
+              ]
+            }
+          ],
+          "needs_colors": false,
+          "result": "ow:goblin_shark_saddle",
+          "taming_threshold": 180.0
+        },
+        "somnolence": {
+          "decays": true,
+          "full_bar_asleep_seconds": 840.0,
+          "full_bar_awake_seconds": 420.0,
+          "loss_interval_ticks_asleep": 4,
+          "loss_interval_ticks_awake": 2,
+          "loss_per_second_asleep": 5.0,
+          "loss_per_second_awake": 10.0,
+          "max": 4200,
+          "max_max": 5040,
+          "max_min": 3360,
+          "spread_percent": 20
+        },
+        "tameable": true,
+        "valid_projectiles": [
+          "ow:tranquilizer_arrow",
+          "ow:tranquilizer_wooden_stinger",
+          "ow:slingshot_projectile",
+          "ow:tranquilizer_dart"
+        ]
+      },
+      "textures": [
+        "textures/entity/goblin_shark/goblin_shark_default.png",
+        "textures/entity/goblin_shark/goblin_shark_saddle.png"
+      ],
+      "tracking": {
+        "client_tracking_range": 12,
+        "fire_immune": false,
+        "loot_table": "ow:entities/goblin_shark",
+        "serializable": true,
+        "spawns_far_from_player": false,
+        "summonable": true,
+        "update_interval": 1
+      },
+      "traits": {
+        "diver": true,
+        "grabber": false,
+        "neutral_mob": false,
+        "rideable": true,
+        "rideable_jumping": false,
+        "tameable": true,
+        "waypoint": true
+      },
+      "translation_key": "entity.ow.goblin_shark"
+    },
+    {
+      "abilities": {
+        "cards": [
+          {
+            "desc": {
+              "key": "ow.attacks.anglerfish.secondary.desc",
+              "plain": "Attaque à venir, encore vide.",
+              "translations": {
+                "fr_fr": "Attaque à venir, encore vide."
+              }
+            },
+            "slug": "secondary",
+            "title": {
+              "key": "ow.attacks.anglerfish.secondary.title",
+              "plain": "Attaque à venir",
+              "translations": {
+                "fr_fr": "Attaque à venir"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.anglerfish.ultimate.desc",
+              "plain": "Ultime à venir, encore verrouillé.",
+              "translations": {
+                "fr_fr": "Ultime à venir, encore verrouillé."
+              }
+            },
+            "slug": "ultimate",
+            "title": {
+              "key": "ow.attacks.anglerfish.ultimate.title",
+              "plain": "Ultime à venir",
+              "translations": {
+                "fr_fr": "Ultime à venir"
+              }
+            }
+          }
+        ]
+      },
+      "attack_constants": {
+        "COMBO_FINISHER_KNOCKBACK": 0.35,
+        "COMBO_FINISHER_TIME_TO_HIT": 18,
+        "COMBO_HEIGHT": 1.4,
+        "COMBO_KNOCKBACK": 0.2,
+        "COMBO_REACH": 1.2,
+        "COMBO_TIME_TO_HIT": 10,
+        "COMBO_WIDTH": 1.6,
+        "COMBO_WINDOW": 10,
+        "MELEE_REACH": 1.6
+      },
+      "attributes": {
+        "minecraft:generic.armor": 0.0,
+        "minecraft:generic.armor_toughness": 0.0,
+        "minecraft:generic.attack_damage": 6.0,
+        "minecraft:generic.attack_knockback": 0.0,
+        "minecraft:generic.burning_time": 1.0,
+        "minecraft:generic.explosion_knockback_resistance": 0.0,
+        "minecraft:generic.fall_damage_multiplier": 1.0,
+        "minecraft:generic.follow_range": 24.0,
+        "minecraft:generic.gravity": 0.08,
+        "minecraft:generic.jump_strength": 0.41999998688697815,
+        "minecraft:generic.knockback_resistance": 0.0,
+        "minecraft:generic.max_absorption": 0.0,
+        "minecraft:generic.max_health": 16.0,
+        "minecraft:generic.movement_efficiency": 0.0,
+        "minecraft:generic.movement_speed": 0.18,
+        "minecraft:generic.oxygen_bonus": 0.0,
+        "minecraft:generic.safe_fall_distance": 3.0,
+        "minecraft:generic.scale": 1.0,
+        "minecraft:generic.step_height": 0.6,
+        "minecraft:generic.water_movement_efficiency": 0.0,
+        "neoforge:nametag_distance": 64.0,
+        "neoforge:swim_speed": 1.0
+      },
+      "class": "net.tiew.operationWild.entity.animals.aquatic.AnglerfishEntity",
+      "classification": {
+        "boss": false,
+        "family": "aquatic",
+        "friendly": true,
+        "hierarchy": [
+          "AnglerfishEntity",
+          "AbyssPredatorEntity",
+          "OWWaterEntity",
+          "OWEntity",
+          "TamableAnimal",
+          "Animal",
+          "AgeableMob",
+          "PathfinderMob",
+          "Mob",
+          "LivingEntity",
+          "Entity",
+          "AttachmentHolder"
+        ],
+        "interfaces": [
+          "IOWCarriedCompanion"
+        ],
+        "max_instances_per_chunk": 40,
+        "mob_category": "ow:abyss_creature",
+        "persistent": false
+      },
+      "client": {
+        "animations": [
+          {
+            "looping": true,
+            "name": "MISC_IDLE",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "MISC_LURE",
+            "seconds": 5.5
+          },
+          {
+            "looping": true,
+            "name": "MOVE_SWIM",
+            "seconds": 1.3333
+          },
+          {
+            "looping": true,
+            "name": "MOVE_SWIM_FAST",
+            "seconds": 0.6667
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE",
+            "seconds": 1.0833
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_2",
+            "seconds": 1.0833
+          },
+          {
+            "looping": false,
+            "name": "ATTACK_STRIKE_3",
+            "seconds": 1.75
+          },
+          {
+            "looping": true,
+            "name": "MISC_FLOP",
+            "seconds": 1.25
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_FALL",
+            "seconds": 2.5
+          },
+          {
+            "looping": true,
+            "name": "SEDATED_REST",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_WAKE",
+            "seconds": 1.9167
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_FALL_LAND",
+            "seconds": 1.8333
+          },
+          {
+            "looping": true,
+            "name": "SEDATED_REST_LAND",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "SEDATED_WAKE_LAND",
+            "seconds": 1.9167
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_IDLE_SIT",
+            "seconds": 1.4167
+          },
+          {
+            "looping": true,
+            "name": "SIT",
+            "seconds": 5.0
+          },
+          {
+            "looping": false,
+            "name": "TRANSITION_SIT_IDLE",
+            "seconds": 1.1667
+          }
+        ],
+        "layers": [
+          "AnglerfishLayer"
+        ],
+        "model": "AnglerfishModel",
+        "renderer": "AnglerfishRenderer"
+      },
+      "constants": {
+        "BASE_DAMAGE": 6.0,
+        "BASE_HEALTH": 16.0,
+        "BASE_SPEED": 0.18,
+        "ENTITY_COLOR": 7031358,
+        "FOOD_WANTED_MAX": 7,
+        "FOOD_WANTED_MIN": 4,
+        "MAX_SOMNOLENCE": 350,
+        "SOMNOLENCE_LOSS_INTERVAL": 1,
+        "SOMNOLENCE_LOSS_INTERVAL_ASLEEP": 3,
+        "TAMING_EXPERIENCE": 45.0
+      },
+      "gameplay": {
+        "allows_unowned_piloting": false,
+        "archetype": {
+          "damage_multiplier": 0.8,
+          "energy_multiplier": 1.4,
+          "health_multiplier": 1.0,
+          "name": "SCOUT",
+          "speed_multiplier": 1.4
+        },
+        "arena_terrain_mask": 2,
+        "bank_max_angle": 22.0,
+        "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
+        "combo_pause_delay": 2,
+        "default_skin_index": 0,
+        "diet": {
+          "name": "CARNIVOROUS",
+          "saturation_multiplier": 1.0
+        },
+        "entity_color": 7031358,
+        "entity_color_hex": "#6B4A3E",
+        "fights_in_arena": true,
+        "follow_owner_speed_factor": 5.0,
+        "initial_variant": 0,
+        "max_depth": 400,
+        "mounted_speed_blocks_per_second": 3.5999999999999996,
+        "nap_particle_forward": 1.25,
+        "nap_particle_height": 1.15,
+        "pitch_max_angle": 45.0,
+        "prefers_cooked_meat": false,
+        "prefers_raw_meat": true,
+        "prefers_vegetables": false,
+        "rider_camera_follows_body_tilt": false,
+        "rider_seat_frame_accurate": true,
+        "rolling_figure": false,
+        "rotation_speed": 0.12,
+        "secondary_attack_count": 1,
+        "secondary_cooldown_ticks": 0,
+        "taming_experience": 45.0,
+        "teleports_to_owner": false,
+        "temperament": "AGGRESSIVE",
+        "theoretical_scale": 4.0,
+        "unresolved": [
+          "maxUpStep",
+          "getDefaultGravity"
+        ],
+        "walk_speed_blocks_per_second": 3.5999999999999996
+      },
+      "history": {
+        "created": "2026-12-27T15:24:53.2483395+01:00",
+        "created_date": "2026-12-27",
+        "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/AnglerfishEntity.java",
+        "last_modified": "2026-12-27T16:21:31.7201586+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 19775
+      },
+      "id": "ow:anglerfish",
+      "loot": {
+        "drops": [
+          {
+            "chance": 0.5,
+            "item": "ow:anglerfish_lantern",
+            "max": 1.0,
+            "min": 1.0,
+            "rolls": 1.0
+          }
+        ],
+        "table": "ow:entities/anglerfish",
+        "table_json": {
+          "type": "minecraft:entity",
+          "pools": [
+            {
+              "bonus_rolls": 0.0,
+              "entries": [
+                {
+                  "type": "minecraft:item",
+                  "conditions": [
+                    {
+                      "chance": 0.5,
+                      "condition": "minecraft:random_chance"
+                    }
+                  ],
+                  "functions": [
+                    {
+                      "add": false,
+                      "count": 1.0,
+                      "function": "minecraft:set_count"
+                    }
+                  ],
+                  "name": "ow:anglerfish_lantern"
+                }
+              ],
+              "rolls": 1.0
+            }
+          ]
+        }
+      },
+      "mount": {
+        "base_rider_y_offset": 0.6749999821186066,
+        "changes_speed_during_combo": false,
+        "combo_speed_multiplier": 0.0,
+        "increases_speed_during_sprint": false,
+        "leaping_vehicle": false,
+        "max_vital_energy": 240.0,
+        "needs_saddle": false,
+        "rideable": true,
+        "rider_anim_y_offset": 0.0,
+        "run_speed_multiplier": 0.0,
+        "vital_energy_level_gain": 0.5,
+        "vital_energy_recuperation": 1.0,
+        "walk_speed_multiplier": 0.0,
+        "water_speed_divider": 0.0
+      },
+      "names": {
+        "fr_fr": "Poisson-lanterne"
+      },
+      "path": "anglerfish",
+      "piste": {
+        "available": true,
+        "node_count": 42,
+        "nodes": [
+          {
+            "type": "START",
+            "children": [
+              1
+            ],
+            "cost": 0,
+            "exclusive_fork": false,
+            "id": 0,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 31,
+            "required_level": 41,
+            "requires_all": false,
+            "reward": 12,
+            "x": 175,
+            "y": 0
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 28,
+            "required_level": 4,
+            "requires_all": false,
+            "reward": 25,
+            "x": 214,
+            "y": 67
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 30,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 138,
+            "y": 87
+          },
+          {
+            "type": "COINS",
+            "children": [
+              30,
+              31
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 16,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 87
+          },
+          {
+            "type": "STEP",
+            "children": [
+              26
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 14,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [
+              14,
+              15,
+              16
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 8,
+            "required_level": 42,
+            "requires_all": false,
+            "reward": 65,
+            "x": 175,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [
+              27,
+              28,
+              29
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 15,
+            "required_level": 48,
+            "requires_all": false,
+            "reward": 6,
+            "x": 214,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 27,
+            "required_level": 50,
+            "requires_all": true,
+            "reward": 250,
+            "x": 280,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 23,
+            "required_level": 34,
+            "requires_all": false,
+            "reward": 12,
+            "x": 87,
+            "y": 173
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 29,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 214,
+            "y": 173
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 26,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 22,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 0,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              22,
+              23
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 12,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 199
+          },
+          {
+            "type": "XP",
+            "children": [
+              12,
+              13
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 7,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 120,
+            "y": 199
+          },
+          {
+            "type": "COINS",
+            "children": [
+              7,
+              8
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 5,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              3
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 2,
+            "required_level": 6,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [
+              2
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 1,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 24,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 249
+          },
+          {
+            "type": "XP",
+            "children": [
+              24,
+              25
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 13,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 120,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 25,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 152,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [
+              5,
+              6
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 4,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 175,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [
+              4
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 3,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 32,
+            "required_level": 13,
+            "requires_all": false,
+            "reward": 4,
+            "x": 65,
+            "y": 264
+          },
+          {
+            "type": "XP",
+            "children": [
+              32,
+              33
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 17,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 104,
+            "y": 264
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 33,
+            "required_level": 26,
+            "requires_all": false,
+            "reward": 5,
+            "x": 138,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 39,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 214,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              39,
+              40
+            ],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 20,
+            "required_level": 33,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 40,
+            "required_level": 36,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              17,
+              18
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 9,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              9,
+              10,
+              11
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 6,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              19,
+              20
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 10,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              37,
+              38
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 19,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 295,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 37,
+            "required_level": 39,
+            "requires_all": false,
+            "reward": 6,
+            "x": 320,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              21
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 11,
+            "required_level": 15,
+            "requires_all": false,
+            "reward": 4,
+            "x": 175,
+            "y": 338
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 34,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 24,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              34,
+              35,
+              36
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 18,
+            "required_level": 19,
+            "requires_all": false,
+            "reward": 45,
+            "x": 104,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 35,
+            "required_level": 24,
+            "requires_all": false,
+            "reward": 60,
+            "x": 138,
+            "y": 374
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 38,
+            "required_level": 44,
+            "requires_all": false,
+            "reward": 6,
+            "x": 295,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              41
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 21,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 175,
+            "y": 389
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 41,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 255,
+            "y": 389
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 25,
+            "exclusive_fork": false,
+            "id": 36,
+            "required_level": 46,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 456
+          }
+        ],
+        "start_node": 0,
+        "total_cost": 410
+      },
+      "probe_resolved": true,
+      "rarity": {
+        "spawns_naturally": false,
+        "tier": "none"
+      },
+      "simple_class": "AnglerfishEntity",
+      "size": {
+        "eye_height": 0.765,
+        "fixed": false,
+        "height": 0.9,
+        "theoretical_scale": 4.0,
+        "width": 0.9
+      },
+      "sounds": [],
+      "spawn": {
+        "biome_modifier": "ow:spawn_anglerfish",
+        "biomes": [
+          "ow:biological_abyss",
+          "ow:oil_abyss",
+          "ow:incandescent_abyss"
+        ],
+        "chunk_one_in": 3,
+        "max_count": 2,
+        "min_count": 1,
+        "rarity": "moderate",
+        "weight": 5
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_anglerfish",
+          "biomes": [
+            "ow:biological_abyss",
+            "ow:oil_abyss",
+            "ow:incandescent_abyss"
+          ],
+          "chunk_one_in": 3,
+          "max_count": 2,
+          "min_count": 1,
+          "rarity": "moderate",
+          "weight": 5
+        }
+      ],
+      "taming": {
+        "advancement": "ow:light_in_the_dark",
+        "breakout": {
+          "babies_break": false,
+          "below_percent": 80,
+          "level": -1,
+          "level_name": "none",
+          "respects_mob_griefing": true
+        },
+        "experience": 45.0,
+        "feeding": {
+          "food_wanted_max": 7,
+          "food_wanted_min": 4,
+          "meal_interval_seconds_max": 90.0,
+          "meal_interval_seconds_min": 20.0,
+          "meal_interval_ticks_max": 1800,
+          "meal_interval_ticks_min": 400,
+          "somnolence_meal_interval_seconds_max": 45.0,
+          "somnolence_meal_interval_seconds_min": 10.0,
+          "somnolence_meal_interval_ticks_max": 900,
+          "somnolence_meal_interval_ticks_min": 200
+        },
+        "food_tags": [
+          {
+            "constant": "ANGLERFISH_FOOD",
+            "entries": [
+              "minecraft:cod",
+              "minecraft:salmon",
+              "minecraft:tropical_fish"
+            ],
+            "id": "ow:anglerfish_food"
+          }
+        ],
+        "food_tiers": [
+          {
+            "items_from": "food_tags",
+            "kind": "diet",
+            "portions": 1,
+            "tier": 1
+          },
+          {
+            "item": "minecraft:tropical_fish",
+            "kind": "preferred",
+            "portions": 2,
+            "tier": 2
+          },
+          {
+            "item": "minecraft:salmon",
+            "kind": "adored",
+            "portions": 3,
+            "tier": 3
+          }
+        ],
+        "knockout": {
+          "bonus_lost_on_player_hit_only": false,
+          "flee_threshold_percent": 80,
+          "leash_drag_slack_blocks": 3.0,
+          "leash_drag_snap_blocks": 10.0,
+          "max_bonus_points": 5,
+          "meal_announce_seconds": 3.0,
+          "wake_warning_percent": 15
+        },
+        "somnolence": {
+          "decays": true,
+          "full_bar_asleep_seconds": 52.5,
+          "full_bar_awake_seconds": 17.5,
+          "loss_interval_ticks_asleep": 3,
+          "loss_interval_ticks_awake": 1,
+          "loss_per_second_asleep": 6.666666666666667,
+          "loss_per_second_awake": 20.0,
+          "max": 350,
+          "max_max": 420,
+          "max_min": 280,
+          "spread_percent": 20
+        },
+        "tameable": true,
+        "valid_projectiles": [
+          "ow:tranquilizer_arrow",
+          "ow:tranquilizer_wooden_stinger",
+          "ow:slingshot_projectile",
+          "ow:tranquilizer_dart"
+        ]
+      },
+      "textures": [
+        "textures/entity/anglerfish/anglerfish_default.png"
+      ],
+      "tracking": {
+        "client_tracking_range": 12,
+        "fire_immune": false,
+        "loot_table": "ow:entities/anglerfish",
+        "serializable": true,
+        "spawns_far_from_player": false,
+        "summonable": true,
+        "update_interval": 1
+      },
+      "traits": {
+        "diver": true,
+        "grabber": false,
+        "neutral_mob": false,
+        "rideable": true,
+        "rideable_jumping": false,
+        "tameable": true,
+        "waypoint": true
+      },
+      "translation_key": "entity.ow.anglerfish"
+    },
+    {
+      "abilities": {
+        "cards": [
+          {
+            "desc": {
+              "key": "ow.attacks.bathynome.secondary.desc",
+              "plain": "Attaque à venir, encore vide.",
+              "translations": {
+                "fr_fr": "Attaque à venir, encore vide."
+              }
+            },
+            "slug": "secondary",
+            "title": {
+              "key": "ow.attacks.bathynome.secondary.title",
+              "plain": "Attaque à venir",
+              "translations": {
+                "fr_fr": "Attaque à venir"
+              }
+            }
+          },
+          {
+            "desc": {
+              "key": "ow.attacks.bathynome.ultimate.desc",
+              "plain": "Ultime à venir, encore verrouillé.",
+              "translations": {
+                "fr_fr": "Ultime à venir, encore verrouillé."
+              }
+            },
+            "slug": "ultimate",
+            "title": {
+              "key": "ow.attacks.bathynome.ultimate.title",
+              "plain": "Ultime à venir",
+              "translations": {
+                "fr_fr": "Ultime à venir"
+              }
+            }
+          }
+        ]
+      },
+      "attributes": {
+        "minecraft:generic.armor": 6.0,
+        "minecraft:generic.armor_toughness": 0.0,
+        "minecraft:generic.attack_damage": 1.0,
+        "minecraft:generic.attack_knockback": 0.0,
+        "minecraft:generic.burning_time": 1.0,
+        "minecraft:generic.explosion_knockback_resistance": 0.0,
+        "minecraft:generic.fall_damage_multiplier": 1.0,
+        "minecraft:generic.follow_range": 16.0,
+        "minecraft:generic.gravity": 0.08,
+        "minecraft:generic.jump_strength": 0.41999998688697815,
+        "minecraft:generic.knockback_resistance": 0.0,
+        "minecraft:generic.max_absorption": 0.0,
+        "minecraft:generic.max_health": 14.0,
+        "minecraft:generic.movement_efficiency": 0.0,
+        "minecraft:generic.movement_speed": 0.17,
+        "minecraft:generic.oxygen_bonus": 0.0,
+        "minecraft:generic.safe_fall_distance": 3.0,
+        "minecraft:generic.scale": 1.0,
+        "minecraft:generic.step_height": 0.6,
+        "minecraft:generic.water_movement_efficiency": 0.0,
+        "neoforge:nametag_distance": 64.0,
+        "neoforge:swim_speed": 1.0
+      },
+      "class": "net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity",
+      "classification": {
+        "boss": false,
+        "family": "terrestrial",
+        "friendly": true,
+        "hierarchy": [
+          "BathynomeEntity",
+          "OWEntity",
+          "TamableAnimal",
+          "Animal",
+          "AgeableMob",
+          "PathfinderMob",
+          "Mob",
+          "LivingEntity",
+          "Entity",
+          "AttachmentHolder"
+        ],
+        "interfaces": [
+          "IOWEntity",
+          "IOWTamable",
+          "IOWCarriedCompanion",
+          "Bucketable"
+        ],
+        "max_instances_per_chunk": 40,
+        "mob_category": "ow:abyss_creature",
+        "persistent": false
+      },
+      "client": {
+        "model": "BathynomeModel",
+        "renderer": "BathynomeRenderer"
+      },
+      "constants": {
+        "BASE_DAMAGE": 1.0,
+        "BASE_HEALTH": 14.0,
+        "BASE_SPEED": 0.17,
+        "BODY_CENTER": 0.19,
+        "BURROW_DIGGING": 1,
+        "BURROW_EMERGING": 3,
+        "BURROW_HIDDEN": 2,
+        "BURROW_NONE": 0,
+        "CARRIED_SCALE": 0.62,
+        "CLIMB_TICKS": 18,
+        "DEFAULT_SKIN_INDEX": 0,
+        "DIG_TICKS": 36,
+        "DIG_TICKS_FAST": 14,
+        "EMERGE_TICKS": 28,
+        "ENTITY_COLOR": 10125168,
+        "FOOD_WANTED_MAX": 5,
+        "FOOD_WANTED_MIN": 3,
+        "MAX_SOMNOLENCE": 90,
+        "SOMNOLENCE_LOSS_INTERVAL": 3,
+        "TAMING_EXPERIENCE": 25.0
+      },
+      "crafting_uses": [
+        {
+          "type": "minecraft:crafting_shapeless",
+          "id": "ow:chitin_from_bathynomus_shell",
+          "ingredients": [
+            "ow:bathynomus_shell"
+          ],
+          "result": "ow:chitin",
+          "result_count": 2,
+          "result_names": {
+            "fr_fr": "Chitine"
+          }
+        }
+      ],
+      "gameplay": {
+        "allows_unowned_piloting": false,
+        "archetype": {
+          "damage_multiplier": 1.0,
+          "energy_multiplier": 1.0,
+          "health_multiplier": 1.0,
+          "name": "NORMAL",
+          "speed_multiplier": 1.0
+        },
+        "arena_terrain_mask": 3,
+        "bank_max_angle": 34.0,
+        "can_lean": false,
+        "category": {
+          "id": "hybrid",
+          "name": "HYBRID"
+        },
+        "combo_pause_delay": 2,
+        "default_skin_index": 0,
+        "diet": {
+          "name": "CARNIVOROUS",
+          "saturation_multiplier": 1.0
+        },
+        "entity_color": 10125168,
+        "entity_color_hex": "#9A7F70",
+        "fights_in_arena": true,
+        "follow_owner_speed_factor": 20.0,
+        "initial_variant": 0,
+        "mounted_speed_blocks_per_second": 3.4000000000000004,
+        "nap_particle_forward": 0.5,
+        "nap_particle_height": 0.3,
+        "pitch_max_angle": 45.0,
+        "prefers_cooked_meat": false,
+        "prefers_raw_meat": true,
+        "prefers_vegetables": false,
+        "rider_camera_follows_body_tilt": false,
+        "rider_seat_frame_accurate": true,
+        "rolling_figure": false,
+        "rotation_speed": 0.25,
+        "secondary_attack_count": 1,
+        "secondary_cooldown_ticks": 0,
+        "taming_experience": 25.0,
+        "teleports_to_owner": false,
+        "temperament": "PASSIVE",
+        "theoretical_scale": 2.0,
+        "unresolved": [
+          "maxUpStep",
+          "getDefaultGravity"
+        ],
+        "walk_speed_blocks_per_second": 3.4000000000000004
+      },
+      "history": {
+        "created": "2026-12-27T16:23:34.9016907+01:00",
+        "created_date": "2026-12-27",
+        "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/BathynomeEntity.java",
+        "last_modified": "2026-12-27T16:23:34.9026936+01:00",
+        "last_modified_date": "2026-12-27",
+        "size_bytes": 47638
+      },
+      "id": "ow:bathynome",
+      "loot": {
+        "drops": [
+          {
+            "item": "ow:bathynomus_shell",
+            "looting_bonus": true,
+            "max": 1.0,
+            "min": 1.0,
+            "rolls": 1.0
+          }
+        ],
+        "table": "ow:entities/bathynome",
+        "table_json": {
+          "type": "minecraft:entity",
+          "pools": [
+            {
+              "bonus_rolls": 0.0,
+              "entries": [
+                {
+                  "type": "minecraft:item",
+                  "functions": [
+                    {
+                      "add": false,
+                      "count": {
+                        "type": "minecraft:uniform",
+                        "max": 1.0,
+                        "min": 1.0
+                      },
+                      "function": "minecraft:set_count"
+                    },
+                    {
+                      "count": {
+                        "type": "minecraft:uniform",
+                        "max": 1.0,
+                        "min": 0.0
+                      },
+                      "enchantment": "minecraft:looting",
+                      "function": "minecraft:enchanted_count_increase"
+                    }
+                  ],
+                  "name": "ow:bathynomus_shell"
+                }
+              ],
+              "rolls": 1.0
+            }
+          ]
+        }
+      },
+      "mount": {
+        "base_rider_y_offset": 0.30000000447034836,
+        "changes_speed_during_combo": false,
+        "combo_speed_multiplier": 0.0,
+        "increases_speed_during_sprint": false,
+        "leaping_vehicle": false,
+        "max_vital_energy": 200.0,
+        "needs_saddle": false,
+        "rideable": true,
+        "rider_anim_y_offset": 0.0,
+        "run_speed_multiplier": 0.0,
+        "vital_energy_level_gain": 0.5,
+        "vital_energy_recuperation": 0.3,
+        "walk_speed_multiplier": 0.0,
+        "water_speed_divider": 0.0
+      },
+      "names": {
+        "fr_fr": "Bathynome"
+      },
+      "path": "bathynome",
+      "piste": {
+        "available": true,
+        "node_count": 42,
+        "nodes": [
+          {
+            "type": "START",
+            "children": [
+              1
+            ],
+            "cost": 0,
+            "exclusive_fork": false,
+            "id": 0,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 31,
+            "required_level": 41,
+            "requires_all": false,
+            "reward": 12,
+            "x": 175,
+            "y": 0
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 28,
+            "required_level": 4,
+            "requires_all": false,
+            "reward": 25,
+            "x": 214,
+            "y": 67
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 30,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 138,
+            "y": 87
+          },
+          {
+            "type": "COINS",
+            "children": [
+              30,
+              31
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 16,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 87
+          },
+          {
+            "type": "STEP",
+            "children": [
+              26
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 14,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [
+              14,
+              15,
+              16
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 8,
+            "required_level": 42,
+            "requires_all": false,
+            "reward": 65,
+            "x": 175,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [
+              27,
+              28,
+              29
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 15,
+            "required_level": 48,
+            "requires_all": false,
+            "reward": 6,
+            "x": 214,
+            "y": 137
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 27,
+            "required_level": 50,
+            "requires_all": true,
+            "reward": 250,
+            "x": 280,
+            "y": 137
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 23,
+            "required_level": 34,
+            "requires_all": false,
+            "reward": 12,
+            "x": 87,
+            "y": 173
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 29,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 214,
+            "y": 173
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 26,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 138,
+            "y": 185
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 22,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 0,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              22,
+              23
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 12,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 199
+          },
+          {
+            "type": "XP",
+            "children": [
+              12,
+              13
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 7,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 120,
+            "y": 199
+          },
+          {
+            "type": "COINS",
+            "children": [
+              7,
+              8
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 5,
+            "required_level": 8,
+            "requires_all": false,
+            "reward": 3,
+            "x": 175,
+            "y": 199
+          },
+          {
+            "type": "STEP",
+            "children": [
+              3
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 2,
+            "required_level": 6,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [
+              2
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 1,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 212
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 24,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 87,
+            "y": 249
+          },
+          {
+            "type": "XP",
+            "children": [
+              24,
+              25
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 13,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 120,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 25,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 152,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [
+              5,
+              6
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 4,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 175,
+            "y": 249
+          },
+          {
+            "type": "STEP",
+            "children": [
+              4
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 3,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 249
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 32,
+            "required_level": 13,
+            "requires_all": false,
+            "reward": 4,
+            "x": 65,
+            "y": 264
+          },
+          {
+            "type": "XP",
+            "children": [
+              32,
+              33
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 17,
+            "required_level": 21,
+            "requires_all": false,
+            "reward": 55,
+            "x": 104,
+            "y": 264
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 33,
+            "required_level": 26,
+            "requires_all": false,
+            "reward": 5,
+            "x": 138,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 39,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 214,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              39,
+              40
+            ],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 20,
+            "required_level": 33,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 20,
+            "exclusive_fork": false,
+            "id": 40,
+            "required_level": 36,
+            "requires_all": false,
+            "reward": 0,
+            "x": 307,
+            "y": 264
+          },
+          {
+            "type": "STEP",
+            "children": [
+              17,
+              18
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 9,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              9,
+              10,
+              11
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 6,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 175,
+            "y": 298
+          },
+          {
+            "type": "STEP",
+            "children": [
+              19,
+              20
+            ],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 10,
+            "required_level": 17,
+            "requires_all": false,
+            "reward": 0,
+            "x": 255,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              37,
+              38
+            ],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 19,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 2,
+            "x": 295,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 37,
+            "required_level": 39,
+            "requires_all": false,
+            "reward": 6,
+            "x": 320,
+            "y": 298
+          },
+          {
+            "type": "COINS",
+            "children": [
+              21
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 11,
+            "required_level": 15,
+            "requires_all": false,
+            "reward": 4,
+            "x": 175,
+            "y": 338
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 5,
+            "exclusive_fork": false,
+            "id": 34,
+            "required_level": 0,
+            "requires_all": false,
+            "reward": 0,
+            "x": 24,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              34,
+              35,
+              36
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 18,
+            "required_level": 19,
+            "requires_all": false,
+            "reward": 45,
+            "x": 104,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 35,
+            "required_level": 24,
+            "requires_all": false,
+            "reward": 60,
+            "x": 138,
+            "y": 374
+          },
+          {
+            "type": "COINS",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 38,
+            "required_level": 44,
+            "requires_all": false,
+            "reward": 6,
+            "x": 295,
+            "y": 374
+          },
+          {
+            "type": "XP",
+            "children": [
+              41
+            ],
+            "cost": 10,
+            "exclusive_fork": false,
+            "id": 21,
+            "required_level": 28,
+            "requires_all": false,
+            "reward": 70,
+            "x": 175,
+            "y": 389
+          },
+          {
+            "type": "XP",
+            "children": [],
+            "cost": 15,
+            "exclusive_fork": false,
+            "id": 41,
+            "required_level": 30,
+            "requires_all": false,
+            "reward": 80,
+            "x": 255,
+            "y": 389
+          },
+          {
+            "type": "STEP",
+            "children": [],
+            "cost": 25,
+            "exclusive_fork": false,
+            "id": 36,
+            "required_level": 46,
+            "requires_all": false,
+            "reward": 0,
+            "x": 104,
+            "y": 456
+          }
+        ],
+        "start_node": 0,
+        "total_cost": 410
+      },
+      "probe_resolved": true,
+      "rarity": {
+        "spawns_naturally": false,
+        "tier": "none"
+      },
+      "simple_class": "BathynomeEntity",
+      "size": {
+        "eye_height": 0.34,
+        "fixed": false,
+        "height": 0.4,
+        "theoretical_scale": 2.0,
+        "width": 0.9
+      },
+      "sounds": [],
+      "spawn": {
+        "biome_modifier": "ow:spawn_bathynome",
+        "biomes": [
+          "ow:biological_abyss",
+          "ow:oil_abyss",
+          "ow:incandescent_abyss"
+        ],
+        "chunk_one_in": 1,
+        "max_count": 3,
+        "min_count": 1,
+        "rarity": "common",
+        "weight": 12
+      },
+      "spawns": [
+        {
+          "biome_modifier": "ow:spawn_bathynome",
+          "biomes": [
+            "ow:biological_abyss",
+            "ow:oil_abyss",
+            "ow:incandescent_abyss"
+          ],
+          "chunk_one_in": 1,
+          "max_count": 3,
+          "min_count": 1,
+          "rarity": "common",
+          "weight": 12
+        }
+      ],
+      "taming": {
+        "advancement": "ow:armored_backpack",
+        "breakout": {
+          "babies_break": false,
+          "below_percent": 80,
+          "level": -1,
+          "level_name": "none",
+          "respects_mob_griefing": true
+        },
+        "experience": 25.0,
+        "feeding": {
+          "food_wanted_max": 5,
+          "food_wanted_min": 3,
+          "meal_interval_seconds_max": 90.0,
+          "meal_interval_seconds_min": 20.0,
+          "meal_interval_ticks_max": 1800,
+          "meal_interval_ticks_min": 400,
+          "somnolence_meal_interval_seconds_max": 45.0,
+          "somnolence_meal_interval_seconds_min": 10.0,
+          "somnolence_meal_interval_ticks_max": 900,
+          "somnolence_meal_interval_ticks_min": 200
+        },
+        "food_tags": [
+          {
+            "constant": "BATHYNOME_FOOD",
+            "entries": [
+              "minecraft:cod",
+              "minecraft:salmon",
+              "minecraft:tropical_fish",
+              "minecraft:rotten_flesh"
+            ],
+            "id": "ow:bathynome_food"
+          },
+          {
+            "constant": "BATHYNOME_DIGGABLE",
+            "entries": [
+              "#ow:mole_diggable",
+              "#minecraft:base_stone_overworld",
+              "minecraft:mud",
+              "minecraft:basalt",
+              "minecraft:smooth_basalt",
+              "minecraft:calcite",
+              "ow:scorched_rock",
+              "ow:incandescent_rock",
+              "ow:midnight_rock"
+            ],
+            "id": "ow:bathynome_diggable"
+          }
+        ],
+        "food_tiers": [
+          {
+            "items_from": "food_tags",
+            "kind": "diet",
+            "portions": 1,
+            "tier": 1
+          },
+          {
+            "item": "minecraft:rotten_flesh",
+            "kind": "preferred",
+            "portions": 2,
+            "tier": 2
+          },
+          {
+            "item": "minecraft:tropical_fish",
+            "kind": "adored",
+            "portions": 3,
+            "tier": 3
+          }
+        ],
+        "knockout": {
+          "bonus_lost_on_player_hit_only": false,
+          "flee_threshold_percent": 80,
+          "leash_drag_slack_blocks": 3.0,
+          "leash_drag_snap_blocks": 10.0,
+          "max_bonus_points": 5,
+          "meal_announce_seconds": 3.0,
+          "wake_warning_percent": 15
+        },
+        "somnolence": {
+          "decays": true,
+          "full_bar_asleep_seconds": 27.0,
+          "full_bar_awake_seconds": 13.5,
+          "loss_interval_ticks_asleep": 6,
+          "loss_interval_ticks_awake": 3,
+          "loss_per_second_asleep": 3.3333333333333335,
+          "loss_per_second_awake": 6.666666666666667,
+          "max": 90,
+          "max_max": 108,
+          "max_min": 72,
+          "spread_percent": 20
+        },
+        "tameable": true,
+        "valid_projectiles": [
+          "ow:tranquilizer_arrow",
+          "ow:tranquilizer_wooden_stinger",
+          "ow:slingshot_projectile",
+          "ow:tranquilizer_dart"
+        ]
+      },
+      "textures": [
+        "textures/entity/bathynome/bathynome_default.png"
+      ],
+      "tracking": {
+        "client_tracking_range": 10,
+        "fire_immune": false,
+        "loot_table": "ow:entities/bathynome",
+        "serializable": true,
+        "spawns_far_from_player": false,
+        "summonable": true,
+        "update_interval": 1
+      },
+      "traits": {
+        "diver": false,
+        "grabber": false,
+        "neutral_mob": false,
+        "rideable": true,
+        "rideable_jumping": false,
+        "tameable": true,
+        "waypoint": true
+      },
+      "translation_key": "entity.ow.bathynome",
+      "wild_behaviors": [
+        "BathynomeBurrowTravelGoal",
+        "BathynomeEscapeBurrowGoal"
+      ]
     }
   ],
   "glossary": {
@@ -49484,7 +53528,11 @@
     ],
     "attack_ids": {
       "ABYSSAL_GRAB": 28,
+      "ANGLERFISH_SECONDARY": 80,
+      "ANGLERFISH_ULTIMATE": 81,
       "ATTACK_JUMP": 1,
+      "BATHYNOME_SECONDARY": 82,
+      "BATHYNOME_ULTIMATE": 83,
       "BIG_MOUTH": 8,
       "CASSOWARY_SECONDARY": 74,
       "CASSOWARY_ULTIMATE": 75,
@@ -49503,6 +53551,8 @@
       "FENNEC_POUNCE": 72,
       "GIRAFFE_BLESSING": 40,
       "GIRAFFE_SENTINEL": 41,
+      "GOBLIN_SHARK_SECONDARY": 78,
+      "GOBLIN_SHARK_ULTIMATE": 79,
       "HAMMERHEAD_CONTRACT": 56,
       "HAMMERHEAD_FRENZY": 57,
       "HEAL_SNACK": 17,
@@ -51418,7 +55468,7 @@
       "translation_key": "item.ow.baobab_fruit"
     },
     {
-      "class": "Item",
+      "class": "ItemNameBlockItem",
       "fire_resistant": false,
       "food": {
         "can_always_eat": false,
@@ -51726,6 +55776,19 @@
       "path": "feline_claw",
       "rarity": "COMMON",
       "translation_key": "item.ow.feline_claw"
+    },
+    {
+      "class": "Item",
+      "fire_resistant": false,
+      "id": "ow:beaver_tooth",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Dent de castor"
+      },
+      "path": "beaver_tooth",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.beaver_tooth"
     },
     {
       "class": "Item",
@@ -52451,6 +56514,19 @@
     {
       "class": "Item",
       "fire_resistant": false,
+      "id": "ow:goblin_shark_saddle",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Selle de requin gobelin"
+      },
+      "path": "goblin_shark_saddle",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.goblin_shark_saddle"
+    },
+    {
+      "class": "Item",
+      "fire_resistant": false,
       "id": "ow:hammerhead_shark_saddle",
       "max_damage": 0,
       "max_stack_size": 1,
@@ -53032,6 +57108,38 @@
         "uses": 500
       },
       "translation_key": "item.ow.double_mantis_blade"
+    },
+    {
+      "class": "ChainsawItem",
+      "fire_resistant": false,
+      "id": "ow:beaver_chainsaw",
+      "max_damage": 1024,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Tronçonneuse primitive"
+      },
+      "path": "beaver_chainsaw",
+      "rarity": "COMMON",
+      "tool": {
+        "attack_damage_bonus": 2.0,
+        "enchantment_value": 14,
+        "speed": 7.0,
+        "uses": 1024
+      },
+      "translation_key": "item.ow.beaver_chainsaw"
+    },
+    {
+      "class": "CrabClawWrenchItem",
+      "fire_resistant": false,
+      "id": "ow:crab_claw_wrench",
+      "max_damage": 250,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Pince de réparation"
+      },
+      "path": "crab_claw_wrench",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.crab_claw_wrench"
     },
     {
       "class": "IvoryBowItem",
@@ -54765,6 +58873,45 @@
     {
       "class": "DeferredSpawnEggItem",
       "fire_resistant": false,
+      "id": "ow:goblin_shark_spawn_egg",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Oeuf d'apparition de requin gobelin"
+      },
+      "path": "goblin_shark_spawn_egg",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.goblin_shark_spawn_egg"
+    },
+    {
+      "class": "DeferredSpawnEggItem",
+      "fire_resistant": false,
+      "id": "ow:anglerfish_spawn_egg",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Oeuf d'apparition de poisson-lanterne"
+      },
+      "path": "anglerfish_spawn_egg",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.anglerfish_spawn_egg"
+    },
+    {
+      "class": "DeferredSpawnEggItem",
+      "fire_resistant": false,
+      "id": "ow:bathynome_spawn_egg",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Oeuf d'apparition de bathynome"
+      },
+      "path": "bathynome_spawn_egg",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.bathynome_spawn_egg"
+    },
+    {
+      "class": "DeferredSpawnEggItem",
+      "fire_resistant": false,
       "id": "ow:hammerhead_shark_spawn_egg",
       "max_damage": 0,
       "max_stack_size": 64,
@@ -55302,6 +59449,32 @@
       "translation_key": "item.ow.willow_chest_boat"
     },
     {
+      "class": "CrustedLavaBucketItem",
+      "fire_resistant": false,
+      "id": "ow:crusted_lava_bucket",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Seau de lave encroûtée"
+      },
+      "path": "crusted_lava_bucket",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.crusted_lava_bucket"
+    },
+    {
+      "class": "BathynomeBucketItem",
+      "fire_resistant": false,
+      "id": "ow:bathynome_bucket",
+      "max_damage": 0,
+      "max_stack_size": 1,
+      "names": {
+        "fr_fr": "Seau à bathynome"
+      },
+      "path": "bathynome_bucket",
+      "rarity": "COMMON",
+      "translation_key": "item.ow.bathynome_bucket"
+    },
+    {
       "class": "BlockItem",
       "fire_resistant": false,
       "id": "ow:lavender",
@@ -55334,7 +59507,7 @@
       "max_damage": 0,
       "max_stack_size": 64,
       "names": {
-        "fr_fr": "Algue abyssale"
+        "fr_fr": "Laminaire abyssale"
       },
       "path": "abyssal_kelp",
       "rarity": "COMMON",
@@ -55347,7 +59520,7 @@
       "max_damage": 0,
       "max_stack_size": 64,
       "names": {
-        "fr_fr": "Algue abyssale luminescente"
+        "fr_fr": "Laminaire à braises"
       },
       "path": "glowing_kelp",
       "rarity": "COMMON",
@@ -55360,7 +59533,7 @@
       "max_damage": 0,
       "max_stack_size": 64,
       "names": {
-        "fr_fr": "Petite algue abyssale"
+        "fr_fr": "Herbe des fonds"
       },
       "path": "abyssal_algae",
       "rarity": "COMMON",
@@ -55373,7 +59546,7 @@
       "max_damage": 0,
       "max_stack_size": 64,
       "names": {
-        "fr_fr": "Fougère abyssale"
+        "fr_fr": "Fougère des ombres"
       },
       "path": "abyssal_fern",
       "rarity": "COMMON",
@@ -55386,7 +59559,7 @@
       "max_damage": 0,
       "max_stack_size": 64,
       "names": {
-        "fr_fr": "Grande algue abyssale"
+        "fr_fr": "Vrille des suies"
       },
       "path": "tall_abyssal_algae",
       "rarity": "COMMON",
@@ -55399,7 +59572,7 @@
       "max_damage": 0,
       "max_stack_size": 64,
       "names": {
-        "fr_fr": "Grande fougère abyssale"
+        "fr_fr": "Fougère des suies"
       },
       "path": "tall_abyssal_fern",
       "rarity": "COMMON",
@@ -55412,7 +59585,7 @@
       "max_damage": 0,
       "max_stack_size": 64,
       "names": {
-        "fr_fr": "Fleur abyssale"
+        "fr_fr": "Cœur-de-sang"
       },
       "path": "abyssal_flower",
       "rarity": "COMMON",
@@ -55425,7 +59598,7 @@
       "max_damage": 0,
       "max_stack_size": 64,
       "names": {
-        "fr_fr": "Champignon abyssal"
+        "fr_fr": "Champignon spectral"
       },
       "path": "abyssal_mushroom",
       "rarity": "COMMON",
@@ -55827,6 +60000,240 @@
       "path": "depleted_oil_deposit",
       "rarity": "COMMON",
       "translation_key": "block.ow.depleted_oil_deposit"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:scorched_rock",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Roche calcinée"
+      },
+      "path": "scorched_rock",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.scorched_rock"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:incandescent_rock",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Roche incandescente"
+      },
+      "path": "incandescent_rock",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.incandescent_rock"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:abyssal_moss",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Mousse abyssale"
+      },
+      "path": "abyssal_moss",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.abyssal_moss"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:abyssal_moss_veil",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Voile de mousse abyssale"
+      },
+      "path": "abyssal_moss_veil",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.abyssal_moss_veil"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:abyssal_tendon",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Tendon abyssal"
+      },
+      "path": "abyssal_tendon",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.abyssal_tendon"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:black_smoker",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Fumeur noir"
+      },
+      "path": "black_smoker",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.black_smoker"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:giant_tube_worms",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Vers tubicoles géants"
+      },
+      "path": "giant_tube_worms",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.giant_tube_worms"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:blazing_coral",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Corail ardent"
+      },
+      "path": "blazing_coral",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.blazing_coral"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:sulfur_sponge",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Éponge de soufre"
+      },
+      "path": "sulfur_sponge",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.sulfur_sponge"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:midnight_rock",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Roche de minuit"
+      },
+      "path": "midnight_rock",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.midnight_rock"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:violet_midnight_mushroom_block",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bloc de champignon de minuit indigo"
+      },
+      "path": "violet_midnight_mushroom_block",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.violet_midnight_mushroom_block"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:pink_midnight_mushroom_block",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Bloc de champignon de minuit prune"
+      },
+      "path": "pink_midnight_mushroom_block",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.pink_midnight_mushroom_block"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:midnight_mushroom_gills",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Lamelles de champignon de minuit"
+      },
+      "path": "midnight_mushroom_gills",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.midnight_mushroom_gills"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:midnight_mushroom_stem",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Pied de champignon de minuit"
+      },
+      "path": "midnight_mushroom_stem",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.midnight_mushroom_stem"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:midnight_algae",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Rideau de minuit"
+      },
+      "path": "midnight_algae",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.midnight_algae"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:tall_midnight_algae",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Plume de minuit"
+      },
+      "path": "tall_midnight_algae",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.tall_midnight_algae"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:midnight_anemone",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Orgue de minuit"
+      },
+      "path": "midnight_anemone",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.midnight_anemone"
+    },
+    {
+      "class": "BlockItem",
+      "fire_resistant": false,
+      "id": "ow:midnight_flower",
+      "max_damage": 0,
+      "max_stack_size": 64,
+      "names": {
+        "fr_fr": "Lys de minuit"
+      },
+      "path": "midnight_flower",
+      "rarity": "COMMON",
+      "translation_key": "block.ow.midnight_flower"
     },
     {
       "class": "BlockItem",
@@ -57535,7 +61942,7 @@
   "meta": {
     "generator": "OW Wiki Data",
     "languages": {
-      "fr_fr": 2730
+      "fr_fr": 2905
     },
     "mod_id": "ow",
     "mod_version": "0.0.1",
@@ -58033,6 +62440,48 @@
     },
     {
       "type": "minecraft:crafting_shaped",
+      "id": "ow:beaver_chainsaw",
+      "ingredients": [
+        "ow:plant_fiber",
+        "minecraft:piston",
+        "ow:steel_ingot",
+        "ow:beaver_tooth"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "F": {
+            "item": "ow:plant_fiber"
+          },
+          "P": {
+            "item": "minecraft:piston"
+          },
+          "S": {
+            "item": "ow:steel_ingot"
+          },
+          "T": {
+            "item": "ow:beaver_tooth"
+          }
+        },
+        "pattern": [
+          " TS",
+          "FST",
+          "PF "
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:beaver_chainsaw"
+        }
+      },
+      "result": "ow:beaver_chainsaw",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Tronçonneuse primitive"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shaped",
       "id": "ow:birch_planks_from_scarified_log",
       "ingredients": [
         "ow:scarified_birch_log"
@@ -58400,12 +62849,12 @@
           }
         ],
         "result": {
-          "count": 3,
+          "count": 2,
           "id": "ow:chitin"
         }
       },
       "result": "ow:chitin",
-      "result_count": 3,
+      "result_count": 2,
       "result_names": {
         "fr_fr": "Chitine"
       }
@@ -61054,6 +65503,44 @@
       "result_count": 1,
       "result_names": {
         "fr_fr": "Baleine cuite"
+      }
+    },
+    {
+      "type": "minecraft:crafting_shaped",
+      "id": "ow:crab_claw_wrench",
+      "ingredients": [
+        "minecraft:stick",
+        "ow:spider_crab_claw",
+        "ow:plant_fiber"
+      ],
+      "json": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "*": {
+            "item": "minecraft:stick"
+          },
+          "C": {
+            "item": "ow:spider_crab_claw"
+          },
+          "F": {
+            "item": "ow:plant_fiber"
+          }
+        },
+        "pattern": [
+          " FC",
+          " *F",
+          "*  "
+        ],
+        "result": {
+          "count": 1,
+          "id": "ow:crab_claw_wrench"
+        }
+      },
+      "result": "ow:crab_claw_wrench",
+      "result_count": 1,
+      "result_names": {
+        "fr_fr": "Pince de réparation"
       }
     },
     {
@@ -66566,6 +71053,12 @@
           "items": [
             "ow:plant_fiber"
           ]
+        },
+        {
+          "count": 5,
+          "items": [
+            "ow:keratin"
+          ]
         }
       ],
       "result": "ow:tiger_saddle",
@@ -66595,6 +71088,12 @@
           "count": 28,
           "items": [
             "ow:plant_fiber"
+          ]
+        },
+        {
+          "count": 7,
+          "items": [
+            "ow:keratin"
           ]
         }
       ],
@@ -66726,6 +71225,12 @@
           "items": [
             "ow:plant_fiber"
           ]
+        },
+        {
+          "count": 5,
+          "items": [
+            "ow:chitin"
+          ]
         }
       ],
       "result": "ow:manta_saddle",
@@ -66785,6 +71290,12 @@
           "count": 22,
           "items": [
             "ow:plant_fiber"
+          ]
+        },
+        {
+          "count": 10,
+          "items": [
+            "ow:chitin"
           ]
         }
       ],
@@ -66960,10 +71471,52 @@
           "items": [
             "ow:plant_fiber"
           ]
+        },
+        {
+          "count": 7,
+          "items": [
+            "ow:chitin"
+          ]
         }
       ],
       "result": "ow:hammerhead_shark_saddle",
       "taming_threshold": 160.0
+    },
+    {
+      "accent_color": "#B58A8C",
+      "entity_key": "entity.ow.goblin_shark",
+      "entity_names": {
+        "fr_fr": "Requin gobelin"
+      },
+      "id": "goblin_shark",
+      "needs": [
+        {
+          "count": 16,
+          "items": [
+            "minecraft:leather"
+          ]
+        },
+        {
+          "count": 12,
+          "items": [
+            "minecraft:iron_ingot"
+          ]
+        },
+        {
+          "count": 22,
+          "items": [
+            "ow:plant_fiber"
+          ]
+        },
+        {
+          "count": 6,
+          "items": [
+            "ow:chitin"
+          ]
+        }
+      ],
+      "result": "ow:goblin_shark_saddle",
+      "taming_threshold": 180.0
     },
     {
       "accent_color": "#915C48",
@@ -67019,6 +71572,12 @@
           "count": 28,
           "items": [
             "ow:plant_fiber"
+          ]
+        },
+        {
+          "count": 5,
+          "items": [
+            "ow:keratin"
           ]
         }
       ],
@@ -67152,6 +71711,12 @@
           "items": [
             "ow:plant_fiber"
           ]
+        },
+        {
+          "count": 10,
+          "items": [
+            "ow:keratin"
+          ]
         }
       ],
       "result": "ow:whale_saddle",
@@ -67181,6 +71746,12 @@
           "count": 52,
           "items": [
             "ow:plant_fiber"
+          ]
+        },
+        {
+          "count": 16,
+          "items": [
+            "ow:chitin"
           ]
         }
       ],
@@ -67404,6 +71975,11 @@
       "constant": "SYRINGE_RIFLE_LOADED",
       "id": "ow:syringe_rifle_loaded",
       "path": "syringe_rifle_loaded"
+    },
+    {
+      "constant": "CHAINSAW_ENGINE",
+      "id": "ow:chainsaw_engine",
+      "path": "chainsaw_engine"
     },
     {
       "constant": "TRANQUILIZER_DART_HIT",
@@ -68323,6 +72899,21 @@
         "id": "ow:mole_diggable"
       },
       {
+        "constant": "BATHYNOME_DIGGABLE",
+        "entries": [
+          "#ow:mole_diggable",
+          "#minecraft:base_stone_overworld",
+          "minecraft:mud",
+          "minecraft:basalt",
+          "minecraft:smooth_basalt",
+          "minecraft:calcite",
+          "ow:scorched_rock",
+          "ow:incandescent_rock",
+          "ow:midnight_rock"
+        ],
+        "id": "ow:bathynome_diggable"
+      },
+      {
         "constant": "BEAST_PROOF",
         "entries": [
           "minecraft:reinforced_deepslate"
@@ -69050,6 +73641,35 @@
           "minecraft:tropical_fish"
         ],
         "id": "ow:jellyfish_food"
+      },
+      {
+        "constant": "GOBLIN_SHARK_FOOD",
+        "entries": [
+          "minecraft:cod",
+          "minecraft:salmon",
+          "minecraft:tropical_fish",
+          "minecraft:pufferfish"
+        ],
+        "id": "ow:goblin_shark_food"
+      },
+      {
+        "constant": "ANGLERFISH_FOOD",
+        "entries": [
+          "minecraft:cod",
+          "minecraft:salmon",
+          "minecraft:tropical_fish"
+        ],
+        "id": "ow:anglerfish_food"
+      },
+      {
+        "constant": "BATHYNOME_FOOD",
+        "entries": [
+          "minecraft:cod",
+          "minecraft:salmon",
+          "minecraft:tropical_fish",
+          "minecraft:rotten_flesh"
+        ],
+        "id": "ow:bathynome_food"
       },
       {
         "constant": "VULTURE_FOOD",
@@ -74441,6 +79061,43 @@
           "terrains": [
             "AQUATIC"
           ]
+        },
+        {
+          "archetype": "MARAUDER",
+          "danger": 1.0,
+          "fights_in_arena": true,
+          "id": "ow:goblin_shark",
+          "path": "goblin_shark",
+          "probe_resolved": true,
+          "terrain_mask": 2,
+          "terrains": [
+            "AQUATIC"
+          ]
+        },
+        {
+          "archetype": "SCOUT",
+          "danger": 1.0,
+          "fights_in_arena": true,
+          "id": "ow:anglerfish",
+          "path": "anglerfish",
+          "probe_resolved": true,
+          "terrain_mask": 2,
+          "terrains": [
+            "AQUATIC"
+          ]
+        },
+        {
+          "archetype": "NORMAL",
+          "danger": 1.0,
+          "fights_in_arena": true,
+          "id": "ow:bathynome",
+          "path": "bathynome",
+          "probe_resolved": true,
+          "terrain_mask": 3,
+          "terrains": [
+            "TERRESTRIAL",
+            "AQUATIC"
+          ]
         }
       ],
       "terrains": [
@@ -75185,6 +79842,21 @@
           "carries_flag": false,
           "id": "ow:hammerhead_shark",
           "model": "HammerheadSharkModel"
+        },
+        {
+          "carries_flag": false,
+          "id": "ow:goblin_shark",
+          "model": "GoblinSharkModel"
+        },
+        {
+          "carries_flag": false,
+          "id": "ow:anglerfish",
+          "model": "AnglerfishModel"
+        },
+        {
+          "carries_flag": false,
+          "id": "ow:bathynome",
+          "model": "BathynomeModel"
         }
       ],
       "survives_unloaded_chunks": true
@@ -79777,6 +84449,45 @@
             "49": 78.6,
             "50": 255.0
           }
+        },
+        {
+          "danger": 1.0,
+          "id": "ow:goblin_shark",
+          "path": "goblin_shark",
+          "value_by_level": {
+            "1": 11.4,
+            "10": 24.0,
+            "25": 45.0,
+            "40": 66.0,
+            "49": 78.6,
+            "50": 255.0
+          }
+        },
+        {
+          "danger": 1.0,
+          "id": "ow:anglerfish",
+          "path": "anglerfish",
+          "value_by_level": {
+            "1": 11.4,
+            "10": 24.0,
+            "25": 45.0,
+            "40": 66.0,
+            "49": 78.6,
+            "50": 255.0
+          }
+        },
+        {
+          "danger": 1.0,
+          "id": "ow:bathynome",
+          "path": "bathynome",
+          "value_by_level": {
+            "1": 11.4,
+            "10": 24.0,
+            "25": 45.0,
+            "40": 66.0,
+            "49": 78.6,
+            "50": 255.0
+          }
         }
       ]
     },
@@ -79917,6 +84628,16 @@
       {
         "constant": "OIL_ABYSS_BIOME",
         "id": "ow:oil_abyss",
+        "registry": "minecraft:worldgen/biome"
+      },
+      {
+        "constant": "MIDNIGHT_ABYSS_BIOME",
+        "id": "ow:midnight_abyss",
+        "registry": "minecraft:worldgen/biome"
+      },
+      {
+        "constant": "INCANDESCENT_ABYSS_BIOME",
+        "id": "ow:incandescent_abyss",
         "registry": "minecraft:worldgen/biome"
       },
       {
@@ -80767,6 +85488,70 @@
         "min_count": 1,
         "rarity": "rare",
         "weight": 3
+      },
+      {
+        "biome_modifier": "ow:spawn_goblin_shark_1",
+        "biomes": [
+          "ow:biological_abyss"
+        ],
+        "chunk_one_in": 3,
+        "entity": "ow:goblin_shark",
+        "max_count": 1,
+        "min_count": 1,
+        "rarity": "common",
+        "weight": 6
+      },
+      {
+        "biome_modifier": "ow:spawn_goblin_shark_2",
+        "biomes": [
+          "ow:oil_abyss"
+        ],
+        "chunk_one_in": 12,
+        "entity": "ow:goblin_shark",
+        "max_count": 1,
+        "min_count": 1,
+        "rarity": "rare",
+        "weight": 3
+      },
+      {
+        "biome_modifier": "ow:spawn_goblin_shark_3",
+        "biomes": [
+          "ow:incandescent_abyss"
+        ],
+        "chunk_one_in": 24,
+        "entity": "ow:goblin_shark",
+        "max_count": 1,
+        "min_count": 1,
+        "rarity": "very_rare",
+        "weight": 2
+      },
+      {
+        "biome_modifier": "ow:spawn_anglerfish",
+        "biomes": [
+          "ow:biological_abyss",
+          "ow:oil_abyss",
+          "ow:incandescent_abyss"
+        ],
+        "chunk_one_in": 3,
+        "entity": "ow:anglerfish",
+        "max_count": 2,
+        "min_count": 1,
+        "rarity": "moderate",
+        "weight": 5
+      },
+      {
+        "biome_modifier": "ow:spawn_bathynome",
+        "biomes": [
+          "ow:biological_abyss",
+          "ow:oil_abyss",
+          "ow:incandescent_abyss"
+        ],
+        "chunk_one_in": 1,
+        "entity": "ow:bathynome",
+        "max_count": 3,
+        "min_count": 1,
+        "rarity": "common",
+        "weight": 12
       }
     ]
   }

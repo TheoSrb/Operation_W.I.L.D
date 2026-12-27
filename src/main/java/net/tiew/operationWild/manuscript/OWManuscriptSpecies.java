@@ -9,6 +9,9 @@ import net.tiew.operationWild.entity.animals.aquatic.CrocodileEntity;
 import net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity;
 import net.tiew.operationWild.entity.animals.aquatic.HippopotamusEntity;
 import net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity;
+import net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity;
+import net.tiew.operationWild.entity.animals.aquatic.AnglerfishEntity;
+import net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity;
 import net.tiew.operationWild.entity.animals.aquatic.MantaEntity;
 import net.tiew.operationWild.entity.animals.aquatic.OarfishEntity;
 import net.tiew.operationWild.entity.animals.aquatic.OrcaEntity;
@@ -170,6 +173,12 @@ public record OWManuscriptSpecies(String id, Supplier<? extends EntityType<? ext
                         "default", "pearl"),
                 of("jellyfish", OWEntityRegistry.JELLYFISH, Realm.WATER, JellyfishEntity.MAX_SOMNOLENCE, JellyfishEntity.FOOD_WANTED_MIN, JellyfishEntity.FOOD_WANTED_MAX,
                         "default", "purple", "orange", "green", "pink", "yellow", "white"),
+                of("goblin_shark", OWEntityRegistry.GOBLIN_SHARK, Realm.WATER, GoblinSharkEntity.MAX_SOMNOLENCE, GoblinSharkEntity.FOOD_WANTED_MIN, GoblinSharkEntity.FOOD_WANTED_MAX,
+                        "default"),
+                of("anglerfish", OWEntityRegistry.ANGLERFISH, Realm.WATER, AnglerfishEntity.MAX_SOMNOLENCE, AnglerfishEntity.FOOD_WANTED_MIN, AnglerfishEntity.FOOD_WANTED_MAX,
+                        "default"),
+                of("bathynome", OWEntityRegistry.BATHYNOME, Realm.WATER, BathynomeEntity.MAX_SOMNOLENCE, BathynomeEntity.FOOD_WANTED_MIN, BathynomeEntity.FOOD_WANTED_MAX,
+                        "default"),
                 of("colossal_squid", OWEntityRegistry.COLOSSAL_SQUID, Realm.WATER, ColossalSquidEntity.MAX_SOMNOLENCE, ColossalSquidEntity.FOOD_WANTED_MIN, ColossalSquidEntity.FOOD_WANTED_MAX,
                         "default"),
                 of("vulture", OWEntityRegistry.VULTURE, Realm.SKY, VultureEntity.MAX_SOMNOLENCE, VultureEntity.FOOD_WANTED_MIN, VultureEntity.FOOD_WANTED_MAX,

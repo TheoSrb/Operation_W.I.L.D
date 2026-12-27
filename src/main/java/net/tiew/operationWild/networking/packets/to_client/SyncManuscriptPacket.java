@@ -23,11 +23,12 @@ public record SyncManuscriptPacket(Map<String, OWManuscriptPage> pages, List<OWM
 
     private static final StreamCodec<ByteBuf, List<String>> STRINGS = ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list());
 
-    public record Finds(List<String> bosses, List<ResourceLocation> biomes, List<String> vehicles) {
+    public record Finds(List<String> bosses, List<ResourceLocation> biomes, List<String> vehicles, List<ResourceLocation> upgrades) {
         private static final StreamCodec<ByteBuf, Finds> STREAM_CODEC = StreamCodec.composite(
                 STRINGS, Finds::bosses,
                 ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list()), Finds::biomes,
                 STRINGS, Finds::vehicles,
+                ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list()), Finds::upgrades,
                 Finds::new);
     }
 

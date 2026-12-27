@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": {
+      "item": "ow:plant_fiber"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "S": {
+      "item": "ow:steel_ingot"
+    },
+    "T": {
+      "item": "ow:beaver_tooth"
+    }
+  },
+  "pattern": [
+    " TS",
+    "FST",
+    "PF "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:beaver_chainsaw"
+  }
+}

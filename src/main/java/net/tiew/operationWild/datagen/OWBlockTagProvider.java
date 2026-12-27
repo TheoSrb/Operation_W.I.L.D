@@ -40,6 +40,17 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(Blocks.SOUL_SAND)
                 .add(Blocks.SOUL_SOIL);
 
+        tag(OWTags.Blocks.BATHYNOME_DIGGABLE)
+                .addTag(OWTags.Blocks.MOLE_DIGGABLE)
+                .addTag(BlockTags.BASE_STONE_OVERWORLD)
+                .add(Blocks.MUD)
+                .add(Blocks.BASALT)
+                .add(Blocks.SMOOTH_BASALT)
+                .add(Blocks.CALCITE)
+                .add(OWBlocks.SCORCHED_ROCK.get())
+                .add(OWBlocks.INCANDESCENT_ROCK.get())
+                .add(OWBlocks.MIDNIGHT_ROCK.get());
+
         tag(OWTags.Blocks.REDWOOD_LOGS)
                 .add(OWBlocks.REDWOOD_LOG.get())
                 .add(OWBlocks.REDWOOD_WOOD.get())
@@ -395,6 +406,10 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(OWBlocks.STEEL_BLOCK.get())
                 .add(OWBlocks.OIL_DEPOSIT.get())
                 .add(OWBlocks.DEPLETED_OIL_DEPOSIT.get())
+                .add(OWBlocks.MIDNIGHT_ROCK.get())
+                .add(OWBlocks.SCORCHED_ROCK.get())
+                .add(OWBlocks.INCANDESCENT_ROCK.get())
+                .add(OWBlocks.BLACK_SMOKER.get())
                 .add(OWBlocks.ANIMAL_CARCASS.get())
                 .add(OWBlocks.IVORY_BLOCK.get())
                 .add(OWBlocks.SMOOTH_IVORY.get())
@@ -408,6 +423,11 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(OWBlocks.IVORY_FRIEZE.get())
                 .add(OWBlocks.BEAR_TRAP.get());
 
+
+        tag(BlockTags.DEEPSLATE_ORE_REPLACEABLES).add(OWBlocks.MIDNIGHT_ROCK.get()).add(OWBlocks.SCORCHED_ROCK.get());
+        tag(BlockTags.MINEABLE_WITH_HOE).add(OWBlocks.ABYSSAL_MOSS.get()).add(OWBlocks.ABYSSAL_MOSS_VEIL.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(OWBlocks.ABYSSAL_TENDON.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(OWBlocks.VIOLET_MIDNIGHT_MUSHROOM_BLOCK.get()).add(OWBlocks.PINK_MIDNIGHT_MUSHROOM_BLOCK.get()).add(OWBlocks.MIDNIGHT_MUSHROOM_GILLS.get()).add(OWBlocks.MIDNIGHT_MUSHROOM_STEM.get());
 
         tag(OWTags.Blocks.BEAST_PROOF)
                 .add(Blocks.REINFORCED_DEEPSLATE);

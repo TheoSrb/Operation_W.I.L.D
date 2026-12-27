@@ -1,0 +1,27 @@
+{
+  "parent": "ow:captain",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.let_go_of_my_submarine.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "ow:colossal_squid_eye"
+    },
+    "title": {
+      "translate": "ow.advancements.let_go_of_my_submarine.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

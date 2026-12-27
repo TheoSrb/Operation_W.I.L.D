@@ -25,7 +25,7 @@ public class ColossalSquidSubmarineAmbushGoal extends Goal {
     private static final int SURFACE_MARGIN = 4;
     private static final double DEPTH_MARGIN = 3.0;
     private static final double LUNGE_SPEED = 3.0;
-    private static final double CHARGE_SPEED = 0.85;
+    private static final double CHARGE_SPEED = 0.43;
     private static final double CHARGE_RESPONSE = 0.35;
     private static final double CHARGE_BRAKE_RADIUS = 4.0;
     private static final float CHARGE_TURN = 14f;
@@ -40,7 +40,7 @@ public class ColossalSquidSubmarineAmbushGoal extends Goal {
     private static final double ROUTE_STEP = 2.0;
     private static final double ROUTE_LENGTH = 40.0;
     private static final double ROUTE_ALERT = 8.0;
-    private static final float[] ROUTE_OFFSETS = {0f, 30f, -30f, 60f, -60f, 90f, -90f, 130f, -130f, 180f};
+    static final float[] ROUTE_OFFSETS = {0f, 30f, -30f, 60f, -60f, 90f, -90f, 130f, -130f, 180f};
 
     private final ColossalSquidEntity squid;
     @Nullable
@@ -174,11 +174,11 @@ public class ColossalSquidSubmarineAmbushGoal extends Goal {
         this.clearance = Math.max(floorBelow(this.squid.blockPosition()), floorBelow(submarine.blockPosition().above()))
                 + FLOOR_MARGIN + submarine.getPilotEyeHeight();
         float away = this.squid.getYRot() + 180f;
-        if (this.routePlanned && !this.squid.horizontalCollision && openWater(this.escapeYaw, ROUTE_ALERT) >= ROUTE_ALERT) return;
+        if (this.routePlanned && !this.squid.horizontalCollision && openWater(this.squid, this.escapeYaw, ROUTE_ALERT) >= ROUTE_ALERT) return;
         this.routePlanned = true;
         double best = -1.0;
         for (float offset : ROUTE_OFFSETS) {
-            double open = openWater(away + offset, ROUTE_LENGTH);
+            double open = openWater(this.squid, away + offset, ROUTE_LENGTH);
             if (open <= best) continue;
             best = open;
             this.escapeYaw = away + offset;
@@ -186,21 +186,21 @@ public class ColossalSquidSubmarineAmbushGoal extends Goal {
         }
     }
 
-    private double openWater(float yaw, double length) {
+    static double openWater(ColossalSquidEntity squid, float yaw, double length) {
         Vec3 direction = Vec3.directionFromRotation(0f, yaw);
-        AABB body = this.squid.getBoundingBox().inflate(0.5);
+        AABB body = squid.getBoundingBox().inflate(0.5);
         Vec3 centre = body.getCenter();
         for (double distance = ROUTE_STEP; distance <= length; distance += ROUTE_STEP) {
             Vec3 offset = direction.scale(distance);
             BlockPos at = BlockPos.containing(centre.add(offset));
-            if (!this.squid.level().isLoaded(at) || !this.squid.level().getFluidState(at).is(FluidTags.WATER)
-                    || !this.squid.level().noBlockCollision(this.squid, body.move(offset))) return distance - ROUTE_STEP;
+            if (!squid.level().isLoaded(at) || !squid.level().getFluidState(at).is(FluidTags.WATER)
+                    || !squid.level().noBlockCollision(squid, body.move(offset))) return distance - ROUTE_STEP;
         }
         return length;
     }
 
     private boolean seesDecoy() {
-        return SubmarineDecoyEntity.nearest(this.squid, OWAttacksConstants.ColossalSquid.LIGHT_LURE_RANGE) != null;
+        return SubmarineDecoyEntity.nearest(this.squid, OWAttacksConstants.ColossalSquid.DECOY_LURE_RANGE) != null;
     }
 
     @Nullable

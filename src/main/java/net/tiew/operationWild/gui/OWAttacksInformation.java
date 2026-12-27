@@ -834,6 +834,64 @@ public class OWAttacksInformation {
 
         ));
 
+        PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity.class, new EntityProfile(
+
+                new AttackSlot(0, 256, "LMB",
+                        title("ow.attacks.goblin_shark.combo.title"),
+                        e -> desc("ow.attacks.goblin_shark.combo.desc",
+                                val("0.6"), val(e.getDamageToClient() / 3))
+                ),
+
+                new AttackSlot(20, 256, "RMB",
+                        title("ow.attacks.goblin_shark.secondary.title"),
+                        e -> desc("ow.attacks.goblin_shark.secondary.desc")
+                ),
+
+                new AttackSlot(40, 256, "X",
+                        title("ow.attacks.goblin_shark.ultimate.title"),
+                        e -> desc("ow.attacks.goblin_shark.ultimate.desc")
+                ),
+
+                null
+
+        ));
+
+        PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.AnglerfishEntity.class, new EntityProfile(
+
+                null,
+
+                new AttackSlot(0, 276, "RMB",
+                        title("ow.attacks.anglerfish.secondary.title"),
+                        e -> desc("ow.attacks.anglerfish.secondary.desc")
+                ),
+
+                new AttackSlot(20, 276, "X",
+                        title("ow.attacks.anglerfish.ultimate.title"),
+                        e -> desc("ow.attacks.anglerfish.ultimate.desc")
+                ),
+
+                null
+
+        ));
+
+        PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity.class, new EntityProfile(
+
+                null,
+
+                new AttackSlot(0, 296, "RMB",
+                        title("ow.attacks.bathynome.secondary.title"),
+                        e -> desc("ow.attacks.bathynome.secondary.desc")
+                ),
+
+                new AttackSlot(20, 296, "X",
+                        title("ow.attacks.bathynome.ultimate.title"),
+                        e -> desc("ow.attacks.bathynome.ultimate.desc")
+                ),
+
+                null
+
+        ));
+
         PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.FennecEntity.class, new EntityProfile(
 
                 null,

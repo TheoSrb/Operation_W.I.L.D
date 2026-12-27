@@ -302,7 +302,8 @@ public class OWAttacksOverlay {
             net.tiew.operationWild.gui.cardhint.OWCardHint cardHint = net.tiew.operationWild.gui.cardhint.OWCardHints.find(entity, attack, player);
             boolean isHintBlocked = cardHint != null && cardHint.greysCard();
 
-            boolean isJellyfishDried = entity instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity driedJellyfish && driedJellyfish.isDried();
+            boolean isJellyfishDried = entity instanceof net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity driedJellyfish && driedJellyfish.isDried()
+                    || entity instanceof net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity driedBathynome && driedBathynome.isDried();
 
             boolean isTuskWallDrowned = attack.getId() == OWAttacksHandler.WALRUS_WALL_ID
                     && entity instanceof net.tiew.operationWild.entity.animals.aquatic.WalrusEntity drownedWalrus && drownedWalrus.isWallDrowned();

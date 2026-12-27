@@ -1,5 +1,6 @@
 package net.tiew.operationWild.entity.animals.terrestrial;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -168,7 +169,9 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
     private double lastTickZ = Double.NaN;
     private double measuredSpeed = 0.0;
     private double recentSpeed = 0.0;
+    private static final int CLEARED_TARGETS = 4;
     private final Set<Integer> chargeStruck = new HashSet<>();
+    private int chargeTossed = 0;
     private final OWRammer rammer = new OWRammer(this);
     private Vec3 thunderDirection = Vec3.ZERO;
     private Vec3 thunderOrigin = Vec3.ZERO;
@@ -1011,6 +1014,7 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
         float power = Mth.clamp((phaseTicks - OWAttacksConstants.Rhinoceros.CHARGE_MIN_TICKS) / span, 0f, 1f);
         this.entityData.set(CHARGE_POWER, power);
         chargeStruck.clear();
+        chargeTossed = 0;
         stuckTicks = 0;
         floatTicks = 0;
         rumbleCooldown = 0;
@@ -1119,6 +1123,7 @@ public class RhinocerosEntity extends OWEntity implements IOWEntity, IOWTamable,
             toss(target, forward, force);
             this.setFighting(true);
             this.entityData.set(CHARGE_HITS, getChargeHits() + 1);
+            if (++chargeTossed == CLEARED_TARGETS) OWAdvancementAwards.grant(this.getControllingPassenger(), OWAdvancements.CLEAR_THE_WAY);
             level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.GOAT_RAM_IMPACT, SoundSource.NEUTRAL, 1.3f, 0.75f);
             level.sendParticles(OWSkinFx.tint(this, ParticleTypes.CRIT), target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(),
                     10, 0.3, 0.3, 0.3, 0.3);

@@ -1,0 +1,26 @@
+{
+  "parent": "ow:ow",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.thunderstruck.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:primitive_electric_mace"
+    },
+    "title": {
+      "translate": "ow.advancements.thunderstruck.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

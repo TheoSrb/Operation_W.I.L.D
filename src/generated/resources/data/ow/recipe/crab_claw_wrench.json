@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "*": {
+      "item": "minecraft:stick"
+    },
+    "C": {
+      "item": "ow:spider_crab_claw"
+    },
+    "F": {
+      "item": "ow:plant_fiber"
+    }
+  },
+  "pattern": [
+    " FC",
+    " *F",
+    "*  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:crab_claw_wrench"
+  }
+}

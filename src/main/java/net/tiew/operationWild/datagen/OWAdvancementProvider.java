@@ -3,18 +3,25 @@ package net.tiew.operationWild.datagen;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.biome.Biome;
 import net.neoforged.neoforge.common.data.AdvancementProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.tiew.operationWild.OperationWild;
+import net.tiew.operationWild.block.OWBlocks;
 import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.item.OWItems;
+import net.tiew.operationWild.manuscript.OWManuscriptBiomes;
+import net.tiew.operationWild.worldgen.OWBiomeModifiers;
 
 import java.util.List;
 import java.util.Optional;
@@ -65,7 +72,7 @@ public class OWAdvancementProvider extends AdvancementProvider {
             AdvancementHolder professionalTamer =
                     createImpossibleAdvancement(renownedTamer, saver, OWItems.MEDAL_1.get(), "professional_tamer", AdvancementType.CHALLENGE);
             AdvancementHolder legendaryTamer =
-                    createImpossibleAdvancement(professionalTamer, saver, OWItems.MEDAL_0.get(), "legendary_tamer", AdvancementType.CHALLENGE);
+                    createImpossibleAdvancement(professionalTamer, saver, OWItems.MEDAL_0.get(), "legendary_adventurer", AdvancementType.CHALLENGE);
 
             AdvancementHolder youSeeMe =
                     createItemChangedAdvancement(rootOW, saver, OWItems.CAMOUFLAGE_HELMET.get(), new ItemLike[]{
@@ -146,6 +153,15 @@ public class OWAdvancementProvider extends AdvancementProvider {
             AdvancementHolder jellyfishTamingAdvancement =
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.JELLYFISH_SPAWN_EGG.get(), OWEntityRegistry.JELLYFISH.get(), "living_current", AdvancementType.GOAL);
 
+            AdvancementHolder goblinSharkTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.GOBLIN_SHARK_SPAWN_EGG.get(), OWEntityRegistry.GOBLIN_SHARK.get(), "jaws_of_the_abyss", AdvancementType.GOAL);
+
+            AdvancementHolder anglerfishTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.ANGLERFISH_SPAWN_EGG.get(), OWEntityRegistry.ANGLERFISH.get(), "light_in_the_dark", AdvancementType.GOAL);
+
+            AdvancementHolder bathynomeTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.BATHYNOME_SPAWN_EGG.get(), OWEntityRegistry.BATHYNOME.get(), "armored_backpack", AdvancementType.GOAL);
+
             AdvancementHolder slothTamingAdvancement =
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.SLOTH_SPAWN_EGG.get(), OWEntityRegistry.SLOTH.get(), "slow_and_steady", AdvancementType.GOAL);
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.ORANGUTAN_SPAWN_EGG.get(), OWEntityRegistry.ORANGUTAN.get(), "lord_of_the_canopy", AdvancementType.GOAL);
@@ -159,8 +175,134 @@ public class OWAdvancementProvider extends AdvancementProvider {
             AdvancementHolder toucanTamingAdvancement =
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.TOUCAN_SPAWN_EGG.get(), OWEntityRegistry.TOUCAN.get(), "tropical_crown", AdvancementType.GOAL);
 
+            createNewTamingAdvancement(renownedTamer, saver, OWItems.TIGER_SPAWN_EGG.get(), OWEntityRegistry.TIGER.get(), "wild_meow", AdvancementType.GOAL);
+            createNewTamingAdvancement(renownedTamer, saver, OWItems.BOA_SPAWN_EGG.get(), OWEntityRegistry.BOA.get(), "arms_what_for", AdvancementType.GOAL);
+            createNewTamingAdvancement(renownedTamer, saver, OWItems.ELEPHANT_SPAWN_EGG.get(), OWEntityRegistry.ELEPHANT.get(), "trailer", AdvancementType.GOAL);
+            createNewTamingAdvancement(renownedTamer, saver, OWItems.CROCODILE_SPAWN_EGG.get(), OWEntityRegistry.CROCODILE.get(), "predatory_smile", AdvancementType.GOAL);
+            createNewTamingAdvancement(renownedTamer, saver, OWItems.ORCA_SPAWN_EGG.get(), OWEntityRegistry.ORCA.get(), "deep_shadow", AdvancementType.GOAL);
+            createNewTamingAdvancement(renownedTamer, saver, OWItems.GORILLA_SPAWN_EGG.get(), OWEntityRegistry.GORILLA.get(), "silverback", AdvancementType.GOAL);
+            createNewTamingAdvancement(renownedTamer, saver, OWItems.KANGAROO_SPAWN_EGG.get(), OWEntityRegistry.KANGAROO.get(), "one_two_punch", AdvancementType.GOAL);
+
+            createNotebookAdvancement(rootTaming, saver);
+
+            HolderLookup.RegistryLookup<Biome> biomes = registries.lookupOrThrow(Registries.BIOME);
+            AdvancementHolder intoTheUnknown =
+                    createBiomeAdvancement(rootOW, saver, biomes, OWItems.BIOLUMINESCENT_BULB.get(), OWManuscriptBiomes.deep(), "into_the_unknown", AdvancementType.TASK, AdvancementRequirements.Strategy.OR);
+            createBiomeAdvancement(intoTheUnknown, saver, biomes, OWItems.ANGLERFISH_LANTERN.get(), OWManuscriptBiomes.deep(), "bottom_of_the_abyss", AdvancementType.GOAL, AdvancementRequirements.Strategy.AND);
+            createItemChangedAdvancement(intoTheUnknown, saver, OWItems.CRUDE_OIL.get(), OWItems.CRUDE_OIL.get(), "black_gold", AdvancementType.TASK);
+            createItemChangedAdvancement(intoTheUnknown, saver, OWItems.CRUSTED_LAVA_BUCKET.get(), OWItems.CRUSTED_LAVA_BUCKET.get(), "hot_even_underwater", AdvancementType.TASK);
+            createImpossibleAdvancement(captain, saver, OWItems.COLOSSAL_SQUID_EYE.get(), "let_go_of_my_submarine", AdvancementType.CHALLENGE);
+            createItemChangedAdvancement(rootOW, saver, OWItems.PRIMITIVE_DIVING_HELMET.get(), new ItemLike[]{
+                    OWItems.PRIMITIVE_DIVING_HELMET.get(),
+                    OWItems.PRIMITIVE_DIVING_CHESTPLATE.get(),
+                    OWItems.PRIMITIVE_DIVING_LEGGINGS.get(),
+                    OWItems.PRIMITIVE_DIVING_BOOTS.get()
+            }, "primitive_diving_suit", "sunday_diver", AdvancementType.TASK);
+
+            createBiomeAdvancement(rootOW, saver, biomes, OWItems.LAVENDER_BOUQUET.get(), OWManuscriptBiomes.surface(), "travel_log", AdvancementType.CHALLENGE, AdvancementRequirements.Strategy.AND);
+            AdvancementHolder growingWings =
+                    createImpossibleAdvancement(rootOW, saver, OWItems.CONDOR_GLIDER.get(), "growing_wings", AdvancementType.TASK);
+            createImpossibleAdvancement(growingWings, saver, OWItems.CONDOR_FEATHER.get(), "above_the_clouds", AdvancementType.TASK);
+
+            AdvancementHolder madeToMeasure =
+                    createImpossibleAdvancement(rootOW, saver, OWBlocks.SADDLER.get(), "made_to_measure", AdvancementType.TASK);
+            AdvancementHolder unleashed =
+                    createImpossibleAdvancement(madeToMeasure, saver, OWItems.TIGER_SADDLE.get(), "unleashed", AdvancementType.GOAL);
+            createImpossibleAdvancement(unleashed, saver, OWItems.LION_HEART.get(), "peak_condition", AdvancementType.CHALLENGE);
+            createImpossibleAdvancement(unleashed, saver, Items.COBBLESTONE, "strike", AdvancementType.GOAL);
+            createImpossibleAdvancement(unleashed, saver, OWItems.WHALE_SADDLE.get(), "all_inclusive_cruise", AdvancementType.GOAL);
+            createImpossibleAdvancement(madeToMeasure, saver, OWItems.GIRAFFE_PLATFORM.get(), "room_with_a_view", AdvancementType.GOAL);
+            AdvancementHolder homeworkDone =
+                    createImpossibleAdvancement(rootOW, saver, Items.WRITABLE_BOOK, "homework_done", AdvancementType.TASK);
+            createImpossibleAdvancement(homeworkDone, saver, OWItems.PEACOCK_FEATHER.get(), "new_look", AdvancementType.TASK);
+
+            AdvancementHolder shoulderPerch =
+                    createImpossibleAdvancement(rootOW, saver, OWItems.TOUCAN_BEAK.get(), "shoulder_perch", AdvancementType.TASK);
+            createImpossibleAdvancement(shoulderPerch, saver, OWItems.SLOTH_SPAWN_EGG.get(), "not_today", AdvancementType.CHALLENGE);
+
+            AdvancementHolder bullseye =
+                    createImpossibleAdvancement(goodNight, saver, OWItems.TRANQUILIZER_DART.get(), "bullseye", AdvancementType.TASK);
+            createItemChangedAdvancement(bullseye, saver, OWItems.BLOODY_SYRINGE.get(), OWItems.BLOODY_SYRINGE.get(), "blood_test", AdvancementType.TASK);
+            createImpossibleAdvancement(rootOW, saver, OWItems.PRIMITIVE_BOOMERANG.get(), "ricochet", AdvancementType.CHALLENGE);
+            createImpossibleAdvancement(rootOW, saver, OWItems.ROYAL_HORN.get(), "call_of_the_king", AdvancementType.GOAL);
+            createImpossibleAdvancement(rootOW, saver, OWItems.PREDATOR_TOOTH.get(), "slippery", AdvancementType.GOAL);
+            createImpossibleAdvancement(rootOW, saver, OWBlocks.BEAR_TRAP.get(), "watch_your_step", AdvancementType.TASK);
+            createItemChangedAdvancement(rootOW, saver, OWItems.STEEL_INGOT.get(), OWItems.STEEL_INGOT.get(), "steel_age", AdvancementType.TASK);
+            createItemChangedAdvancement(youSeeMe, saver, OWItems.CHITIN_CHESTPLATE.get(), new ItemLike[]{
+                    OWItems.CHITIN_HELMET.get(),
+                    OWItems.CHITIN_CHESTPLATE.get(),
+                    OWItems.CHITIN_LEGGINGS.get(),
+                    OWItems.CHITIN_BOOTS.get()
+            }, "chitin_armor", "exoskeleton", AdvancementType.GOAL);
+
+            AdvancementHolder strengthInNumbers =
+                    createImpossibleAdvancement(rootOW, saver, Items.WHITE_BANNER, "strength_in_numbers", AdvancementType.TASK);
+            createImpossibleAdvancement(strengthInNumbers, saver, Items.GOLDEN_SWORD, "glory_to_the_arena", AdvancementType.CHALLENGE);
+
+            createImpossibleAdvancement(rootOW, saver, OWItems.PRIMATE_HAND.get(), "stop_thief", AdvancementType.TASK);
+            createImpossibleAdvancement(rootOW, saver, OWItems.ORCA_FIN.get(), "jonah", AdvancementType.CHALLENGE);
+            createImpossibleAdvancement(shoulderPerch, saver, Items.REDSTONE_LAMP, "living_battery", AdvancementType.TASK);
+            createImpossibleAdvancement(shoulderPerch, saver, OWItems.SCAVENGER_BEAK.get(), "birds_eye_view", AdvancementType.GOAL);
+            createImpossibleAdvancement(shoulderPerch, saver, OWItems.MOLE_CLAW.get(), "nose_for_treasure", AdvancementType.GOAL);
+            createImpossibleAdvancement(madeToMeasure, saver, Items.HONEYCOMB, "honey_thief", AdvancementType.TASK);
+            createImpossibleAdvancement(madeToMeasure, saver, Items.WATER_BUCKET, "volunteer_firefighter", AdvancementType.TASK);
+            createImpossibleAdvancement(madeToMeasure, saver, OWItems.KERATIN.get(), "clear_the_way", AdvancementType.GOAL);
+            createImpossibleAdvancement(madeToMeasure, saver, OWItems.HAMMERHEAD_SHARK_HEAD.get(), "contract_fulfilled", AdvancementType.GOAL);
+            createImpossibleAdvancement(madeToMeasure, saver, OWItems.BOA_SHED.get(), "hearty_meal", AdvancementType.TASK);
+
+            createImpossibleAdvancement(rootOW, saver, OWItems.PLANT_EMPRESS_MUSIC_DISC.get(), "weed_killer", AdvancementType.CHALLENGE);
+            createImpossibleAdvancement(friendDead, saver, OWItems.RESURRECTION_AMULET.get(), "back_from_the_dead", AdvancementType.CHALLENGE);
+            createImpossibleAdvancement(rootOW, saver, OWItems.BEAVER_CHAINSAW.get(), "timber", AdvancementType.GOAL);
+            AdvancementHolder giantRobot =
+                    createImpossibleAdvancement(captain, saver, OWItems.SEATITAN_BASIC_ARM.get(), "giant_robot", AdvancementType.GOAL);
+            createImpossibleAdvancement(giantRobot, saver, OWItems.AUTO_REPAIR_MODULE.get(), "fully_loaded", AdvancementType.GOAL);
+            createImpossibleAdvancement(captain, saver, OWItems.SEABUG_PORTHOLE.get(), "fender_bender", AdvancementType.TASK);
+            createImpossibleAdvancement(rootOW, saver, OWItems.PRIMITIVE_ELECTRIC_MACE.get(), "thunderstruck", AdvancementType.TASK);
+            createImpossibleAdvancement(intoTheUnknown, saver, Items.POINTED_DRIPSTONE, "heads_up", AdvancementType.GOAL);
+            createImpossibleAdvancement(rootOW, saver, OWItems.BANANA.get(), "overripe", AdvancementType.TASK);
+            createImpossibleAdvancement(homeworkDone, saver, Items.COMPASS, "mission_accomplished", AdvancementType.GOAL);
 
         }
+    }
+
+    public static AdvancementHolder createNotebookAdvancement(AdvancementHolder parent, Consumer<AdvancementHolder> saver) {
+        Advancement.Builder builder = Advancement.Builder.advancement()
+                .parent(parent)
+                .display(Items.WRITTEN_BOOK,
+                        Component.translatable("ow.advancements.nice_book.title"),
+                        Component.translatable("ow.advancements.nice_book.description"),
+                        null,
+                        AdvancementType.CHALLENGE,
+                        true,
+                        true,
+                        false);
+        net.tiew.operationWild.advancements.OWAdvancements.TAMING.keySet().stream().sorted()
+                .filter(OWAdvancementProvider::livesInTheWild)
+                .forEach(species -> builder.addCriterion(species, CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance())));
+        return builder.save(saver, OperationWild.MOD_ID + ":nice_book");
+    }
+
+    private static boolean livesInTheWild(String species) {
+        return OWBiomeModifiers.SPAWN_RULES.stream()
+                .anyMatch(rule -> BuiltInRegistries.ENTITY_TYPE.getKey(rule.entity().get()).getPath().equals(species));
+    }
+
+    public static AdvancementHolder createBiomeAdvancement(AdvancementHolder parent, Consumer<AdvancementHolder> saver, HolderLookup.RegistryLookup<Biome> biomes,
+                                                           ItemLike itemIcon, List<ResourceLocation> places, String title, AdvancementType type, AdvancementRequirements.Strategy strategy) {
+        Advancement.Builder builder = Advancement.Builder.advancement()
+                .parent(parent)
+                .display(itemIcon,
+                        Component.translatable("ow.advancements." + title + ".title"),
+                        Component.translatable("ow.advancements." + title + ".description"),
+                        null,
+                        type,
+                        true,
+                        true,
+                        false)
+                .requirements(strategy);
+        places.forEach(place -> builder.addCriterion(place.getPath(), PlayerTrigger.TriggerInstance.located(
+                LocationPredicate.Builder.inBiome(biomes.getOrThrow(ResourceKey.create(Registries.BIOME, place))))));
+        return builder.save(saver, OperationWild.MOD_ID + ":" + title);
     }
 
     public static AdvancementHolder createNewTamingAdvancement(AdvancementHolder parent, Consumer<AdvancementHolder> saver,

@@ -86,6 +86,7 @@
     "creature": [],
     "misc": [],
     "monster": [],
+    "ow:abyss_creature": [],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []

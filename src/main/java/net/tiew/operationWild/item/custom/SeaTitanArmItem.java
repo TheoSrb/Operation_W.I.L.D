@@ -2,6 +2,7 @@ package net.tiew.operationWild.item.custom;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -11,7 +12,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class SeaTitanArmItem extends Item {
+public class SeaTitanArmItem extends Item implements OWVehicleUpgrade {
+
+    private static final String VEHICLE = "seatitan";
 
     private final SeaTitanArm arm;
 
@@ -39,7 +42,17 @@ public class SeaTitanArmItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("submarine.arm." + arm.id()).withStyle(ChatFormatting.AQUA));
-        tooltip.add(Component.translatable("entity.ow.seatitan").withStyle(ChatFormatting.GRAY));
+        effects().forEach(effect -> tooltip.add(effect.withStyle(ChatFormatting.AQUA)));
+        tooltip.add(Component.translatable("entity.ow." + VEHICLE).withStyle(ChatFormatting.GRAY));
+    }
+
+    @Override
+    public List<String> vehicles() {
+        return List.of(VEHICLE);
+    }
+
+    @Override
+    public List<MutableComponent> effects() {
+        return List.of(Component.translatable("submarine.arm." + arm.id()));
     }
 }

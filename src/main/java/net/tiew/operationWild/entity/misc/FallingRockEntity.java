@@ -1,5 +1,7 @@
 package net.tiew.operationWild.entity.misc;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -164,6 +166,10 @@ public class FallingRockEntity extends Entity {
             float force = getSize();
             boolean hurt = victim.hurt(source, victim instanceof Submarine hull ? hull.getMaxHealth() * HULL_DAMAGE * force : BODY_DAMAGE * force);
             if (!hurt) continue;
+            if (victim.isAlive()) {
+                OWAdvancementAwards.grant(victim, OWAdvancements.HEADS_UP);
+                OWAdvancementAwards.grantToPassengers(victim, OWAdvancements.HEADS_UP);
+            }
             victim.push(0.0D, -PUSH, 0.0D);
             victim.hurtMarked = true;
             level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), SoundEvents.POINTED_DRIPSTONE_LAND, SoundSource.AMBIENT, 1.6F, 0.6F);

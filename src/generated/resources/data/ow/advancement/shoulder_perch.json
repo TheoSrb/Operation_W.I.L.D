@@ -1,0 +1,26 @@
+{
+  "parent": "ow:ow",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.shoulder_perch.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:toucan_beak"
+    },
+    "title": {
+      "translate": "ow.advancements.shoulder_perch.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

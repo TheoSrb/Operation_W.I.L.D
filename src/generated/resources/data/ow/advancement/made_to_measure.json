@@ -1,0 +1,26 @@
+{
+  "parent": "ow:ow",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.made_to_measure.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:saddler"
+    },
+    "title": {
+      "translate": "ow.advancements.made_to_measure.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

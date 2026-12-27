@@ -1,6 +1,12 @@
 {
   "entries": [
     {
+      "enum": "net/minecraft/world/entity/MobCategory",
+      "name": "OW_ABYSS_CREATURE",
+      "constructor": "(Ljava/lang/String;IZZI)V",
+      "parameters": ["ow:abyss_creature", 40, true, false, 128]
+    },
+    {
       "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
       "name": "OW_SYRINGE_RIFLE_HOLD",
       "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",

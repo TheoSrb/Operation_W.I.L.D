@@ -1,5 +1,6 @@
 package net.tiew.operationWild.entity.animals.terrestrial;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.core.Direction;
@@ -760,6 +761,9 @@ public class MoleEntity extends OWEntity implements IOWEntity, IOWTamable, IOWCa
                 this.entityData.set(HELD_FIND, find);
                 heldFindTimer = HELD_FIND_TICKS;
                 if (prospectOnEmerge) prospectFinds++;
+                if (this.isTame() && find.is(net.tiew.operationWild.core.OWTags.Items.MOLE_PRECIOUS_FINDS)) {
+                    OWAdvancementAwards.grant(this.getOwner(), OWAdvancements.NOSE_FOR_TREASURE);
+                }
             }
         }
         findOnEmerge = false;

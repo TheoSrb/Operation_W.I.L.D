@@ -7,6 +7,8 @@ import net.minecraft.server.level.TicketType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.Enemy;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.entity.misc.WhaleChartAtlas;
 import net.tiew.operationWild.entity.misc.WhaleVoyageChart;
 import net.tiew.operationWild.networking.packets.to_client.WhaleChartCellsPacket;
@@ -1367,6 +1369,7 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
         this.targetSelector.enableControlFlag(Goal.Flag.TARGET);
         this.setDeltaMovement(this.getDeltaMovement().scale(0.4));
         if (messageKey == null) return;
+        if (messageKey.endsWith("arrived")) OWAdvancementAwards.grantToPassengers(this, OWAdvancements.ALL_INCLUSIVE_CRUISE);
         ChatFormatting color = messageKey.endsWith("arrived") ? ChatFormatting.AQUA : ChatFormatting.GOLD;
         for (Entity passenger : this.getPassengers()) {
             if (passenger instanceof Player rider) rider.displayClientMessage(Component.translatable(messageKey).withStyle(color), true);

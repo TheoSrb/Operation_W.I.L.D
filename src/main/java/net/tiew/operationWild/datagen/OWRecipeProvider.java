@@ -69,6 +69,10 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
                 new String[]{"A ", "F ", "* "}, 'A', OWItems.MOOSE_ANTLER.get(), 'F', fiber, '*', Items.STICK);
         shaped(output, RecipeCategory.TOOLS, OWItems.MANTIS_SICKLE.get(), 1, OWItems.MANTIS_ARM.get(), "",
                 new String[]{"M ", "F ", "* "}, 'M', OWItems.MANTIS_ARM.get(), 'F', fiber, '*', Items.STICK);
+        shaped(output, RecipeCategory.TOOLS, OWItems.BEAVER_CHAINSAW.get(), 1, OWItems.BEAVER_TOOTH.get(), "",
+                new String[]{" TS", "FST", "PF "}, 'T', OWItems.BEAVER_TOOTH.get(), 'S', OWItems.STEEL_INGOT.get(), 'F', fiber, 'P', Items.PISTON);
+        shaped(output, RecipeCategory.TOOLS, OWItems.CRAB_CLAW_WRENCH.get(), 1, OWItems.SPIDER_CRAB_CLAW.get(), "",
+                new String[]{" FC", " *F", "*  "}, 'C', OWItems.SPIDER_CRAB_CLAW.get(), 'F', fiber, '*', Items.STICK);
 
         shaped(output, RecipeCategory.TRANSPORTATION, OWItems.GIRAFFE_PLATFORM.get(), 1, OWItems.GIRAFFE_SADDLE.get(), "",
                 new String[]{"FSF", "PPP", "T T"}, 'F', fiber, 'S', OWItems.GIRAFFE_SADDLE.get(), 'P', ItemTags.PLANKS, 'T', thickLeather);
@@ -102,7 +106,7 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
 
         convert(output, OWItems.GIANT_BONE.get(), Items.BONE, 6);
         convert(output, OWItems.CENTIPEDE_CARAPACE.get(), OWItems.CHITIN.get(), 3);
-        convert(output, OWItems.BATHYNOMUS_SHELL.get(), OWItems.CHITIN.get(), 3);
+        convert(output, OWItems.BATHYNOMUS_SHELL.get(), OWItems.CHITIN.get(), 2);
         convert(output, OWItems.SCORPION_CLAW.get(), OWItems.CHITIN.get(), 2);
         convert(output, OWItems.SPIDER_CRAB_CLAW.get(), OWItems.CHITIN.get(), 2);
 

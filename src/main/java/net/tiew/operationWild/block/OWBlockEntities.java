@@ -12,7 +12,7 @@ public final class OWBlockEntities {
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, OperationWild.MOD_ID);
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OilVentBlockEntity>> OIL_VENT = BLOCK_ENTITIES.register("oil_vent",
-            () -> BlockEntityType.Builder.of(OilVentBlockEntity::new, OWBlocks.OIL_DEPOSIT.get()).build(null));
+            () -> BlockEntityType.Builder.of(OilVentBlockEntity::new, OWBlocks.OIL_DEPOSIT.get(), OWBlocks.BLACK_SMOKER.get()).build(null));
 
     private OWBlockEntities() {
     }

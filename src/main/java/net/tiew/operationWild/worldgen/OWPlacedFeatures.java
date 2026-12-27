@@ -28,6 +28,22 @@ public class OWPlacedFeatures {
     public static final ResourceKey<PlacedFeature> TOPAZ_ORE_MEDIUM_PLACED = registerKey("topaz_ore_medium_placed");
     public static final ResourceKey<PlacedFeature> TOPAZ_ORE_LARGE_PLACED = registerKey("topaz_ore_large_placed");
     public static final ResourceKey<PlacedFeature> TOPAZ_ORE_BURIED_PLACED = registerKey("topaz_ore_buried_placed");
+    public static final ResourceKey<PlacedFeature> DEEP_DIAMOND_ORE_PLACED = registerKey("deep_diamond_ore_placed");
+    public static final ResourceKey<PlacedFeature> DEEP_DIAMOND_ORE_MEDIUM_PLACED = registerKey("deep_diamond_ore_medium_placed");
+    public static final ResourceKey<PlacedFeature> DEEP_DIAMOND_ORE_BURIED_PLACED = registerKey("deep_diamond_ore_buried_placed");
+    public static final ResourceKey<PlacedFeature> DEEP_DIAMOND_ORE_LARGE_PLACED = registerKey("deep_diamond_ore_large_placed");
+    public static final ResourceKey<PlacedFeature> DEEP_REDSTONE_ORE_PLACED = registerKey("deep_redstone_ore_placed");
+    public static final ResourceKey<PlacedFeature> DEEP_LAPIS_ORE_PLACED = registerKey("deep_lapis_ore_placed");
+    public static final ResourceKey<PlacedFeature> DEEP_GOLD_ORE_PLACED = registerKey("deep_gold_ore_placed");
+    public static final ResourceKey<PlacedFeature> DEEP_IRON_ORE_PLACED = registerKey("deep_iron_ore_placed");
+    public static final ResourceKey<PlacedFeature> DEEP_TUFF_PLACED = registerKey("deep_tuff_placed");
+    public static final ResourceKey<PlacedFeature> DEEP_TOPAZ_ORE_PLACED = registerKey("deep_topaz_ore_placed");
+    public static final ResourceKey<PlacedFeature> DEEP_TOPAZ_ORE_BURIED_PLACED = registerKey("deep_topaz_ore_buried_placed");
+    public static final ResourceKey<PlacedFeature> DEEP_TOPAZ_ORE_LARGE_PLACED = registerKey("deep_topaz_ore_large_placed");
+    public static final ResourceKey<PlacedFeature> DEEP_RUBY_ORE_PLACED = registerKey("deep_ruby_ore_placed");
+    public static final ResourceKey<PlacedFeature> DEEP_JADE_ORE_PLACED = registerKey("deep_jade_ore_placed");
+    public static final List<ResourceKey<PlacedFeature>> DEEP_ORES = List.of(DEEP_DIAMOND_ORE_PLACED, DEEP_DIAMOND_ORE_MEDIUM_PLACED, DEEP_DIAMOND_ORE_BURIED_PLACED, DEEP_DIAMOND_ORE_LARGE_PLACED, DEEP_REDSTONE_ORE_PLACED, DEEP_LAPIS_ORE_PLACED, DEEP_GOLD_ORE_PLACED, DEEP_IRON_ORE_PLACED, DEEP_TUFF_PLACED, DEEP_TOPAZ_ORE_PLACED, DEEP_TOPAZ_ORE_BURIED_PLACED, DEEP_TOPAZ_ORE_LARGE_PLACED, DEEP_RUBY_ORE_PLACED, DEEP_JADE_ORE_PLACED);
+    private static final int DEEP_ORE_BOTTOM = OWWorldDepth.MIN_Y + 4;
 
     public static final ResourceKey<PlacedFeature> SAVAGE_BERRY_BUSH_PLACED = registerKey("savage_berry_bush_placed");
 
@@ -127,6 +143,17 @@ public class OWPlacedFeatures {
     public static final ResourceKey<PlacedFeature> ABYSS_MUSHROOM_PLACED = registerKey("abyss_mushroom_placed");
     public static final ResourceKey<PlacedFeature> OIL_MEADOW_PLACED = registerKey("oil_meadow_placed");
     public static final ResourceKey<PlacedFeature> TOXIC_LAKE_PLACED = registerKey("toxic_lake_placed");
+    public static final ResourceKey<PlacedFeature> MIDNIGHT_ALGAE_PLACED = registerKey("midnight_algae_placed");
+    public static final ResourceKey<PlacedFeature> MIDNIGHT_MEADOW_PLACED = registerKey("midnight_meadow_placed");
+    public static final ResourceKey<PlacedFeature> MIDNIGHT_MUSHROOM_PLACED = registerKey("midnight_mushroom_placed");
+    public static final ResourceKey<PlacedFeature> MIDNIGHT_VAPOR_PLACED = registerKey("midnight_vapor_placed");
+    public static final ResourceKey<PlacedFeature> ABYSS_MOSS_PLACED = registerKey("abyss_moss_placed");
+    public static final ResourceKey<PlacedFeature> ABYSS_MOSS_VEIL_PLACED = registerKey("abyss_moss_veil_placed");
+    public static final ResourceKey<PlacedFeature> ABYSS_TENDON_PLACED = registerKey("abyss_tendon_placed");
+    public static final ResourceKey<PlacedFeature> BASALT_MONUMENT_PLACED = registerKey("basalt_monument_placed");
+    public static final ResourceKey<PlacedFeature> BLACK_SMOKER_PLACED = registerKey("black_smoker_placed");
+    public static final ResourceKey<PlacedFeature> ABYSSAL_LAVA_FALL_PLACED = registerKey("abyssal_lava_fall_placed");
+    public static final ResourceKey<PlacedFeature> INCANDESCENT_MEADOW_PLACED = registerKey("incandescent_meadow_placed");
     public static final ResourceKey<PlacedFeature> OIL_DEPOSIT_PLACED = registerKey("oil_deposit_placed");
     public static final ResourceKey<PlacedFeature> ABYSS_SKELETON_PLACED = registerKey("abyss_skeleton_placed");
 
@@ -158,6 +185,21 @@ public class OWPlacedFeatures {
                 OWOrePlacement.rareOrePlacement(9, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-80), VerticalAnchor.aboveBottom(80))));
         register(context, TOPAZ_ORE_BURIED_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.TOPAZ_ORE_BURIED),
                 OWOrePlacement.commonOrePlacement(4, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-80), VerticalAnchor.aboveBottom(80))));
+
+        register(context, DEEP_DIAMOND_ORE_PLACED, configuredFeatures.getOrThrow(net.minecraft.data.worldgen.features.OreFeatures.ORE_DIAMOND_SMALL), OWOrePlacement.commonOrePlacement(7, deepRange(-128)));
+        register(context, DEEP_DIAMOND_ORE_MEDIUM_PLACED, configuredFeatures.getOrThrow(net.minecraft.data.worldgen.features.OreFeatures.ORE_DIAMOND_MEDIUM), OWOrePlacement.commonOrePlacement(3, deepRange(-128)));
+        register(context, DEEP_DIAMOND_ORE_BURIED_PLACED, configuredFeatures.getOrThrow(net.minecraft.data.worldgen.features.OreFeatures.ORE_DIAMOND_BURIED), OWOrePlacement.commonOrePlacement(4, deepRange(-128)));
+        register(context, DEEP_DIAMOND_ORE_LARGE_PLACED, configuredFeatures.getOrThrow(net.minecraft.data.worldgen.features.OreFeatures.ORE_DIAMOND_LARGE), OWOrePlacement.rareOrePlacement(7, deepRange(-128)));
+        register(context, DEEP_REDSTONE_ORE_PLACED, configuredFeatures.getOrThrow(net.minecraft.data.worldgen.features.OreFeatures.ORE_REDSTONE), OWOrePlacement.commonOrePlacement(12, deepRange(-90)));
+        register(context, DEEP_LAPIS_ORE_PLACED, configuredFeatures.getOrThrow(net.minecraft.data.worldgen.features.OreFeatures.ORE_LAPIS_BURIED), OWOrePlacement.commonOrePlacement(6, deepRange(-66)));
+        register(context, DEEP_GOLD_ORE_PLACED, configuredFeatures.getOrThrow(net.minecraft.data.worldgen.features.OreFeatures.ORE_GOLD_BURIED), OWOrePlacement.commonOrePlacement(6, deepRange(-66)));
+        register(context, DEEP_IRON_ORE_PLACED, configuredFeatures.getOrThrow(net.minecraft.data.worldgen.features.OreFeatures.ORE_IRON_SMALL), OWOrePlacement.commonOrePlacement(13, deepRange(-66)));
+        register(context, DEEP_TUFF_PLACED, configuredFeatures.getOrThrow(net.minecraft.data.worldgen.features.OreFeatures.ORE_TUFF), OWOrePlacement.commonOrePlacement(4, deepRange(-66)));
+        register(context, DEEP_TOPAZ_ORE_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.TOPAZ_ORE), OWOrePlacement.commonOrePlacement(5, deepRange(-128)));
+        register(context, DEEP_TOPAZ_ORE_BURIED_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.TOPAZ_ORE_BURIED), OWOrePlacement.commonOrePlacement(4, deepRange(-128)));
+        register(context, DEEP_TOPAZ_ORE_LARGE_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.TOPAZ_ORE_LARGE), OWOrePlacement.rareOrePlacement(7, deepRange(-128)));
+        register(context, DEEP_RUBY_ORE_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.RUBY_ORE), OWOrePlacement.commonOrePlacement(6, deepRange(-66)));
+        register(context, DEEP_JADE_ORE_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.JADE_ORE), OWOrePlacement.commonOrePlacement(6, deepRange(-66)));
 
         register(context, SAVAGE_BERRY_BUSH_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.SAVAGE_BERRY_BUSH),
                 List.of(RarityFilter.onAverageOnceEvery(6), InSquarePlacement.spread(),
@@ -400,6 +442,17 @@ public class OWPlacedFeatures {
         register(context, ABYSS_MUSHROOM_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_MUSHROOM), abyssFloorPlacement(1));
         register(context, OIL_MEADOW_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.OIL_MEADOW), abyssFloorPlacement(2));
         register(context, TOXIC_LAKE_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.TOXIC_LAKE), List.of());
+        register(context, MIDNIGHT_ALGAE_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.MIDNIGHT_ALGAE), List.of());
+        register(context, MIDNIGHT_MEADOW_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.MIDNIGHT_MEADOW), List.of());
+        register(context, MIDNIGHT_MUSHROOM_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.MIDNIGHT_MUSHROOM), List.of());
+        register(context, MIDNIGHT_VAPOR_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.MIDNIGHT_VAPOR), List.of());
+        register(context, ABYSS_MOSS_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_MOSS), List.of());
+        register(context, ABYSS_MOSS_VEIL_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_MOSS_VEIL), List.of());
+        register(context, ABYSS_TENDON_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_TENDON), List.of());
+        register(context, BASALT_MONUMENT_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.BASALT_MONUMENT), List.of());
+        register(context, BLACK_SMOKER_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.BLACK_SMOKER), List.of());
+        register(context, ABYSSAL_LAVA_FALL_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSSAL_LAVA_FALL), List.of());
+        register(context, INCANDESCENT_MEADOW_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.INCANDESCENT_MEADOW), List.of());
         register(context, OIL_DEPOSIT_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.OIL_DEPOSIT), abyssFloorPlacement(3));
         register(context, ABYSS_SKELETON_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_SKELETON), List.of(net.minecraft.world.level.levelgen.placement.RarityFilter.onAverageOnceEvery(4), InSquarePlacement.spread(), HeightRangePlacement.uniform(VerticalAnchor.absolute(-130), VerticalAnchor.absolute(-120)), BiomeFilter.biome()));
     }
@@ -414,6 +467,10 @@ public class OWPlacedFeatures {
                 BiomeFilter.biome());
     }
 
+    private static PlacementModifier deepRange(int top) {
+        return HeightRangePlacement.uniform(VerticalAnchor.absolute(DEEP_ORE_BOTTOM), VerticalAnchor.absolute(top));
+    }
+
     private static List<PlacementModifier> abyssFloorPlacement(int count) {
         return List.of(
                 CountPlacement.of(count),
@@ -421,6 +478,7 @@ public class OWPlacedFeatures {
                 HeightRangePlacement.uniform(VerticalAnchor.absolute(-156), VerticalAnchor.absolute(-108)),
                 EnvironmentScanPlacement.scanningFor(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.matchesBlocks(Blocks.WATER), 32),
                 RandomOffsetPlacement.vertical(net.minecraft.util.valueproviders.ConstantInt.of(1)),
+                net.minecraft.world.level.levelgen.placement.BlockPredicateFilter.forPredicate(BlockPredicate.not(BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), net.tiew.operationWild.block.OWBlocks.MIDNIGHT_ROCK.get(), net.tiew.operationWild.block.OWBlocks.SCORCHED_ROCK.get(), net.tiew.operationWild.block.OWBlocks.INCANDESCENT_ROCK.get()))),
                 BiomeFilter.biome());
     }
 

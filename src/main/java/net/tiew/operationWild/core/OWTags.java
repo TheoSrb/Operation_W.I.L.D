@@ -35,6 +35,7 @@ public class OWTags {
         public static final TagKey<Block> RED_PANDA_SWEETS = tag("red_panda_sweets");
 
         public static final TagKey<Block> MOLE_DIGGABLE = tag("mole_diggable");
+        public static final TagKey<Block> BATHYNOME_DIGGABLE = tag("bathynome_diggable");
 
         public static final TagKey<Block> BEAST_PROOF = tag("beast_proof");
         public static final TagKey<Block> BEAST_TOUGHNESS_SOFT = tag("beast_toughness/soft");
@@ -132,6 +133,9 @@ public class OWTags {
         public static final TagKey<Item> HAMMERHEAD_SHARK_FOOD = tag("hammerhead_shark_food");
         public static final TagKey<Item> OARFISH_FOOD = tag("oarfish_food");
         public static final TagKey<Item> JELLYFISH_FOOD = tag("jellyfish_food");
+        public static final TagKey<Item> GOBLIN_SHARK_FOOD = tag("goblin_shark_food");
+        public static final TagKey<Item> ANGLERFISH_FOOD = tag("anglerfish_food");
+        public static final TagKey<Item> BATHYNOME_FOOD = tag("bathynome_food");
 
         public static final TagKey<Item> VULTURE_FOOD = tag("vulture_food");
         public static final TagKey<Item> TOUCAN_FOOD = tag("toucan_food");

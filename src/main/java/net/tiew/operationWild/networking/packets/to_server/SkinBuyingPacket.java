@@ -8,6 +8,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.OWEntity;
 
@@ -46,6 +48,7 @@ public record SkinBuyingPacket(int price, int skinIndex) implements CustomPacket
 
             // Le déblocage vit sur le pet (serveur-autoritaire) et se synchronise seul à tous les clients.
             owEntity.unlockSkin(packet.skinIndex());
+            OWAdvancementAwards.grant(player, OWAdvancements.NEW_LOOK);
         });
     }
 }

@@ -21,6 +21,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.animals.terrestrial.SlothEntity;
 import net.tiew.operationWild.networking.packets.to_client.SlothDeathRewindPacket;
@@ -139,6 +141,7 @@ public final class SlothDeathRewind {
         PENDING.remove(player.getUUID());
         if (sloth != null && SlothRewind.startSelf(player, sloth)) {
             sloth.consumeDeathRewind();
+            OWAdvancementAwards.grant(player, OWAdvancements.NOT_TODAY);
             PacketDistributor.sendToPlayer(player, new SlothDeathRewindPacket(0, Component.empty()));
             return;
         }

@@ -48,6 +48,8 @@ public final class OWPlayerPoses {
             OWAssailedPoses.HYPNOSIS,
             OWAssailedPoses.STUNNED,
             OWAssailedPoses.DIZZY,
+            OWChainsawPose.INSTANCE,
+            OWWrenchPose.INSTANCE,
             OWTarantulaArmPose.INSTANCE,
             OWShoulderPetPose.INSTANCE);
 
@@ -146,6 +148,13 @@ public final class OWPlayerPoses {
         OWPlayerPoseState state = STATES.get(player.getId());
         int index = POSES.indexOf(pose);
         return state == null || index < 0 ? 0f : state.weight(index, partialTick);
+    }
+
+    @SuppressWarnings("unchecked")
+    static <D> D dataOf(Player player, OWPlayerPose<D> pose) {
+        OWPlayerPoseState state = STATES.get(player.getId());
+        int index = POSES.indexOf(pose);
+        return state == null || index < 0 ? null : (D) state.data[index];
     }
 
     @SubscribeEvent

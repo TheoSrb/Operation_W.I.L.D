@@ -23,6 +23,7 @@ final class OWManuscriptBook {
             Codec.STRING.listOf().fieldOf("bosses").forGetter(book -> List.copyOf(book.bosses)),
             ResourceLocation.CODEC.listOf().optionalFieldOf("biomes", List.of()).forGetter(book -> List.copyOf(book.biomes)),
             Codec.STRING.listOf().optionalFieldOf("vehicles", List.of()).forGetter(book -> List.copyOf(book.vehicles)),
+            ResourceLocation.CODEC.listOf().optionalFieldOf("upgrades", List.of()).forGetter(book -> List.copyOf(book.upgrades)),
             Codec.STRING.listOf().fieldOf("news").forGetter(book -> List.copyOf(book.news))
     ).apply(instance, OWManuscriptBook::new));
 
@@ -32,19 +33,22 @@ final class OWManuscriptBook {
     final Set<String> bosses = new LinkedHashSet<>();
     final Set<ResourceLocation> biomes = new LinkedHashSet<>();
     final Set<String> vehicles = new LinkedHashSet<>();
+    final Set<ResourceLocation> upgrades = new LinkedHashSet<>();
     final Set<String> news = new LinkedHashSet<>();
 
     OWManuscriptBook() {
     }
 
     private OWManuscriptBook(Map<String, OWManuscriptPage> pages, List<OWManuscriptCompanion> companions, List<UUID> tamed,
-                             List<String> bosses, List<ResourceLocation> biomes, List<String> vehicles, List<String> news) {
+                             List<String> bosses, List<ResourceLocation> biomes, List<String> vehicles,
+                             List<ResourceLocation> upgrades, List<String> news) {
         this.pages.putAll(pages);
         companions.forEach(companion -> this.companions.put(companion.uuid(), companion));
         this.tamed.addAll(tamed);
         this.bosses.addAll(bosses);
         this.biomes.addAll(biomes);
         this.vehicles.addAll(vehicles);
+        this.upgrades.addAll(upgrades);
         this.news.addAll(news);
     }
 

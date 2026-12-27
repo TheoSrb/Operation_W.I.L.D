@@ -1,5 +1,7 @@
 package net.tiew.operationWild.entity.resurrection;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -814,6 +816,7 @@ public class OWResurrectionRitual {
         companion.setHealth(companion.getMaxHealth());
         companion.setCanDropSoul(false);
         level.addFreshEntity(companion);
+        OWAdvancementAwards.grant(player, OWAdvancements.BACK_FROM_THE_DEAD);
 
         player.getInventory().getItem(soulSlot).shrink(1);
         ItemStack amulet = OWRitualRules.wornAmulet(player);

@@ -1,5 +1,6 @@
 package net.tiew.operationWild.entity.animals.terrestrial;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -809,6 +810,8 @@ public class BoaEntity extends OWSemiWaterEntity implements IOWEntity, IOWTamabl
         return this.level().getGameTime() - this.digestionStartTick < durationTicks;
     }
 
+    private static final float HEARTY_MEAL_HEALTH = 20f;
+
     private void triggerDigestion(float preyMaxHealth) {
         this.digestionStartTick = this.level().getGameTime();
         this.digestionPower = preyMaxHealth;
@@ -821,6 +824,9 @@ public class BoaEntity extends OWSemiWaterEntity implements IOWEntity, IOWTamabl
     @Override
     public boolean killedEntity(ServerLevel level, LivingEntity target) {
         triggerDigestion(target.getMaxHealth());
+        if (this.isTame() && target.getMaxHealth() >= HEARTY_MEAL_HEALTH) {
+            OWAdvancementAwards.grant(this.getControllingPassenger() instanceof Player rider ? rider : this.getOwner(), OWAdvancements.HEARTY_MEAL);
+        }
         int kills = getUltimateKillCount();
         if (kills < OWAttacksConstants.Boa.CONSTRICT_ULT_KILLS_REQUIRED) setUltimateKillCount(kills + 1);
         return super.killedEntity(level, target);

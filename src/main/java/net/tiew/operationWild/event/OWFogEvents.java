@@ -11,6 +11,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.tiew.operationWild.OperationWild;
+import net.tiew.operationWild.block.custom.AbyssalLavaBlock;
 import net.tiew.operationWild.worldgen.biome.OWAbyssClimate;
 import net.tiew.operationWild.worldgen.biome.OWBiomes;
 import net.tiew.operationWild.worldgen.dimension.OWDimensions;
@@ -32,18 +33,29 @@ public class OWFogEvents {
 
     private static final float[][] ABYSS_COLORS = {
             {6f / 255f, 19f / 255f, 21f / 255f},
-            {5f / 255f, 20f / 255f, 12f / 255f}
+            {5f / 255f, 20f / 255f, 12f / 255f},
+            {3f / 255f, 4f / 255f, 14f / 255f},
+            {13f / 255f, 7f / 255f, 11f / 255f}
     };
     private static final float ABYSS_TINT_RATE = 1.2f;
     private static final float[] abyssColor = ABYSS_COLORS[0].clone();
     private static final float ABYSS_NEAR  = -6f;
-    private static final float ABYSS_FAR   = 44f;
+    private static final float[] ABYSS_FARS = {44f, 44f, 46f, 80f};
+    private static float abyssFar = ABYSS_FARS[0];
 
     private static final float[] MIST_COLOR = {17f / 255f, 56f / 255f, 23f / 255f};
+    private static final float[] VAPOR_COLOR = {11f / 255f, 11f / 255f, 32f / 255f};
+    private static float[] mistColor = MIST_COLOR;
     private static final float MIST_NEAR = -3f;
     private static final float MIST_FAR = 15f;
     private static final float MIST_RATE = 5f;
+    private static final float LAVA_RATE = 40f;
     private static final float OIL_LIGHT = 0.14f;
+    private static final float MIDNIGHT_LIGHT = 0.03f;
+    private static final float INCANDESCENT_LIGHT = 0.035f;
+    private static final float[] LAVA_COLOR = {168f / 255f, 40f / 255f, 4f / 255f};
+    private static final float LAVA_FAR = 2.5f;
+    private static float mistFar = 15f;
 
     private static final float SCARLET_RED   = 40f / 255f;
     private static final float SCARLET_GREEN = 104f / 255f;
@@ -63,6 +75,8 @@ public class OWFogEvents {
     private static float abyssBlend  = 0f;
     private static float mistBlend = 0f;
     private static float oilBlend = 0f;
+    private static float midnightBlend = 0f;
+    private static float incandescentBlend = 0f;
     private static float scarletBlend = 0f;
     private static float scarletDaylight = 1f;
     private static long  lastNanos   = 0L;
@@ -87,12 +101,24 @@ public class OWFogEvents {
         return scarletBlend > 0f;
     }
 
+    public static boolean isInIncandescentWater() {
+        return incandescentBlend > 0.5f;
+    }
+
+    public static boolean isInAbyssalLava() {
+        return mistBlend > 0.5f && mistColor == LAVA_COLOR;
+    }
+
+    public static boolean isInAbyssWater() {
+        return abyssBlend > 0.5f;
+    }
+
     public static float scarletLight() {
         return SCARLET_LIGHT * scarletBlend * scarletDaylight;
     }
 
-    public static float oilLight() {
-        return OIL_LIGHT * oilBlend;
+    public static float abyssLight() {
+        return Math.max(OIL_LIGHT * oilBlend, Math.max(MIDNIGHT_LIGHT * midnightBlend, INCANDESCENT_LIGHT * incandescentBlend));
     }
 
     private static boolean inArena(Entity entity) {
@@ -118,15 +144,25 @@ public class OWFogEvents {
         Holder<Biome> cameraBiome = entity == null ? null : entity.level().getBiome(event.getCamera().getBlockPosition());
         boolean inAbyss = cameraBiome != null && OWBiomes.isAbyss(cameraBiome);
         if (inAbyss) {
-            float[] target = ABYSS_COLORS[OWAbyssClimate.kindOf(cameraBiome).ordinal()];
+            int kind = OWAbyssClimate.kindOf(cameraBiome).ordinal();
+            float[] target = ABYSS_COLORS[kind];
             float step = abyssBlend <= 0f ? 1f : Math.min(1f, dt * ABYSS_TINT_RATE);
             for (int i = 0; i < 3; i++) abyssColor[i] = lerp(abyssColor[i], target[i], step);
+            abyssFar = lerp(abyssFar, ABYSS_FARS[kind], step);
         }
         abyssBlend = advance(abyssBlend, underwater && inAbyss, dt);
 
         boolean inMist = entity != null && OWOilAbyssHazards.isInMist(entity.level(), event.getCamera().getPosition());
         oilBlend = advance(oilBlend, underwater && inAbyss && OWAbyssClimate.kindOf(cameraBiome) == OWAbyssClimate.Kind.OIL, dt);
-        mistBlend = advance(mistBlend, underwater && inMist, dt * MIST_RATE);
+        midnightBlend = advance(midnightBlend, underwater && inAbyss && OWAbyssClimate.kindOf(cameraBiome) == OWAbyssClimate.Kind.MIDNIGHT, dt);
+        incandescentBlend = advance(incandescentBlend, underwater && inAbyss && OWAbyssClimate.kindOf(cameraBiome) == OWAbyssClimate.Kind.INCANDESCENT, dt);
+        boolean inLava = entity != null && AbyssalLavaBlock.contains(entity.level(), event.getCamera().getPosition());
+        boolean inVapor = entity != null && OWOilAbyssHazards.isInVapor(entity.level(), event.getCamera().getPosition());
+        if (inLava) mistColor = LAVA_COLOR;
+        else if (inMist) mistColor = MIST_COLOR;
+        else if (inVapor) mistColor = VAPOR_COLOR;
+        if (inLava || inMist || inVapor) mistFar = inLava ? LAVA_FAR : MIST_FAR;
+        mistBlend = advance(mistBlend, inLava || underwater && (inMist || inVapor), dt * (inLava ? LAVA_RATE : MIST_RATE));
 
         scarletBlend = advance(scarletBlend, underwater && cameraBiome != null && cameraBiome.is(OWBiomes.SCARLET_OCEAN_BIOME), dt);
         if (scarletBlend > 0f && underwater && entity != null && entity.level() instanceof ClientLevel level) {
@@ -143,10 +179,10 @@ public class OWFogEvents {
             event.setGreen(lerp(event.getGreen(), abyssColor[1], abyssBlend));
             event.setBlue(lerp(event.getBlue(), abyssColor[2], abyssBlend));
         }
-        if (mistBlend > 0f && underwater) {
-            event.setRed(lerp(event.getRed(), MIST_COLOR[0], mistBlend));
-            event.setGreen(lerp(event.getGreen(), MIST_COLOR[1], mistBlend));
-            event.setBlue(lerp(event.getBlue(), MIST_COLOR[2], mistBlend));
+        if (mistBlend > 0f && (underwater || mistColor == LAVA_COLOR)) {
+            event.setRed(lerp(event.getRed(), mistColor[0], mistBlend));
+            event.setGreen(lerp(event.getGreen(), mistColor[1], mistBlend));
+            event.setBlue(lerp(event.getBlue(), mistColor[2], mistBlend));
         }
         if (abyssBlend > 0f && underwater && entity != null) return;
 
@@ -167,11 +203,18 @@ public class OWFogEvents {
     public static void onRenderFog(ViewportEvent.RenderFog event) {
         FogType fluid = event.getCamera().getFluidInCamera();
 
+        if (isInAbyssalLava() && fluid == FogType.NONE) {
+            event.setNearPlaneDistance(MIST_NEAR);
+            event.setFarPlaneDistance(LAVA_FAR);
+            event.setCanceled(true);
+            return;
+        }
+
         if ((abyssBlend > 0f || mistBlend > 0f) && fluid == FogType.WATER) {
             float near = lerp(event.getNearPlaneDistance(), ABYSS_NEAR, abyssBlend);
-            float far = lerp(event.getFarPlaneDistance(), ABYSS_FAR, abyssBlend);
+            float far = lerp(event.getFarPlaneDistance(), abyssFar, abyssBlend);
             event.setNearPlaneDistance(lerp(near, MIST_NEAR, mistBlend));
-            event.setFarPlaneDistance(lerp(far, MIST_FAR, mistBlend));
+            event.setFarPlaneDistance(lerp(far, mistFar, mistBlend));
             event.setCanceled(true);
             return;
         }

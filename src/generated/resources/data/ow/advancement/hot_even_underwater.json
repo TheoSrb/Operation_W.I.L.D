@@ -1,0 +1,33 @@
+{
+  "parent": "ow:into_the_unknown",
+  "criteria": {
+    "item.ow.crusted_lava_bucket": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:crusted_lava_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.hot_even_underwater.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:crusted_lava_bucket"
+    },
+    "title": {
+      "translate": "ow.advancements.hot_even_underwater.title"
+    }
+  },
+  "requirements": [
+    [
+      "item.ow.crusted_lava_bucket"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

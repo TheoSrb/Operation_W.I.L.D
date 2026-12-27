@@ -1,0 +1,27 @@
+{
+  "parent": "ow:made_to_measure",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.contract_fulfilled.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:hammerhead_shark_head"
+    },
+    "title": {
+      "translate": "ow.advancements.contract_fulfilled.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

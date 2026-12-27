@@ -81,6 +81,12 @@ public final class OWAttackIds {
     public static final int CASSOWARY_ULTIMATE = 75;
     public static final int PRAYING_MANTIS_SECONDARY = 76;
     public static final int PRAYING_MANTIS_ULTIMATE = 77;
+    public static final int GOBLIN_SHARK_SECONDARY = 78;
+    public static final int GOBLIN_SHARK_ULTIMATE = 79;
+    public static final int ANGLERFISH_SECONDARY = 80;
+    public static final int ANGLERFISH_ULTIMATE = 81;
+    public static final int BATHYNOME_SECONDARY = 82;
+    public static final int BATHYNOME_ULTIMATE = 83;
 
     private static final Set<Integer> ULTIMATES = Set.of(
             SHADOW_STRIKE,
@@ -116,7 +122,10 @@ public final class OWAttackIds {
             TOUCAN_SERENADE,
             FENNEC_HEARING,
             CASSOWARY_ULTIMATE,
-            PRAYING_MANTIS_ULTIMATE
+            PRAYING_MANTIS_ULTIMATE,
+            GOBLIN_SHARK_ULTIMATE,
+            ANGLERFISH_ULTIMATE,
+            BATHYNOME_ULTIMATE
     );
 
     public static boolean isUltimate(int id) {

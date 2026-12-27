@@ -1,0 +1,43 @@
+{
+  "parent": "ow:you_see_me",
+  "criteria": {
+    "chitin_armor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:chitin_helmet"
+          },
+          {
+            "items": "ow:chitin_chestplate"
+          },
+          {
+            "items": "ow:chitin_leggings"
+          },
+          {
+            "items": "ow:chitin_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.exoskeleton.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:chitin_chestplate"
+    },
+    "title": {
+      "translate": "ow.advancements.exoskeleton.title"
+    }
+  },
+  "requirements": [
+    [
+      "chitin_armor"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

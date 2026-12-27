@@ -1,6 +1,7 @@
 package net.tiew.operationWild.datagen;
 
 import net.tiew.operationWild.block.custom.DateClusterBlock;
+import net.tiew.operationWild.block.custom.DragonFruitBlock;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -52,6 +53,12 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
                 ));
     }
 
+    private LootPool.Builder dragonFruitPool(Block block, Item fruit, boolean halved) {
+        return applyExplosionCondition(block, LootPool.lootPool().add(LootItem.lootTableItem(fruit)
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DragonFruitBlock.HALVED, halved)))));
+    }
+
     private LootTable.Builder intactMeat(Block block) {
         return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().add(LootItem.lootTableItem(block)
                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
@@ -74,6 +81,24 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
 
         dropSelf(OWBlocks.STEEL_BLOCK.get());
         dropSelf(OWBlocks.DEPLETED_OIL_DEPOSIT.get());
+        dropSelf(OWBlocks.MIDNIGHT_ROCK.get());
+        dropSelf(OWBlocks.SCORCHED_ROCK.get());
+        dropSelf(OWBlocks.INCANDESCENT_ROCK.get());
+        dropSelf(OWBlocks.ABYSSAL_MOSS.get());
+        dropSelf(OWBlocks.ABYSSAL_MOSS_VEIL.get());
+        dropSelf(OWBlocks.ABYSSAL_TENDON.get());
+        dropSelf(OWBlocks.BLACK_SMOKER.get());
+        dropSelf(OWBlocks.BLAZING_CORAL.get());
+        dropSelf(OWBlocks.SULFUR_SPONGE.get());
+        this.add(OWBlocks.GIANT_TUBE_WORMS.get(), block -> createSinglePropConditionTable(block, net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));
+        dropSelf(OWBlocks.VIOLET_MIDNIGHT_MUSHROOM_BLOCK.get());
+        dropSelf(OWBlocks.PINK_MIDNIGHT_MUSHROOM_BLOCK.get());
+        dropSelf(OWBlocks.MIDNIGHT_MUSHROOM_GILLS.get());
+        dropSelf(OWBlocks.MIDNIGHT_MUSHROOM_STEM.get());
+        dropSelf(OWBlocks.MIDNIGHT_ALGAE.get());
+        dropSelf(OWBlocks.MIDNIGHT_ANEMONE.get());
+        dropSelf(OWBlocks.MIDNIGHT_FLOWER.get());
+        this.add(OWBlocks.TALL_MIDNIGHT_ALGAE.get(), block -> createSinglePropConditionTable(block, net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));
         this.add(OWBlocks.OIL_DEPOSIT.get(), block -> LootTable.lootTable().withPool(net.minecraft.world.level.storage.loot.LootPool.lootPool().add(LootItem.lootTableItem(OWItems.CRUDE_OIL.get())
                 .apply(ApplyBonusCount.addUniformBonusCount(this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE))))));
         dropSelf(OWBlocks.SADDLER.get());
@@ -227,6 +252,9 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
                                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(DateClusterBlock.AGE, DateClusterBlock.MAX_AGE)))
                         .add(LootItem.lootTableItem(OWItems.DATES.get()))
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))));
+        this.add(OWBlocks.DRAGON_FRUIT.get(), block -> LootTable.lootTable()
+                .withPool(dragonFruitPool(block, OWItems.DRAGON_FRUIT.get(), false))
+                .withPool(dragonFruitPool(block, OWItems.OPEN_DRAGON_FRUIT.get(), true)));
         dropSelf(OWBlocks.WILLOW_LOG.get());
         dropSelf(OWBlocks.WILLOW_WOOD.get());
         dropSelf(OWBlocks.STRIPPED_WILLOW_LOG.get());
@@ -294,15 +322,15 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
                                 .when(net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
                                         .setProperties(net.minecraft.advancements.critereon.StatePropertiesPredicate.Builder.properties()
                                                 .hasProperty(net.tiew.operationWild.block.custom.GlowingKelpBlock.BULBS, true))),
-                        net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(OWBlocks.ABYSSAL_KELP.get())))));
-        this.add(OWBlocks.ABYSSAL_ALGAE.get(), block -> createShearsOnlyDrop(block));
-        this.add(OWBlocks.ABYSSAL_FERN.get(), block -> createShearsOnlyDrop(block));
+                        net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(OWBlocks.GLOWING_KELP.get())))));
+        dropSelf(OWBlocks.ABYSSAL_ALGAE.get());
+        dropSelf(OWBlocks.ABYSSAL_FERN.get());
         dropSelf(OWBlocks.ABYSSAL_FLOWER.get());
         dropSelf(OWBlocks.ABYSSAL_MUSHROOM.get());
         this.add(OWBlocks.RED_ALGAE.get(), block -> createShearsOnlyDrop(block));
         this.add(OWBlocks.PURPLE_ALGAE.get(), block -> createShearsOnlyDrop(block));
-        this.add(OWBlocks.TALL_ABYSSAL_ALGAE.get(), createDoublePlantShearsDrop(OWBlocks.TALL_ABYSSAL_ALGAE.get()));
-        this.add(OWBlocks.TALL_ABYSSAL_FERN.get(), createDoublePlantShearsDrop(OWBlocks.TALL_ABYSSAL_FERN.get()));
+        this.add(OWBlocks.TALL_ABYSSAL_ALGAE.get(), block -> createSinglePropConditionTable(block, net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));
+        this.add(OWBlocks.TALL_ABYSSAL_FERN.get(), block -> createSinglePropConditionTable(block, net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));
         this.add(OWBlocks.TALL_RED_ALGAE.get(), createDoublePlantShearsDrop(OWBlocks.RED_ALGAE.get()));
         this.add(OWBlocks.TALL_PURPLE_ALGAE.get(), createDoublePlantShearsDrop(OWBlocks.PURPLE_ALGAE.get()));
         this.add(OWBlocks.POTTED_LAVENDER.get(), createPotFlowerItemTable(OWBlocks.LAVENDER.get()));

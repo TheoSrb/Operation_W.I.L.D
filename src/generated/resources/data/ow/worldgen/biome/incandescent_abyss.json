@@ -1,0 +1,65 @@
+{
+  "carvers": {},
+  "downfall": 0.5,
+  "effects": {
+    "additions_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_chance": 8.0E-4
+    },
+    "fog_color": 328453,
+    "mood_sound": {
+      "block_search_extent": 8,
+      "offset": 2.0,
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000
+    },
+    "music": {
+      "max_delay": 24000,
+      "min_delay": 12000,
+      "replace_current_music": false,
+      "sound": "minecraft:music.overworld.deep_dark"
+    },
+    "particle": {
+      "options": {
+        "type": "minecraft:underwater"
+      },
+      "probability": 0.012
+    },
+    "sky_color": 8103167,
+    "water_color": 3810352,
+    "water_fog_color": 853771
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "ow:basalt_monument_placed",
+      "ow:black_smoker_placed"
+    ],
+    [],
+    [],
+    [],
+    [
+      "ow:abyssal_lava_fall_placed"
+    ],
+    [
+      "ow:incandescent_meadow_placed"
+    ]
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "ow:abyss_creature": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.5
+}

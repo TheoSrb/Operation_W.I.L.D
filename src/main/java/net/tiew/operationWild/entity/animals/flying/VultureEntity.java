@@ -1,5 +1,6 @@
 package net.tiew.operationWild.entity.animals.flying;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import com.mojang.math.Axis;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -1278,6 +1279,8 @@ public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWT
         return this.level().noBlockCollision(this, here.move(step)) || !this.level().noBlockCollision(this, here);
     }
 
+    private static final double FAR_FLIGHT_DISTANCE = 100.0;
+
     private void tickRemoteLink() {
         if (!isPiloted()) {
             if (linkChunk != null) releaseLinkTicket();
@@ -1307,6 +1310,7 @@ public class VultureEntity extends OWSemiFlyingEntity implements IOWEntity, IOWT
             endRemoteFlight(RemotePilotPacket.END_LINK_BROKEN);
             return;
         }
+        if (distance >= FAR_FLIGHT_DISTANCE) OWAdvancementAwards.grant(pilot, OWAdvancements.BIRDS_EYE_VIEW);
         updateLinkTicket(pilot);
         if (this.tickCount % Vulture.LINK_TRACK_INTERVAL == 0) refreshView(pilot);
 

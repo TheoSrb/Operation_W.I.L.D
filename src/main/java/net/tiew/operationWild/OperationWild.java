@@ -245,6 +245,7 @@ public class OperationWild {
         OWCommands.ForceTameCommand.register(event.getDispatcher());
         OWCommands.GetTamingExperienceCommand.register(event.getDispatcher());
         OWCommands.SetTamingExperienceCommand.register(event.getDispatcher());
+        OWCommands.VehicleUpgradeCommand.register(event.getDispatcher());
         OWCommands.TeamInviteAcceptCommand.register(event.getDispatcher());
         OWCommands.TeamInviteDeclineCommand.register(event.getDispatcher());
         OWCommands.TribeInviteAcceptCommand.register(event.getDispatcher());
@@ -306,6 +307,9 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.OARFISH.get(), net.tiew.operationWild.entity.client.render.OarfishRenderer::new);
             EntityRenderers.register(OWEntityRegistry.SLOTH.get(), net.tiew.operationWild.entity.client.render.SlothRenderer::new);
             EntityRenderers.register(OWEntityRegistry.JELLYFISH.get(), net.tiew.operationWild.entity.client.render.JellyfishRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.GOBLIN_SHARK.get(), net.tiew.operationWild.entity.client.render.GoblinSharkRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.ANGLERFISH.get(), net.tiew.operationWild.entity.client.render.AnglerfishRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.BATHYNOME.get(), net.tiew.operationWild.entity.client.render.BathynomeRenderer::new);
             EntityRenderers.register(OWEntityRegistry.ORANGUTAN.get(), net.tiew.operationWild.entity.client.render.OrangutanRenderer::new);
             EntityRenderers.register(OWEntityRegistry.MOLE.get(), net.tiew.operationWild.entity.client.render.MoleRenderer::new);
             EntityRenderers.register(OWEntityRegistry.MOLE_HILL.get(), net.tiew.operationWild.entity.client.render.MoleHillRenderer::new);
@@ -370,6 +374,10 @@ public class OperationWild {
                                     || mc.player.getOffhandItem() == stack;
                             return isHeld ? 1.0f : 0.0f;
                         });
+                ItemProperties.register(OWItems.BEAVER_CHAINSAW.get(),
+                        ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "sawing"),
+                        (stack, level, entity, seed) -> entity instanceof net.minecraft.world.entity.player.Player player && player.getMainHandItem() == stack
+                                && net.tiew.operationWild.client.ChainsawClient.power(player, 1.0f) > 0.0f ? 1.0f : 0.0f);
                 ItemProperties.register(OWItems.BANANA.get(),
                         ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "ripeness"),
                         (stack, level, entity, seed) -> net.tiew.operationWild.item.custom.BananaItem.getRipeness(stack).getModelValue());
@@ -431,6 +439,7 @@ public class OperationWild {
             event.registerSpriteSet(OWParticles.OIL_SMOKE.get(), sprites -> new net.tiew.operationWild.particle.HazeParticle.Provider(sprites, net.tiew.operationWild.particle.HazeParticle.Style.SMOKE));
             event.registerSpriteSet(OWParticles.TOXIC_MIST.get(), sprites -> new net.tiew.operationWild.particle.HazeParticle.Provider(sprites, net.tiew.operationWild.particle.HazeParticle.Style.TOXIC));
             event.registerSpriteSet(OWParticles.GROUND_HAZE.get(), sprites -> new net.tiew.operationWild.particle.HazeParticle.Provider(sprites, net.tiew.operationWild.particle.HazeParticle.Style.GROUND));
+            event.registerSpriteSet(OWParticles.MIDNIGHT_VAPOR.get(), sprites -> new net.tiew.operationWild.particle.HazeParticle.Provider(sprites, net.tiew.operationWild.particle.HazeParticle.Style.VAPOR));
             event.registerSpriteSet(OWParticles.PLANT_EMPRESS_FX.get(),
                     net.tiew.operationWild.particle.EmpressFxParticle.Provider::new);
         }

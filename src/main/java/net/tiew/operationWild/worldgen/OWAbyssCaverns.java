@@ -23,18 +23,20 @@ import net.tiew.operationWild.worldgen.biome.OWBiomeUtils;
 import net.tiew.operationWild.worldgen.biome.OWBiomes;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.function.Supplier;
 
 public final class OWAbyssCaverns {
     public static final int CEILING = -80;
     public static final int FLOOR = -152;
+    public static final int LOWEST_FLOOR = -155;
     public static final int SAMPLE_Y = -120;
     private static final int WINDOW = 5;
     private static final int MARGIN = WINDOW + 1;
     private static final int SIZE = 4 + MARGIN * 2;
     private static final int ROCK_UNDER_SEAFLOOR = 14;
     private static final int GRID_BOTTOM = OWWorldDepth.MIN_Y;
-    private static final int GRID_LAYERS = 30;
+    private static final int GRID_LAYERS = 54;
     private static final double SEABED_DENSITY = -0.5D;
     private static final int SEABED_TOP = 66;
     private static final int SEABED_HOLE = 4;
@@ -54,7 +56,9 @@ public final class OWAbyssCaverns {
     private static final OWAbyssClimate.Kind[] KINDS = OWAbyssClimate.Kind.values();
     private static final SpikeProfile[] PROFILES = {
             new SpikeProfile(0.30D, 0.32D, 18.0D, 12.0D),
-            new SpikeProfile(0.42D, 0.30D, 15.0D, 15.0D)
+            new SpikeProfile(0.42D, 0.30D, 15.0D, 15.0D),
+            new SpikeProfile(1.0D, 1.0D, 0.0D, 0.0D),
+            new SpikeProfile(1.0D, 1.0D, 0.0D, 0.0D)
     };
     private static final double OIL_FLOOR_RISE = 7.0D;
 
@@ -116,6 +120,10 @@ public final class OWAbyssCaverns {
             }
         }
 
+        OWDeepCaverns deep = minY <= OWWorldDepth.MIN_Y ? OWDeepCaverns.create(generator.getBiomeSource(), randomState, chunk.getPos()) : null;
+        double[] deepOpen = new double[256];
+        Arrays.fill(deepOpen, -1.0D);
+
         clearPartitions(chunk, randomState, own, caps, minX, minZ);
         double[][] seabed = seabed(randomState, minX, minZ);
         BlockState water = Blocks.WATER.defaultBlockState();
@@ -129,6 +137,7 @@ public final class OWAbyssCaverns {
                 double[] kinds = field.kinds(lx, lz);
                 boolean rim = field.rim(lx, lz, weight);
                 double open = Mth.clamp((weight - SEAL) / (1.0D - SEAL), 0.0D, 1.0D);
+                deepOpen[lx << 4 | lz] = rim ? 0.0D : open;
                 boolean shaped = shapedSeabed != null && shapedSeabed[lx][lz];
                 if (!shaped && caps[lx >> 2][lz >> 2] >= WATER_CAP) closeSeabed(chunk, cursor, x, z, seabedAt(seabed, lx, lz));
                 int seafloor = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, lx, lz);
@@ -137,7 +146,7 @@ public final class OWAbyssCaverns {
                 double floor = FLOOR + 3.0D * floorNoise.getValue(x, 0.0D, z) + 10.0D * Math.max(0.0D, -chamber - 0.4D)
                         + OIL_FLOOR_RISE * kinds[OWAbyssClimate.Kind.OIL.ordinal()];
                 ceiling = Math.min(Math.min(ceiling, seafloor - ROCK_UNDER_SEAFLOOR), LAND_CAP - 2);
-                floor = Math.max(floor, minY + 5);
+                floor = Math.max(floor, LOWEST_FLOOR);
                 double middle = (ceiling + floor) * 0.5D;
                 double half = (ceiling - floor) * 0.5D;
                 double pillar = pillarNoise.getValue(x, 0.0D, z);
@@ -145,7 +154,7 @@ public final class OWAbyssCaverns {
                 if (!rim && open > 0.05D && half > 2.0D) {
                     int bottom = Mth.floor(floor) - 4;
                     int top = Mth.ceil(ceiling) + 4;
-                    for (int y = Math.max(minY + 1, bottom); y <= top; y++) {
+                    for (int y = Math.max(LOWEST_FLOOR - 4, bottom); y <= top; y++) {
                         double t = (y - middle) / half;
                         double n = shape(shape, lx, y, lz);
                         if (Math.abs(t) >= open * (0.9D + 0.3D * n) - 0.05D) continue;
@@ -175,7 +184,7 @@ public final class OWAbyssCaverns {
 
                 OWAbyssClimate.Kind ground = dominant(kinds, x, z);
                 BlockState sediment = sediment(ground, clayNoise.getValue(x, 0.0D, z), sandNoise.getValue(x, 0.0D, z));
-                for (int y = minY + 3; sediment != null && y < Math.min(floodTop, seafloor - 2); y++) {
+                for (int y = LOWEST_FLOOR - 2; sediment != null && y < Math.min(floodTop, seafloor - 2); y++) {
                     if (!chunk.getBlockState(cursor.set(x, y, z)).is(Blocks.WATER)) continue;
                     if (!chunk.getBlockState(cursor.set(x, y - 1, z)).is(BlockTags.BASE_STONE_OVERWORLD)) continue;
                     chunk.setBlockState(cursor, sediment, false);
@@ -198,13 +207,14 @@ public final class OWAbyssCaverns {
                         rise += w * spike(riseValue, profile, profile.floor() * scale);
                         drop += w * spike(dropValue, profile, profile.roof() * scale);
                     }
-                    int low = Math.max(minY + 2, Mth.floor(floor) - 6);
+                    int low = Math.max(LOWEST_FLOOR - 3, Mth.floor(floor) - 6);
                     int high = Mth.ceil(ceiling) + 6;
                     if ((int) rise > 0) growSpike(chunk, cursor, x, z, low, high, (int) rise, true);
                     if ((int) drop > 0 && highest == Integer.MIN_VALUE) growSpike(chunk, cursor, x, z, low, high, (int) drop, false);
                 }
             }
         }
+        if (deep != null) deep.carve(chunk, deepOpen, (lx, y, lz) -> shape(shape, lx, y, lz));
     }
 
     public static BiomeGenerationSettings carverSettings(NoiseBasedChunkGenerator generator, RandomState randomState, ChunkPos pos, Supplier<BiomeGenerationSettings> fallback) {
@@ -489,9 +499,10 @@ public final class OWAbyssCaverns {
         }
     }
 
-    private static BlockState sediment(OWAbyssClimate.Kind kind, double clay, double sand) {
+    private static @Nullable BlockState sediment(OWAbyssClimate.Kind kind, double clay, double sand) {
         return switch (kind) {
             case BIOLOGICAL -> clay > 0.45D ? Blocks.CLAY.defaultBlockState() : sand > 0.35D ? Blocks.GRAVEL.defaultBlockState() : Blocks.MUD.defaultBlockState();
+            case MIDNIGHT, INCANDESCENT -> null;
             case OIL -> sand > 0.3D ? Blocks.GRAVEL.defaultBlockState() : clay > 0.35D ? Blocks.TUFF.defaultBlockState() : Blocks.MUD.defaultBlockState();
         };
     }

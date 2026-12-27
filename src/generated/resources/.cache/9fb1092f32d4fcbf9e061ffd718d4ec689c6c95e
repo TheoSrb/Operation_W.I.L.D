@@ -1,4 +1,4 @@
-// 1.21	2026-12-26T21:42:51.2766721	Recipes
+// 1.21	2026-12-27T14:12:34.6614124	Recipes
 f33c002f0f4ef1baa4167f73e99e52613a4136f5 data/minecraft/advancement/recipes/misc/pink_dye.json
 e3f3a0b671388d6abdeedaefe2fd558cd9d00dac data/minecraft/recipe/pink_dye.json
 1c9513dc04d8dc379a0276cefc3aed3d52377e77 data/ow/advancement/recipes/building_blocks/baobab_planks.json
@@ -300,6 +300,7 @@ d95d7c41bd5ab7c3ae9a1f93ae580538ddecce39 data/ow/advancement/recipes/redstone/re
 0604cbab36e38022f183be57b2e158802ada2623 data/ow/advancement/recipes/redstone/willow_fence_gate.json
 bad9ba85970989e5cc284ff8a28dcbed99defdd4 data/ow/advancement/recipes/redstone/willow_pressure_plate.json
 6aec71daaf9d9c4e907f3b55ad2a1daafe2d9ae9 data/ow/advancement/recipes/redstone/willow_trapdoor.json
+49a99f277f3ebef0645b1f4c4315e161d02a85ba data/ow/advancement/recipes/tools/beaver_chainsaw.json
 d2bda5203cdfcedbe2ef97f17a7d2500588f2c63 data/ow/advancement/recipes/tools/condor_glider.json
 4a26099c4d717eb1afc77e71c72982ef532b4be3 data/ow/advancement/recipes/tools/mantis_sickle.json
 235eb9bfd29f0c7b3b6157b9c58e92a8ec829b79 data/ow/advancement/recipes/tools/primitive_sickle.json
@@ -340,6 +341,7 @@ a144da025a472d9e9a9790822e9f080e8e1d8758 data/ow/recipe/baobab_slab.json
 7c82d2049562de569b17b73d8edfcc90f261128f data/ow/recipe/baobab_trapdoor.json
 8cecb5758006e06c8097fd2292f17461536eda66 data/ow/recipe/baobab_wood.json
 3cabb7156af7288b89b9750847d0eb502134cfff data/ow/recipe/bear_trap.json
+bc9871eea27b2f1cea4d1e27a6950328af870948 data/ow/recipe/beaver_chainsaw.json
 b1cd5ecaf4eb78fe6130487e4d455a94eeda1b5f data/ow/recipe/birch_planks_from_scarified_log.json
 843750d897d44c0592a3db9fa6d8169acec6b13a data/ow/recipe/bone_from_giant_bone.json
 1b13f51af5acde64d5d16953a6c064b96137697a data/ow/recipe/camouflage_boots.json
@@ -352,7 +354,7 @@ a18ee1bdadea3debd46a2df209f88a3c87772b51 data/ow/recipe/camouflage_helmet.json
 8431315065da9fe328e10af0e10854ce2abb659d data/ow/recipe/chiseled_ivory_block_from_ivory_block_stonecutting.json
 322d3181be6c4e6e90eeed7ccc2d66183d49b177 data/ow/recipe/chitin_boots.json
 00c4ee335e6d3a4c50139d5c45fb0bf0abbbde54 data/ow/recipe/chitin_chestplate.json
-63482f3aa0ccfdb2defccc8431488cda34382a7f data/ow/recipe/chitin_from_bathynomus_shell.json
+ab4cefb283c99816341d5f53ca8b51b71346fcb2 data/ow/recipe/chitin_from_bathynomus_shell.json
 7e0b7140282aabd9bd55250edf6aa98c943e1805 data/ow/recipe/chitin_from_centipede_carapace.json
 b5a30cce96d14315e6106a7feeb6f4b2f8273e8b data/ow/recipe/chitin_from_scorpion_claw.json
 e4815a4e49c3077de4b6cc0cbdeb541ac1081773 data/ow/recipe/chitin_from_spider_crab_claw.json

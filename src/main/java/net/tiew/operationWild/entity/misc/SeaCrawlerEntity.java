@@ -257,7 +257,7 @@ public class SeaCrawlerEntity extends Submarine {
 
     @Override
     public int getWaypointMaxDistance() {
-        return broadcastsPosition() ? BEACON_RANGE : 800;
+        return broadcastsPosition() ? BEACON_RANGE : super.getWaypointMaxDistance();
     }
 
     @Override
@@ -273,10 +273,5 @@ public class SeaCrawlerEntity extends Submarine {
     @Override
     public float getWaypointMinOpacity() {
         return 0.25f;
-    }
-
-    @Override
-    public float getWaypointDistanceFontScale() {
-        return 0.75f;
     }
 }

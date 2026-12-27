@@ -10,6 +10,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.item.ItemStack;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.block.OWBlocks;
 import net.tiew.operationWild.core.OWSaddleCrafting;
 import net.tiew.operationWild.core.OWSaddlerUnlocks;
@@ -88,6 +90,7 @@ public class SaddlerMenu extends AbstractContainerMenu {
         setUnlockMask(OWSaddlerUnlocks.refresh(clicker));
         if (!OWSaddleCrafting.craft(clicker, index, primaryColor, secondaryColor)) return false;
 
+        OWAdvancementAwards.grant(clicker, OWAdvancements.MADE_TO_MEASURE);
         access.execute((level, pos) -> level.playSound(null, pos,
                 SoundEvents.HORSE_SADDLE, SoundSource.BLOCKS, 0.9f, 1.0f));
 

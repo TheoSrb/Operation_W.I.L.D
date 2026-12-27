@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "ow:block/tall_midnight_algae_bottom"
+    },
+    "half=upper": {
+      "model": "ow:block/tall_midnight_algae_top"
+    }
+  }
+}

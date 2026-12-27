@@ -1,0 +1,21 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "ow:deep_diamond_ore_placed",
+    "ow:deep_diamond_ore_medium_placed",
+    "ow:deep_diamond_ore_buried_placed",
+    "ow:deep_diamond_ore_large_placed",
+    "ow:deep_redstone_ore_placed",
+    "ow:deep_lapis_ore_placed",
+    "ow:deep_gold_ore_placed",
+    "ow:deep_iron_ore_placed",
+    "ow:deep_tuff_placed",
+    "ow:deep_topaz_ore_placed",
+    "ow:deep_topaz_ore_buried_placed",
+    "ow:deep_topaz_ore_large_placed",
+    "ow:deep_ruby_ore_placed",
+    "ow:deep_jade_ore_placed"
+  ],
+  "step": "underground_ores"
+}

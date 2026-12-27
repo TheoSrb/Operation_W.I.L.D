@@ -1,0 +1,27 @@
+{
+  "parent": "ow:into_the_unknown",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.heads_up.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:pointed_dripstone"
+    },
+    "title": {
+      "translate": "ow.advancements.heads_up.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

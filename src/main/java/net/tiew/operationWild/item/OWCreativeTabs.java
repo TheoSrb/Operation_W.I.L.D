@@ -36,6 +36,8 @@ public class OWCreativeTabs {
                     .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
                     .displayItems((parameters, output) -> {
                         add(output,
+                                OWItems.ANGLERFISH_SPAWN_EGG,
+                                OWItems.BATHYNOME_SPAWN_EGG,
                                 OWItems.BOA_SPAWN_EGG,
                                 OWItems.CASSOWARY_SPAWN_EGG,
                                 OWItems.CHAMELEON_SPAWN_EGG,
@@ -45,6 +47,7 @@ public class OWCreativeTabs {
                                 OWItems.ELEPHANT_SPAWN_EGG,
                                 OWItems.FENNEC_SPAWN_EGG,
                                 OWItems.GIRAFFE_SPAWN_EGG,
+                                OWItems.GOBLIN_SHARK_SPAWN_EGG,
                                 OWItems.GORILLA_SPAWN_EGG,
                                 OWItems.HAMMERHEAD_SHARK_SPAWN_EGG,
                                 OWItems.HIPPOPOTAMUS_SPAWN_EGG,
@@ -93,6 +96,7 @@ public class OWCreativeTabs {
                                 OWItems.CROCODILE_SADDLE,
                                 OWItems.ELEPHANT_SADDLE,
                                 OWItems.GIRAFFE_SADDLE,
+                                OWItems.GOBLIN_SHARK_SADDLE,
                                 OWItems.HAMMERHEAD_SHARK_SADDLE,
                                 OWItems.HIPPOPOTAMUS_SADDLE,
                                 OWItems.KANGAROO_SADDLE,
@@ -158,7 +162,9 @@ public class OWCreativeTabs {
                                 OWItems.RUBY_SHOVEL,
                                 OWItems.RUBY_PICKAXE,
                                 OWItems.RUBY_AXE,
-                                OWItems.RUBY_HOE);
+                                OWItems.RUBY_HOE,
+                                OWItems.BEAVER_CHAINSAW,
+                                OWItems.CRAB_CLAW_WRENCH);
 
                         add(output,
                                 OWItems.CAMOUFLAGE_HELMET,
@@ -201,6 +207,7 @@ public class OWCreativeTabs {
                                 OWItems.POWER_SAVER_MODULE,
                                 OWItems.RECHARGE_TURBINE_MODULE,
                                 OWItems.AUTO_REPAIR_MODULE,
+                                OWItems.STEAM_PURGE_MODULE,
                                 OWItems.RACING_PROPELLER_MODULE,
                                 OWItems.LIGHT_DECOY_MODULE,
                                 OWItems.EMERGENCY_EJECTION_MODULE,
@@ -240,7 +247,9 @@ public class OWCreativeTabs {
                                 OWItems.RUBY,
                                 OWItems.TOPAZ,
                                 OWItems.STEEL_INGOT,
-                                OWItems.CRUDE_OIL);
+                                OWItems.CRUDE_OIL,
+                                OWItems.CRUSTED_LAVA_BUCKET,
+                                OWItems.BATHYNOME_BUCKET);
 
                         add(output,
                                 OWItems.TIGER_FUR,
@@ -279,6 +288,7 @@ public class OWCreativeTabs {
                                 OWItems.PRIMATE_HAND,
                                 OWItems.MANTA_STING,
                                 OWItems.FELINE_CLAW,
+                                OWItems.BEAVER_TOOTH,
                                 OWItems.BOA_SHED,
                                 OWItems.CHAMELEON_ESSENCE,
                                 OWItems.PORCUPINE_QUILL,
@@ -390,7 +400,13 @@ public class OWCreativeTabs {
                                 OWBlocks.DEEPSLATE_TOPAZ_ORE,
                                 OWBlocks.STEEL_BLOCK,
                                 OWBlocks.OIL_DEPOSIT,
-                                OWBlocks.DEPLETED_OIL_DEPOSIT);
+                                OWBlocks.DEPLETED_OIL_DEPOSIT,
+                                OWBlocks.SCORCHED_ROCK,
+                                OWBlocks.INCANDESCENT_ROCK,
+                                OWBlocks.BLACK_SMOKER,
+                                OWBlocks.ABYSSAL_TENDON,
+                                OWBlocks.ABYSSAL_MOSS,
+                                OWBlocks.ABYSSAL_MOSS_VEIL);
 
                         add(output,
                                 OWBlocks.REDWOOD_LOG,
@@ -583,6 +599,9 @@ public class OWCreativeTabs {
                                 OWBlocks.TALL_ABYSSAL_FERN,
                                 OWBlocks.ABYSSAL_FLOWER,
                                 OWBlocks.ABYSSAL_MUSHROOM,
+                                OWBlocks.GIANT_TUBE_WORMS,
+                                OWBlocks.BLAZING_CORAL,
+                                OWBlocks.SULFUR_SPONGE,
                                 OWBlocks.RED_ALGAE,
                                 OWBlocks.PURPLE_ALGAE,
                                 OWItems.LAVENDER_BOUQUET);

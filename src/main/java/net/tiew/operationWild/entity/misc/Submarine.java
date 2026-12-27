@@ -1,5 +1,7 @@
 package net.tiew.operationWild.entity.misc;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.block.Blocks;
@@ -45,6 +47,7 @@ import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity;
 import net.tiew.operationWild.entity.OWEntityUtils;
 import net.tiew.operationWild.item.OWItems;
+import net.tiew.operationWild.item.custom.CrabClawWrenchItem;
 import net.tiew.operationWild.item.custom.SeaTitanArmItem;
 import net.tiew.operationWild.item.custom.SubmarineModuleItem;
 import net.tiew.operationWild.screen.entity.submarine.SubmarineInventoryMenu;
@@ -89,6 +92,10 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     private static final int REPAIR_INTERVAL = 20;
     private static final int REPAIR_DRAIN_INTERVAL = 60;
     private static final float REPAIR_RATIO = 0.01f;
+    private static final float STEAM_PURGE_ENERGY = 20.0f;
+    private static final int STEAM_TICKS = 16;
+    private static final int STEAM_VENTS = 8;
+    private static final double STEAM_SPEED = 0.35;
 
     private static final EntityDataAccessor<Boolean> IS_LIGHT_ON = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> SILENT_LIGHTS = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
@@ -97,6 +104,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     private static final EntityDataAccessor<Integer> MODULES = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Long> FIRST_ABILITY_READY = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Long> SECOND_ABILITY_READY = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.LONG);
+    private static final EntityDataAccessor<Long> THIRD_ABILITY_READY = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Boolean> JAMMED = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
 
     private final ItemStackHandler inventory = new ItemStackHandler(getFirstArmSlot() + getArmSlots()) {
@@ -134,6 +142,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     private float pendingRiderYaw = 0.0f;
     private int pressureTicks = 0;
     private int jamTicks = 0;
+    private int steamTicks = 0;
     private int lastHurtTick = -REPAIR_DELAY;
     private int lastCrashTick = -CRASH_COOLDOWN;
     private boolean lightsManuallyOff = false;
@@ -176,7 +185,11 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     }
 
     private static EntityDataAccessor<Long> abilityKey(int slot) {
-        return slot == 0 ? FIRST_ABILITY_READY : SECOND_ABILITY_READY;
+        return switch (slot) {
+            case 0 -> FIRST_ABILITY_READY;
+            case 1 -> SECOND_ABILITY_READY;
+            default -> THIRD_ABILITY_READY;
+        };
     }
 
     public boolean isInOperatingMedium() {
@@ -188,8 +201,50 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         SubmarineModule module = getAbility(slot);
         long now = this.level().getGameTime();
         if (module == null || isOff() || !this.isAlive() || !isInOperatingMedium() || this.entityData.get(abilityKey(slot)) > now) return;
+        if (module == SubmarineModule.STEAM_PURGE) {
+            if (!(this.getVehicle() instanceof ColossalSquidEntity squid) || !spendEnergy(STEAM_PURGE_ENERGY)) return;
+            this.entityData.set(abilityKey(slot), now + module.getCooldown());
+            purgeSteam(squid);
+            return;
+        }
         this.entityData.set(abilityKey(slot), now + module.getCooldown());
         triggerAbility(module);
+    }
+
+    public boolean isAbilityArmed(int slot) {
+        boolean purging = isInSquidGrasp() && hasModule(SubmarineModule.STEAM_PURGE);
+        return switch (slot) {
+            case 0 -> !purging;
+            case 1 -> true;
+            default -> purging;
+        };
+    }
+
+    public boolean hasSteamPressure() {
+        return !isOff() && getEnergy() >= STEAM_PURGE_ENERGY;
+    }
+
+    private void purgeSteam(ColossalSquidEntity squid) {
+        this.playSound(SoundEvents.FIRE_EXTINGUISH, 2.5f, 0.55f);
+        this.playSound(SoundEvents.LAVA_EXTINGUISH, 2.0f, 0.7f);
+        squid.scaldBySteam(this);
+    }
+
+    private void tickSteam() {
+        if (steamTicks <= 0) return;
+        steamTicks--;
+        Vec3 drift = this.getDeltaMovement();
+        for (int vent = 0; vent < STEAM_VENTS; vent++) {
+            Vec3 out = Vec3.directionFromRotation(0.0f, this.getYRot() + (vent + 0.5f) * 360.0f / STEAM_VENTS);
+            Vec3 from = this.position().add(out.scale(getBbWidth() * 0.55)).add(0, getBbHeight() * (vent % 2 == 0 ? 0.35 : 0.7), 0);
+            for (int puff = 0; puff < 3; puff++) {
+                double speed = STEAM_SPEED * (0.6 + this.random.nextDouble() * 0.8);
+                double x = out.x * speed + drift.x + this.random.nextGaussian() * 0.04;
+                double y = out.y * speed + drift.y + this.random.nextGaussian() * 0.05;
+                double z = out.z * speed + drift.z + this.random.nextGaussian() * 0.04;
+                this.level().addParticle(puff == 0 ? ParticleTypes.BUBBLE : ParticleTypes.CLOUD, from.x, from.y, from.z, x, y, z);
+            }
+        }
     }
 
     protected void triggerAbility(SubmarineModule module) {
@@ -209,7 +264,12 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         if (!this.level().isClientSide || this.tickCount <= 2) return;
         for (int slot = 0; slot < SubmarineModule.ABILITY_SLOTS; slot++) {
             SubmarineModule module = abilityKey(slot).equals(key) ? getAbility(slot) : null;
-            if (module != null) onAbilityUsed(module);
+            if (module == SubmarineModule.STEAM_PURGE) {
+                steamTicks = STEAM_TICKS;
+                SubmarineClient.onSteamPurge(this);
+            } else if (module != null) {
+                onAbilityUsed(module);
+            }
         }
     }
 
@@ -480,6 +540,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
 
     private void tickJam() {
         if (this.level().isClientSide) {
+            tickSteam();
             if (isJammed() && this.random.nextInt(3) == 0) {
                 this.level().addParticle(ParticleTypes.ELECTRIC_SPARK,
                         this.getRandomX(0.6D), this.getRandomY(), this.getRandomZ(0.6D),
@@ -620,6 +681,18 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         ((ServerLevel) this.level()).sendParticles(ParticleTypes.WAX_ON, this.getX(), this.getY(0.5), this.getZ(), 4, getBbWidth() * 0.45, getBbHeight() * 0.35, getBbWidth() * 0.45, 0.0);
     }
 
+    public boolean isHullDamaged() {
+        return this.getHealth() < this.getMaxHealth();
+    }
+
+    public float getHullRatio() {
+        return this.getHealth() / this.getMaxHealth();
+    }
+
+    public void repairHull(float amount) {
+        if (this.isAlive()) this.setHealth(this.getHealth() + amount);
+    }
+
     private boolean isInCurrent() {
         AABB hull = this.getBoundingBox().deflate(0.1);
         for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(hull.minX, hull.minY, hull.minZ), BlockPos.containing(hull.maxX, hull.maxY, hull.maxZ))) {
@@ -659,6 +732,13 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         float factor = hasModule(SubmarineModule.POWER_SAVER) ? POWER_SAVER_DRAIN : 1.0f;
         if (hasModule(SubmarineModule.RACING_PROPELLER)) factor *= RACING_DRAIN;
         return isLightSilent() ? factor * SILENT_LIGHT_DRAIN : factor;
+    }
+
+    private boolean spendEnergy(float percent) {
+        if (getStoredEnergy() < percent) return false;
+        int units = Mth.ceil(percent * getBatteryCount() * OWItems.BATTERY.get().getDefaultInstance().getMaxDamage() / 100.0f);
+        for (int unit = 0; unit < units; unit++) drainBattery();
+        return true;
     }
 
     protected void drainBattery() {
@@ -1048,6 +1128,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         if (severity <= 0.0f || !startCrashCooldown()) return;
         this.playSound(SoundEvents.IRON_GOLEM_DAMAGE, Math.min(1.0f, 0.5f + severity * 0.5f), 0.6f);
         if (getControllingPassenger() instanceof Player pilot && pilot.isCreative()) return;
+        OWAdvancementAwards.grant(getControllingPassenger(), OWAdvancements.FENDER_BENDER);
         this.hurt(this.damageSources().flyIntoWall(), this.getMaxHealth() * CRASH_FULL_SPEED_DAMAGE * severity);
     }
 
@@ -1138,6 +1219,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
 
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (player.getItemInHand(hand).getItem() instanceof CrabClawWrenchItem wrench) return wrench.beginRepair(this, player, hand);
         this.setSaddle(true);
         if (!this.level().isClientSide && this.getOwnerUUID() == null) this.setOwnerUUID(player.getUUID());
         if (!player.isSteppingCarefully()) player.startRiding(this);
@@ -1206,6 +1288,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         builder.define(MODULES, 0);
         builder.define(FIRST_ABILITY_READY, 0L);
         builder.define(SECOND_ABILITY_READY, 0L);
+        builder.define(THIRD_ABILITY_READY, 0L);
     }
 
     @Override
@@ -1217,6 +1300,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         tag.putFloat("getEnergy", this.getEnergy());
         tag.putLong("firstAbilityReady", this.entityData.get(FIRST_ABILITY_READY));
         tag.putLong("secondAbilityReady", this.entityData.get(SECOND_ABILITY_READY));
+        tag.putLong("thirdAbilityReady", this.entityData.get(THIRD_ABILITY_READY));
         tag.put(INVENTORY_TAG, inventory.serializeNBT(this.registryAccess()));
     }
 
@@ -1234,6 +1318,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         this.entityData.set(ENERGY, tag.getFloat("getEnergy"));
         this.entityData.set(FIRST_ABILITY_READY, tag.getLong("firstAbilityReady"));
         this.entityData.set(SECOND_ABILITY_READY, tag.getLong("secondAbilityReady"));
+        this.entityData.set(THIRD_ABILITY_READY, tag.getLong("thirdAbilityReady"));
         String inventoryTag = tag.contains(INVENTORY_TAG) ? INVENTORY_TAG : LEGACY_INVENTORY_TAG;
         if (tag.contains(inventoryTag)) loadInventory(tag.getCompound(inventoryTag));
     }

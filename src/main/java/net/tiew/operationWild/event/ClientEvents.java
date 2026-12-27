@@ -1844,6 +1844,10 @@ public class ClientEvents {
                 float bank = shark.getBankCameraRoll((float) event.getPartialTick());
                 event.setRoll((float) (event.getRoll() + (bank + shark.getBodyZRot() / 6) * intensity));
                 event.setPitch((float) (event.getPitch() + (shark.getBodyXRot() / 8) * intensity));
+            } else if (rootVehicle instanceof net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity goblin) {
+                float bank = goblin.getBankCameraRoll((float) event.getPartialTick());
+                event.setRoll((float) (event.getRoll() + (bank + goblin.getBodyZRot() / 6) * intensity));
+                event.setPitch((float) (event.getPitch() + (goblin.getBodyXRot() / 8) * intensity));
             } else if (rootVehicle instanceof net.tiew.operationWild.entity.animals.aquatic.MantaEntity manta) {
                 float bank = manta.getBankCameraRoll((float) event.getPartialTick());
                 float body = manta.isRollingFigure() ? 0f : manta.getBodyZRot() / 6;
@@ -1951,10 +1955,9 @@ public class ClientEvents {
         for (Entity loaded : mc.level.entitiesForRendering()) {
             if (!(loaded instanceof OWEntity candidate)) continue;
             if (!(candidate instanceof IOWWaypointEntity w)) continue;
-            boolean beacon = candidate instanceof Submarine;
-            if (beacon && !present.contains(candidate.getUUID())) continue;
             if (candidate == piloted) continue;
-            if (!beacon && !player.getUUID().equals(candidate.getOwnerUUID())) continue;
+            boolean sharedByTribe = candidate instanceof Submarine && present.contains(candidate.getUUID());
+            if (!sharedByTribe && !player.getUUID().equals(candidate.getOwnerUUID())) continue;
 
             UUID uuid = candidate.getUUID();
 

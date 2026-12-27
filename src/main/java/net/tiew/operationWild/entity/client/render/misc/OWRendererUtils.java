@@ -526,6 +526,15 @@ public class OWRendererUtils {
             case "MoleEntity" -> {
                 return "entity.ow.mole";
             }
+            case "GoblinSharkEntity" -> {
+                return "entity.ow.goblin_shark";
+            }
+            case "AnglerfishEntity" -> {
+                return "entity.ow.anglerfish";
+            }
+            case "BathynomeEntity" -> {
+                return "entity.ow.bathynome";
+            }
             case "HammerheadSharkEntity" -> {
                 return "entity.ow.hammerhead_shark";
             }

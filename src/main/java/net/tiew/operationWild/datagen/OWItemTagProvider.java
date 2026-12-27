@@ -191,6 +191,7 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(OWItems.RUBY_PICKAXE.get());
         tag(ItemTags.AXES)
                 .add(OWItems.JADE_AXE.get())
+                .add(OWItems.BEAVER_CHAINSAW.get())
                 .add(OWItems.RUBY_AXE.get());
         tag(ItemTags.SHOVELS)
                 .add(OWItems.JADE_SHOVEL.get())
@@ -226,6 +227,7 @@ public class OWItemTagProvider extends ItemTagsProvider {
 
 
         tag(ItemTags.DURABILITY_ENCHANTABLE)
+                .add(OWItems.CRAB_CLAW_WRENCH.get())
                 .add(OWItems.DOUBLE_MANTIS_BLADE.get())
                 .add(OWItems.IVORY_BOW.get())
                 .add(OWItems.REPTILIAN_SHIELD.get())
@@ -672,6 +674,26 @@ public class OWItemTagProvider extends ItemTagsProvider {
                 .add(Items.COD)
                 .add(Items.SALMON)
                 .add(Items.TROPICAL_FISH);
+
+        tag(OWTags.Items.GOBLIN_SHARK_FOOD)
+                .add(Items.COD)
+                .add(Items.SALMON)
+                .add(Items.TROPICAL_FISH)
+                .add(Items.PUFFERFISH);
+
+        tag(OWTags.Items.ANGLERFISH_FOOD)
+                .add(Items.COD)
+                .add(Items.SALMON)
+                .add(Items.TROPICAL_FISH);
+
+        tag(OWTags.Items.BATHYNOME_FOOD)
+                .add(Items.COD)
+                .add(Items.SALMON)
+                .add(Items.TROPICAL_FISH)
+                .add(Items.ROTTEN_FLESH);
+
+        tag(Tags.Items.BUCKETS_ENTITY_WATER)
+                .add(OWItems.BATHYNOME_BUCKET.get());
 
         tag(OWTags.Items.JELLYFISH_FOOD)
                 .add(Items.COD)

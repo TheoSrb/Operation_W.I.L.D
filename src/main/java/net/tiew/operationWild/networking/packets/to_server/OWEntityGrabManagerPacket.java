@@ -9,6 +9,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity;
 import net.tiew.operationWild.entity.animals.aquatic.CrocodileEntity;
@@ -50,7 +52,7 @@ public record OWEntityGrabManagerPacket(boolean isRightClickDown) implements Cus
             CrocodileEntity crocodile = captor(player, CrocodileEntity.class,
                     c -> c.isGrabbing() && c.getGrabbedTarget() == player);
             if (crocodile != null) {
-                struggle(crocodile, crocodile.getGrabTimeout(), crocodile.getGrabMaxTimeout(),
+                struggle(player, crocodile, crocodile.getGrabTimeout(), crocodile.getGrabMaxTimeout(),
                         CROCODILE_STRUGGLE_REDUCTION, crocodile::setGrabTimeout,
                         !crocodile.isGrabHoldLocked(), crocodile::breakFreeFromGrab);
                 return;
@@ -58,7 +60,7 @@ public record OWEntityGrabManagerPacket(boolean isRightClickDown) implements Cus
 
             ColossalSquidEntity squid = ColossalSquidEntity.struggleCaptorOf(player);
             if (squid != null) {
-                struggle(squid, squid.getGrabTimeout(), squid.getGrabMaxTimeout(),
+                struggle(player, squid, squid.getGrabTimeout(), squid.getGrabMaxTimeout(),
                         OWAttacksConstants.ColossalSquid.GRAB_STRUGGLE_REDUCTION, squid::setGrabTimeout,
                         true, squid::breakFreeFromGrab);
                 return;
@@ -67,7 +69,7 @@ public record OWEntityGrabManagerPacket(boolean isRightClickDown) implements Cus
             TigerEntity tiger = captor(player, TigerEntity.class,
                     t -> t.isGrabbing() && t.getGrabbedTarget() == player);
             if (tiger != null) {
-                struggle(tiger, tiger.getGrabTimeout(), tiger.getGrabMaxTimeout(),
+                struggle(player, tiger, tiger.getGrabTimeout(), tiger.getGrabMaxTimeout(),
                         TigerEntity.GRAB_STRUGGLE_REDUCTION, tiger::setGrabTimeout,
                         true, tiger::breakFreeFromGrab);
                 return;
@@ -76,7 +78,7 @@ public record OWEntityGrabManagerPacket(boolean isRightClickDown) implements Cus
             BoaEntity boa = captor(player, BoaEntity.class,
                     b -> b.isGrabbing() && b.getGrabbedTarget() == player);
             if (boa != null) {
-                struggle(boa, boa.getGrabTimeout(), boa.getGrabMaxTimeout(),
+                struggle(player, boa, boa.getGrabTimeout(), boa.getGrabMaxTimeout(),
                         OWAttacksConstants.Boa.CONSTRICT_STRUGGLE_REDUCTION, boa::setGrabTimeout,
                         true, boa::breakFreeFromConstrict);
                 return;
@@ -85,7 +87,7 @@ public record OWEntityGrabManagerPacket(boolean isRightClickDown) implements Cus
             net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity orangutan = captor(player, net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.class,
                 o -> o.holdsPrey(player));
             if (orangutan != null) {
-                struggle(orangutan, orangutan.getGrabTimeout(), orangutan.getGrabMaxTimeout(),
+                struggle(player, orangutan, orangutan.getGrabTimeout(), orangutan.getGrabMaxTimeout(),
                         net.tiew.operationWild.entity.attacks.OWAttacksConstants.Orangutan.GRAB_STRUGGLE_REDUCTION,
                         orangutan::setGrabTimeout, orangutan.getGrabPhase() == net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.GRAB_HOLD,
                         orangutan::breakFreeFromGrab);
@@ -95,7 +97,7 @@ public record OWEntityGrabManagerPacket(boolean isRightClickDown) implements Cus
             KangarooEntity kangaroo = captor(player, KangarooEntity.class,
                     k -> k.getDrownVictim() == player);
             if (kangaroo != null) {
-                struggle(kangaroo, kangaroo.getGrabTimeout(), kangaroo.getGrabMaxTimeout(),
+                struggle(player, kangaroo, kangaroo.getGrabTimeout(), kangaroo.getGrabMaxTimeout(),
                         KangarooEntity.DROWN_STRUGGLE_REDUCTION, kangaroo::setGrabTimeout,
                         true, kangaroo::breakFreeFromDrown);
             }
@@ -110,13 +112,17 @@ public record OWEntityGrabManagerPacket(boolean isRightClickDown) implements Cus
                 .orElse(null);
     }
 
-    private static void struggle(LivingEntity captor, int timeout, int maxTimeout, int reduction,
+    private static void struggle(ServerPlayer player, LivingEntity captor, int timeout, int maxTimeout, int reduction,
                                  IntConsumer applyTimeout, boolean mayBreakFree, Runnable breakFree) {
         int next = timeout - reduction;
         playStruggleSound(captor, Math.max(0, next), maxTimeout);
 
-        if (next <= 0 && mayBreakFree) breakFree.run();
-        else applyTimeout.accept(Math.max(0, next));
+        if (next <= 0 && mayBreakFree) {
+            breakFree.run();
+            OWAdvancementAwards.grant(player, OWAdvancements.SLIPPERY);
+        } else {
+            applyTimeout.accept(Math.max(0, next));
+        }
     }
 
     private static void playStruggleSound(LivingEntity captor, int timeout, int maxTimeout) {

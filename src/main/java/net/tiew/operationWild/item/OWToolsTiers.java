@@ -1,5 +1,6 @@
 package net.tiew.operationWild.item;
 
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.SimpleTier;
@@ -22,6 +23,15 @@ public class OWToolsTiers {
             3.5f,
             12,
             () -> Ingredient.of(OWItems.RUBY.get())
+    );
+
+    public static final Tier STEEL = new SimpleTier(
+            BlockTags.INCORRECT_FOR_IRON_TOOL,
+            1024,
+            7.0f,
+            2.0f,
+            14,
+            () -> Ingredient.of(OWItems.STEEL_INGOT.get())
     );
 
     public static final Tier MANTIS = new SimpleTier(

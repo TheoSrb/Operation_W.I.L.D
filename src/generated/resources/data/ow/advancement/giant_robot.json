@@ -1,0 +1,27 @@
+{
+  "parent": "ow:captain",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.giant_robot.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:seatitan_basic_arm"
+    },
+    "title": {
+      "translate": "ow.advancements.giant_robot.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

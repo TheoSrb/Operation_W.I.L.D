@@ -1,0 +1,41 @@
+{
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#veil",
+          "tintindex": 0,
+          "uv": [
+            16.0,
+            0.0,
+            0.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#veil",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        0,
+        0.1
+      ],
+      "neoforge_data": {
+        "block_light": 6
+      },
+      "to": [
+        16,
+        16,
+        0.1
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "ow:block/abyssal_moss_veil_2",
+    "veil": "ow:block/abyssal_moss_veil_2"
+  }
+}

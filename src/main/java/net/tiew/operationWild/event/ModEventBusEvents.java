@@ -62,6 +62,9 @@ public class ModEventBusEvents {
         event.put(OWEntityRegistry.WALRUS.get(), net.tiew.operationWild.entity.animals.aquatic.WalrusEntity.createAttributes().build());
         event.put(OWEntityRegistry.MANTA.get(), net.tiew.operationWild.entity.animals.aquatic.MantaEntity.createAttributes().build());
         event.put(OWEntityRegistry.JELLYFISH.get(), net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity.createAttributes().build());
+        event.put(OWEntityRegistry.GOBLIN_SHARK.get(), net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity.createAttributes().build());
+        event.put(OWEntityRegistry.ANGLERFISH.get(), net.tiew.operationWild.entity.animals.aquatic.AnglerfishEntity.createAttributes().build());
+        event.put(OWEntityRegistry.BATHYNOME.get(), net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity.createAttributes().build());
         event.put(OWEntityRegistry.OARFISH.get(), net.tiew.operationWild.entity.animals.aquatic.OarfishEntity.createAttributes().build());
         event.put(OWEntityRegistry.SLOTH.get(), net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.createAttributes().build());
         event.put(OWEntityRegistry.ORANGUTAN.get(), net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.createAttributes().build());
@@ -134,6 +137,9 @@ public class ModEventBusEvents {
         place(event, OWEntityRegistry.MANTA.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, MantaEntity::checkMantaSpawnRules);
         place(event, OWEntityRegistry.HAMMERHEAD_SHARK.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, HammerheadSharkEntity::checkHammerheadSpawnRules);
         place(event, OWEntityRegistry.JELLYFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, JellyfishEntity::checkJellyfishSpawnRules);
+        place(event, OWEntityRegistry.GOBLIN_SHARK.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, GoblinSharkEntity::checkGoblinSharkSpawnRules);
+        place(event, OWEntityRegistry.ANGLERFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, AnglerfishEntity::checkAnglerfishSpawnRules);
+        place(event, OWEntityRegistry.BATHYNOME.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, BathynomeEntity::checkBathynomeSpawnRules);
         place(event, OWEntityRegistry.OARFISH.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, OarfishEntity::checkOarfishSpawnRules);
     }
 

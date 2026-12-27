@@ -26,6 +26,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.core.OWUtils;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.OWEntityRegistry;
@@ -38,6 +40,7 @@ public class ThrownRockEntity extends ThrowableItemProjectile {
 
     private float impactDamage = 6f;
 
+    private static final int STRIKE_TARGETS = 3;
     private static final int IMPACT_RING_POINTS = 10;
     private static final double ROCK_VISUAL_MARGIN = 0.06;
     private static final double GRAVITY = 0.055;
@@ -258,6 +261,7 @@ public class ThrownRockEntity extends ThrowableItemProjectile {
         AABB area = new AABB(x - radius, y - radius, z - radius, x + radius, y + radius, z + radius);
         net.tiew.operationWild.entity.bosses.OWBossStrikes.strike(this, area, this.damageSources().thrown(this, owner), impactDamage);
 
+        int struckCount = 0;
         for (LivingEntity living : serverLevel.getEntitiesOfClass(LivingEntity.class, area)) {
             if (living == owner) continue;
             if (owner instanceof OWEntity gorilla && gorilla.isAlliedTo(living)) continue;
@@ -266,13 +270,17 @@ public class ThrownRockEntity extends ThrowableItemProjectile {
             if (distance > radius) continue;
 
             float falloff = (float) (1.0 - distance / radius);
-            living.hurt(this.damageSources().thrown(this, owner), impactDamage * falloff);
+            if (living.hurt(this.damageSources().thrown(this, owner), impactDamage * falloff)) struckCount++;
 
             Vec3 push = living.position().subtract(at);
             if (push.lengthSqr() < 1.0E-4) push = new Vec3(0, 1, 0);
             push = push.normalize().scale(OWAttacksConstants.Gorilla.ROCK_THROW_KNOCKBACK * falloff);
             OWUtils.pushResisted(this, living, push.x, Math.max(0.35, push.y), push.z);
             living.hurtMarked = true;
+        }
+
+        if (struckCount >= STRIKE_TARGETS && owner instanceof OWEntity thrower) {
+            OWAdvancementAwards.grant(thrower.getControllingPassenger(), OWAdvancements.STRIKE);
         }
 
         this.discard();

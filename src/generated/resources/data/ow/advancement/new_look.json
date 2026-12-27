@@ -1,0 +1,26 @@
+{
+  "parent": "ow:homework_done",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.new_look.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:peacock_feather"
+    },
+    "title": {
+      "translate": "ow.advancements.new_look.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

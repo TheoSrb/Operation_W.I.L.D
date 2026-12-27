@@ -44,6 +44,10 @@ public final class SubmarineClient {
         OWNetworkHandler.sendToServer(new SubmarineCrashPacket(impactSpeed));
     }
 
+    static void onSteamPurge(Submarine submarine) {
+        shakeFromStep(submarine, 1.1f);
+    }
+
     static void reportHeat(int percent, boolean overheated) {
         OWNetworkHandler.sendToServer(new SeaTitanHeatPacket(percent, overheated));
     }
@@ -87,7 +91,7 @@ public final class SubmarineClient {
             }
         }
         if (mc.screen != null || !isLocalPilot(submarine)) return;
-        if (firstPressed) requestAbility(submarine, 0);
+        if (firstPressed) requestAbility(submarine, submarine.isAbilityArmed(0) ? 0 : SubmarineModule.STEAM_PURGE.getAbilitySlot());
         if (secondPressed) requestAbility(submarine, 1);
     }
 

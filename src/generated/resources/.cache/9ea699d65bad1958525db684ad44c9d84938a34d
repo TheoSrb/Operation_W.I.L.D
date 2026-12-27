@@ -1,4 +1,6 @@
-// 1.21	2026-12-25T22:05:04.459809	Operation W.I.L.D head hitboxes
+// 1.21	2026-12-27T15:47:35.3348958	Operation W.I.L.D head hitboxes
+1593dc17992ec1edc617466d85d0954841740330 data/ow/head_hitbox/anglerfish.json
+ec904b4c99423756ebeb0c2f63f00016c696e53b data/ow/head_hitbox/bathynome.json
 43068e8644cd5b45ae1678b64399ac30d29253c6 data/ow/head_hitbox/boa.json
 0a3ea0dcfca1b9fcdb382630d0f79bd14f777b11 data/ow/head_hitbox/cassowary.json
 56e6f2104498ddd3fd7ddde8ba0aa5c7f0996667 data/ow/head_hitbox/chameleon.json
@@ -8,6 +10,7 @@ bb8dbb3e6e50d705f817534144964eba10544b7d data/ow/head_hitbox/crocodile.json
 a08675deaa59aad6590777593ea0482c360f898b data/ow/head_hitbox/elephant.json
 44e35ffe5a83f92b50da3912ccb08e79b2afe0c8 data/ow/head_hitbox/fennec.json
 745e8d98897346cef51da1d2a994de7461041f95 data/ow/head_hitbox/giraffe.json
+e23cd1b17cc2452cfa15d83bd231388fa3074571 data/ow/head_hitbox/goblin_shark.json
 780d497209576724eeb86b2cecdfea656b1c399f data/ow/head_hitbox/gorilla.json
 0c8806307443a1afa4d981a1a89d6d24734cb5bd data/ow/head_hitbox/hammerhead_shark.json
 65392526ba0467ea298551965da9483473604758 data/ow/head_hitbox/hippopotamus.json

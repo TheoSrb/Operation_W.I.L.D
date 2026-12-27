@@ -5,6 +5,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.tiew.operationWild.entity.animals.aquatic.ColossalSquidEntity;
 import net.tiew.operationWild.entity.animals.aquatic.CrocodileEntity;
+import net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity;
 import net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity;
 import net.tiew.operationWild.entity.animals.aquatic.HippopotamusEntity;
 import net.tiew.operationWild.entity.animals.aquatic.MantaEntity;
@@ -85,13 +86,15 @@ public final class OWSaddleRecipes {
                         TigerEntity.TAMING_EXPERIENCE, TigerEntity.ENTITY_COLOR,
                         List.of(OWSaddleRecipe.Need.of(Items.LEATHER, 22),
                                 OWSaddleRecipe.Need.of(Items.IRON_INGOT, 13),
-                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 26))),
+                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 26),
+                                OWSaddleRecipe.Need.of(OWItems.KERATIN, 5))),
 
                 new OWSaddleRecipe("crocodile", "entity.ow.crocodile", OWItems.CROCODILE_SADDLE,
                         CrocodileEntity.TAMING_EXPERIENCE, CrocodileEntity.ENTITY_COLOR,
                         List.of(OWSaddleRecipe.Need.of(OWItems.THICK_LEATHER, 6),
                                 OWSaddleRecipe.Need.of(Items.IRON_INGOT, 18),
-                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 28))),
+                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 28),
+                                OWSaddleRecipe.Need.of(OWItems.KERATIN, 7))),
 
                 new OWSaddleRecipe("orca", "entity.ow.orca", OWItems.ORCA_SADDLE,
                         OrcaEntity.TAMING_EXPERIENCE, OrcaEntity.ENTITY_COLOR,
@@ -118,7 +121,8 @@ public final class OWSaddleRecipes {
                         MantaEntity.TAMING_EXPERIENCE, MantaEntity.ENTITY_COLOR,
                         List.of(OWSaddleRecipe.Need.of(Items.LEATHER, 10),
                                 OWSaddleRecipe.Need.of(Items.IRON_INGOT, 6),
-                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 18))),
+                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 18),
+                                OWSaddleRecipe.Need.of(OWItems.CHITIN, 5))),
 
                 new OWSaddleRecipe("oarfish", "entity.ow.oarfish", OWItems.OARFISH_SADDLE,
                         OarfishEntity.TAMING_EXPERIENCE, OarfishEntity.ENTITY_COLOR,
@@ -130,7 +134,8 @@ public final class OWSaddleRecipes {
                         PrayingMantisEntity.TAMING_EXPERIENCE, PrayingMantisEntity.ENTITY_COLOR,
                         List.of(OWSaddleRecipe.Need.of(Items.LEATHER, 14),
                                 OWSaddleRecipe.Need.of(Items.IRON_INGOT, 6),
-                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 22))),
+                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 22),
+                                OWSaddleRecipe.Need.of(OWItems.CHITIN, 10))),
 
                 new OWSaddleRecipe("cassowary", "entity.ow.cassowary", OWItems.CASSOWARY_SADDLE,
                         CassowaryEntity.TAMING_EXPERIENCE, CassowaryEntity.ENTITY_COLOR,
@@ -164,7 +169,15 @@ public final class OWSaddleRecipes {
                         HammerheadSharkEntity.TAMING_EXPERIENCE, HammerheadSharkEntity.ENTITY_COLOR,
                         List.of(OWSaddleRecipe.Need.of(Items.LEATHER, 18),
                                 OWSaddleRecipe.Need.of(Items.IRON_INGOT, 14),
-                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 22))),
+                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 22),
+                                OWSaddleRecipe.Need.of(OWItems.CHITIN, 7))),
+
+                new OWSaddleRecipe("goblin_shark", "entity.ow.goblin_shark", OWItems.GOBLIN_SHARK_SADDLE,
+                        GoblinSharkEntity.TAMING_EXPERIENCE, GoblinSharkEntity.ENTITY_COLOR,
+                        List.of(OWSaddleRecipe.Need.of(Items.LEATHER, 16),
+                                OWSaddleRecipe.Need.of(Items.IRON_INGOT, 12),
+                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 22),
+                                OWSaddleRecipe.Need.of(OWItems.CHITIN, 6))),
 
                 new OWSaddleRecipe("walrus", "entity.ow.walrus", OWItems.WALRUS_SADDLE,
                         WalrusEntity.TAMING_EXPERIENCE, WalrusEntity.ENTITY_COLOR,
@@ -176,7 +189,8 @@ public final class OWSaddleRecipes {
                         CondorEntity.TAMING_EXPERIENCE, CondorEntity.ENTITY_COLOR,
                         List.of(OWSaddleRecipe.Need.of(Items.LEATHER, 20),
                                 OWSaddleRecipe.Need.of(Items.IRON_INGOT, 10),
-                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 28))),
+                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 28),
+                                OWSaddleRecipe.Need.of(OWItems.KERATIN, 5))),
 
                 new OWSaddleRecipe("hippopotamus", "entity.ow.hippopotamus", OWItems.HIPPOPOTAMUS_SADDLE,
                         HippopotamusEntity.TAMING_EXPERIENCE, HippopotamusEntity.ENTITY_COLOR,
@@ -202,13 +216,15 @@ public final class OWSaddleRecipes {
                         WhaleEntity.TAMING_EXPERIENCE, WhaleEntity.ENTITY_COLOR,
                         List.of(OWSaddleRecipe.Need.of(OWItems.VERY_THICK_LEATHER, 5),
                                 OWSaddleRecipe.Need.of(Items.IRON_INGOT, 22),
-                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 42))),
+                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 42),
+                                OWSaddleRecipe.Need.of(OWItems.KERATIN, 10))),
 
                 new OWSaddleRecipe("colossal_squid", "entity.ow.colossal_squid", OWItems.COLOSSAL_SQUID_SADDLE,
                         ColossalSquidEntity.TAMING_EXPERIENCE, ColossalSquidEntity.ENTITY_COLOR,
                         List.of(OWSaddleRecipe.Need.of(OWItems.VERY_THICK_LEATHER, 5),
                                 OWSaddleRecipe.Need.of(Items.IRON_INGOT, 20),
-                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 52)))
+                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 52),
+                                OWSaddleRecipe.Need.of(OWItems.CHITIN, 16)))
         );
     }
 }

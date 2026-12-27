@@ -33,6 +33,39 @@ public class OWFeatures {
     public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWOilMeadowFeature> OIL_MEADOW =
             FEATURES.register("oil_meadow", () -> new net.tiew.operationWild.worldgen.feature.OWOilMeadowFeature(NoneFeatureConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWAbyssMossFeature> ABYSS_MOSS =
+            FEATURES.register("abyss_moss", () -> new net.tiew.operationWild.worldgen.feature.OWAbyssMossFeature(net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC, false));
+
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWAbyssMossFeature> ABYSS_MOSS_VEIL =
+            FEATURES.register("abyss_moss_veil", () -> new net.tiew.operationWild.worldgen.feature.OWAbyssMossFeature(net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC, true));
+
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWAbyssTendonFeature> ABYSS_TENDON =
+            FEATURES.register("abyss_tendon", () -> new net.tiew.operationWild.worldgen.feature.OWAbyssTendonFeature(net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWBasaltMonumentFeature> BASALT_MONUMENT =
+            FEATURES.register("basalt_monument", () -> new net.tiew.operationWild.worldgen.feature.OWBasaltMonumentFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWBlackSmokerFeature> BLACK_SMOKER =
+            FEATURES.register("black_smoker", () -> new net.tiew.operationWild.worldgen.feature.OWBlackSmokerFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWAbyssalLavaFallFeature> ABYSSAL_LAVA_FALL =
+            FEATURES.register("abyssal_lava_fall", () -> new net.tiew.operationWild.worldgen.feature.OWAbyssalLavaFallFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWIncandescentMeadowFeature> INCANDESCENT_MEADOW =
+            FEATURES.register("incandescent_meadow", () -> new net.tiew.operationWild.worldgen.feature.OWIncandescentMeadowFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWMidnightVaporFeature> MIDNIGHT_VAPOR =
+            FEATURES.register("midnight_vapor", () -> new net.tiew.operationWild.worldgen.feature.OWMidnightVaporFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWMidnightMushroomFeature> MIDNIGHT_MUSHROOM =
+            FEATURES.register("midnight_mushroom", () -> new net.tiew.operationWild.worldgen.feature.OWMidnightMushroomFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWMidnightAlgaeFeature> MIDNIGHT_ALGAE =
+            FEATURES.register("midnight_algae", () -> new net.tiew.operationWild.worldgen.feature.OWMidnightAlgaeFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWMidnightMeadowFeature> MIDNIGHT_MEADOW =
+            FEATURES.register("midnight_meadow", () -> new net.tiew.operationWild.worldgen.feature.OWMidnightMeadowFeature(NoneFeatureConfiguration.CODEC));
+
     public static final DeferredHolder<Feature<?>, OWFallenLogFeature> FALLEN_LOG =
             FEATURES.register("fallen_log", () -> new OWFallenLogFeature(SimpleBlockConfiguration.CODEC));
 

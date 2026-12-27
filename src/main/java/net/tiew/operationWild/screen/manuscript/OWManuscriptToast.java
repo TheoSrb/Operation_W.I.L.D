@@ -78,7 +78,7 @@ public final class OWManuscriptToast implements Toast {
                 if (species != null) canvas.head(species.type(), ICON_X, y, ICON_SIZE, true);
             }
             case BOSS -> canvas.itemCentered(new ItemStack(OWItems.PREDATOR_TOOTH.get()), ICON_X, y, ICON_SIZE);
-            case SADDLE -> canvas.itemCentered(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(icon))), ICON_X, y, ICON_SIZE);
+            case SADDLE, UPGRADE -> canvas.itemCentered(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(icon))), ICON_X, y, ICON_SIZE);
             case BIOME -> OWManuscriptSection.BIOMES.icon().draw(canvas, ICON_X, y, ICON_SIZE);
             case VEHICLE -> OWManuscriptSection.VEHICLES.icon().draw(canvas, ICON_X, y, ICON_SIZE);
             case QUEST -> OWManuscriptSection.QUESTS.icon().draw(canvas, ICON_X, y, ICON_SIZE);

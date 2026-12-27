@@ -50,6 +50,26 @@ public class OWWoodSetup {
         ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(OWBlocks.PALM_SAPLING.getId(), OWBlocks.POTTED_PALM_SAPLING);
         ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(OWBlocks.WILLOW_SAPLING.getId(), OWBlocks.POTTED_WILLOW_SAPLING);
 
+        DispenserBlock.registerBehavior(OWItems.CRUSTED_LAVA_BUCKET.get(), new net.minecraft.core.dispenser.DefaultDispenseItemBehavior() {
+            @Override
+            protected net.minecraft.world.item.ItemStack execute(net.minecraft.core.dispenser.BlockSource source, net.minecraft.world.item.ItemStack stack) {
+                net.minecraft.core.BlockPos front = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+                boolean poured = ((net.tiew.operationWild.item.custom.CrustedLavaBucketItem) stack.getItem()).emptyContents(null, source.level(), front, null);
+                return poured ? this.consumeWithRemainder(source, stack, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BUCKET)) : super.execute(source, stack);
+            }
+        });
+
+        DispenserBlock.registerBehavior(OWItems.BATHYNOME_BUCKET.get(), new net.minecraft.core.dispenser.DefaultDispenseItemBehavior() {
+            @Override
+            protected net.minecraft.world.item.ItemStack execute(net.minecraft.core.dispenser.BlockSource source, net.minecraft.world.item.ItemStack stack) {
+                net.minecraft.core.BlockPos front = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+                net.minecraft.world.item.BucketItem bucket = (net.minecraft.world.item.BucketItem) stack.getItem();
+                if (!bucket.emptyContents(null, source.level(), front, null, stack)) return super.execute(source, stack);
+                bucket.checkExtraContent(null, source.level(), stack, front);
+                return this.consumeWithRemainder(source, stack, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BUCKET));
+            }
+        });
+
         Boat.Type redwood = OWBoatTypes.REDWOOD.getValue();
         DispenserBlock.registerBehavior(OWItems.REDWOOD_BOAT.get(), new BoatDispenseItemBehavior(redwood));
         DispenserBlock.registerBehavior(OWItems.REDWOOD_CHEST_BOAT.get(), new BoatDispenseItemBehavior(redwood, true));

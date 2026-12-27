@@ -119,6 +119,11 @@
     "ow:scarified_oak_log",
     "ow:scarified_dark_oak_log",
     "ow:scarified_mangrove_log",
-    "ow:scarified_spruce_log"
+    "ow:scarified_spruce_log",
+    "ow:abyssal_tendon",
+    "ow:violet_midnight_mushroom_block",
+    "ow:pink_midnight_mushroom_block",
+    "ow:midnight_mushroom_gills",
+    "ow:midnight_mushroom_stem"
   ]
 }

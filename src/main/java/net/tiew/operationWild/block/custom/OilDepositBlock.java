@@ -125,7 +125,7 @@ public class OilDepositBlock extends Block implements EntityBlock {
         }
     }
 
-    private static void smokeColumn(Level level, BlockPos pos, RandomSource random) {
+    static void smokeColumn(Level level, BlockPos pos, RandomSource random) {
         BlockPos.MutableBlockPos cursor = pos.mutable();
         int height = 0;
         while (height < COLUMN_HEIGHT && level.isWaterAt(cursor.move(0, 1, 0)) && !level.getBlockState(cursor).isSolid()) height++;

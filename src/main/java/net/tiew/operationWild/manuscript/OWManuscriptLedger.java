@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.tiew.operationWild.core.OWSaddlerUnlocks;
@@ -40,6 +41,7 @@ public final class OWManuscriptLedger extends SavedData {
     public static final String NEWS_BOSS = "boss/";
     public static final String NEWS_BIOME = "biome/";
     public static final String NEWS_VEHICLE = "vehicle/";
+    public static final String NEWS_UPGRADE = NEWS_VEHICLE + "upgrade/";
     public static final String NEWS_QUEST = "quest/";
     public static final String NEWS_TRIBE = "tribe/";
 
@@ -151,6 +153,25 @@ public final class OWManuscriptLedger extends SavedData {
         if (surveyed) announce(server, owner, OWManuscriptNotice.VEHICLE, vehicle, type.getDescription());
     }
 
+    public void discoverUpgrade(ServerPlayer player, Item upgrade) {
+        ResourceLocation id = OWManuscriptUpgrades.id(upgrade);
+        if (!book(player.getUUID()).upgrades.add(id)) return;
+        setDirty();
+        announce(player.server, player.getUUID(), OWManuscriptNotice.UPGRADE, id.toString(), upgrade.getDescription());
+    }
+
+    public void setUpgrades(ServerPlayer player, Collection<Item> upgrades, boolean known) {
+        OWManuscriptBook book = book(player.getUUID());
+        for (Item upgrade : upgrades) {
+            ResourceLocation id = OWManuscriptUpgrades.id(upgrade);
+            if (known) book.upgrades.add(id);
+            else book.upgrades.remove(id);
+            if (!known) book.news.remove(NEWS_UPGRADE + id);
+        }
+        setDirty();
+        sync(player);
+    }
+
     public boolean isSurveyed() {
         return surveyed;
     }
@@ -184,7 +205,7 @@ public final class OWManuscriptLedger extends SavedData {
         }
         OWManuscriptBook book = book(player.getUUID());
         OWNetworkHandler.sendToClient(new SyncManuscriptPacket(Map.copyOf(book.pages), book.companionList(),
-                new SyncManuscriptPacket.Finds(List.copyOf(book.bosses), List.copyOf(book.biomes), List.copyOf(book.vehicles)),
+                new SyncManuscriptPacket.Finds(List.copyOf(book.bosses), List.copyOf(book.biomes), List.copyOf(book.vehicles), List.copyOf(book.upgrades)),
                 List.copyOf(book.news), habitats(player.server), OWSaddlerUnlocks.refresh(player)), player);
     }
 

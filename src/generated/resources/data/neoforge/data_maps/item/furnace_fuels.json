@@ -3,6 +3,9 @@
     "ow:crude_oil": {
       "burn_time": 8000
     },
+    "ow:crusted_lava_bucket": {
+      "burn_time": 24000
+    },
     "ow:fuel_can": {
       "burn_time": 24000
     },

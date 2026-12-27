@@ -73,6 +73,9 @@ public final class OWSkinScreens {
             SCREENS.put(OWEntityRegistry.CONDOR.get(), () -> new OWCosmeticSkinsScreen("condor", 0, 36));
             SCREENS.put(OWEntityRegistry.TARANTULA.get(), () -> new OWCosmeticSkinsScreen("tarantula", 0, 44));
             SCREENS.put(OWEntityRegistry.TOUCAN.get(), () -> new OWCosmeticSkinsScreen("toucan", 0, 50));
+            SCREENS.put(OWEntityRegistry.GOBLIN_SHARK.get(), () -> new OWCosmeticSkinsScreen("goblin_shark", 0, 22));
+            SCREENS.put(OWEntityRegistry.ANGLERFISH.get(), () -> new OWCosmeticSkinsScreen("anglerfish", 0, 46));
+            SCREENS.put(OWEntityRegistry.BATHYNOME.get(), () -> new OWCosmeticSkinsScreen("bathynome", 0, 48));
         }
     }
 

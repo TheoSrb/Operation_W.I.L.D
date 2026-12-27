@@ -1,0 +1,27 @@
+{
+  "parent": "ow:friend_dead",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.back_from_the_dead.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "ow:resurrection_amulet"
+    },
+    "title": {
+      "translate": "ow.advancements.back_from_the_dead.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

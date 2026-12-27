@@ -49,6 +49,8 @@ public class ModClientEventBusEvents {
         event.registerItem(new DivingSuitClientExtensions(), OWItems.PRIMITIVE_DIVING_HELMET.get(), OWItems.PRIMITIVE_DIVING_CHESTPLATE.get(),
                 OWItems.PRIMITIVE_DIVING_LEGGINGS.get(), OWItems.PRIMITIVE_DIVING_BOOTS.get());
         event.registerItem(new SharkFlippersClientExtensions(), OWItems.SHARK_FLIPPERS.get());
+        event.registerItem(new net.tiew.operationWild.item.client.ChainsawClientExtensions(), OWItems.BEAVER_CHAINSAW.get());
+        event.registerItem(new net.tiew.operationWild.item.client.CrabClawWrenchClientExtensions(), OWItems.CRAB_CLAW_WRENCH.get());
     }
 
     @SubscribeEvent
@@ -109,6 +111,9 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.OarfishModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.OarfishModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.SlothModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.SlothModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.JellyfishModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.JellyfishModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.GoblinSharkModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.GoblinSharkModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.AnglerfishModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.AnglerfishModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.BathynomeModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.BathynomeModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.OrangutanModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.OrangutanModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MoleModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MoleModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.FennecModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.FennecModel::createBodyLayer);

@@ -1,0 +1,33 @@
+{
+  "parent": "ow:ow",
+  "criteria": {
+    "item.ow.steel_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:steel_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.steel_age.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:steel_ingot"
+    },
+    "title": {
+      "translate": "ow.advancements.steel_age.title"
+    }
+  },
+  "requirements": [
+    [
+      "item.ow.steel_ingot"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

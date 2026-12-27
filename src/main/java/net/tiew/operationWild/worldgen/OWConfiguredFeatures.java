@@ -116,6 +116,17 @@ public class OWConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_MUSHROOM = registerKey("abyss_mushroom");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OIL_MEADOW = registerKey("oil_meadow");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TOXIC_LAKE = registerKey("toxic_lake");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MIDNIGHT_ALGAE = registerKey("midnight_algae");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MIDNIGHT_MEADOW = registerKey("midnight_meadow");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MIDNIGHT_MUSHROOM = registerKey("midnight_mushroom");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MIDNIGHT_VAPOR = registerKey("midnight_vapor");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_MOSS = registerKey("abyss_moss");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_MOSS_VEIL = registerKey("abyss_moss_veil");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_TENDON = registerKey("abyss_tendon");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BASALT_MONUMENT = registerKey("basalt_monument");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLACK_SMOKER = registerKey("black_smoker");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSSAL_LAVA_FALL = registerKey("abyssal_lava_fall");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> INCANDESCENT_MEADOW = registerKey("incandescent_meadow");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OIL_DEPOSIT = registerKey("oil_deposit");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_SKELETON = registerKey("abyss_skeleton");
 
@@ -323,6 +334,17 @@ public class OWConfiguredFeatures {
         register(context, ABYSS_MUSHROOM, Feature.RANDOM_PATCH, abyssPatch(OWBlocks.ABYSSAL_MUSHROOM.get(), 14, 3));
         register(context, OIL_MEADOW, OWFeatures.OIL_MEADOW.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, TOXIC_LAKE, OWFeatures.TOXIC_LAKE.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, MIDNIGHT_ALGAE, OWFeatures.MIDNIGHT_ALGAE.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, MIDNIGHT_MEADOW, OWFeatures.MIDNIGHT_MEADOW.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, MIDNIGHT_MUSHROOM, OWFeatures.MIDNIGHT_MUSHROOM.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, MIDNIGHT_VAPOR, OWFeatures.MIDNIGHT_VAPOR.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, ABYSS_MOSS, OWFeatures.ABYSS_MOSS.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, ABYSS_MOSS_VEIL, OWFeatures.ABYSS_MOSS_VEIL.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, ABYSS_TENDON, OWFeatures.ABYSS_TENDON.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, BASALT_MONUMENT, OWFeatures.BASALT_MONUMENT.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, BLACK_SMOKER, OWFeatures.BLACK_SMOKER.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, ABYSSAL_LAVA_FALL, OWFeatures.ABYSSAL_LAVA_FALL.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, INCANDESCENT_MEADOW, OWFeatures.INCANDESCENT_MEADOW.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, OIL_DEPOSIT, OWFeatures.OIL_DEPOSIT.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, ABYSS_SKELETON, OWFeatures.ABYSS_SKELETON.get(), NoneFeatureConfiguration.INSTANCE);
     }
@@ -462,6 +484,6 @@ public class OWConfiguredFeatures {
     private static RandomPatchConfiguration abyssPatch(net.minecraft.world.level.block.Block plant, int tries, int spread) {
         return new RandomPatchConfiguration(tries, spread, 2, PlacementUtils.filtered(Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(BlockStateProvider.simple(plant)),
-                BlockPredicate.allOf(BlockPredicate.matchesBlocks(Blocks.WATER), BlockPredicate.wouldSurvive(plant.defaultBlockState(), net.minecraft.core.BlockPos.ZERO))));
+                BlockPredicate.allOf(BlockPredicate.matchesBlocks(Blocks.WATER), BlockPredicate.not(BlockPredicate.matchesBlocks(net.minecraft.core.Direction.DOWN.getNormal(), OWBlocks.MIDNIGHT_ROCK.get(), OWBlocks.SCORCHED_ROCK.get(), OWBlocks.INCANDESCENT_ROCK.get())), BlockPredicate.wouldSurvive(plant.defaultBlockState(), net.minecraft.core.BlockPos.ZERO))));
     }
 }

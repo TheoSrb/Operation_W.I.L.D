@@ -1,5 +1,6 @@
 package net.tiew.operationWild.entity.animals.terrestrial;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.BeehiveBlock;
@@ -1750,6 +1751,7 @@ public class KodiakEntity extends OWEntity implements IOWEntity, IOWTamable, IOW
         int combs = Mth.nextInt(this.random, OWAttacksConstants.Kodiak.HONEY_MIN_COMBS, OWAttacksConstants.Kodiak.HONEY_MAX_COMBS);
         Vec3 from = Vec3.atCenterOf(pos);
         for (int i = 0; i < combs; i++) this.tossToRider(new ItemStack(Items.HONEYCOMB), from);
+        OWAdvancementAwards.grant(this.getControllingPassenger(), OWAdvancements.HONEY_THIEF);
         this.setDirty(true);
     }
 

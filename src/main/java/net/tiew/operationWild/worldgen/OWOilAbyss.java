@@ -13,7 +13,7 @@ import net.minecraft.world.level.material.Fluids;
 
 public final class OWOilAbyss {
     public static final int LAKE_LEVEL = -148;
-    public static final int LOWEST_FLOOR = OWWorldDepth.MIN_Y + 3;
+    public static final int LOWEST_FLOOR = OWAbyssCaverns.LOWEST_FLOOR - 2;
     public static final int NO_FLOOR = Integer.MIN_VALUE;
     private static final long SALT = 0x0117A8E5L;
     private static final double LAKE_START = 0.42D;

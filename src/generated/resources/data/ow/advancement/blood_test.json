@@ -1,0 +1,33 @@
+{
+  "parent": "ow:bullseye",
+  "criteria": {
+    "item.ow.bloody_syringe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:bloody_syringe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.blood_test.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:bloody_syringe"
+    },
+    "title": {
+      "translate": "ow.advancements.blood_test.title"
+    }
+  },
+  "requirements": [
+    [
+      "item.ow.bloody_syringe"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

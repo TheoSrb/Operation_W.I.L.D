@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:oil_abyss",
+  "spawners": {
+    "type": "ow:goblin_shark",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 3
+  }
+}

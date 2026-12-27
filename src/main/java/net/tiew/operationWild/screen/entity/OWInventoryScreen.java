@@ -204,6 +204,9 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             case "OarfishEntity" -> entityScale = 12;
             case "JellyfishEntity" -> entityScale = 17;
             case "HammerheadSharkEntity" -> entityScale = 12;
+            case "GoblinSharkEntity" -> entityScale = 12;
+            case "AnglerfishEntity" -> entityScale = 30;
+            case "BathynomeEntity" -> entityScale = 32;
         }
 
         tabsRenderer.init(this.width, this.height, this.imageWidth, this.imageHeight, entity, this::addRenderableWidget);
@@ -357,6 +360,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
         net.tiew.operationWild.entity.client.model.MoleModel.RENDER_AS_GROUNDED = true;
         net.tiew.operationWild.entity.client.model.FennecModel.RENDER_AS_GROUNDED = true;
         net.tiew.operationWild.entity.client.model.JellyfishModel.RENDER_AS_GROUNDED = true;
+        net.tiew.operationWild.entity.client.model.BathynomeModel.RENDER_AS_GROUNDED = true;
         net.tiew.operationWild.entity.client.model.ToucanModel.RENDER_AS_GROUNDED = true;
         try {
             InventoryScreen.renderEntityInInventoryFollowsMouse(guiGraphics, i + 26, j + 18 - boaUp, i + 78, j + 70 - boaUp, previewScale, 0.25F, this.xMouse, this.yMouse, this.entity);
@@ -370,6 +374,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             net.tiew.operationWild.entity.client.model.MoleModel.RENDER_AS_GROUNDED = false;
             net.tiew.operationWild.entity.client.model.FennecModel.RENDER_AS_GROUNDED = false;
             net.tiew.operationWild.entity.client.model.JellyfishModel.RENDER_AS_GROUNDED = false;
+            net.tiew.operationWild.entity.client.model.BathynomeModel.RENDER_AS_GROUNDED = false;
             net.tiew.operationWild.entity.client.model.ToucanModel.RENDER_AS_GROUNDED = false;
         }
 
@@ -531,6 +536,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             Map.entry("MantaEntity", new int[]{224, 192}),
             Map.entry("OarfishEntity", new int[]{224, 208}),
             Map.entry("HammerheadSharkEntity", new int[]{224, 224}),
+            Map.entry("GoblinSharkEntity", new int[]{240, 112}),
             Map.entry("KangarooEntity", new int[]{224, 240}));
 
     private void renderSaddleGhost(GuiGraphics guiGraphics, int x, int y) {

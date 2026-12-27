@@ -1,5 +1,6 @@
 package net.tiew.operationWild.entity.animals.aquatic;
 
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -856,6 +857,7 @@ public class HammerheadSharkEntity extends OWWaterEntity implements IOWEntity, I
         if (this.getTarget() != null && this.getTarget() == target) this.setTarget(null);
         if (result != RESULT_FULFILLED || !(this.level() instanceof ServerLevel level)) return;
 
+        OWAdvancementAwards.grant(rider != null ? rider : this.getOwner(), OWAdvancements.CONTRACT_FULFILLED);
         setBountyPoints(getBountyPoints() + 1);
         if (target != null) spillBlood(level, target, 30);
         Vec3 at = rider != null ? rider.position() : this.position();

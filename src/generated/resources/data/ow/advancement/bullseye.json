@@ -1,0 +1,26 @@
+{
+  "parent": "ow:good_night",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.bullseye.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:tranquilizer_dart"
+    },
+    "title": {
+      "translate": "ow.advancements.bullseye.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

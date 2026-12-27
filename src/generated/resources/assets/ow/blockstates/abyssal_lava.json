@@ -1,0 +1,580 @@
+{
+  "variants": {
+    "falling=false,flow=0,surface=false,tile_x=0,tile_z=0": {
+      "model": "ow:block/abyssal_lava_0_0"
+    },
+    "falling=false,flow=0,surface=false,tile_x=0,tile_z=1": {
+      "model": "ow:block/abyssal_lava_0_1"
+    },
+    "falling=false,flow=0,surface=false,tile_x=0,tile_z=2": {
+      "model": "ow:block/abyssal_lava_0_2"
+    },
+    "falling=false,flow=0,surface=false,tile_x=0,tile_z=3": {
+      "model": "ow:block/abyssal_lava_0_3"
+    },
+    "falling=false,flow=0,surface=false,tile_x=1,tile_z=0": {
+      "model": "ow:block/abyssal_lava_1_0"
+    },
+    "falling=false,flow=0,surface=false,tile_x=1,tile_z=1": {
+      "model": "ow:block/abyssal_lava_1_1"
+    },
+    "falling=false,flow=0,surface=false,tile_x=1,tile_z=2": {
+      "model": "ow:block/abyssal_lava_1_2"
+    },
+    "falling=false,flow=0,surface=false,tile_x=1,tile_z=3": {
+      "model": "ow:block/abyssal_lava_1_3"
+    },
+    "falling=false,flow=0,surface=false,tile_x=2,tile_z=0": {
+      "model": "ow:block/abyssal_lava_2_0"
+    },
+    "falling=false,flow=0,surface=false,tile_x=2,tile_z=1": {
+      "model": "ow:block/abyssal_lava_2_1"
+    },
+    "falling=false,flow=0,surface=false,tile_x=2,tile_z=2": {
+      "model": "ow:block/abyssal_lava_2_2"
+    },
+    "falling=false,flow=0,surface=false,tile_x=2,tile_z=3": {
+      "model": "ow:block/abyssal_lava_2_3"
+    },
+    "falling=false,flow=0,surface=false,tile_x=3,tile_z=0": {
+      "model": "ow:block/abyssal_lava_3_0"
+    },
+    "falling=false,flow=0,surface=false,tile_x=3,tile_z=1": {
+      "model": "ow:block/abyssal_lava_3_1"
+    },
+    "falling=false,flow=0,surface=false,tile_x=3,tile_z=2": {
+      "model": "ow:block/abyssal_lava_3_2"
+    },
+    "falling=false,flow=0,surface=false,tile_x=3,tile_z=3": {
+      "model": "ow:block/abyssal_lava_3_3"
+    },
+    "falling=false,flow=0,surface=true,tile_x=0,tile_z=0": {
+      "model": "ow:block/abyssal_lava_surface_0_0"
+    },
+    "falling=false,flow=0,surface=true,tile_x=0,tile_z=1": {
+      "model": "ow:block/abyssal_lava_surface_0_1"
+    },
+    "falling=false,flow=0,surface=true,tile_x=0,tile_z=2": {
+      "model": "ow:block/abyssal_lava_surface_0_2"
+    },
+    "falling=false,flow=0,surface=true,tile_x=0,tile_z=3": {
+      "model": "ow:block/abyssal_lava_surface_0_3"
+    },
+    "falling=false,flow=0,surface=true,tile_x=1,tile_z=0": {
+      "model": "ow:block/abyssal_lava_surface_1_0"
+    },
+    "falling=false,flow=0,surface=true,tile_x=1,tile_z=1": {
+      "model": "ow:block/abyssal_lava_surface_1_1"
+    },
+    "falling=false,flow=0,surface=true,tile_x=1,tile_z=2": {
+      "model": "ow:block/abyssal_lava_surface_1_2"
+    },
+    "falling=false,flow=0,surface=true,tile_x=1,tile_z=3": {
+      "model": "ow:block/abyssal_lava_surface_1_3"
+    },
+    "falling=false,flow=0,surface=true,tile_x=2,tile_z=0": {
+      "model": "ow:block/abyssal_lava_surface_2_0"
+    },
+    "falling=false,flow=0,surface=true,tile_x=2,tile_z=1": {
+      "model": "ow:block/abyssal_lava_surface_2_1"
+    },
+    "falling=false,flow=0,surface=true,tile_x=2,tile_z=2": {
+      "model": "ow:block/abyssal_lava_surface_2_2"
+    },
+    "falling=false,flow=0,surface=true,tile_x=2,tile_z=3": {
+      "model": "ow:block/abyssal_lava_surface_2_3"
+    },
+    "falling=false,flow=0,surface=true,tile_x=3,tile_z=0": {
+      "model": "ow:block/abyssal_lava_surface_3_0"
+    },
+    "falling=false,flow=0,surface=true,tile_x=3,tile_z=1": {
+      "model": "ow:block/abyssal_lava_surface_3_1"
+    },
+    "falling=false,flow=0,surface=true,tile_x=3,tile_z=2": {
+      "model": "ow:block/abyssal_lava_surface_3_2"
+    },
+    "falling=false,flow=0,surface=true,tile_x=3,tile_z=3": {
+      "model": "ow:block/abyssal_lava_surface_3_3"
+    },
+    "falling=false,flow=1,surface=false,tile_x=0,tile_z=0": {
+      "model": "ow:block/abyssal_lava_0_0"
+    },
+    "falling=false,flow=1,surface=false,tile_x=0,tile_z=1": {
+      "model": "ow:block/abyssal_lava_0_1"
+    },
+    "falling=false,flow=1,surface=false,tile_x=0,tile_z=2": {
+      "model": "ow:block/abyssal_lava_0_2"
+    },
+    "falling=false,flow=1,surface=false,tile_x=0,tile_z=3": {
+      "model": "ow:block/abyssal_lava_0_3"
+    },
+    "falling=false,flow=1,surface=false,tile_x=1,tile_z=0": {
+      "model": "ow:block/abyssal_lava_1_0"
+    },
+    "falling=false,flow=1,surface=false,tile_x=1,tile_z=1": {
+      "model": "ow:block/abyssal_lava_1_1"
+    },
+    "falling=false,flow=1,surface=false,tile_x=1,tile_z=2": {
+      "model": "ow:block/abyssal_lava_1_2"
+    },
+    "falling=false,flow=1,surface=false,tile_x=1,tile_z=3": {
+      "model": "ow:block/abyssal_lava_1_3"
+    },
+    "falling=false,flow=1,surface=false,tile_x=2,tile_z=0": {
+      "model": "ow:block/abyssal_lava_2_0"
+    },
+    "falling=false,flow=1,surface=false,tile_x=2,tile_z=1": {
+      "model": "ow:block/abyssal_lava_2_1"
+    },
+    "falling=false,flow=1,surface=false,tile_x=2,tile_z=2": {
+      "model": "ow:block/abyssal_lava_2_2"
+    },
+    "falling=false,flow=1,surface=false,tile_x=2,tile_z=3": {
+      "model": "ow:block/abyssal_lava_2_3"
+    },
+    "falling=false,flow=1,surface=false,tile_x=3,tile_z=0": {
+      "model": "ow:block/abyssal_lava_3_0"
+    },
+    "falling=false,flow=1,surface=false,tile_x=3,tile_z=1": {
+      "model": "ow:block/abyssal_lava_3_1"
+    },
+    "falling=false,flow=1,surface=false,tile_x=3,tile_z=2": {
+      "model": "ow:block/abyssal_lava_3_2"
+    },
+    "falling=false,flow=1,surface=false,tile_x=3,tile_z=3": {
+      "model": "ow:block/abyssal_lava_3_3"
+    },
+    "falling=false,flow=1,surface=true,tile_x=0,tile_z=0": {
+      "model": "ow:block/abyssal_lava_flow_1_0_0"
+    },
+    "falling=false,flow=1,surface=true,tile_x=0,tile_z=1": {
+      "model": "ow:block/abyssal_lava_flow_1_0_1"
+    },
+    "falling=false,flow=1,surface=true,tile_x=0,tile_z=2": {
+      "model": "ow:block/abyssal_lava_flow_1_0_2"
+    },
+    "falling=false,flow=1,surface=true,tile_x=0,tile_z=3": {
+      "model": "ow:block/abyssal_lava_flow_1_0_3"
+    },
+    "falling=false,flow=1,surface=true,tile_x=1,tile_z=0": {
+      "model": "ow:block/abyssal_lava_flow_1_1_0"
+    },
+    "falling=false,flow=1,surface=true,tile_x=1,tile_z=1": {
+      "model": "ow:block/abyssal_lava_flow_1_1_1"
+    },
+    "falling=false,flow=1,surface=true,tile_x=1,tile_z=2": {
+      "model": "ow:block/abyssal_lava_flow_1_1_2"
+    },
+    "falling=false,flow=1,surface=true,tile_x=1,tile_z=3": {
+      "model": "ow:block/abyssal_lava_flow_1_1_3"
+    },
+    "falling=false,flow=1,surface=true,tile_x=2,tile_z=0": {
+      "model": "ow:block/abyssal_lava_flow_1_2_0"
+    },
+    "falling=false,flow=1,surface=true,tile_x=2,tile_z=1": {
+      "model": "ow:block/abyssal_lava_flow_1_2_1"
+    },
+    "falling=false,flow=1,surface=true,tile_x=2,tile_z=2": {
+      "model": "ow:block/abyssal_lava_flow_1_2_2"
+    },
+    "falling=false,flow=1,surface=true,tile_x=2,tile_z=3": {
+      "model": "ow:block/abyssal_lava_flow_1_2_3"
+    },
+    "falling=false,flow=1,surface=true,tile_x=3,tile_z=0": {
+      "model": "ow:block/abyssal_lava_flow_1_3_0"
+    },
+    "falling=false,flow=1,surface=true,tile_x=3,tile_z=1": {
+      "model": "ow:block/abyssal_lava_flow_1_3_1"
+    },
+    "falling=false,flow=1,surface=true,tile_x=3,tile_z=2": {
+      "model": "ow:block/abyssal_lava_flow_1_3_2"
+    },
+    "falling=false,flow=1,surface=true,tile_x=3,tile_z=3": {
+      "model": "ow:block/abyssal_lava_flow_1_3_3"
+    },
+    "falling=false,flow=2,surface=false,tile_x=0,tile_z=0": {
+      "model": "ow:block/abyssal_lava_0_0"
+    },
+    "falling=false,flow=2,surface=false,tile_x=0,tile_z=1": {
+      "model": "ow:block/abyssal_lava_0_1"
+    },
+    "falling=false,flow=2,surface=false,tile_x=0,tile_z=2": {
+      "model": "ow:block/abyssal_lava_0_2"
+    },
+    "falling=false,flow=2,surface=false,tile_x=0,tile_z=3": {
+      "model": "ow:block/abyssal_lava_0_3"
+    },
+    "falling=false,flow=2,surface=false,tile_x=1,tile_z=0": {
+      "model": "ow:block/abyssal_lava_1_0"
+    },
+    "falling=false,flow=2,surface=false,tile_x=1,tile_z=1": {
+      "model": "ow:block/abyssal_lava_1_1"
+    },
+    "falling=false,flow=2,surface=false,tile_x=1,tile_z=2": {
+      "model": "ow:block/abyssal_lava_1_2"
+    },
+    "falling=false,flow=2,surface=false,tile_x=1,tile_z=3": {
+      "model": "ow:block/abyssal_lava_1_3"
+    },
+    "falling=false,flow=2,surface=false,tile_x=2,tile_z=0": {
+      "model": "ow:block/abyssal_lava_2_0"
+    },
+    "falling=false,flow=2,surface=false,tile_x=2,tile_z=1": {
+      "model": "ow:block/abyssal_lava_2_1"
+    },
+    "falling=false,flow=2,surface=false,tile_x=2,tile_z=2": {
+      "model": "ow:block/abyssal_lava_2_2"
+    },
+    "falling=false,flow=2,surface=false,tile_x=2,tile_z=3": {
+      "model": "ow:block/abyssal_lava_2_3"
+    },
+    "falling=false,flow=2,surface=false,tile_x=3,tile_z=0": {
+      "model": "ow:block/abyssal_lava_3_0"
+    },
+    "falling=false,flow=2,surface=false,tile_x=3,tile_z=1": {
+      "model": "ow:block/abyssal_lava_3_1"
+    },
+    "falling=false,flow=2,surface=false,tile_x=3,tile_z=2": {
+      "model": "ow:block/abyssal_lava_3_2"
+    },
+    "falling=false,flow=2,surface=false,tile_x=3,tile_z=3": {
+      "model": "ow:block/abyssal_lava_3_3"
+    },
+    "falling=false,flow=2,surface=true,tile_x=0,tile_z=0": {
+      "model": "ow:block/abyssal_lava_flow_2_0_0"
+    },
+    "falling=false,flow=2,surface=true,tile_x=0,tile_z=1": {
+      "model": "ow:block/abyssal_lava_flow_2_0_1"
+    },
+    "falling=false,flow=2,surface=true,tile_x=0,tile_z=2": {
+      "model": "ow:block/abyssal_lava_flow_2_0_2"
+    },
+    "falling=false,flow=2,surface=true,tile_x=0,tile_z=3": {
+      "model": "ow:block/abyssal_lava_flow_2_0_3"
+    },
+    "falling=false,flow=2,surface=true,tile_x=1,tile_z=0": {
+      "model": "ow:block/abyssal_lava_flow_2_1_0"
+    },
+    "falling=false,flow=2,surface=true,tile_x=1,tile_z=1": {
+      "model": "ow:block/abyssal_lava_flow_2_1_1"
+    },
+    "falling=false,flow=2,surface=true,tile_x=1,tile_z=2": {
+      "model": "ow:block/abyssal_lava_flow_2_1_2"
+    },
+    "falling=false,flow=2,surface=true,tile_x=1,tile_z=3": {
+      "model": "ow:block/abyssal_lava_flow_2_1_3"
+    },
+    "falling=false,flow=2,surface=true,tile_x=2,tile_z=0": {
+      "model": "ow:block/abyssal_lava_flow_2_2_0"
+    },
+    "falling=false,flow=2,surface=true,tile_x=2,tile_z=1": {
+      "model": "ow:block/abyssal_lava_flow_2_2_1"
+    },
+    "falling=false,flow=2,surface=true,tile_x=2,tile_z=2": {
+      "model": "ow:block/abyssal_lava_flow_2_2_2"
+    },
+    "falling=false,flow=2,surface=true,tile_x=2,tile_z=3": {
+      "model": "ow:block/abyssal_lava_flow_2_2_3"
+    },
+    "falling=false,flow=2,surface=true,tile_x=3,tile_z=0": {
+      "model": "ow:block/abyssal_lava_flow_2_3_0"
+    },
+    "falling=false,flow=2,surface=true,tile_x=3,tile_z=1": {
+      "model": "ow:block/abyssal_lava_flow_2_3_1"
+    },
+    "falling=false,flow=2,surface=true,tile_x=3,tile_z=2": {
+      "model": "ow:block/abyssal_lava_flow_2_3_2"
+    },
+    "falling=false,flow=2,surface=true,tile_x=3,tile_z=3": {
+      "model": "ow:block/abyssal_lava_flow_2_3_3"
+    },
+    "falling=true,flow=0,surface=false,tile_x=0,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_0_0"
+    },
+    "falling=true,flow=0,surface=false,tile_x=0,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_0_1"
+    },
+    "falling=true,flow=0,surface=false,tile_x=0,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_0_2"
+    },
+    "falling=true,flow=0,surface=false,tile_x=0,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_0_3"
+    },
+    "falling=true,flow=0,surface=false,tile_x=1,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_1_0"
+    },
+    "falling=true,flow=0,surface=false,tile_x=1,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_1_1"
+    },
+    "falling=true,flow=0,surface=false,tile_x=1,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_1_2"
+    },
+    "falling=true,flow=0,surface=false,tile_x=1,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_1_3"
+    },
+    "falling=true,flow=0,surface=false,tile_x=2,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_2_0"
+    },
+    "falling=true,flow=0,surface=false,tile_x=2,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_2_1"
+    },
+    "falling=true,flow=0,surface=false,tile_x=2,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_2_2"
+    },
+    "falling=true,flow=0,surface=false,tile_x=2,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_2_3"
+    },
+    "falling=true,flow=0,surface=false,tile_x=3,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_3_0"
+    },
+    "falling=true,flow=0,surface=false,tile_x=3,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_3_1"
+    },
+    "falling=true,flow=0,surface=false,tile_x=3,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_3_2"
+    },
+    "falling=true,flow=0,surface=false,tile_x=3,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_3_3"
+    },
+    "falling=true,flow=0,surface=true,tile_x=0,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_0_0"
+    },
+    "falling=true,flow=0,surface=true,tile_x=0,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_0_1"
+    },
+    "falling=true,flow=0,surface=true,tile_x=0,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_0_2"
+    },
+    "falling=true,flow=0,surface=true,tile_x=0,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_0_3"
+    },
+    "falling=true,flow=0,surface=true,tile_x=1,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_1_0"
+    },
+    "falling=true,flow=0,surface=true,tile_x=1,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_1_1"
+    },
+    "falling=true,flow=0,surface=true,tile_x=1,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_1_2"
+    },
+    "falling=true,flow=0,surface=true,tile_x=1,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_1_3"
+    },
+    "falling=true,flow=0,surface=true,tile_x=2,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_2_0"
+    },
+    "falling=true,flow=0,surface=true,tile_x=2,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_2_1"
+    },
+    "falling=true,flow=0,surface=true,tile_x=2,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_2_2"
+    },
+    "falling=true,flow=0,surface=true,tile_x=2,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_2_3"
+    },
+    "falling=true,flow=0,surface=true,tile_x=3,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_3_0"
+    },
+    "falling=true,flow=0,surface=true,tile_x=3,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_3_1"
+    },
+    "falling=true,flow=0,surface=true,tile_x=3,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_3_2"
+    },
+    "falling=true,flow=0,surface=true,tile_x=3,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_3_3"
+    },
+    "falling=true,flow=1,surface=false,tile_x=0,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_0_0"
+    },
+    "falling=true,flow=1,surface=false,tile_x=0,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_0_1"
+    },
+    "falling=true,flow=1,surface=false,tile_x=0,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_0_2"
+    },
+    "falling=true,flow=1,surface=false,tile_x=0,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_0_3"
+    },
+    "falling=true,flow=1,surface=false,tile_x=1,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_1_0"
+    },
+    "falling=true,flow=1,surface=false,tile_x=1,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_1_1"
+    },
+    "falling=true,flow=1,surface=false,tile_x=1,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_1_2"
+    },
+    "falling=true,flow=1,surface=false,tile_x=1,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_1_3"
+    },
+    "falling=true,flow=1,surface=false,tile_x=2,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_2_0"
+    },
+    "falling=true,flow=1,surface=false,tile_x=2,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_2_1"
+    },
+    "falling=true,flow=1,surface=false,tile_x=2,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_2_2"
+    },
+    "falling=true,flow=1,surface=false,tile_x=2,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_2_3"
+    },
+    "falling=true,flow=1,surface=false,tile_x=3,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_3_0"
+    },
+    "falling=true,flow=1,surface=false,tile_x=3,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_3_1"
+    },
+    "falling=true,flow=1,surface=false,tile_x=3,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_3_2"
+    },
+    "falling=true,flow=1,surface=false,tile_x=3,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_3_3"
+    },
+    "falling=true,flow=1,surface=true,tile_x=0,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_0_0"
+    },
+    "falling=true,flow=1,surface=true,tile_x=0,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_0_1"
+    },
+    "falling=true,flow=1,surface=true,tile_x=0,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_0_2"
+    },
+    "falling=true,flow=1,surface=true,tile_x=0,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_0_3"
+    },
+    "falling=true,flow=1,surface=true,tile_x=1,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_1_0"
+    },
+    "falling=true,flow=1,surface=true,tile_x=1,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_1_1"
+    },
+    "falling=true,flow=1,surface=true,tile_x=1,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_1_2"
+    },
+    "falling=true,flow=1,surface=true,tile_x=1,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_1_3"
+    },
+    "falling=true,flow=1,surface=true,tile_x=2,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_2_0"
+    },
+    "falling=true,flow=1,surface=true,tile_x=2,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_2_1"
+    },
+    "falling=true,flow=1,surface=true,tile_x=2,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_2_2"
+    },
+    "falling=true,flow=1,surface=true,tile_x=2,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_2_3"
+    },
+    "falling=true,flow=1,surface=true,tile_x=3,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_3_0"
+    },
+    "falling=true,flow=1,surface=true,tile_x=3,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_3_1"
+    },
+    "falling=true,flow=1,surface=true,tile_x=3,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_3_2"
+    },
+    "falling=true,flow=1,surface=true,tile_x=3,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_3_3"
+    },
+    "falling=true,flow=2,surface=false,tile_x=0,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_0_0"
+    },
+    "falling=true,flow=2,surface=false,tile_x=0,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_0_1"
+    },
+    "falling=true,flow=2,surface=false,tile_x=0,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_0_2"
+    },
+    "falling=true,flow=2,surface=false,tile_x=0,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_0_3"
+    },
+    "falling=true,flow=2,surface=false,tile_x=1,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_1_0"
+    },
+    "falling=true,flow=2,surface=false,tile_x=1,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_1_1"
+    },
+    "falling=true,flow=2,surface=false,tile_x=1,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_1_2"
+    },
+    "falling=true,flow=2,surface=false,tile_x=1,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_1_3"
+    },
+    "falling=true,flow=2,surface=false,tile_x=2,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_2_0"
+    },
+    "falling=true,flow=2,surface=false,tile_x=2,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_2_1"
+    },
+    "falling=true,flow=2,surface=false,tile_x=2,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_2_2"
+    },
+    "falling=true,flow=2,surface=false,tile_x=2,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_2_3"
+    },
+    "falling=true,flow=2,surface=false,tile_x=3,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_3_0"
+    },
+    "falling=true,flow=2,surface=false,tile_x=3,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_3_1"
+    },
+    "falling=true,flow=2,surface=false,tile_x=3,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_3_2"
+    },
+    "falling=true,flow=2,surface=false,tile_x=3,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_3_3"
+    },
+    "falling=true,flow=2,surface=true,tile_x=0,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_0_0"
+    },
+    "falling=true,flow=2,surface=true,tile_x=0,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_0_1"
+    },
+    "falling=true,flow=2,surface=true,tile_x=0,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_0_2"
+    },
+    "falling=true,flow=2,surface=true,tile_x=0,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_0_3"
+    },
+    "falling=true,flow=2,surface=true,tile_x=1,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_1_0"
+    },
+    "falling=true,flow=2,surface=true,tile_x=1,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_1_1"
+    },
+    "falling=true,flow=2,surface=true,tile_x=1,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_1_2"
+    },
+    "falling=true,flow=2,surface=true,tile_x=1,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_1_3"
+    },
+    "falling=true,flow=2,surface=true,tile_x=2,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_2_0"
+    },
+    "falling=true,flow=2,surface=true,tile_x=2,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_2_1"
+    },
+    "falling=true,flow=2,surface=true,tile_x=2,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_2_2"
+    },
+    "falling=true,flow=2,surface=true,tile_x=2,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_2_3"
+    },
+    "falling=true,flow=2,surface=true,tile_x=3,tile_z=0": {
+      "model": "ow:block/abyssal_lava_falling_3_0"
+    },
+    "falling=true,flow=2,surface=true,tile_x=3,tile_z=1": {
+      "model": "ow:block/abyssal_lava_falling_3_1"
+    },
+    "falling=true,flow=2,surface=true,tile_x=3,tile_z=2": {
+      "model": "ow:block/abyssal_lava_falling_3_2"
+    },
+    "falling=true,flow=2,surface=true,tile_x=3,tile_z=3": {
+      "model": "ow:block/abyssal_lava_falling_3_3"
+    }
+  }
+}

@@ -400,6 +400,18 @@ public final class OWManuscriptCanvas {
         item(stack, centerX - size / 2.0F, centerY - size / 2.0F, size / 16.0F);
     }
 
+    public void relic(ItemStack stack, float centerX, float centerY, float size, boolean known) {
+        float scale = size / 16.0F;
+        graphics.pose().pushPose();
+        graphics.pose().translate(centerX - size / 2.0F, centerY - size / 2.0F, 0.0F);
+        graphics.pose().scale(scale, scale, 1.0F);
+        if (!known) graphics.setColor(SILHOUETTE, SILHOUETTE, SILHOUETTE, 1.0F);
+        graphics.renderItem(stack, 0, 0);
+        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+        graphics.pose().popPose();
+        if (!known) question(centerX, centerY, Math.max(1, Math.round(size / 22.0F)));
+    }
+
     public void head(EntityType<?> type, float centerX, float centerY, float box, boolean known) {
         OWEntityHud.EntityIconData icon = OWEntityHud.getEntityIconData(type);
         if (icon == null) return;

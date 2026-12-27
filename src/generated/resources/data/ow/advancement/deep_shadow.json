@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_orca": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:orca"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.deep_shadow.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:orca_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.deep_shadow.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_orca"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

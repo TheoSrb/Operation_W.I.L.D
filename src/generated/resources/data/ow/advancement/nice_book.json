@@ -1,0 +1,213 @@
+{
+  "parent": "ow:ow_taming",
+  "criteria": {
+    "boa": {
+      "trigger": "minecraft:impossible"
+    },
+    "cassowary": {
+      "trigger": "minecraft:impossible"
+    },
+    "chameleon": {
+      "trigger": "minecraft:impossible"
+    },
+    "colossal_squid": {
+      "trigger": "minecraft:impossible"
+    },
+    "condor": {
+      "trigger": "minecraft:impossible"
+    },
+    "crocodile": {
+      "trigger": "minecraft:impossible"
+    },
+    "elephant": {
+      "trigger": "minecraft:impossible"
+    },
+    "fennec": {
+      "trigger": "minecraft:impossible"
+    },
+    "giraffe": {
+      "trigger": "minecraft:impossible"
+    },
+    "gorilla": {
+      "trigger": "minecraft:impossible"
+    },
+    "hammerhead_shark": {
+      "trigger": "minecraft:impossible"
+    },
+    "hippopotamus": {
+      "trigger": "minecraft:impossible"
+    },
+    "jellyfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "kangaroo": {
+      "trigger": "minecraft:impossible"
+    },
+    "kodiak": {
+      "trigger": "minecraft:impossible"
+    },
+    "komodo_dragon": {
+      "trigger": "minecraft:impossible"
+    },
+    "lion": {
+      "trigger": "minecraft:impossible"
+    },
+    "manta": {
+      "trigger": "minecraft:impossible"
+    },
+    "mole": {
+      "trigger": "minecraft:impossible"
+    },
+    "oarfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "orangutan": {
+      "trigger": "minecraft:impossible"
+    },
+    "orca": {
+      "trigger": "minecraft:impossible"
+    },
+    "peacock": {
+      "trigger": "minecraft:impossible"
+    },
+    "red_panda": {
+      "trigger": "minecraft:impossible"
+    },
+    "rhinoceros": {
+      "trigger": "minecraft:impossible"
+    },
+    "sloth": {
+      "trigger": "minecraft:impossible"
+    },
+    "tarantula": {
+      "trigger": "minecraft:impossible"
+    },
+    "tiger": {
+      "trigger": "minecraft:impossible"
+    },
+    "toucan": {
+      "trigger": "minecraft:impossible"
+    },
+    "vulture": {
+      "trigger": "minecraft:impossible"
+    },
+    "walrus": {
+      "trigger": "minecraft:impossible"
+    },
+    "whale": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.nice_book.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:written_book"
+    },
+    "title": {
+      "translate": "ow.advancements.nice_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "boa"
+    ],
+    [
+      "cassowary"
+    ],
+    [
+      "chameleon"
+    ],
+    [
+      "colossal_squid"
+    ],
+    [
+      "condor"
+    ],
+    [
+      "crocodile"
+    ],
+    [
+      "elephant"
+    ],
+    [
+      "fennec"
+    ],
+    [
+      "giraffe"
+    ],
+    [
+      "gorilla"
+    ],
+    [
+      "hammerhead_shark"
+    ],
+    [
+      "hippopotamus"
+    ],
+    [
+      "jellyfish"
+    ],
+    [
+      "kangaroo"
+    ],
+    [
+      "kodiak"
+    ],
+    [
+      "komodo_dragon"
+    ],
+    [
+      "lion"
+    ],
+    [
+      "manta"
+    ],
+    [
+      "mole"
+    ],
+    [
+      "oarfish"
+    ],
+    [
+      "orangutan"
+    ],
+    [
+      "orca"
+    ],
+    [
+      "peacock"
+    ],
+    [
+      "red_panda"
+    ],
+    [
+      "rhinoceros"
+    ],
+    [
+      "sloth"
+    ],
+    [
+      "tarantula"
+    ],
+    [
+      "tiger"
+    ],
+    [
+      "toucan"
+    ],
+    [
+      "vulture"
+    ],
+    [
+      "walrus"
+    ],
+    [
+      "whale"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
