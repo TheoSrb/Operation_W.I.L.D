@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": {
+      "item": "ow:plant_fiber"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "O": {
+      "item": "ow:owl_eye"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "O O",
+    "PFP",
+    "G G"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:night_vision_binoculars"
+  }
+}

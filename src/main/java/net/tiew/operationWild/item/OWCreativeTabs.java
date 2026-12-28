@@ -129,6 +129,8 @@ public class OWCreativeTabs {
                     .displayItems((parameters, output) -> {
                         add(output,
                                 OWItems.PRIMITIVE_SPEAR,
+                                OWItems.CASSOWARY_SPEAR,
+                                OWItems.PRIMITIVE_JAVELIN,
                                 OWItems.PRIMITIVE_BOOMERANG,
                                 OWItems.PRIMITIVE_ELECTRIC_MACE,
                                 OWItems.PRIMITIVE_HAMMER,
@@ -164,7 +166,9 @@ public class OWCreativeTabs {
                                 OWItems.RUBY_AXE,
                                 OWItems.RUBY_HOE,
                                 OWItems.BEAVER_CHAINSAW,
-                                OWItems.CRAB_CLAW_WRENCH);
+                                OWItems.CRAB_CLAW_WRENCH,
+                                OWItems.PRIMITIVE_LASSO,
+                                OWItems.NIGHT_VISION_BINOCULARS);
 
                         add(output,
                                 OWItems.CAMOUFLAGE_HELMET,

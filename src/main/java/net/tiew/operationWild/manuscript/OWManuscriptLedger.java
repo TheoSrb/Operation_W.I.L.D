@@ -172,6 +172,22 @@ public final class OWManuscriptLedger extends SavedData {
         sync(player);
     }
 
+    public void unlockAll(ServerPlayer player) {
+        OWManuscriptBook book = book(player.getUUID());
+        for (OWManuscriptSpecies species : OWManuscriptSpecies.all()) {
+            OWManuscriptPage page = book.pages.getOrDefault(species.id(), OWManuscriptPage.EMPTY);
+            int variants = page.variants() | (1 << species.variants().size()) - 1;
+            book.pages.put(species.id(), new OWManuscriptPage(variants, OWManuscriptPage.ALL_SKINS, Math.max(1, page.level()), Math.max(1, page.tamed())));
+        }
+        OWManuscriptBosses.types().forEach(boss -> book.bosses.add(BuiltInRegistries.ENTITY_TYPE.getKey(boss).getPath()));
+        book.biomes.addAll(OWManuscriptBiomes.all());
+        OWManuscriptVehicles.types().forEach(vehicle -> book.vehicles.add(OWManuscriptVehicles.id(vehicle)));
+        OWManuscriptUpgrades.all().forEach(upgrade -> book.upgrades.add(OWManuscriptUpgrades.id(upgrade)));
+        OWSaddlerUnlocks.unlockAll(player);
+        setDirty();
+        sync(player);
+    }
+
     public boolean isSurveyed() {
         return surveyed;
     }

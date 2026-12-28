@@ -246,6 +246,7 @@ public class OperationWild {
         OWCommands.GetTamingExperienceCommand.register(event.getDispatcher());
         OWCommands.SetTamingExperienceCommand.register(event.getDispatcher());
         OWCommands.VehicleUpgradeCommand.register(event.getDispatcher());
+        OWCommands.ManuscriptCommand.register(event.getDispatcher());
         OWCommands.TeamInviteAcceptCommand.register(event.getDispatcher());
         OWCommands.TeamInviteDeclineCommand.register(event.getDispatcher());
         OWCommands.TribeInviteAcceptCommand.register(event.getDispatcher());
@@ -341,6 +342,9 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.EMPRESS_ROOT_SPIKE.get(), net.tiew.operationWild.entity.client.render.EmpressHazardRenderer::new);
             EntityRenderers.register(OWEntityRegistry.EMPRESS_VINE_SNARE.get(), net.tiew.operationWild.entity.client.render.EmpressHazardRenderer::new);
             EntityRenderers.register(OWEntityRegistry.PRIMITIVE_SPEAR_PROJECTILE.get(), PrimitiveSpearProjectileRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.CASSOWARY_SPEAR_PROJECTILE.get(), context -> new net.tiew.operationWild.entity.client.render.misc.ThrownSpearRenderer<>(context, OWItems.CASSOWARY_SPEAR.get()));
+            EntityRenderers.register(OWEntityRegistry.PRIMITIVE_JAVELIN.get(), context -> new net.tiew.operationWild.entity.client.render.misc.ThrownSpearRenderer<>(context, OWItems.PRIMITIVE_JAVELIN.get()));
+            EntityRenderers.register(OWEntityRegistry.PRIMITIVE_LASSO.get(), net.tiew.operationWild.entity.client.render.misc.PrimitiveLassoRenderer::new);
             EntityRenderers.register(OWEntityRegistry.PRIMITIVE_BOOMERANG.get(), net.tiew.operationWild.entity.client.render.misc.PrimitiveBoomerangRenderer::new);
             EntityRenderers.register(OWEntityRegistry.TRANQUILIZER_ARROW.get(), TranquilizerArrowRenderer::new);
             EntityRenderers.register(OWEntityRegistry.WOODEN_STINGER.get(), WoodenStingerRenderer::new);
@@ -384,6 +388,18 @@ public class OperationWild {
                 ItemProperties.register(OWItems.PRIMITIVE_SPEAR.get(),
                         ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "throwing"),
                         (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+                ItemProperties.register(OWItems.CASSOWARY_SPEAR.get(),
+                        ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "throwing"),
+                        (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+                ItemProperties.register(OWItems.PRIMITIVE_JAVELIN.get(),
+                        ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "throwing"),
+                        (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+                ItemProperties.register(OWItems.PRIMITIVE_LASSO.get(),
+                        ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "cast"),
+                        (stack, level, entity, seed) -> entity instanceof net.minecraft.world.entity.player.Player player
+                                && (player.getMainHandItem() == stack || player.getOffhandItem() == stack)
+                                && (net.tiew.operationWild.item.custom.PrimitiveLassoItem.isUsing(player)
+                                || net.tiew.operationWild.entity.misc.PrimitiveLassoEntity.activeOf(player) != null) ? 1.0f : 0.0f);
                 ItemProperties.register(OWItems.IVORY_BOW.get(),
                         ResourceLocation.withDefaultNamespace("pull"),
                         (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? net.tiew.operationWild.item.custom.IvoryBowItem.drawProgress(stack, entity) : 0.0f);

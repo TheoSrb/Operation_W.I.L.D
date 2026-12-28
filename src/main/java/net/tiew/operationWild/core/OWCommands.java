@@ -835,6 +835,24 @@ public class OWCommands {
         }
     }
 
+    public static class ManuscriptCommand {
+        public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+            dispatcher.register(Commands.literal("owmanuscript")
+                    .requires(source -> source.hasPermission(2))
+                    .then(Commands.literal("unlock")
+                            .executes(context -> unlock(context, context.getSource().getPlayerOrException()))
+                            .then(Commands.argument("player", EntityArgument.player())
+                                    .executes(context -> unlock(context, EntityArgument.getPlayer(context, "player"))))));
+        }
+
+        private static int unlock(CommandContext<CommandSourceStack> context, ServerPlayer player) {
+            OWManuscriptLedger.get(player.server).unlockAll(player);
+            context.getSource().sendSuccess(() -> Component.translatable("owmanuscript.command.unlock", player.getName())
+                    .setStyle(Style.EMPTY.withColor(0x7ddd73)), true);
+            return 1;
+        }
+    }
+
     public static class GameRuleNoEffortCommand {
         public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
             dispatcher.register(

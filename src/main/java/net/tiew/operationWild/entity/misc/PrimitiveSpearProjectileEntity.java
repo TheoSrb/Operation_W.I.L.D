@@ -39,7 +39,11 @@ public class PrimitiveSpearProjectileEntity extends AbstractArrow {
     }
 
     public PrimitiveSpearProjectileEntity(Level level, LivingEntity living, ItemStack itemStack) {
-        super(OWEntityRegistry.PRIMITIVE_SPEAR_PROJECTILE.get(), living, level, itemStack, (ItemStack)null);
+        this(OWEntityRegistry.PRIMITIVE_SPEAR_PROJECTILE.get(), level, living, itemStack);
+    }
+
+    protected PrimitiveSpearProjectileEntity(EntityType<? extends PrimitiveSpearProjectileEntity> entityType, Level level, LivingEntity living, ItemStack itemStack) {
+        super(entityType, living, level, itemStack, (ItemStack)null);
         this.entityData.set(ID_LOYALTY, this.getLoyaltyFromItem(itemStack));
         this.entityData.set(ID_FOIL, itemStack.hasFoil());
     }
@@ -107,7 +111,7 @@ public class PrimitiveSpearProjectileEntity extends AbstractArrow {
 
     protected void onHitEntity(EntityHitResult hitResult) {
         Entity $$1 = hitResult.getEntity();
-        float $$2 = 4.0F;
+        float $$2 = this.getThrownDamage();
         Entity $$3 = this.getOwner();
 
         DamageSource $$4 = this.damageSources().trident(this, (Entity) ($$3 == null ? this : $$3));
@@ -147,6 +151,14 @@ public class PrimitiveSpearProjectileEntity extends AbstractArrow {
         this.setDeltaMovement(this.getDeltaMovement().multiply(-0.01, -0.1, -0.01));
         this.playSound(OWSounds.SPEAR_HIT.get(), 1.0F, 1.0F);
 
+    }
+
+    protected float getThrownDamage() {
+        return 4.0F;
+    }
+
+    public boolean isFoil() {
+        return this.entityData.get(ID_FOIL);
     }
 
     protected void hitBlockEnchantmentEffects(ServerLevel serverLevel, BlockHitResult hitResult, ItemStack stack) {

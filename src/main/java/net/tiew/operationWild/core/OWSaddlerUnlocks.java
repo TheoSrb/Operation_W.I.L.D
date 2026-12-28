@@ -49,6 +49,10 @@ public final class OWSaddlerUnlocks {
         return mask;
     }
 
+    public static void unlockAll(Player player) {
+        setMask(player, (int) ((1L << OWSaddleRecipes.all().size()) - 1));
+    }
+
     public static void copy(Player from, Player to) {
         setMask(to, getMask(from));
     }

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "*": {
+      "item": "minecraft:stick"
+    },
+    "D": {
+      "item": "ow:manta_sting"
+    },
+    "F": {
+      "item": "ow:plant_fiber"
+    }
+  },
+  "pattern": [
+    " FD",
+    " *F",
+    "*  "
+  ],
+  "result": {
+    "count": 2,
+    "id": "ow:primitive_javelin"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ow:item/primitive_lasso"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "ow:cast": 1
+      },
+      "model": "ow:item/primitive_lasso_cast"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// 1.21	2026-12-27T14:12:34.6614124	Recipes
+// 1.21	2026-12-28T10:06:42.9688652	Recipes
 f33c002f0f4ef1baa4167f73e99e52613a4136f5 data/minecraft/advancement/recipes/misc/pink_dye.json
 e3f3a0b671388d6abdeedaefe2fd558cd9d00dac data/minecraft/recipe/pink_dye.json
 1c9513dc04d8dc379a0276cefc3aed3d52377e77 data/ow/advancement/recipes/building_blocks/baobab_planks.json
@@ -65,6 +65,7 @@ c8ed2cac189c7b324ae0b8ea386dfe01fc192bf3 data/ow/advancement/recipes/building_bl
 eba5baae2c91246dcebe68bf3c7e6c2ce7d8b139 data/ow/advancement/recipes/building_blocks/willow_stairs.json
 e7b6401f2f944f112d54404480b6703a8d87c71a data/ow/advancement/recipes/building_blocks/willow_wood.json
 add9983155700e5a933287f6a99f35810caef599 data/ow/advancement/recipes/combat/arrow_from_porcupine_quill.json
+a4aa928ad5f9354ed984200e0ac25b33a63000d7 data/ow/advancement/recipes/combat/cassowary_spear.json
 05d6682f6f5e249bef47174c3a598d4930600c2d data/ow/advancement/recipes/combat/chitin_boots.json
 d39012960bb545d3b2b706f84af298537c714b36 data/ow/advancement/recipes/combat/chitin_chestplate.json
 f379e60c00fb0053c395c1583d8d26856f4981fd data/ow/advancement/recipes/combat/chitin_helmet.json
@@ -78,6 +79,7 @@ b47340a68a4199345239a08edb32df11ea2918ec data/ow/advancement/recipes/combat/prim
 83cfaaf2781b9183e1e63870568d07fbe64ccf2c data/ow/advancement/recipes/combat/primitive_diving_leggings.json
 4c7d80702e90233b4f7f60d0342ac2f899534eda data/ow/advancement/recipes/combat/primitive_electric_mace.json
 49beb34c2d0e355432ba1d0767a808dd8c4a2092 data/ow/advancement/recipes/combat/primitive_hammer.json
+5d1a1b85fd0f2d7e63ba17506eab74f1e6003165 data/ow/advancement/recipes/combat/primitive_javelin.json
 6313c9069df23bbcbacdb19bc577369da3d5d1a8 data/ow/advancement/recipes/combat/reptilian_shield.json
 983fd7d8662e17d1cd1d71c3d0e0a4f3fd06ed18 data/ow/advancement/recipes/combat/seatitan_rivet.json
 1b066e8a217870f5d85e0941dc3e0c208c69659f data/ow/advancement/recipes/combat/venomous_arrow_from_sting.json
@@ -302,7 +304,10 @@ bad9ba85970989e5cc284ff8a28dcbed99defdd4 data/ow/advancement/recipes/redstone/wi
 6aec71daaf9d9c4e907f3b55ad2a1daafe2d9ae9 data/ow/advancement/recipes/redstone/willow_trapdoor.json
 49a99f277f3ebef0645b1f4c4315e161d02a85ba data/ow/advancement/recipes/tools/beaver_chainsaw.json
 d2bda5203cdfcedbe2ef97f17a7d2500588f2c63 data/ow/advancement/recipes/tools/condor_glider.json
+b926e00b9f3a1d04df88e1291b22bbe3dff7ebb6 data/ow/advancement/recipes/tools/crab_claw_wrench.json
 4a26099c4d717eb1afc77e71c72982ef532b4be3 data/ow/advancement/recipes/tools/mantis_sickle.json
+a0324076372ae453ae3e7b7cc408231a0011fb18 data/ow/advancement/recipes/tools/night_vision_binoculars.json
+4d9fc9f81f29d98beaa45a5834d6f8bdc775e5e2 data/ow/advancement/recipes/tools/primitive_lasso.json
 235eb9bfd29f0c7b3b6157b9c58e92a8ec829b79 data/ow/advancement/recipes/tools/primitive_sickle.json
 c03e705c76d6794038aa9b40a9c04b02f9f1363e data/ow/advancement/recipes/tools/royal_horn.json
 f8ab50c9711695b6cd02d73f8ebf6fb6f97ee83b data/ow/advancement/recipes/tools/shark_flippers.json
@@ -349,6 +354,7 @@ b1cd5ecaf4eb78fe6130487e4d455a94eeda1b5f data/ow/recipe/birch_planks_from_scarif
 a18ee1bdadea3debd46a2df209f88a3c87772b51 data/ow/recipe/camouflage_helmet.json
 886959e30525a10123d5fd618a2cdaaf7455277d data/ow/recipe/camouflage_leggings.json
 4d527bfaef84012a247bcaefff2bdf543641056b data/ow/recipe/candle_from_whale_grease.json
+5cb30350dd3a165267eaf6627076851d3ba58ae7 data/ow/recipe/cassowary_spear.json
 35acb456063a879206171d1564a8169d2f1d24ea data/ow/recipe/cherry_planks_from_scarified_log.json
 9afce79fd85a8e0675ae0817474199a9eacb0e50 data/ow/recipe/chiseled_ivory_block.json
 8431315065da9fe328e10af0e10854ce2abb659d data/ow/recipe/chiseled_ivory_block_from_ivory_block_stonecutting.json
@@ -460,6 +466,7 @@ a2be189c71a779ef59a68de3abbc06531c316d17 data/ow/recipe/cooked_walrus_from_smoki
 89d9c0dc55fd726cbfafdfa8ee88167ba053c088 data/ow/recipe/cooked_whale_from_campfire_cooking.json
 5b4bfcb16f1a8f157fc7719eb6075680149d4574 data/ow/recipe/cooked_whale_from_smelting.json
 193ef1df9f0744cd2094f18dd92a02fa40e22cc1 data/ow/recipe/cooked_whale_from_smoking.json
+9cfbec3371f1249fa9c6d40aeb95e87bb6b582fd data/ow/recipe/crab_claw_wrench.json
 1a6fbefe2bb3a527fabd1d09aee98c1cc9d0ec32 data/ow/recipe/cypress_boat.json
 90c9cd797f1fc8362b731da4232bebe8e7c11fdc data/ow/recipe/cypress_button.json
 fc77a928ff3fc271aab1e3d855780bd8c8e0e400 data/ow/recipe/cypress_chest_boat.json
@@ -538,6 +545,7 @@ c9f51d1ed3c21c33167af3e248fbcd3abccd60df data/ow/recipe/larch_wood.json
 6da03b9cc42b867187fa71eaf915b31492451f91 data/ow/recipe/mangrove_planks_from_scarified_log.json
 46632a9d302aeab1efe5fb84d0551f53f8b7c949 data/ow/recipe/mantis_sickle.json
 3c55812f37bc9b2a61bef7ea76f0510cf67c0e02 data/ow/recipe/meat_block.json
+e3e2ae701072671d562042fff4b1519db2ba2cbc data/ow/recipe/night_vision_binoculars.json
 e6fda4def65b9bbd367f3e50eadcfc0120da2e1b data/ow/recipe/oak_planks_from_scarified_log.json
 1660895b9ad397c543a1b0c94ee081dcdac8bc90 data/ow/recipe/open_dragon_fruit.json
 728e79fc8e375ba4fffc53fe77415fef9a1b35dc data/ow/recipe/palm_boat.json
@@ -575,6 +583,8 @@ c84377ef56154dd12db012e1eadc3560eabe5274 data/ow/recipe/pine_trapdoor.json
 03568abb8bbaedafb8744f0b395e85ac85bda062 data/ow/recipe/primitive_diving_leggings.json
 2c8208de3d33c1c691a126282131174120b767aa data/ow/recipe/primitive_electric_mace.json
 5a7e601ab12c62b73516358ba81aa7a9c00d3fd3 data/ow/recipe/primitive_hammer.json
+f42e1c4d3f20a073f28ad62652dac4091df56aae data/ow/recipe/primitive_javelin.json
+c6dc39df23b0d35b9107ce3517cae2dbbd97ccea data/ow/recipe/primitive_lasso.json
 b9e9c2423443d17b2d5068251a492cf0fa2f4264 data/ow/recipe/primitive_sickle.json
 0fbc8227c91a2d7cfb1e6d82532bf1de70f6cd17 data/ow/recipe/primitive_slingshot.json
 0411fa11a6234f03315ed2539a840a7d7d1371b2 data/ow/recipe/primitive_spear.json

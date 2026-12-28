@@ -74,6 +74,15 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
         shaped(output, RecipeCategory.TOOLS, OWItems.CRAB_CLAW_WRENCH.get(), 1, OWItems.SPIDER_CRAB_CLAW.get(), "",
                 new String[]{" FC", " *F", "*  "}, 'C', OWItems.SPIDER_CRAB_CLAW.get(), 'F', fiber, '*', Items.STICK);
 
+        shaped(output, RecipeCategory.COMBAT, OWItems.CASSOWARY_SPEAR.get(), 1, OWItems.CASSOWARY_SPUR.get(), "",
+                new String[]{"FC", "SF"}, 'F', fiber, 'C', OWItems.CASSOWARY_SPUR.get(), 'S', OWItems.PRIMITIVE_SPEAR.get());
+        shaped(output, RecipeCategory.COMBAT, OWItems.PRIMITIVE_JAVELIN.get(), 2, OWItems.MANTA_STING.get(), "",
+                new String[]{" FD", " *F", "*  "}, 'D', OWItems.MANTA_STING.get(), 'F', fiber, '*', Items.STICK);
+        shaped(output, RecipeCategory.TOOLS, OWItems.PRIMITIVE_LASSO.get(), 1, OWItems.CHAMELEON_TONGUE.get(), "",
+                new String[]{"TT", "FL"}, 'T', OWItems.CHAMELEON_TONGUE.get(), 'F', fiber, 'L', thickLeather);
+        shaped(output, RecipeCategory.TOOLS, OWItems.NIGHT_VISION_BINOCULARS.get(), 1, OWItems.OWL_EYE.get(), "",
+                new String[]{"O O", "PFP", "G G"}, 'O', OWItems.OWL_EYE.get(), 'P', ItemTags.PLANKS, 'F', fiber, 'G', Items.GLASS);
+
         shaped(output, RecipeCategory.TRANSPORTATION, OWItems.GIRAFFE_PLATFORM.get(), 1, OWItems.GIRAFFE_SADDLE.get(), "",
                 new String[]{"FSF", "PPP", "T T"}, 'F', fiber, 'S', OWItems.GIRAFFE_SADDLE.get(), 'P', ItemTags.PLANKS, 'T', thickLeather);
         shaped(output, RecipeCategory.TRANSPORTATION, OWItems.WHALE_PLATFORM.get(), 1, OWItems.WHALE_SADDLE.get(), "",

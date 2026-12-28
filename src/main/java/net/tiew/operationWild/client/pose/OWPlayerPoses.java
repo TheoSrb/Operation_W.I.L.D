@@ -50,6 +50,8 @@ public final class OWPlayerPoses {
             OWAssailedPoses.DIZZY,
             OWChainsawPose.INSTANCE,
             OWWrenchPose.INSTANCE,
+            OWLassoPose.INSTANCE,
+            OWBinocularsPose.INSTANCE,
             OWTarantulaArmPose.INSTANCE,
             OWShoulderPetPose.INSTANCE);
 

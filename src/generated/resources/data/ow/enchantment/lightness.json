@@ -27,6 +27,9 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "ow:primitive_spear",
+  "supported_items": [
+    "ow:primitive_spear",
+    "ow:cassowary_spear"
+  ],
   "weight": 5
 }

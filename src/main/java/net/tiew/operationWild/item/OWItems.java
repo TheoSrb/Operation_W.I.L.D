@@ -246,6 +246,10 @@ public class OWItems {
 
 
     public static final DeferredHolder<Item, Item> PRIMITIVE_SPEAR = ITEMS.register("primitive_spear", () -> new PrimitiveSpearItem(new Item.Properties().stacksTo(1).durability(211).attributes(SwordItem.createAttributes(OWToolsTiers.PRIMITIVE, 5, -3.0f))));
+    public static final DeferredHolder<Item, Item> CASSOWARY_SPEAR = ITEMS.register("cassowary_spear", () -> new net.tiew.operationWild.item.custom.CassowarySpearItem(new Item.Properties().stacksTo(1).durability(420).attributes(SwordItem.createAttributes(OWToolsTiers.PRIMITIVE, 7, -2.9f))));
+    public static final DeferredHolder<Item, Item> PRIMITIVE_JAVELIN = ITEMS.register("primitive_javelin", () -> new net.tiew.operationWild.item.custom.PrimitiveJavelinItem(new Item.Properties().stacksTo(16).attributes(SwordItem.createAttributes(OWToolsTiers.PRIMITIVE, 2, -2.6f))));
+    public static final DeferredHolder<Item, Item> PRIMITIVE_LASSO = ITEMS.register("primitive_lasso", () -> new net.tiew.operationWild.item.custom.PrimitiveLassoItem(new Item.Properties().stacksTo(1).durability(120)));
+    public static final DeferredHolder<Item, Item> NIGHT_VISION_BINOCULARS = ITEMS.register("night_vision_binoculars", () -> new net.tiew.operationWild.item.custom.NightVisionBinocularsItem(new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> PRIMITIVE_BOOMERANG = ITEMS.register("primitive_boomerang", () -> new PrimitiveBoomerangItem(new Item.Properties().stacksTo(1).durability(211)));
     public static final DeferredHolder<Item, Item> PRIMITIVE_ELECTRIC_MACE = ITEMS.register("primitive_electric_mace", () -> new net.tiew.operationWild.item.custom.PrimitiveElectricMaceItem(new Item.Properties().stacksTo(1).durability(211).attributes(SwordItem.createAttributes(OWToolsTiers.PRIMITIVE, 4, -3.0f))));
     public static final DeferredHolder<Item, Item> PRIMITIVE_HAMMER = ITEMS.register("primitive_hammer", () -> new net.tiew.operationWild.item.custom.PrimitiveHammerItem(new Item.Properties().stacksTo(1).durability(211).attributes(SwordItem.createAttributes(OWToolsTiers.PRIMITIVE, 6, -3.2f))));

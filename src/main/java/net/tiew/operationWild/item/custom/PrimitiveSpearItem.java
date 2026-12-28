@@ -75,7 +75,7 @@ public class PrimitiveSpearItem extends Item implements ProjectileItem {
                         if (!level.isClientSide) {
                             itemStack.hurtAndBreak(1, $$4, LivingEntity.getSlotForHand(living.getUsedItemHand()));
                             if ($$7 == 0.0F) {
-                                PrimitiveSpearProjectileEntity $$9 = new PrimitiveSpearProjectileEntity(level, $$4, itemStack);
+                                PrimitiveSpearProjectileEntity $$9 = this.createSpear(level, $$4, itemStack);
                                 $$9.shootFromRotation($$4, $$4.getXRot(), $$4.getYRot(), 0.0F, 1.5F, 1.0F);
                                 if ($$4.hasInfiniteMaterials()) {
                                     $$9.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
@@ -126,6 +126,10 @@ public class PrimitiveSpearItem extends Item implements ProjectileItem {
             player.startUsingItem(hand);
             return InteractionResultHolder.consume($$3);
         }
+    }
+
+    protected PrimitiveSpearProjectileEntity createSpear(Level level, Player player, ItemStack itemStack) {
+        return new PrimitiveSpearProjectileEntity(level, player, itemStack);
     }
 
     private static boolean isTooDamagedToUse(ItemStack itemStack) {

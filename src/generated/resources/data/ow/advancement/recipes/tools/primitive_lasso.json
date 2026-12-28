@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_chameleon_tongue": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:chameleon_tongue"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:primitive_lasso"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_chameleon_tongue"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:primitive_lasso"
+    ]
+  }
+}

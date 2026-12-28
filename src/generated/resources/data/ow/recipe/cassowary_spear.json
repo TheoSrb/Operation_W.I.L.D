@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "ow:cassowary_spur"
+    },
+    "F": {
+      "item": "ow:plant_fiber"
+    },
+    "S": {
+      "item": "ow:primitive_spear"
+    }
+  },
+  "pattern": [
+    "FC",
+    "SF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:cassowary_spear"
+  }
+}

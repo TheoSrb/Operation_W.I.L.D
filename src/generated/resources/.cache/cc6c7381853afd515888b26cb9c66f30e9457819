@@ -1,4 +1,4 @@
-// 1.21	2026-12-27T15:42:43.0841711	Tags for minecraft:item mod id ow
+// 1.21	2026-12-28T09:55:17.1949275	Tags for minecraft:item mod id ow
 9875896cbb9056aab97188379499fb7e78795b60 data/c/tags/item/buckets/entity_water.json
 9ee6865fb49dbd654f7fc89731c676b591b0e654 data/c/tags/item/foods.json
 436f22d4399ad6c253378297c28fae3066cf440b data/c/tags/item/foods/berry.json
@@ -16,10 +16,10 @@ ec088bb2ca3e50bedcf25586c6ee233ada441729 data/minecraft/tags/item/boats.json
 6d73a831ef6b5b36a77b72a3cff68f8b30aad97c data/minecraft/tags/item/chest_boats.json
 902d3ca2ded27e55139819a449fb46af6cb639ee data/minecraft/tags/item/enchantable/armor.json
 6e26bba72a571de06c8e2a567ebb945f53d51e38 data/minecraft/tags/item/enchantable/bow.json
-f8887610654abfe4e08d90195b4309569ddc65a8 data/minecraft/tags/item/enchantable/durability.json
+76cdeb6d9b7c258e6860bd293ab243dea522bf5d data/minecraft/tags/item/enchantable/durability.json
 47fc8dde5abb150b1f55dbe9ef533397decb6e36 data/minecraft/tags/item/enchantable/equippable.json
 47fc8dde5abb150b1f55dbe9ef533397decb6e36 data/minecraft/tags/item/enchantable/foot_armor.json
-bf591b4c61ad456b7b7971c07d3debf688a505f8 data/minecraft/tags/item/enchantable/weapon.json
+1367a471716e6c7be861364a448ebc4a3773b53d data/minecraft/tags/item/enchantable/weapon.json
 f97c7cc6c9e31f7e533c6bb88ef41db96a824f51 data/minecraft/tags/item/fence_gates.json
 8b8be2f9dbf9c3bcea8d46a8305db0284045989f data/minecraft/tags/item/fishes.json
 72d2fe727e7272b4558cdcbfcde72f479a419cce data/minecraft/tags/item/foot_armor.json

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_owl_eye": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:owl_eye"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:night_vision_binoculars"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_owl_eye"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:night_vision_binoculars"
+    ]
+  }
+}

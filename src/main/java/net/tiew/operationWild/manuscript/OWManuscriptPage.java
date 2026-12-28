@@ -11,6 +11,7 @@ public record OWManuscriptPage(int variants, long skins, int level, int tamed) {
     private static final int CATALOGUE_START = 100;
     private static final int CATALOGUE_SLOT = 32;
 
+    public static final long ALL_SKINS = Long.MAX_VALUE - 1;
     public static final OWManuscriptPage EMPTY = new OWManuscriptPage(0, 0, 0, 0);
 
     public static final Codec<OWManuscriptPage> CODEC = RecordCodecBuilder.create(instance -> instance.group(

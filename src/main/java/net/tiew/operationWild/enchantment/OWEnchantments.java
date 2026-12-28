@@ -70,7 +70,7 @@ public class OWEnchantments {
                         EnchantmentTarget.VICTIM, new VampirismEnchantment()));
 
         register(context, LIGHTNESS, Enchantment.enchantment(Enchantment.definition(
-                        HolderSet.direct(items.getOrThrow(OWItems.PRIMITIVE_SPEAR.getKey())),
+                        HolderSet.direct(items.getOrThrow(OWItems.PRIMITIVE_SPEAR.getKey()), items.getOrThrow(OWItems.CASSOWARY_SPEAR.getKey())),
                         5,
                         2,
                         Enchantment.dynamicCost(1, 11),
