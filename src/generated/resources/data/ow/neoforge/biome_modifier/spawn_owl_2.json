@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "minecraft:forest",
+  "spawners": {
+    "type": "ow:owl",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 3
+  }
+}

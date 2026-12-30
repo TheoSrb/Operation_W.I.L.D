@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_moose": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:moose"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.the_north_remembers.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:moose_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.the_north_remembers.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_moose"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,28 @@
+{
+  "values": [
+    "minecraft:iron_helmet",
+    "minecraft:iron_chestplate",
+    "minecraft:iron_leggings",
+    "minecraft:iron_boots",
+    "minecraft:iron_sword",
+    "minecraft:iron_pickaxe",
+    "minecraft:iron_axe",
+    "minecraft:iron_shovel",
+    "minecraft:iron_hoe",
+    "minecraft:shears",
+    "minecraft:chainmail_helmet",
+    "minecraft:chainmail_chestplate",
+    "minecraft:chainmail_leggings",
+    "minecraft:chainmail_boots",
+    "ow:jade_helmet",
+    "ow:jade_chestplate",
+    "ow:jade_leggings",
+    "ow:jade_boots",
+    "ow:jade_sword",
+    "ow:jade_pickaxe",
+    "ow:jade_axe",
+    "ow:jade_shovel",
+    "ow:jade_hoe",
+    "ow:beaver_chainsaw"
+  ]
+}

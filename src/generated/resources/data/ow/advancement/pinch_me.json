@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_spider_crab": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:spider_crab"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.pinch_me.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:spider_crab_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.pinch_me.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_spider_crab"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

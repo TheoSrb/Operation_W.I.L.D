@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:toucan_flute"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_toucan_beak": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:toucan_beak"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_toucan_beak"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:toucan_flute"
+    ]
+  }
+}

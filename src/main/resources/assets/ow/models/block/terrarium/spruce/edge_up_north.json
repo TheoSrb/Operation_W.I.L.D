@@ -1,0 +1,9 @@
+{
+  "parent": "ow:block/terrarium/template/edge_up_north",
+  "textures": {
+    "wood": "minecraft:block/spruce_planks",
+    "particle": "minecraft:block/spruce_planks",
+    "glass": "ow:block/terrarium_glass",
+    "lid": "ow:block/terrarium_lid/spruce"
+  }
+}

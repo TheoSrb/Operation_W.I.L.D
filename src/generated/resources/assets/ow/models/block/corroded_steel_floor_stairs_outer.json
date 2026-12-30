@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "ow:block/corroded_steel_floor",
+    "side": "ow:block/corroded_steel_floor",
+    "top": "ow:block/corroded_steel_floor"
+  }
+}

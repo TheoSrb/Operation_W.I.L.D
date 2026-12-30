@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_emperor_scorpion": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:emperor_scorpion"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.emperor_of_the_sands.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:emperor_scorpion_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.emperor_of_the_sands.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_emperor_scorpion"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

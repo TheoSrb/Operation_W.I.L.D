@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_buffalo": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:buffalo"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.where_the_buffalo_roam.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:buffalo_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.where_the_buffalo_roam.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_buffalo"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

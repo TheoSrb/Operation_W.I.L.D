@@ -1,0 +1,9 @@
+{
+  "parent": "ow:block/terrarium/template/edge_south_east",
+  "textures": {
+    "wood": "ow:block/cypress_planks",
+    "particle": "ow:block/cypress_planks",
+    "glass": "ow:block/terrarium_glass",
+    "lid": "ow:block/terrarium_lid/cypress"
+  }
+}

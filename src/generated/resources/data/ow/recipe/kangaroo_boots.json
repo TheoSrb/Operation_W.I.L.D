@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": {
+      "item": "ow:plant_fiber"
+    },
+    "L": {
+      "item": "ow:thick_leather"
+    },
+    "P": {
+      "item": "ow:kangaroo_foot"
+    }
+  },
+  "pattern": [
+    "L L",
+    "PFP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:kangaroo_boots"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "ow:shipyard_blueprint"
+    },
+    "C": {
+      "item": "minecraft:crafting_table"
+    },
+    "L": {
+      "item": "ow:bioluminescent_bulb"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "S": {
+      "item": "ow:steel_block"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "PBP",
+    "LCL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:submarine_shipyard"
+  }
+}

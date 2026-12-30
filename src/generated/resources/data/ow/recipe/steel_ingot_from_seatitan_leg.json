@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ow:seatitan_wreck_leg"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:steel_ingot"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_shipyard_blueprint": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:shipyard_blueprint"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:submarine_shipyard"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_shipyard_blueprint"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:submarine_shipyard"
+    ]
+  }
+}

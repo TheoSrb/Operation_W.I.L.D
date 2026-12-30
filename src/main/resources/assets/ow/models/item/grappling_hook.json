@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ow:item/grappling_hook"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "ow:cast": 1
+      },
+      "model": "ow:item/grappling_hook_cast"
+    }
+  ]
+}

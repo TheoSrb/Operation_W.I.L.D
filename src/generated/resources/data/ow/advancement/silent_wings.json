@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_owl": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:owl"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.silent_wings.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:owl_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.silent_wings.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_owl"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "ow:block/terrarium/template/edge_north_east",
+  "textures": {
+    "wood": "minecraft:block/warped_planks",
+    "particle": "minecraft:block/warped_planks",
+    "glass": "ow:block/terrarium_glass",
+    "lid": "ow:block/terrarium_lid/warped"
+  }
+}

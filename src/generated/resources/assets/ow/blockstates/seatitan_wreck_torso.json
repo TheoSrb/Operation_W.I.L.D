@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "ow:block/seatitan_wreck_torso",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "ow:block/seatitan_wreck_torso"
+    },
+    "facing=south": {
+      "model": "ow:block/seatitan_wreck_torso",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ow:block/seatitan_wreck_torso",
+      "y": 270
+    }
+  }
+}

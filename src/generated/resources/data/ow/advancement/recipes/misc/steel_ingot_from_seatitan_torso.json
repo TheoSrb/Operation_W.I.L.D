@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_seatitan_wreck": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:seatitan_wreck_torso"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:steel_ingot_from_seatitan_torso"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_seatitan_wreck"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:steel_ingot_from_seatitan_torso"
+    ]
+  }
+}

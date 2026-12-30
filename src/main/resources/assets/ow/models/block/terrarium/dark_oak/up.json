@@ -1,0 +1,9 @@
+{
+  "parent": "ow:block/terrarium/template/up",
+  "textures": {
+    "wood": "minecraft:block/dark_oak_planks",
+    "particle": "minecraft:block/dark_oak_planks",
+    "glass": "ow:block/terrarium_glass",
+    "lid": "ow:block/terrarium_lid/dark_oak"
+  }
+}

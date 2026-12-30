@@ -1,0 +1,14 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/flower_pot"
+      }
+    },
+    {
+      "apply": {
+        "model": "ow:block/potted_sulfur_sponge"
+      }
+    }
+  ]
+}

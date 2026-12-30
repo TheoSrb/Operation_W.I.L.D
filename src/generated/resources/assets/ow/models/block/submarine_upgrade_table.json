@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "ow:block/submarine_upgrade_table_bottom",
+    "east": "ow:block/submarine_upgrade_table_side",
+    "north": "ow:block/submarine_upgrade_table_front",
+    "particle": "ow:block/submarine_upgrade_table_side",
+    "south": "ow:block/submarine_upgrade_table_front",
+    "up": "ow:block/submarine_upgrade_table_top",
+    "west": "ow:block/submarine_upgrade_table_side"
+  }
+}

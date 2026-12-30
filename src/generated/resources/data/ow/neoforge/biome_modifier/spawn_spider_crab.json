@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "ow:scarlet_ocean",
+  "spawners": {
+    "type": "ow:spider_crab",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 10
+  }
+}

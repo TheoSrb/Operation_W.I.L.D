@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:steel_ingot_from_wreck"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wreck_steel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:corroded_steel_plating"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wreck_steel"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:steel_ingot_from_wreck"
+    ]
+  }
+}

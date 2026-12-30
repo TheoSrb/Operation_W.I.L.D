@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "ow:feline_claw"
+    },
+    "F": {
+      "item": "ow:plant_fiber"
+    },
+    "T": {
+      "item": "ow:hooked_tentacle"
+    }
+  },
+  "pattern": [
+    "FF ",
+    "FTC",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:grappling_hook"
+  }
+}

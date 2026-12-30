@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "ow:toucan_beak"
+    },
+    "F": {
+      "item": "ow:plant_fiber"
+    }
+  },
+  "pattern": [
+    "BB",
+    "FF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:toucan_flute"
+  }
+}

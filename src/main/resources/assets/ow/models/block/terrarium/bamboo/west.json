@@ -1,0 +1,9 @@
+{
+  "parent": "ow:block/terrarium/template/west",
+  "textures": {
+    "wood": "minecraft:block/bamboo_planks",
+    "particle": "minecraft:block/bamboo_planks",
+    "glass": "ow:block/terrarium_glass",
+    "lid": "ow:block/terrarium_lid/bamboo"
+  }
+}

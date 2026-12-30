@@ -1,0 +1,17 @@
+Titre : Éteignez vos phares !
+Auteur : Auteur inconnu
+Date : 43e jour
+Apparition : biome=biological_abyss,oil_abyss lieu=fond chance=6
+Apparition : lieu=fosse chance=30
+
+Si vous êtes assez fou pour descendre dans ces abysses, je vous en conjure, éteignez les lumières de votre sous-marin !!
+
+Cette chose rôde ici. J'en suis certain, je porte encore les marques de son attaque sur ma coque.
+
+J'avançais avec les phares à pleine puissance quand j'ai heurté une masse que je n'avais pas vue venir. Des bras énormes se sont plaqués contre le hublot, couverts de ventouses larges comme ma tête, et l'acier s'est mis à craquer. J'ai aperçu un œil. Un seul, plus grand que moi, qui me fixait. Je ne sais pas ce que c'était. Un colosse à tentacules, voilà tout ce que je peux en dire.
+
+Dans la panique, j'ai tout coupé. L'étreinte a duré encore un long moment avant de se relâcher.
+
+Depuis, je navigue avec des phares silencieux. J'entends parfois cette chose frôler la coque, ou bien je crois l'entendre. Elle n'est sans doute pas partie bien loin.
+
+N'allumez pas. Cette chose voit vos phares de bien plus loin que vous ne la verrez jamais.

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mole_claw": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ow:mole_claw"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ow:burrower_claws"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mole_claw"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ow:burrower_claws"
+    ]
+  }
+}

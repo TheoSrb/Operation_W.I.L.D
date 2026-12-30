@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:savanna",
+    "minecraft:windswept_savanna",
+    "ow:baobab_savanna"
+  ],
+  "spawners": {
+    "type": "ow:buffalo",
+    "maxCount": 5,
+    "minCount": 3,
+    "weight": 4
+  }
+}

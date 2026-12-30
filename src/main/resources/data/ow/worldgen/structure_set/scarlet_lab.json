@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ow:scarlet_lab",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1987340551,
+    "spacing": 12,
+    "separation": 6
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "ow:block/terrarium/template/south",
+  "textures": {
+    "wood": "minecraft:block/acacia_planks",
+    "particle": "minecraft:block/acacia_planks",
+    "glass": "ow:block/terrarium_glass",
+    "lid": "ow:block/terrarium_lid/acacia"
+  }
+}

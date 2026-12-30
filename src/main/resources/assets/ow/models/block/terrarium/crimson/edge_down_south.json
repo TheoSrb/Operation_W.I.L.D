@@ -1,0 +1,9 @@
+{
+  "parent": "ow:block/terrarium/template/edge_down_south",
+  "textures": {
+    "wood": "minecraft:block/crimson_planks",
+    "particle": "minecraft:block/crimson_planks",
+    "glass": "ow:block/terrarium_glass",
+    "lid": "ow:block/terrarium_lid/crimson"
+  }
+}

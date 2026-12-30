@@ -1,0 +1,38 @@
+{
+  "parent": "ow:renowned_tamer",
+  "criteria": {
+    "tamed_centipede": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ow:centipede"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:tame_animal"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.a_hundred_legs.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:centipede_spawn_egg"
+    },
+    "title": {
+      "translate": "ow.advancements.a_hundred_legs.title"
+    }
+  },
+  "requirements": [
+    [
+      "tamed_centipede"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

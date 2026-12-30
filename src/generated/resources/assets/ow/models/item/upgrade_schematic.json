@@ -1,0 +1,158 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "ow:item/upgrade_schematic_hull_reinforcement_1",
+      "predicate": {
+        "ow:upgrade_module": 0.01
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_hull_reinforcement_2",
+      "predicate": {
+        "ow:upgrade_module": 0.02
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_electric_insulation",
+      "predicate": {
+        "ow:upgrade_module": 0.03
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_power_saver",
+      "predicate": {
+        "ow:upgrade_module": 0.04
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_recharge_turbine",
+      "predicate": {
+        "ow:upgrade_module": 0.05
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_auto_repair",
+      "predicate": {
+        "ow:upgrade_module": 0.06
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_long_range_lights",
+      "predicate": {
+        "ow:upgrade_module": 0.07
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_silent_lights",
+      "predicate": {
+        "ow:upgrade_module": 0.08
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_steam_purge",
+      "predicate": {
+        "ow:upgrade_module": 0.09
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_racing_propeller",
+      "predicate": {
+        "ow:upgrade_module": 0.1
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_light_decoy",
+      "predicate": {
+        "ow:upgrade_module": 0.11
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_emergency_ejection",
+      "predicate": {
+        "ow:upgrade_module": 0.12
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_silent_engine",
+      "predicate": {
+        "ow:upgrade_module": 0.13
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_sonar",
+      "predicate": {
+        "ow:upgrade_module": 0.14
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_ink_cloud",
+      "predicate": {
+        "ow:upgrade_module": 0.15
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_extended_hold",
+      "predicate": {
+        "ow:upgrade_module": 0.16
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_charging_station",
+      "predicate": {
+        "ow:upgrade_module": 0.17
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_oxygen_halo",
+      "predicate": {
+        "ow:upgrade_module": 0.18
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_mother_beacon",
+      "predicate": {
+        "ow:upgrade_module": 0.19
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_heavy_soles",
+      "predicate": {
+        "ow:upgrade_module": 0.2
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_capacitor",
+      "predicate": {
+        "ow:upgrade_module": 0.21
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_terrain_scanner",
+      "predicate": {
+        "ow:upgrade_module": 0.22
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_double_jump",
+      "predicate": {
+        "ow:upgrade_module": 0.23
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_versatility",
+      "predicate": {
+        "ow:upgrade_module": 0.24
+      }
+    },
+    {
+      "model": "ow:item/upgrade_schematic_auxiliary_tank",
+      "predicate": {
+        "ow:upgrade_module": 0.25
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "ow:item/upgrade_schematic"
+  }
+}

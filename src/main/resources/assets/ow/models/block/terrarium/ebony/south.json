@@ -1,0 +1,9 @@
+{
+  "parent": "ow:block/terrarium/template/south",
+  "textures": {
+    "wood": "ow:block/ebony_planks",
+    "particle": "ow:block/ebony_planks",
+    "glass": "ow:block/terrarium_glass",
+    "lid": "ow:block/terrarium_lid/ebony"
+  }
+}

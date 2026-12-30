@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "ow:tiger_fur"
+    },
+    "T": {
+      "item": "ow:predator_tooth"
+    }
+  },
+  "pattern": [
+    "FTF",
+    " F ",
+    "F F"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:tiger_rug"
+  }
+}

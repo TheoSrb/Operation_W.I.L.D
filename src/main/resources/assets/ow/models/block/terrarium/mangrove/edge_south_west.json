@@ -1,0 +1,9 @@
+{
+  "parent": "ow:block/terrarium/template/edge_south_west",
+  "textures": {
+    "wood": "minecraft:block/mangrove_planks",
+    "particle": "minecraft:block/mangrove_planks",
+    "glass": "ow:block/terrarium_glass",
+    "lid": "ow:block/terrarium_lid/mangrove"
+  }
+}

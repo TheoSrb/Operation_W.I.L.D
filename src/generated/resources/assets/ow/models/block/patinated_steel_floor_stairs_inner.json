@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "ow:block/patinated_steel_floor",
+    "side": "ow:block/patinated_steel_floor",
+    "top": "ow:block/patinated_steel_floor"
+  }
+}

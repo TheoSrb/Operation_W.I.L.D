@@ -1,0 +1,9 @@
+{
+  "parent": "ow:block/terrarium/template/edge_down_north",
+  "textures": {
+    "wood": "minecraft:block/jungle_planks",
+    "particle": "minecraft:block/jungle_planks",
+    "glass": "ow:block/terrarium_glass",
+    "lid": "ow:block/terrarium_lid/jungle"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "ow:block/seatitan_wreck_husk",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "ow:block/seatitan_wreck_husk",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "ow:block/seatitan_wreck_husk",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ow:block/seatitan_wreck_husk",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

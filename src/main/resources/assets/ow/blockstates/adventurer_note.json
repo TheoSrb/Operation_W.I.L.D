@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "ow:block/adventurer_note"
+    },
+    "facing=west": {
+      "model": "ow:block/adventurer_note",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "ow:block/adventurer_note",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "ow:block/adventurer_note",
+      "y": 270
+    }
+  }
+}

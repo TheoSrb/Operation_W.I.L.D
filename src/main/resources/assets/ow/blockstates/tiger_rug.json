@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,part=head": {
+      "model": "ow:block/tiger_rug_head"
+    },
+    "facing=east,part=head": {
+      "model": "ow:block/tiger_rug_head",
+      "y": 90
+    },
+    "facing=south,part=head": {
+      "model": "ow:block/tiger_rug_head",
+      "y": 180
+    },
+    "facing=west,part=head": {
+      "model": "ow:block/tiger_rug_head",
+      "y": 270
+    },
+    "facing=north,part=foot": {
+      "model": "ow:block/tiger_rug_body"
+    },
+    "facing=east,part=foot": {
+      "model": "ow:block/tiger_rug_body",
+      "y": 90
+    },
+    "facing=south,part=foot": {
+      "model": "ow:block/tiger_rug_body",
+      "y": 180
+    },
+    "facing=west,part=foot": {
+      "model": "ow:block/tiger_rug_body",
+      "y": 270
+    }
+  }
+}

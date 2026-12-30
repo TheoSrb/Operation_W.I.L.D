@@ -1,0 +1,9 @@
+{
+  "parent": "ow:block/terrarium/template/edge_north_west",
+  "textures": {
+    "wood": "ow:block/redwood_planks",
+    "particle": "ow:block/redwood_planks",
+    "glass": "ow:block/terrarium_glass",
+    "lid": "ow:block/terrarium_lid/redwood"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "ow:block/terrarium/template/edge_down_south",
+  "textures": {
+    "wood": "ow:block/palm_planks",
+    "particle": "ow:block/palm_planks",
+    "glass": "ow:block/terrarium_glass",
+    "lid": "ow:block/terrarium_lid/palm"
+  }
+}

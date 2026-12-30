@@ -1,0 +1,9 @@
+{
+  "parent": "ow:block/terrarium/template/edge_north_west",
+  "textures": {
+    "wood": "ow:block/larch_planks",
+    "particle": "ow:block/larch_planks",
+    "glass": "ow:block/terrarium_glass",
+    "lid": "ow:block/terrarium_lid/larch"
+  }
+}

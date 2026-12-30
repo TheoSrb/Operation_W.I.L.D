@@ -1,0 +1,352 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "ow:corroded_steel_plating"
+      },
+      {
+        "item": "ow:corroded_steel_floor"
+      },
+      {
+        "item": "ow:corroded_steel_floor_stairs"
+      },
+      {
+        "item": "ow:corroded_steel_beam"
+      },
+      {
+        "item": "ow:corroded_steel_grate"
+      },
+      {
+        "item": "ow:corroded_steel_lamp"
+      },
+      {
+        "item": "ow:patinated_steel_plating"
+      },
+      {
+        "item": "ow:patinated_steel_floor"
+      },
+      {
+        "item": "ow:patinated_steel_floor_stairs"
+      },
+      {
+        "item": "ow:patinated_steel_beam"
+      },
+      {
+        "item": "ow:patinated_steel_grate"
+      },
+      {
+        "item": "ow:patinated_steel_lamp"
+      }
+    ],
+    [
+      {
+        "item": "ow:corroded_steel_plating"
+      },
+      {
+        "item": "ow:corroded_steel_floor"
+      },
+      {
+        "item": "ow:corroded_steel_floor_stairs"
+      },
+      {
+        "item": "ow:corroded_steel_beam"
+      },
+      {
+        "item": "ow:corroded_steel_grate"
+      },
+      {
+        "item": "ow:corroded_steel_lamp"
+      },
+      {
+        "item": "ow:patinated_steel_plating"
+      },
+      {
+        "item": "ow:patinated_steel_floor"
+      },
+      {
+        "item": "ow:patinated_steel_floor_stairs"
+      },
+      {
+        "item": "ow:patinated_steel_beam"
+      },
+      {
+        "item": "ow:patinated_steel_grate"
+      },
+      {
+        "item": "ow:patinated_steel_lamp"
+      }
+    ],
+    [
+      {
+        "item": "ow:corroded_steel_plating"
+      },
+      {
+        "item": "ow:corroded_steel_floor"
+      },
+      {
+        "item": "ow:corroded_steel_floor_stairs"
+      },
+      {
+        "item": "ow:corroded_steel_beam"
+      },
+      {
+        "item": "ow:corroded_steel_grate"
+      },
+      {
+        "item": "ow:corroded_steel_lamp"
+      },
+      {
+        "item": "ow:patinated_steel_plating"
+      },
+      {
+        "item": "ow:patinated_steel_floor"
+      },
+      {
+        "item": "ow:patinated_steel_floor_stairs"
+      },
+      {
+        "item": "ow:patinated_steel_beam"
+      },
+      {
+        "item": "ow:patinated_steel_grate"
+      },
+      {
+        "item": "ow:patinated_steel_lamp"
+      }
+    ],
+    [
+      {
+        "item": "ow:corroded_steel_plating"
+      },
+      {
+        "item": "ow:corroded_steel_floor"
+      },
+      {
+        "item": "ow:corroded_steel_floor_stairs"
+      },
+      {
+        "item": "ow:corroded_steel_beam"
+      },
+      {
+        "item": "ow:corroded_steel_grate"
+      },
+      {
+        "item": "ow:corroded_steel_lamp"
+      },
+      {
+        "item": "ow:patinated_steel_plating"
+      },
+      {
+        "item": "ow:patinated_steel_floor"
+      },
+      {
+        "item": "ow:patinated_steel_floor_stairs"
+      },
+      {
+        "item": "ow:patinated_steel_beam"
+      },
+      {
+        "item": "ow:patinated_steel_grate"
+      },
+      {
+        "item": "ow:patinated_steel_lamp"
+      }
+    ],
+    [
+      {
+        "item": "ow:corroded_steel_plating"
+      },
+      {
+        "item": "ow:corroded_steel_floor"
+      },
+      {
+        "item": "ow:corroded_steel_floor_stairs"
+      },
+      {
+        "item": "ow:corroded_steel_beam"
+      },
+      {
+        "item": "ow:corroded_steel_grate"
+      },
+      {
+        "item": "ow:corroded_steel_lamp"
+      },
+      {
+        "item": "ow:patinated_steel_plating"
+      },
+      {
+        "item": "ow:patinated_steel_floor"
+      },
+      {
+        "item": "ow:patinated_steel_floor_stairs"
+      },
+      {
+        "item": "ow:patinated_steel_beam"
+      },
+      {
+        "item": "ow:patinated_steel_grate"
+      },
+      {
+        "item": "ow:patinated_steel_lamp"
+      }
+    ],
+    [
+      {
+        "item": "ow:corroded_steel_plating"
+      },
+      {
+        "item": "ow:corroded_steel_floor"
+      },
+      {
+        "item": "ow:corroded_steel_floor_stairs"
+      },
+      {
+        "item": "ow:corroded_steel_beam"
+      },
+      {
+        "item": "ow:corroded_steel_grate"
+      },
+      {
+        "item": "ow:corroded_steel_lamp"
+      },
+      {
+        "item": "ow:patinated_steel_plating"
+      },
+      {
+        "item": "ow:patinated_steel_floor"
+      },
+      {
+        "item": "ow:patinated_steel_floor_stairs"
+      },
+      {
+        "item": "ow:patinated_steel_beam"
+      },
+      {
+        "item": "ow:patinated_steel_grate"
+      },
+      {
+        "item": "ow:patinated_steel_lamp"
+      }
+    ],
+    [
+      {
+        "item": "ow:corroded_steel_plating"
+      },
+      {
+        "item": "ow:corroded_steel_floor"
+      },
+      {
+        "item": "ow:corroded_steel_floor_stairs"
+      },
+      {
+        "item": "ow:corroded_steel_beam"
+      },
+      {
+        "item": "ow:corroded_steel_grate"
+      },
+      {
+        "item": "ow:corroded_steel_lamp"
+      },
+      {
+        "item": "ow:patinated_steel_plating"
+      },
+      {
+        "item": "ow:patinated_steel_floor"
+      },
+      {
+        "item": "ow:patinated_steel_floor_stairs"
+      },
+      {
+        "item": "ow:patinated_steel_beam"
+      },
+      {
+        "item": "ow:patinated_steel_grate"
+      },
+      {
+        "item": "ow:patinated_steel_lamp"
+      }
+    ],
+    [
+      {
+        "item": "ow:corroded_steel_plating"
+      },
+      {
+        "item": "ow:corroded_steel_floor"
+      },
+      {
+        "item": "ow:corroded_steel_floor_stairs"
+      },
+      {
+        "item": "ow:corroded_steel_beam"
+      },
+      {
+        "item": "ow:corroded_steel_grate"
+      },
+      {
+        "item": "ow:corroded_steel_lamp"
+      },
+      {
+        "item": "ow:patinated_steel_plating"
+      },
+      {
+        "item": "ow:patinated_steel_floor"
+      },
+      {
+        "item": "ow:patinated_steel_floor_stairs"
+      },
+      {
+        "item": "ow:patinated_steel_beam"
+      },
+      {
+        "item": "ow:patinated_steel_grate"
+      },
+      {
+        "item": "ow:patinated_steel_lamp"
+      }
+    ],
+    [
+      {
+        "item": "ow:corroded_steel_plating"
+      },
+      {
+        "item": "ow:corroded_steel_floor"
+      },
+      {
+        "item": "ow:corroded_steel_floor_stairs"
+      },
+      {
+        "item": "ow:corroded_steel_beam"
+      },
+      {
+        "item": "ow:corroded_steel_grate"
+      },
+      {
+        "item": "ow:corroded_steel_lamp"
+      },
+      {
+        "item": "ow:patinated_steel_plating"
+      },
+      {
+        "item": "ow:patinated_steel_floor"
+      },
+      {
+        "item": "ow:patinated_steel_floor_stairs"
+      },
+      {
+        "item": "ow:patinated_steel_beam"
+      },
+      {
+        "item": "ow:patinated_steel_grate"
+      },
+      {
+        "item": "ow:patinated_steel_lamp"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "ow:steel_ingot"
+  }
+}

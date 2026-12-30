@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "ow:block/seabug_wreck_porthole",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "ow:block/seabug_wreck_porthole"
+    },
+    "facing=south": {
+      "model": "ow:block/seabug_wreck_porthole",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ow:block/seabug_wreck_porthole",
+      "y": 270
+    }
+  }
+}

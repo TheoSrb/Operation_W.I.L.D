@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ow:oil_rig",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 773211904,
+    "spacing": 22,
+    "separation": 11
+  }
+}

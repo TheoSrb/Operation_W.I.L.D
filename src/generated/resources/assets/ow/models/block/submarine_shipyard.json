@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "ow:block/steel_block",
+    "east": "ow:block/submarine_shipyard_side",
+    "north": "ow:block/submarine_shipyard_front",
+    "particle": "ow:block/submarine_shipyard_side",
+    "south": "ow:block/submarine_shipyard_front",
+    "up": "ow:block/submarine_shipyard_top",
+    "west": "ow:block/submarine_shipyard_side"
+  }
+}

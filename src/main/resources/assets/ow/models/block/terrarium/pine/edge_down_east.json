@@ -1,0 +1,9 @@
+{
+  "parent": "ow:block/terrarium/template/edge_down_east",
+  "textures": {
+    "wood": "ow:block/pine_planks",
+    "particle": "ow:block/pine_planks",
+    "glass": "ow:block/terrarium_glass",
+    "lid": "ow:block/terrarium_lid/pine"
+  }
+}

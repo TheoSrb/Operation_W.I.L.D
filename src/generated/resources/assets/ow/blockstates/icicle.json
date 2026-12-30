@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "ow:block/icicle"
+    },
+    "tip=true": {
+      "model": "ow:block/icicle_tip"
+    }
+  }
+}
