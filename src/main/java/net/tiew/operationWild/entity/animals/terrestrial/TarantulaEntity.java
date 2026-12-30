@@ -90,6 +90,8 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
     public static final int ENTITY_COLOR = 0x4f3429;
     public static final int DEFAULT_SKIN_INDEX = 0;
 
+    public static final float TERRARIUM_SCALE = 0.55f;
+
     public static final int SLOT_RIGHT = 0;
     public static final int SLOT_LEFT = 1;
     public static final int SLOT_NONE = -1;
@@ -149,6 +151,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
     private static final int OUTCOME_BLOCK = 3;
 
     private static final EntityDataAccessor<Integer> DATA_INITIAL_VARIANT = SynchedEntityData.defineId(TarantulaEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> IN_TERRARIUM = SynchedEntityData.defineId(TarantulaEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> CARRY_SLOT = SynchedEntityData.defineId(TarantulaEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> CLIMB_TIMER = SynchedEntityData.defineId(TarantulaEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> CLIMB_MOUNTING = SynchedEntityData.defineId(TarantulaEntity.class, EntityDataSerializers.BOOLEAN);
@@ -237,6 +240,8 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
     private ItemStack lastMeal = ItemStack.EMPTY;
 
     private int wallTrend = 0;
+    private @Nullable BlockPos terrariumPos = null;
+    private final net.tiew.operationWild.block.terrarium.TarantulaTerrariumLife terrariumLife = new net.tiew.operationWild.block.terrarium.TarantulaTerrariumLife();
     public float wallPitch = 0f;
     public float wallPitchO = 0f;
     public int lastWallFace = -1;
@@ -273,6 +278,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_INITIAL_VARIANT, -1);
+        builder.define(IN_TERRARIUM, false);
         builder.define(CARRY_SLOT, SLOT_NONE);
         builder.define(CLIMB_TIMER, 0);
         builder.define(CLIMB_MOUNTING, true);
@@ -527,10 +533,81 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
             handleReload();
             handleWindup();
             handleWeb();
-            handleWallClimb();
+            if (terrariumPos != null) handleTerrarium();
+            else handleWallClimb();
 
             if (isCarried() && (!this.isTame() || this.isInResurrection())) dismountFromCarrier();
         }
+    }
+
+    public boolean isInTerrarium() {
+        return this.entityData.get(IN_TERRARIUM);
+    }
+
+    @Override
+    protected net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose pose) {
+        net.minecraft.world.entity.EntityDimensions dimensions = super.getDefaultDimensions(pose);
+        return isInTerrarium() ? dimensions.scale(TERRARIUM_SCALE) : dimensions;
+    }
+
+    public void moveIntoTerrarium(BlockPos home, Vec3 point) {
+        if (isCarried()) {
+            Player carrier = getCarrier();
+            releaseWeb(false);
+            shotWindup = -1;
+            this.stopRiding();
+            this.entityData.set(CARRY_SLOT, SLOT_NONE);
+            syncPassengersToCarrier(carrier);
+        }
+        abortClimb();
+        this.terrariumPos = home.immutable();
+        this.entityData.set(IN_TERRARIUM, true);
+        this.refreshDimensions();
+        this.terrariumLife.reset();
+        this.setSitting(false);
+        this.setNap(false);
+        this.setTarget(null);
+        this.getNavigation().stop();
+        this.setNoAi(true);
+        this.setPersistenceRequired();
+        this.setDeltaMovement(Vec3.ZERO);
+        this.fallDistance = 0f;
+        this.teleportTo(point.x, point.y, point.z);
+        this.level().playSound(null, point.x, point.y, point.z,
+                OWSounds.TARANTULA_HOP.get(), SoundSource.NEUTRAL, 0.6f, 1.2f);
+    }
+
+    public void leaveTerrarium() {
+        if (terrariumPos == null) return;
+        this.terrariumPos = null;
+        this.entityData.set(IN_TERRARIUM, false);
+        this.refreshDimensions();
+        this.setNoAi(false);
+        this.entityData.set(WALL_FACE, -1);
+        this.entityData.set(WALL_DESCENDING, false);
+        this.fallDistance = 0f;
+    }
+
+    public void climbOnto(Player carrier) {
+        int slot = freeSlot(carrier);
+        if (slot != SLOT_NONE) beginClimb(carrier, slot);
+    }
+
+    private void handleTerrarium() {
+        if (!(this.level().getBlockEntity(this.blockPosition()) instanceof net.tiew.operationWild.block.terrarium.TerrariumBlockEntity cell)) {
+            if (this.level().getBlockEntity(terrariumPos) instanceof net.tiew.operationWild.block.terrarium.TerrariumBlockEntity home) {
+                Vec3 back = Vec3.atBottomCenterOf(home.box().min()).add(0, net.tiew.operationWild.block.terrarium.TerrariumBox.SUBSTRATE_TOP, 0);
+                this.teleportTo(back.x, back.y, back.z);
+            } else {
+                leaveTerrarium();
+            }
+            return;
+        }
+        this.terrariumPos = cell.box().min().immutable();
+        this.fallDistance = 0f;
+        Direction wall = terrariumLife.tick(this, cell.box());
+        this.entityData.set(WALL_FACE, wall == null ? -1 : wall.get2DDataValue());
+        this.entityData.set(WALL_DESCENDING, wall != null && terrariumLife.isDescending());
     }
 
     private void tickWebHoldWeight() {
@@ -1744,6 +1821,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
         super.onSyncedDataUpdated(accessor);
+        if (IN_TERRARIUM.equals(accessor)) this.refreshDimensions();
         if (OWEntity.NAPPING.equals(accessor) && !isNapping() && !isSleeping() && this.level().isClientSide()) {
             napAnimationState.stop();
         }
@@ -1833,6 +1911,7 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
         tag.putBoolean("webLoaded", this.isWebLoaded());
         tag.putBoolean("halfMealBanked", this.halfMealBanked);
         tag.putInt("hairCharge", getHairCharge());
+        if (terrariumPos != null) tag.putLong("terrariumPos", terrariumPos.asLong());
 
         Player carrier = getCarrier();
         if (carrier != null) {
@@ -1857,6 +1936,9 @@ public class TarantulaEntity extends OWEntity implements IOWEntity, IOWTamable, 
         this.pendingCarrier = tag.hasUUID("wristCarrier") ? tag.getUUID("wristCarrier") : null;
         this.pendingCarrierSlot = tag.getInt("wristSlot") == SLOT_LEFT ? SLOT_LEFT : SLOT_RIGHT;
         this.pendingCarrierTicks = 0;
+        this.terrariumPos = tag.contains("terrariumPos") ? BlockPos.of(tag.getLong("terrariumPos")) : null;
+        this.entityData.set(IN_TERRARIUM, terrariumPos != null);
+        this.refreshDimensions();
         if (this.getSkinIndex() != 0) { this.nbtRestoring = true; this.changeSkin(this.getSkinIndex(), false); this.nbtRestoring = false; }
     }
 

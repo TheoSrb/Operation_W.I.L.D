@@ -13,6 +13,7 @@ import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.client.OWRiderSmoothing;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.FennecEntity;
+import net.tiew.operationWild.entity.client.layer.OWInjuryLayer;
 import net.tiew.operationWild.entity.client.model.FennecModel;
 import net.tiew.operationWild.entity.client.skin.SkinRegistry;
 import net.tiew.operationWild.event.ClientEvents;
@@ -34,6 +35,7 @@ public class FennecRenderer extends OWEntityRenderer<FennecEntity, FennecModel<F
 
     public FennecRenderer(EntityRendererProvider.Context context) {
         super(context, new FennecModel<>(context.bakeLayer(FennecModel.LAYER_LOCATION)), SHADOW_RADIUS);
+        this.addLayer(new OWInjuryLayer<>(this, "fennec"));
     }
 
     @Override

@@ -7,6 +7,18 @@
       "parameters": ["ow:abyss_creature", 40, true, false, 128]
     },
     {
+      "enum": "net/minecraft/world/entity/MobCategory",
+      "name": "OW_CAVE_CREATURE",
+      "constructor": "(Ljava/lang/String;IZZI)V",
+      "parameters": ["ow:cave_creature", 3, true, false, 128]
+    },
+    {
+      "enum": "net/minecraft/world/entity/MobCategory",
+      "name": "OW_SCORPION",
+      "constructor": "(Ljava/lang/String;IZZI)V",
+      "parameters": ["ow:scorpion", 4, true, false, 128]
+    },
+    {
       "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
       "name": "OW_SYRINGE_RIFLE_HOLD",
       "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",

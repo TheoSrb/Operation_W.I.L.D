@@ -22,8 +22,8 @@ final class OWManuscriptCompanions extends OWManuscriptChapter {
     private static final int PLACE_Y = 208;
 
     private final OWManuscriptShowcase showcase = new OWManuscriptShowcase(RIGHT, TOP + 14, PAGE_W, 150);
+    private final OWManuscriptScroller rows = scroller(LEFT, LIST_Y, PAGE_W, ROWS, ROW_H);
     private int selected;
-    private int scroll;
 
     OWManuscriptCompanions(OWManuscriptScreen book) {
         super(book);
@@ -38,29 +38,21 @@ final class OWManuscriptCompanions extends OWManuscriptChapter {
         List<OWManuscriptCompanion> companions = OWClientManuscript.companions();
         canvas.title(Component.translatable("ow.manuscript.total", OWManuscriptSection.COMPANIONS.label(), companions.size()),
                 LEFT + PAGE_W / 2.0F, TOP + 3, PAGE_W - 60, OWManuscriptCanvas.INK);
+        selected = Mth.clamp(selected, 0, Math.max(0, companions.size() - 1));
+        int width = rows.width(companions.size());
+        for (int i = rows.first(companions.size()); i < rows.last(companions.size()); i++) renderRow(canvas, companions.get(i), rows.rowY(i), width, i == selected);
+        rows.bar(canvas, companions.size());
         if (companions.isEmpty()) {
             canvas.frame(RIGHT, TOP + 14, PAGE_W, 150);
             canvas.question(CENTER, TOP + 89, 3.0F);
             return;
         }
-        selected = Mth.clamp(selected, 0, companions.size() - 1);
-        scroll = Mth.clamp(scroll, 0, Math.max(0, companions.size() - ROWS));
-        for (int row = 0; row < ROWS && scroll + row < companions.size(); row++) {
-            renderRow(canvas, companions.get(scroll + row), LIST_Y + row * ROW_H, scroll + row == selected);
-        }
-        if (companions.size() > ROWS) {
-            int track = ROWS * ROW_H - 2;
-            int thumb = Math.max(10, track * ROWS / companions.size());
-            int y = LIST_Y + (track - thumb) * scroll / (companions.size() - ROWS);
-            canvas.cell(LEFT + PAGE_W - 5, y, 5, thumb, true, true);
-        }
         renderSheet(canvas, companions.get(selected), seconds);
     }
 
-    private void renderRow(OWManuscriptCanvas canvas, OWManuscriptCompanion companion, int y, boolean chosen) {
+    private void renderRow(OWManuscriptCanvas canvas, OWManuscriptCompanion companion, int y, int width, boolean chosen) {
         OWManuscriptSpecies species = OWManuscriptSpecies.byId(companion.species());
         if (species == null) return;
-        int width = PAGE_W - 8;
         canvas.cell(LEFT, y, width, ROW_H - 2, canvas.over(LEFT, y, width, ROW_H), chosen);
         canvas.head(species.type(), LEFT + 15, y + ROW_H / 2.0F - 1, 20.0F, true);
         canvas.label(name(companion, species), LEFT + 32, y + 9, width - 74, OWManuscriptCanvas.INK);
@@ -91,7 +83,7 @@ final class OWManuscriptCompanions extends OWManuscriptChapter {
     private boolean choose(int index) {
         if (index < 0 || index >= OWClientManuscript.companions().size() || index == selected) return false;
         selected = index;
-        scroll = Mth.clamp(scroll, selected - ROWS + 1, selected);
+        rows.reveal(index);
         showcase.face();
         book.clickSound();
         return true;
@@ -99,20 +91,14 @@ final class OWManuscriptCompanions extends OWManuscriptChapter {
 
     @Override
     boolean click(double mouseX, double mouseY) {
-        if (!inside(mouseX, mouseY, LEFT, LIST_Y, PAGE_W - 8, ROWS * ROW_H)) return false;
-        choose(scroll + (int) (mouseY - LIST_Y) / ROW_H);
+        if (!inside(mouseX, mouseY, LEFT, LIST_Y, rows.width(OWClientManuscript.companions().size()), ROWS * ROW_H)) return false;
+        choose(rows.first(OWClientManuscript.companions().size()) + (int) (mouseY - LIST_Y) / ROW_H);
         return true;
     }
 
     @Override
     boolean arrow(int horizontal, int vertical) {
         return choose(selected + horizontal + vertical);
-    }
-
-    @Override
-    boolean scroll(double mouseX, double mouseY, int direction) {
-        scroll += direction;
-        return true;
     }
 
     @Override

@@ -187,6 +187,13 @@ public class OWEntityHud {
             case "GoblinSharkEntity": return 36;
             case "AnglerfishEntity": return 37;
             case "BathynomeEntity": return 38;
+            case "CentipedeEntity": return 39;
+            case "SpiderCrabEntity": return 41;
+            case "PorcupineEntity": return 42;
+            case "BuffaloEntity": return 44;
+            case "MooseEntity": return 43;
+            case "OwlEntity": return 45;
+            case "EmperorScorpionEntity": return 40;
             case "RhinocerosEntity": return 19;
             case "VultureEntity": return 24;
             case "ToucanEntity": return 23;
@@ -263,10 +270,24 @@ public class OWEntityHud {
             return new EntityIconData(207, 170, 10, 19, -(10 / 2), -10);
         } else if (type == OWEntityRegistry.PRAYING_MANTIS.get()) {
             return new EntityIconData(85, 0, 17, 23, -(17 / 2), -14);
+        } else if (type == OWEntityRegistry.BUFFALO.get()) {
+            return new EntityIconData(54, 65, 30, 20, -(30 / 2), -14);
+        } else if (type == OWEntityRegistry.MOOSE.get()) {
+            return new EntityIconData(0, 65, 32, 25, -(32 / 2), -16);
+        } else if (type == OWEntityRegistry.EMPEROR_SCORPION.get()) {
+            return new EntityIconData(76, 111, 30, 10, -(30 / 2), -5);
+        } else if (type == OWEntityRegistry.SPIDER_CRAB.get()) {
+            return new EntityIconData(113, 92, 18, 14, -(18 / 2), -7);
+        } else if (type == OWEntityRegistry.CENTIPEDE.get()) {
+            return new EntityIconData(40, 111, 34, 11, -(34 / 2), -5);
         } else if (type == OWEntityRegistry.GOBLIN_SHARK.get()) {
             return new EntityIconData(134, 0, 16, 17, -(16 / 2), -8);
         } else if (type == OWEntityRegistry.ANGLERFISH.get()) {
             return new EntityIconData(152, 0, 17, 24, -(17 / 2), -15);
+        } else if (type == OWEntityRegistry.OWL.get()) {
+            return new EntityIconData(102, 65, 18, 19, -(18 / 2), -11);
+        } else if (type == OWEntityRegistry.PORCUPINE.get()) {
+            return new EntityIconData(86, 65, 14, 20, -(14 / 2), -11);
         } else if (type == OWEntityRegistry.BATHYNOME.get()) {
             return new EntityIconData(104, 0, 28, 11, -(28 / 2), -5);
         } else if (type == OWEntityRegistry.SEABUG.get()) {

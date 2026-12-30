@@ -8,10 +8,13 @@ import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import net.tiew.operationWild.worldgen.biome.OWAbyssClimate;
 import net.tiew.operationWild.worldgen.biome.OWAlpineSites;
 import net.tiew.operationWild.worldgen.biome.OWBiomeMinimumSize;
+import net.tiew.operationWild.worldgen.biome.OWIcebergSeaSites;
 import net.tiew.operationWild.worldgen.biome.OWOasisSites;
 import net.tiew.operationWild.worldgen.biome.OWBiomes;
 import net.tiew.operationWild.worldgen.biome.OWRedwoodGroves;
 import net.tiew.operationWild.worldgen.biome.OWScarletOceanSites;
+import net.tiew.operationWild.worldgen.iceberg.OWIcebergField;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -21,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import terrablender.worldgen.IExtendedParameterList;
 
 @Mixin(value = MultiNoiseBiomeSource.class, priority = 900)
-public abstract class MultiNoiseBiomeSourceMixin {
+public abstract class MultiNoiseBiomeSourceMixin implements OWIcebergSeaSites.Source {
 
     @Unique
     private volatile OWRedwoodGroves ow$groves;
@@ -35,6 +38,8 @@ public abstract class MultiNoiseBiomeSourceMixin {
     private volatile OWOasisSites ow$oases;
     @Unique
     private volatile OWScarletOceanSites ow$scarlet;
+    @Unique
+    private volatile OWIcebergSeaSites ow$icebergs;
     @Unique
     private volatile boolean ow$grovesResolved;
     @Unique
@@ -53,8 +58,9 @@ public abstract class MultiNoiseBiomeSourceMixin {
         OWAlpineSites alpine = ow$alpine;
         OWOasisSites oases = ow$oases;
         OWScarletOceanSites scarlet = ow$scarlet;
+        OWIcebergSeaSites icebergs = ow$icebergs;
         Holder<Biome>[] abyss = ow$abyss;
-        if (groves == null && karst == null && archipelago == null && alpine == null && oases == null && scarlet == null && abyss == null) return;
+        if (groves == null && karst == null && archipelago == null && alpine == null && oases == null && scarlet == null && icebergs == null && abyss == null) return;
         Climate.TargetPoint target = sampler.sample(x, y, z);
         Holder<Biome> biome = ow$find(target, x, y, z);
         if (abyss != null) {
@@ -69,16 +75,25 @@ public abstract class MultiNoiseBiomeSourceMixin {
         if (scarlet != null) {
             biome = scarlet.apply(biome, x, y, z, sampler, (qx, qy, qz) -> {
                 Holder<Biome> surface = ow$raw(qx, qy, qz, sampler);
+                if (icebergs != null) surface = icebergs.apply(surface, qx, qy, qz, sampler, rawBiomes);
                 if (karst != null) surface = karst.apply(surface, qx, qz, sampler, rawBiomes);
                 return archipelago != null ? archipelago.apply(surface, qx, qz, sampler, rawBiomes) : surface;
             });
         }
+        if (icebergs != null) biome = icebergs.apply(biome, x, y, z, sampler, rawBiomes);
         if (alpine != null) biome = alpine.apply(biome, x, z, sampler, rawBiomes);
         if (groves != null) biome = groves.apply(biome, x, z, sampler, rawBiomes);
         if (karst != null) biome = karst.apply(biome, x, z, sampler, rawBiomes);
         if (archipelago != null) biome = archipelago.apply(biome, x, z, sampler, rawBiomes);
         if (oases != null) biome = oases.apply(biome, x, z, sampler, rawBiomes);
         cir.setReturnValue(biome);
+    }
+
+    @Nullable
+    @Override
+    public OWIcebergField ow$icebergField(int blockX, int blockZ, Climate.Sampler sampler) {
+        if (!ow$resolve() || ow$icebergs == null) return null;
+        return ow$icebergs.field(blockX, blockZ, sampler, (qx, qy, qz) -> ow$raw(qx, qy, qz, sampler));
     }
 
     @Unique
@@ -121,6 +136,7 @@ public abstract class MultiNoiseBiomeSourceMixin {
         ow$abyss = ow$abyssHolders(((BiomeSource) (Object) this).possibleBiomes());
         ow$oases = OWOasisSites.create(((BiomeSource) (Object) this).possibleBiomes());
         ow$scarlet = OWScarletOceanSites.create(((BiomeSource) (Object) this).possibleBiomes());
+        ow$icebergs = OWIcebergSeaSites.create(((BiomeSource) (Object) this).possibleBiomes());
         ow$grovesResolved = true;
         return true;
     }

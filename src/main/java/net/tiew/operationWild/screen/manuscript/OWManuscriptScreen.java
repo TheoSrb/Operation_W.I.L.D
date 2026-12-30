@@ -40,7 +40,7 @@ public class OWManuscriptScreen extends Screen {
     private static final int TAB_VISIBLE_X = 445;
     private static final int TAB_Y = 14;
     private static final int TAB_W = 34;
-    private static final int TAB_H = 21;
+    private static final int TAB_H = 19;
     private static final int TAB_GAP = 1;
     private static final int TAB_LIFT = 4;
     private static final int MARK_X = 5;
@@ -376,7 +376,7 @@ public class OWManuscriptScreen extends Screen {
                 return true;
             }
         }
-        return chapter.click(x, y);
+        return chapter.grabBar(x, y) || chapter.click(x, y);
     }
 
     private void answer(double x, double y) {
@@ -391,12 +391,14 @@ public class OWManuscriptScreen extends Screen {
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        chapter.letGoBar();
         return chapter.release() || super.mouseReleased(mouseX, mouseY, button);
     }
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
         if (note != null || chest.active()) return true;
+        if (chapter.pullBar(canvasY(mouseY))) return true;
         return chapter.drag(canvasX(mouseX), canvasY(mouseY), deltaX / scale);
     }
 

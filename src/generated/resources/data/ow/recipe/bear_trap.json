@@ -2,20 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
+    "F": {
+      "item": "ow:plant_fiber"
     },
-    "R": {
-      "item": "minecraft:redstone"
+    "L": {
+      "tag": "minecraft:logs"
     },
     "T": {
       "item": "ow:predator_tooth"
     }
   },
   "pattern": [
-    "   ",
     "TTT",
-    "IRI"
+    "LFL"
   ],
   "result": {
     "count": 1,

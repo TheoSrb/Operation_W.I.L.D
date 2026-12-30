@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.tiew.operationWild.OperationWild;
-import net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity;
+import net.tiew.operationWild.entity.OWClimberEntity;
 import org.joml.Quaternionf;
 
 public record MantisClingPacket(int mode, Quaternionf orientation, int event) implements CustomPacketPayload {
@@ -32,9 +32,9 @@ public record MantisClingPacket(int mode, Quaternionf orientation, int event) im
     public static void handle(MantisClingPacket packet, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
-            if (!(player.getVehicle() instanceof PrayingMantisEntity mantis)) return;
-            if (mantis.getControllingPassenger() != player) return;
-            mantis.receiveCling(packet.mode(), packet.orientation(), packet.event());
+            if (!(player.getVehicle() instanceof OWClimberEntity climber)) return;
+            if (climber.getControllingPassenger() != player) return;
+            climber.receiveCling(packet.mode(), packet.orientation(), packet.event());
         });
     }
 }

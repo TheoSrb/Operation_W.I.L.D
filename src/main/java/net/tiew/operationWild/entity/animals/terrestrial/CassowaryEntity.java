@@ -176,7 +176,7 @@ public class CassowaryEntity extends OWEntity implements IOWEntity, IOWTamable, 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(DATA_INITIAL_VARIANT, -1);
+        builder.define(DATA_INITIAL_VARIANT, CassowaryVariant.DEFAULT.getId());
         builder.define(RAPTOR_STRIDE_TICKS, 0);
     }
 
@@ -684,6 +684,13 @@ public class CassowaryEntity extends OWEntity implements IOWEntity, IOWTamable, 
         return this.getPassengers().isEmpty();
     }
 
+    private CassowaryVariant chooseCassowaryVariant() {
+        int roll = this.random.nextInt(100);
+        if (roll < 20) return CassowaryVariant.BROWN;
+        if (roll < 45) return CassowaryVariant.BLACK;
+        return CassowaryVariant.DEFAULT;
+    }
+
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelAccessor, DifficultyInstance difficultyInstance, MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData) {
         SpawnGroupData data = super.finalizeSpawn(levelAccessor, difficultyInstance, mobSpawnType, spawnGroupData);
@@ -694,7 +701,7 @@ public class CassowaryEntity extends OWEntity implements IOWEntity, IOWTamable, 
             this.setBaseSpeed((float) BASE_SPEED);
             this.setHealth(this.getMaxHealth());
 
-            this.setVariant(CassowaryVariant.DEFAULT);
+            this.setVariant(chooseCassowaryVariant());
             this.setInitialVariant(this.getVariant());
         }
         this.foodWanted = FOOD_WANTED_MIN + this.random.nextInt(FOOD_WANTED_MAX - FOOD_WANTED_MIN + 1);

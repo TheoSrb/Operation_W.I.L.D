@@ -43,6 +43,7 @@ public class OWBiomes {
     public static final ResourceKey<Biome> MIDNIGHT_ABYSS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "midnight_abyss"));
     public static final ResourceKey<Biome> INCANDESCENT_ABYSS_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "incandescent_abyss"));
     public static final ResourceKey<Biome> SCARLET_OCEAN_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "scarlet_ocean"));
+    public static final ResourceKey<Biome> ICEBERG_SEA_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "iceberg_sea"));
     public static final ResourceKey<Biome> ARENA_AQUATIC_BIOME = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "arena_aquatic"));
 
 
@@ -71,6 +72,7 @@ public class OWBiomes {
         context.register(MIDNIGHT_ABYSS_BIOME, midnightAbyssBiome(context));
         context.register(INCANDESCENT_ABYSS_BIOME, incandescentAbyssBiome(context));
         context.register(SCARLET_OCEAN_BIOME, scarletOceanBiome(context));
+        context.register(ICEBERG_SEA_BIOME, icebergSeaBiome(context));
         context.register(ARENA_BIOME, arenaBiome(context));
         context.register(ARENA_AQUATIC_BIOME, arenaAquaticBiome(context));
     }
@@ -728,6 +730,43 @@ public class OWBiomes {
                         .skyColor(OWBiomeUtils.calculateSkyColor(0.5f))
                         .fogColor(0xC0D8FF)
                         .ambientParticle(new AmbientParticleSettings(ParticleTypes.UNDERWATER, 0.006f))
+                        .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
+                        .build())
+                .build();
+    }
+
+    public static Biome icebergSeaBiome(BootstrapContext<Biome> context) {
+        MobSpawnSettings.Builder spawnBuilder = new MobSpawnSettings.Builder();
+        spawnBuilder.addSpawn(MobCategory.WATER_CREATURE, new MobSpawnSettings.SpawnerData(EntityType.SQUID, 1, 1, 4));
+        spawnBuilder.addSpawn(MobCategory.WATER_AMBIENT, new MobSpawnSettings.SpawnerData(EntityType.SALMON, 15, 1, 5));
+        spawnBuilder.addSpawn(MobCategory.WATER_AMBIENT, new MobSpawnSettings.SpawnerData(EntityType.COD, 8, 3, 6));
+        spawnBuilder.addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.POLAR_BEAR, 1, 1, 2));
+        BiomeDefaultFeatures.commonSpawns(spawnBuilder);
+        spawnBuilder.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(EntityType.DROWNED, 5, 1, 1));
+        spawnBuilder.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(EntityType.STRAY, 80, 2, 4));
+
+        BiomeGenerationSettings.Builder biomeBuilder =
+                new BiomeGenerationSettings.Builder(context.lookup(Registries.PLACED_FEATURE), context.lookup(Registries.CONFIGURED_CARVER));
+
+        BiomeDefaultFeatures.addDefaultMonsterRoom(biomeBuilder);
+        BiomeDefaultFeatures.addDefaultUndergroundVariety(biomeBuilder);
+        BiomeDefaultFeatures.addDefaultOres(biomeBuilder);
+
+        biomeBuilder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, OWPlacedFeatures.DROPSTONE_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.GLACIAL_SEABED_PLACED);
+
+        return new Biome.BiomeBuilder()
+                .hasPrecipitation(true)
+                .temperature(0.0f)
+                .downfall(0.5f)
+                .generationSettings(biomeBuilder.build())
+                .mobSpawnSettings(spawnBuilder.build())
+                .specialEffects(new BiomeSpecialEffects.Builder()
+                        .waterColor(0x3F8CE4)
+                        .waterFogColor(329011)
+                        .skyColor(8103167)
+                        .fogColor(12638463)
+                        .ambientParticle(new AmbientParticleSettings(ParticleTypes.SNOWFLAKE, 0.0012f))
                         .ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS)
                         .build())
                 .build();

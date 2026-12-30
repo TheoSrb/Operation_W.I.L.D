@@ -667,7 +667,7 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
     }
 
     @Nullable
-    private Vec3 fleeThreatPosition() {
+    protected Vec3 fleeThreatPosition() {
         if (this.isTame()) return null;
         if (this.isSedatedFleeing()) {
             Entity threat = this.aggressiveTaming.getThreat();
@@ -675,6 +675,10 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
         }
         if (this.sedationResponse != null && this.sedationResponse.isRetreating()) return this.sedationResponse.getThreatPosition();
         return null;
+    }
+
+    protected double fleeHeight(int x, int z) {
+        return groundBelow(x, z) + Flight.FLEE_ALTITUDE;
     }
 
     private double horizontalDistanceTo(Entity entity) {
@@ -754,7 +758,7 @@ public abstract class OWSemiFlyingEntity extends OWEntity {
                 away = away.lengthSqr() < 1.0E-4 ? Vec3.directionFromRotation(0f, this.getYRot()) : away.normalize();
                 double x = this.getX() + away.x * Flight.FLEE_DISTANCE;
                 double z = this.getZ() + away.z * Flight.FLEE_DISTANCE;
-                double y = Math.max(groundBelow(Mth.floor(x), Mth.floor(z)) + Flight.FLEE_ALTITUDE, this.getY() + 1.0);
+                double y = Math.max(fleeHeight(Mth.floor(x), Mth.floor(z)), this.getY() + 1.0);
                 return new Vec3(x, Math.min(y, this.level().getMaxBuildHeight() - 4), z);
             }
             case CHASE -> {

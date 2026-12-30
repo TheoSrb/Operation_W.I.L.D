@@ -65,6 +65,7 @@ public class OWFogEvents {
     private static final float SCARLET_DEPTH = 64f;
     private static final float SCARLET_LIGHT = 0.26f;
 
+
     private static final float AQUA_AIR_NEAR = 12f;
     private static final float AQUA_AIR_FAR  = 96f;
 
@@ -79,6 +80,8 @@ public class OWFogEvents {
     private static float incandescentBlend = 0f;
     private static float scarletBlend = 0f;
     private static float scarletDaylight = 1f;
+    private static float glacialCold = 0f;
+    private static boolean glacialWater = false;
     private static long  lastNanos   = 0L;
 
     private static float deltaSeconds() {
@@ -115,6 +118,18 @@ public class OWFogEvents {
 
     public static float scarletLight() {
         return SCARLET_LIGHT * scarletBlend * scarletDaylight;
+    }
+
+    public static boolean isInGlacialWater() {
+        return glacialWater;
+    }
+
+    public static float glacialCold() {
+        return glacialCold;
+    }
+
+    private static float daylight(ClientLevel level) {
+        return Math.clamp(lerp(0.12f, 1f, (level.getSkyDarken(1f) - 0.2f) / 0.8f), 0.12f, 1f);
     }
 
     public static float abyssLight() {
@@ -166,13 +181,17 @@ public class OWFogEvents {
 
         scarletBlend = advance(scarletBlend, underwater && cameraBiome != null && cameraBiome.is(OWBiomes.SCARLET_OCEAN_BIOME), dt);
         if (scarletBlend > 0f && underwater && entity != null && entity.level() instanceof ClientLevel level) {
-            scarletDaylight = Math.clamp(lerp(0.12f, 1f, (level.getSkyDarken(1f) - 0.2f) / 0.8f), 0.12f, 1f);
+            scarletDaylight = daylight(level);
             float depth = Math.clamp((float) (level.getSeaLevel() - event.getCamera().getPosition().y) / SCARLET_DEPTH, 0f, 1f);
             float shade = scarletDaylight * lerp(1.2f, 0.72f, depth);
             event.setRed(lerp(event.getRed(), SCARLET_RED * shade, scarletBlend));
             event.setGreen(lerp(event.getGreen(), SCARLET_GREEN * shade, scarletBlend));
             event.setBlue(lerp(event.getBlue(), SCARLET_BLUE * shade, scarletBlend));
         }
+
+        boolean inIcebergSea = cameraBiome != null && cameraBiome.is(OWBiomes.ICEBERG_SEA_BIOME);
+        glacialCold = advance(glacialCold, inIcebergSea, dt);
+        glacialWater = underwater && inIcebergSea;
 
         if (abyssBlend > 0f && underwater && entity != null) {
             event.setRed(lerp(event.getRed(), abyssColor[0], abyssBlend));

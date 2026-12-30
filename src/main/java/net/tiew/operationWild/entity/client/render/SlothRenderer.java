@@ -13,6 +13,7 @@ import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.SlothEntity;
 import net.tiew.operationWild.entity.client.layer.SlothLayer;
+import net.tiew.operationWild.entity.client.layer.OWInjuryLayer;
 import net.tiew.operationWild.entity.client.model.SlothModel;
 import net.tiew.operationWild.entity.client.skin.SkinRegistry;
 
@@ -23,6 +24,7 @@ public class SlothRenderer extends OWEntityRenderer<SlothEntity, SlothModel<Slot
     public SlothRenderer(EntityRendererProvider.Context context) {
         super(context, new SlothModel<>(context.bakeLayer(SlothModel.LAYER_LOCATION)), SHADOW_RADIUS);
         this.addLayer(new SlothLayer(this));
+        this.addLayer(new OWInjuryLayer<>(this, "sloth"));
     }
 
     @Override

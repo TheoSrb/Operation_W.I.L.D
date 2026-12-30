@@ -5,6 +5,16 @@
       "bonus_rolls": 0.0,
       "entries": [
         {
+          "type": "minecraft:item",
+          "name": "ow:shipyard_blueprint"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
           "type": "minecraft:empty",
           "weight": 55
         },
@@ -376,6 +386,132 @@
         }
       ],
       "rolls": 1.0
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ow:upgrade_schematic",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "ow:upgrade_module": "hull_reinforcement_1"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ow:upgrade_schematic",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "ow:upgrade_module": "power_saver"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ow:upgrade_schematic",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "ow:upgrade_module": "long_range_lights"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ow:upgrade_schematic",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "ow:upgrade_module": "silent_lights"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ow:upgrade_schematic",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "ow:upgrade_module": "electric_insulation"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ow:upgrade_schematic",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "ow:upgrade_module": "racing_propeller"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ow:upgrade_schematic",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "ow:upgrade_module": "light_decoy"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ow:upgrade_schematic",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "ow:upgrade_module": "emergency_ejection"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ow:upgrade_schematic",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "ow:upgrade_module": "steam_purge"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 8
+        }
+      ]
     }
   ],
   "random_sequence": "ow:chests/submerged_station"

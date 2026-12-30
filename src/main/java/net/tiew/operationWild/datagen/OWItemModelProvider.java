@@ -42,6 +42,17 @@ public class OWItemModelProvider extends ItemModelProvider {
         handheldItem(OWItems.EMPTY_SYRINGE);
         handheldItem(OWItems.BLOODY_SYRINGE);
 
+        basicItem(OWItems.SHIPYARD_BLUEPRINT.get());
+        var schematic = withExistingParent("upgrade_schematic", mcLoc("item/generated")).texture("layer0", modLoc("item/upgrade_schematic"));
+        for (net.tiew.operationWild.entity.misc.SubmarineModule module : net.tiew.operationWild.entity.misc.SubmarineModule.values()) {
+            String name = "upgrade_schematic_" + module.id();
+            schematic.override()
+                    .predicate(modLoc("upgrade_module"), net.tiew.operationWild.item.custom.UpgradeSchematicItem.modelValue(module))
+                    .model(withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("item/" + name)))
+                    .end();
+        }
+        withExistingParent("seawraith_blueprint", mcLoc("item/generated")).texture("layer0", modLoc("item/seawraith_blueprint"));
+        withExistingParent("seatitan_blueprint", mcLoc("item/generated")).texture("layer0", modLoc("item/seatitan_blueprint"));
         basicItem(OWItems.SEABUG_COCKPIT.get());
         basicItem(OWItems.SEABUG_HULL.get());
         basicItem(OWItems.SEABUG_PORTHOLE.get());
@@ -176,7 +187,12 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.CONDOR_FEATHER.get());
         basicItem(OWItems.TOUCAN_BEAK.get());
         basicItem(OWItems.CHITIN.get());
+        basicItem(OWItems.ADVENTURER_NOTE.get());
         basicItem(OWItems.MANTIS_ARM.get());
+        basicItem(OWItems.ANT_ANTENNA.get());
+        basicItem(OWItems.RED_ANT.get());
+        basicItem(OWItems.BLACK_ANT.get());
+        basicItem(OWItems.BROWN_ANT.get());
         basicItem(OWItems.WHALE_GREASE.get());
         basicItem(OWItems.GIRAFFE_HIDE.get());
         basicItem(OWItems.THICK_LEATHER.get());
@@ -224,6 +240,11 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.OARFISH_SADDLE.get());
         basicItem(OWItems.ORANGUTAN_SADDLE.get());
         basicItem(OWItems.PRAYING_MANTIS_SADDLE.get());
+        basicItem(OWItems.CENTIPEDE_SADDLE.get());
+        basicItem(OWItems.SPIDER_CRAB_SADDLE.get());
+        basicItem(OWItems.EMPEROR_SCORPION_SADDLE.get());
+        basicItem(OWItems.MOOSE_SADDLE.get());
+        basicItem(OWItems.BUFFALO_SADDLE.get());
         basicItem(OWItems.RHINOCEROS_SADDLE.get());
         basicItem(OWItems.WALRUS_SADDLE.get());
         basicItem(OWItems.WHALE_SADDLE.get());
@@ -278,6 +299,8 @@ public class OWItemModelProvider extends ItemModelProvider {
         basicItem(OWItems.COOKED_KANGAROO.get());
         basicItem(OWItems.RAW_RHINOCEROS.get());
         basicItem(OWItems.COOKED_RHINOCEROS.get());
+        basicItem(OWItems.RAW_MOOSE.get());
+        basicItem(OWItems.COOKED_MOOSE.get());
         basicItem(OWItems.RAW_LION.get());
         basicItem(OWItems.COOKED_LION.get());
         basicItem(OWItems.RAW_GORILLA.get());
@@ -355,6 +378,8 @@ public class OWItemModelProvider extends ItemModelProvider {
         withExistingParent(OWItems.ORANGUTAN_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.MOLE_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.FENNEC_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(OWItems.PORCUPINE_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(OWItems.OWL_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.HAMMERHEAD_SHARK_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.GOBLIN_SHARK_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.ANGLERFISH_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
@@ -364,6 +389,11 @@ public class OWItemModelProvider extends ItemModelProvider {
         withExistingParent(OWItems.KOMODO_DRAGON_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.CASSOWARY_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.PRAYING_MANTIS_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(OWItems.CENTIPEDE_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(OWItems.SPIDER_CRAB_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(OWItems.EMPEROR_SCORPION_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(OWItems.MOOSE_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
+        withExistingParent(OWItems.BUFFALO_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(OWItems.COLOSSAL_SQUID_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
 
 

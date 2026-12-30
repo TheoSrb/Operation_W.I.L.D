@@ -48,7 +48,7 @@ public final class OWManuscriptCanvas {
     static final int VIEW_H = 93;
     private static final int VIEW_COLUMNS = 4;
     private static final int VIEW_ROWS = 4;
-    private static final int THUMB_W = 56;
+    static final int THUMB_W = 56;
     private static final int THUMB_H = 31;
     private static final int THUMB_COLUMNS = 12;
     private static final int VEILED = 0xFF17120E;
@@ -202,6 +202,18 @@ public final class OWManuscriptCanvas {
         }
         graphics.pose().popPose();
         return Mth.ceil(lines.size() * PARAGRAPH_LINE * small);
+    }
+
+    public List<FormattedCharSequence> lines(Component text, float width) {
+        return font.split(text, (int) (width / small));
+    }
+
+    public void line(FormattedCharSequence line, float x, float y, int color) {
+        graphics.pose().pushPose();
+        graphics.pose().translate(x, y, 0.0F);
+        graphics.pose().scale(small, small, 1.0F);
+        graphics.drawString(font, line, 0, 0, color, false);
+        graphics.pose().popPose();
     }
 
     public int paragraphHeight(Component text, float width) {

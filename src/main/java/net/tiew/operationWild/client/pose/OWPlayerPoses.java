@@ -51,6 +51,7 @@ public final class OWPlayerPoses {
             OWChainsawPose.INSTANCE,
             OWWrenchPose.INSTANCE,
             OWLassoPose.INSTANCE,
+            OWGrapplePose.INSTANCE,
             OWBinocularsPose.INSTANCE,
             OWTarantulaArmPose.INSTANCE,
             OWShoulderPetPose.INSTANCE);

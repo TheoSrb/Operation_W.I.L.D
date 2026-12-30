@@ -217,6 +217,11 @@ public class OWSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> PLANT_EMPRESS_QUAKE = registerSoundEvent("plant_empress_quake");
     public static final DeferredHolder<SoundEvent, SoundEvent> PLANT_EMPRESS_POLLEN = registerSoundEvent("plant_empress_pollen");
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> OWL_HOOT = registerSoundEvent("owl_hoot");
+    public static final DeferredHolder<SoundEvent, SoundEvent> OWL_HISS = registerSoundEvent("owl_hiss");
+    public static final DeferredHolder<SoundEvent, SoundEvent> OWL_HURT = registerSoundEvent("owl_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> OWL_DEATH = registerSoundEvent("owl_death");
+
     /** Thème du menu principal (écran-titre), joué en boucle. */
     public static final DeferredHolder<SoundEvent, SoundEvent> MENU_MUSIC = registerSoundEvent("menu_music");
 

@@ -101,9 +101,9 @@ public class OWUtils {
      * et la fiche restait sans flèche là où la vie et la vitesse en avaient une. La référence est
      * la valeur pivot du tirage, celle autour de laquelle naissent les individus.</p>
      */
-    public static Boolean aboveHealPowerAverage(net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity redPanda) {
-        return redPanda.getHealPower()
-                >= net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity.HEAL_POWER_BASE;
+    public static Boolean aboveHealPowerAverage(net.tiew.operationWild.entity.IOWHealPower healer) {
+        return healer.getHealPower()
+                >= net.tiew.operationWild.entity.IOWHealPower.HEAL_POWER_REFERENCE;
     }
 
     /**

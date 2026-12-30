@@ -5,7 +5,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity;
+import net.tiew.operationWild.entity.OWClimberEntity;
 import org.joml.Matrix3f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -35,7 +35,6 @@ public final class MantisCling {
     private static final double WEDGE_MIN_SPEED = 0.03;
     private static final double WEDGE_STILL_SQR = 1.0E-4;
     private static final double PRESS = 0.08;
-    private static final double STEP_HEIGHT = 1.05;
     private static final double GROUND_GRIP_ALIGNMENT = 0.6;
     private static final double CLIMB_INTENT = 0.1;
     private static final double CORNER_ALIGNMENT = 0.6;
@@ -105,7 +104,7 @@ public final class MantisCling {
     public record Input(float forward, float strafe, float yaw, float pitch, boolean jumpPressed, boolean running) {
     }
 
-    private final PrayingMantisEntity owner;
+    private final OWClimberEntity owner;
 
     private int mode = FREE;
     private Direction surface = Direction.DOWN;
@@ -142,7 +141,7 @@ public final class MantisCling {
     private int sentMode = FREE;
     private final Quaternionf sentOrientation = new Quaternionf();
 
-    public MantisCling(PrayingMantisEntity owner) {
+    public MantisCling(OWClimberEntity owner) {
         this.owner = owner;
     }
 
@@ -184,6 +183,11 @@ public final class MantisCling {
         cornerCooldown = 0;
         jumpBuffer = 0;
         wasGrounded = false;
+    }
+
+    public void release() {
+        reset();
+        sync();
     }
 
     public void tick(Input in) {
@@ -248,7 +252,7 @@ public final class MantisCling {
         if (in.forward() > 0 && owner.horizontalCollision) {
             Direction wall = wallAlong(wish, GROUND_GRIP_ALIGNMENT, CONTACT_DEPTH);
             if (wall != null && wall != groundLock && climbIntent(look, wall) > CLIMB_INTENT
-                    && touches(raised(owner.getBoundingBox()), wall, CONTACT_DEPTH)) {
+                    && touches(owner.clingGripBox(owner.getBoundingBox()), wall, CONTACT_DEPTH)) {
                 grip(wall, look, in.yaw());
                 return;
             }
@@ -609,7 +613,7 @@ public final class MantisCling {
     private void leapFromGround(Input in) {
         Vec3 wish = flatWish(in);
         double push = wish.lengthSqr() == 0 ? 0 : in.running() ? LEAP_RUN_FORWARD : LEAP_WALK_FORWARD;
-        velocity = new Vec3(wish.x * push, LEAP_LIFT, wish.z * push);
+        velocity = new Vec3(wish.x * push, LEAP_LIFT, wish.z * push).scale(owner.clingLeapFactor());
         airTicks = 0;
         leapCooldown = LEAP_COOLDOWN;
         mode = LEAP;
@@ -629,7 +633,7 @@ public final class MantisCling {
         double clearance = look.dot(out);
         double wanted = ceiling ? CEILING_LAUNCH_CLEARANCE : WALL_LAUNCH_CLEARANCE;
         Vec3 direction = clearance < wanted ? look.add(out.scale(wanted - clearance)).normalize() : look;
-        leave(direction.scale(ceiling ? CEILING_LAUNCH_SPEED : WALL_LAUNCH_SPEED).add(0, ceiling ? 0 : WALL_LAUNCH_LIFT, 0),
+        leave(direction.scale(ceiling ? CEILING_LAUNCH_SPEED : WALL_LAUNCH_SPEED).add(0, ceiling ? 0 : WALL_LAUNCH_LIFT, 0).scale(owner.clingLeapFactor()),
                 ceiling ? REGRIP_CEILING_TICKS : REGRIP_WALL_TICKS);
     }
 
@@ -713,10 +717,6 @@ public final class MantisCling {
             default -> new AABB(inner.minX, inner.minY - depth, inner.minZ, inner.maxX, inner.minY, inner.maxZ);
         };
         return !owner.level().noBlockCollision(owner, slab);
-    }
-
-    private static AABB raised(AABB box) {
-        return new AABB(box.minX, Math.min(box.minY + STEP_HEIGHT, box.maxY - 0.2), box.minZ, box.maxX, box.maxY, box.maxZ);
     }
 
     private static double climbIntent(Vec3 look, Direction wall) {

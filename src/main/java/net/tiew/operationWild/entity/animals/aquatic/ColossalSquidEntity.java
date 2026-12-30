@@ -346,7 +346,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
 
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(DATA_INITIAL_VARIANT, -1);
+        builder.define(DATA_INITIAL_VARIANT, ColossalSquidVariant.DEFAULT.getId());
         builder.define(COMBAT_FACING, false);
         builder.define(TURN_ID, 0);
         builder.define(FLIP_ID, 0);
@@ -2215,6 +2215,14 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
         if (passenger instanceof LivingEntity living) living.yBodyRot = this.yBodyRot;
     }
 
+    private ColossalSquidVariant chooseColossalSquidVariant() {
+        int roll = this.random.nextInt(100);
+        if (roll < 10) return ColossalSquidVariant.PURPLE;
+        if (roll < 30) return ColossalSquidVariant.RED;
+        if (roll < 50) return ColossalSquidVariant.BROWN;
+        return ColossalSquidVariant.DEFAULT;
+    }
+
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelAccessor, DifficultyInstance difficultyInstance, MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData) {
         if (mobSpawnType != MobSpawnType.BREEDING) {
@@ -2223,7 +2231,7 @@ public class ColossalSquidEntity extends OWWaterEntity implements IOWEntity, IOW
             this.setBaseDamage((float) this.getAttributeBaseValue(Attributes.ATTACK_DAMAGE));
             this.setBaseSpeed((float) this.getAttributeBaseValue(Attributes.MOVEMENT_SPEED));
 
-            this.setVariant(ColossalSquidVariant.DEFAULT);
+            this.setVariant(chooseColossalSquidVariant());
             this.setInitialVariant(this.getVariant());
         }
         this.foodWanted = FOOD_WANTED_MIN + this.random.nextInt(FOOD_WANTED_MAX - FOOD_WANTED_MIN + 1);

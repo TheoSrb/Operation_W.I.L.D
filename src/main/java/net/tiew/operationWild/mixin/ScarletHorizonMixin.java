@@ -13,6 +13,6 @@ public class ScarletHorizonMixin {
 
     @Inject(method = "getHorizonHeight", at = @At("RETURN"), cancellable = true)
     private void ow$hideVoidUnderScarletWater(LevelHeightAccessor level, CallbackInfoReturnable<Double> cir) {
-        if (OWFogEvents.isInScarletWater()) cir.setReturnValue(-10000.0D);
+        if (OWFogEvents.isInScarletWater() || OWFogEvents.isInGlacialWater()) cir.setReturnValue(-10000.0D);
     }
 }

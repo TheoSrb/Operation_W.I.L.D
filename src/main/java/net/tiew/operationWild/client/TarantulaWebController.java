@@ -72,6 +72,9 @@ public final class TarantulaWebController {
                 : event.getButton() == GLFW.GLFW_MOUSE_BUTTON_LEFT ? TarantulaEntity.SLOT_LEFT : TarantulaEntity.SLOT_NONE;
         if (slot == TarantulaEntity.SLOT_NONE) return;
 
+        if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult blockHit && blockHit.getType() == HitResult.Type.BLOCK
+                && mc.level != null && mc.level.getBlockState(blockHit.getBlockPos()).getBlock() instanceof net.tiew.operationWild.block.terrarium.TerrariumBlock) return;
+
         TarantulaEntity tarantula = TarantulaEntity.carriedOn(player, slot);
 
         if (event.getAction() == GLFW.GLFW_PRESS && slot == TarantulaEntity.SLOT_RIGHT && player.isShiftKeyDown()

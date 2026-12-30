@@ -217,4 +217,40 @@ public final class OWTargetLists {
             net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity.class,
             net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity.class
     );
+
+    public static final List<Class<?>> SPIDER_CRAB = List.of(
+            Cod.class, Salmon.class, TropicalFish.class,
+            net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity.class
+    );
+
+    public static final List<Class<?>> CENTIPEDE = List.of(
+            Player.class,
+            net.minecraft.world.entity.npc.AbstractVillager.class,
+            net.minecraft.world.entity.monster.Zombie.class, net.minecraft.world.entity.monster.AbstractSkeleton.class,
+            net.minecraft.world.entity.monster.Spider.class, net.minecraft.world.entity.monster.Witch.class,
+            net.minecraft.world.entity.monster.Slime.class,
+            net.minecraft.world.entity.monster.Silverfish.class, net.minecraft.world.entity.monster.Endermite.class,
+            Chicken.class, Rabbit.class, net.minecraft.world.entity.animal.Pig.class, net.minecraft.world.entity.animal.Sheep.class,
+            net.minecraft.world.entity.animal.Cow.class, net.minecraft.world.entity.animal.Wolf.class, net.minecraft.world.entity.animal.goat.Goat.class,
+            net.minecraft.world.entity.ambient.Bat.class,
+            net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity.class,
+            net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity.class,
+            net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity.class,
+            net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity.class,
+            net.tiew.operationWild.entity.animals.terrestrial.FennecEntity.class,
+            net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.class,
+            net.tiew.operationWild.entity.animals.terrestrial.SlothEntity.class,
+            net.tiew.operationWild.entity.animals.terrestrial.PeacockEntity.class,
+            net.tiew.operationWild.entity.animals.terrestrial.CassowaryEntity.class
+    );
+
+    public static final List<Class<?>> EMPEROR_SCORPION = List.of(
+            Player.class,
+            net.minecraft.world.entity.monster.Spider.class,
+            net.minecraft.world.entity.monster.Silverfish.class, net.minecraft.world.entity.monster.Endermite.class,
+            Chicken.class, Rabbit.class,
+            net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity.class,
+            net.tiew.operationWild.entity.animals.terrestrial.FennecEntity.class,
+            net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity.class
+    );
 }

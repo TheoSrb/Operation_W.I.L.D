@@ -16,6 +16,7 @@ import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.animals.aquatic.JellyfishEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity;
 import net.tiew.operationWild.entity.client.layer.JellyfishGlowLayer;
+import net.tiew.operationWild.entity.client.layer.OWInjuryLayer;
 import net.tiew.operationWild.entity.client.model.JellyfishModel;
 import net.tiew.operationWild.entity.client.skin.SkinRegistry;
 import net.tiew.operationWild.entity.client.skin.model.OWSkinRenderer;
@@ -33,6 +34,7 @@ public class JellyfishRenderer extends OWEntityRenderer<JellyfishEntity, Jellyfi
     public JellyfishRenderer(EntityRendererProvider.Context context) {
         super(context, new JellyfishModel<>(context.bakeLayer(JellyfishModel.LAYER_LOCATION)), SHADOW_RADIUS);
         this.addLayer(new JellyfishGlowLayer(this));
+        this.addLayer(new OWInjuryLayer<>(this, "jellyfish"));
     }
 
     public static ResourceLocation baseTexture(JellyfishEntity jellyfish) {

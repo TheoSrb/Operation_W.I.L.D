@@ -420,10 +420,10 @@ public class ServerEvents {
     }
 
     @SubscribeEvent
-    public static void onMantisClingDamage(LivingIncomingDamageEvent event) {
+    public static void onClimberClingDamage(LivingIncomingDamageEvent event) {
         LivingEntity victim = event.getEntity();
-        net.minecraft.world.entity.Entity bearer = victim instanceof net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity ? victim : victim.getVehicle();
-        if (!(bearer instanceof net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity mantis) || !mantis.isClinging()) return;
+        net.minecraft.world.entity.Entity bearer = victim instanceof net.tiew.operationWild.entity.OWClimberEntity ? victim : victim.getVehicle();
+        if (!(bearer instanceof net.tiew.operationWild.entity.OWClimberEntity climber) || !climber.isClinging()) return;
 
         DamageSource source = event.getSource();
         if (source.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL)

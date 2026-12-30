@@ -24,7 +24,10 @@ final class OWManuscriptBook {
             ResourceLocation.CODEC.listOf().optionalFieldOf("biomes", List.of()).forGetter(book -> List.copyOf(book.biomes)),
             Codec.STRING.listOf().optionalFieldOf("vehicles", List.of()).forGetter(book -> List.copyOf(book.vehicles)),
             ResourceLocation.CODEC.listOf().optionalFieldOf("upgrades", List.of()).forGetter(book -> List.copyOf(book.upgrades)),
-            Codec.STRING.listOf().fieldOf("news").forGetter(book -> List.copyOf(book.news))
+            Codec.STRING.listOf().fieldOf("news").forGetter(book -> List.copyOf(book.news)),
+            ResourceLocation.CODEC.listOf().optionalFieldOf("plans", List.of()).forGetter(book -> List.copyOf(book.plans)),
+            OWFoundNote.CODEC.listOf().optionalFieldOf("notes", List.of()).forGetter(book -> List.copyOf(book.notes.values())),
+            Codec.STRING.listOf().optionalFieldOf("picked_notes", List.of()).forGetter(book -> List.copyOf(book.pickedNotes))
     ).apply(instance, OWManuscriptBook::new));
 
     final Map<String, OWManuscriptPage> pages = new HashMap<>();
@@ -35,13 +38,17 @@ final class OWManuscriptBook {
     final Set<String> vehicles = new LinkedHashSet<>();
     final Set<ResourceLocation> upgrades = new LinkedHashSet<>();
     final Set<String> news = new LinkedHashSet<>();
+    final Set<ResourceLocation> plans = new LinkedHashSet<>();
+    final Map<String, OWFoundNote> notes = new LinkedHashMap<>();
+    final Set<String> pickedNotes = new LinkedHashSet<>();
 
     OWManuscriptBook() {
     }
 
     private OWManuscriptBook(Map<String, OWManuscriptPage> pages, List<OWManuscriptCompanion> companions, List<UUID> tamed,
                              List<String> bosses, List<ResourceLocation> biomes, List<String> vehicles,
-                             List<ResourceLocation> upgrades, List<String> news) {
+                             List<ResourceLocation> upgrades, List<String> news, List<ResourceLocation> plans, List<OWFoundNote> notes,
+                             List<String> pickedNotes) {
         this.pages.putAll(pages);
         companions.forEach(companion -> this.companions.put(companion.uuid(), companion));
         this.tamed.addAll(tamed);
@@ -50,6 +57,10 @@ final class OWManuscriptBook {
         this.vehicles.addAll(vehicles);
         this.upgrades.addAll(upgrades);
         this.news.addAll(news);
+        this.plans.addAll(plans);
+        notes.forEach(note -> this.notes.put(note.id(), note));
+        this.pickedNotes.addAll(pickedNotes);
+        this.pickedNotes.addAll(this.notes.keySet());
     }
 
     List<OWManuscriptCompanion> companionList() {

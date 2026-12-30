@@ -29,7 +29,9 @@ public class OWNetworkHandler {
         // To Server packets
         registrar.playToServer(OpenOWInventoryPacket.TYPE, OpenOWInventoryPacket.STREAM_CODEC, OpenOWInventoryPacket::handle);
         registrar.playToServer(net.tiew.operationWild.networking.packets.to_server.KodiakForagePacket.TYPE, net.tiew.operationWild.networking.packets.to_server.KodiakForagePacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_server.KodiakForagePacket::handle);
+        registrar.playToServer(net.tiew.operationWild.networking.packets.to_server.SpiderCrabJumpPacket.TYPE, net.tiew.operationWild.networking.packets.to_server.SpiderCrabJumpPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_server.SpiderCrabJumpPacket::handle);
         registrar.playToServer(RedPandaDismountPacket.TYPE, RedPandaDismountPacket.STREAM_CODEC, RedPandaDismountPacket::handle);
+        registrar.playToServer(net.tiew.operationWild.networking.packets.to_server.ReleaseGrapplingHookPacket.TYPE, net.tiew.operationWild.networking.packets.to_server.ReleaseGrapplingHookPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_server.ReleaseGrapplingHookPacket::handle);
         registrar.playToServer(net.tiew.operationWild.networking.packets.to_server.WhaleVoyagePacket.TYPE, net.tiew.operationWild.networking.packets.to_server.WhaleVoyagePacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_server.WhaleVoyagePacket::handle);
         registrar.playToServer(ClientPressedLeftClick.TYPE, ClientPressedLeftClick.STREAM_CODEC, ClientPressedLeftClick::handle);
         registrar.playToServer(ClientPressedRightClick.TYPE, ClientPressedRightClick.STREAM_CODEC, ClientPressedRightClick::handle);
@@ -129,6 +131,7 @@ public class OWNetworkHandler {
         registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.TarantulaCocoonPacket.TYPE,
                 net.tiew.operationWild.networking.packets.to_client.TarantulaCocoonPacket.STREAM_CODEC,
                 net.tiew.operationWild.networking.packets.to_client.TarantulaCocoonPacket::handle);
+        registrar.playToClient(SyncPickedNotesPacket.TYPE, SyncPickedNotesPacket.STREAM_CODEC, SyncPickedNotesPacket::handle);
         registrar.playToClient(SyncManuscriptPacket.TYPE, SyncManuscriptPacket.STREAM_CODEC, SyncManuscriptPacket::handle);
         registrar.playToClient(OpenChooseNameScreen.TYPE, OpenChooseNameScreen.STREAM_CODEC, (packet, context) -> OpenChooseNameScreenHandler.handle(packet, context));
         registrar.playToClient(TigerLeapStatePacket.TYPE, TigerLeapStatePacket.STREAM_CODEC, TigerLeapStatePacket::handle);
@@ -155,6 +158,7 @@ public class OWNetworkHandler {
         registrar.playToClient(OWXpGainPacket.TYPE, OWXpGainPacket.STREAM_CODEC, OWXpGainPacket::handle);
         registrar.playToClient(OWIndicationPacket.TYPE, OWIndicationPacket.STREAM_CODEC, OWIndicationPacket::handle);
         registrar.playToClient(SyncWaypointsPacket.TYPE, SyncWaypointsPacket.STREAM_CODEC, SyncWaypointsPacket::handle);
+        registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.ChameleonBalmSyncPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.ChameleonBalmSyncPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.ChameleonBalmSyncPacket::handle);
         registrar.playToServer(CinematicStatePacket.TYPE, CinematicStatePacket.STREAM_CODEC, CinematicStatePacket::handle);
         registrar.playToClient(PlayCinematicPacket.TYPE, PlayCinematicPacket.STREAM_CODEC, PlayCinematicPacket::handle);
         registrar.playToClient(StopCinematicPacket.TYPE, StopCinematicPacket.STREAM_CODEC, StopCinematicPacket::handle);

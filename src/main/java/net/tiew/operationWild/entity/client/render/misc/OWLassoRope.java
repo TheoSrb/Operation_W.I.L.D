@@ -38,9 +38,15 @@ final class OWLassoRope {
     private final MultiBufferSource buffers;
     private final Vec3 origin;
     private final float thickness;
+    private final ResourceLocation texture;
     private VertexConsumer consumer;
 
     OWLassoRope(Player holder, PoseStack poseStack, MultiBufferSource buffers, Vec3 origin) {
+        this(holder, poseStack, buffers, origin, TEXTURE);
+    }
+
+    OWLassoRope(Player holder, PoseStack poseStack, MultiBufferSource buffers, Vec3 origin, ResourceLocation texture) {
+        this.texture = texture;
         this.level = holder.level();
         this.thickness = isFirstPerson(holder) ? FIRST_PERSON_THICKNESS : 1f;
         this.pose = poseStack.last();
@@ -56,6 +62,10 @@ final class OWLassoRope {
     static Vec3 handOf(Player player, float partialTick, boolean raised) {
         boolean main = PrimitiveLassoItem.isUsing(player) ? player.getUsedItemHand() == net.minecraft.world.InteractionHand.MAIN_HAND
                 : PrimitiveLassoItem.carryingHand(player) == net.minecraft.world.InteractionHand.MAIN_HAND;
+        return handOf(player, partialTick, raised, main);
+    }
+
+    static Vec3 handOf(Player player, float partialTick, boolean raised, boolean main) {
         int side = (player.getMainArm() == HumanoidArm.RIGHT) == main ? 1 : -1;
         Vec3 eye = player.getEyePosition(partialTick);
         if (isFirstPerson(player)) {
@@ -80,7 +90,7 @@ final class OWLassoRope {
             double drop = 4 * t * (1 - t);
             points.add(from.lerp(to, t).add(0, -sag * drop + shake * Math.sin(t * Math.PI * 5) * drop, 0));
         }
-        this.consumer = this.buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
+        this.consumer = this.buffers.getBuffer(RenderType.entityCutoutNoCull(this.texture));
         this.ribbons(points);
     }
 

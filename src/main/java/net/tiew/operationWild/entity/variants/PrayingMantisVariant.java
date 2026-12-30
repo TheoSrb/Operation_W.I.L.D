@@ -4,7 +4,9 @@ import java.util.Arrays;
 import java.util.Comparator;
 
 public enum PrayingMantisVariant {
-    DEFAULT(0);
+    DEFAULT(0),
+    BROWN(1),
+    PINK(2);
 
     public enum Cosmetics {
         ;

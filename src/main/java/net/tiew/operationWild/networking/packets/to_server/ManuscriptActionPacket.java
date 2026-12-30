@@ -12,7 +12,7 @@ import net.tiew.operationWild.manuscript.OWManuscriptLedger;
 
 public record ManuscriptActionPacket(String seen) implements CustomPacketPayload {
 
-    private static final int MAX_LENGTH = 64;
+    private static final int MAX_LENGTH = 256;
 
     public static final Type<ManuscriptActionPacket> TYPE = new Type<>(
             ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "manuscript_action"));

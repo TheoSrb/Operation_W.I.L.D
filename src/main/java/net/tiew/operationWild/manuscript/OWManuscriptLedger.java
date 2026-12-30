@@ -24,6 +24,9 @@ import net.tiew.operationWild.entity.misc.Submarine;
 import net.tiew.operationWild.networking.OWNetworkHandler;
 import net.tiew.operationWild.networking.packets.to_client.BookNotificationPacket;
 import net.tiew.operationWild.networking.packets.to_client.SyncManuscriptPacket;
+import net.tiew.operationWild.networking.packets.to_client.SyncPickedNotesPacket;
+import net.tiew.operationWild.note.OWNote;
+import net.tiew.operationWild.note.OWNotes;
 import net.tiew.operationWild.team.OWArenaManager;
 import org.jetbrains.annotations.Nullable;
 
@@ -42,9 +45,11 @@ public final class OWManuscriptLedger extends SavedData {
     public static final String NEWS_BIOME = "biome/";
     public static final String NEWS_VEHICLE = "vehicle/";
     public static final String NEWS_UPGRADE = NEWS_VEHICLE + "upgrade/";
+    public static final String NEWS_NOTE = "note/";
     public static final String NEWS_QUEST = "quest/";
     public static final String NEWS_TRIBE = "tribe/";
 
+    private static final long DAY_TICKS = 24000L;
     private static final String NAME = "ow_manuscript";
     private static final Codec<Map<UUID, OWManuscriptBook>> CODEC = Codec.unboundedMap(UUIDUtil.STRING_CODEC, OWManuscriptBook.CODEC);
 
@@ -153,6 +158,37 @@ public final class OWManuscriptLedger extends SavedData {
         if (surveyed) announce(server, owner, OWManuscriptNotice.VEHICLE, vehicle, type.getDescription());
     }
 
+    public void recordNote(ServerPlayer player, String id) {
+        OWNote note = OWNotes.get(id, player.clientInformation().language());
+        if (note == null || !addNote(player, id)) return;
+        syncPickedNotes(player);
+        announce(player.server, player.getUUID(), OWManuscriptNotice.NOTE, id, note.heading());
+    }
+
+    private boolean addNote(ServerPlayer player, String id) {
+        int day = (int) (player.server.overworld().getDayTime() / DAY_TICKS) + 1;
+        if (book(player.getUUID()).notes.putIfAbsent(id, new OWFoundNote(id, System.currentTimeMillis(), day)) != null) return false;
+        book(player.getUUID()).pickedNotes.add(id);
+        setDirty();
+        return true;
+    }
+
+    public boolean pickNote(ServerPlayer player, String id) {
+        if (!book(player.getUUID()).pickedNotes.add(id)) return false;
+        setDirty();
+        syncPickedNotes(player);
+        return true;
+    }
+
+    public boolean hasPickedNote(UUID player, String id) {
+        OWManuscriptBook book = books.get(player);
+        return book != null && book.pickedNotes.contains(id);
+    }
+
+    public void syncPickedNotes(ServerPlayer player) {
+        OWNetworkHandler.sendToClient(new SyncPickedNotesPacket(List.copyOf(book(player.getUUID()).pickedNotes)), player);
+    }
+
     public void discoverUpgrade(ServerPlayer player, Item upgrade) {
         ResourceLocation id = OWManuscriptUpgrades.id(upgrade);
         if (!book(player.getUUID()).upgrades.add(id)) return;
@@ -183,9 +219,21 @@ public final class OWManuscriptLedger extends SavedData {
         book.biomes.addAll(OWManuscriptBiomes.all());
         OWManuscriptVehicles.types().forEach(vehicle -> book.vehicles.add(OWManuscriptVehicles.id(vehicle)));
         OWManuscriptUpgrades.all().forEach(upgrade -> book.upgrades.add(OWManuscriptUpgrades.id(upgrade)));
+        OWNotes.all().forEach(note -> addNote(player, note.id()));
+        syncPickedNotes(player);
         OWSaddlerUnlocks.unlockAll(player);
         setDirty();
         sync(player);
+    }
+
+    public boolean unlockPlan(UUID player, EntityType<?> vehicle) {
+        if (!book(player).plans.add(BuiltInRegistries.ENTITY_TYPE.getKey(vehicle))) return false;
+        setDirty();
+        return true;
+    }
+
+    public boolean hasPlan(UUID player, EntityType<?> vehicle) {
+        return book(player).plans.contains(BuiltInRegistries.ENTITY_TYPE.getKey(vehicle));
     }
 
     public boolean isSurveyed() {
@@ -221,7 +269,7 @@ public final class OWManuscriptLedger extends SavedData {
         }
         OWManuscriptBook book = book(player.getUUID());
         OWNetworkHandler.sendToClient(new SyncManuscriptPacket(Map.copyOf(book.pages), book.companionList(),
-                new SyncManuscriptPacket.Finds(List.copyOf(book.bosses), List.copyOf(book.biomes), List.copyOf(book.vehicles), List.copyOf(book.upgrades)),
+                new SyncManuscriptPacket.Finds(List.copyOf(book.bosses), List.copyOf(book.biomes), List.copyOf(book.vehicles), List.copyOf(book.upgrades), List.copyOf(book.notes.values())),
                 List.copyOf(book.news), habitats(player.server), OWSaddlerUnlocks.refresh(player)), player);
     }
 

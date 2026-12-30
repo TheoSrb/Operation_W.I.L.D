@@ -834,6 +834,155 @@ public class OWAttacksInformation {
 
         ));
 
+        PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.SpiderCrabEntity.class, new EntityProfile(
+
+                new AttackSlot(0, 316, "LMB",
+                        title("ow.attacks.spider_crab.combo.title"),
+                        e -> desc("ow.attacks.spider_crab.combo.desc",
+                                val("0.8"), val(e.getDamageToClient() / 3))
+                ),
+
+                new AttackSlot(20, 316, "RMB",
+                        title("ow.attacks.spider_crab.secondary.title"),
+                        e -> desc("ow.attacks.spider_crab.secondary.desc")
+                ),
+
+                new AttackSlot(40, 316, "X",
+                        title("ow.attacks.spider_crab.ultimate.title"),
+                        e -> desc("ow.attacks.spider_crab.ultimate.desc")
+                ),
+
+                null
+
+        ));
+
+        PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.CentipedeEntity.class, new EntityProfile(
+
+                new AttackSlot(0, 336, "LMB",
+                        title("ow.attacks.centipede.combo.title"),
+                        e -> desc("ow.attacks.centipede.combo.desc",
+                                val("0.7"), val(e.getDamageToClient() / 3))
+                ),
+
+                new AttackSlot(20, 336, "RMB",
+                        title("ow.attacks.centipede.secondary.title"),
+                        e -> desc("ow.attacks.centipede.secondary.desc")
+                ),
+
+                new AttackSlot(40, 336, "X",
+                        title("ow.attacks.centipede.ultimate.title"),
+                        e -> desc("ow.attacks.centipede.ultimate.desc")
+                ),
+
+                null
+
+        ));
+
+        PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.PorcupineEntity.class, new EntityProfile(
+
+                null,
+
+                new AttackSlot(0, 376, "RMB",
+                        title("ow.attacks.porcupine.secondary.title"),
+                        e -> desc("ow.attacks.porcupine.secondary.desc")
+                ),
+
+                new AttackSlot(20, 376, "X",
+                        title("ow.attacks.porcupine.ultimate.title"),
+                        e -> desc("ow.attacks.porcupine.ultimate.desc")
+                ),
+
+                null
+
+        ));
+
+        PROFILES.put(net.tiew.operationWild.entity.animals.flying.OwlEntity.class, new EntityProfile(
+
+                null,
+
+                new AttackSlot(0, 416, "RMB",
+                        title("ow.attacks.owl.secondary.title"),
+                        e -> desc("ow.attacks.owl.secondary.desc")
+                ),
+
+                new AttackSlot(20, 416, "X",
+                        title("ow.attacks.owl.ultimate.title"),
+                        e -> desc("ow.attacks.owl.ultimate.desc")
+                ),
+
+                null
+
+        ));
+
+        PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.EmperorScorpionEntity.class, new EntityProfile(
+
+                new AttackSlot(0, 356, "LMB",
+                        title("ow.attacks.emperor_scorpion.combo.title"),
+                        e -> desc("ow.attacks.emperor_scorpion.combo.desc",
+                                val("0.8"), val(e.getDamageToClient() / 3))
+                ),
+
+                new AttackSlot(20, 356, "RMB",
+                        title("ow.attacks.emperor_scorpion.secondary.title"),
+                        e -> desc("ow.attacks.emperor_scorpion.secondary.desc")
+                ),
+
+                new AttackSlot(40, 356, "X",
+                        title("ow.attacks.emperor_scorpion.ultimate.title"),
+                        e -> desc("ow.attacks.emperor_scorpion.ultimate.desc")
+                ),
+
+                null
+
+        ));
+
+        PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.MooseEntity.class, new EntityProfile(
+
+                new AttackSlot(0, 396, "LMB",
+                        title("ow.attacks.moose.combo.title"),
+                        e -> desc("ow.attacks.moose.combo.desc",
+                                val("0.9"), val(e.getDamageToClient() / 3))
+                ),
+
+                new AttackSlot(20, 396, "RMB",
+                        title("ow.attacks.moose.secondary.title"),
+                        e -> desc("ow.attacks.moose.secondary.desc")
+                ),
+
+                new AttackSlot(40, 396, "X",
+                        title("ow.attacks.moose.ultimate.title"),
+                        e -> desc("ow.attacks.moose.ultimate.desc")
+                ),
+
+                new AttackSlot(-1, -1, "",
+                        title("ow.attacks.moose.mowing.title"),
+                        e -> desc("ow.attacks.moose.mowing.desc")
+                )
+
+        ));
+
+        PROFILES.put(net.tiew.operationWild.entity.animals.terrestrial.BuffaloEntity.class, new EntityProfile(
+
+                new AttackSlot(0, 436, "LMB",
+                        title("ow.attacks.buffalo.combo.title"),
+                        e -> desc("ow.attacks.buffalo.combo.desc",
+                                val("0.9"), val(e.getDamageToClient() / 3))
+                ),
+
+                new AttackSlot(20, 436, "RMB",
+                        title("ow.attacks.buffalo.secondary.title"),
+                        e -> desc("ow.attacks.buffalo.secondary.desc")
+                ),
+
+                new AttackSlot(40, 436, "X",
+                        title("ow.attacks.buffalo.ultimate.title"),
+                        e -> desc("ow.attacks.buffalo.ultimate.desc")
+                ),
+
+                null
+
+        ));
+
         PROFILES.put(net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity.class, new EntityProfile(
 
                 new AttackSlot(0, 256, "LMB",

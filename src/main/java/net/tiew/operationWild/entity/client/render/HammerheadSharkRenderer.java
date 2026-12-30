@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity;
 import net.tiew.operationWild.entity.client.layer.HammerheadSharkLayer;
 import net.tiew.operationWild.entity.client.layer.skins.HammerheadSharkSkinRenderLayer;
+import net.tiew.operationWild.entity.client.layer.OWInjuryLayer;
 import net.tiew.operationWild.entity.client.model.HammerheadSharkModel;
 import net.tiew.operationWild.entity.client.skin.HammerheadSharkSkin;
 import net.tiew.operationWild.entity.client.skin.SkinRegistry;
@@ -24,6 +25,7 @@ public class HammerheadSharkRenderer extends OWEntityRenderer<HammerheadSharkEnt
         super(context, new HammerheadSharkModel<>(context.bakeLayer(HammerheadSharkModel.LAYER_LOCATION)), 0.9f);
         this.context = context;
         this.addLayer(new HammerheadSharkLayer(this));
+        this.addLayer(new OWInjuryLayer<>(this, "hammerhead_shark"));
         this.addLayer(new HammerheadSharkSkinRenderLayer(this, context));
     }
 

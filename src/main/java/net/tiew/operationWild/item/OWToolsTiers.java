@@ -43,6 +43,24 @@ public class OWToolsTiers {
             () -> Ingredient.of(OWItems.MANTIS_ARM.get())
     );
 
+    public static final Tier SCAVENGER = new SimpleTier(
+            OWTags.Blocks.INCORRECT_FOR_PRIMITIVE_TOOL,
+            350,
+            4f,
+            1f,
+            10,
+            () -> Ingredient.of(OWItems.SCAVENGER_BEAK.get())
+    );
+
+    public static final Tier BURROWER = new SimpleTier(
+            OWTags.Blocks.INCORRECT_FOR_PRIMITIVE_TOOL,
+            450,
+            4f,
+            0f,
+            10,
+            () -> Ingredient.of(OWItems.MOLE_CLAW.get())
+    );
+
     public static final Tier PRIMITIVE = new SimpleTier(
             OWTags.Blocks.INCORRECT_FOR_PRIMITIVE_TOOL,
             211,

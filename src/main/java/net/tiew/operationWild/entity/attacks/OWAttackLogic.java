@@ -3113,7 +3113,9 @@ public class OWAttackLogic {
         }
 
         if (owEntity instanceof net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity bathynome && bathynome.isCarried()
-                || owEntity instanceof net.tiew.operationWild.entity.animals.aquatic.AnglerfishEntity anglerfish && anglerfish.isEscorting()) {
+                || owEntity instanceof net.tiew.operationWild.entity.animals.aquatic.AnglerfishEntity anglerfish && anglerfish.isEscorting()
+                || owEntity instanceof net.tiew.operationWild.entity.animals.flying.OwlEntity owl && owl.isCarried()
+                || owEntity instanceof net.tiew.operationWild.entity.animals.terrestrial.PorcupineEntity porcupine && porcupine.isEscorting()) {
             if (event.getButton() != GLFW.GLFW_MOUSE_BUTTON_RIGHT || event.getAction() != GLFW.GLFW_PRESS) return;
             if (net.tiew.operationWild.event.OWItemUseRestrictions.holdsRightClickItem(mc.player)) return;
             if (mc.hitResult != null && mc.hitResult.getType() == net.minecraft.world.phys.HitResult.Type.ENTITY) return;

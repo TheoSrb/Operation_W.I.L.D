@@ -69,8 +69,13 @@ public class OWHeadHitboxProvider implements DataProvider {
             Map.entry("giraffe", Options.DEFAULT.baby(1.5f, 0.5f).exclude("left_ear", "right_ear")),
             Map.entry("cassowary", Options.DEFAULT.baby(1.6f, 0.6f).excludeCubes("head#2", "head#3", "head#4", "head#5", "head#6", "head#7")),
             Map.entry("praying_mantis", Options.DEFAULT.baby(1.6f, 0.6f).exclude("left_antenna", "right_antenna").excludeCubes("head#2", "head#3", "head#4", "head#5")),
+            Map.entry("centipede", Options.DEFAULT.baby(1.4f, 0.5f).exclude("left_antenna", "right_antenna", "left_forcipule", "right_forcipule").excludeCubes("head#1", "head#2", "head#3", "head#4", "head#5", "head#6")),
+            Map.entry("spider_crab", Options.DEFAULT.baby(1.4f, 0.5f).exclude("left_eye", "right_eye")),
+            Map.entry("emperor_scorpion", Options.DEFAULT.baby(1.2f, 0.2f).exclude("left_arm", "right_arm", "left_chelicera", "right_chelicera").excludeCubes("head#2", "head#3", "head#4", "head#5", "head#6", "head#7")),
             Map.entry("komodo_dragon", Options.DEFAULT.baby(1.6f, 0.6f).excludeCubes("head#0", "head#1", "head#2", "head#3", "head#4")),
             Map.entry("rhinoceros", Options.DEFAULT.baby(1.5f, 0.5f).exclude("left_ear", "right_ear").excludeCubes("head#2", "head#3", "head#4", "head#5", "head#6", "head#7", "head#8", "head#9", "head#10", "head#11")),
+            Map.entry("moose", Options.DEFAULT.baby(1.35f, 0.4f).exclude("left_ear", "right_ear", "left_antler", "right_antler", "dewlap").excludeCubes("head#2", "head#3", "head#4", "head#5", "head#6", "head#7", "head#8")),
+            Map.entry("buffalo", Options.DEFAULT.exclude("left_ear", "right_ear", "left_horn", "right_horn").excludeCubes("head#4", "head#5", "head#6", "head#7", "head#8", "head#9", "head#10", "head#11")),
             Map.entry("walrus", Options.DEFAULT.baby(1.5f, 0.5f).exclude("left_tusk", "right_tusk").excludeCubes("head#1", "head#2", "head#5", "head#6", "head#7", "head#8", "head#9", "head#10", "head#11")),
             Map.entry("vulture", Options.DEFAULT.baby(1.6f, 0.6f)),
             Map.entry("manta", Options.DEFAULT.baby(1.4f, 0.5f)),
@@ -83,6 +88,8 @@ public class OWHeadHitboxProvider implements DataProvider {
             Map.entry("sloth", Options.DEFAULT.baby(1.5f, 0.5f)),
             Map.entry("mole", Options.DEFAULT.baby(1.5f, 0.5f)),
             Map.entry("fennec", Options.DEFAULT.baby(1.5f, 0.5f).exclude("left_ear", "right_ear")),
+            Map.entry("porcupine", Options.DEFAULT.baby(1.35f, 0.35f).exclude("crest")),
+            Map.entry("owl", Options.DEFAULT.baby(1.25f, 0.25f).exclude("left_ear", "right_ear")),
             Map.entry("boa", Options.DEFAULT.cover("body_0").exclude("body_1")));
 
     private record Bone(String name, ModelPart part) {}

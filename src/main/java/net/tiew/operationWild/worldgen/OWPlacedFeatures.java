@@ -137,6 +137,8 @@ public class OWPlacedFeatures {
     public static final ResourceKey<PlacedFeature> SCARLET_SKELETON_PLACED = registerKey("scarlet_skeleton_placed");
     public static final ResourceKey<PlacedFeature> SCARLET_VENT_PLACED = registerKey("scarlet_vent_placed");
     public static final ResourceKey<PlacedFeature> SCARLET_MEADOW_PLACED = registerKey("scarlet_meadow_placed");
+    public static final ResourceKey<PlacedFeature> DROPSTONE_PLACED = registerKey("dropstone_placed");
+    public static final ResourceKey<PlacedFeature> GLACIAL_SEABED_PLACED = registerKey("glacial_seabed_placed");
     public static final ResourceKey<PlacedFeature> ALGAE_MEADOW_PLACED = registerKey("algae_meadow_placed");
     public static final ResourceKey<PlacedFeature> ABYSS_FERN_PLACED = registerKey("abyss_fern_placed");
     public static final ResourceKey<PlacedFeature> ABYSS_FLOWER_PLACED = registerKey("abyss_flower_placed");
@@ -433,6 +435,12 @@ public class OWPlacedFeatures {
                 HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG),
                 BiomeFilter.biome()));
         register(context, SCARLET_MEADOW_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.SCARLET_MEADOW), List.of());
+        register(context, GLACIAL_SEABED_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.GLACIAL_SEABED), List.of());
+        register(context, DROPSTONE_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.DROPSTONE), List.of(
+                RarityFilter.onAverageOnceEvery(3),
+                InSquarePlacement.spread(),
+                HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG),
+                BiomeFilter.biome()));
         register(context, ABYSS_KELP_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_KELP), abyssFloorPlacement(8));
         register(context, ABYSS_DETACHED_ROCK_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_DETACHED_ROCK), List.of());
         register(context, ABYSS_SEAGRASS_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_SEAGRASS), abyssFloorPlacement(18));

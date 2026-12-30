@@ -38,6 +38,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtension
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.common.util.TriState;
 import net.tiew.operationWild.OperationWild;
+import net.tiew.operationWild.client.OWChameleonBalmClient;
 import net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
 import org.jetbrains.annotations.Nullable;
@@ -110,17 +111,24 @@ public final class ChameleonCamouflage {
     }
 
     public static boolean hidesExtras(Entity entity) {
-        return !inGui && mimicSource(entity) != null;
+        return !inGui && (mimicSource(entity) != null || OWChameleonBalmClient.isFading(entity));
     }
 
     public static boolean hidesBody(Entity entity) {
         if (inGui) return false;
+        if (OWChameleonBalmClient.isFullyHidden(entity)) return true;
         ChameleonEntity source = mimicSource(entity);
         return source != null && source.getMimicryCastTimer() <= 0
                 && source.getMimicryTimer() > OWAttacksConstants.Chameleon.MIMICRY_FADE_TICKS;
     }
 
-    public static float coverage(ChameleonEntity source, float partialTicks) {
+    public static float coverage(Entity entity, float partialTicks) {
+        ChameleonEntity source = mimicSource(entity);
+        float balm = OWChameleonBalmClient.coverage(entity, partialTicks);
+        return source == null ? balm : Math.max(balm, coverage(source, partialTicks));
+    }
+
+    private static float coverage(ChameleonEntity source, float partialTicks) {
         if (!source.isMimicryActive()) return 0f;
         float cast = OWAttacksConstants.Chameleon.MIMICRY_CAST_TICKS;
         float in = 1f - Mth.clamp((source.getMimicryCastTimer() - partialTicks) / cast, 0f, 1f);
@@ -133,10 +141,10 @@ public final class ChameleonCamouflage {
         if (hidesExtras(event.getEntity())) event.setCanRender(TriState.FALSE);
     }
 
-    public static void render(LivingEntity entity, ChameleonEntity source, @Nullable ResourceLocation maskTexture,
+    public static void render(LivingEntity entity, @Nullable ResourceLocation maskTexture,
                               float partialTicks, MultiBufferSource bufferSource, Consumer<VertexConsumer> drawModel) {
         if (inGui || !(entity.level() instanceof ClientLevel level)) return;
-        float coverage = coverage(source, partialTicks);
+        float coverage = coverage(entity, partialTicks);
         if (coverage <= 0f) return;
 
         Vec3 cameraPos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
@@ -170,9 +178,8 @@ public final class ChameleonCamouflage {
 
     public static void renderProjectedLayer(LivingEntity entity, float partialTicks, MultiBufferSource bufferSource,
                                             Consumer<MultiBufferSource> drawLayer) {
-        ChameleonEntity source = mimicSource(entity);
-        if (source == null) return;
-        render(entity, source, null, partialTicks, bufferSource,
+        if (!hidesExtras(entity)) return;
+        render(entity, null, partialTicks, bufferSource,
                 projection -> drawLayer.accept(type -> type.toString().contains("glint") ? Discard.INSTANCE : projection));
     }
 

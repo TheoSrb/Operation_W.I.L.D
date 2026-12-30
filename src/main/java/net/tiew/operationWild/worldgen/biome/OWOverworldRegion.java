@@ -43,6 +43,8 @@ public class OWOverworldRegion extends Region {
                 OWBiomes.ALPINE_FOREST_BIOME);
         this.addBiome(mapper, Climate.parameters(unreachable, unreachable, unreachable, unreachable, unreachable, unreachable, 0f),
                 OWBiomes.SCARLET_OCEAN_BIOME);
+        this.addBiome(mapper, Climate.parameters(unreachable, unreachable, unreachable, unreachable, unreachable, unreachable, 0f),
+                OWBiomes.ICEBERG_SEA_BIOME);
 
         ModifiedVanillaOverworldBuilder modifiedVanillaOverworldBuilder = new ModifiedVanillaOverworldBuilder();
         modifiedVanillaOverworldBuilder.replaceBiome(Biomes.JUNGLE, OWBiomes.CANOPY_RAINFOREST_BIOME);

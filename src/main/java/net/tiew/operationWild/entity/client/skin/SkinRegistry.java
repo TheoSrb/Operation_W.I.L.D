@@ -14,6 +14,11 @@ import net.tiew.operationWild.entity.variants.KodiakVariant;
 import net.tiew.operationWild.entity.variants.KomodoDragonVariant;
 import net.tiew.operationWild.entity.variants.CassowaryVariant;
 import net.tiew.operationWild.entity.variants.PrayingMantisVariant;
+import net.tiew.operationWild.entity.variants.CentipedeVariant;
+import net.tiew.operationWild.entity.variants.SpiderCrabVariant;
+import net.tiew.operationWild.entity.variants.EmperorScorpionVariant;
+import net.tiew.operationWild.entity.variants.MooseVariant;
+import net.tiew.operationWild.entity.variants.BuffaloVariant;
 import net.tiew.operationWild.entity.variants.RhinocerosVariant;
 import net.tiew.operationWild.entity.variants.OrangutanVariant;
 import net.tiew.operationWild.entity.variants.MantaVariant;
@@ -148,6 +153,8 @@ public final class SkinRegistry {
 
         static {
             register(CassowaryVariant.DEFAULT, CassowarySkin.base(tex("cassowary_default.png")));
+            register(CassowaryVariant.BLACK, CassowarySkin.base(tex("cassowary_black.png")));
+            register(CassowaryVariant.BROWN, CassowarySkin.base(tex("cassowary_brown.png")));
         }
 
         public static void register(CassowaryVariant variant, CassowarySkin skin) {
@@ -179,6 +186,8 @@ public final class SkinRegistry {
 
         static {
             register(PrayingMantisVariant.DEFAULT, PrayingMantisSkin.base(tex("praying_mantis_default.png")));
+            register(PrayingMantisVariant.BROWN, PrayingMantisSkin.base(tex("praying_mantis_brown.png")));
+            register(PrayingMantisVariant.PINK, PrayingMantisSkin.base(tex("praying_mantis_pink.png")));
         }
 
         public static void register(PrayingMantisVariant variant, PrayingMantisSkin skin) {
@@ -187,6 +196,175 @@ public final class SkinRegistry {
 
         public static PrayingMantisSkin get(PrayingMantisVariant variant) {
             return REGISTRY.getOrDefault(variant, REGISTRY.get(PrayingMantisVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class SpiderCrabSkins {
+
+        private static final Map<SpiderCrabVariant, SpiderCrabSkin> REGISTRY = new EnumMap<>(SpiderCrabVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/spider_crab/" + path);
+        }
+
+        static {
+            register(SpiderCrabVariant.DEFAULT, SpiderCrabSkin.base(tex("spider_crab_default.png")));
+            register(SpiderCrabVariant.RED, SpiderCrabSkin.base(tex("spider_crab_red.png")));
+            register(SpiderCrabVariant.BROWN, SpiderCrabSkin.base(tex("spider_crab_brown.png")));
+            register(SpiderCrabVariant.PINK, SpiderCrabSkin.base(tex("spider_crab_pink.png")));
+        }
+
+        public static void register(SpiderCrabVariant variant, SpiderCrabSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static SpiderCrabSkin get(SpiderCrabVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(SpiderCrabVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class CentipedeSkins {
+
+        private static final Map<CentipedeVariant, CentipedeSkin> REGISTRY = new EnumMap<>(CentipedeVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/centipede/" + path);
+        }
+
+        static {
+            register(CentipedeVariant.DEFAULT, CentipedeSkin.base(tex("centipede_default.png")));
+            register(CentipedeVariant.RED, CentipedeSkin.base(tex("centipede_red.png")));
+            register(CentipedeVariant.GREEN, CentipedeSkin.base(tex("centipede_green.png")));
+            register(CentipedeVariant.ORANGE, CentipedeSkin.base(tex("centipede_orange.png")));
+        }
+
+        public static void register(CentipedeVariant variant, CentipedeSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static CentipedeSkin get(CentipedeVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(CentipedeVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class EmperorScorpionSkins {
+
+        private static final Map<EmperorScorpionVariant, EmperorScorpionSkin> REGISTRY = new EnumMap<>(EmperorScorpionVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/emperor_scorpion/" + path);
+        }
+
+        static {
+            register(EmperorScorpionVariant.DEFAULT, EmperorScorpionSkin.base(tex("emperor_scorpion_default.png")));
+            register(EmperorScorpionVariant.RED, EmperorScorpionSkin.base(tex("emperor_scorpion_red.png")));
+            register(EmperorScorpionVariant.BLUE, EmperorScorpionSkin.base(tex("emperor_scorpion_blue.png")));
+            register(EmperorScorpionVariant.BROWN, EmperorScorpionSkin.base(tex("emperor_scorpion_brown.png")));
+        }
+
+        public static void register(EmperorScorpionVariant variant, EmperorScorpionSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static EmperorScorpionSkin get(EmperorScorpionVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(EmperorScorpionVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class MooseSkins {
+
+        private static final Map<MooseVariant, MooseSkin> REGISTRY = new EnumMap<>(MooseVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/moose/" + path);
+        }
+
+        static {
+            register(MooseVariant.DEFAULT, MooseSkin.base(tex("moose_default.png")));
+            register(MooseVariant.BLACK, MooseSkin.base(tex("moose_black.png")));
+            register(MooseVariant.RUSSET, MooseSkin.base(tex("moose_russet.png")));
+        }
+
+        public static void register(MooseVariant variant, MooseSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static MooseSkin get(MooseVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(MooseVariant.DEFAULT));
+        }
+
+        public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            REGISTRY.values().stream()
+                    .distinct()
+                    .forEach(skin -> skin.getModelLayer().ifPresent(layer ->
+                            skin.getLayerDefinitionSupplier().ifPresent(supplier ->
+                                    event.registerLayerDefinition(layer, supplier)
+                            )
+                    ));
+        }
+    }
+
+    public static class BuffaloSkins {
+
+        private static final Map<BuffaloVariant, BuffaloSkin> REGISTRY = new EnumMap<>(BuffaloVariant.class);
+
+        private static ResourceLocation tex(String path) {
+            return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/buffalo/" + path);
+        }
+
+        static {
+            register(BuffaloVariant.DEFAULT, BuffaloSkin.base(tex("buffalo_default.png")));
+            register(BuffaloVariant.BROWN, BuffaloSkin.base(tex("buffalo_brown.png")));
+            register(BuffaloVariant.GREY, BuffaloSkin.base(tex("buffalo_grey.png")));
+            register(BuffaloVariant.RUSSET, BuffaloSkin.base(tex("buffalo_russet.png")));
+        }
+
+        public static void register(BuffaloVariant variant, BuffaloSkin skin) {
+            REGISTRY.put(variant, skin);
+        }
+
+        public static BuffaloSkin get(BuffaloVariant variant) {
+            return REGISTRY.getOrDefault(variant, REGISTRY.get(BuffaloVariant.DEFAULT));
         }
 
         public static void registerAllLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -881,6 +1059,9 @@ public final class SkinRegistry {
 
         static {
             register(ColossalSquidVariant.DEFAULT, ColossalSquidSkin.base(tex("colossal_squid_default.png")));
+            register(ColossalSquidVariant.RED, ColossalSquidSkin.base(tex("colossal_squid_red.png")));
+            register(ColossalSquidVariant.BROWN, ColossalSquidSkin.base(tex("colossal_squid_brown.png")));
+            register(ColossalSquidVariant.PURPLE, ColossalSquidSkin.base(tex("colossal_squid_purple.png")));
         }
 
         public static void register(ColossalSquidVariant variant, ColossalSquidSkin skin) {

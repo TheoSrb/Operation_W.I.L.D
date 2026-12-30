@@ -46,11 +46,10 @@ public class ChameleonCamouflageLayer<T extends LivingEntity, M extends EntityMo
             else if (entity.getHealth() < healthTier * 3) renderOverlay(poseStack, bufferSource, BLOODY_STAGE_0_TEXTURE, packedLight);
         }
 
-        ChameleonEntity source = ChameleonCamouflage.mimicSource(entity);
-        if (source == null) return;
+        if (!ChameleonCamouflage.hidesExtras(entity)) return;
 
         M model = this.getParentModel();
-        ChameleonCamouflage.render(entity, source, entity instanceof ChameleonEntity ? this.getTextureLocation(entity) : null,
+        ChameleonCamouflage.render(entity, entity instanceof ChameleonEntity ? this.getTextureLocation(entity) : null,
                 partialTicks, bufferSource,
                 consumer -> model.renderToBuffer(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY, -1));
     }

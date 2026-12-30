@@ -37,13 +37,14 @@ public class TarantulaLayer<T extends TarantulaEntity> extends RenderLayer<T, Ta
     @Override
     public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, T tarantula,
                        float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (!tarantula.isTame() || tarantula.isInvisible()) return;
+        if (tarantula.isInvisible()) return;
 
         double healthTier = tarantula.getMaxHealth() / 4;
         if (tarantula.getHealth() < healthTier) renderOverlay(poseStack, bufferSource, BLOODY_STAGE_2_TEXTURE, packedLight);
         else if (tarantula.getHealth() < healthTier * 2) renderOverlay(poseStack, bufferSource, BLOODY_STAGE_1_TEXTURE, packedLight);
         else if (tarantula.getHealth() < healthTier * 3) renderOverlay(poseStack, bufferSource, BLOODY_STAGE_0_TEXTURE, packedLight);
 
+        if (!tarantula.isTame()) return;
         this.getParentModel().renderToBuffer(poseStack, bufferSource.getBuffer(RenderType.entityCutoutNoCull(TAMED_EYES)), packedLight,
                 LivingEntityRenderer.getOverlayCoords(tarantula, 0f), -1);
     }

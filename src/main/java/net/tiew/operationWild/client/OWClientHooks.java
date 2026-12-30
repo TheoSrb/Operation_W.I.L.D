@@ -130,6 +130,11 @@ public final class OWClientHooks {
         }
     }
 
+    public static void readNote(String id) {
+        net.tiew.operationWild.note.OWNote note = net.tiew.operationWild.note.OWNotes.get(id);
+        if (note != null) Minecraft.getInstance().setScreen(new net.tiew.operationWild.note.client.OWNoteScreen(note));
+    }
+
     public static void notifyBook(net.tiew.operationWild.networking.packets.to_client.BookNotificationPacket packet) {
         if (packet.notice().news() != null) ClientEvents.isNotifiedOWBook = true;
         if (packet.notice() == net.tiew.operationWild.manuscript.OWManuscriptNotice.SKIN) return;

@@ -157,6 +157,16 @@ public class OWSurfaceRules {
                 SurfaceRules.ifTrue(isUnderFloor, SANDSTONE)
         );
 
+        SurfaceRules.RuleSource icebergSeaSurface = SurfaceRules.sequence(
+                SurfaceRules.ifTrue(isOnFloor,
+                        SurfaceRules.sequence(
+                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(OWBiomeUtils.OWNoises.ROOTED_PATCH, 0.42D), CLAY),
+                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(OWBiomeUtils.OWNoises.PODZOL_PATCH, 0.3D), SAND),
+                                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(OWBiomeUtils.OWNoises.PODZOL_PATCH, -10.0D, -0.62D), STONE),
+                                GRAVEL)),
+                SurfaceRules.ifTrue(isUnderFloor, STONE)
+        );
+
         SurfaceRules.RuleSource alpineForestSurface = SurfaceRules.sequence(
                 SurfaceRules.ifTrue(isOnFloor,
                         SurfaceRules.sequence(
@@ -218,6 +228,7 @@ public class OWSurfaceRules {
                 SurfaceRules.ifTrue(isKarstSpiresBiome, karstSpiresSurface),
                 SurfaceRules.ifTrue(isVolcanicArchipelagoBiome, volcanicArchipelagoSurface),
                 SurfaceRules.ifTrue(SurfaceRules.isBiome(OWBiomes.SCARLET_OCEAN_BIOME), scarletOceanSurface),
+                SurfaceRules.ifTrue(SurfaceRules.isBiome(OWBiomes.ICEBERG_SEA_BIOME), icebergSeaSurface),
                 SurfaceRules.ifTrue(isAlpineForestBiome, alpineForestSurface),
                 SurfaceRules.ifTrue(isOasisBiome, oasisSurface),
                 defaultSurface

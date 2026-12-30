@@ -67,6 +67,8 @@ public abstract class SubmarineRenderer<T extends Submarine, M extends Hierarchi
     protected void moveToHull(T submarine, float partialTicks, PoseStack poseStack) {
         float ageInTicks = submarine.tickCount + partialTicks;
         poseStack.translate(0.0D, submarine.getHullPivotHeight(), 0.0D);
+        float assembly = submarine.getAssemblyScale(partialTicks);
+        poseStack.scale(assembly, assembly, assembly);
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - submarine.getViewYRot(partialTicks)));
         poseStack.scale(-1.0F, -1.0F, 1.0F);
         poseStack.mulPose(Axis.XP.rotationDegrees(visiblePitch(submarine, partialTicks)));

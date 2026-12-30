@@ -16,13 +16,20 @@ import net.tiew.operationWild.entity.animals.aquatic.MantaEntity;
 import net.tiew.operationWild.entity.animals.aquatic.OarfishEntity;
 import net.tiew.operationWild.entity.animals.aquatic.OrcaEntity;
 import net.tiew.operationWild.entity.animals.aquatic.WalrusEntity;
+import net.tiew.operationWild.entity.animals.aquatic.SpiderCrabEntity;
 import net.tiew.operationWild.entity.animals.aquatic.WhaleEntity;
 import net.tiew.operationWild.entity.animals.flying.CondorEntity;
+import net.tiew.operationWild.entity.animals.flying.OwlEntity;
 import net.tiew.operationWild.entity.animals.flying.ToucanEntity;
 import net.tiew.operationWild.entity.animals.flying.VultureEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.BoaEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.CassowaryEntity;
+import net.tiew.operationWild.entity.animals.terrestrial.PorcupineEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity;
+import net.tiew.operationWild.entity.animals.terrestrial.CentipedeEntity;
+import net.tiew.operationWild.entity.animals.terrestrial.EmperorScorpionEntity;
+import net.tiew.operationWild.entity.animals.terrestrial.MooseEntity;
+import net.tiew.operationWild.entity.animals.terrestrial.BuffaloEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.ElephantEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.FennecEntity;
@@ -125,6 +132,10 @@ public record OWManuscriptSpecies(String id, Supplier<? extends EntityType<? ext
                         "default", "grey", "pink"),
                 of("rhinoceros", OWEntityRegistry.RHINOCEROS, Realm.LAND, RhinocerosEntity.MAX_SOMNOLENCE, RhinocerosEntity.FOOD_WANTED_MIN, RhinocerosEntity.FOOD_WANTED_MAX,
                         "default", "light", "red"),
+                of("buffalo", OWEntityRegistry.BUFFALO, Realm.LAND, BuffaloEntity.MAX_SOMNOLENCE, BuffaloEntity.FOOD_WANTED_MIN, BuffaloEntity.FOOD_WANTED_MAX,
+                        "default", "brown", "grey", "russet"),
+                of("moose", OWEntityRegistry.MOOSE, Realm.LAND, MooseEntity.MAX_SOMNOLENCE, MooseEntity.FOOD_WANTED_MIN, MooseEntity.FOOD_WANTED_MAX,
+                        "default", "black", "russet"),
                 of("giraffe", OWEntityRegistry.GIRAFFE, Realm.LAND, GiraffeEntity.MAX_SOMNOLENCE, GiraffeEntity.FOOD_WANTED_MIN, GiraffeEntity.FOOD_WANTED_MAX,
                         "default", "reticulated", "golden"),
                 of("gorilla", OWEntityRegistry.GORILLA, Realm.LAND, GorillaEntity.MAX_SOMNOLENCE, GorillaEntity.FOOD_WANTED_MIN, GorillaEntity.FOOD_WANTED_MAX,
@@ -138,9 +149,13 @@ public record OWManuscriptSpecies(String id, Supplier<? extends EntityType<? ext
                 of("komodo_dragon", OWEntityRegistry.KOMODO_DRAGON, Realm.LAND, KomodoDragonEntity.MAX_SOMNOLENCE, KomodoDragonEntity.FOOD_WANTED_MIN, KomodoDragonEntity.FOOD_WANTED_MAX,
                         "default", "green", "red"),
                 of("cassowary", OWEntityRegistry.CASSOWARY, Realm.LAND, CassowaryEntity.MAX_SOMNOLENCE, CassowaryEntity.FOOD_WANTED_MIN, CassowaryEntity.FOOD_WANTED_MAX,
-                        "default"),
+                        "default", "black", "brown"),
                 of("praying_mantis", OWEntityRegistry.PRAYING_MANTIS, Realm.LAND, PrayingMantisEntity.MAX_SOMNOLENCE, PrayingMantisEntity.FOOD_WANTED_MIN, PrayingMantisEntity.FOOD_WANTED_MAX,
-                        "default"),
+                        "default", "brown", "pink"),
+                of("centipede", OWEntityRegistry.CENTIPEDE, Realm.LAND, CentipedeEntity.MAX_SOMNOLENCE, CentipedeEntity.FOOD_WANTED_MIN, CentipedeEntity.FOOD_WANTED_MAX,
+                        "default", "red", "green", "orange"),
+                of("emperor_scorpion", OWEntityRegistry.EMPEROR_SCORPION, Realm.LAND, EmperorScorpionEntity.MAX_SOMNOLENCE, EmperorScorpionEntity.FOOD_WANTED_MIN, EmperorScorpionEntity.FOOD_WANTED_MAX,
+                        "default", "red", "blue", "brown"),
                 of("peacock", OWEntityRegistry.PEACOCK, Realm.LAND, PeacockEntity.MAX_SOMNOLENCE, PeacockEntity.FOOD_WANTED_MIN, PeacockEntity.FOOD_WANTED_MAX,
                         "default", "green", "purple", "cameo", "albino"),
                 of("red_panda", OWEntityRegistry.RED_PANDA, Realm.LAND, RedPandaEntity.MAX_SOMNOLENCE, RedPandaEntity.FOOD_WANTED_MIN, RedPandaEntity.FOOD_WANTED_MAX,
@@ -149,6 +164,8 @@ public record OWManuscriptSpecies(String id, Supplier<? extends EntityType<? ext
                         "default", "grey"),
                 of("fennec", OWEntityRegistry.FENNEC, Realm.LAND, FennecEntity.MAX_SOMNOLENCE, FennecEntity.FOOD_WANTED_MIN, FennecEntity.FOOD_WANTED_MAX,
                         "default", "red"),
+                of("porcupine", OWEntityRegistry.PORCUPINE, Realm.LAND, PorcupineEntity.MAX_SOMNOLENCE, PorcupineEntity.FOOD_WANTED_MIN, PorcupineEntity.FOOD_WANTED_MAX,
+                        "default", "brown", "grey"),
                 of("mole", OWEntityRegistry.MOLE, Realm.LAND, MoleEntity.MAX_SOMNOLENCE, MoleEntity.FOOD_WANTED_MIN, MoleEntity.FOOD_WANTED_MAX,
                         "default", "brown", "faded", "dark"),
                 of("chameleon", OWEntityRegistry.CHAMELEON, Realm.LAND, ChameleonEntity.MAX_SOMNOLENCE, ChameleonEntity.FOOD_WANTED_MIN, ChameleonEntity.FOOD_WANTED_MAX,
@@ -164,7 +181,7 @@ public record OWManuscriptSpecies(String id, Supplier<? extends EntityType<? ext
                 of("orca", OWEntityRegistry.ORCA, Realm.WATER, OrcaEntity.MAX_SOMNOLENCE, OrcaEntity.FOOD_WANTED_MIN, OrcaEntity.FOOD_WANTED_MAX,
                         "default", "black", "aqua"),
                 of("whale", OWEntityRegistry.WHALE, Realm.WATER, WhaleEntity.MAX_SOMNOLENCE, WhaleEntity.FOOD_WANTED_MIN, WhaleEntity.FOOD_WANTED_MAX,
-                        "default"),
+                        "default", "grey", "blue"),
                 of("hammerhead_shark", OWEntityRegistry.HAMMERHEAD_SHARK, Realm.WATER, HammerheadSharkEntity.MAX_SOMNOLENCE, HammerheadSharkEntity.FOOD_WANTED_MIN, HammerheadSharkEntity.FOOD_WANTED_MAX,
                         "default", "grey", "blue"),
                 of("manta", OWEntityRegistry.MANTA, Realm.WATER, MantaEntity.MAX_SOMNOLENCE, MantaEntity.FOOD_WANTED_MIN, MantaEntity.FOOD_WANTED_MAX,
@@ -174,17 +191,21 @@ public record OWManuscriptSpecies(String id, Supplier<? extends EntityType<? ext
                 of("jellyfish", OWEntityRegistry.JELLYFISH, Realm.WATER, JellyfishEntity.MAX_SOMNOLENCE, JellyfishEntity.FOOD_WANTED_MIN, JellyfishEntity.FOOD_WANTED_MAX,
                         "default", "purple", "orange", "green", "pink", "yellow", "white"),
                 of("goblin_shark", OWEntityRegistry.GOBLIN_SHARK, Realm.WATER, GoblinSharkEntity.MAX_SOMNOLENCE, GoblinSharkEntity.FOOD_WANTED_MIN, GoblinSharkEntity.FOOD_WANTED_MAX,
-                        "default"),
+                        "default", "grey", "brown", "pink"),
                 of("anglerfish", OWEntityRegistry.ANGLERFISH, Realm.WATER, AnglerfishEntity.MAX_SOMNOLENCE, AnglerfishEntity.FOOD_WANTED_MIN, AnglerfishEntity.FOOD_WANTED_MAX,
-                        "default"),
+                        "default", "black", "pink", "red", "grey"),
                 of("bathynome", OWEntityRegistry.BATHYNOME, Realm.WATER, BathynomeEntity.MAX_SOMNOLENCE, BathynomeEntity.FOOD_WANTED_MIN, BathynomeEntity.FOOD_WANTED_MAX,
-                        "default"),
+                        "default", "black", "russet", "grey"),
+                of("spider_crab", OWEntityRegistry.SPIDER_CRAB, Realm.WATER, SpiderCrabEntity.MAX_SOMNOLENCE, SpiderCrabEntity.FOOD_WANTED_MIN, SpiderCrabEntity.FOOD_WANTED_MAX,
+                        "default", "red", "brown", "pink"),
                 of("colossal_squid", OWEntityRegistry.COLOSSAL_SQUID, Realm.WATER, ColossalSquidEntity.MAX_SOMNOLENCE, ColossalSquidEntity.FOOD_WANTED_MIN, ColossalSquidEntity.FOOD_WANTED_MAX,
-                        "default"),
+                        "default", "red", "brown", "purple"),
                 of("vulture", OWEntityRegistry.VULTURE, Realm.SKY, VultureEntity.MAX_SOMNOLENCE, VultureEntity.FOOD_WANTED_MIN, VultureEntity.FOOD_WANTED_MAX,
                         "default", "griffon", "cinereous"),
                 of("condor", OWEntityRegistry.CONDOR, Realm.SKY, CondorEntity.MAX_SOMNOLENCE, CondorEntity.FOOD_WANTED_MIN, CondorEntity.FOOD_WANTED_MAX,
                         "default", "grey"),
+                of("owl", OWEntityRegistry.OWL, Realm.SKY, OwlEntity.MAX_SOMNOLENCE, OwlEntity.FOOD_WANTED_MIN, OwlEntity.FOOD_WANTED_MAX,
+                        "default", "white", "grey", "brown", "sand"),
                 of("toucan", OWEntityRegistry.TOUCAN, Realm.SKY, ToucanEntity.MAX_SOMNOLENCE, ToucanEntity.FOOD_WANTED_MIN, ToucanEntity.FOOD_WANTED_MAX,
                         "default", "keel_billed", "red_billed", "ariel"));
     }

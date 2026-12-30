@@ -13,11 +13,27 @@ import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity;
+import net.tiew.operationWild.entity.client.layer.OWInjuryLayer;
 import net.tiew.operationWild.entity.client.model.BathynomeModel;
+import net.tiew.operationWild.entity.variants.BathynomeVariant;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 public class BathynomeRenderer extends OWEntityRenderer<BathynomeEntity, BathynomeModel<BathynomeEntity>> {
 
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/bathynome/bathynome_default.png");
+    private static final Map<BathynomeVariant, ResourceLocation> TEXTURES = new EnumMap<>(BathynomeVariant.class);
+
+    static {
+        TEXTURES.put(BathynomeVariant.DEFAULT, tex("bathynome_default.png"));
+        TEXTURES.put(BathynomeVariant.BLACK, tex("bathynome_black.png"));
+        TEXTURES.put(BathynomeVariant.RUSSET, tex("bathynome_russet.png"));
+        TEXTURES.put(BathynomeVariant.GREY, tex("bathynome_grey.png"));
+    }
+
+    private static ResourceLocation tex(String name) {
+        return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/bathynome/" + name);
+    }
 
     private static final float SHADOW_RADIUS = 0.35f;
     private static final float BURROW_SINK = 0.62f;
@@ -26,11 +42,12 @@ public class BathynomeRenderer extends OWEntityRenderer<BathynomeEntity, Bathyno
 
     public BathynomeRenderer(EntityRendererProvider.Context context) {
         super(context, new BathynomeModel<>(context.bakeLayer(BathynomeModel.LAYER_LOCATION)), SHADOW_RADIUS);
+        this.addLayer(new OWInjuryLayer<>(this, "bathynome"));
     }
 
     @Override
     public ResourceLocation getTextureLocation(BathynomeEntity bathynome) {
-        return TEXTURE;
+        return TEXTURES.get(bathynome.getVariant());
     }
 
     @Override

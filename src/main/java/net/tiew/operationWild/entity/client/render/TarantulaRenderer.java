@@ -95,9 +95,20 @@ public class TarantulaRenderer extends OWEntityRenderer<TarantulaEntity, Tarantu
     protected void setupRotations(TarantulaEntity tarantula, PoseStack poseStack, float bob, float yBodyRot, float partialTicks, float scale) {
         if (!TarantulaModel.RENDER_AS_GROUNDED && tarantula.getCarrier() == null) {
             float units = poseStack.last().pose().getScale(new org.joml.Vector3f()).y;
-            applyWallCling(tarantula, partialTicks, poseStack, yBodyRot, units);
+            applyWallCling(tarantula, partialTicks, poseStack, yBodyRot, units * sizeOf(tarantula));
         }
         super.setupRotations(tarantula, poseStack, bob, yBodyRot, partialTicks, scale);
+    }
+
+    @Override
+    protected void scale(TarantulaEntity tarantula, PoseStack poseStack, float partialTicks) {
+        super.scale(tarantula, poseStack, partialTicks);
+        float size = sizeOf(tarantula);
+        poseStack.scale(size, size, size);
+    }
+
+    private static float sizeOf(TarantulaEntity tarantula) {
+        return tarantula.isInTerrarium() && !TarantulaModel.RENDER_AS_GROUNDED ? TarantulaEntity.TERRARIUM_SCALE : 1f;
     }
 
     private static void applyWallCling(TarantulaEntity tarantula, float partialTicks, PoseStack poseStack, float yaw, float units) {
@@ -109,11 +120,12 @@ public class TarantulaRenderer extends OWEntityRenderer<TarantulaEntity, Tarantu
         double reach = Math.max(0.0, tarantula.getBbWidth() * 0.5 - WALL_BELLY_DEPTH * units) * hug / units;
         poseStack.translate(face.getStepX() * reach, 0.0, face.getStepZ() * reach);
 
-        poseStack.translate(0.0, WALL_PIVOT_HEIGHT, 0.0);
+        float pivot = WALL_PIVOT_HEIGHT * sizeOf(tarantula);
+        poseStack.translate(0.0, pivot, 0.0);
         poseStack.mulPose(Axis.YP.rotationDegrees(-yaw));
         poseStack.mulPose(Axis.XP.rotationDegrees(pitch));
         poseStack.mulPose(Axis.YP.rotationDegrees(yaw));
-        poseStack.translate(0.0, -WALL_PIVOT_HEIGHT, 0.0);
+        poseStack.translate(0.0, -pivot, 0.0);
     }
 
     private static Vec3 webOrigin(TarantulaEntity tarantula, float partialTicks) {
@@ -281,7 +293,7 @@ public class TarantulaRenderer extends OWEntityRenderer<TarantulaEntity, Tarantu
 
     @Override
     protected void renderEntityInfo(TarantulaEntity tarantula, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, Player player) {
-        if (tarantula.isCarried()) return;
+        if (tarantula.isCarried() || tarantula.isInTerrarium()) return;
         super.renderEntityInfo(tarantula, poseStack, bufferSource, packedLight, player);
     }
 

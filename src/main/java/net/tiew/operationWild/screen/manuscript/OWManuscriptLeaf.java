@@ -18,7 +18,6 @@ abstract class OWManuscriptLeaf extends OWManuscriptChapter {
     }
 
     private final List<Zone> zones = new ArrayList<>();
-    private final List<OWManuscriptScroller> scrollers = new ArrayList<>();
 
     protected OWManuscriptLeaf(OWManuscriptScreen book) {
         super(book);
@@ -29,13 +28,8 @@ abstract class OWManuscriptLeaf extends OWManuscriptChapter {
     @Override
     final void render(OWManuscriptCanvas canvas, float seconds) {
         zones.clear();
+        restScrollers();
         draw(canvas, seconds);
-    }
-
-    protected final OWManuscriptScroller scroller(int x, int y, int w, int rows, int rowH) {
-        OWManuscriptScroller scroller = new OWManuscriptScroller(x, y, w, rows, rowH);
-        scrollers.add(scroller);
-        return scroller;
     }
 
     protected final boolean zone(OWManuscriptCanvas canvas, int x, int y, int w, int h, Runnable action) {
@@ -60,14 +54,6 @@ abstract class OWManuscriptLeaf extends OWManuscriptChapter {
             book.clickSound();
             zone.action.run();
             return true;
-        }
-        return false;
-    }
-
-    @Override
-    boolean scroll(double mouseX, double mouseY, int direction) {
-        for (OWManuscriptScroller scroller : scrollers) {
-            if (scroller.scroll(mouseX, mouseY, direction)) return true;
         }
         return false;
     }

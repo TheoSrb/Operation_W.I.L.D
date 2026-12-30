@@ -56,6 +56,7 @@ public class OWTabsRenderer {
         return !(entity instanceof net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity)
                 && !(entity instanceof net.tiew.operationWild.entity.animals.terrestrial.ChameleonEntity)
                 && !(entity instanceof net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity)
+                && !(entity instanceof net.tiew.operationWild.entity.animals.flying.OwlEntity)
                 && !(entity instanceof net.tiew.operationWild.entity.animals.flying.ToucanEntity);
     }
 

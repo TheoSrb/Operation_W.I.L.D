@@ -29,6 +29,8 @@ public class OWFoodsProperties {
 
     public static final FoodProperties RAW_RHINOCEROS = new FoodProperties.Builder().nutrition(4).saturationModifier(0.3f).build();
     public static final FoodProperties COOKED_RHINOCEROS = new FoodProperties.Builder().nutrition(9).saturationModifier(0.9f).build();
+    public static final FoodProperties RAW_MOOSE = new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).build();
+    public static final FoodProperties COOKED_MOOSE = new FoodProperties.Builder().nutrition(8).saturationModifier(0.8f).build();
 
     public static final FoodProperties RAW_LION = new FoodProperties.Builder().nutrition(3).saturationModifier(0.4f).build();
     public static final FoodProperties COOKED_LION = new FoodProperties.Builder().nutrition(9).saturationModifier(0.9f).build();

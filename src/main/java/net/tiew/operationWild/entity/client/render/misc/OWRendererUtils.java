@@ -304,12 +304,12 @@ public class OWRendererUtils {
 
         // Le panda roux ne frappe pas : sa ligne de dégâts porte la Puissance de Soin, comme sur la
         // fiche d'inventaire. Deux affichages pour une même bête n'auraient rien dit de bon.
-        boolean healer = entity instanceof net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity;
+        boolean healer = entity instanceof net.tiew.operationWild.entity.IOWHealPower;
         Component damagesComponent = healer
                 ? Component.empty()
                         .append(Component.translatable("imageHealPower").withStyle(style -> style.withColor(0x8e9eb9).withBold(true)))
                         .append(" x" + String.format(java.util.Locale.ROOT, "%.2f",
-                                ((net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity) entity).getHealPower()))
+                                ((net.tiew.operationWild.entity.IOWHealPower) entity).getHealPower()))
                 : Component.empty()
                         .append(Component.translatable("imageDamages").withStyle(style -> style.withColor(0x8e9eb9).withBold(true)))
                         .append(" " + Math.round(entity.getDamageToClient() * 10.0f) / 10.0f);
@@ -410,8 +410,8 @@ public class OWRendererUtils {
         Matrix4f statMatrix = poseStack.last().pose();
         drawStatArrow(OWUtils.aboveSpeciesAverage(entity, Attributes.MAX_HEALTH, entity.getMaxHealth()),
                 bufferSource, statMatrix, lefttextX + font.width(healthComponent) + 3, textY, opacity);
-        drawStatArrow(entity instanceof net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity healerPanda
-                        ? OWUtils.aboveHealPowerAverage(healerPanda)
+        drawStatArrow(entity instanceof net.tiew.operationWild.entity.IOWHealPower healerAnimal
+                        ? OWUtils.aboveHealPowerAverage(healerAnimal)
                         : OWUtils.aboveSpeciesAverage(entity, Attributes.ATTACK_DAMAGE, entity.getDamageToClient()),
                 bufferSource, statMatrix, lefttextX + font.width(damagesComponent) + 3, textY + (leftPadding * 1), opacity);
         drawStatArrow(OWUtils.aboveSpeciesAverage(entity, Attributes.MOVEMENT_SPEED, entity.getSpeed()),
@@ -484,6 +484,21 @@ public class OWRendererUtils {
             case "PrayingMantisEntity" -> {
                 return "entity.ow.praying_mantis";
             }
+            case "SpiderCrabEntity" -> {
+                return "entity.ow.spider_crab";
+            }
+            case "CentipedeEntity" -> {
+                return "entity.ow.centipede";
+            }
+            case "BuffaloEntity" -> {
+                return "entity.ow.buffalo";
+            }
+            case "MooseEntity" -> {
+                return "entity.ow.moose";
+            }
+            case "EmperorScorpionEntity" -> {
+                return "entity.ow.emperor_scorpion";
+            }
             case "KomodoDragonEntity" -> {
                 return "entity.ow.komodo_dragon";
             }
@@ -522,6 +537,12 @@ public class OWRendererUtils {
             }
             case "FennecEntity" -> {
                 return "entity.ow.fennec";
+            }
+            case "OwlEntity" -> {
+                return "entity.ow.owl";
+            }
+            case "PorcupineEntity" -> {
+                return "entity.ow.porcupine";
             }
             case "MoleEntity" -> {
                 return "entity.ow.mole";

@@ -2174,6 +2174,89 @@ public class OWAttacksConstants {
         public static final float SCYTHES_KNOCKBACK = 1.5f;
     }
 
+    public static class Centipede {
+        public static final int COMBO_TIME_MAX = 19;
+        public static final int COMBO_HIT_TICK_1 = 10;
+        public static final int COMBO_HIT_TICK_2 = 10;
+        public static final int CRUSH_TIME_MAX = 27;
+        public static final int CRUSH_HIT_TICK = 16;
+        public static final int COMBO_CARD_TIMER = CRUSH_HIT_TICK + 2;
+        public static final double COMBO_WIDTH = 2.6;
+        public static final double COMBO_HEIGHT = 2.4;
+        public static final double COMBO_REACH = 2.2;
+        public static final float COMBO_KNOCKBACK = 0.5f;
+        public static final float CRUSH_KNOCKBACK = 1.6f;
+    }
+
+    public static class Buffalo {
+        public static final int COMBO_TIME_MAX = 23;
+        public static final int COMBO_HIT_TICK_1 = 12;
+        public static final int COMBO_HIT_TICK_2 = 12;
+        public static final int SLAM_TIME_MAX = 31;
+        public static final int SLAM_HIT_TICK = 17;
+        public static final int SLAM_RECOVERY = 10;
+        public static final int COMBO_CARD_TIMER = SLAM_HIT_TICK + 2;
+        public static final double COMBO_WIDTH = 3.2;
+        public static final double COMBO_HEIGHT = 2.6;
+        public static final double COMBO_REACH = 2.4;
+        public static final float COMBO_KNOCKBACK = 0.6f;
+        public static final float SLAM_KNOCKBACK = 2.0f;
+        public static final float SLAM_DAMAGE_FACTOR = 1.5f;
+    }
+
+    public static class Moose {
+        public static final int COMBO_TIME_MAX = 23;
+        public static final int COMBO_HIT_TICK_1 = 12;
+        public static final int COMBO_HIT_TICK_2 = 12;
+        public static final int SLAM_TIME_MAX = 31;
+        public static final int SLAM_HIT_TICK = 17;
+        public static final int SLAM_RECOVERY = 10;
+        public static final int COMBO_CARD_TIMER = SLAM_HIT_TICK + 2;
+        public static final double COMBO_WIDTH = 3.4;
+        public static final double COMBO_HEIGHT = 3.0;
+        public static final double COMBO_REACH = 2.6;
+        public static final float COMBO_KNOCKBACK = 0.5f;
+        public static final float SLAM_KNOCKBACK = 1.8f;
+        public static final float SLAM_DAMAGE_FACTOR = 1.5f;
+        public static final double MOW_SWEEP_REACH = 5.0;
+        public static final double MOW_SWEEP_HALF_WIDTH = 3.0;
+        public static final double MOW_SLAM_RADIUS = 4.5;
+        public static final float MOW_SHORT_FIBER_CHANCE = 0.06f;
+        public static final float MOW_TALL_FIBER_CHANCE = 0.12f;
+    }
+
+    public static class EmperorScorpion {
+        public static final int COMBO_TIME_MAX = 21;
+        public static final int COMBO_HIT_TICK_1 = 11;
+        public static final int COMBO_HIT_TICK_2 = 11;
+        public static final int STING_TIME_MAX = 32;
+        public static final int STING_HIT_TICK = 18;
+        public static final int COMBO_CARD_TIMER = STING_HIT_TICK + 2;
+        public static final double COMBO_WIDTH = 3.0;
+        public static final double COMBO_HEIGHT = 2.6;
+        public static final double COMBO_REACH = 2.4;
+        public static final float COMBO_KNOCKBACK = 0.6f;
+        public static final float STING_KNOCKBACK = 1.0f;
+
+        public static final float STING_DAMAGE_FACTOR = 1.3f;
+        public static final int STING_POISON_TICKS = 120;
+    }
+
+    public static class SpiderCrab {
+        public static final int COMBO_TIME_MAX = 26;
+        public static final int COMBO_HIT_TICK_1 = 12;
+        public static final int COMBO_HIT_TICK_2 = 12;
+        public static final int SLAM_TIME_MAX = 36;
+        public static final int SLAM_HIT_TICK = 18;
+        public static final int COMBO_CARD_TIMER = SLAM_HIT_TICK + 2;
+        public static final double COMBO_WIDTH = 3.4;
+        public static final double COMBO_HEIGHT = 2.4;
+        public static final double COMBO_REACH = 2.9;
+        public static final float COMBO_KNOCKBACK = 0.5f;
+        public static final float SLAM_KNOCKBACK = 1.7f;
+        public static final float SLAM_DAMAGE_FACTOR = 1.5f;
+    }
+
     public static class GoblinShark {
         public static final double MELEE_REACH = 3.4;
         public static final int COMBO_WINDOW = 12;
@@ -2184,6 +2267,45 @@ public class OWAttacksConstants {
         public static final double COMBO_REACH = 2.3;
         public static final float COMBO_KNOCKBACK = 0.35f;
         public static final float COMBO_FINISHER_KNOCKBACK = 0.6f;
+    }
+
+    public static class Owl {
+        public static final double HEARING_STEP = 20.0;
+        public static final double HEARING_SPRINT = 28.0;
+        public static final double HEARING_BLOCK = 32.0;
+        public static final double HEARING_MACHINE = 64.0;
+        public static final double HEARING_BLAST = 64.0;
+        public static final int CHAINSAW_NOISE_INTERVAL = 10;
+        public static final int STARTLE_MIN_TICKS = 6;
+        public static final int STARTLE_MAX_TICKS = 24;
+        public static final int ALARM_MIN_TICKS = 70;
+        public static final int ALARM_EXTRA_TICKS = 40;
+        public static final int ALARM_REFRESH_TICKS = 60;
+        public static final double FLEE_CANOPY_HEIGHT = 5.0;
+        public static final int ROOST_CALM_TICKS = 100;
+        public static final double THREAT_RADIUS = 4.0;
+        public static final int THREAT_TICKS = 70;
+        public static final int TREE_RETURN_CHANCE = 60;
+        public static final int TREE_CHANGE_CHANCE = 700;
+        public static final double TREE_CHANGE_MIN_DISTANCE = 10.0;
+        public static final int TREE_SEARCH_MAX_TICKS = 500;
+        public static final int HOOT_MIN_INTERVAL = 500;
+        public static final int HOOT_EXTRA_INTERVAL = 1300;
+        public static final float HOOT_VOLUME = 2.4f;
+    }
+
+    public static class Porcupine {
+        public static final double MELEE_REACH = 1.3;
+        public static final int COMBO_TIME_MAX = 24;
+        public static final int COMBO_HIT_TICK = 12;
+        public static final int FINISHER_TIME_MAX = 34;
+        public static final int FINISHER_HIT_TICK = 17;
+        public static final double COMBO_WIDTH = 1.6;
+        public static final double COMBO_HEIGHT = 1.2;
+        public static final double COMBO_REACH = 0.9;
+        public static final float COMBO_KNOCKBACK = 0.25f;
+        public static final float FINISHER_KNOCKBACK = 0.9f;
+        public static final float FINISHER_DAMAGE_FACTOR = 1.5f;
     }
 
     public static class Anglerfish {

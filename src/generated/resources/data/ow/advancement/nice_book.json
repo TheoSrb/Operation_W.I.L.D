@@ -4,7 +4,13 @@
     "boa": {
       "trigger": "minecraft:impossible"
     },
+    "buffalo": {
+      "trigger": "minecraft:impossible"
+    },
     "cassowary": {
+      "trigger": "minecraft:impossible"
+    },
+    "centipede": {
       "trigger": "minecraft:impossible"
     },
     "chameleon": {
@@ -20,6 +26,9 @@
       "trigger": "minecraft:impossible"
     },
     "elephant": {
+      "trigger": "minecraft:impossible"
+    },
+    "emperor_scorpion": {
       "trigger": "minecraft:impossible"
     },
     "fennec": {
@@ -58,6 +67,9 @@
     "mole": {
       "trigger": "minecraft:impossible"
     },
+    "moose": {
+      "trigger": "minecraft:impossible"
+    },
     "oarfish": {
       "trigger": "minecraft:impossible"
     },
@@ -65,6 +77,9 @@
       "trigger": "minecraft:impossible"
     },
     "orca": {
+      "trigger": "minecraft:impossible"
+    },
+    "owl": {
       "trigger": "minecraft:impossible"
     },
     "peacock": {
@@ -77,6 +92,9 @@
       "trigger": "minecraft:impossible"
     },
     "sloth": {
+      "trigger": "minecraft:impossible"
+    },
+    "spider_crab": {
       "trigger": "minecraft:impossible"
     },
     "tarantula": {
@@ -116,7 +134,13 @@
       "boa"
     ],
     [
+      "buffalo"
+    ],
+    [
       "cassowary"
+    ],
+    [
+      "centipede"
     ],
     [
       "chameleon"
@@ -132,6 +156,9 @@
     ],
     [
       "elephant"
+    ],
+    [
+      "emperor_scorpion"
     ],
     [
       "fennec"
@@ -170,6 +197,9 @@
       "mole"
     ],
     [
+      "moose"
+    ],
+    [
       "oarfish"
     ],
     [
@@ -177,6 +207,9 @@
     ],
     [
       "orca"
+    ],
+    [
+      "owl"
     ],
     [
       "peacock"
@@ -189,6 +222,9 @@
     ],
     [
       "sloth"
+    ],
+    [
+      "spider_crab"
     ],
     [
       "tarantula"

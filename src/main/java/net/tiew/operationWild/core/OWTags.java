@@ -34,6 +34,8 @@ public class OWTags {
 
         public static final TagKey<Block> RED_PANDA_SWEETS = tag("red_panda_sweets");
 
+        public static final TagKey<Block> MOOSE_MOWABLE = tag("moose_mowable");
+
         public static final TagKey<Block> MOLE_DIGGABLE = tag("mole_diggable");
         public static final TagKey<Block> BATHYNOME_DIGGABLE = tag("bathynome_diggable");
 
@@ -67,10 +69,14 @@ public class OWTags {
         public static final TagKey<Item> TIGER_TAMING_FOOD = tag("tiger_taming_food");
         public static final TagKey<Item> TIGER_SHARK_TAMING_FOOD = tag("tiger_shark_taming_food");
 
+        public static final TagKey<Item> INSECT_BRITTLE = tag("insect_brittle");
+        public static final TagKey<Item> INSECT_WEAKENED = tag("insect_weakened");
+
         public static final TagKey<Item> ACCEPT_PUTRID = tag("accept_putrid");
         public static final TagKey<Item> ACCEPT_EFFECTIVE_WEEDING = tag("accept_effective_weeding");
         public static final TagKey<Item> SLINGSHOT_PROJECTILES = tag("slingshot_projectiles");
         public static final TagKey<Item> IVORY_BOW_ARROWS = tag("ivory_bow_arrows");
+        public static final TagKey<Item> SKINNING_YIELDS = tag("skinning_yields");
         public static final TagKey<Item> BLOWPIPE_PROJECTILES = tag("blowpipe_projectiles");
 
         public static final TagKey<Item> OW_EGGS = tag("ow_eggs");
@@ -123,6 +129,12 @@ public class OWTags {
         public static final TagKey<Item> KOMODO_DRAGON_FOOD = tag("komodo_dragon_food");
         public static final TagKey<Item> CASSOWARY_FOOD = tag("cassowary_food");
         public static final TagKey<Item> PRAYING_MANTIS_FOOD = tag("praying_mantis_food");
+        public static final TagKey<Item> CENTIPEDE_FOOD = tag("centipede_food");
+        public static final TagKey<Item> EMPEROR_SCORPION_FOOD = tag("emperor_scorpion_food");
+        public static final TagKey<Item> MOOSE_FOOD = tag("moose_food");
+        public static final TagKey<Item> BUFFALO_FOOD = tag("buffalo_food");
+        public static final TagKey<Item> PORCUPINE_FOOD = tag("porcupine_food");
+        public static final TagKey<Item> OWL_FOOD = tag("owl_food");
 
         public static final TagKey<Item> RHINOCEROS_FOOD = tag("rhinoceros_food");
         public static final TagKey<Item> ORANGUTAN_FOOD = tag("orangutan_food");
@@ -136,6 +148,7 @@ public class OWTags {
         public static final TagKey<Item> GOBLIN_SHARK_FOOD = tag("goblin_shark_food");
         public static final TagKey<Item> ANGLERFISH_FOOD = tag("anglerfish_food");
         public static final TagKey<Item> BATHYNOME_FOOD = tag("bathynome_food");
+        public static final TagKey<Item> SPIDER_CRAB_FOOD = tag("spider_crab_food");
 
         public static final TagKey<Item> VULTURE_FOOD = tag("vulture_food");
         public static final TagKey<Item> TOUCAN_FOOD = tag("toucan_food");

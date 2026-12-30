@@ -24,4 +24,5 @@ public class OWEffects {
     public static final DeferredHolder<MobEffect, MobEffect> FRACTURE = MOB_EFFECTS.register("fracture", () -> new FractureEffect(MobEffectCategory.NEUTRAL, 0xefe5c9));
     public static final DeferredHolder<MobEffect, MobEffect> STUNNED = MOB_EFFECTS.register("stunned", () -> new StunnedEffect(MobEffectCategory.HARMFUL, 0xf2d35b));
     public static final DeferredHolder<MobEffect, MobEffect> TRANCE = MOB_EFFECTS.register("trance", () -> new TranceEffect(MobEffectCategory.HARMFUL, 0xf69e31));
+    public static final DeferredHolder<MobEffect, MobEffect> CHAMELEON_BALM = MOB_EFFECTS.register("chameleon_balm", () -> new ChameleonBalmEffect(MobEffectCategory.BENEFICIAL, 0xb4d354));
 }

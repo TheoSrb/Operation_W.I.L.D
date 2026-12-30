@@ -7,20 +7,37 @@ import net.minecraft.resources.ResourceLocation;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity;
 import net.tiew.operationWild.entity.client.layer.GoblinSharkLayer;
+import net.tiew.operationWild.entity.client.layer.OWInjuryLayer;
 import net.tiew.operationWild.entity.client.model.GoblinSharkModel;
+import net.tiew.operationWild.entity.variants.GoblinSharkVariant;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 public class GoblinSharkRenderer extends OWEntityRenderer<GoblinSharkEntity, GoblinSharkModel<GoblinSharkEntity>> {
 
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/goblin_shark/goblin_shark_default.png");
+    private static final Map<GoblinSharkVariant, ResourceLocation> TEXTURES = new EnumMap<>(GoblinSharkVariant.class);
+
+    static {
+        TEXTURES.put(GoblinSharkVariant.DEFAULT, tex("goblin_shark_default.png"));
+        TEXTURES.put(GoblinSharkVariant.GREY, tex("goblin_shark_grey.png"));
+        TEXTURES.put(GoblinSharkVariant.BROWN, tex("goblin_shark_brown.png"));
+        TEXTURES.put(GoblinSharkVariant.PINK, tex("goblin_shark_pink.png"));
+    }
+
+    private static ResourceLocation tex(String name) {
+        return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/goblin_shark/" + name);
+    }
 
     public GoblinSharkRenderer(EntityRendererProvider.Context context) {
         super(context, new GoblinSharkModel<>(context.bakeLayer(GoblinSharkModel.LAYER_LOCATION)), 0.9f);
         this.addLayer(new GoblinSharkLayer(this));
+        this.addLayer(new OWInjuryLayer<>(this, "goblin_shark"));
     }
 
     @Override
     public ResourceLocation getTextureLocation(GoblinSharkEntity shark) {
-        return TEXTURE;
+        return TEXTURES.get(shark.getVariant());
     }
 
     @Override

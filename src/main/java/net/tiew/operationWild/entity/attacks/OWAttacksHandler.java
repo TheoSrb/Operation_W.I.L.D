@@ -126,13 +126,27 @@ public class OWAttacksHandler {
     public static final int CASSOWARY_SECONDARY_ID = OWAttackIds.CASSOWARY_SECONDARY;
     public static final int CASSOWARY_ULTIMATE_ID = OWAttackIds.CASSOWARY_ULTIMATE;
     public static final int PRAYING_MANTIS_SECONDARY_ID = OWAttackIds.PRAYING_MANTIS_SECONDARY;
+    public static final int CENTIPEDE_SECONDARY_ID = OWAttackIds.CENTIPEDE_SECONDARY;
+    public static final int SPIDER_CRAB_SECONDARY_ID = OWAttackIds.SPIDER_CRAB_SECONDARY;
+    public static final int EMPEROR_SCORPION_SECONDARY_ID = OWAttackIds.EMPEROR_SCORPION_SECONDARY;
+    public static final int MOOSE_SECONDARY_ID = OWAttackIds.MOOSE_SECONDARY;
+    public static final int BUFFALO_SECONDARY_ID = OWAttackIds.BUFFALO_SECONDARY;
     public static final int PRAYING_MANTIS_ULTIMATE_ID = OWAttackIds.PRAYING_MANTIS_ULTIMATE;
+    public static final int CENTIPEDE_ULTIMATE_ID = OWAttackIds.CENTIPEDE_ULTIMATE;
+    public static final int SPIDER_CRAB_ULTIMATE_ID = OWAttackIds.SPIDER_CRAB_ULTIMATE;
+    public static final int EMPEROR_SCORPION_ULTIMATE_ID = OWAttackIds.EMPEROR_SCORPION_ULTIMATE;
+    public static final int MOOSE_ULTIMATE_ID = OWAttackIds.MOOSE_ULTIMATE;
+    public static final int BUFFALO_ULTIMATE_ID = OWAttackIds.BUFFALO_ULTIMATE;
     public static final int GOBLIN_SHARK_SECONDARY_ID = OWAttackIds.GOBLIN_SHARK_SECONDARY;
     public static final int GOBLIN_SHARK_ULTIMATE_ID = OWAttackIds.GOBLIN_SHARK_ULTIMATE;
     public static final int ANGLERFISH_SECONDARY_ID = OWAttackIds.ANGLERFISH_SECONDARY;
     public static final int ANGLERFISH_ULTIMATE_ID = OWAttackIds.ANGLERFISH_ULTIMATE;
     public static final int BATHYNOME_SECONDARY_ID = OWAttackIds.BATHYNOME_SECONDARY;
     public static final int BATHYNOME_ULTIMATE_ID = OWAttackIds.BATHYNOME_ULTIMATE;
+    public static final int PORCUPINE_SECONDARY_ID = OWAttackIds.PORCUPINE_SECONDARY;
+    public static final int OWL_SECONDARY_ID = OWAttackIds.OWL_SECONDARY;
+    public static final int PORCUPINE_ULTIMATE_ID = OWAttackIds.PORCUPINE_ULTIMATE;
+    public static final int OWL_ULTIMATE_ID = OWAttackIds.OWL_ULTIMATE;
 
 
     public static void register(Class<? extends OWEntity> entityClass, OWAttack attack) {
@@ -343,6 +357,31 @@ public class OWAttacksHandler {
         register(net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity.class, PrayingMantisAttacks.SECONDARY);
         register(net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity.class, PrayingMantisAttacks.ULTIMATE);
 
+        registerCardOrigin(net.tiew.operationWild.entity.animals.aquatic.SpiderCrabEntity.class, 0, 316);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.aquatic.SpiderCrabEntity.class, OWAttacksConstants.SpiderCrab.COMBO_CARD_TIMER);
+        register(net.tiew.operationWild.entity.animals.aquatic.SpiderCrabEntity.class, SpiderCrabAttacks.SECONDARY);
+        register(net.tiew.operationWild.entity.animals.aquatic.SpiderCrabEntity.class, SpiderCrabAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.terrestrial.CentipedeEntity.class, 0, 336);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.CentipedeEntity.class, OWAttacksConstants.Centipede.COMBO_CARD_TIMER);
+        register(net.tiew.operationWild.entity.animals.terrestrial.CentipedeEntity.class, CentipedeAttacks.SECONDARY);
+        register(net.tiew.operationWild.entity.animals.terrestrial.CentipedeEntity.class, CentipedeAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.terrestrial.EmperorScorpionEntity.class, 0, 356);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.EmperorScorpionEntity.class, OWAttacksConstants.EmperorScorpion.COMBO_CARD_TIMER);
+        register(net.tiew.operationWild.entity.animals.terrestrial.EmperorScorpionEntity.class, EmperorScorpionAttacks.SECONDARY);
+        register(net.tiew.operationWild.entity.animals.terrestrial.EmperorScorpionEntity.class, EmperorScorpionAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.terrestrial.MooseEntity.class, 0, 396);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.MooseEntity.class, OWAttacksConstants.Moose.COMBO_CARD_TIMER);
+        register(net.tiew.operationWild.entity.animals.terrestrial.MooseEntity.class, MooseAttacks.SECONDARY);
+        register(net.tiew.operationWild.entity.animals.terrestrial.MooseEntity.class, MooseAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.terrestrial.BuffaloEntity.class, 0, 436);
+        registerComboMaxTimer(net.tiew.operationWild.entity.animals.terrestrial.BuffaloEntity.class, OWAttacksConstants.Buffalo.COMBO_CARD_TIMER);
+        register(net.tiew.operationWild.entity.animals.terrestrial.BuffaloEntity.class, BuffaloAttacks.SECONDARY);
+        register(net.tiew.operationWild.entity.animals.terrestrial.BuffaloEntity.class, BuffaloAttacks.ULTIMATE);
+
         registerCardOrigin(net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity.class, 0, 256);
         registerComboMaxTimer(net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity.class, OWAttacksConstants.GoblinShark.COMBO_TIME_TO_HIT + 2);
         register(net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity.class, GoblinSharkAttacks.SECONDARY);
@@ -355,6 +394,14 @@ public class OWAttacksHandler {
         registerCardOrigin(net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity.class, -20, 296);
         register(net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity.class, BathynomeAttacks.SECONDARY);
         register(net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity.class, BathynomeAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.terrestrial.PorcupineEntity.class, -20, 376);
+        register(net.tiew.operationWild.entity.animals.terrestrial.PorcupineEntity.class, PorcupineAttacks.SECONDARY);
+        register(net.tiew.operationWild.entity.animals.terrestrial.PorcupineEntity.class, PorcupineAttacks.ULTIMATE);
+
+        registerCardOrigin(net.tiew.operationWild.entity.animals.flying.OwlEntity.class, -20, 416);
+        register(net.tiew.operationWild.entity.animals.flying.OwlEntity.class, OwlAttacks.SECONDARY);
+        register(net.tiew.operationWild.entity.animals.flying.OwlEntity.class, OwlAttacks.ULTIMATE);
     }
 
     public static List<OWAttack> getAttacks(Class<?> entityClass) {
@@ -842,6 +889,106 @@ public class OWAttacksHandler {
                 .withUnlockProgress(entity -> 0f);
     }
 
+    public static class SpiderCrabAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                SPIDER_CRAB_SECONDARY_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                SPIDER_CRAB_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
+    }
+
+    public static class CentipedeAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                CENTIPEDE_SECONDARY_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                CENTIPEDE_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
+    }
+
+    public static class EmperorScorpionAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                EMPEROR_SCORPION_SECONDARY_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                EMPEROR_SCORPION_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
+    }
+
+    public static class MooseAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                MOOSE_SECONDARY_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                MOOSE_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
+    }
+
+    public static class BuffaloAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                BUFFALO_SECONDARY_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                BUFFALO_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
+    }
+
     public static class GoblinSharkAttacks {
 
         public static final OWAttack SECONDARY = new OWAttack(
@@ -854,6 +1001,46 @@ public class OWAttacksHandler {
 
         public static final OWAttack ULTIMATE = new OWAttack(
                 GOBLIN_SHARK_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
+    }
+
+    public static class PorcupineAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                PORCUPINE_SECONDARY_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                PORCUPINE_ULTIMATE_ID,
+                OW_ATTACK_1,
+                0,
+                entity -> { },
+                0
+        ).withUnlockCondition(entity -> false)
+                .withUnlockProgress(entity -> 0f);
+    }
+
+    public static class OwlAttacks {
+
+        public static final OWAttack SECONDARY = new OWAttack(
+                OWL_SECONDARY_ID,
+                OW_ATTACK_0,
+                0,
+                entity -> { },
+                0
+        );
+
+        public static final OWAttack ULTIMATE = new OWAttack(
+                OWL_ULTIMATE_ID,
                 OW_ATTACK_1,
                 0,
                 entity -> { },

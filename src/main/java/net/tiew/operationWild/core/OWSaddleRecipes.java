@@ -12,6 +12,7 @@ import net.tiew.operationWild.entity.animals.aquatic.MantaEntity;
 import net.tiew.operationWild.entity.animals.aquatic.OarfishEntity;
 import net.tiew.operationWild.entity.animals.aquatic.OrcaEntity;
 import net.tiew.operationWild.entity.animals.aquatic.WalrusEntity;
+import net.tiew.operationWild.entity.animals.aquatic.SpiderCrabEntity;
 import net.tiew.operationWild.entity.animals.aquatic.WhaleEntity;
 import net.tiew.operationWild.entity.animals.flying.CondorEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.BoaEntity;
@@ -24,6 +25,10 @@ import net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.LionEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity;
+import net.tiew.operationWild.entity.animals.terrestrial.CentipedeEntity;
+import net.tiew.operationWild.entity.animals.terrestrial.EmperorScorpionEntity;
+import net.tiew.operationWild.entity.animals.terrestrial.MooseEntity;
+import net.tiew.operationWild.entity.animals.terrestrial.BuffaloEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.TigerEntity;
 import net.tiew.operationWild.item.OWItems;
@@ -224,7 +229,42 @@ public final class OWSaddleRecipes {
                         List.of(OWSaddleRecipe.Need.of(OWItems.VERY_THICK_LEATHER, 5),
                                 OWSaddleRecipe.Need.of(Items.IRON_INGOT, 20),
                                 OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 52),
-                                OWSaddleRecipe.Need.of(OWItems.CHITIN, 16)))
+                                OWSaddleRecipe.Need.of(OWItems.CHITIN, 16))),
+
+                new OWSaddleRecipe("spider_crab", "entity.ow.spider_crab", OWItems.SPIDER_CRAB_SADDLE,
+                        SpiderCrabEntity.TAMING_EXPERIENCE, SpiderCrabEntity.ENTITY_COLOR,
+                        List.of(OWSaddleRecipe.Need.of(Items.LEATHER, 14),
+                                OWSaddleRecipe.Need.of(Items.IRON_INGOT, 7),
+                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 20),
+                                OWSaddleRecipe.Need.of(OWItems.CHITIN, 8))),
+
+                new OWSaddleRecipe("centipede", "entity.ow.centipede", OWItems.CENTIPEDE_SADDLE,
+                        CentipedeEntity.TAMING_EXPERIENCE, CentipedeEntity.ENTITY_COLOR,
+                        List.of(OWSaddleRecipe.Need.of(Items.LEATHER, 16),
+                                OWSaddleRecipe.Need.of(Items.IRON_INGOT, 8),
+                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 22),
+                                OWSaddleRecipe.Need.of(OWItems.CHITIN, 12))),
+
+                new OWSaddleRecipe("emperor_scorpion", "entity.ow.emperor_scorpion", OWItems.EMPEROR_SCORPION_SADDLE,
+                        EmperorScorpionEntity.TAMING_EXPERIENCE, EmperorScorpionEntity.ENTITY_COLOR,
+                        List.of(OWSaddleRecipe.Need.of(Items.LEATHER, 14),
+                                OWSaddleRecipe.Need.of(Items.IRON_INGOT, 8),
+                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 18),
+                                OWSaddleRecipe.Need.of(OWItems.CHITIN, 10))),
+
+                new OWSaddleRecipe("buffalo", "entity.ow.buffalo", OWItems.BUFFALO_SADDLE,
+                        BuffaloEntity.TAMING_EXPERIENCE, BuffaloEntity.ENTITY_COLOR,
+                        List.of(OWSaddleRecipe.Need.of(OWItems.THICK_LEATHER, 8),
+                                OWSaddleRecipe.Need.of(Items.IRON_INGOT, 14),
+                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 27),
+                                OWSaddleRecipe.Need.of(Items.SHIELD, 1))),
+
+                new OWSaddleRecipe("moose", "entity.ow.moose", OWItems.MOOSE_SADDLE,
+                        MooseEntity.TAMING_EXPERIENCE, MooseEntity.ENTITY_COLOR,
+                        List.of(OWSaddleRecipe.Need.of(OWItems.THICK_LEATHER, 6),
+                                OWSaddleRecipe.Need.of(Items.IRON_INGOT, 10),
+                                OWSaddleRecipe.Need.of(OWItems.PLANT_FIBER, 24),
+                                OWSaddleRecipe.Need.of(OWItems.MOOSE_ANTLER, 2)))
         );
     }
 }

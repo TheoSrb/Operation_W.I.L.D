@@ -9,7 +9,8 @@
     "minecraft:deep_lukewarm_ocean",
     "minecraft:warm_ocean",
     "minecraft:frozen_ocean",
-    "minecraft:deep_frozen_ocean"
+    "minecraft:deep_frozen_ocean",
+    "ow:iceberg_sea"
   ],
   "spawners": {
     "type": "ow:jellyfish",

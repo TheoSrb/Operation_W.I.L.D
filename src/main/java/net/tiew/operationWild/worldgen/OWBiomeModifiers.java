@@ -15,6 +15,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.MobSpawnSettings;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.neoforged.neoforge.common.world.BiomeModifier;
@@ -25,8 +26,10 @@ import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.worldgen.biome.OWBiomes;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 public class OWBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_JADE_ORE = registerKey("add_jade_ore");
@@ -49,6 +52,19 @@ public class OWBiomeModifiers {
     private static SpawnRule rule(String name, Supplier<? extends EntityType<?>> entity, OWSpawnRarity rarity, int weight, int chunkOneIn,
                                   int minCount, int maxCount, ResourceKey<Biome>... biomes) {
         return new SpawnRule(registerKey(name), entity, List.of(biomes), rarity, weight, chunkOneIn, minCount, maxCount);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static final ResourceKey<Biome>[] SCORPION_BIOMES = new ResourceKey[]{Biomes.DESERT, Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS};
+
+    @SafeVarargs
+    private static SpawnRule caveRule(String name, Supplier<? extends EntityType<?>> entity, OWSpawnRarity rarity, int weight, int chunkOneIn, ResourceKey<Biome>... excluded) {
+        List<ResourceKey<Biome>> caves = Stream.concat(MultiNoiseBiomeSourceParameterList.Preset.OVERWORLD.usedBiomes(), Stream.of(
+                OWBiomes.REDWOOD_FOREST_BIOME, OWBiomes.CANOPY_RAINFOREST_BIOME, OWBiomes.CYPRESS_MARSH_BIOME, OWBiomes.BAOBAB_SAVANNA_BIOME,
+                OWBiomes.FLOODPLAIN_BIOME, OWBiomes.LAVENDER_FIELDS_BIOME, OWBiomes.TEMPERATE_PRAIRIE_BIOME, OWBiomes.KARST_SPIRES_BIOME,
+                OWBiomes.VOLCANIC_ARCHIPELAGO_BIOME, OWBiomes.ALPINE_FOREST_BIOME, OWBiomes.OASIS_BIOME))
+                .filter(biome -> !List.of(excluded).contains(biome)).distinct().sorted(Comparator.comparing(ResourceKey::location)).toList();
+        return new SpawnRule(registerKey(name), entity, caves, rarity, weight, chunkOneIn, 1, 1);
     }
 
     public static final List<SpawnRule> SPAWN_RULES = List.of(
@@ -75,10 +91,10 @@ public class OWBiomeModifiers {
             rule("spawn_kodiak_2", OWEntityRegistry.KODIAK, OWSpawnRarity.RARE, 2, 2, 1, 1, OWBiomes.ALPINE_FOREST_BIOME),
             rule("spawn_lion", OWEntityRegistry.LION, OWSpawnRarity.RARE, 5, 10, 3, 5, OWBiomes.TEMPERATE_PRAIRIE_BIOME),
             rule("spawn_walrus_1", OWEntityRegistry.WALRUS, OWSpawnRarity.MODERATE, 2, 11, 2, 4, Biomes.FROZEN_OCEAN),
-            rule("spawn_walrus_2", OWEntityRegistry.WALRUS, OWSpawnRarity.MODERATE, 3, 10, 2, 4, Biomes.DEEP_FROZEN_OCEAN),
+            rule("spawn_walrus_2", OWEntityRegistry.WALRUS, OWSpawnRarity.MODERATE, 3, 10, 2, 4, Biomes.DEEP_FROZEN_OCEAN, OWBiomes.ICEBERG_SEA_BIOME),
             rule("spawn_orangutan", OWEntityRegistry.ORANGUTAN, OWSpawnRarity.RARE, 5, 2, 1, 1, OWBiomes.CANOPY_RAINFOREST_BIOME),
             rule("spawn_orca_1", OWEntityRegistry.ORCA, OWSpawnRarity.VERY_RARE, 1, 85, 1, 2, Biomes.DEEP_COLD_OCEAN),
-            rule("spawn_orca_2", OWEntityRegistry.ORCA, OWSpawnRarity.VERY_RARE, 1, 17, 1, 2, Biomes.DEEP_FROZEN_OCEAN),
+            rule("spawn_orca_2", OWEntityRegistry.ORCA, OWSpawnRarity.VERY_RARE, 1, 17, 1, 2, Biomes.DEEP_FROZEN_OCEAN, OWBiomes.ICEBERG_SEA_BIOME),
             rule("spawn_red_panda_1", OWEntityRegistry.RED_PANDA, OWSpawnRarity.MODERATE, 5, 1, 1, 1, OWBiomes.CANOPY_RAINFOREST_BIOME),
             rule("spawn_red_panda_2", OWEntityRegistry.RED_PANDA, OWSpawnRarity.MODERATE, 8, 1, 1, 1, Biomes.JUNGLE),
             rule("spawn_red_panda_3", OWEntityRegistry.RED_PANDA, OWSpawnRarity.MODERATE, 13, 1, 1, 1, Biomes.BAMBOO_JUNGLE),
@@ -86,6 +102,12 @@ public class OWBiomeModifiers {
             rule("spawn_peacock_2", OWEntityRegistry.PEACOCK, OWSpawnRarity.RARE, 2, 5, 1, 3, Biomes.CHERRY_GROVE),
             rule("spawn_sloth_1", OWEntityRegistry.SLOTH, OWSpawnRarity.RARE, 4, 1, 1, 1, Biomes.JUNGLE),
             rule("spawn_sloth_2", OWEntityRegistry.SLOTH, OWSpawnRarity.RARE, 5, 2, 1, 1, OWBiomes.CANOPY_RAINFOREST_BIOME),
+            rule("spawn_buffalo_1", OWEntityRegistry.BUFFALO, OWSpawnRarity.MODERATE, 4, 1, 3, 5, Biomes.SAVANNA, Biomes.WINDSWEPT_SAVANNA, OWBiomes.BAOBAB_SAVANNA_BIOME),
+            rule("spawn_buffalo_2", OWEntityRegistry.BUFFALO, OWSpawnRarity.MODERATE, 5, 1, 3, 5, Biomes.SAVANNA_PLATEAU),
+            rule("spawn_buffalo_3", OWEntityRegistry.BUFFALO, OWSpawnRarity.MODERATE, 1, 1, 3, 5, OWBiomes.TEMPERATE_PRAIRIE_BIOME),
+            rule("spawn_moose_1", OWEntityRegistry.MOOSE, OWSpawnRarity.MODERATE, 4, 1, 1, 2, Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA),
+            rule("spawn_moose_2", OWEntityRegistry.MOOSE, OWSpawnRarity.RARE, 2, 1, 1, 2, Biomes.SNOWY_TAIGA),
+            rule("spawn_moose_3", OWEntityRegistry.MOOSE, OWSpawnRarity.MODERATE, 4, 2, 1, 2, OWBiomes.ALPINE_FOREST_BIOME),
             rule("spawn_rhinoceros_1", OWEntityRegistry.RHINOCEROS, OWSpawnRarity.MODERATE, 4, 1, 2, 4, Biomes.SAVANNA),
             rule("spawn_rhinoceros_2", OWEntityRegistry.RHINOCEROS, OWSpawnRarity.RARE, 2, 1, 2, 4, OWBiomes.BAOBAB_SAVANNA_BIOME),
             rule("spawn_tarantula_1", OWEntityRegistry.TARANTULA, OWSpawnRarity.RARE, 4, 1, 1, 1, Biomes.JUNGLE),
@@ -109,11 +131,14 @@ public class OWBiomeModifiers {
             rule("spawn_tiger_1", OWEntityRegistry.TIGER, OWSpawnRarity.RARE, 4, 1, 1, 1, Biomes.JUNGLE),
             rule("spawn_tiger_2", OWEntityRegistry.TIGER, OWSpawnRarity.VERY_RARE, 10, 4, 1, 1, Biomes.BAMBOO_JUNGLE),
             rule("spawn_toucan", OWEntityRegistry.TOUCAN, OWSpawnRarity.MODERATE, 5, 1, 1, 1, OWBiomes.CANOPY_RAINFOREST_BIOME),
+            rule("spawn_owl_1", OWEntityRegistry.OWL, OWSpawnRarity.RARE, 2, 1, 1, 1, Biomes.TAIGA, Biomes.SNOWY_TAIGA),
+            rule("spawn_owl_2", OWEntityRegistry.OWL, OWSpawnRarity.RARE, 3, 2, 1, 1, Biomes.FOREST),
+            rule("spawn_owl_3", OWEntityRegistry.OWL, OWSpawnRarity.RARE, 2, 2, 1, 1, OWBiomes.ALPINE_FOREST_BIOME),
             rule("spawn_vulture_1", OWEntityRegistry.VULTURE, OWSpawnRarity.RARE, 7, 5, 1, 3, Biomes.BADLANDS, Biomes.ERODED_BADLANDS),
             rule("spawn_vulture_2", OWEntityRegistry.VULTURE, OWSpawnRarity.RARE, 10, 7, 1, 3, Biomes.WOODED_BADLANDS),
-            rule("spawn_whale", OWEntityRegistry.WHALE, OWSpawnRarity.RARE, 3, 12, 1, 3, Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_FROZEN_OCEAN),
+            rule("spawn_whale", OWEntityRegistry.WHALE, OWSpawnRarity.RARE, 3, 12, 1, 3, Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_FROZEN_OCEAN, OWBiomes.ICEBERG_SEA_BIOME),
             rule("spawn_colossal_squid", OWEntityRegistry.COLOSSAL_SQUID, OWSpawnRarity.RARE, 3, 24, 1, 1, OWBiomes.BIOLOGICAL_ABYSS_BIOME, OWBiomes.OIL_ABYSS_BIOME),
-            rule("spawn_jellyfish", OWEntityRegistry.JELLYFISH, OWSpawnRarity.COMMON, 6, 3, 3, 6, Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN),
+            rule("spawn_jellyfish", OWEntityRegistry.JELLYFISH, OWSpawnRarity.COMMON, 6, 3, 3, 6, Biomes.OCEAN, Biomes.DEEP_OCEAN, Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN, OWBiomes.ICEBERG_SEA_BIOME),
             rule("spawn_oarfish", OWEntityRegistry.OARFISH, OWSpawnRarity.MODERATE, 4, 6, 1, 1, OWBiomes.SCARLET_OCEAN_BIOME),
             rule("spawn_manta", OWEntityRegistry.MANTA, OWSpawnRarity.COMMON, 6, 3, 1, 2, Biomes.WARM_OCEAN, Biomes.LUKEWARM_OCEAN),
             rule("spawn_hammerhead_shark", OWEntityRegistry.HAMMERHEAD_SHARK, OWSpawnRarity.RARE, 3, 12, 1, 1, Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_COLD_OCEAN),
@@ -121,7 +146,11 @@ public class OWBiomeModifiers {
             rule("spawn_goblin_shark_2", OWEntityRegistry.GOBLIN_SHARK, OWSpawnRarity.RARE, 3, 12, 1, 1, OWBiomes.OIL_ABYSS_BIOME),
             rule("spawn_goblin_shark_3", OWEntityRegistry.GOBLIN_SHARK, OWSpawnRarity.VERY_RARE, 2, 24, 1, 1, OWBiomes.INCANDESCENT_ABYSS_BIOME),
             rule("spawn_anglerfish", OWEntityRegistry.ANGLERFISH, OWSpawnRarity.MODERATE, 5, 3, 1, 2, OWBiomes.BIOLOGICAL_ABYSS_BIOME, OWBiomes.OIL_ABYSS_BIOME, OWBiomes.INCANDESCENT_ABYSS_BIOME),
-            rule("spawn_bathynome", OWEntityRegistry.BATHYNOME, OWSpawnRarity.COMMON, 12, 1, 1, 3, OWBiomes.BIOLOGICAL_ABYSS_BIOME, OWBiomes.OIL_ABYSS_BIOME, OWBiomes.INCANDESCENT_ABYSS_BIOME));
+            rule("spawn_spider_crab", OWEntityRegistry.SPIDER_CRAB, OWSpawnRarity.COMMON, 10, 1, 1, 2, OWBiomes.SCARLET_OCEAN_BIOME),
+            rule("spawn_bathynome", OWEntityRegistry.BATHYNOME, OWSpawnRarity.COMMON, 12, 1, 1, 3, OWBiomes.BIOLOGICAL_ABYSS_BIOME, OWBiomes.OIL_ABYSS_BIOME, OWBiomes.INCANDESCENT_ABYSS_BIOME),
+            caveRule("spawn_centipede", OWEntityRegistry.CENTIPEDE, OWSpawnRarity.MODERATE, 8, 3),
+            rule("spawn_emperor_scorpion_1", OWEntityRegistry.EMPEROR_SCORPION, OWSpawnRarity.COMMON, 10, 1, 1, 1, SCORPION_BIOMES),
+            caveRule("spawn_emperor_scorpion_2", OWEntityRegistry.EMPEROR_SCORPION, OWSpawnRarity.RARE, 4, 6, SCORPION_BIOMES));
 
     public static boolean passesChunkFilter(EntityType<?> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos) {
         if (spawnType != MobSpawnType.NATURAL && spawnType != MobSpawnType.CHUNK_GENERATION) return true;

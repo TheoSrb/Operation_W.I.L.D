@@ -43,6 +43,11 @@ public class AnimalSoulItem extends Item {
             case "komodo_dragon" -> 0x706964;
             case "cassowary" -> 0x474C57;
             case "praying_mantis" -> 0x7FAE58;
+            case "centipede" -> 0x8F5943;
+            case "spider_crab" -> 0xE6682E;
+            case "emperor_scorpion" -> 0x3B3545;
+            case "moose" -> 0x6B4E47;
+            case "buffalo" -> 0x4B4044;
             case "rhinoceros" -> 0x6F7680;
             case "walrus" -> 0x915C48;
             case "vulture" -> 0x694235;
@@ -57,6 +62,8 @@ public class AnimalSoulItem extends Item {
             case "anglerfish" -> 0x6B4A3E;
             case "bathynome" -> 0x9A7F70;
             case "sloth" -> 0x756657;
+            case "porcupine" -> 0x5A4348;
+            case "owl" -> 0x875638;
             case "hammerhead_shark" -> 0x767265;
             default -> 0xFFFFFF;
         };

@@ -80,6 +80,9 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
         this.add(OWBlocks.DEEPSLATE_TOPAZ_ORE.get(), block -> createMultipleOreDrops(OWBlocks.DEEPSLATE_TOPAZ_ORE.get(), OWItems.TOPAZ.get(), 1, 1));
 
         dropSelf(OWBlocks.STEEL_BLOCK.get());
+        dropSelf(OWBlocks.FIRN.get());
+        dropWhenSilkTouch(OWBlocks.ICICLE.get());
+        this.add(OWBlocks.GLOWING_FROST.get(), block -> createMultifaceBlockDrops(block, HAS_SHEARS));
         dropSelf(OWBlocks.DEPLETED_OIL_DEPOSIT.get());
         dropSelf(OWBlocks.MIDNIGHT_ROCK.get());
         dropSelf(OWBlocks.SCORCHED_ROCK.get());
@@ -102,6 +105,27 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
         this.add(OWBlocks.OIL_DEPOSIT.get(), block -> LootTable.lootTable().withPool(net.minecraft.world.level.storage.loot.LootPool.lootPool().add(LootItem.lootTableItem(OWItems.CRUDE_OIL.get())
                 .apply(ApplyBonusCount.addUniformBonusCount(this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE))))));
         dropSelf(OWBlocks.SADDLER.get());
+        dropSelf(OWBlocks.SUBMARINE_SHIPYARD.get());
+        dropSelf(OWBlocks.SUBMARINE_UPGRADE_TABLE.get());
+        dropSelf(OWBlocks.CORRODED_STEEL_PLATING.get());
+        dropSelf(OWBlocks.CORRODED_STEEL_FLOOR.get());
+        dropSelf(OWBlocks.CORRODED_STEEL_FLOOR_STAIRS.get());
+        dropSelf(OWBlocks.CORRODED_STEEL_BEAM.get());
+        dropSelf(OWBlocks.CORRODED_STEEL_GRATE.get());
+        dropSelf(OWBlocks.CORRODED_STEEL_LAMP.get());
+        dropSelf(OWBlocks.PATINATED_STEEL_PLATING.get());
+        dropSelf(OWBlocks.PATINATED_STEEL_FLOOR.get());
+        dropSelf(OWBlocks.PATINATED_STEEL_FLOOR_STAIRS.get());
+        dropSelf(OWBlocks.PATINATED_STEEL_BEAM.get());
+        dropSelf(OWBlocks.PATINATED_STEEL_GRATE.get());
+        dropSelf(OWBlocks.PATINATED_STEEL_LAMP.get());
+        dropSelf(OWBlocks.SEATITAN_WRECK_ARM.get());
+        dropSelf(OWBlocks.SEATITAN_WRECK_LEG.get());
+        dropSelf(OWBlocks.SEATITAN_WRECK_TORSO.get());
+        dropSelf(OWBlocks.SEATITAN_WRECK_HUSK.get());
+        dropOther(OWBlocks.SEABUG_WRECK_COCKPIT.get(), net.tiew.operationWild.item.OWItems.SEABUG_COCKPIT.get());
+        dropOther(OWBlocks.SEABUG_WRECK_HULL.get(), net.tiew.operationWild.item.OWItems.SEABUG_HULL.get());
+        dropOther(OWBlocks.SEABUG_WRECK_PORTHOLE.get(), net.tiew.operationWild.item.OWItems.SEABUG_PORTHOLE.get());
         dropSelf(OWBlocks.DNA_ANALYSER.get());
 
 
@@ -307,6 +331,9 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
         this.add(OWBlocks.COOKED_MEAT_BLOCK.get(), this::intactMeat);
 
         dropSelf(OWBlocks.BEAR_TRAP.get());
+        this.add(OWBlocks.TIGER_RUG.get(), block -> createSinglePropConditionTable(block, net.tiew.operationWild.block.custom.HideRugBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
+        this.add(OWBlocks.LION_RUG.get(), block -> createSinglePropConditionTable(block, net.tiew.operationWild.block.custom.HideRugBlock.PART, net.minecraft.world.level.block.state.properties.BedPart.HEAD));
+        OWBlocks.TERRARIUMS.forEach(terrarium -> dropSelf(terrarium.get()));
 
         this.add(OWBlocks.ANIMAL_CARCASS.get(), block -> createMultipleOreDrops(OWBlocks.ANIMAL_CARCASS.get(), Items.BONE, 1, 3));
 
@@ -335,6 +362,7 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
         this.add(OWBlocks.TALL_PURPLE_ALGAE.get(), createDoublePlantShearsDrop(OWBlocks.PURPLE_ALGAE.get()));
         this.add(OWBlocks.POTTED_LAVENDER.get(), createPotFlowerItemTable(OWBlocks.LAVENDER.get()));
         this.add(OWBlocks.POTTED_CAMELLIA.get(), createPotFlowerItemTable(OWBlocks.CAMELLIA.get()));
+        OWBlocks.POTTED_SEA_PLANTS.values().forEach(pot -> dropPottedContents(pot.get()));
 
         this.add(OWBlocks.SAVAGE_BERRY_BUSH.get(), block -> berryBush(block, OWItems.SAVAGE_BERRIES.get()));
         this.add(OWBlocks.ALPINE_BERRY_BUSH.get(), block -> berryBush(block, OWItems.ALPINE_BERRIES.get()));

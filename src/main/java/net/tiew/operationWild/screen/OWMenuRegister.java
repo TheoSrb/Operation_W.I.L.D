@@ -36,6 +36,12 @@ public class OWMenuRegister {
                     FeatureFlags.VANILLA_SET
             ));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<net.tiew.operationWild.screen.shipyard.ShipyardMenu>> SHIPYARD_MENU =
+            MENUS.register("shipyard_menu", () -> new MenuType<>(net.tiew.operationWild.screen.shipyard.ShipyardMenu::new, FeatureFlags.VANILLA_SET));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<net.tiew.operationWild.screen.upgrade.UpgradeTableMenu>> UPGRADE_TABLE_MENU =
+            MENUS.register("upgrade_table_menu", () -> new MenuType<>(net.tiew.operationWild.screen.upgrade.UpgradeTableMenu::new, FeatureFlags.VANILLA_SET));
+
     public static void register(IEventBus eventBus) {
         MENUS.register(eventBus);
     }

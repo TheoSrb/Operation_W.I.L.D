@@ -82,6 +82,20 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
                 new String[]{"TT", "FL"}, 'T', OWItems.CHAMELEON_TONGUE.get(), 'F', fiber, 'L', thickLeather);
         shaped(output, RecipeCategory.TOOLS, OWItems.NIGHT_VISION_BINOCULARS.get(), 1, OWItems.OWL_EYE.get(), "",
                 new String[]{"O O", "PFP", "G G"}, 'O', OWItems.OWL_EYE.get(), 'P', ItemTags.PLANKS, 'F', fiber, 'G', Items.GLASS);
+        shaped(output, RecipeCategory.COMBAT, OWItems.SKINNING_KNIFE.get(), 1, OWItems.SCAVENGER_BEAK.get(), "",
+                new String[]{"  B", " F ", "*  "}, 'B', OWItems.SCAVENGER_BEAK.get(), 'F', fiber, '*', Items.STICK);
+        shaped(output, RecipeCategory.TOOLS, OWItems.GRAPPLING_HOOK.get(), 1, OWItems.HOOKED_TENTACLE.get(), "",
+                new String[]{"FF ", "FTC", " C "}, 'F', fiber, 'T', OWItems.HOOKED_TENTACLE.get(), 'C', OWItems.FELINE_CLAW.get());
+        shaped(output, RecipeCategory.TOOLS, OWItems.BURROWER_CLAWS.get(), 1, OWItems.MOLE_CLAW.get(), "",
+                new String[]{"GGG", "LFL"}, 'G', OWItems.MOLE_CLAW.get(), 'L', thickLeather, 'F', fiber);
+        shaped(output, RecipeCategory.COMBAT, OWItems.KANGAROO_BOOTS.get(), 1, OWItems.KANGAROO_FOOT.get(), "",
+                new String[]{"L L", "PFP"}, 'L', thickLeather, 'P', OWItems.KANGAROO_FOOT.get(), 'F', fiber);
+        shaped(output, RecipeCategory.TOOLS, OWItems.CHAMELEON_BALM.get(), 2, OWItems.CHAMELEON_ESSENCE.get(), "",
+                new String[]{" F ", "LEL"}, 'F', fiber, 'L', Items.LEATHER, 'E', OWItems.CHAMELEON_ESSENCE.get());
+        shaped(output, RecipeCategory.TOOLS, OWItems.ABYSSAL_LANTERN.get(), 1, OWItems.ANGLERFISH_LANTERN.get(), "",
+                new String[]{"SS", "LF", " *"}, 'S', OWItems.STEEL_INGOT.get(), 'L', OWItems.ANGLERFISH_LANTERN.get(), 'F', fiber, '*', Items.STICK);
+        shaped(output, RecipeCategory.TOOLS, OWItems.TOUCAN_FLUTE.get(), 1, OWItems.TOUCAN_BEAK.get(), "",
+                new String[]{"BB", "FF"}, 'B', OWItems.TOUCAN_BEAK.get(), 'F', fiber);
 
         shaped(output, RecipeCategory.TRANSPORTATION, OWItems.GIRAFFE_PLATFORM.get(), 1, OWItems.GIRAFFE_SADDLE.get(), "",
                 new String[]{"FSF", "PPP", "T T"}, 'F', fiber, 'S', OWItems.GIRAFFE_SADDLE.get(), 'P', ItemTags.PLANKS, 'T', thickLeather);
@@ -394,13 +408,43 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
 
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, OWBlocks.BEAR_TRAP.get())
-                .pattern("   ")
                 .pattern("TTT")
-                .pattern("IRI")
+                .pattern("LFL")
                 .define('T', OWItems.PREDATOR_TOOTH.get())
-                .define('I', Items.IRON_INGOT)
-                .define('R', Items.REDSTONE)
+                .define('L', ItemTags.LOGS)
+                .define('F', OWItems.PLANT_FIBER.get())
                 .unlockedBy(getHasName(OWItems.PREDATOR_TOOTH.get()), has(OWItems.PREDATOR_TOOTH.get())).save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, OWBlocks.TIGER_RUG.get())
+                .pattern("FTF")
+                .pattern(" F ")
+                .pattern("F F")
+                .define('F', OWItems.TIGER_FUR.get())
+                .define('T', OWItems.PREDATOR_TOOTH.get())
+                .unlockedBy(getHasName(OWItems.TIGER_FUR.get()), has(OWItems.TIGER_FUR.get())).save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, OWBlocks.LION_RUG.get())
+                .pattern("FTF")
+                .pattern(" F ")
+                .pattern("F F")
+                .define('F', OWItems.LION_FUR.get())
+                .define('T', OWItems.PREDATOR_TOOTH.get())
+                .unlockedBy(getHasName(OWItems.LION_FUR.get()), has(OWItems.LION_FUR.get())).save(recipeOutput);
+
+        OWBlocks.TERRARIUMS.forEach(terrarium -> {
+            String planksName = terrarium.getId().getPath().replace("_terrarium", "_planks");
+            net.minecraft.world.item.Item planks = net.minecraft.core.registries.BuiltInRegistries.ITEM
+                    .getOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(net.tiew.operationWild.OperationWild.MOD_ID, planksName))
+                    .orElseGet(() -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.withDefaultNamespace(planksName)).orElseThrow());
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, terrarium.get(), 2)
+                    .pattern("GGG")
+                    .pattern("G G")
+                    .pattern("PPP")
+                    .define('G', Items.GLASS)
+                    .define('P', planks)
+                    .group("terrarium")
+                    .unlockedBy(getHasName(Items.GLASS), has(Items.GLASS)).save(recipeOutput);
+        });
 
 
 
@@ -617,6 +661,51 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .define('C', Blocks.CRAFTING_TABLE)
                 .unlockedBy(getHasName(Items.SADDLE), has(Items.SADDLE)).save(recipeOutput);
 
+        net.minecraft.data.recipes.ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, OWItems.STEEL_INGOT.get(), 1)
+                .requires(net.minecraft.world.item.crafting.Ingredient.of(
+                        OWBlocks.CORRODED_STEEL_PLATING.get(),
+                        OWBlocks.CORRODED_STEEL_FLOOR.get(),
+                        OWBlocks.CORRODED_STEEL_FLOOR_STAIRS.get(),
+                        OWBlocks.CORRODED_STEEL_BEAM.get(),
+                        OWBlocks.CORRODED_STEEL_GRATE.get(),
+                        OWBlocks.CORRODED_STEEL_LAMP.get(),
+                        OWBlocks.PATINATED_STEEL_PLATING.get(),
+                        OWBlocks.PATINATED_STEEL_FLOOR.get(),
+                        OWBlocks.PATINATED_STEEL_FLOOR_STAIRS.get(),
+                        OWBlocks.PATINATED_STEEL_BEAM.get(),
+                        OWBlocks.PATINATED_STEEL_GRATE.get(),
+                        OWBlocks.PATINATED_STEEL_LAMP.get()), 9)
+                .unlockedBy("has_wreck_steel", has(OWBlocks.CORRODED_STEEL_PLATING.get()))
+                .save(recipeOutput, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ow", "steel_ingot_from_wreck"));
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, OWItems.STEEL_INGOT.get(), 1)
+                .requires(OWBlocks.SEATITAN_WRECK_ARM.get())
+                .unlockedBy("has_seatitan_wreck", has(OWBlocks.SEATITAN_WRECK_ARM.get()))
+                .save(recipeOutput, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ow", "steel_ingot_from_seatitan_arm"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, OWItems.STEEL_INGOT.get(), 1)
+                .requires(OWBlocks.SEATITAN_WRECK_LEG.get())
+                .unlockedBy("has_seatitan_wreck", has(OWBlocks.SEATITAN_WRECK_LEG.get()))
+                .save(recipeOutput, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ow", "steel_ingot_from_seatitan_leg"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, OWItems.STEEL_INGOT.get(), 2)
+                .requires(OWBlocks.SEATITAN_WRECK_TORSO.get())
+                .unlockedBy("has_seatitan_wreck", has(OWBlocks.SEATITAN_WRECK_TORSO.get()))
+                .save(recipeOutput, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ow", "steel_ingot_from_seatitan_torso"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, OWItems.STEEL_INGOT.get(), 3)
+                .requires(OWBlocks.SEATITAN_WRECK_HUSK.get())
+                .unlockedBy("has_seatitan_wreck", has(OWBlocks.SEATITAN_WRECK_HUSK.get()))
+                .save(recipeOutput, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ow", "steel_ingot_from_seatitan_husk"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, OWBlocks.SUBMARINE_SHIPYARD.get(), 1)
+                .pattern("SSS")
+                .pattern("PBP")
+                .pattern("LCL")
+                .define('S', OWBlocks.STEEL_BLOCK.get())
+                .define('P', Items.PISTON)
+                .define('B', OWItems.SHIPYARD_BLUEPRINT.get())
+                .define('L', OWItems.BIOLUMINESCENT_BULB.get())
+                .define('C', Blocks.CRAFTING_TABLE)
+                .unlockedBy(getHasName(OWItems.SHIPYARD_BLUEPRINT.get()), has(OWItems.SHIPYARD_BLUEPRINT.get())).save(recipeOutput);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, OWItems.SEABUG.get(), 1)
                 .pattern("  P")
                 .pattern(" C ")
@@ -797,6 +886,21 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
                         RecipeCategory.FOOD, OWItems.COOKED_RHINOCEROS.get(), 0.35F, 600)
                 .unlockedBy(getHasName(OWItems.RAW_RHINOCEROS.get()), has(OWItems.RAW_RHINOCEROS.get()))
                 .save(recipeOutput, OperationWild.MOD_ID + ":cooked_rhinoceros_from_campfire_cooking");
+
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_MOOSE.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_MOOSE.get(), 0.35F, 200)
+                .unlockedBy(getHasName(OWItems.RAW_MOOSE.get()), has(OWItems.RAW_MOOSE.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_moose_from_smelting");
+
+        SimpleCookingRecipeBuilder.smoking(Ingredient.of(OWItems.RAW_MOOSE.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_MOOSE.get(), 0.35F, 100)
+                .unlockedBy(getHasName(OWItems.RAW_MOOSE.get()), has(OWItems.RAW_MOOSE.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_moose_from_smoking");
+
+        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(OWItems.RAW_MOOSE.get()),
+                        RecipeCategory.FOOD, OWItems.COOKED_MOOSE.get(), 0.35F, 600)
+                .unlockedBy(getHasName(OWItems.RAW_MOOSE.get()), has(OWItems.RAW_MOOSE.get()))
+                .save(recipeOutput, OperationWild.MOD_ID + ":cooked_moose_from_campfire_cooking");
 
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(OWItems.RAW_LION.get()),
                         RecipeCategory.FOOD, OWItems.COOKED_LION.get(), 0.35F, 200)

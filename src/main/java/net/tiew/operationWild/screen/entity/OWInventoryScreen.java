@@ -109,7 +109,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
 
     /** Ligne des dégâts remplacée par la Puissance de Soin sur une espèce qui ne frappe pas. */
     private boolean isHealer() {
-        return entity instanceof net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity;
+        return entity instanceof net.tiew.operationWild.entity.IOWHealPower;
     }
 
     private static int statRowY(int row) {
@@ -122,7 +122,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
         return switch (row) {
             case 0 -> OWUtils.aboveSpeciesAverage(this.entity, Attributes.MAX_HEALTH, this.entity.getMaxHealth());
             case 1 -> isHealer()
-                    ? OWUtils.aboveHealPowerAverage((net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity) this.entity)
+                    ? OWUtils.aboveHealPowerAverage((net.tiew.operationWild.entity.IOWHealPower) this.entity)
                     : OWUtils.aboveSpeciesAverage(this.entity, Attributes.ATTACK_DAMAGE, this.entity.getDamageToClient());
             case 2 -> OWUtils.aboveSpeciesAverage(this.entity, Attributes.MOVEMENT_SPEED, this.entity.getSpeed());
             case 3 -> OWUtils.aboveEnergyAverage(this.entity);
@@ -179,10 +179,16 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             case "KomodoDragonEntity" -> entityScale = 18;
             case "CassowaryEntity" -> entityScale = 20;
             case "PrayingMantisEntity" -> entityScale = 18;
+            case "CentipedeEntity" -> entityScale = 17;
+            case "SpiderCrabEntity" -> entityScale = 13;
+            case "EmperorScorpionEntity" -> entityScale = 14;
+            case "MooseEntity" -> entityScale = 14;
+            case "BuffaloEntity" -> entityScale = 14;
             case "RhinocerosEntity" -> entityScale = 15;
             case "WalrusEntity" -> entityScale = 16;
             case "VultureEntity" -> entityScale = 26;
             case "ToucanEntity" -> entityScale = 34;
+            case "OwlEntity" -> entityScale = 34;
             case "PeacockEntity" -> entityScale = 20;
             case "CondorEntity" -> entityScale = 14;
             case "GiraffeEntity" -> entityScale = 8;
@@ -195,6 +201,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             case "OrangutanEntity" -> entityScale = 19;
             case "MoleEntity" -> entityScale = 48;
             case "FennecEntity" -> entityScale = 30;
+            case "PorcupineEntity" -> entityScale = 34;
             case "GorillaEntity" -> entityScale = 20;
             case "HippopotamusEntity" -> entityScale = 16;
             case "LionEntity" -> entityScale = 20;
@@ -362,6 +369,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
         net.tiew.operationWild.entity.client.model.JellyfishModel.RENDER_AS_GROUNDED = true;
         net.tiew.operationWild.entity.client.model.BathynomeModel.RENDER_AS_GROUNDED = true;
         net.tiew.operationWild.entity.client.model.ToucanModel.RENDER_AS_GROUNDED = true;
+        net.tiew.operationWild.entity.client.model.OwlModel.RENDER_AS_GROUNDED = true;
         try {
             InventoryScreen.renderEntityInInventoryFollowsMouse(guiGraphics, i + 26, j + 18 - boaUp, i + 78, j + 70 - boaUp, previewScale, 0.25F, this.xMouse, this.yMouse, this.entity);
         } finally {
@@ -376,6 +384,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             net.tiew.operationWild.entity.client.model.JellyfishModel.RENDER_AS_GROUNDED = false;
             net.tiew.operationWild.entity.client.model.BathynomeModel.RENDER_AS_GROUNDED = false;
             net.tiew.operationWild.entity.client.model.ToucanModel.RENDER_AS_GROUNDED = false;
+            net.tiew.operationWild.entity.client.model.OwlModel.RENDER_AS_GROUNDED = false;
         }
 
         renderTexts(guiGraphics, i, j);
@@ -537,6 +546,11 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
             Map.entry("OarfishEntity", new int[]{224, 208}),
             Map.entry("HammerheadSharkEntity", new int[]{224, 224}),
             Map.entry("GoblinSharkEntity", new int[]{240, 112}),
+            Map.entry("SpiderCrabEntity", new int[]{240, 64}),
+            Map.entry("CentipedeEntity", new int[]{240, 96}),
+            Map.entry("EmperorScorpionEntity", new int[]{240, 80}),
+            Map.entry("MooseEntity", new int[]{240, 48}),
+            Map.entry("BuffaloEntity", new int[]{240, 32}),
             Map.entry("KangarooEntity", new int[]{224, 240}));
 
     private void renderSaddleGhost(GuiGraphics guiGraphics, int x, int y) {
@@ -563,8 +577,8 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
         boolean hasLevelPoints = entity.getLevelPoints() > 0;
         upgradeHealthButton.visible = hasLevelPoints && this.entity.getMaxHealth() < (this.entity.getBaseHealth() * upgradeHealthLimit);
         upgradeDamageButton.visible = hasLevelPoints && (isHealer()
-                ? ((net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity) entity).getHealPower()
-                        < ((net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity) entity).getHealPowerCap()
+                ? ((net.tiew.operationWild.entity.IOWHealPower) entity).getHealPower()
+                        < ((net.tiew.operationWild.entity.IOWHealPower) entity).getHealPowerCap()
                 : this.entity.getDamageToClient() < (this.entity.getBaseDamage() * upgradeDamageLimit));
         upgradeSpeedButton.visible = hasLevelPoints && this.entity.getSpeed() < (this.entity.getBaseSpeed() * upgradeSpeedLimit);
         upgradeEnergyButton.visible = hasLevelPoints;
@@ -665,7 +679,7 @@ public class OWInventoryScreen extends AbstractContainerScreen<OWInventoryMenu> 
         String entityHealth = String.valueOf(Math.round(entity.getHealth() * 2) / 2.0 + " / " + Math.round(entity.getMaxHealth() * 2) / 2.0);
         String entityDamage = isHealer()
                 ? "x" + String.format(java.util.Locale.ROOT, "%.2f",
-                        ((net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity) entity).getHealPower())
+                        ((net.tiew.operationWild.entity.IOWHealPower) entity).getHealPower())
                 : String.valueOf(Math.round(entity.getDamageToClient() * 10) / 10.0);
         String entityBaseSpeed = String.valueOf(Math.round(OWUtils.getSpeedBlocksPerSecond(entity) * 100) / 100.0);
         Component entitySpeed = Component.literal(entityBaseSpeed)

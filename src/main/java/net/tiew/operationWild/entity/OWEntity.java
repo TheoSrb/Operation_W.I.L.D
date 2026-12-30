@@ -3221,6 +3221,10 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         return currentSpeed;
     }
 
+    protected boolean walksSeabed() {
+        return false;
+    }
+
     protected double riddenBuoyancy() {
         return -0.01D;
     }
@@ -3256,12 +3260,12 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
                 if (!ownsMotion && this.riddenBreaching) {
                     this.wasInWaterWhileRidden = false;
                 } else if (!ownsMotion) {
-                    Vec3 lookDirection = Vec3.directionFromRotation(inWater ? this.getXRot() : 0, this.getYRot()).normalize();
+                    Vec3 lookDirection = Vec3.directionFromRotation(inWater && !this.walksSeabed() ? this.getXRot() : 0, this.getYRot()).normalize();
                     double speedDivider = inWater ? vehicleWaterSpeedDivider() : 1;
                     double speedPerTick = getRiddenSpeedVehicle(player) / speedDivider;
                     Vec3 strafe = this.riddenStrafeMovement(player, speedDivider);
                     double yMovement;
-                    if (inWater) {
+                    if (inWater && !this.walksSeabed()) {
                         yMovement = lookDirection.y * speedPerTick + riddenBuoyancy();
                         if (riddenAscendSpeed() != 0.0D && this.level().isClientSide()
                                 && net.tiew.operationWild.client.OWClientHooks.isJumpKeyDown()) {
@@ -4154,6 +4158,10 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
 
     public org.joml.Matrix4f riderBoneMatrix() {
         return null;
+    }
+
+    public org.joml.Matrix4f riderBoneMatrix(Entity passenger) {
+        return this.riderBoneMatrix();
     }
 
     @Nullable

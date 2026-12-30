@@ -1,6 +1,7 @@
 package net.tiew.operationWild.client;
 
 import net.minecraft.resources.ResourceLocation;
+import net.tiew.operationWild.manuscript.OWFoundNote;
 import net.tiew.operationWild.manuscript.OWManuscriptCompanion;
 import net.tiew.operationWild.manuscript.OWManuscriptLedger;
 import net.tiew.operationWild.manuscript.OWManuscriptPage;
@@ -25,6 +26,7 @@ public final class OWClientManuscript {
     private static Set<ResourceLocation> biomes = Set.of();
     private static Set<String> vehicles = Set.of();
     private static Set<ResourceLocation> upgrades = Set.of();
+    private static List<OWFoundNote> notes = List.of();
     private static Set<String> news = new HashSet<>();
     private static int saddles;
     private static int revision;
@@ -43,6 +45,7 @@ public final class OWClientManuscript {
         biomes = Set.copyOf(packet.finds().biomes());
         vehicles = Set.copyOf(packet.finds().vehicles());
         upgrades = Set.copyOf(packet.finds().upgrades());
+        notes = packet.finds().notes().stream().sorted(Comparator.comparingLong(OWFoundNote::foundAt)).toList();
         news = new HashSet<>(packet.news());
         saddles = packet.saddles();
         revision++;
@@ -64,6 +67,8 @@ public final class OWClientManuscript {
         biomes = Set.of();
         vehicles = Set.of();
         upgrades = Set.of();
+        notes = List.of();
+        net.tiew.operationWild.note.OWPickedNotes.receive(List.of());
         news = new HashSet<>();
         saddles = 0;
         revision++;
@@ -127,6 +132,18 @@ public final class OWClientManuscript {
 
     public static void markSeenUpgrade(ResourceLocation upgrade) {
         markSeen(OWManuscriptLedger.NEWS_UPGRADE + upgrade);
+    }
+
+    public static List<OWFoundNote> notes() {
+        return notes;
+    }
+
+    public static boolean isNewNote(String note) {
+        return isNew(OWManuscriptLedger.NEWS_NOTE + note);
+    }
+
+    public static void markSeenNote(String note) {
+        markSeen(OWManuscriptLedger.NEWS_NOTE + note);
     }
 
     public static int saddles() {

@@ -541,7 +541,14 @@ public record OWAttackPacket(int attackId, byte action, float value) implements 
                              OWAttackIds.PRAYING_MANTIS_SECONDARY, OWAttackIds.PRAYING_MANTIS_ULTIMATE,
                              OWAttackIds.GOBLIN_SHARK_SECONDARY, OWAttackIds.GOBLIN_SHARK_ULTIMATE,
                              OWAttackIds.ANGLERFISH_SECONDARY, OWAttackIds.ANGLERFISH_ULTIMATE,
-                             OWAttackIds.BATHYNOME_SECONDARY, OWAttackIds.BATHYNOME_ULTIMATE -> false;
+                             OWAttackIds.PORCUPINE_SECONDARY, OWAttackIds.PORCUPINE_ULTIMATE,
+                             OWAttackIds.OWL_SECONDARY, OWAttackIds.OWL_ULTIMATE,
+                             OWAttackIds.BATHYNOME_SECONDARY, OWAttackIds.BATHYNOME_ULTIMATE,
+                             OWAttackIds.SPIDER_CRAB_SECONDARY, OWAttackIds.SPIDER_CRAB_ULTIMATE,
+                             OWAttackIds.CENTIPEDE_SECONDARY, OWAttackIds.CENTIPEDE_ULTIMATE,
+                             OWAttackIds.MOOSE_SECONDARY, OWAttackIds.MOOSE_ULTIMATE,
+                             OWAttackIds.BUFFALO_SECONDARY, OWAttackIds.BUFFALO_ULTIMATE,
+                             OWAttackIds.EMPEROR_SCORPION_SECONDARY, OWAttackIds.EMPEROR_SCORPION_ULTIMATE -> false;
                         default -> true;
                     };
 

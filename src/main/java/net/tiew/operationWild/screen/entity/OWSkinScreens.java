@@ -5,6 +5,11 @@ import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.screen.entity.skins.BoaSkinsScreen;
 import net.tiew.operationWild.screen.entity.skins.CassowarySkinsScreen;
 import net.tiew.operationWild.screen.entity.skins.PrayingMantisSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.CentipedeSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.SpiderCrabSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.EmperorScorpionSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.MooseSkinsScreen;
+import net.tiew.operationWild.screen.entity.skins.BuffaloSkinsScreen;
 import net.tiew.operationWild.screen.entity.skins.CrocodileSkinsScreen;
 import net.tiew.operationWild.screen.entity.skins.ElephantSkinsScreen;
 import net.tiew.operationWild.screen.entity.skins.FennecSkinsScreen;
@@ -63,6 +68,11 @@ public final class OWSkinScreens {
             SCREENS.put(OWEntityRegistry.KOMODO_DRAGON.get(), KomodoDragonSkinsScreen::new);
             SCREENS.put(OWEntityRegistry.CASSOWARY.get(), CassowarySkinsScreen::new);
             SCREENS.put(OWEntityRegistry.PRAYING_MANTIS.get(), PrayingMantisSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.CENTIPEDE.get(), CentipedeSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.SPIDER_CRAB.get(), SpiderCrabSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.EMPEROR_SCORPION.get(), EmperorScorpionSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.MOOSE.get(), MooseSkinsScreen::new);
+            SCREENS.put(OWEntityRegistry.BUFFALO.get(), BuffaloSkinsScreen::new);
             SCREENS.put(OWEntityRegistry.RED_PANDA.get(), RedPandaSkinsScreen::new);
             SCREENS.put(OWEntityRegistry.ORCA.get(), () -> new OWCosmeticSkinsScreen("orca", 7, 24));
             SCREENS.put(OWEntityRegistry.COLOSSAL_SQUID.get(), () -> new OWCosmeticSkinsScreen("colossal_squid", 0, 12));
@@ -76,6 +86,8 @@ public final class OWSkinScreens {
             SCREENS.put(OWEntityRegistry.GOBLIN_SHARK.get(), () -> new OWCosmeticSkinsScreen("goblin_shark", 0, 22));
             SCREENS.put(OWEntityRegistry.ANGLERFISH.get(), () -> new OWCosmeticSkinsScreen("anglerfish", 0, 46));
             SCREENS.put(OWEntityRegistry.BATHYNOME.get(), () -> new OWCosmeticSkinsScreen("bathynome", 0, 48));
+            SCREENS.put(OWEntityRegistry.PORCUPINE.get(), () -> new OWCosmeticSkinsScreen("porcupine", 0, 46));
+            SCREENS.put(OWEntityRegistry.OWL.get(), () -> new OWCosmeticSkinsScreen("owl", 0, 50));
         }
     }
 

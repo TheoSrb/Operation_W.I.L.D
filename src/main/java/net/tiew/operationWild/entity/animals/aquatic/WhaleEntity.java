@@ -279,7 +279,7 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(DATA_INITIAL_VARIANT, -1);
+        builder.define(DATA_INITIAL_VARIANT, WhaleVariant.DEFAULT.getId());
         builder.define(SIPHON_PHASE, SIPHON_NONE);
         builder.define(VOYAGE, false);
         builder.define(VOYAGE_DANGER, false);
@@ -1044,6 +1044,13 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
         if (index == 0 && passenger instanceof LivingEntity living) living.yBodyRot = this.yBodyRot;
     }
 
+    private WhaleVariant chooseWhaleVariant() {
+        int roll = this.random.nextInt(100);
+        if (roll < 20) return WhaleVariant.BLUE;
+        if (roll < 50) return WhaleVariant.GREY;
+        return WhaleVariant.DEFAULT;
+    }
+
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelAccessor, DifficultyInstance difficultyInstance, MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData) {
         SpawnGroupData data = super.finalizeSpawn(levelAccessor, difficultyInstance, mobSpawnType, spawnGroupData);
@@ -1054,7 +1061,7 @@ public class WhaleEntity extends OWWaterEntity implements IOWEntity, IOWTamable,
             this.setBaseSpeed((float) BASE_SPEED);
             this.setHealth(this.getMaxHealth());
 
-            this.setVariant(WhaleVariant.DEFAULT);
+            this.setVariant(chooseWhaleVariant());
             this.setInitialVariant(this.getVariant());
         }
         this.foodWanted = FOOD_WANTED_MIN + this.random.nextInt(FOOD_WANTED_MAX - FOOD_WANTED_MIN + 1);

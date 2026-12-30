@@ -65,6 +65,15 @@ public class OWArmorMaterials {
                 attribute.put(ArmorItem.Type.BODY, 1);
             }), 9, 0f, 0f, () -> OWItems.SHARK_FIN.get(), SoundEvents.ARMOR_EQUIP_LEATHER);
 
+    public static final Holder<ArmorMaterial> KANGAROO_BOOTS_ARMOR_MATERIAL = register("kangaroo_boots", Util.make(new EnumMap<>(ArmorItem.Type.class),
+            attribute -> {
+                attribute.put(ArmorItem.Type.BOOTS, 2);
+                attribute.put(ArmorItem.Type.LEGGINGS, 2);
+                attribute.put(ArmorItem.Type.CHESTPLATE, 2);
+                attribute.put(ArmorItem.Type.HELMET, 2);
+                attribute.put(ArmorItem.Type.BODY, 2);
+            }), 10, 0f, 0f, () -> OWItems.KANGAROO_FOOT.get(), SoundEvents.ARMOR_EQUIP_LEATHER);
+
     public static final Holder<ArmorMaterial> PRIMITIVE_DIVING_SUIT_ARMOR_MATERIAL = register("primitive_diving_suit", Util.make(new EnumMap<>(ArmorItem.Type.class),
             attribute -> {
                 attribute.put(ArmorItem.Type.BOOTS, 1);

@@ -13,6 +13,7 @@ import java.util.List;
 final class OWManuscriptVehiclePage extends OWManuscriptChapter {
 
     private static final int LIST_Y = TOP + 18;
+    private static final int ROWS = 4;
     private static final int ROW_H = 47;
     private static final int THUMB = 56;
     private static final float THUMB_YAW = 25.0F;
@@ -24,6 +25,7 @@ final class OWManuscriptVehiclePage extends OWManuscriptChapter {
 
     private final OWManuscriptShowcase showcase = new OWManuscriptShowcase(RIGHT, TOP + 14, PAGE_W, FRAME_H);
     private final List<EntityType<? extends Submarine>> vehicles = OWManuscriptVehicles.types();
+    private final OWManuscriptScroller rows = scroller(LEFT, LIST_Y, PAGE_W, ROWS, ROW_H);
     private int selected;
 
     OWManuscriptVehiclePage(OWManuscriptScreen book) {
@@ -59,6 +61,7 @@ final class OWManuscriptVehiclePage extends OWManuscriptChapter {
 
     private void select(int index) {
         selected = index;
+        rows.reveal(index);
         showcase.face();
         OWClientManuscript.markSeenVehicle(OWManuscriptVehicles.id(vehicles.get(index)));
     }
@@ -67,7 +70,9 @@ final class OWManuscriptVehiclePage extends OWManuscriptChapter {
     void render(OWManuscriptCanvas canvas, float seconds) {
         canvas.title(Component.translatable("ow.manuscript.count", OWManuscriptSection.VEHICLES.label(), found(), vehicles.size()),
                 LEFT + PAGE_W / 2.0F, TOP + 3, PAGE_W - 60, OWManuscriptCanvas.INK);
-        for (int i = 0; i < vehicles.size(); i++) renderRow(canvas, vehicles.get(i), LIST_Y + i * ROW_H, i == selected);
+        int width = rows.width(vehicles.size());
+        for (int i = rows.first(vehicles.size()); i < rows.last(vehicles.size()); i++) renderRow(canvas, vehicles.get(i), rows.rowY(i), width, i == selected);
+        rows.bar(canvas, vehicles.size());
         EntityType<? extends Submarine> vehicle = vehicles.get(selected);
         boolean owned = isOwned(vehicle);
         OWManuscriptFigures.Figure figure = book.figures().of(vehicle);
@@ -78,16 +83,16 @@ final class OWManuscriptVehiclePage extends OWManuscriptChapter {
         renderFact(canvas, 1, Component.translatable("submarine.tooltip.hull", (int) submarine.getMaxHealth()));
     }
 
-    private void renderRow(OWManuscriptCanvas canvas, EntityType<? extends Submarine> vehicle, int y, boolean chosen) {
+    private void renderRow(OWManuscriptCanvas canvas, EntityType<? extends Submarine> vehicle, int y, int width, boolean chosen) {
         boolean owned = isOwned(vehicle);
         float centerX = LEFT + THUMB / 2.0F + 4;
         float centerY = y + (ROW_H - 4) / 2.0F;
-        canvas.cell(LEFT, y, PAGE_W, ROW_H - 4, canvas.over(LEFT, y, PAGE_W, ROW_H), chosen);
+        canvas.cell(LEFT, y, width, ROW_H - 4, canvas.over(LEFT, y, width, ROW_H), chosen);
         OWManuscriptFigures.Figure figure = book.figures().of(vehicle);
         if (figure != null) canvas.figure(figure, centerX, centerY, THUMB, ROW_H - 10, THUMB_YAW, false, owned);
         if (!owned) canvas.question(centerX, centerY, 2.0F);
-        canvas.label(name(vehicle), LEFT + THUMB + 14, centerY - 4, PAGE_W - THUMB - 34, OWManuscriptCanvas.INK);
-        if (OWClientManuscript.isNewVehicle(OWManuscriptVehicles.id(vehicle))) canvas.alert(LEFT + PAGE_W - 8, y + 3);
+        canvas.label(name(vehicle), LEFT + THUMB + 14, centerY - 4, width - THUMB - 34, OWManuscriptCanvas.INK);
+        if (OWClientManuscript.isNewVehicle(OWManuscriptVehicles.id(vehicle))) canvas.alert(LEFT + width - 8, y + 3);
     }
 
     private void renderFact(OWManuscriptCanvas canvas, int index, Component fact) {
@@ -98,8 +103,8 @@ final class OWManuscriptVehiclePage extends OWManuscriptChapter {
 
     @Override
     boolean click(double mouseX, double mouseY) {
-        if (!inside(mouseX, mouseY, LEFT, LIST_Y, PAGE_W, vehicles.size() * ROW_H)) return false;
-        return arrow(0, (int) (mouseY - LIST_Y) / ROW_H - selected);
+        if (!inside(mouseX, mouseY, LEFT, LIST_Y, rows.width(vehicles.size()), ROWS * ROW_H)) return false;
+        return arrow(0, rows.first(vehicles.size()) + (int) (mouseY - LIST_Y) / ROW_H - selected);
     }
 
     @Override
@@ -113,7 +118,7 @@ final class OWManuscriptVehiclePage extends OWManuscriptChapter {
 
     @Override
     boolean scroll(double mouseX, double mouseY, int direction) {
-        return arrow(0, direction);
+        return super.scroll(mouseX, mouseY, direction) || arrow(0, direction);
     }
 
     @Override

@@ -54,8 +54,8 @@ public record LevelUpOWInventoryPacket(String attributeName) implements CustomPa
                         // point n'est retenu que si la montée a vraiment eu lieu, sinon un clic au
                         // plafond le brûlerait pour rien.
                         if (owEntity.getLevelPoints() <= 0) return;
-                        if (!(owEntity instanceof net.tiew.operationWild.entity.animals.terrestrial.RedPandaEntity redPanda)
-                                || !redPanda.upgradeHealPower()) return;
+                        if (!(owEntity instanceof net.tiew.operationWild.entity.IOWHealPower healer)
+                                || !healer.upgradeHealPower()) return;
                         owEntity.setLevelPoints(owEntity.getLevelPoints() - 1);
                     }
                     owEntity.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.0f, pitch);

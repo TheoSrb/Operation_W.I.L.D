@@ -39,11 +39,18 @@ public class OWAdvancements {
     public static final ResourceLocation KOMODO_DRAGON_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "living_venom");
     public static final ResourceLocation CASSOWARY_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "living_dagger");
     public static final ResourceLocation PRAYING_MANTIS_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "silent_scythes");
+    public static final ResourceLocation CENTIPEDE_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "a_hundred_legs");
+    public static final ResourceLocation SPIDER_CRAB_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "pinch_me");
+    public static final ResourceLocation EMPEROR_SCORPION_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "emperor_of_the_sands");
+    public static final ResourceLocation MOOSE_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "the_north_remembers");
+    public static final ResourceLocation BUFFALO_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "where_the_buffalo_roam");
     public static final ResourceLocation ORANGUTAN_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "lord_of_the_canopy");
     public static final ResourceLocation RHINOCEROS_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "living_ram");
     public static final ResourceLocation VULTURE_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "eyes_in_the_sky");
     public static final ResourceLocation MOLE_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "living_shovel");
     public static final ResourceLocation FENNEC_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "desert_ears");
+    public static final ResourceLocation PORCUPINE_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "touch_and_regret");
+    public static final ResourceLocation OWL_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "silent_wings");
     public static final ResourceLocation TOUCAN_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "tropical_crown");
 
     public static final ResourceLocation KANGAROO_TAMED_ADVANCEMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "one_two_punch");
@@ -126,10 +133,17 @@ public class OWAdvancements {
             Map.entry("komodo_dragon", KOMODO_DRAGON_TAMED_ADVANCEMENT),
             Map.entry("cassowary", CASSOWARY_TAMED_ADVANCEMENT),
             Map.entry("praying_mantis", PRAYING_MANTIS_TAMED_ADVANCEMENT),
+            Map.entry("centipede", CENTIPEDE_TAMED_ADVANCEMENT),
+            Map.entry("spider_crab", SPIDER_CRAB_TAMED_ADVANCEMENT),
+            Map.entry("emperor_scorpion", EMPEROR_SCORPION_TAMED_ADVANCEMENT),
+            Map.entry("moose", MOOSE_TAMED_ADVANCEMENT),
+            Map.entry("buffalo", BUFFALO_TAMED_ADVANCEMENT),
             Map.entry("orangutan", ORANGUTAN_TAMED_ADVANCEMENT),
             Map.entry("rhinoceros", RHINOCEROS_TAMED_ADVANCEMENT),
             Map.entry("vulture", VULTURE_TAMED_ADVANCEMENT),
             Map.entry("mole", MOLE_TAMED_ADVANCEMENT),
             Map.entry("fennec", FENNEC_TAMED_ADVANCEMENT),
+            Map.entry("porcupine", PORCUPINE_TAMED_ADVANCEMENT),
+            Map.entry("owl", OWL_TAMED_ADVANCEMENT),
             Map.entry("toucan", TOUCAN_TAMED_ADVANCEMENT));
 }

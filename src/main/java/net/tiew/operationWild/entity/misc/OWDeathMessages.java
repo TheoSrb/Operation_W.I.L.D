@@ -33,6 +33,11 @@ public final class OWDeathMessages {
             Map.entry("komodo_dragon", 1),
             Map.entry("cassowary", 1),
             Map.entry("praying_mantis", 1),
+            Map.entry("centipede", 1),
+            Map.entry("spider_crab", 1),
+            Map.entry("emperor_scorpion", 1),
+            Map.entry("moose", 1),
+            Map.entry("buffalo", 1),
             Map.entry("rhinoceros", 2),
             Map.entry("walrus", 1),
             Map.entry("vulture", 1),
@@ -47,6 +52,7 @@ public final class OWDeathMessages {
             Map.entry("bathynome", 1),
             Map.entry("orangutan", 1),
             Map.entry("mole", 1),
+            Map.entry("porcupine", 1),
             Map.entry("fennec", 1)
     );
 

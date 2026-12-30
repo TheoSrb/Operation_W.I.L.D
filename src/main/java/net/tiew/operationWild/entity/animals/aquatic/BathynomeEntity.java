@@ -72,6 +72,7 @@ import net.tiew.operationWild.entity.goals.global.OWBreedGoal;
 import net.tiew.operationWild.entity.goals.global.OWPanicGoal;
 import net.tiew.operationWild.entity.goals.global.OWRandomLookAroundGoal;
 import net.tiew.operationWild.entity.skin.OWSkinFx;
+import net.tiew.operationWild.entity.variants.BathynomeVariant;
 import net.tiew.operationWild.item.OWItems;
 import net.tiew.operationWild.team.OWTribePermission;
 import org.jetbrains.annotations.Nullable;
@@ -1011,6 +1012,27 @@ public class BathynomeEntity extends OWEntity implements IOWEntity, IOWTamable, 
         super.die(damageSource);
     }
 
+    private BathynomeVariant chooseBathynomeVariant() {
+        int roll = this.random.nextInt(100);
+        if (roll < 20) return BathynomeVariant.BLACK;
+        if (roll < 40) return BathynomeVariant.RUSSET;
+        if (roll < 60) return BathynomeVariant.GREY;
+        return BathynomeVariant.DEFAULT;
+    }
+
+    @Override
+    public void setVariant(OWEntity entity, int variant) {
+        if (entity instanceof BathynomeEntity bathynome) bathynome.setVariant(BathynomeVariant.byId(variant));
+    }
+
+    public BathynomeVariant getVariant() {
+        return BathynomeVariant.byId(this.getTypeVariant());
+    }
+
+    public void setVariant(BathynomeVariant variant) {
+        this.entityData.set(VARIANT, variant.getId());
+    }
+
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelAccessor, DifficultyInstance difficultyInstance, MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData) {
         SpawnGroupData data = super.finalizeSpawn(levelAccessor, difficultyInstance, mobSpawnType, spawnGroupData);
@@ -1021,6 +1043,7 @@ public class BathynomeEntity extends OWEntity implements IOWEntity, IOWTamable, 
             this.setBaseDamage((float) BASE_DAMAGE);
             this.setBaseSpeed((float) BASE_SPEED);
             this.setHealth(this.getMaxHealth());
+            this.setVariant(chooseBathynomeVariant());
         }
         this.foodWanted = FOOD_WANTED_MIN + this.random.nextInt(FOOD_WANTED_MAX - FOOD_WANTED_MIN + 1);
         return data;
@@ -1144,6 +1167,7 @@ public class BathynomeEntity extends OWEntity implements IOWEntity, IOWTamable, 
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        tag.putInt("Variant", this.getTypeVariant());
         tag.putInt("foodGiven", this.foodGiven);
         tag.putInt("foodWanted", this.foodWanted);
         tag.putBoolean("dried", isDried());
@@ -1157,6 +1181,7 @@ public class BathynomeEntity extends OWEntity implements IOWEntity, IOWTamable, 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        this.entityData.set(VARIANT, tag.getInt("Variant"));
         this.foodGiven = tag.getInt("foodGiven");
         this.foodWanted = tag.getInt("foodWanted");
         this.entityData.set(DRIED, tag.getBoolean("dried"));

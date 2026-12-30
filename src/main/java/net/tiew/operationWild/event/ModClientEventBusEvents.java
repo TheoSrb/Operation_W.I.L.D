@@ -49,6 +49,7 @@ public class ModClientEventBusEvents {
         event.registerItem(new DivingSuitClientExtensions(), OWItems.PRIMITIVE_DIVING_HELMET.get(), OWItems.PRIMITIVE_DIVING_CHESTPLATE.get(),
                 OWItems.PRIMITIVE_DIVING_LEGGINGS.get(), OWItems.PRIMITIVE_DIVING_BOOTS.get());
         event.registerItem(new SharkFlippersClientExtensions(), OWItems.SHARK_FLIPPERS.get());
+        event.registerItem(new net.tiew.operationWild.item.client.KangarooBootsClientExtensions(), OWItems.KANGAROO_BOOTS.get());
         event.registerItem(new net.tiew.operationWild.item.client.ChainsawClientExtensions(), OWItems.BEAVER_CHAINSAW.get());
         event.registerItem(new net.tiew.operationWild.item.client.CrabClawWrenchClientExtensions(), OWItems.CRAB_CLAW_WRENCH.get());
     }
@@ -57,6 +58,7 @@ public class ModClientEventBusEvents {
     public static void addChameleonCamouflageLayers(EntityRenderersEvent.AddLayers event) {
         DivingSuitClientExtensions.bake(event);
         SharkFlippersClientExtensions.bake(event);
+        net.tiew.operationWild.item.client.KangarooBootsClientExtensions.bake(event);
         for (net.minecraft.client.resources.PlayerSkin.Model skin : event.getSkins()) {
             if (event.getSkin(skin) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer playerRenderer) {
                 playerRenderer.addLayer(new net.tiew.operationWild.entity.client.layer.ChameleonCamouflageLayer<>(playerRenderer));
@@ -77,9 +79,24 @@ public class ModClientEventBusEvents {
     }
 
     @SubscribeEvent
+    public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(net.tiew.operationWild.block.OWBlockEntities.TERRARIUM.get(),
+                net.tiew.operationWild.block.terrarium.client.TerrariumRenderer::new);
+        event.registerBlockEntityRenderer(net.tiew.operationWild.block.OWBlockEntities.ADVENTURER_NOTE.get(),
+                net.tiew.operationWild.note.client.AdventurerNoteRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void reloadNotes(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) resources ->
+                net.tiew.operationWild.note.OWNotes.reload(net.minecraft.client.Minecraft.getInstance().getLanguageManager().getSelected()));
+    }
+
+    @net.neoforged.bus.api.SubscribeEvent
     public static void registerLayer(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(DivingSuitModel.LAYER_LOCATION, DivingSuitModel::createBodyLayer);
         event.registerLayerDefinition(SharkFlippersModel.LAYER_LOCATION, SharkFlippersModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.misc.KangarooBootsModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.misc.KangarooBootsModel::createBodyLayer);
         event.registerLayerDefinition(CrocodileModel.LAYER_LOCATION, CrocodileModel::createBodyLayer);
         event.registerLayerDefinition(OrcaModel.LAYER_LOCATION, OrcaModel::createBodyLayer);
         event.registerLayerDefinition(KodiakModel.LAYER_LOCATION, KodiakModel::createBodyLayer);
@@ -100,6 +117,11 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.KomodoDragonModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.KomodoDragonModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.CassowaryModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.CassowaryModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.PrayingMantisModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.PrayingMantisModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.CentipedeModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.CentipedeModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.SpiderCrabModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.SpiderCrabModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.EmperorScorpionModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.EmperorScorpionModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MooseModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MooseModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.BuffaloModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.BuffaloModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.RhinocerosModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.RhinocerosModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.WalrusModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.WalrusModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.VultureModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.VultureModel::createBodyLayer);
@@ -113,6 +135,8 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.JellyfishModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.JellyfishModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.GoblinSharkModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.GoblinSharkModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.AnglerfishModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.AnglerfishModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.PorcupineModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.PorcupineModel::createBodyLayer);
+        event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.OwlModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.OwlModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.BathynomeModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.BathynomeModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.OrangutanModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.OrangutanModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MoleModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MoleModel::createBodyLayer);
@@ -170,6 +194,11 @@ public class ModClientEventBusEvents {
         SkinRegistry.KomodoDragonSkins.registerAllLayerDefinitions(event);
         SkinRegistry.CassowarySkins.registerAllLayerDefinitions(event);
         SkinRegistry.PrayingMantisSkins.registerAllLayerDefinitions(event);
+        SkinRegistry.CentipedeSkins.registerAllLayerDefinitions(event);
+        SkinRegistry.SpiderCrabSkins.registerAllLayerDefinitions(event);
+        SkinRegistry.EmperorScorpionSkins.registerAllLayerDefinitions(event);
+        SkinRegistry.MooseSkins.registerAllLayerDefinitions(event);
+        SkinRegistry.BuffaloSkins.registerAllLayerDefinitions(event);
         SkinRegistry.RhinocerosSkins.registerAllLayerDefinitions(event);
         SkinRegistry.WalrusSkins.registerAllLayerDefinitions(event);
         SkinRegistry.MantaSkins.registerAllLayerDefinitions(event);

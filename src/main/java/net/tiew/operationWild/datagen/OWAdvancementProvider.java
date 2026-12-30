@@ -120,6 +120,20 @@ public class OWAdvancementProvider extends AdvancementProvider {
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.CASSOWARY_SPAWN_EGG.get(), OWEntityRegistry.CASSOWARY.get(), "living_dagger", AdvancementType.GOAL);
             AdvancementHolder prayingMantisTamingAdvancement =
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.PRAYING_MANTIS_SPAWN_EGG.get(), OWEntityRegistry.PRAYING_MANTIS.get(), "silent_scythes", AdvancementType.GOAL);
+            AdvancementHolder centipedeTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.CENTIPEDE_SPAWN_EGG.get(), OWEntityRegistry.CENTIPEDE.get(), "a_hundred_legs", AdvancementType.GOAL);
+            AdvancementHolder spiderCrabTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.SPIDER_CRAB_SPAWN_EGG.get(), OWEntityRegistry.SPIDER_CRAB.get(), "pinch_me", AdvancementType.GOAL);
+            AdvancementHolder emperorScorpionTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.EMPEROR_SCORPION_SPAWN_EGG.get(), OWEntityRegistry.EMPEROR_SCORPION.get(), "emperor_of_the_sands", AdvancementType.GOAL);
+            AdvancementHolder owlTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.OWL_SPAWN_EGG.get(), OWEntityRegistry.OWL.get(), "silent_wings", AdvancementType.GOAL);
+            AdvancementHolder porcupineTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.PORCUPINE_SPAWN_EGG.get(), OWEntityRegistry.PORCUPINE.get(), "touch_and_regret", AdvancementType.GOAL);
+            AdvancementHolder buffaloTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.BUFFALO_SPAWN_EGG.get(), OWEntityRegistry.BUFFALO.get(), "where_the_buffalo_roam", AdvancementType.GOAL);
+            AdvancementHolder mooseTamingAdvancement =
+                    createNewTamingAdvancement(renownedTamer, saver, OWItems.MOOSE_SPAWN_EGG.get(), OWEntityRegistry.MOOSE.get(), "the_north_remembers", AdvancementType.GOAL);
             AdvancementHolder komodoDragonTamingAdvancement =
                     createNewTamingAdvancement(renownedTamer, saver, OWItems.KOMODO_DRAGON_SPAWN_EGG.get(), OWEntityRegistry.KOMODO_DRAGON.get(), "living_venom", AdvancementType.GOAL);
 

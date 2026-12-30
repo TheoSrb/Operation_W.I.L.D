@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -22,6 +23,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.tiew.operationWild.OperationWild;
+import net.tiew.operationWild.client.AbyssalLanternGlow;
 import net.tiew.operationWild.entity.animals.aquatic.AnglerfishEntity;
 import net.tiew.operationWild.entity.client.render.OWShaderCompat;
 import org.joml.Matrix4f;
@@ -61,13 +63,15 @@ public final class AnglerfishLightRenderer {
     private static float fogEnd;
 
     private static final class Lure {
-        private final AnglerfishEntity fish;
+        private final Entity bearer;
         private final float power;
+        private final boolean halo;
         private Vec3 position;
 
-        private Lure(AnglerfishEntity fish, float power, Vec3 position) {
-            this.fish = fish;
+        private Lure(Entity bearer, float power, boolean halo, Vec3 position) {
+            this.bearer = bearer;
             this.power = power;
+            this.halo = halo;
             this.position = position;
         }
     }
@@ -83,7 +87,10 @@ public final class AnglerfishLightRenderer {
     public static void onRenderStage(RenderLevelStageEvent event) {
         RenderLevelStageEvent.Stage stage = event.getStage();
         if (stage == RenderLevelStageEvent.Stage.AFTER_SKY) {
+            AbyssalLanternGlow.beginEntities(event.getProjectionMatrix());
             gather(event);
+        } else if (stage == RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
+            AbyssalLanternGlow.endEntities();
         } else if (stage == RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) {
             fogStart = RenderSystem.getShaderFogStart();
             fogEnd = RenderSystem.getShaderFogEnd();
@@ -105,14 +112,22 @@ public final class AnglerfishLightRenderer {
             if (!(entity instanceof AnglerfishEntity fish) || fish.isInvisible()) continue;
             if (fish.distanceToSqr(camera) > HALO_DISTANCE * HALO_DISTANCE) continue;
             float power = fish.lightPower(partialTick);
-            if (power > 0.01f) LURES.add(new Lure(fish, power, fish.lightPosition(partialTick)));
+            if (power > 0.01f) LURES.add(new Lure(fish, power, true, fish.lightPosition(partialTick)));
+        }
+        for (Player player : mc.level.players()) {
+            if (player.distanceToSqr(camera) > HALO_DISTANCE * HALO_DISTANCE) continue;
+            float power = AbyssalLanternGlow.power(player, partialTick);
+            if (power > 0.01f) LURES.add(new Lure(player, power, !AbyssalLanternGlow.isFirstPerson(player), AbyssalLanternGlow.position(player, partialTick)));
         }
         LURES.sort(Comparator.comparingDouble(lure -> lure.position.distanceToSqr(camera)));
     }
 
     private static void refresh(RenderLevelStageEvent event) {
         float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
-        for (Lure lure : LURES) lure.position = lure.fish.lightPosition(partialTick);
+        for (Lure lure : LURES) {
+            lure.position = lure.bearer instanceof AnglerfishEntity fish ? fish.lightPosition(partialTick)
+                    : AbyssalLanternGlow.position((Player) lure.bearer, partialTick);
+        }
     }
 
     static float strengthAt(Vec3 point) {
@@ -208,6 +223,7 @@ public final class AnglerfishLightRenderer {
         BufferBuilder builder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
         boolean drawn = false;
         for (Lure lure : LURES) {
+            if (!lure.halo) continue;
             Vec3 offset = lure.position.subtract(camera);
             double distance = offset.length();
             if (distance < 0.3 || distance > HALO_DISTANCE) continue;

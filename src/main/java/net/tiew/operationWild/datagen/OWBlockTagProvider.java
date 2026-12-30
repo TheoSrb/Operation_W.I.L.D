@@ -27,6 +27,16 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(Blocks.CAKE)
                 .add(Blocks.HONEY_BLOCK);
 
+        tag(OWTags.Blocks.MOOSE_MOWABLE)
+                .add(Blocks.SHORT_GRASS)
+                .add(Blocks.TALL_GRASS)
+                .add(Blocks.FERN)
+                .add(Blocks.LARGE_FERN)
+                .add(Blocks.DEAD_BUSH)
+                .add(Blocks.SEAGRASS)
+                .add(Blocks.TALL_SEAGRASS)
+                .add(OWBlocks.REED.get());
+
         tag(OWTags.Blocks.MOLE_DIGGABLE)
                 .addTag(BlockTags.DIRT)
                 .addTag(BlockTags.SAND)
@@ -350,6 +360,7 @@ public class OWBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.FLOWER_POTS)
                 .add(OWBlocks.POTTED_LAVENDER.get())
                 .add(OWBlocks.POTTED_CAMELLIA.get());
+        OWBlocks.POTTED_SEA_PLANTS.values().forEach(pot -> tag(BlockTags.FLOWER_POTS).add(pot.get()));
 
 
         tag(BlockTags.ANIMALS_SPAWNABLE_ON)
@@ -358,6 +369,10 @@ public class OWBlockTagProvider extends BlockTagsProvider {
 
 
         tag(BlockTags.NEEDS_DIAMOND_TOOL)
+                .add(OWBlocks.SEATITAN_WRECK_ARM.get())
+                .add(OWBlocks.SEATITAN_WRECK_LEG.get())
+                .add(OWBlocks.SEATITAN_WRECK_TORSO.get())
+                .add(OWBlocks.SEATITAN_WRECK_HUSK.get())
                 .add(OWBlocks.RUBY_ORE.get())
                 .add(OWBlocks.DEEPSLATE_RUBY_ORE.get());
         tag(BlockTags.NEEDS_IRON_TOOL)
@@ -396,7 +411,32 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(OWBlocks.SCARIFIED_SPRUCE_LOG.get());
         tag(BlockTags.STAIRS).add(OWBlocks.SMOOTH_IVORY_STAIRS.get()).add(OWBlocks.IVORY_BRICK_STAIRS.get());
         tag(BlockTags.SLABS).add(OWBlocks.SMOOTH_IVORY_SLAB.get()).add(OWBlocks.IVORY_BRICK_SLAB.get());
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(OWBlocks.FIRN.get());
+        tag(BlockTags.SNOW).add(OWBlocks.FIRN.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(OWBlocks.ICICLE.get())
+                .add(OWBlocks.GLOWING_FROST.get())
+                .add(OWBlocks.SUBMARINE_SHIPYARD.get())
+                .add(OWBlocks.SUBMARINE_UPGRADE_TABLE.get())
+                .add(OWBlocks.CORRODED_STEEL_PLATING.get())
+                .add(OWBlocks.CORRODED_STEEL_FLOOR.get())
+                .add(OWBlocks.CORRODED_STEEL_FLOOR_STAIRS.get())
+                .add(OWBlocks.CORRODED_STEEL_BEAM.get())
+                .add(OWBlocks.CORRODED_STEEL_GRATE.get())
+                .add(OWBlocks.CORRODED_STEEL_LAMP.get())
+                .add(OWBlocks.PATINATED_STEEL_PLATING.get())
+                .add(OWBlocks.PATINATED_STEEL_FLOOR.get())
+                .add(OWBlocks.PATINATED_STEEL_FLOOR_STAIRS.get())
+                .add(OWBlocks.PATINATED_STEEL_BEAM.get())
+                .add(OWBlocks.PATINATED_STEEL_GRATE.get())
+                .add(OWBlocks.PATINATED_STEEL_LAMP.get())
+                .add(OWBlocks.SEABUG_WRECK_COCKPIT.get())
+                .add(OWBlocks.SEABUG_WRECK_HULL.get())
+                .add(OWBlocks.SEABUG_WRECK_PORTHOLE.get())
+                .add(OWBlocks.SEATITAN_WRECK_ARM.get())
+                .add(OWBlocks.SEATITAN_WRECK_LEG.get())
+                .add(OWBlocks.SEATITAN_WRECK_TORSO.get())
+                .add(OWBlocks.SEATITAN_WRECK_HUSK.get())
                 .add(OWBlocks.JADE_ORE.get())
                 .add(OWBlocks.DEEPSLATE_JADE_ORE.get())
                 .add(OWBlocks.RUBY_ORE.get())

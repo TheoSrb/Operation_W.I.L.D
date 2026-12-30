@@ -46,10 +46,15 @@ public record OWWikiSpecies(EntityType<?> type, Class<? extends OWEntity> implem
                 of(OWEntityRegistry.KOMODO_DRAGON.get(), net.tiew.operationWild.entity.animals.terrestrial.KomodoDragonEntity.class),
                 of(OWEntityRegistry.CASSOWARY.get(), net.tiew.operationWild.entity.animals.terrestrial.CassowaryEntity.class),
                 of(OWEntityRegistry.PRAYING_MANTIS.get(), net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity.class),
+                of(OWEntityRegistry.CENTIPEDE.get(), net.tiew.operationWild.entity.animals.terrestrial.CentipedeEntity.class),
+                of(OWEntityRegistry.EMPEROR_SCORPION.get(), net.tiew.operationWild.entity.animals.terrestrial.EmperorScorpionEntity.class),
                 of(OWEntityRegistry.RHINOCEROS.get(), net.tiew.operationWild.entity.animals.terrestrial.RhinocerosEntity.class),
+                of(OWEntityRegistry.MOOSE.get(), net.tiew.operationWild.entity.animals.terrestrial.MooseEntity.class),
+                of(OWEntityRegistry.BUFFALO.get(), net.tiew.operationWild.entity.animals.terrestrial.BuffaloEntity.class),
                 of(OWEntityRegistry.WALRUS.get(), net.tiew.operationWild.entity.animals.aquatic.WalrusEntity.class),
                 of(OWEntityRegistry.VULTURE.get(), net.tiew.operationWild.entity.animals.flying.VultureEntity.class),
                 of(OWEntityRegistry.TOUCAN.get(), net.tiew.operationWild.entity.animals.flying.ToucanEntity.class),
+                of(OWEntityRegistry.OWL.get(), net.tiew.operationWild.entity.animals.flying.OwlEntity.class),
                 of(OWEntityRegistry.CONDOR.get(), net.tiew.operationWild.entity.animals.flying.CondorEntity.class),
                 of(OWEntityRegistry.COLOSSAL_SQUID.get(), ColossalSquidEntity.class),
                 of(OWEntityRegistry.WHALE.get(), net.tiew.operationWild.entity.animals.aquatic.WhaleEntity.class),
@@ -60,9 +65,11 @@ public record OWWikiSpecies(EntityType<?> type, Class<? extends OWEntity> implem
                 of(OWEntityRegistry.ORANGUTAN.get(), net.tiew.operationWild.entity.animals.terrestrial.OrangutanEntity.class),
                 of(OWEntityRegistry.MOLE.get(), net.tiew.operationWild.entity.animals.terrestrial.MoleEntity.class),
                 of(OWEntityRegistry.FENNEC.get(), net.tiew.operationWild.entity.animals.terrestrial.FennecEntity.class),
+                of(OWEntityRegistry.PORCUPINE.get(), net.tiew.operationWild.entity.animals.terrestrial.PorcupineEntity.class),
                 of(OWEntityRegistry.HAMMERHEAD_SHARK.get(), net.tiew.operationWild.entity.animals.aquatic.HammerheadSharkEntity.class),
                 of(OWEntityRegistry.GOBLIN_SHARK.get(), net.tiew.operationWild.entity.animals.aquatic.GoblinSharkEntity.class),
                 of(OWEntityRegistry.ANGLERFISH.get(), net.tiew.operationWild.entity.animals.aquatic.AnglerfishEntity.class),
+                of(OWEntityRegistry.SPIDER_CRAB.get(), net.tiew.operationWild.entity.animals.aquatic.SpiderCrabEntity.class),
                 of(OWEntityRegistry.BATHYNOME.get(), net.tiew.operationWild.entity.animals.aquatic.BathynomeEntity.class));
     }
 

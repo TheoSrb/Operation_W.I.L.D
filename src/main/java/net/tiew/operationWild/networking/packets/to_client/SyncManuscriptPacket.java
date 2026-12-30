@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.client.OWClientManuscript;
+import net.tiew.operationWild.manuscript.OWFoundNote;
 import net.tiew.operationWild.manuscript.OWManuscriptCompanion;
 import net.tiew.operationWild.manuscript.OWManuscriptPage;
 
@@ -23,12 +24,14 @@ public record SyncManuscriptPacket(Map<String, OWManuscriptPage> pages, List<OWM
 
     private static final StreamCodec<ByteBuf, List<String>> STRINGS = ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list());
 
-    public record Finds(List<String> bosses, List<ResourceLocation> biomes, List<String> vehicles, List<ResourceLocation> upgrades) {
+    public record Finds(List<String> bosses, List<ResourceLocation> biomes, List<String> vehicles, List<ResourceLocation> upgrades,
+                        List<OWFoundNote> notes) {
         private static final StreamCodec<ByteBuf, Finds> STREAM_CODEC = StreamCodec.composite(
                 STRINGS, Finds::bosses,
                 ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list()), Finds::biomes,
                 STRINGS, Finds::vehicles,
                 ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list()), Finds::upgrades,
+                OWFoundNote.STREAM_CODEC.apply(ByteBufCodecs.list()), Finds::notes,
                 Finds::new);
     }
 

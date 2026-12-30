@@ -81,6 +81,22 @@
       },
       "trigger": "minecraft:location"
     },
+    "iceberg_sea": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "ow:iceberg_sea"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    },
     "karst_spires": {
       "conditions": {
         "player": [
@@ -243,6 +259,9 @@
     ],
     [
       "scarlet_ocean"
+    ],
+    [
+      "iceberg_sea"
     ]
   ],
   "sends_telemetry_event": true

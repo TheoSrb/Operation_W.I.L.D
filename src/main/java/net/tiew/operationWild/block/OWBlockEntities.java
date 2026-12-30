@@ -14,6 +14,12 @@ public final class OWBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OilVentBlockEntity>> OIL_VENT = BLOCK_ENTITIES.register("oil_vent",
             () -> BlockEntityType.Builder.of(OilVentBlockEntity::new, OWBlocks.OIL_DEPOSIT.get(), OWBlocks.BLACK_SMOKER.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<net.tiew.operationWild.block.terrarium.TerrariumBlockEntity>> TERRARIUM = BLOCK_ENTITIES.register("terrarium",
+            () -> BlockEntityType.Builder.of(net.tiew.operationWild.block.terrarium.TerrariumBlockEntity::new, OWBlocks.TERRARIUMS.stream().map(net.neoforged.neoforge.registries.DeferredBlock::get).toArray(net.minecraft.world.level.block.Block[]::new)).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<net.tiew.operationWild.note.AdventurerNoteBlockEntity>> ADVENTURER_NOTE = BLOCK_ENTITIES.register("adventurer_note",
+            () -> BlockEntityType.Builder.of(net.tiew.operationWild.note.AdventurerNoteBlockEntity::new, OWBlocks.ADVENTURER_NOTE.get()).build(null));
+
     private OWBlockEntities() {
     }
 

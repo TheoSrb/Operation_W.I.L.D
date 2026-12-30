@@ -78,7 +78,12 @@ public enum OWSkinTheme {
     CANDLE(() -> ParticleTypes.SMALL_FLAME, () -> ParticleTypes.WAX_ON, () -> SoundEvents.CANDLE_EXTINGUISH, 0.8f, Shape.RAIN),
     EXPLORER(() -> block(Blocks.JUNGLE_LEAVES), () -> ParticleTypes.CRIT, () -> SoundEvents.AZALEA_LEAVES_BREAK, 0.8f, Shape.SLASH),
     PAINT(() -> dust(0xD9534F, 1.5f), () -> dust(0x3F8FD2, 1.5f), () -> SoundEvents.SLIME_SQUISH, 1.2f, Shape.TRIPLE),
-    TOY(() -> dust(0x57B947, 1.4f), () -> ParticleTypes.CLOUD, () -> SoundEvents.BAMBOO_WOOD_BREAK, 1.6f, Shape.BURST);
+    TOY(() -> dust(0x57B947, 1.4f), () -> ParticleTypes.CLOUD, () -> SoundEvents.BAMBOO_WOOD_BREAK, 1.6f, Shape.BURST),
+    REDSTONE(() -> dust(0xE02A1E, 1.4f), () -> ParticleTypes.ELECTRIC_SPARK, () -> SoundEvents.PISTON_EXTEND, 1.3f, Shape.WAVE),
+    BLIZZARD(() -> ParticleTypes.SNOWFLAKE, () -> ParticleTypes.CLOUD, () -> SoundEvents.PLAYER_HURT_FREEZE, 0.7f, Shape.SPIRAL),
+    ENDER(() -> ParticleTypes.PORTAL, () -> ParticleTypes.REVERSE_PORTAL, () -> SoundEvents.ENDERMAN_TELEPORT, 0.8f, Shape.SPIRAL),
+    ARROWS(() -> item(Items.ARROW), () -> ParticleTypes.CRIT, () -> SoundEvents.ARROW_SHOOT, 0.9f, Shape.RAIN),
+    CLOCKWORK(() -> item(Items.CLOCK), () -> ParticleTypes.NOTE, () -> SoundEvents.NOTE_BLOCK_CHIME.value(), 1.1f, Shape.RING);
 
     public enum Shape {
         BURST, RING, PILLAR, SPIRAL, RAIN, SLASH, TRIPLE, WAVE

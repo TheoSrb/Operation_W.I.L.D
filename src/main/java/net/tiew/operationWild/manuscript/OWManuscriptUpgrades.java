@@ -4,10 +4,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.tiew.operationWild.entity.misc.SeaTitanArm;
 import net.tiew.operationWild.entity.misc.SubmarineModule;
 import net.tiew.operationWild.item.custom.OWVehicleUpgrade;
-import net.tiew.operationWild.item.custom.SeaTitanArmItem;
 import net.tiew.operationWild.item.custom.SubmarineModuleItem;
 import org.jetbrains.annotations.Nullable;
 
@@ -20,10 +18,7 @@ public final class OWManuscriptUpgrades {
     }
 
     public static List<Item> all() {
-        return Stream.concat(
-                Stream.of(SubmarineModule.values()).map(SubmarineModuleItem::iconOf),
-                Stream.of(SeaTitanArm.values()).filter(arm -> arm != SeaTitanArm.BASIC).map(SeaTitanArmItem::iconOf)
-        ).map(ItemStack::getItem).toList();
+        return Stream.of(SubmarineModule.values()).map(SubmarineModuleItem::iconOf).map(ItemStack::getItem).toList();
     }
 
     public static List<Item> shared() {

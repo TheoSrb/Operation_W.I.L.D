@@ -39,6 +39,9 @@ public class OWFeatures {
     public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWAbyssMossFeature> ABYSS_MOSS_VEIL =
             FEATURES.register("abyss_moss_veil", () -> new net.tiew.operationWild.worldgen.feature.OWAbyssMossFeature(net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC, true));
 
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.note.OWNoteFeature> ADVENTURER_NOTES =
+            FEATURES.register("adventurer_notes", () -> new net.tiew.operationWild.note.OWNoteFeature(NoneFeatureConfiguration.CODEC));
+
     public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWAbyssTendonFeature> ABYSS_TENDON =
             FEATURES.register("abyss_tendon", () -> new net.tiew.operationWild.worldgen.feature.OWAbyssTendonFeature(net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC));
 
@@ -86,6 +89,12 @@ public class OWFeatures {
 
     public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWScarletMeadowFeature> SCARLET_MEADOW =
             FEATURES.register("scarlet_meadow", () -> new net.tiew.operationWild.worldgen.feature.OWScarletMeadowFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWDropstoneFeature> DROPSTONE =
+            FEATURES.register("dropstone", () -> new net.tiew.operationWild.worldgen.feature.OWDropstoneFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWGlacialSeabedFeature> GLACIAL_SEABED =
+            FEATURES.register("glacial_seabed", () -> new net.tiew.operationWild.worldgen.feature.OWGlacialSeabedFeature(NoneFeatureConfiguration.CODEC));
 
     public static void register(IEventBus eventBus) {
         FEATURES.register(eventBus);

@@ -81,6 +81,7 @@ public final class OWManuscriptToast implements Toast {
             case SADDLE, UPGRADE -> canvas.itemCentered(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(icon))), ICON_X, y, ICON_SIZE);
             case BIOME -> OWManuscriptSection.BIOMES.icon().draw(canvas, ICON_X, y, ICON_SIZE);
             case VEHICLE -> OWManuscriptSection.VEHICLES.icon().draw(canvas, ICON_X, y, ICON_SIZE);
+            case NOTE -> OWManuscriptSection.NOTES.icon().draw(canvas, ICON_X, y, ICON_SIZE);
             case QUEST -> OWManuscriptSection.QUESTS.icon().draw(canvas, ICON_X, y, ICON_SIZE);
             case INVITE, REQUEST, MEMBER -> OWManuscriptSection.TRIBE.icon().draw(canvas, ICON_X, y, ICON_SIZE);
             case CHALLENGE, MATCH -> canvas.itemCentered(new ItemStack(Items.IRON_SWORD), ICON_X, y, ICON_SIZE);

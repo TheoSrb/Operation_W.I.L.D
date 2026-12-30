@@ -30,6 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.model.data.ModelData;
+import net.tiew.operationWild.block.OWBlocks;
 import net.tiew.operationWild.block.custom.AbyssalKelpBlock;
 import net.tiew.operationWild.block.custom.GlowingKelpBlock;
 import net.tiew.operationWild.entity.client.render.submarine.SubmarineLightShaders;
@@ -88,7 +89,7 @@ public final class KelpGlowGeometry {
     }
 
     static boolean isBulb(BlockState state) {
-        return state.getBlock() instanceof GlowingKelpBlock && state.getValue(GlowingKelpBlock.BULBS);
+        return state.getBlock() instanceof GlowingKelpBlock ? state.getValue(GlowingKelpBlock.BULBS) : state.is(OWBlocks.POTTED_GLOWING_KELP);
     }
 
     void clearMeshes() {
@@ -260,7 +261,7 @@ public final class KelpGlowGeometry {
                 for (RenderType type : model.getRenderTypes(state, random, data)) {
                     if (type == RenderType.translucent() || type == RenderType.tripwire()) continue;
                     collector.sharp = type == RenderType.cutout();
-                    collector.kelp = state.getBlock() instanceof AbyssalKelpBlock;
+                    collector.kelp = state.getBlock() instanceof AbyssalKelpBlock || state.is(OWBlocks.POTTED_GLOWING_KELP) || state.is(OWBlocks.POTTED_ABYSSAL_KELP);
                     pose.pushPose();
                     pose.translate(x, y, z);
                     dispatcher.renderBatched(state, pos, region, pose, collector, true, random, data, type);

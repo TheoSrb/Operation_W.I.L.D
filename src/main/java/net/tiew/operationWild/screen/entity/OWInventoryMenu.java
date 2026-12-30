@@ -35,6 +35,13 @@ public class OWInventoryMenu extends OWQuickMoveMenu {
         if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.FennecEntity) return item.is(net.tiew.operationWild.core.OWTags.Items.FENNEC_FOOD);
         if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.MoleEntity) return item.is(net.tiew.operationWild.core.OWTags.Items.MOLE_FOOD) || item.is(ItemTags.MEAT);
         if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.PrayingMantisEntity) return item.is(net.tiew.operationWild.core.OWTags.Items.PRAYING_MANTIS_FOOD) || item.is(ItemTags.MEAT);
+        if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.CentipedeEntity) return item.is(net.tiew.operationWild.core.OWTags.Items.CENTIPEDE_FOOD) || item.is(ItemTags.MEAT);
+        if (entity instanceof net.tiew.operationWild.entity.animals.aquatic.SpiderCrabEntity) return item.is(net.tiew.operationWild.core.OWTags.Items.SPIDER_CRAB_FOOD) || item.is(ItemTags.FISHES);
+        if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.EmperorScorpionEntity) return item.is(net.tiew.operationWild.core.OWTags.Items.EMPEROR_SCORPION_FOOD);
+        if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.MooseEntity) return item.is(net.tiew.operationWild.core.OWTags.Items.MOOSE_FOOD);
+        if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.BuffaloEntity) return item.is(net.tiew.operationWild.core.OWTags.Items.BUFFALO_FOOD);
+        if (entity instanceof net.tiew.operationWild.entity.animals.terrestrial.PorcupineEntity) return item.is(net.tiew.operationWild.core.OWTags.Items.PORCUPINE_FOOD);
+        if (entity instanceof net.tiew.operationWild.entity.animals.flying.OwlEntity) return item.is(net.tiew.operationWild.core.OWTags.Items.OWL_FOOD);
         if (entity.isOmnivorous()) {
             return item.is(ItemTags.MEAT) || item.is(ItemTags.FISHES) || item.is(Tags.Items.FOODS_VEGETABLE) || item.is(Tags.Items.FOODS_FRUIT);
         }

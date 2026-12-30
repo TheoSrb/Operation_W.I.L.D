@@ -3,7 +3,7 @@ package net.tiew.operationWild.worldgen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
-import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
@@ -23,44 +23,58 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public final class OWFloodplain {
     private static final int GRID = 8;
-    private static final int WEIGHT_RADIUS = 2;
-    private static final double POOL_WEIGHT = 0.97;
-    private static final int FADE_START = 8;
-    private static final double FADE_RANGE = 12.0;
-    private static final int MAX_DEPTH = 4;
+    private static final int WEIGHT_RADIUS = 3;
+    private static final int MAX_DEPTH = 8;
     private static final int SEAL_DEPTH = 5;
     private static final int FILL_DEPTH = 10;
     private static final int MAX_CACHE = 400_000;
-    private static final double POOL_CORE = 0.5;
-    private static final byte OTHER = 0;
-    private static final byte FLOODPLAIN = 1;
-    private static final byte OPEN_WATER = 2;
-    private static final Map<RandomState, Map<Long, Byte>> CACHE = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final double DAM_WEIGHT = 0.25;
+    private static final double RAMP_WEIGHT = 0.15;
+    private static final double SOFT_HILL = 24.0;
+    private static final double SHORE_JITTER = 0.55;
+    private static final double BLEND = 0.8;
+    private static final Map<RandomState, Map<Long, Boolean>> CACHE = Collections.synchronizedMap(new WeakHashMap<>());
 
     private OWFloodplain() {
     }
 
-    public static double wetness(double channel, double pond, double lake) {
+    public static double wetness(double channel, double pond, double lake, double shore) {
         double width = (0.045 + 0.03 * (pond + 1.0) * 0.5) * 1.5;
-        double channelWet = (width - Math.abs(channel)) / width * 2.2;
-        double pondWet = (pond - 0.30) * 7.0;
-        double lakeWet = lake * 7.0;
-        return Math.max(channelWet, Math.max(pondWet, lakeWet));
+        double ratio = channel / width;
+        double channelWet = Math.max(-3.0, 1.9 * (1.0 - ratio * ratio));
+        double pondWet = Math.max(-3.0, (pond - 0.30) * 6.0);
+        double lakeWet = Math.max(-3.0, lake * 7.0 + 0.4);
+        return smoothMax(channelWet, smoothMax(pondWet, lakeWet)) + shore * SHORE_JITTER;
     }
 
-    public static int poolDepth(double wetness) {
-        return wetness <= 0.0 ? 0 : Math.min(MAX_DEPTH, 1 + (int) wetness);
+    public static double poolDepth(double wetness, double bed, double ripple) {
+        if (wetness <= 0.0) return 0.0;
+        double shelf = Math.pow(wetness, 1.3);
+        double relief = Math.min(1.0, wetness / 1.5) * (bed * 1.6 + ripple * 0.7);
+        return Mth.clamp(MAX_DEPTH * shelf / (shelf + 3.5) + relief, 0.0, MAX_DEPTH);
     }
 
-    public static int dryTarget(int seaLevel, double wetness, double bank) {
-        return seaLevel + Mth.clamp((int) Math.round(-wetness * 1.2 + bank * 0.8), 0, 2);
+    public static double dryRise(double wetness, double bank) {
+        double distance = Math.max(0.0, -wetness);
+        return Mth.clamp(Math.min(distance * 1.3, 2.4) + bank * 0.8 * Math.min(1.0, distance), 0.0, 3.2);
+    }
+
+    public static double shapedTop(int seaLevel, double top, double target, double weight) {
+        double hill = Math.max(0.0, top - (seaLevel + 2));
+        double softened = target + hill * hill / (hill + SOFT_HILL);
+        return top + (softened - top) * weight;
+    }
+
+    private static double smoothMax(double a, double b) {
+        double overlap = Math.max(BLEND - Math.abs(a - b), 0.0) / BLEND;
+        return Math.max(a, b) + overlap * overlap * BLEND * 0.25;
     }
 
     public static void apply(NoiseBasedChunkGenerator generator, RandomState randomState, ChunkAccess chunk) {
         int minX = chunk.getPos().getMinBlockX();
         int minZ = chunk.getPos().getMinBlockZ();
         int seaLevel = generator.getSeaLevel();
-        double[][][] nodes = nodeWeights(generator, randomState, minX, minZ, seaLevel);
+        double[][] nodes = nodeWeights(generator, randomState, minX, minZ, seaLevel);
         if (nodes == null) return;
 
         NormalNoise channelNoise = randomState.getOrCreateNoise(OWBiomeUtils.OWNoises.FLOODPLAIN_CHANNEL);
@@ -70,14 +84,13 @@ public final class OWFloodplain {
 
         double[][] weight = new double[18][18];
         double[][] wet = new double[18][18];
-        boolean[][] poolable = new boolean[18][18];
         for (int i = 0; i < 18; i++) {
             for (int j = 0; j < 18; j++) {
-                int lx = i - 1;
-                int lz = j - 1;
-                weight[i][j] = lerp(nodes[0], lx, lz);
-                wet[i][j] = wetness(channelNoise.getValue(minX + lx, 0.0, minZ + lz), pondNoise.getValue(minX + lx, 0.0, minZ + lz), lakeNoise.getValue(minX + lx, 0.0, minZ + lz));
-                poolable[i][j] = wet[i][j] > 0.0 && weight[i][j] >= POOL_CORE && lerp(nodes[1], lx, lz) >= POOL_WEIGHT;
+                int x = minX + i - 1;
+                int z = minZ + j - 1;
+                weight[i][j] = lerp(nodes, i - 1, j - 1);
+                wet[i][j] = wetness(channelNoise.getValue(x, 0.0, z), pondNoise.getValue(x, 0.0, z), lakeNoise.getValue(x, 0.0, z),
+                        bankNoise.getValue(x + 7919, 0.0, z - 4513));
             }
         }
 
@@ -86,71 +99,55 @@ public final class OWFloodplain {
         BlockState air = Blocks.AIR.defaultBlockState();
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         int minY = chunk.getMinBuildHeight();
-        int[][] tops = new int[16][16];
-        boolean[][] pools = new boolean[16][16];
-
-        for (int lx = 0; lx < 16; lx++) {
-            for (int lz = 0; lz < 16; lz++) {
-                tops[lx][lz] = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, lx, lz);
-            }
-        }
 
         for (int lx = 0; lx < 16; lx++) {
             for (int lz = 0; lz < 16; lz++) {
                 double w = weight[lx + 1][lz + 1];
-                if (w < 0.02) continue;
+                if (w <= 0.0) continue;
                 int x = minX + lx;
                 int z = minZ + lz;
-                int top = tops[lx][lz];
-                if (!chunk.getBlockState(cursor.set(x, top + 1, z)).getFluidState().isEmpty()) continue;
-                double fade = Mth.clamp((seaLevel + FADE_START + FADE_RANGE - top) / FADE_RANGE, 0.0, 1.0);
-                double factor = w * fade;
-                if (factor < 0.02) continue;
-                double wetness = wet[lx + 1][lz + 1];
+                int top = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, lx, lz);
+                if (top >= seaLevel - 1 && !chunk.getBlockState(cursor.set(x, top + 1, z)).getFluidState().isEmpty()) continue;
+                boolean flooded = top < seaLevel - 1 && chunk.getBlockState(cursor.set(x, seaLevel - 1, z)).getFluidState().is(FluidTags.WATER);
+                double base = flooded ? top : Math.max(top, seaLevel - 1);
 
-                if (poolable[lx + 1][lz + 1] && fade >= 1.0) {
-                    pools[lx][lz] = true;
-                    int floor = seaLevel - 1 - poolDepth(wetness);
-                    int ceiling = Math.max(top, seaLevel - 1);
-                    for (int y = ceiling; y > floor; y--) {
-                        chunk.setBlockState(cursor.set(x, y, z), y < seaLevel ? water : air, false);
-                    }
-                    seal(chunk, cursor, stone, x, z, floor, Math.max(minY + 1, floor - SEAL_DEPTH));
+                double wetness = wet[lx + 1][lz + 1];
+                double target = wetness > 0.0
+                        ? seaLevel - 1 - poolDepth(wetness, bankNoise.getValue(x * 0.5 - 3301.0, 0.0, z * 0.5 + 6173.0), bankNoise.getValue(x + 2203, 0.0, z + 9341))
+                        : seaLevel - 1 + dryRise(wetness, bankNoise.getValue(x, 0.0, z));
+                int newTop = (int) Math.round(shapedTop(seaLevel, base, target, w));
+                if (flooded) {
+                    newTop = Math.min(newTop, seaLevel - 2);
+                } else if (newTop < seaLevel - 1 && (wetness <= 0.0 || w < DAM_WEIGHT)) {
+                    newTop = seaLevel - 1;
+                }
+                if (!flooded && top < seaLevel - 1 && w < DAM_WEIGHT) {
+                    newTop = (int) Math.round(Mth.lerp(Math.min(1.0, w / RAMP_WEIGHT), top, seaLevel - 1));
+                }
+
+                boolean pool = newTop < seaLevel - 1 && (flooded || w >= DAM_WEIGHT);
+                for (int y = top + 1; y <= newTop; y++) chunk.setBlockState(cursor.set(x, y, z), stone, false);
+                for (int y = Math.max(top, pool ? seaLevel - 1 : newTop); y > newTop; y--) {
+                    chunk.setBlockState(cursor.set(x, y, z), pool && y < seaLevel ? water : air, false);
+                }
+                if (pool) {
+                    seal(chunk, cursor, stone, x, z, newTop, Math.max(minY + 1, newTop - SEAL_DEPTH));
                     continue;
                 }
-
-                int target = dryTarget(seaLevel, wetness, bankNoise.getValue(x, 0.0, z));
-                int newTop = (int) Math.round(top + (target - top) * factor);
-                if (newTop < top) {
-                    for (int y = newTop + 1; y <= top; y++) chunk.setBlockState(cursor.set(x, y, z), air, false);
-                    seal(chunk, cursor, stone, x, z, newTop, Math.max(minY + 1, newTop - FILL_DEPTH));
-                } else if (newTop > top) {
-                    for (int y = top + 1; y <= newTop; y++) chunk.setBlockState(cursor.set(x, y, z), stone, false);
+                if (newTop < top) seal(chunk, cursor, stone, x, z, newTop, Math.max(minY + 1, newTop - FILL_DEPTH));
+                if (touchesPool(weight, wet, lx + 1, lz + 1)) {
+                    seal(chunk, cursor, stone, x, z, Math.min(newTop, seaLevel), Math.max(minY + 1, seaLevel - 1 - MAX_DEPTH - SEAL_DEPTH));
                 }
-                tops[lx][lz] = newTop;
             }
         }
+    }
 
-        for (int lx = 0; lx < 16; lx++) {
-            for (int lz = 0; lz < 16; lz++) {
-                if (pools[lx][lz]) continue;
-                boolean rim = false;
-                for (int[] step : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
-                    int ni = lx + 1 + step[0];
-                    int nj = lz + 1 + step[1];
-                    if (poolable[ni][nj]) rim = true;
-                }
-                if (!rim) continue;
-                int x = minX + lx;
-                int z = minZ + lz;
-                if (tops[lx][lz] < seaLevel - 1 && chunk.getBlockState(cursor.set(x, tops[lx][lz] + 1, z)).getFluidState().isEmpty()) {
-                    for (int y = tops[lx][lz] + 1; y <= seaLevel - 1; y++) chunk.setBlockState(cursor.set(x, y, z), stone, false);
-                    tops[lx][lz] = seaLevel - 1;
-                }
-                int top = Math.min(tops[lx][lz], seaLevel);
-                seal(chunk, cursor, stone, x, z, top, Math.max(minY + 1, seaLevel - 1 - MAX_DEPTH - SEAL_DEPTH));
-            }
-        }
+    private static boolean touchesPool(double[][] weight, double[][] wet, int i, int j) {
+        return wettable(weight, wet, i + 1, j) || wettable(weight, wet, i - 1, j) || wettable(weight, wet, i, j + 1) || wettable(weight, wet, i, j - 1);
+    }
+
+    private static boolean wettable(double[][] weight, double[][] wet, int i, int j) {
+        return weight[i][j] > 0.0 && wet[i][j] > 0.0;
     }
 
     private static void seal(ChunkAccess chunk, BlockPos.MutableBlockPos cursor, BlockState stone, int x, int z, int fromY, int toY) {
@@ -162,29 +159,25 @@ public final class OWFloodplain {
         }
     }
 
-    private static double[][][] nodeWeights(NoiseBasedChunkGenerator generator, RandomState randomState, int minX, int minZ, int seaLevel) {
-        Map<Long, Byte> cache = CACHE.computeIfAbsent(randomState, r -> new ConcurrentHashMap<>());
+    private static double[][] nodeWeights(NoiseBasedChunkGenerator generator, RandomState randomState, int minX, int minZ, int seaLevel) {
+        Map<Long, Boolean> cache = CACHE.computeIfAbsent(randomState, r -> new ConcurrentHashMap<>());
         if (cache.size() > MAX_CACHE) cache.clear();
         int gx0 = Math.floorDiv(minX, GRID);
         int gz0 = Math.floorDiv(minZ, GRID);
-        double[][][] weights = new double[2][3][3];
+        double[][] weights = new double[3][3];
         boolean any = false;
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 int inside = 0;
-                int open = 0;
                 int count = 0;
                 for (int di = -WEIGHT_RADIUS; di <= WEIGHT_RADIUS; di++) {
                     for (int dj = -WEIGHT_RADIUS; dj <= WEIGHT_RADIUS; dj++) {
-                        byte kind = kind(cache, generator, randomState, gx0 + i + di, gz0 + j + dj, seaLevel);
-                        if (kind == FLOODPLAIN) inside++;
-                        if (kind != OTHER) open++;
+                        if (isFloodplain(cache, generator, randomState, gx0 + i + di, gz0 + j + dj, seaLevel)) inside++;
                         count++;
                     }
                 }
-                weights[0][i][j] = smooth(inside / (double) count);
-                weights[1][i][j] = smooth(open / (double) count);
-                any |= weights[0][i][j] > 0.0;
+                weights[i][j] = smooth(inside / (double) count);
+                any |= weights[i][j] > 0.0;
             }
         }
         return any ? weights : null;
@@ -195,13 +188,13 @@ public final class OWFloodplain {
         return w * w * (3.0 - 2.0 * w);
     }
 
-    private static byte kind(Map<Long, Byte> cache, NoiseBasedChunkGenerator generator, RandomState randomState, int gx, int gz, int seaLevel) {
+    private static boolean isFloodplain(Map<Long, Boolean> cache, NoiseBasedChunkGenerator generator, RandomState randomState, int gx, int gz, int seaLevel) {
         long key = ((long) gx << 32) ^ (gz & 0xFFFFFFFFL);
-        Byte cached = cache.get(key);
+        Boolean cached = cache.get(key);
         if (cached != null) return cached;
         Holder<Biome> biome = generator.getBiomeSource()
                 .getNoiseBiome(QuartPos.fromBlock(gx * GRID), QuartPos.fromBlock(seaLevel + 8), QuartPos.fromBlock(gz * GRID), randomState.sampler());
-        byte result = biome.is(OWBiomes.FLOODPLAIN_BIOME) ? FLOODPLAIN : biome.is(BiomeTags.IS_RIVER) || biome.is(BiomeTags.IS_OCEAN) ? OPEN_WATER : OTHER;
+        boolean result = biome.is(OWBiomes.FLOODPLAIN_BIOME);
         cache.put(key, result);
         return result;
     }

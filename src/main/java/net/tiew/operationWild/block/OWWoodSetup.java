@@ -49,6 +49,7 @@ public class OWWoodSetup {
         ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(OWBlocks.LARCH_SAPLING.getId(), OWBlocks.POTTED_LARCH_SAPLING);
         ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(OWBlocks.PALM_SAPLING.getId(), OWBlocks.POTTED_PALM_SAPLING);
         ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(OWBlocks.WILLOW_SAPLING.getId(), OWBlocks.POTTED_WILLOW_SAPLING);
+        OWBlocks.POTTED_SEA_PLANTS.forEach((plant, pot) -> ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(plant.getId(), pot));
 
         DispenserBlock.registerBehavior(OWItems.CRUSTED_LAVA_BUCKET.get(), new net.minecraft.core.dispenser.DefaultDispenseItemBehavior() {
             @Override

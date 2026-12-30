@@ -6,6 +6,7 @@ import net.tiew.operationWild.entity.OWSpawnConditions;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.util.RandomSource;
 import net.minecraft.core.Holder;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -32,6 +33,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.core.OWTags;
+import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.entity.attacks.OWAttacksConstants;
 import net.tiew.operationWild.entity.breakout.OWBreakLevel;
@@ -39,6 +41,7 @@ import net.tiew.operationWild.entity.config.IOWRideable;
 import net.tiew.operationWild.entity.config.OWEntityConfig;
 import net.tiew.operationWild.entity.config.OWTargetLists;
 import net.tiew.operationWild.entity.goals.abyss.HullLureGoal;
+import net.tiew.operationWild.entity.variants.GoblinSharkVariant;
 import net.tiew.operationWild.item.OWItems;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
@@ -392,10 +395,34 @@ public class GoblinSharkEntity extends AbyssPredatorEntity implements IOWRideabl
         if (passenger instanceof LivingEntity living) living.yBodyRot = this.yBodyRot;
     }
 
+    private GoblinSharkVariant chooseGoblinSharkVariant() {
+        int roll = this.random.nextInt(100);
+        if (roll < 20) return GoblinSharkVariant.GREY;
+        if (roll < 40) return GoblinSharkVariant.BROWN;
+        if (roll < 60) return GoblinSharkVariant.PINK;
+        return GoblinSharkVariant.DEFAULT;
+    }
+
+    @Override
+    public void setVariant(OWEntity entity, int variant) {
+        if (entity instanceof GoblinSharkEntity goblinShark) goblinShark.setVariant(GoblinSharkVariant.byId(variant));
+    }
+
+    public GoblinSharkVariant getVariant() {
+        return GoblinSharkVariant.byId(this.getTypeVariant());
+    }
+
+    public void setVariant(GoblinSharkVariant variant) {
+        this.entityData.set(VARIANT, variant.getId());
+    }
+
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelAccessor, DifficultyInstance difficultyInstance, MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData) {
         SpawnGroupData data = super.finalizeSpawn(levelAccessor, difficultyInstance, mobSpawnType, spawnGroupData);
-        if (mobSpawnType != MobSpawnType.BREEDING) rollNaturalAttributes(BASE_HEALTH, BASE_DAMAGE, BASE_SPEED);
+        if (mobSpawnType != MobSpawnType.BREEDING) {
+            rollNaturalAttributes(BASE_HEALTH, BASE_DAMAGE, BASE_SPEED);
+            this.setVariant(chooseGoblinSharkVariant());
+        }
         this.foodWanted = FOOD_WANTED_MIN + this.random.nextInt(FOOD_WANTED_MAX - FOOD_WANTED_MIN + 1);
         return data;
     }
@@ -425,6 +452,18 @@ public class GoblinSharkEntity extends AbyssPredatorEntity implements IOWRideabl
     // ==================================================
     //               DONNÉES SAUVEGARDÉES
     // ==================================================
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putInt("Variant", this.getTypeVariant());
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        this.entityData.set(VARIANT, tag.getInt("Variant"));
+    }
 
     @Override
     protected int experienceRewardMin() {

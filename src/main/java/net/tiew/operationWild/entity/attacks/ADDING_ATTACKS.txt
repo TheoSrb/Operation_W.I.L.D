@@ -86,6 +86,20 @@ IDs d'attaque déjà pris :
  81 → Poisson-lanterne ANGLERFISH_ULTIMATE (carte d'ultime posée, inerte et verrouillée : ultime à venir)
  82 → Bathynome BATHYNOME_SECONDARY (carte de clic droit posée, inerte : attaque à venir)
  83 → Bathynome BATHYNOME_ULTIMATE (carte d'ultime posée, inerte et verrouillée : ultime à venir)
+ 84 → Scolopendre CENTIPEDE_SECONDARY (carte de clic droit posée, inerte : attaque à venir)
+ 85 → Scolopendre CENTIPEDE_ULTIMATE (carte d'ultime posée, inerte et verrouillée : ultime à venir)
+ 86 → Scorpion empereur EMPEROR_SCORPION_SECONDARY (carte de clic droit posée, inerte : attaque à venir)
+ 87 → Scorpion empereur EMPEROR_SCORPION_ULTIMATE (carte d'ultime posée, inerte et verrouillée : ultime à venir)
+ 88 → Crabe-araignée SPIDER_CRAB_SECONDARY (carte de clic droit posée, inerte : attaque à venir)
+ 89 → Crabe-araignée SPIDER_CRAB_ULTIMATE (carte d'ultime posée, inerte et verrouillée : ultime à venir)
+ 90 → Porc-épic PORCUPINE_SECONDARY (carte de clic droit posée, inerte : attaque à venir)
+ 91 → Porc-épic PORCUPINE_ULTIMATE (carte d'ultime posée, inerte et verrouillée : ultime à venir)
+ 92 → Élan MOOSE_SECONDARY (carte de clic droit posée, inerte : attaque à venir)
+ 93 → Élan MOOSE_ULTIMATE (carte d'ultime posée, inerte et verrouillée : ultime à venir)
+ 94 → Buffle BUFFALO_SECONDARY (carte de clic droit posée, inerte : attaque à venir)
+ 95 → Buffle BUFFALO_ULTIMATE (carte d'ultime posée, inerte et verrouillée : ultime à venir)
+ 96 → Hibou OWL_SECONDARY (carte de clic droit posée, inerte : attaque à venir)
+ 97 → Hibou OWL_ULTIMATE (carte d'ultime posée, inerte et verrouillée : ultime à venir)
 
 ------------------------------------------------------------
 ARCHITECTURE — CLIENT vs SERVEUR

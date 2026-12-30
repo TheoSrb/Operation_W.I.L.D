@@ -48,6 +48,7 @@ import net.tiew.operationWild.entity.config.OWEntityConfig;
 import net.tiew.operationWild.entity.config.OWTargetLists;
 import net.tiew.operationWild.entity.goals.abyss.AnglerfishEscortGoal;
 import net.tiew.operationWild.entity.goals.abyss.HullLureGoal;
+import net.tiew.operationWild.entity.variants.AnglerfishVariant;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -523,10 +524,35 @@ public class AnglerfishEntity extends AbyssPredatorEntity implements IOWCarriedC
         this.lightBlend = Mth.approach(this.lightBlend, wanted, LIGHT_BLEND_RATE);
     }
 
+    private AnglerfishVariant chooseAnglerfishVariant() {
+        int roll = this.random.nextInt(100);
+        if (roll < 15) return AnglerfishVariant.PINK;
+        if (roll < 30) return AnglerfishVariant.RED;
+        if (roll < 45) return AnglerfishVariant.GREY;
+        if (roll < 65) return AnglerfishVariant.BLACK;
+        return AnglerfishVariant.DEFAULT;
+    }
+
+    @Override
+    public void setVariant(OWEntity entity, int variant) {
+        if (entity instanceof AnglerfishEntity anglerfish) anglerfish.setVariant(AnglerfishVariant.byId(variant));
+    }
+
+    public AnglerfishVariant getVariant() {
+        return AnglerfishVariant.byId(this.getTypeVariant());
+    }
+
+    public void setVariant(AnglerfishVariant variant) {
+        this.entityData.set(VARIANT, variant.getId());
+    }
+
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor levelAccessor, DifficultyInstance difficultyInstance, MobSpawnType mobSpawnType, @Nullable SpawnGroupData spawnGroupData) {
         SpawnGroupData data = super.finalizeSpawn(levelAccessor, difficultyInstance, mobSpawnType, spawnGroupData);
-        if (mobSpawnType != MobSpawnType.BREEDING) rollNaturalAttributes(BASE_HEALTH, BASE_DAMAGE, BASE_SPEED);
+        if (mobSpawnType != MobSpawnType.BREEDING) {
+            rollNaturalAttributes(BASE_HEALTH, BASE_DAMAGE, BASE_SPEED);
+            this.setVariant(chooseAnglerfishVariant());
+        }
         this.foodWanted = FOOD_WANTED_MIN + this.random.nextInt(FOOD_WANTED_MAX - FOOD_WANTED_MIN + 1);
         return data;
     }
@@ -551,12 +577,14 @@ public class AnglerfishEntity extends AbyssPredatorEntity implements IOWCarriedC
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        tag.putInt("Variant", this.getTypeVariant());
         if (this.takenBy != null) tag.putUUID("takenBy", this.takenBy);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        this.entityData.set(VARIANT, tag.getInt("Variant"));
         this.takenBy = tag.hasUUID("takenBy") ? tag.getUUID("takenBy") : null;
     }
 

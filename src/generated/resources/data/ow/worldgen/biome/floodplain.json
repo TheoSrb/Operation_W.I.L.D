@@ -169,6 +169,8 @@
       }
     ],
     "ow:abyss_creature": [],
+    "ow:cave_creature": [],
+    "ow:scorpion": [],
     "underground_water_creature": [
       {
         "type": "minecraft:glow_squid",

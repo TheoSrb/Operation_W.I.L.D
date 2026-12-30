@@ -37,11 +37,14 @@ public class ColorEvents {
         }, OWBlocks.REDWOOD_LEAVES.get(), OWBlocks.EBONY_LEAVES.get(), OWBlocks.CYPRESS_LEAVES.get(), OWBlocks.BAOBAB_LEAVES.get(), OWBlocks.PINE_LEAVES.get(), OWBlocks.LARCH_LEAVES.get(), OWBlocks.PALM_LEAVES.get(), OWBlocks.WILLOW_LEAVES.get());
         event.register((state, world, pos, tintIndex) -> world != null && pos != null && world.getBrightness(LightLayer.SKY, pos) == 0 ? DEEP_KELP_TINT : 0xFFFFFFFF,
                 OWBlocks.ABYSSAL_KELP.get(), OWBlocks.GLOWING_KELP.get(),
-                OWBlocks.ABYSSAL_ALGAE.get(), OWBlocks.ABYSSAL_FERN.get(), OWBlocks.ABYSSAL_FLOWER.get());
+                OWBlocks.ABYSSAL_ALGAE.get(), OWBlocks.ABYSSAL_FERN.get(), OWBlocks.ABYSSAL_FLOWER.get(),
+                OWBlocks.POTTED_ABYSSAL_KELP.get(), OWBlocks.POTTED_GLOWING_KELP.get(),
+                OWBlocks.POTTED_ABYSSAL_ALGAE.get(), OWBlocks.POTTED_ABYSSAL_FERN.get(), OWBlocks.POTTED_ABYSSAL_FLOWER.get());
         event.register((state, world, pos, tintIndex) -> world != null && pos != null && isBuried(world, pos) ? DEEP_MOSS_TINT : 0xFFFFFFFF, OWBlocks.ABYSSAL_MOSS.get(), OWBlocks.ABYSSAL_MOSS_VEIL.get());
-        event.register((state, world, pos, tintIndex) -> world != null && pos != null && world.getBrightness(LightLayer.SKY, pos) == 0 ? DEEP_MUSHROOM_TINT : 0xFFFFFFFF, OWBlocks.ABYSSAL_MUSHROOM.get());
+        event.register((state, world, pos, tintIndex) -> world != null && pos != null && world.getBrightness(LightLayer.SKY, pos) == 0 ? DEEP_MUSHROOM_TINT : 0xFFFFFFFF, OWBlocks.ABYSSAL_MUSHROOM.get(), OWBlocks.POTTED_ABYSSAL_MUSHROOM.get());
         event.register((state, world, pos, tintIndex) -> world != null && pos != null && world.getBrightness(LightLayer.SKY, pos) == 0 ? MIDNIGHT_CAP_TINT : 0xFFFFFFFF, OWBlocks.VIOLET_MIDNIGHT_MUSHROOM_BLOCK.get(), OWBlocks.PINK_MIDNIGHT_MUSHROOM_BLOCK.get(), OWBlocks.MIDNIGHT_MUSHROOM_GILLS.get());
-        event.register((state, world, pos, tintIndex) -> world != null && pos != null && world.getBrightness(LightLayer.SKY, pos) == 0 ? MIDNIGHT_PLANT_TINT : 0xFFFFFFFF, OWBlocks.MIDNIGHT_ALGAE.get(), OWBlocks.TALL_MIDNIGHT_ALGAE.get(), OWBlocks.MIDNIGHT_ANEMONE.get(), OWBlocks.MIDNIGHT_FLOWER.get());
+        event.register((state, world, pos, tintIndex) -> world != null && pos != null && world.getBrightness(LightLayer.SKY, pos) == 0 ? MIDNIGHT_PLANT_TINT : 0xFFFFFFFF, OWBlocks.MIDNIGHT_ALGAE.get(), OWBlocks.TALL_MIDNIGHT_ALGAE.get(), OWBlocks.MIDNIGHT_ANEMONE.get(), OWBlocks.MIDNIGHT_FLOWER.get(),
+                OWBlocks.POTTED_MIDNIGHT_ANEMONE.get(), OWBlocks.POTTED_MIDNIGHT_FLOWER.get());
     }
 
     private static boolean isBuried(BlockAndTintGetter world, BlockPos pos) {

@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.tiew.operationWild.entity.animals.aquatic.MantaEntity;
 import net.tiew.operationWild.entity.client.layer.MantaLayer;
 import net.tiew.operationWild.entity.client.layer.skins.MantaSkinRenderLayer;
+import net.tiew.operationWild.entity.client.layer.OWInjuryLayer;
 import net.tiew.operationWild.entity.client.model.MantaModel;
 import net.tiew.operationWild.entity.client.skin.MantaSkin;
 import net.tiew.operationWild.entity.client.skin.SkinRegistry;
@@ -24,6 +25,7 @@ public class MantaRenderer extends OWEntityRenderer<MantaEntity, MantaModel<Mant
         super(context, new MantaModel<>(context.bakeLayer(MantaModel.LAYER_LOCATION)), 0.9f);
         this.context = context;
         this.addLayer(new MantaLayer(this));
+        this.addLayer(new OWInjuryLayer<>(this, "manta"));
         this.addLayer(new MantaSkinRenderLayer(this, context));
     }
 

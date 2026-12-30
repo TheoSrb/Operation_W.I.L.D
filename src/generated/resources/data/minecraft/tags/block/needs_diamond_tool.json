@@ -1,5 +1,9 @@
 {
   "values": [
+    "ow:seatitan_wreck_arm",
+    "ow:seatitan_wreck_leg",
+    "ow:seatitan_wreck_torso",
+    "ow:seatitan_wreck_husk",
     "ow:ruby_ore",
     "ow:deepslate_ruby_ore"
   ]

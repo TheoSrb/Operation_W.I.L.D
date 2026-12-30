@@ -88,7 +88,7 @@ import java.util.UUID;
 import static net.tiew.operationWild.core.OWUtils.RANDOM;
 import net.tiew.operationWild.entity.taming.OWSedationImpact;
 
-public class RedPandaEntity extends OWEntity implements IOWEntity, IOWTamable, net.tiew.operationWild.entity.IOWCarriedCompanion {
+public class RedPandaEntity extends OWEntity implements IOWEntity, IOWTamable, net.tiew.operationWild.entity.IOWCarriedCompanion, net.tiew.operationWild.entity.IOWHealPower {
 
     public static final double TAMING_EXPERIENCE = 40.0;
     private static final int SEDATION_WAKE_TICKS = 40;
@@ -605,6 +605,7 @@ public class RedPandaEntity extends OWEntity implements IOWEntity, IOWTamable, n
         return 1f - this.entityData.get(CLIMB_TIMER) / (float) CLIMB_TICKS;
     }
 
+    @Override
     public float getHealPower() {
         return this.entityData.get(HEAL_POWER);
     }
@@ -613,6 +614,7 @@ public class RedPandaEntity extends OWEntity implements IOWEntity, IOWTamable, n
         this.entityData.set(HEAL_POWER, Mth.clamp(power, HEAL_POWER_ROLL_MIN, getHealPowerCap()));
     }
 
+    @Override
     public boolean upgradeHealPower() {
         float current = getHealPower();
         if (current >= getHealPowerCap()) return false;
@@ -624,6 +626,7 @@ public class RedPandaEntity extends OWEntity implements IOWEntity, IOWTamable, n
         return this.entityData.get(EGG_NOURISHMENT);
     }
 
+    @Override
     public float getHealPowerCap() {
         return HEAL_POWER_MAX + getEggNourishment();
     }

@@ -10,11 +10,24 @@ import net.tiew.operationWild.entity.client.layer.OWPlatformLayer;
 import net.tiew.operationWild.entity.client.layer.OWTribeFlagLayer;
 import net.tiew.operationWild.entity.client.layer.WhaleLayer;
 import net.tiew.operationWild.entity.client.model.WhaleModel;
+import net.tiew.operationWild.entity.variants.WhaleVariant;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 public class WhaleRenderer extends OWEntityRenderer<WhaleEntity, WhaleModel<WhaleEntity>> {
 
-    private static final ResourceLocation TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/whale/whale_default.png");
+    private static final Map<WhaleVariant, ResourceLocation> TEXTURES = new EnumMap<>(WhaleVariant.class);
+
+    static {
+        TEXTURES.put(WhaleVariant.DEFAULT, tex("whale_default.png"));
+        TEXTURES.put(WhaleVariant.GREY, tex("whale_grey.png"));
+        TEXTURES.put(WhaleVariant.BLUE, tex("whale_blue.png"));
+    }
+
+    private static ResourceLocation tex(String name) {
+        return ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "textures/entity/whale/" + name);
+    }
 
     public WhaleRenderer(EntityRendererProvider.Context context) {
         super(context, new WhaleModel<>(context.bakeLayer(WhaleModel.LAYER_LOCATION)), 3.5f);
@@ -33,7 +46,7 @@ public class WhaleRenderer extends OWEntityRenderer<WhaleEntity, WhaleModel<Whal
 
     @Override
     public ResourceLocation getTextureLocation(WhaleEntity whale) {
-        return TEXTURE;
+        return TEXTURES.get(whale.getVariant());
     }
 
     @Override

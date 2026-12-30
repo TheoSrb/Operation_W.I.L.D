@@ -1381,6 +1381,9 @@ public class ClientEvents {
         boolean isHippopotamusPassenger = owVehicle instanceof net.tiew.operationWild.entity.animals.aquatic.HippopotamusEntity h
                 && h.getPassengers().indexOf(player) != 0;
 
+        boolean isBuffaloPassenger = owVehicle instanceof net.tiew.operationWild.entity.animals.terrestrial.BuffaloEntity b
+                && b.getPassengers().indexOf(player) != 0;
+
         // ATTENTION au choix du lacet source, c'est ici que se jouait la rotation en escalier.
         //
         // Le rendu ne lit pas ces champs tels quels : il interpole le couple (précédent, courant) sur
@@ -1402,7 +1405,7 @@ public class ClientEvents {
         } else if (isOrcaPassenger) {
             player.yBodyRot = ((OrcaEntity) owVehicle).yBodyRot;
             player.yBodyRotO = ((OrcaEntity) owVehicle).yBodyRotO;
-        } else if (isHippopotamusPassenger) {
+        } else if (isHippopotamusPassenger || isBuffaloPassenger) {
             player.yBodyRot = vehicleYaw;
             player.yBodyRotO = vehicleYawO;
         } else {
@@ -1657,7 +1660,7 @@ public class ClientEvents {
         boolean grabbed = vehicle instanceof CrocodileEntity croc && player == croc.getGrabbedTarget();
         if (isHeldCaptive(player, vehicle)) return null;
 
-        org.joml.Matrix4f bones = vehicle.riderBoneMatrix();
+        org.joml.Matrix4f bones = vehicle.riderBoneMatrix(player);
         if (bones != null && !grabbed) {
             Quaternionf boneRotation = bones.getNormalizedRotation(new Quaternionf());
 

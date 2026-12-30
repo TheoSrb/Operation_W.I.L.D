@@ -12,9 +12,10 @@ import java.util.List;
 final class OWManuscriptBiomePage extends OWManuscriptChapter {
 
     private static final int COLUMNS = 3;
+    private static final int ROWS = 5;
     private static final int CELL_W = 60;
+    private static final int TIGHT_CELL_W = 58;
     private static final int CELL_H = 35;
-    private static final int STEP_X = 63;
     private static final int STEP_Y = 38;
     private static final int GRID_Y = TOP + 18;
     private static final int FRAME_Y = TOP + 14;
@@ -26,6 +27,9 @@ final class OWManuscriptBiomePage extends OWManuscriptChapter {
     private static final float HEAD_BOX = 24.0F;
 
     private final List<ResourceLocation> biomes = OWManuscriptBiomes.all();
+    private final int lines = (biomes.size() + COLUMNS - 1) / COLUMNS;
+    private final int cellW = lines > ROWS ? TIGHT_CELL_W : CELL_W;
+    private final OWManuscriptScroller grid = scroller(LEFT, GRID_Y, PAGE_W, ROWS, STEP_Y);
     private int selected;
 
     OWManuscriptBiomePage(OWManuscriptScreen book) {
@@ -46,6 +50,7 @@ final class OWManuscriptBiomePage extends OWManuscriptChapter {
 
     private void select(int index) {
         selected = index;
+        grid.reveal(index / COLUMNS);
         OWClientManuscript.markSeenBiome(biomes.get(index));
     }
 
@@ -59,7 +64,8 @@ final class OWManuscriptBiomePage extends OWManuscriptChapter {
     void render(OWManuscriptCanvas canvas, float seconds) {
         canvas.title(Component.translatable("ow.manuscript.count", OWManuscriptSection.BIOMES.label(), found(), biomes.size()),
                 LEFT + PAGE_W / 2.0F, TOP + 3, PAGE_W - 60, OWManuscriptCanvas.INK);
-        for (int i = 0; i < biomes.size(); i++) renderCell(canvas, i);
+        for (int i = grid.first(lines) * COLUMNS; i < Math.min(biomes.size(), grid.last(lines) * COLUMNS); i++) renderCell(canvas, i);
+        grid.bar(canvas, lines);
         ResourceLocation biome = biomes.get(selected);
         boolean known = OWClientManuscript.isBiomeFound(biome);
         canvas.title(known ? Component.translatable(Util.makeDescriptionId("biome", biome)) : Component.literal("???"),
@@ -72,16 +78,20 @@ final class OWManuscriptBiomePage extends OWManuscriptChapter {
     }
 
     private void renderCell(OWManuscriptCanvas canvas, int index) {
-        int x = LEFT + index % COLUMNS * STEP_X;
-        int y = GRID_Y + index / COLUMNS * STEP_Y;
+        int x = cellX(index);
+        int y = grid.rowY(index / COLUMNS);
         ResourceLocation biome = biomes.get(index);
         boolean known = OWClientManuscript.isBiomeFound(biome);
-        boolean hovered = canvas.over(x, y, CELL_W, CELL_H);
-        canvas.cell(x, y, CELL_W, CELL_H, hovered, index == selected);
-        canvas.thumbnail(index, x + 2, y + 2, known);
-        if (!known) canvas.question(x + CELL_W / 2.0F, y + CELL_H / 2.0F, 1.0F);
-        if (OWClientManuscript.isNewBiome(biome)) canvas.alert(x + CELL_W - 6, y + 2);
+        boolean hovered = canvas.over(x, y, cellW, CELL_H);
+        canvas.cell(x, y, cellW, CELL_H, hovered, index == selected);
+        canvas.thumbnail(index, x + (cellW - OWManuscriptCanvas.THUMB_W) / 2, y + 2, known);
+        if (!known) canvas.question(x + cellW / 2.0F, y + CELL_H / 2.0F, 1.0F);
+        if (OWClientManuscript.isNewBiome(biome)) canvas.alert(x + cellW - 6, y + 2);
         if (hovered && known) canvas.tooltip(Component.translatable(Util.makeDescriptionId("biome", biome)));
+    }
+
+    private int cellX(int index) {
+        return LEFT + index % COLUMNS * (grid.width(lines) + COLUMNS) / COLUMNS;
     }
 
     private void renderBeast(OWManuscriptCanvas canvas, OWManuscriptSpecies species, int x, int y) {
@@ -110,8 +120,8 @@ final class OWManuscriptBiomePage extends OWManuscriptChapter {
 
     @Override
     boolean click(double mouseX, double mouseY) {
-        for (int i = 0; i < biomes.size(); i++) {
-            if (!inside(mouseX, mouseY, LEFT + i % COLUMNS * STEP_X, GRID_Y + i / COLUMNS * STEP_Y, CELL_W, CELL_H)) continue;
+        for (int i = grid.first(lines) * COLUMNS; i < Math.min(biomes.size(), grid.last(lines) * COLUMNS); i++) {
+            if (!inside(mouseX, mouseY, cellX(i), grid.rowY(i / COLUMNS), cellW, CELL_H)) continue;
             choose(i);
             return true;
         }
@@ -135,6 +145,6 @@ final class OWManuscriptBiomePage extends OWManuscriptChapter {
 
     @Override
     boolean scroll(double mouseX, double mouseY, int direction) {
-        return arrow(direction, 0);
+        return super.scroll(mouseX, mouseY, direction) || arrow(direction, 0);
     }
 }

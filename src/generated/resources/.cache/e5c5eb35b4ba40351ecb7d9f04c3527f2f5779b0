@@ -1,9 +1,10 @@
-// 1.21	2026-12-27T15:54:34.4736186	Advancements
+// 1.21	2026-12-29T19:38:59.6917936	Advancements
 06c6bb221db4003bedaa7cefc7fcd875e4bf2846 data/ow/advancement/above_the_clouds.json
 5f4a990ce4ac0c73c205a14ee552ff4870dbf3c9 data/ow/advancement/abyssal_terror.json
 7cf9652cce257879bc91aa5f4b04047205549729 data/ow/advancement/all_inclusive_cruise.json
 4a3513ac2ec038064a1103c6bf6ee38d634e23d9 data/ow/advancement/armored_backpack.json
 fb411bceb15eaa1e236d30f43b4ac1a874c43083 data/ow/advancement/arms_what_for.json
+808d99895b9cad6fb6452165fc455aa89a6fc30c data/ow/advancement/a_hundred_legs.json
 fcac71de2afa10c59efacae314ce1639db6cc6b0 data/ow/advancement/back_from_the_dead.json
 f6c2913288d4873232a96b7ab12ccd25760f41d3 data/ow/advancement/big_fuzzball.json
 baf1166e3d733392c1a69fd54b50bbc0749ee331 data/ow/advancement/birds_eye_view.json
@@ -20,6 +21,7 @@ b88fa3b41f765d9f182de41089187cc197606d0f data/ow/advancement/bullseye.json
 507e4e0fadecdd6161b230b714e0fc356f43e24b data/ow/advancement/deep_shadow.json
 fa704327ffee229f2bafb0cd3f4eb33098bd02aa data/ow/advancement/desert_ears.json
 897a9c30fe6f49e5a51b18be55cfad2283ab7521 data/ow/advancement/eight_legged_friend.json
+322a1155c739eab01c73b09edda696db0acf14e0 data/ow/advancement/emperor_of_the_sands.json
 93d9c135a2139bee661bccabf5061694c7cb278c data/ow/advancement/exoskeleton.json
 74b9b389ef555237ddb9fe47f327a55319adc959 data/ow/advancement/eyes_in_the_sky.json
 d9261678de608b16a60552721752ff0f5d43d946 data/ow/advancement/fender_bender.json
@@ -55,7 +57,7 @@ dfb8be6c6f75d162a4a8d40711e66ccb8c53789d data/ow/advancement/lord_of_the_peaks.j
 fee09259152681fe8b21627f2bba5fd696927978 data/ow/advancement/master_of_disguise.json
 0ece36f94e75e753d8e8e68a950d62ca99140f7e data/ow/advancement/mission_accomplished.json
 21d34cce35866fa1435c59910f229a836651241f data/ow/advancement/new_look.json
-f08ba1e1655827aa40717c257febe42e9b052f2f data/ow/advancement/nice_book.json
+49bfb2e8c3e6ebc515300dfb1614e6d51a5d044f data/ow/advancement/nice_book.json
 2ecab0386ddf8ba9ebdcb089b32f22d44039744a data/ow/advancement/nose_for_treasure.json
 0f0069864945ae3081c1fc7450464e40053f46a9 data/ow/advancement/not_today.json
 02796ec57caf19aa4347e03cbf63561ca0f40d11 data/ow/advancement/novice_tamer.json
@@ -66,6 +68,7 @@ cdd13dfca22415c12c0e16726d380a84b9d30120 data/ow/advancement/one_two_punch.json
 ccb5f3fedc52136a3ebb3dd7bf132970e41bb2e2 data/ow/advancement/ow.json
 134315bb24d4782fbd435163ca2ea7646fc65e4e data/ow/advancement/ow_taming.json
 653eeea7a252d821ab4bd1a8bb653d4c827f9c5d data/ow/advancement/peak_condition.json
+612fadf850a9a513453d6509372652af393864b9 data/ow/advancement/pinch_me.json
 6b15dbd879a13333f765303ed65ac06ceab2ff2b data/ow/advancement/predatory_smile.json
 9a5174ff15a48b4cdd5c891c98edd33ee0b2f550 data/ow/advancement/professional_tamer.json
 ac5353bdfc8080b6dda43ed4d5a455fdfee009bc data/ow/advancement/renowned_tamer.json
@@ -75,6 +78,7 @@ e55b2e21117e2252ed708635ddd7c848334bef3b data/ow/advancement/ricochet.json
 d036c1887bda06c3ee2d9de0453e61f79ced80bb data/ow/advancement/room_with_a_view.json
 fd3627142a48c76e211ffc699be377e0fcfab7c0 data/ow/advancement/shoulder_perch.json
 b16ffd8d63ac660a2965711074319ffe44300373 data/ow/advancement/silent_scythes.json
+7b41c4649c005f6d57ef961be31e8e93c4b06a06 data/ow/advancement/silent_wings.json
 570f4e0545db635af522eed041fab9497219e480 data/ow/advancement/silverback.json
 447dbb65dffee3648f4c9a85d5ff947c59f59abd data/ow/advancement/slippery.json
 9bd1da633f673040b53b46bef1c4f8fa607ce4f1 data/ow/advancement/slow_and_steady.json
@@ -83,8 +87,10 @@ a12ec65806fbce3d82f3a3f52b6e56e7b19295c3 data/ow/advancement/stop_thief.json
 770b2696aea3266e1226f4555f3910d54b0bee95 data/ow/advancement/strength_in_numbers.json
 5a88065f2bc6349081fed039492396f7ba5719fd data/ow/advancement/strike.json
 f7e1a9272981e278de97b76525e0305f158d833e data/ow/advancement/sunday_diver.json
+d3e2473f46cd8d2f5385e9b00d30ccef9a28c23c data/ow/advancement/the_north_remembers.json
 a720d7fb08382a007e799fcbdcb97038309a4527 data/ow/advancement/thunderstruck.json
 319013401618b28a5e7750d5b0f4cfe27267df72 data/ow/advancement/timber.json
+4abee1a8946757d42dd53ade8555a5f1e157e429 data/ow/advancement/touch_and_regret.json
 981173b00a2f0cd6aca8173fb92fa3169efb3897 data/ow/advancement/trailer.json
 a559c4bf1ad6fde3932781f0fb726d05415382d4 data/ow/advancement/travel_log.json
 cd6a982fca7dbf6cbb1100fcac2a61f3459a2628 data/ow/advancement/tropical_crown.json
@@ -94,5 +100,6 @@ c008fb8b74236f68b7c83369dc8f45bc77148254 data/ow/advancement/volunteer_firefight
 2f7a1ffae22f6b262247fca1aeff67070ad923fc data/ow/advancement/watchtower.json
 df0defd5fa066d95b1179996841ba690e2f78cdd data/ow/advancement/watch_your_step.json
 2fb4675657ccfdfc3b2f539aea6128e00210245c data/ow/advancement/weed_killer.json
+cc6b4d4efdef4abc8e09090fd9b565a8073301f7 data/ow/advancement/where_the_buffalo_roam.json
 de7f68d92e45237da3ca75bc8cc699c88f23600e data/ow/advancement/wild_meow.json
 c550c6d780afab522adf860975274143ea2b11c8 data/ow/advancement/you_see_me.json

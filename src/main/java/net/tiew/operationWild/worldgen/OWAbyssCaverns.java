@@ -80,6 +80,19 @@ public final class OWAbyssCaverns {
         return OWBiomes.isAbyss(chunk.getNoiseBiome(quartX, QuartPos.fromBlock(SAMPLE_Y), quartZ));
     }
 
+    public interface Trench {
+        boolean contains(int lx, int y, int lz);
+    }
+
+    public static @Nullable Trench trench(net.minecraft.server.level.ServerLevel level, net.minecraft.world.level.ChunkPos pos) {
+        if (!(level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator generator)) return null;
+        RandomState randomState = level.getChunkSource().randomState();
+        OWAbyssRifts rifts = OWAbyssRifts.create(generator.getBiomeSource(), randomState, pos.x, pos.z);
+        if (rifts == null) return null;
+        NormalNoise shape = randomState.getOrCreateNoise(OWBiomeUtils.OWNoises.ABYSS_SHAPE);
+        return (lx, y, lz) -> rifts.open(lx, y, lz, WATER_CAP, shape, pos.getMinBlockX() + lx, pos.getMinBlockZ() + lz);
+    }
+
     public static void apply(NoiseBasedChunkGenerator generator, RandomState randomState, ChunkAccess chunk, @Nullable boolean[][] shapedSeabed) {
         int minY = chunk.getMinBuildHeight();
         if (minY > FLOOR - 4) {

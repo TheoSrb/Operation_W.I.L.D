@@ -11,6 +11,7 @@ import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.animals.aquatic.AnglerfishEntity;
 import net.tiew.operationWild.entity.client.model.AnglerfishModel;
 import net.tiew.operationWild.entity.client.render.AnglerfishRenderer;
+import net.tiew.operationWild.entity.client.skin.model.OWSkinRenderer;
 
 public class AnglerfishLayer extends RenderLayer<AnglerfishEntity, AnglerfishModel<AnglerfishEntity>> {
 
@@ -25,7 +26,7 @@ public class AnglerfishLayer extends RenderLayer<AnglerfishEntity, AnglerfishMod
     public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, AnglerfishEntity fish,
                        float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks,
                        float netHeadYaw, float headPitch) {
-        if (fish.isInvisible()) return;
+        if (fish.isInvisible() || OWSkinRenderer.replacesBody(fish)) return;
         float power = fish.lightPower(partialTick);
         if (power <= 0.01f) return;
         int color = FastColor.ARGB32.colorFromFloat(1f, power, power, power);

@@ -13,6 +13,7 @@ import net.tiew.operationWild.client.OWRiderSmoothing;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.MoleEntity;
 import net.tiew.operationWild.entity.client.layer.MoleLayer;
+import net.tiew.operationWild.entity.client.layer.OWInjuryLayer;
 import net.tiew.operationWild.entity.client.model.MoleModel;
 import net.tiew.operationWild.entity.client.skin.SkinRegistry;
 import net.tiew.operationWild.event.ClientEvents;
@@ -34,6 +35,7 @@ public class MoleRenderer extends OWEntityRenderer<MoleEntity, MoleModel<MoleEnt
     public MoleRenderer(EntityRendererProvider.Context context) {
         super(context, new MoleModel<>(context.bakeLayer(MoleModel.LAYER_LOCATION)), SHADOW_RADIUS);
         this.addLayer(new MoleLayer(this));
+        this.addLayer(new OWInjuryLayer<>(this, "mole"));
     }
 
     @Override

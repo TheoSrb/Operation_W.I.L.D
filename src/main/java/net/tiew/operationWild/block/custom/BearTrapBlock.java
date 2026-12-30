@@ -37,7 +37,7 @@ public class BearTrapBlock extends HorizontalDirectionalBlock {
     public static final BooleanProperty CLOSED = BooleanProperty.create("closed");
     public static final BooleanProperty ON_COOLDOWN = BooleanProperty.create("on_cooldown");
 
-    private static final int TRAP_DURATION = 600;
+    private static final int TRAP_DURATION = 200;
     private static final int COOLDOWN_DURATION = 100;
 
     private final Map<BlockPos, UUID> trappedEntities = new HashMap<>();

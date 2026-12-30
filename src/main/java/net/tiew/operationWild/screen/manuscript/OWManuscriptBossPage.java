@@ -12,12 +12,14 @@ import java.util.List;
 final class OWManuscriptBossPage extends OWManuscriptChapter {
 
     private static final int LIST_Y = TOP + 18;
+    private static final int ROWS = 3;
     private static final int ROW_H = 63;
     private static final int THUMB = 56;
     private static final float THUMB_YAW = 25.0F;
 
     private final OWManuscriptShowcase showcase = new OWManuscriptShowcase(RIGHT, TOP + 14, PAGE_W, 190);
     private final List<EntityType<? extends OWBossEntity>> bosses = OWManuscriptBosses.types();
+    private final OWManuscriptScroller rows = scroller(LEFT, LIST_Y, PAGE_W, ROWS, ROW_H);
     private int selected = -1;
 
     OWManuscriptBossPage(OWManuscriptScreen book) {
@@ -35,6 +37,7 @@ final class OWManuscriptBossPage extends OWManuscriptChapter {
 
     private void select(int index) {
         selected = index;
+        rows.reveal(index);
         showcase.face();
         OWClientManuscript.markSeenBoss(id(bosses.get(index)));
     }
@@ -42,22 +45,24 @@ final class OWManuscriptBossPage extends OWManuscriptChapter {
     @Override
     void render(OWManuscriptCanvas canvas, float seconds) {
         canvas.title(OWManuscriptSection.BOSSES.label(), LEFT + PAGE_W / 2.0F, TOP + 3, PAGE_W - 60, OWManuscriptCanvas.INK);
-        for (int i = 0; i < bosses.size(); i++) {
+        int width = rows.width(bosses.size());
+        for (int i = rows.first(bosses.size()); i < rows.last(bosses.size()); i++) {
             EntityType<? extends OWBossEntity> boss = bosses.get(i);
-            int y = LIST_Y + i * ROW_H;
+            int y = rows.rowY(i);
             boolean defeated = OWClientManuscript.isBossDefeated(id(boss));
-            canvas.cell(LEFT, y, PAGE_W, ROW_H - 4, canvas.over(LEFT, y, PAGE_W, ROW_H), i == selected);
+            canvas.cell(LEFT, y, width, ROW_H - 4, canvas.over(LEFT, y, width, ROW_H), i == selected);
             OWManuscriptFigures.Figure figure = book.figures().of(boss);
             if (figure != null) {
                 canvas.figure(figure, LEFT + THUMB / 2.0F + 4, y + (ROW_H - 4) / 2.0F, THUMB, ROW_H - 12, THUMB_YAW, false, defeated);
             }
             if (!defeated) canvas.question(LEFT + THUMB / 2.0F + 4, y + (ROW_H - 4) / 2.0F, 2.0F);
-            canvas.label(name(boss), LEFT + THUMB + 14, y + ROW_H / 2.0F - 6, PAGE_W - THUMB - 34, OWManuscriptCanvas.INK);
+            canvas.label(name(boss), LEFT + THUMB + 14, y + ROW_H / 2.0F - 6, width - THUMB - 34, OWManuscriptCanvas.INK);
             if (!OWManuscriptBosses.playable().contains(boss)) {
-                canvas.label(Component.translatable("ow.manuscript.soon"), LEFT + THUMB + 14, y + ROW_H / 2.0F + 4, PAGE_W - THUMB - 34, OWManuscriptCanvas.INK_FADED);
+                canvas.label(Component.translatable("ow.manuscript.soon"), LEFT + THUMB + 14, y + ROW_H / 2.0F + 4, width - THUMB - 34, OWManuscriptCanvas.INK_FADED);
             }
-            if (defeated) canvas.tick(LEFT + PAGE_W - 17, y + ROW_H / 2 - 8);
+            if (defeated) canvas.tick(LEFT + width - 17, y + ROW_H / 2 - 8);
         }
+        rows.bar(canvas, bosses.size());
         EntityType<? extends OWBossEntity> boss = bosses.get(selected);
         canvas.title(name(boss), RIGHT + PAGE_W / 2.0F, TOP + 3, PAGE_W - 60, OWManuscriptCanvas.INK);
         showcase.render(canvas, book.figures().of(boss), OWClientManuscript.isBossDefeated(id(boss)), seconds);
@@ -65,8 +70,8 @@ final class OWManuscriptBossPage extends OWManuscriptChapter {
 
     @Override
     boolean click(double mouseX, double mouseY) {
-        if (!inside(mouseX, mouseY, LEFT, LIST_Y, PAGE_W, bosses.size() * ROW_H)) return false;
-        return arrow(0, (int) (mouseY - LIST_Y) / ROW_H - selected);
+        if (!inside(mouseX, mouseY, LEFT, LIST_Y, rows.width(bosses.size()), ROWS * ROW_H)) return false;
+        return arrow(0, rows.first(bosses.size()) + (int) (mouseY - LIST_Y) / ROW_H - selected);
     }
 
     @Override
@@ -80,7 +85,7 @@ final class OWManuscriptBossPage extends OWManuscriptChapter {
 
     @Override
     boolean scroll(double mouseX, double mouseY, int direction) {
-        return arrow(0, direction);
+        return super.scroll(mouseX, mouseY, direction) || arrow(0, direction);
     }
 
     @Override

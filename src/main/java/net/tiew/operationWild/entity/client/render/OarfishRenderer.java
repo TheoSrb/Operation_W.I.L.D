@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.tiew.operationWild.entity.animals.aquatic.OarfishEntity;
 import net.tiew.operationWild.entity.client.layer.OarfishLayer;
 import net.tiew.operationWild.entity.client.layer.skins.OarfishSkinRenderLayer;
+import net.tiew.operationWild.entity.client.layer.OWInjuryLayer;
 import net.tiew.operationWild.entity.client.model.OarfishModel;
 import net.tiew.operationWild.entity.client.skin.OarfishSkin;
 import net.tiew.operationWild.entity.client.skin.SkinRegistry;
@@ -24,6 +25,7 @@ public class OarfishRenderer extends OWEntityRenderer<OarfishEntity, OarfishMode
         super(context, new OarfishModel<>(context.bakeLayer(OarfishModel.LAYER_LOCATION)), 0.7f);
         this.context = context;
         this.addLayer(new OarfishLayer(this));
+        this.addLayer(new OWInjuryLayer<>(this, "oarfish"));
         this.addLayer(new OarfishSkinRenderLayer(this, context));
     }
 

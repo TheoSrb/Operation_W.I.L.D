@@ -91,6 +91,7 @@ public class OperationWild {
         OWCreativeTabs.register(modEventBus);
         OWItems.register(modEventBus);
         OWBlocks.register(modEventBus);
+        net.tiew.operationWild.worldgen.OWStructureProcessors.register(modEventBus);
         net.tiew.operationWild.block.OWBlockEntities.register(modEventBus);
         OWSounds.register(modEventBus);
         OWMenuRegister.register(modEventBus);
@@ -296,10 +297,16 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.KOMODO_DRAGON.get(), net.tiew.operationWild.entity.client.render.KomodoDragonRenderer::new);
             EntityRenderers.register(OWEntityRegistry.CASSOWARY.get(), net.tiew.operationWild.entity.client.render.CassowaryRenderer::new);
             EntityRenderers.register(OWEntityRegistry.PRAYING_MANTIS.get(), net.tiew.operationWild.entity.client.render.PrayingMantisRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.CENTIPEDE.get(), net.tiew.operationWild.entity.client.render.CentipedeRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.SPIDER_CRAB.get(), net.tiew.operationWild.entity.client.render.SpiderCrabRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.EMPEROR_SCORPION.get(), net.tiew.operationWild.entity.client.render.EmperorScorpionRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.MOOSE.get(), net.tiew.operationWild.entity.client.render.MooseRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.BUFFALO.get(), net.tiew.operationWild.entity.client.render.BuffaloRenderer::new);
             EntityRenderers.register(OWEntityRegistry.RHINOCEROS.get(), net.tiew.operationWild.entity.client.render.RhinocerosRenderer::new);
             EntityRenderers.register(OWEntityRegistry.WALRUS.get(), net.tiew.operationWild.entity.client.render.WalrusRenderer::new);
             EntityRenderers.register(OWEntityRegistry.VULTURE.get(), net.tiew.operationWild.entity.client.render.VultureRenderer::new);
             EntityRenderers.register(OWEntityRegistry.TOUCAN.get(), net.tiew.operationWild.entity.client.render.ToucanRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.OWL.get(), net.tiew.operationWild.entity.client.render.OwlRenderer::new);
             EntityRenderers.register(OWEntityRegistry.WALRUS_ICE_SPIKE.get(), net.tiew.operationWild.entity.client.render.WalrusIceSpikeRenderer::new);
             EntityRenderers.register(OWEntityRegistry.KOMODO_ACID_BALL.get(), net.tiew.operationWild.entity.client.render.KomodoAcidBallRenderer::new);
             EntityRenderers.register(OWEntityRegistry.KOMODO_ACID_POOL.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
@@ -315,6 +322,7 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.MOLE.get(), net.tiew.operationWild.entity.client.render.MoleRenderer::new);
             EntityRenderers.register(OWEntityRegistry.MOLE_HILL.get(), net.tiew.operationWild.entity.client.render.MoleHillRenderer::new);
             EntityRenderers.register(OWEntityRegistry.FENNEC.get(), net.tiew.operationWild.entity.client.render.FennecRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.PORCUPINE.get(), net.tiew.operationWild.entity.client.render.PorcupineRenderer::new);
             EntityRenderers.register(OWEntityRegistry.SLOTH_MOSS_BALL.get(), net.tiew.operationWild.entity.client.render.SlothMossBallRenderer::new);
             EntityRenderers.register(OWEntityRegistry.SLOTH_REWIND_DIAL.get(), net.tiew.operationWild.entity.client.render.SlothRewindDialRenderer::new);
             EntityRenderers.register(OWEntityRegistry.HAMMERHEAD_SHARK.get(), net.tiew.operationWild.entity.client.render.HammerheadSharkRenderer::new);
@@ -345,6 +353,7 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.CASSOWARY_SPEAR_PROJECTILE.get(), context -> new net.tiew.operationWild.entity.client.render.misc.ThrownSpearRenderer<>(context, OWItems.CASSOWARY_SPEAR.get()));
             EntityRenderers.register(OWEntityRegistry.PRIMITIVE_JAVELIN.get(), context -> new net.tiew.operationWild.entity.client.render.misc.ThrownSpearRenderer<>(context, OWItems.PRIMITIVE_JAVELIN.get()));
             EntityRenderers.register(OWEntityRegistry.PRIMITIVE_LASSO.get(), net.tiew.operationWild.entity.client.render.misc.PrimitiveLassoRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.GRAPPLING_HOOK.get(), net.tiew.operationWild.entity.client.render.misc.GrapplingHookRenderer::new);
             EntityRenderers.register(OWEntityRegistry.PRIMITIVE_BOOMERANG.get(), net.tiew.operationWild.entity.client.render.misc.PrimitiveBoomerangRenderer::new);
             EntityRenderers.register(OWEntityRegistry.TRANQUILIZER_ARROW.get(), TranquilizerArrowRenderer::new);
             EntityRenderers.register(OWEntityRegistry.WOODEN_STINGER.get(), WoodenStingerRenderer::new);
@@ -369,6 +378,12 @@ public class OperationWild {
 
 
             event.enqueueWork(() -> {
+                ItemProperties.register(OWItems.UPGRADE_SCHEMATIC.get(),
+                        ResourceLocation.fromNamespaceAndPath(MOD_ID, "upgrade_module"),
+                        (stack, level, entity, seed) -> {
+                            var module = net.tiew.operationWild.item.custom.UpgradeSchematicItem.moduleOf(stack);
+                            return module == null ? 0.0F : net.tiew.operationWild.item.custom.UpgradeSchematicItem.modelValue(module);
+                        });
                 ItemProperties.register(OWItems.REPTILIAN_DAGGER.get(),
                         ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "selected"),
                         (stack, level, entity, seed) -> {
@@ -400,6 +415,11 @@ public class OperationWild {
                                 && (player.getMainHandItem() == stack || player.getOffhandItem() == stack)
                                 && (net.tiew.operationWild.item.custom.PrimitiveLassoItem.isUsing(player)
                                 || net.tiew.operationWild.entity.misc.PrimitiveLassoEntity.activeOf(player) != null) ? 1.0f : 0.0f);
+                ItemProperties.register(OWItems.GRAPPLING_HOOK.get(),
+                        ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "cast"),
+                        (stack, level, entity, seed) -> entity instanceof net.minecraft.world.entity.player.Player player
+                                && (player.getMainHandItem() == stack || player.getOffhandItem() == stack)
+                                && net.tiew.operationWild.entity.misc.GrapplingHookEntity.activeOf(player) != null ? 1.0f : 0.0f);
                 ItemProperties.register(OWItems.IVORY_BOW.get(),
                         ResourceLocation.withDefaultNamespace("pull"),
                         (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? net.tiew.operationWild.item.custom.IvoryBowItem.drawProgress(stack, entity) : 0.0f);
@@ -426,6 +446,8 @@ public class OperationWild {
             event.register(OWMenuRegister.OW_INVENTORY_MENU.get(), OWInventoryScreen::new);
             event.register(OWMenuRegister.SUBMARINE_INVENTORY_MENU.get(), SubmarineInventoryScreen::new);
             event.register(OWMenuRegister.SADDLER_MENU.get(), SaddlerScreen::new);
+            event.register(OWMenuRegister.SHIPYARD_MENU.get(), net.tiew.operationWild.screen.shipyard.ShipyardScreen::new);
+            event.register(OWMenuRegister.UPGRADE_TABLE_MENU.get(), net.tiew.operationWild.screen.upgrade.UpgradeTableScreen::new);
             event.register(OWMenuRegister.DNA_ANALYSER_MENU.get(), DNAAnalyserScreen::new);
         }
 

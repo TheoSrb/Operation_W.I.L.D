@@ -180,6 +180,23 @@ public class OWEntityLootTableProvider extends EntityLootSubProvider {
                 .withPool(createRarePool(OWItems.MANTIS_ARM.get(), 0.5F, 1, false))
                 .withPool(createRarePoolWithLooting(OWItems.MANTIS_WING.get(), 0.5F, 1.0F, 2.0F))
         );
+        this.add(OWEntityRegistry.EMPEROR_SCORPION.get(), LootTable.lootTable()
+                .withPool(createBasicPool(OWItems.SCORPION_CLAW.get(), 1.0F, 2.0F, true))
+                .withPool(createRarePool(OWItems.SCORPION_STINGER.get(), 0.5F, 1, false))
+        );
+        this.add(OWEntityRegistry.SPIDER_CRAB.get(), LootTable.lootTable()
+                .withPool(createBasicPool(OWItems.SPIDER_CRAB_CLAW.get(), 1.0F, 2.0F, true))
+        );
+        this.add(OWEntityRegistry.CENTIPEDE.get(), LootTable.lootTable()
+                .withPool(createBasicPool(OWItems.CENTIPEDE_CARAPACE.get(), 1.0F, 2.0F, true))
+        );
+        this.add(OWEntityRegistry.OWL.get(), LootTable.lootTable()
+                .withPool(createBasicPool(Items.FEATHER, 1.0F, 3.0F, true))
+                .withPool(createRarePool(OWItems.OWL_EYE.get(), 0.25F, 1, false))
+        );
+        this.add(OWEntityRegistry.PORCUPINE.get(), LootTable.lootTable()
+                .withPool(createBasicPool(OWItems.PORCUPINE_QUILL.get(), 1.0F, 3.0F, true))
+        );
         this.add(OWEntityRegistry.KOMODO_DRAGON.get(), LootTable.lootTable()
                 .withPool(createBasicPool(OWItems.RAW_KOMODO_DRAGON.get(), 1.0F, 2.0F, true, true))
                 .withPool(createBasicPool(OWItems.VENOMOUS_GLANDS.get(), 1.0F, 2.0F, true))
@@ -213,6 +230,14 @@ public class OWEntityLootTableProvider extends EntityLootSubProvider {
                 .withPool(createBasicPool(OWItems.RAW_VULTURE.get(), 1.0F, 2.0F, true, true))
                 .withPool(createRarePool(OWItems.SCAVENGER_BEAK.get(), 0.5F, 1, false))
                 .withPool(createBasicPool(Items.FEATHER, 0.0F, 2.0F, true))
+        );
+        this.add(OWEntityRegistry.BUFFALO.get(), LootTable.lootTable()
+                .withPool(createRarePool(OWItems.THICK_LEATHER.get(), 0.5F, 1, false))
+        );
+        this.add(OWEntityRegistry.MOOSE.get(), LootTable.lootTable()
+                .withPool(createBasicPool(OWItems.RAW_MOOSE.get(), 2.0F, 4.0F, true, true))
+                .withPool(createRarePool(OWItems.MOOSE_ANTLER.get(), 0.5F, 1, false))
+                .withPool(createRarePool(OWItems.THICK_LEATHER.get(), 0.5F, 1, false))
         );
         this.add(OWEntityRegistry.RHINOCEROS.get(), LootTable.lootTable()
                 .withPool(createBasicPool(OWItems.RAW_RHINOCEROS.get(), 1.0F, 3.0F, true, true))

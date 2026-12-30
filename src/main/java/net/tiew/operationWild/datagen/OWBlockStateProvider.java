@@ -1,7 +1,9 @@
 package net.tiew.operationWild.datagen;
 
+import net.minecraft.world.level.block.PipeBlock;
 import net.tiew.operationWild.block.custom.DateClusterBlock;
 import net.tiew.operationWild.block.custom.DragonFruitBlock;
+import net.tiew.operationWild.block.custom.IcicleBlock;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.core.Direction;
@@ -37,6 +39,8 @@ public class OWBlockStateProvider extends BlockStateProvider {
     private static final int ALGAE_SHINE = 10;
     private static final int MUSHROOM_SHINE = 8;
     private static final int HEART_SHINE = 11;
+    private static final float POT_SOIL = 4.0F;
+    private static final float POT_RIM = 6.0F;
 
     public OWBlockStateProvider(PackOutput output, ExistingFileHelper exFileHelper) {
         super(output, OperationWild.MOD_ID, exFileHelper);
@@ -54,6 +58,36 @@ public class OWBlockStateProvider extends BlockStateProvider {
         blockWithItem(OWBlocks.TOPAZ_ORE);
         blockWithItem(OWBlocks.DEEPSLATE_TOPAZ_ORE);
         blockWithItem(OWBlocks.STEEL_BLOCK);
+        wreck(OWBlocks.SEATITAN_WRECK_TORSO.get(), "seatitan_wreck_torso", 0);
+        wreck(OWBlocks.SEATITAN_WRECK_ARM.get(), "seatitan_wreck_arm", 90);
+        wreck(OWBlocks.SEATITAN_WRECK_LEG.get(), "seatitan_wreck_leg", 90);
+        wreck(OWBlocks.SEATITAN_WRECK_HUSK.get(), "seatitan_wreck_husk", 90);
+        wreck(OWBlocks.SEABUG_WRECK_COCKPIT.get(), "seabug_wreck_cockpit", 0);
+        wreck(OWBlocks.SEABUG_WRECK_HULL.get(), "seabug_wreck_hull", 0);
+        wreck(OWBlocks.SEABUG_WRECK_PORTHOLE.get(), "seabug_wreck_porthole", 0);
+        simpleBlockWithItem(OWBlocks.SUBMARINE_UPGRADE_TABLE.get(), models().cube("submarine_upgrade_table", modLoc("block/submarine_upgrade_table_bottom"), modLoc("block/submarine_upgrade_table_top"),
+                modLoc("block/submarine_upgrade_table_front"), modLoc("block/submarine_upgrade_table_front"), modLoc("block/submarine_upgrade_table_side"), modLoc("block/submarine_upgrade_table_side"))
+                .texture("particle", modLoc("block/submarine_upgrade_table_side")));
+        simpleBlockWithItem(OWBlocks.CORRODED_STEEL_PLATING.get(), models().cubeAll("corroded_steel_plating", modLoc("block/corroded_steel_plating")).renderType("solid"));
+        simpleBlockWithItem(OWBlocks.CORRODED_STEEL_FLOOR.get(), models().cubeAll("corroded_steel_floor", modLoc("block/corroded_steel_floor")).renderType("solid"));
+        simpleBlockWithItem(OWBlocks.CORRODED_STEEL_BEAM.get(), models().cubeAll("corroded_steel_beam", modLoc("block/corroded_steel_beam")).renderType("solid"));
+        simpleBlockWithItem(OWBlocks.CORRODED_STEEL_GRATE.get(), models().cubeAll("corroded_steel_grate", modLoc("block/corroded_steel_grate")).renderType("cutout"));
+        simpleBlockWithItem(OWBlocks.CORRODED_STEEL_LAMP.get(), models().cubeAll("corroded_steel_lamp", modLoc("block/corroded_steel_lamp")).renderType("solid"));
+        stairsBlock((net.minecraft.world.level.block.StairBlock) OWBlocks.CORRODED_STEEL_FLOOR_STAIRS.get(), modLoc("block/corroded_steel_floor"));
+        simpleBlockWithItem(OWBlocks.PATINATED_STEEL_PLATING.get(), models().cubeAll("patinated_steel_plating", modLoc("block/patinated_steel_plating")).renderType("solid"));
+        simpleBlockWithItem(OWBlocks.PATINATED_STEEL_FLOOR.get(), models().cubeAll("patinated_steel_floor", modLoc("block/patinated_steel_floor")).renderType("solid"));
+        simpleBlockWithItem(OWBlocks.PATINATED_STEEL_BEAM.get(), models().cubeAll("patinated_steel_beam", modLoc("block/patinated_steel_beam")).renderType("solid"));
+        simpleBlockWithItem(OWBlocks.PATINATED_STEEL_GRATE.get(), models().cubeAll("patinated_steel_grate", modLoc("block/patinated_steel_grate")).renderType("cutout"));
+        simpleBlockWithItem(OWBlocks.PATINATED_STEEL_LAMP.get(), models().cubeAll("patinated_steel_lamp", modLoc("block/patinated_steel_lamp")).renderType("solid"));
+        stairsBlock((net.minecraft.world.level.block.StairBlock) OWBlocks.PATINATED_STEEL_FLOOR_STAIRS.get(), modLoc("block/patinated_steel_floor"));
+        itemModels().withExistingParent("corroded_steel_floor_stairs", modLoc("block/corroded_steel_floor_stairs"));
+        itemModels().withExistingParent("patinated_steel_floor_stairs", modLoc("block/patinated_steel_floor_stairs"));
+        blockWithItem(OWBlocks.FIRN);
+        ModelFile icicleBody = models().cross("icicle", modLoc("block/icicle")).renderType("cutout");
+        ModelFile icicleTip = models().cross("icicle_tip", modLoc("block/icicle_tip")).renderType("cutout");
+        getVariantBuilder(OWBlocks.ICICLE.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(IcicleBlock.TIP) ? icicleTip : icicleBody).build());
+        itemModels().withExistingParent("icicle", "item/generated").texture("layer0", modLoc("block/icicle_tip"));
+        glowingFrost();
         blockWithItem(OWBlocks.DEPLETED_OIL_DEPOSIT);
         oilDeposit();
         tallAbyssalPlants();
@@ -74,11 +108,15 @@ public class OWBlockStateProvider extends BlockStateProvider {
         abyssalPlants();
         algae("red", OWBlocks.RED_ALGAE.get(), OWBlocks.TALL_RED_ALGAE.get());
         algae("purple", OWBlocks.PURPLE_ALGAE.get(), OWBlocks.TALL_PURPLE_ALGAE.get());
+        pottedSeaPlants();
 
         makeBush(((SavageBerryBushBlock) OWBlocks.SAVAGE_BERRY_BUSH.get()), "savage_berry_bush_stage", "savage_berry_bush_stage");
         makeBush(((SavageBerryBushBlock) OWBlocks.ALPINE_BERRY_BUSH.get()), "alpine_berry_bush_stage", "alpine_berry_bush_stage");
 
         blockWithItem(OWBlocks.MARKED_MUD);
+        simpleBlockWithItem(OWBlocks.SUBMARINE_SHIPYARD.get(), models().cube("submarine_shipyard", modLoc("block/steel_block"), modLoc("block/submarine_shipyard_top"),
+                modLoc("block/submarine_shipyard_front"), modLoc("block/submarine_shipyard_front"), modLoc("block/submarine_shipyard_side"), modLoc("block/submarine_shipyard_side"))
+                .texture("particle", modLoc("block/submarine_shipyard_side")));
         simpleBlockWithItem(OWBlocks.DNA_ANALYSER.get(), models().cube("dna_analyser", modLoc("block/dna_analyser_bottom"), modLoc("block/dna_analyser_top"),
                 modLoc("block/dna_analyser_front"), modLoc("block/dna_analyser_front"), modLoc("block/dna_analyser_side"), modLoc("block/dna_analyser_side"))
                 .texture("particle", modLoc("block/dna_analyser_front")));
@@ -448,6 +486,62 @@ public class OWBlockStateProvider extends BlockStateProvider {
         return models().singleTexture(name, mcLoc("block/template_seagrass"), "texture", modLoc("block/" + name)).renderType("cutout");
     }
 
+    private void pottedSeaPlants() {
+        pottedCross(OWBlocks.POTTED_ABYSSAL_ALGAE, "abyssal_algae", 12.0F, 5.0F, KELP_SHINE, 0);
+        pottedCross(OWBlocks.POTTED_ABYSSAL_FERN, "abyssal_fern", 13.0F, POT_SOIL, KELP_SHINE, 0);
+        BlockModelBuilder flower = pottedCross(OWBlocks.POTTED_ABYSSAL_FLOWER, "abyssal_flower", 13.0F, POT_SOIL, KELP_SHINE, 0).texture("heart", modLoc("block/abyssal_flower_heart"));
+        scaledCross(flower, "#heart", 13.0F, POT_SOIL, 13.0F, HEART_SHINE, -1);
+        pottedCross(OWBlocks.POTTED_ABYSSAL_MUSHROOM, "abyssal_mushroom", 13.0F, POT_SOIL, MUSHROOM_SHINE, 0);
+        pottedCross(OWBlocks.POTTED_RED_ALGAE, "red_algae", 10.0F, POT_RIM, 0, -1);
+        pottedCross(OWBlocks.POTTED_PURPLE_ALGAE, "purple_algae", 10.0F, POT_RIM, 0, -1);
+        pottedCross(OWBlocks.POTTED_BLAZING_CORAL, "blazing_coral", 13.0F, POT_SOIL, EMBER_SHINE, -1);
+        pottedCross(OWBlocks.POTTED_SULFUR_SPONGE, "sulfur_sponge", 10.0F, POT_RIM, WORM_SHINE, -1);
+        pottedCross(OWBlocks.POTTED_MIDNIGHT_ANEMONE, "midnight_anemone", 11.0F, POT_SOIL, CAP_SHINE, 0);
+        pottedCross(OWBlocks.POTTED_MIDNIGHT_FLOWER, "midnight_flower", 13.0F, POT_SOIL, PETAL_SHINE, 0);
+        pottedKelp(OWBlocks.POTTED_ABYSSAL_KELP, false);
+        pottedKelp(OWBlocks.POTTED_GLOWING_KELP, true);
+    }
+
+    private BlockModelBuilder pottedPlant(DeferredBlock<Block> pot) {
+        BlockModelBuilder plant = models().getBuilder(pot.getId().getPath()).ao(false).renderType("cutout").texture("particle", mcLoc("block/flower_pot"));
+        getMultipartBuilder(pot.get()).part().modelFile(models().getExistingFile(mcLoc("block/flower_pot"))).addModel().end()
+                .part().modelFile(plant).addModel().end();
+        return plant;
+    }
+
+    private BlockModelBuilder pottedCross(DeferredBlock<Block> pot, String texture, float size, float bottom, int shine, int tint) {
+        BlockModelBuilder plant = pottedPlant(pot).texture("plant", modLoc("block/" + texture));
+        scaledCross(plant, "#plant", size, bottom, size, shine, tint);
+        return plant;
+    }
+
+    private void pottedKelp(DeferredBlock<Block> pot, boolean bulbs) {
+        BlockModelBuilder plant = pottedPlant(pot);
+        String[] segments = {"a", "top"};
+        for (int i = 0; i < segments.length; i++) {
+            float bottom = POT_SOIL + i * 8.0F;
+            plant.texture("plant_" + i, modLoc("block/abyssal_kelp_" + segments[i]));
+            scaledCross(plant, "#plant_" + i, 24.0F, bottom, 8.0F, KELP_SHINE, 0);
+            if (!bulbs) continue;
+            plant.texture("bulbs_" + i, modLoc("block/glowing_kelp_" + segments[i])).texture("glow_" + i, modLoc("block/glowing_kelp_glow_" + segments[i]));
+            scaledCross(plant, "#bulbs_" + i, 24.0F, bottom, 8.0F, KELP_SHINE, -1);
+            scaledCross(plant, "#glow_" + i, 24.0F, bottom, 8.0F, 15, -1);
+        }
+    }
+
+    private static void scaledCross(BlockModelBuilder model, String texture, float width, float bottom, float height, int shine, int tint) {
+        float near = 8.0F - width / 2.0F;
+        float far = 8.0F + width / 2.0F;
+        for (boolean x : new boolean[]{true, false}) {
+            ModelBuilder<BlockModelBuilder>.ElementBuilder plane = model.element().shade(false)
+                    .from(x ? 8.0F : near, bottom, x ? near : 8.0F).to(x ? 8.0F : far, bottom + height, x ? far : 8.0F);
+            plane.rotation().origin(8.0F, 8.0F, 8.0F).axis(Direction.Axis.Y).angle(45.0F).end();
+            plane.face(x ? Direction.WEST : Direction.SOUTH).uvs(0, 0, 16, 16).texture(texture).tintindex(tint).end();
+            plane.face(x ? Direction.EAST : Direction.NORTH).uvs(16, 0, 0, 16).texture(texture).tintindex(tint).end();
+            if (shine > 0) plane.emissivity(shine, shine == 15 ? 15 : 0);
+        }
+    }
+
     private void glowingKelp() {
         ModelFile[] stems = {wideKelp("abyssal_kelp_1", "a", "b", false), wideKelp("abyssal_kelp_2", "b", "a", false)};
         ModelFile[] bulbs = {wideKelp("glowing_kelp_1", "a", "b", true), wideKelp("glowing_kelp_2", "b", "a", true)};
@@ -520,6 +614,18 @@ public class OWBlockStateProvider extends BlockStateProvider {
         }
         getVariantBuilder(OWBlocks.TALL_ABYSSAL_ALGAE.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(algae[state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER ? 1 : 0]).build());
         getVariantBuilder(OWBlocks.TALL_ABYSSAL_FERN.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(fern[state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER ? 1 : 0]).build());
+    }
+
+    private void glowingFrost() {
+        ModelFile frost = models().withExistingParent("glowing_frost", mcLoc("block/glow_lichen"))
+                .texture("glow_lichen", modLoc("block/glowing_frost")).texture("particle", modLoc("block/glowing_frost")).renderType("cutout");
+        var builder = getMultipartBuilder(OWBlocks.GLOWING_FROST.get());
+        for (Direction side : Direction.values()) {
+            int x = side == Direction.UP ? 270 : side == Direction.DOWN ? 90 : 0;
+            int y = side.getAxis().isVertical() ? 0 : ((int) side.toYRot() + 180) % 360;
+            builder.part().modelFile(frost).rotationX(x).rotationY(y).uvLock(x + y != 0).addModel().condition(PipeBlock.PROPERTY_BY_DIRECTION.get(side), true).end();
+        }
+        itemModels().withExistingParent("glowing_frost", "item/generated").texture("layer0", modLoc("block/glowing_frost"));
     }
 
     private void oilDeposit() {
@@ -819,6 +925,16 @@ public class OWBlockStateProvider extends BlockStateProvider {
         models[0] = new ConfiguredModel(models().cross(modelName + state.getValue(SavageBerryBushBlock.AGE),
                 ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "block/" + textureName + state.getValue(SavageBerryBushBlock.AGE))).renderType("cutout"));
         return models;
+    }
+
+    private void wreck(Block block, String name, int tilt) {
+        var model = models().getExistingFile(modLoc("block/" + name));
+        getVariantBuilder(block).forAllStatesExcept(state -> net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
+                .modelFile(model)
+                .rotationX(tilt)
+                .rotationY(((int) state.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING).toYRot() + 180) % 360)
+                .build(), net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED);
+        itemModels().withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("item/" + name));
     }
 
     private void blockWithItem(DeferredHolder<Block, Block> block) {

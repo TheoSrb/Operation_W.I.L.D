@@ -260,7 +260,7 @@ public final class WhaleVoyageChart {
         int z = cellZ + CELL / 2;
         int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
         Holder<Biome> biome = chunk.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(Math.max(top, seaLevel)), QuartPos.fromBlock(z));
-        return classify(depths, biome.is(Biomes.FROZEN_OCEAN) || biome.is(Biomes.DEEP_FROZEN_OCEAN), classifyBiome(biome, false));
+        return classify(depths, isFrozenSea(biome), classifyBiome(biome, false));
     }
 
     static byte classify(int[] depths, boolean frozen, byte land) {
@@ -329,9 +329,13 @@ public final class WhaleVoyageChart {
         return top - chunk.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
     }
 
+    private static boolean isFrozenSea(Holder<Biome> biome) {
+        return biome.is(Biomes.FROZEN_OCEAN) || biome.is(Biomes.DEEP_FROZEN_OCEAN) || biome.is(net.tiew.operationWild.worldgen.biome.OWBiomes.ICEBERG_SEA_BIOME);
+    }
+
     private static byte classifyBiome(Holder<Biome> biome, boolean waterFromBiome) {
         if (waterFromBiome) {
-            if (biome.is(Biomes.FROZEN_OCEAN) || biome.is(Biomes.DEEP_FROZEN_OCEAN)) return FROZEN;
+            if (isFrozenSea(biome)) return FROZEN;
             if (biome.is(BiomeTags.IS_DEEP_OCEAN) || biome.is(net.tiew.operationWild.worldgen.biome.OWBiomes.SCARLET_OCEAN_BIOME)) return DEEP;
             if (biome.is(BiomeTags.IS_OCEAN)) return OCEAN;
             if (biome.is(BiomeTags.IS_RIVER)) return SHALLOW;

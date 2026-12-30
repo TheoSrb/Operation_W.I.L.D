@@ -199,7 +199,7 @@ final class OWAbyssRifts {
             if (!OWBiomes.isAbyss(source.getNoiseBiome(quartX, abyssY, quartZ, randomState.sampler()))) continue;
             tile |= 1 << bit;
             Holder<Biome> surface = source.getNoiseBiome(quartX, OWAbyssClimate.SURFACE_QUART_Y, quartZ, randomState.sampler());
-            if (surface.is(BiomeTags.IS_DEEP_OCEAN) || surface.is(OWBiomes.SCARLET_OCEAN_BIOME)) tile |= 1 << bit + 16;
+            if (surface.is(BiomeTags.IS_DEEP_OCEAN) || surface.is(OWBiomes.SCARLET_OCEAN_BIOME) || surface.is(OWBiomes.ICEBERG_SEA_BIOME)) tile |= 1 << bit + 16;
         }
         return tile;
     }

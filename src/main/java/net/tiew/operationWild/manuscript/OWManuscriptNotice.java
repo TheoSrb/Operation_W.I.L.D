@@ -19,6 +19,7 @@ public enum OWManuscriptNotice {
     VEHICLE(OWManuscriptLedger.NEWS_VEHICLE),
     UPGRADE(OWManuscriptLedger.NEWS_UPGRADE),
     SADDLE(null),
+    NOTE(OWManuscriptLedger.NEWS_NOTE),
     QUEST(OWManuscriptLedger.NEWS_QUEST),
     INVITE(OWManuscriptLedger.NEWS_TRIBE),
     REQUEST(OWManuscriptLedger.NEWS_TRIBE),

@@ -1547,10 +1547,15 @@ public final class OWArenaManager {
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.KOMODO_DRAGON.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.CASSOWARY.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.PRAYING_MANTIS.get(),
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.CENTIPEDE.get(),
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.EMPEROR_SCORPION.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.RHINOCEROS.get(),
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.MOOSE.get(),
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.BUFFALO.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.WALRUS.get(),    // TANK, terre et eau
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.VULTURE.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.TOUCAN.get(),
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.OWL.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.PEACOCK.get(),   // HEALER, terre
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.GIRAFFE.get(),   // HEALER, terre
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.CONDOR.get(),    // TANK, terre et air
@@ -1562,10 +1567,12 @@ public final class OWArenaManager {
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.GOBLIN_SHARK.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.ANGLERFISH.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.BATHYNOME.get(),
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.SPIDER_CRAB.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.SLOTH.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.ORANGUTAN.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.MOLE.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.FENNEC.get(),
+                    () -> net.tiew.operationWild.entity.OWEntityRegistry.PORCUPINE.get(),
                     () -> net.tiew.operationWild.entity.OWEntityRegistry.HAMMERHEAD_SHARK.get(),
             };
 

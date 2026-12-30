@@ -110,6 +110,8 @@ public class OWConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SCARLET_SKELETON = registerKey("scarlet_skeleton");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SCARLET_VENT = registerKey("scarlet_vent");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SCARLET_MEADOW = registerKey("scarlet_meadow");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> DROPSTONE = registerKey("dropstone");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GLACIAL_SEABED = registerKey("glacial_seabed");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ALGAE_MEADOW = registerKey("algae_meadow");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_FERN = registerKey("abyss_fern");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_FLOWER = registerKey("abyss_flower");
@@ -325,6 +327,8 @@ public class OWConfiguredFeatures {
         register(context, SCARLET_SKELETON, OWFeatures.SCARLET_SKELETON.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, SCARLET_VENT, OWFeatures.SCARLET_VENT.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, SCARLET_MEADOW, OWFeatures.SCARLET_MEADOW.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, DROPSTONE, OWFeatures.DROPSTONE.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, GLACIAL_SEABED, OWFeatures.GLACIAL_SEABED.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, ABYSS_KELP, OWFeatures.ABYSS_KELP.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, ABYSS_DETACHED_ROCK, OWFeatures.ABYSS_DETACHED_ROCK.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, ABYSS_SEAGRASS, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(OWBlocks.ABYSSAL_ALGAE.get())));

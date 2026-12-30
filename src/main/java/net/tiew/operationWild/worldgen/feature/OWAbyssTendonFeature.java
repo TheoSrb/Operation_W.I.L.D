@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -34,6 +35,7 @@ public class OWAbyssTendonFeature extends Feature<NoneFeatureConfiguration> {
     private static final int MAX_BRANCHES = 3;
     private static final double ROOT_DEPTH = 1.5D;
     private static final int SMALLEST_PIECE = 24;
+    private static final int SPILL = 16;
 
     public OWAbyssTendonFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
@@ -66,7 +68,8 @@ public class OWAbyssTendonFeature extends Feature<NoneFeatureConfiguration> {
         Vec3 bend = heart.scale(2.0D).subtract(first.add(second).scale(0.5D));
         double phase = random.nextDouble() * Mth.TWO_PI;
         Map<BlockPos, Direction.Axis> flesh = new LinkedHashMap<>();
-        strand(level, flesh, first, bend, second, 2.3D, 1.15D, 2.1D, phase);
+        ChunkPos home = new ChunkPos(context.origin());
+        strand(level, flesh, home, first, bend, second, 2.3D, 1.15D, 2.1D, phase);
         List<Vec3> used = new ArrayList<>(List.of(toFirst, second.subtract(heart).normalize()));
         int branches = 1 + random.nextInt(MAX_BRANCHES);
         for (Vec3 root : roots) {
@@ -76,7 +79,7 @@ public class OWAbyssTendonFeature extends Feature<NoneFeatureConfiguration> {
             used.add(way);
             Vec3 start = curve(first, bend, second, 0.35D + random.nextDouble() * 0.3D);
             Vec3 sag = start.add(root).scale(0.5D).add(0.0D, root.y > start.y ? -2.5D : 2.0D, 0.0D);
-            strand(level, flesh, start, sag, root, 1.0D, 0.85D, 1.5D, phase + branches);
+            strand(level, flesh, home, start, sag, root, 1.0D, 0.85D, 1.5D, phase + branches);
             branches--;
         }
         return grow(level, flesh);
@@ -143,7 +146,7 @@ public class OWAbyssTendonFeature extends Feature<NoneFeatureConfiguration> {
         return from.scale(rest * rest).add(bend.scale(2.0D * rest * t)).add(to.scale(t * t));
     }
 
-    private static void strand(WorldGenLevel level, Map<BlockPos, Direction.Axis> flesh, Vec3 from, Vec3 bend, Vec3 to, double startRadius, double middleRadius, double endRadius, double phase) {
+    private static void strand(WorldGenLevel level, Map<BlockPos, Direction.Axis> flesh, ChunkPos home, Vec3 from, Vec3 bend, Vec3 to, double startRadius, double middleRadius, double endRadius, double phase) {
         int steps = Math.max(8, (int) (from.distanceTo(bend) + bend.distanceTo(to)) * 2);
         for (int i = 0; i <= steps; i++) {
             double t = (double) i / steps;
@@ -151,8 +154,13 @@ public class OWAbyssTendonFeature extends Feature<NoneFeatureConfiguration> {
             Vec3 way = curve(from, bend, to, Math.min(1.0D, t + 0.03D)).subtract(curve(from, bend, to, Math.max(0.0D, t - 0.03D)));
             double side = 2.0D * t - 1.0D;
             double radius = middleRadius + ((side < 0.0D ? startRadius : endRadius) - middleRadius) * side * side;
-            knot(level, flesh, point, radius, Direction.getNearest(way.x, way.y, way.z).getAxis());
+            knot(level, flesh, held(home, point, radius), radius, Direction.getNearest(way.x, way.y, way.z).getAxis());
         }
+    }
+
+    private static Vec3 held(ChunkPos home, Vec3 point, double radius) {
+        return new Vec3(Mth.clamp(point.x, home.getMinBlockX() - SPILL + radius, home.getMaxBlockX() + 1 + SPILL - radius), point.y,
+                Mth.clamp(point.z, home.getMinBlockZ() - SPILL + radius, home.getMaxBlockZ() + 1 + SPILL - radius));
     }
 
     private static void knot(WorldGenLevel level, Map<BlockPos, Direction.Axis> flesh, Vec3 point, double radius, Direction.Axis axis) {

@@ -46,6 +46,13 @@ public class OWBlocks {
         BLOCKS.register(eventBus);
     }
 
+    private static DeferredBlock<Block> pottedSeaPlant(DeferredBlock<Block> plant) {
+        DeferredBlock<Block> pot = BLOCKS.register("potted_" + plant.getId().getPath(), () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, plant,
+                BlockBehaviour.Properties.of().instabreak().noOcclusion().lightLevel(state -> plant.get().defaultBlockState().getLightEmission()).pushReaction(PushReaction.DESTROY)));
+        POTTED_SEA_PLANTS.put(plant, pot);
+        return pot;
+    }
+
     private static Block flowerPot(Block p_278261_) {
         return new FlowerPotBlock(p_278261_, BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.DESTROY));
     }
@@ -64,6 +71,27 @@ public class OWBlocks {
         return new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(soundType).noOcclusion().isValidSpawn(Blocks::ocelotOrParrot).isSuffocating((state, getter, pos) -> false).isViewBlocking((state, getter, pos) -> false).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor((state, getter, pos) -> false));
     }
 
+    public static final DeferredBlock<Block> CORRODED_STEEL_PLATING = registerBlock("corroded_steel_plating", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> CORRODED_STEEL_FLOOR = registerBlock("corroded_steel_floor", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> CORRODED_STEEL_FLOOR_STAIRS = registerBlock("corroded_steel_floor_stairs", () -> new net.minecraft.world.level.block.StairBlock(OWBlocks.CORRODED_STEEL_FLOOR.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> CORRODED_STEEL_BEAM = registerBlock("corroded_steel_beam", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> CORRODED_STEEL_GRATE = registerBlock("corroded_steel_grate", () -> new net.minecraft.world.level.block.TransparentBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+    public static final DeferredBlock<Block> CORRODED_STEEL_LAMP = registerBlock("corroded_steel_lamp", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).lightLevel(s -> 14)));
+    public static final DeferredBlock<Block> PATINATED_STEEL_PLATING = registerBlock("patinated_steel_plating", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> PATINATED_STEEL_FLOOR = registerBlock("patinated_steel_floor", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> PATINATED_STEEL_FLOOR_STAIRS = registerBlock("patinated_steel_floor_stairs", () -> new net.minecraft.world.level.block.StairBlock(OWBlocks.PATINATED_STEEL_FLOOR.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> PATINATED_STEEL_BEAM = registerBlock("patinated_steel_beam", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> PATINATED_STEEL_GRATE = registerBlock("patinated_steel_grate", () -> new net.minecraft.world.level.block.TransparentBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+    public static final DeferredBlock<Block> PATINATED_STEEL_LAMP = registerBlock("patinated_steel_lamp", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).lightLevel(s -> 14)));
+    public static final DeferredBlock<net.tiew.operationWild.note.AdventurerNoteBlock> ADVENTURER_NOTE = BLOCKS.register("adventurer_note", () -> new net.tiew.operationWild.note.AdventurerNoteBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(-1.0F, 3600000.0F).noLootTable().noCollission().noOcclusion().sound(SoundType.WOOL).pushReaction(PushReaction.BLOCK)));
+    public static final DeferredBlock<Block> SUBMARINE_UPGRADE_TABLE = registerBlock("submarine_upgrade_table", () -> new net.tiew.operationWild.block.custom.SubmarineUpgradeTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+    public static final DeferredBlock<Block> SEATITAN_WRECK_TORSO = registerBlock("seatitan_wreck_torso", () -> new net.tiew.operationWild.block.custom.SeaTitanWreckBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(30.0F, 12.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion(), 8, 22, 8));
+    public static final DeferredBlock<Block> SEATITAN_WRECK_ARM = registerBlock("seatitan_wreck_arm", () -> new net.tiew.operationWild.block.custom.SeaTitanWreckBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(30.0F, 12.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion(), 5, 11, 8));
+    public static final DeferredBlock<Block> SEATITAN_WRECK_LEG = registerBlock("seatitan_wreck_leg", () -> new net.tiew.operationWild.block.custom.SeaTitanWreckBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(30.0F, 12.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion(), 5, 16, 8));
+    public static final DeferredBlock<Block> SEATITAN_WRECK_HUSK = registerBlock("seatitan_wreck_husk", () -> new net.tiew.operationWild.block.custom.SeaTitanWreckBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(30.0F, 12.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion(), 8, 16, 8));
+    public static final DeferredBlock<Block> SEABUG_WRECK_COCKPIT = registerBlock("seabug_wreck_cockpit", () -> new net.tiew.operationWild.block.custom.SeaBugWreckBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(4.0F, 6.0F).sound(SoundType.METAL).noOcclusion(), () -> net.tiew.operationWild.item.OWItems.SEABUG_COCKPIT.get(), 11, 16, 16));
+    public static final DeferredBlock<Block> SEABUG_WRECK_HULL = registerBlock("seabug_wreck_hull", () -> new net.tiew.operationWild.block.custom.SeaBugWreckBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(4.0F, 6.0F).sound(SoundType.METAL).noOcclusion(), () -> net.tiew.operationWild.item.OWItems.SEABUG_HULL.get(), 16, 23.5, 16));
+    public static final DeferredBlock<Block> SEABUG_WRECK_PORTHOLE = registerBlock("seabug_wreck_porthole", () -> new net.tiew.operationWild.block.custom.SeaBugWreckBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(4.0F, 6.0F).sound(SoundType.METAL).noOcclusion(), () -> net.tiew.operationWild.item.OWItems.SEABUG_PORTHOLE.get(), 9, 16, 12));
     public static final DeferredBlock<Block> LAVENDER = registerBlock("lavender", () -> new FlowerBlock(MobEffects.NIGHT_VISION, 5.0F, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<Block> CAMELLIA = registerBlock("camellia", () -> new FlowerBlock(MobEffects.NIGHT_VISION, 5.0F, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
 
@@ -109,6 +137,11 @@ public class OWBlocks {
 
 
     public static final DeferredBlock<Block> BEAR_TRAP = registerBlock("bear_trap", () -> new BearTrapBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(0.75f).noOcclusion()));
+    public static final DeferredBlock<Block> TIGER_RUG = registerBlock("tiger_rug", () -> new HideRugBlock(HideRugBlock.TIGER_HEAD, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.2F).sound(SoundType.WOOL).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<Block> LION_RUG = registerBlock("lion_rug", () -> new HideRugBlock(HideRugBlock.LION_HEAD, BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.2F).sound(SoundType.WOOL).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
+    public static final java.util.List<DeferredBlock<Block>> TERRARIUMS = java.util.stream.Stream.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "crimson", "warped", "redwood", "ebony", "cypress", "baobab", "pine", "larch", "palm", "willow")
+            .map(wood -> registerBlock(wood + "_terrarium", () -> (Block) new net.tiew.operationWild.block.terrarium.TerrariumBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.6f).sound(SoundType.GLASS).noOcclusion().isViewBlocking((state, level, pos) -> false).isSuffocating((state, level, pos) -> false).pushReaction(PushReaction.BLOCK))))
+            .toList();
 
 
     public static final DeferredBlock<Block> JADE_ORE = registerBlock("jade_ore", () -> new DropExperienceBlock(ConstantInt.of(0), BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(4.0F, 4.0F)));
@@ -119,6 +152,10 @@ public class OWBlocks {
 
     public static final DeferredBlock<Block> TOPAZ_ORE = registerBlock("topaz_ore", () -> new DropExperienceBlock(UniformInt.of(2, 5), BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(4.5F, 4.5F)));
     public static final DeferredBlock<Block> DEEPSLATE_TOPAZ_ORE = registerBlock("deepslate_topaz_ore", () -> new DropExperienceBlock(UniformInt.of(2, 5), BlockBehaviour.Properties.ofLegacyCopy(OWBlocks.TOPAZ_ORE.get()).mapColor(MapColor.DEEPSLATE).strength(6.5F, 3.0F).sound(SoundType.DEEPSLATE)));
+
+    public static final DeferredBlock<Block> FIRN = registerBlock("firn", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.5F).sound(SoundType.SNOW)));
+    public static final DeferredBlock<Block> ICICLE = registerBlock("icicle", () -> new IcicleBlock(BlockBehaviour.Properties.of().mapColor(MapColor.ICE).strength(0.2F).noCollission().noOcclusion().sound(SoundType.GLASS).pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<Block> GLOWING_FROST = registerBlock("glowing_frost", () -> new GlowingFrostBlock(BlockBehaviour.Properties.of().mapColor(MapColor.ICE).strength(0.2F).replaceable().noCollission().sound(SoundType.GLASS).lightLevel(GlowLichenBlock.emission(9)).pushReaction(PushReaction.DESTROY)));
 
     public static final DeferredBlock<Block> STEEL_BLOCK = registerBlock("steel_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)));
 
@@ -146,10 +183,26 @@ public class OWBlocks {
     public static final DeferredBlock<Block> MIDNIGHT_ANEMONE = registerBlock("midnight_anemone", () -> new AbyssalPlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SEAGRASS).mapColor(MapColor.COLOR_MAGENTA).offsetType(BlockBehaviour.OffsetType.XZ)));
     public static final DeferredBlock<Block> MIDNIGHT_FLOWER = registerBlock("midnight_flower", () -> new AbyssalPlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SEAGRASS).mapColor(MapColor.COLOR_LIGHT_BLUE).lightLevel(state -> 3).offsetType(BlockBehaviour.OffsetType.XZ)));
 
+    public static final java.util.Map<DeferredBlock<Block>, DeferredBlock<Block>> POTTED_SEA_PLANTS = new java.util.LinkedHashMap<>();
+    public static final DeferredBlock<Block> POTTED_ABYSSAL_KELP = pottedSeaPlant(ABYSSAL_KELP);
+    public static final DeferredBlock<Block> POTTED_GLOWING_KELP = pottedSeaPlant(GLOWING_KELP);
+    public static final DeferredBlock<Block> POTTED_ABYSSAL_ALGAE = pottedSeaPlant(ABYSSAL_ALGAE);
+    public static final DeferredBlock<Block> POTTED_ABYSSAL_FERN = pottedSeaPlant(ABYSSAL_FERN);
+    public static final DeferredBlock<Block> POTTED_ABYSSAL_FLOWER = pottedSeaPlant(ABYSSAL_FLOWER);
+    public static final DeferredBlock<Block> POTTED_ABYSSAL_MUSHROOM = pottedSeaPlant(ABYSSAL_MUSHROOM);
+    public static final DeferredBlock<Block> POTTED_RED_ALGAE = pottedSeaPlant(RED_ALGAE);
+    public static final DeferredBlock<Block> POTTED_PURPLE_ALGAE = pottedSeaPlant(PURPLE_ALGAE);
+    public static final DeferredBlock<Block> POTTED_BLAZING_CORAL = pottedSeaPlant(BLAZING_CORAL);
+    public static final DeferredBlock<Block> POTTED_SULFUR_SPONGE = pottedSeaPlant(SULFUR_SPONGE);
+    public static final DeferredBlock<Block> POTTED_MIDNIGHT_ANEMONE = pottedSeaPlant(MIDNIGHT_ANEMONE);
+    public static final DeferredBlock<Block> POTTED_MIDNIGHT_FLOWER = pottedSeaPlant(MIDNIGHT_FLOWER);
+
     public static final DeferredBlock<Block> SADDLER = registerBlock("saddler", () -> new SaddlerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F).sound(SoundType.WOOD).ignitedByLava()));
 
     public static final DeferredBlock<Block> DNA_ANALYSER = registerBlock("dna_analyser", () -> new DNAAnalyserBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE).strength(3.5F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
 
+
+    public static final DeferredBlock<Block> SUBMARINE_SHIPYARD = registerBlock("submarine_shipyard", () -> new net.tiew.operationWild.block.custom.SubmarineShipyardBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE).strength(3.5F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> SAVAGE_BERRY_BUSH = registerBlock("savage_berry_bush", () -> new SavageBerryBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH), () -> OWItems.SAVAGE_BERRIES.get()));
     public static final DeferredBlock<Block> ALPINE_BERRY_BUSH = BLOCKS.register("alpine_berry_bush", () -> new SavageBerryBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH), () -> OWItems.ALPINE_BERRIES.get()));

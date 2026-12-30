@@ -1,10 +1,9 @@
-// 1.21	2026-12-27T15:42:43.0617846	Tags for minecraft:block mod id ow
+// 1.21	2026-12-29T17:42:00.4736259	Tags for minecraft:block mod id ow
 cf3608bd187922aeb48c566c19e8482b0dca34c7 data/minecraft/tags/block/animals_spawnable_on.json
 b4479201ff82e169c96ccd194377a357b51ef8d1 data/minecraft/tags/block/ceiling_hanging_signs.json
 ef2814bfea43b6456d94b1c6f4e6ce052c902c8b data/minecraft/tags/block/deepslate_ore_replaceables.json
 f97c7cc6c9e31f7e533c6bb88ef41db96a824f51 data/minecraft/tags/block/fence_gates.json
 eba175f7114288254179f8875e26507ec761301c data/minecraft/tags/block/flowers.json
-33310bee09ae349af9b22571641bef5aac8f296a data/minecraft/tags/block/flower_pots.json
 d724f85ea6e788d224d6fdf2ff5fc12200316469 data/minecraft/tags/block/leaves.json
 0ff0afae4bb6504f1fea9893a9db9038570b0c19 data/minecraft/tags/block/logs_that_burn.json
 4462ce606893f7d8786b7cfdf803f079bd936cc2 data/minecraft/tags/block/mineable/axe.json
@@ -41,8 +40,10 @@ f82a6993e52a23e69c38404972ef5dd50093677d data/ow/tags/block/beast_toughness/soft
 ecb9d901787618180adb2f21d2a9c2aabad52547 data/ow/tags/block/ebony_logs.json
 e05a2b0c4ed0f676b679c0049e93d70d85b1694d data/ow/tags/block/larch_logs.json
 de72eb75bb584c166a6a4c766679a529289578bf data/ow/tags/block/mole_diggable.json
+a8b3ddc934ba89f036deb6354dd8994f4df4d706 data/ow/tags/block/moose_mowable.json
 0eaa1fa20947de8c2362f1c9fd81bb475133b4f6 data/ow/tags/block/palm_logs.json
 f2eeb04d49b6064f4842ad806de720d74ab04e28 data/ow/tags/block/pine_logs.json
 3f6a322fb4a84b331bbfb004ea176a1b36fb570c data/ow/tags/block/redwood_logs.json
 82ecab05c9730ef6647bcd4a25029db00372bcda data/ow/tags/block/red_panda_sweets.json
 12c5a695a444b696c133a48e1b3922b8f320d046 data/ow/tags/block/willow_logs.json
+0a7ada162ca965935da57692dd41b20918c692e4 data/minecraft/tags/block/flower_pots.json

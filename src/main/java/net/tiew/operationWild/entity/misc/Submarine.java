@@ -107,6 +107,12 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
     private static final EntityDataAccessor<Long> THIRD_ABILITY_READY = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Boolean> JAMMED = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.BOOLEAN);
 
+    public static final int ASSEMBLY_TICKS = 50;
+    private static final int ASSEMBLY_SPARKS = 10;
+    private static final int ASSEMBLY_HAMMER_INTERVAL = 8;
+    private static final float ASSEMBLY_START_SCALE = 0.2f;
+    private static final EntityDataAccessor<Integer> ASSEMBLY = SynchedEntityData.defineId(Submarine.class, EntityDataSerializers.INT);
+
     private final ItemStackHandler inventory = new ItemStackHandler(getFirstArmSlot() + getArmSlots()) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
@@ -884,8 +890,55 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         }
     }
 
+    public void startAssembly() {
+        this.entityData.set(ASSEMBLY, ASSEMBLY_TICKS);
+    }
+
+    public boolean isAssembling() {
+        return this.entityData.get(ASSEMBLY) > 0;
+    }
+
+    public float getAssemblyScale(float partialTick) {
+        int left = this.entityData.get(ASSEMBLY);
+        if (left <= 0) return 1.0f;
+        float progress = Mth.clamp(1.0f - (left - partialTick) / ASSEMBLY_TICKS, 0.0f, 1.0f);
+        float eased = 1.0f - (1.0f - progress) * (1.0f - progress);
+        return Mth.lerp(eased, ASSEMBLY_START_SCALE, 1.0f);
+    }
+
+    @Override
+    protected boolean canAddPassenger(Entity passenger) {
+        return !isAssembling() && super.canAddPassenger(passenger);
+    }
+
+    private void tickAssembly() {
+        int left = this.entityData.get(ASSEMBLY);
+        if (left <= 0 || !(level() instanceof ServerLevel server)) return;
+        this.entityData.set(ASSEMBLY, left - 1);
+        setDeltaMovement(Vec3.ZERO);
+        AABB box = getBoundingBox();
+        double height = box.minY + box.getYsize() * (1.0 - (double) left / ASSEMBLY_TICKS);
+        double radius = box.getXsize() * 0.55;
+        for (int spark = 0; spark < ASSEMBLY_SPARKS; spark++) {
+            double angle = left * 0.35 + spark * Math.PI * 2.0 / ASSEMBLY_SPARKS;
+            server.sendParticles(ParticleTypes.ELECTRIC_SPARK, getX() + Math.cos(angle) * radius, height,
+                    getZ() + Math.sin(angle) * radius, 2, 0.05, 0.05, 0.05, 0.1);
+        }
+        if (left % ASSEMBLY_HAMMER_INTERVAL == 0) {
+            playSound(SoundEvents.ANVIL_PLACE, 0.35f, 1.3f + random.nextFloat() * 0.4f);
+        }
+        if (left == 1) {
+            server.sendParticles(ParticleTypes.END_ROD, getX(), box.getCenter().y, getZ(), 50,
+                    box.getXsize() * 0.3, box.getYsize() * 0.3, box.getZsize() * 0.3, 0.12);
+            server.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, getX(), box.getCenter().y, getZ(), 120,
+                    box.getXsize() * 0.4, box.getYsize() * 0.4, box.getZsize() * 0.4, 0.1);
+            playSound(SoundEvents.BEACON_ACTIVATE, 1.0f, 1.4f);
+        }
+    }
+
     @Override
     public void tick() {
+        tickAssembly();
         super.tick();
         tickJam();
 
@@ -1285,6 +1338,7 @@ public abstract class Submarine extends OWEntity implements IOWWaypointEntity, O
         builder.define(ENERGY, 0.0f);
         builder.define(IS_OFF, false);
         builder.define(JAMMED, false);
+        builder.define(ASSEMBLY, 0);
         builder.define(MODULES, 0);
         builder.define(FIRST_ABILITY_READY, 0L);
         builder.define(SECOND_ABILITY_READY, 0L);

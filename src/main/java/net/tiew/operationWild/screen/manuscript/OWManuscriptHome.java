@@ -22,7 +22,7 @@ final class OWManuscriptHome extends OWManuscriptChapter {
     private static final int MEDAL_STEP = 34;
     private static final int TILE_COLUMNS = 2;
     private static final int TILE_W = 92;
-    private static final int TILE_H = 39;
+    private static final int TILE_H = 32;
     private static final int TILE_GAP = 4;
 
     private record Rank(String id, int experience, Supplier<Item> medal) {
@@ -57,7 +57,7 @@ final class OWManuscriptHome extends OWManuscriptChapter {
         canvas.labelRight(Component.literal((int) (overall * 100.0F) + " %"), LEFT + PAGE_W - 2, OVERALL_Y, OWManuscriptCanvas.INK);
         for (int i = 0; i < progress.size(); i++) renderRow(canvas, progress.get(i), ROWS_Y + i * ROW_H);
         renderRanks(canvas);
-        for (int i = 0; i < tiles(); i++) renderTile(canvas, tile(i), tileX(i), tileY(i));
+        for (int i = 0; i < tiles(); i++) renderTile(canvas, tile(i), tileX(i), tileY(i), tileW(i));
     }
 
     private void renderRow(OWManuscriptCanvas canvas, OWManuscriptProgress entry, int y) {
@@ -103,19 +103,23 @@ final class OWManuscriptHome extends OWManuscriptChapter {
         return TOP + index / TILE_COLUMNS * (TILE_H + TILE_GAP);
     }
 
-    private void renderTile(OWManuscriptCanvas canvas, OWManuscriptSection section, int x, int y) {
-        boolean hovered = canvas.over(x, y, TILE_W, TILE_H);
-        canvas.button(x, y, TILE_W, TILE_H, hovered);
+    private static int tileW(int index) {
+        return index == tiles() - 1 && index % TILE_COLUMNS == 0 ? PAGE_W + 2 : TILE_W;
+    }
+
+    private void renderTile(OWManuscriptCanvas canvas, OWManuscriptSection section, int x, int y, int w) {
+        boolean hovered = canvas.over(x, y, w, TILE_H);
+        canvas.button(x, y, w, TILE_H, hovered);
         int lift = hovered ? 1 : 0;
-        section.icon().draw(canvas, x + 20.0F, y + TILE_H / 2.0F - lift, 24.0F);
-        canvas.title(section.label(), x + 60.0F, y + 16, 54, OWManuscriptCanvas.INK);
-        if (section.hasNews()) canvas.alert(x + TILE_W - 9, y + 5);
+        section.icon().draw(canvas, x + w / 2.0F - 26.0F, y + TILE_H / 2.0F - lift, 24.0F);
+        canvas.title(section.label(), x + w / 2.0F + 14.0F, y + (TILE_H - 8) / 2.0F, 54, OWManuscriptCanvas.INK);
+        if (section.hasNews()) canvas.alert(x + w - 9, y + 5);
     }
 
     @Override
     boolean click(double mouseX, double mouseY) {
         for (int i = 0; i < tiles(); i++) {
-            if (inside(mouseX, mouseY, tileX(i), tileY(i), TILE_W, TILE_H)) {
+            if (inside(mouseX, mouseY, tileX(i), tileY(i), tileW(i), TILE_H)) {
                 book.open(tile(i));
                 return true;
             }

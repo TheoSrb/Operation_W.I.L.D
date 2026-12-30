@@ -1,4 +1,4 @@
-// 1.21	2026-12-27T15:42:43.0563527	Loot Tables
+// 1.21	2026-12-29T19:38:59.6854326	Loot Tables
 bee29fbe5e1360281a9d258102f00d3a3279f53b data/ow/loot_table/blocks/abyssal_algae.json
 02dda85bc8402dcbf60491d34f1d8be033c9f3c2 data/ow/loot_table/blocks/abyssal_fern.json
 e87ad218d37265da53965f503e38bd5dac9291fe data/ow/loot_table/blocks/abyssal_flower.json
@@ -231,12 +231,15 @@ fd55caab0ddfed3c2c86ac1792b6b612d4342086 data/ow/loot_table/chests/arena_tribe.j
 4e59e1882a6453ce4025a8112990b7470dcf0c69 data/ow/loot_table/entities/anglerfish.json
 9e612aef9323994056b19663b62a28ba453e5390 data/ow/loot_table/entities/bathynome.json
 28eb13ea62f70ccef8a61848650f1d164e1ea3b6 data/ow/loot_table/entities/boa.json
+64a678459284d3952866a636d68121d24f187673 data/ow/loot_table/entities/buffalo.json
 7e3b6d9fe3e3f4519ddd5f44913ede647046e06a data/ow/loot_table/entities/cassowary.json
+741af189436b29b1b1d1aed1b6c40d8918755a29 data/ow/loot_table/entities/centipede.json
 f5294851fd2218bb4c3dc18e171e833ce777fdce data/ow/loot_table/entities/chameleon.json
 daee1acbe0295c85fceceef9407ce7b3b5f3df04 data/ow/loot_table/entities/colossal_squid.json
 504e7b973bcb93a65d5e0bd30581667004966048 data/ow/loot_table/entities/condor.json
 13e1719af3c1d2b887364ac8105499c4efee3434 data/ow/loot_table/entities/crocodile.json
 d9d5c9216b24deb947a782ca35d4a672443c5e06 data/ow/loot_table/entities/elephant.json
+cf460eaf6da83ef3c8ca49f5c8c8ba358bddf219 data/ow/loot_table/entities/emperor_scorpion.json
 02136bad0f8e45f001c00f4766a883b1d8aed11f data/ow/loot_table/entities/fennec.json
 664a4ee633e56574873207fb8eab6fc5b9903626 data/ow/loot_table/entities/giraffe.json
 f21fcdbb653836d763caaeb7f9edbaa47fa4029a data/ow/loot_table/entities/goblin_shark.json
@@ -251,12 +254,15 @@ e74a63623395b813fa9b4386ca5055fa3e01f5d2 data/ow/loot_table/entities/lion.json
 205c96dab7b7ea63ac02f47827c384dafd07b0a9 data/ow/loot_table/entities/manta.json
 1ebf0ba98a359444eb7c1f5f37bae6c53db4c6b5 data/ow/loot_table/entities/maya_guardian.json
 2814483ca014337b23d5bda479b30e938a80c0cb data/ow/loot_table/entities/mole.json
+5bc0c04bb41c9568779f883fea51f231ebe8ba62 data/ow/loot_table/entities/moose.json
 6a90b3eeb681c2e58de491ed4c5cab988291f7f6 data/ow/loot_table/entities/morveth.json
 68bbc9d066d02cbb298d841d9aaafa99314ad0e9 data/ow/loot_table/entities/oarfish.json
 a3432e6040d139caac4a584e6bba8fda67122ed6 data/ow/loot_table/entities/orangutan.json
 8717451a56fb6e3c0c704d3868a04a730be2cc55 data/ow/loot_table/entities/orca.json
+884368916d6f27cb27bc4cc2e805d97f82b10cba data/ow/loot_table/entities/owl.json
 79a3ff449e9938400446516f87d47bc0456fb6c3 data/ow/loot_table/entities/peacock.json
 39610dbed52045c08dad942c60325f4a89c2f127 data/ow/loot_table/entities/plant_empress.json
+49de242922175cf65195040bd11c77c355989619 data/ow/loot_table/entities/porcupine.json
 bf37328ae0239114629fff1591cc5dfbeae4b975 data/ow/loot_table/entities/praying_mantis.json
 d4797808868ad63499062aadd9bf985845cc230f data/ow/loot_table/entities/red_panda.json
 922b89c17e588eabbfa98a2f82bfe2043fb187df data/ow/loot_table/entities/rhinoceros.json
@@ -268,9 +274,22 @@ f4a3c984a91c0c6554b1dfa54b7c682d7ec41fba data/ow/loot_table/entities/seacrawler.
 faa66b1ce19afb374def7ac520d135f32e7bfe6e data/ow/loot_table/entities/seatitan.json
 2fa6f973cd132b07cb410caa763c1677d2d89b45 data/ow/loot_table/entities/seawraith.json
 000dea5c395dfd5b9cb748d031e096b08f2dc7df data/ow/loot_table/entities/sloth.json
+19fd9c1519c34b41fb3aaef30857ab260267a5e3 data/ow/loot_table/entities/spider_crab.json
 786e90c67ddd35e3cd05b4e063b84f4da769ba4b data/ow/loot_table/entities/tarantula.json
 4fbe76e7eacb8358a1ddbd2ba186ceff3a61bd7a data/ow/loot_table/entities/tiger.json
 9121a5e23cce04188d54281d9d0453f569500c23 data/ow/loot_table/entities/toucan.json
 7b7aafd39e03fdbf3f95096f9155f5a565555a00 data/ow/loot_table/entities/vulture.json
 096b412791e2bb3f1975c1b295ec0d28ed355094 data/ow/loot_table/entities/walrus.json
 fbd15fac771a8771d856d6dce9eac6a470e762e1 data/ow/loot_table/entities/whale.json
+095b9cc2af998ed802430aebc2a519f154383e32 data/ow/loot_table/blocks/potted_abyssal_algae.json
+67bc56d3524efae6a29da6b4ec4d9bb30444db7a data/ow/loot_table/blocks/potted_abyssal_fern.json
+7e60149d521ffd2b44d3a29dd9c9016dddae3916 data/ow/loot_table/blocks/potted_abyssal_flower.json
+2ffa8b80e37372021ccdff9072a37c74bed1a04e data/ow/loot_table/blocks/potted_abyssal_kelp.json
+89089b9f0a29e47bffb2a6ae1382108e972479d7 data/ow/loot_table/blocks/potted_abyssal_mushroom.json
+369be4943734a82ab010c0b9c9ed7692ec8a3a82 data/ow/loot_table/blocks/potted_blazing_coral.json
+ca946a4c1e6ecfefbea5452d31ced7bdf58b2c6e data/ow/loot_table/blocks/potted_glowing_kelp.json
+0cbe808d1941ac0668cdecaad03770fcd90f480a data/ow/loot_table/blocks/potted_midnight_anemone.json
+0e2df35823c4673b66798c1497c8ca999e4d6775 data/ow/loot_table/blocks/potted_midnight_flower.json
+d1531880fcd4526ba4a052b5a9bb30ec03d99937 data/ow/loot_table/blocks/potted_purple_algae.json
+6db938264235115a16ca864c4702cca5998871e8 data/ow/loot_table/blocks/potted_red_algae.json
+fcb60bec6578a1781a820d43bc2ca047b0bd7394 data/ow/loot_table/blocks/potted_sulfur_sponge.json
