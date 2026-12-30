@@ -16,6 +16,6 @@ public abstract class ServerPlayerExpeditionKeepInventoryMixin {
             target = "Lnet/minecraft/world/level/GameRules;getBoolean(Lnet/minecraft/world/level/GameRules$Key;)Z"))
     private boolean ow$restoreInventoryFromExpedition(GameRules rules, GameRules.Key<GameRules.BooleanValue> key,
                                                       Operation<Boolean> original, @Local(argsOnly = true) ServerPlayer that) {
-        return original.call(rules, key) || that.level().dimension().equals(OWDimensions.EXPEDITION);
+        return original.call(rules, key) || OWDimensions.isExpedition(that.level().dimension());
     }
 }

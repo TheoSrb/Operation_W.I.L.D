@@ -1,0 +1,26 @@
+{
+  "parent": "ow:master_of_disguise",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.not_here.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:chameleon_essence"
+    },
+    "title": {
+      "translate": "ow.advancements.not_here.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

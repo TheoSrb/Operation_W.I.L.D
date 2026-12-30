@@ -26,6 +26,18 @@ public final class OWDimensions {
     public static final ResourceKey<Level> ARENA = ResourceKey.create(
             Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "arena"));
 
-    public static final ResourceKey<Level> EXPEDITION = ResourceKey.create(
-            Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "expedition"));
+    private static final String EXPEDITION_PREFIX = "expedition_";
+
+    public static ResourceKey<Level> expedition(String id) {
+        return ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, EXPEDITION_PREFIX + id));
+    }
+
+    public static boolean isExpedition(ResourceKey<Level> dimension) {
+        ResourceLocation location = dimension.location();
+        return location.getNamespace().equals(OperationWild.MOD_ID) && location.getPath().startsWith(EXPEDITION_PREFIX);
+    }
+
+    public static String expeditionId(ResourceKey<Level> dimension) {
+        return dimension.location().getPath().substring(EXPEDITION_PREFIX.length());
+    }
 }

@@ -1,0 +1,26 @@
+{
+  "parent": "ow:eight_legged_friend",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.one_per_arm.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:cobweb"
+    },
+    "title": {
+      "translate": "ow.advancements.one_per_arm.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

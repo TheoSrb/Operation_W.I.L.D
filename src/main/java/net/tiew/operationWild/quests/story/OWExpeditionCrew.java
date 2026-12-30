@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -32,6 +33,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 public final class OWExpeditionCrew {
@@ -48,13 +50,14 @@ public final class OWExpeditionCrew {
 
     private static final Map<UUID, Integer> ATTEMPTS = new HashMap<>();
 
-    public record Member(UUID id, OWExpedition.ReturnPoint home, boolean sitting, boolean following, BlockPos last) {
+    public record Member(UUID id, OWExpedition.ReturnPoint home, boolean sitting, boolean following, BlockPos last, Optional<CompoundTag> bag) {
         public static final Codec<Member> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 UUIDUtil.STRING_CODEC.fieldOf("id").forGetter(Member::id),
                 OWExpedition.ReturnPoint.CODEC.fieldOf("home").forGetter(Member::home),
                 Codec.BOOL.fieldOf("sitting").forGetter(Member::sitting),
                 Codec.BOOL.fieldOf("following").forGetter(Member::following),
-                BlockPos.CODEC.fieldOf("last").forGetter(Member::last)
+                BlockPos.CODEC.fieldOf("last").forGetter(Member::last),
+                CompoundTag.CODEC.optionalFieldOf("bag").forGetter(Member::bag)
         ).apply(instance, Member::new));
     }
 
@@ -122,8 +125,11 @@ public final class OWExpeditionCrew {
         List<Member> members = new ArrayList<>();
         if (team == null) return members;
         List<AABB> taken = new ArrayList<>();
+        OWExpeditionData data = OWExpeditionData.get(player.server);
+        String world = OWDimensions.expeditionId(expedition.dimension());
         for (UUID id : crew) {
             if (!(find(player.server, id) instanceof OWEntity creature) || !canJoin(player, team, quest, creature)) continue;
+            removeDouble(expedition, id);
             Vec3 spot = isAquatic(creature) ? waterSpot(expedition, creature, arrival, taken) : landSpot(expedition, creature, arrival, taken);
             if (spot == null) spot = waterSpot(expedition, creature, site, taken);
             if (spot == null) {
@@ -138,16 +144,37 @@ public final class OWExpeditionCrew {
             creature.setSleeping(false);
             creature.setTarget(null);
             AABB box = creature.getDimensions(creature.getPose()).makeBoundingBox(spot);
+            CompoundTag bag = OWExpeditionBags.carriedBy(creature);
             Entity moved = OWExpeditionManager.transfer(creature, expedition, spot, player.getYRot(), 0.0F);
             if (!(moved instanceof OWEntity arrived)) {
                 if (creature.isAlive()) creature.setSitting(sitting);
                 continue;
             }
             taken.add(box);
+            CompoundTag questBag = data.crewBag(world, id);
+            if (questBag != null) OWExpeditionBags.load(arrived, questBag);
             settleIn(arrived, false, true);
-            members.add(new Member(id, home, sitting, following, arrived.blockPosition()));
+            members.add(new Member(id, home, sitting, following, arrived.blockPosition(), Optional.of(bag)));
         }
         return members;
+    }
+
+    public static void removeDouble(ServerLevel expedition, UUID original) {
+        if (!OWDimensions.isExpedition(expedition.dimension())) return;
+        Entity twin = expedition.getEntity(OWExpeditionDoubles.of(OWDimensions.expeditionId(expedition.dimension()), original));
+        if (twin == null) return;
+        twin.ejectPassengers();
+        twin.discard();
+    }
+
+    public static boolean isReplaced(ServerLevel expedition, UUID twin) {
+        String world = OWDimensions.expeditionId(expedition.dimension());
+        for (OWExpedition active : OWExpeditionData.get(expedition.getServer()).in(expedition)) {
+            for (Member member : active.crew()) {
+                if (OWExpeditionDoubles.of(world, member.id()).equals(twin)) return true;
+            }
+        }
+        return false;
     }
 
     private static void settleIn(OWEntity creature, boolean sitting, boolean following) {
@@ -162,22 +189,25 @@ public final class OWExpeditionCrew {
         List<Member> updated = null;
         for (int i = 0; i < members.size(); i++) {
             Member member = members.get(i);
+            removeDouble(expedition, member.id());
             Entity entity = expedition.getEntity(member.id());
             if (entity == null || entity.blockPosition().closerThan(member.last(), 8.0)) continue;
             if (updated == null) updated = new ArrayList<>(members);
-            updated.set(i, new Member(member.id(), member.home(), member.sitting(), member.following(), entity.blockPosition()));
+            updated.set(i, new Member(member.id(), member.home(), member.sitting(), member.following(), entity.blockPosition(), member.bag()));
         }
         return updated != null ? List.copyOf(updated) : members;
     }
 
-    public static void sendHome(MinecraftServer server, List<Member> members) {
-        for (Member member : members) {
-            if (!returnHome(server, member)) OWExpeditionData.get(server).addStray(member);
+    public static void sendHome(MinecraftServer server, OWExpedition from) {
+        if (from.world().isEmpty()) return;
+        String world = from.world().get();
+        for (Member member : from.crew()) {
+            if (!returnHome(server, world, member)) OWExpeditionData.get(server).addStray(world, member);
         }
     }
 
-    private static boolean returnHome(MinecraftServer server, Member member) {
-        ServerLevel expedition = OWExpeditionManager.level(server);
+    private static boolean returnHome(MinecraftServer server, String world, Member member) {
+        ServerLevel expedition = OWExpeditionWorlds.get(server, world);
         if (expedition == null || !(expedition.getEntity(member.id()) instanceof OWEntity creature) || !creature.isAlive()) return false;
         ServerLevel destination = server.getLevel(member.home().dimension());
         Vec3 position = member.home().position();
@@ -187,21 +217,34 @@ public final class OWExpeditionCrew {
         }
         OWExpeditionManager.keepLoaded(destination, BlockPos.containing(position));
         Vec3 spot = isAquatic(creature) ? position : OWExpeditionManager.settle(destination, position);
+        CompoundTag questBag = OWExpeditionBags.carriedBy(creature);
         Entity back = OWExpeditionManager.transfer(creature, destination, spot, member.home().yRot(), member.home().xRot());
         if (!(back instanceof OWEntity arrived)) return false;
+        member.bag().ifPresent(bag -> OWExpeditionBags.load(arrived, bag));
+        OWExpeditionData.get(server).keepCrewBag(world, member.id(), questBag);
         settleIn(arrived, member.sitting(), member.following());
         return true;
     }
 
     public static void tickStrays(MinecraftServer server) {
         OWExpeditionData data = OWExpeditionData.get(server);
-        ServerLevel expedition = OWExpeditionManager.level(server);
-        if (expedition == null || data.strays().isEmpty()) return;
-        Iterator<Member> iterator = data.strays().iterator();
+        if (data.strays().isEmpty()) return;
+        Iterator<OWExpeditionData.Stray> iterator = data.strays().iterator();
         while (iterator.hasNext()) {
-            Member member = iterator.next();
+            OWExpeditionData.Stray stray = iterator.next();
+            Member member = stray.member();
+            ServerLevel expedition = OWExpeditionWorlds.get(server, stray.world());
+            if (expedition == null) {
+                if (OWExpeditionWorlds.exists(server, stray.world())) {
+                    OWExpeditionWorlds.open(server, stray.world());
+                    continue;
+                }
+                iterator.remove();
+                data.setDirty();
+                continue;
+            }
             OWExpeditionManager.keepLoaded(expedition, member.last());
-            if (!returnHome(server, member)) {
+            if (!returnHome(server, stray.world(), member)) {
                 if (!expedition.areEntitiesLoaded(ChunkPos.asLong(member.last()))) continue;
                 if (ATTEMPTS.merge(member.id(), 1, Integer::sum) < STRAY_ATTEMPTS) continue;
             }

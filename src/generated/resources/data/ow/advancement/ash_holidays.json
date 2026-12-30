@@ -1,0 +1,39 @@
+{
+  "parent": "ow:first_steps",
+  "criteria": {
+    "volcanic_archipelago": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "ow:volcanic_archipelago"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.ash_holidays.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:scorched_rock"
+    },
+    "title": {
+      "translate": "ow.advancements.ash_holidays.title"
+    }
+  },
+  "requirements": [
+    [
+      "volcanic_archipelago"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

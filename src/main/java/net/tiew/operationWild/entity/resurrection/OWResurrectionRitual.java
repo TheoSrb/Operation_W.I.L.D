@@ -1,5 +1,8 @@
 package net.tiew.operationWild.entity.resurrection;
 
+import net.tiew.operationWild.quests.story.OWExpeditionData;
+import net.tiew.operationWild.quests.story.OWExpeditionDoubles;
+import net.tiew.operationWild.worldgen.dimension.OWDimensions;
 import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.tiew.operationWild.advancements.OWAdvancements;
 import net.minecraft.ChatFormatting;
@@ -815,6 +818,9 @@ public class OWResurrectionRitual {
         companion.setResurrection(false);
         companion.setHealth(companion.getMaxHealth());
         companion.setCanDropSoul(false);
+        if (OWDimensions.isExpedition(level.dimension()) && !OWExpeditionData.get(player.server).isCrew(soul.originalUuid())) {
+            OWExpeditionDoubles.mark(companion);
+        }
         level.addFreshEntity(companion);
         OWAdvancementAwards.grant(player, OWAdvancements.BACK_FROM_THE_DEAD);
 

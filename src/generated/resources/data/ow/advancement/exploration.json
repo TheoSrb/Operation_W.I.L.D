@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "ow:textures/block/cypress_planks.png",
+    "description": {
+      "translate": "ow.advancements.exploration.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:night_vision_binoculars"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "ow.advancements.exploration.title"
+    }
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

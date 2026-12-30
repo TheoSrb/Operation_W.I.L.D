@@ -556,6 +556,7 @@ public class OWBiomes {
         BiomeGenerationSettings.Builder biomeBuilder = abyssGeneration(context);
         biomeBuilder.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, OWPlacedFeatures.ABYSS_MOSS_PLACED);
         biomeBuilder.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, OWPlacedFeatures.ABYSS_TENDON_PLACED);
+        biomeBuilder.addFeature(GenerationStep.Decoration.TOP_LAYER_MODIFICATION, OWPlacedFeatures.SEACRAWLER_WRECK_PLACED);
         biomeBuilder.addFeature(GenerationStep.Decoration.TOP_LAYER_MODIFICATION, OWPlacedFeatures.ABYSS_MOSS_VEIL_PLACED);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_KELP_PLACED);
         biomeBuilder.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, OWPlacedFeatures.ABYSS_FERN_PLACED);

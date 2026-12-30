@@ -1,5 +1,5 @@
 {
-  "parent": "ow:made_to_measure",
+  "parent": "ow:living_ram",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

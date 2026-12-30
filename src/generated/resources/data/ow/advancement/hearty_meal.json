@@ -1,5 +1,5 @@
 {
-  "parent": "ow:made_to_measure",
+  "parent": "ow:arms_what_for",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

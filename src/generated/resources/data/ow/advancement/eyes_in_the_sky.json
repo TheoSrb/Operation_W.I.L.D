@@ -1,5 +1,5 @@
 {
-  "parent": "ow:renowned_tamer",
+  "parent": "ow:desert_ears",
   "criteria": {
     "tamed_vulture": {
       "conditions": {

@@ -1940,9 +1940,7 @@ public class RedPandaEntity extends OWEntity implements IOWEntity, IOWTamable, n
         this.foodGiven = tag.getInt("foodGiven");
         this.foodWanted = tag.getInt("foodWanted");
         this.entityData.set(EGG_NOURISHMENT, Mth.clamp(tag.getFloat("eggNourishment"), 0f, EGG_NOURISHMENT_MAX));
-        if (tag.contains("mouthItem")) {
-            setMouthItem(ItemStack.parse(this.registryAccess(), tag.getCompound("mouthItem")).orElse(ItemStack.EMPTY));
-        }
+        setMouthItem(tag.contains("mouthItem") ? ItemStack.parseOptional(this.registryAccess(), tag.getCompound("mouthItem")) : ItemStack.EMPTY);
         if (tag.contains("healPower")) setHealPower(tag.getFloat("healPower"));
         this.entityData.set(FEAST_CHARGE, tag.getInt("feastCharge"));
         this.pendingCarrier = tag.hasUUID("shoulderCarrier") ? tag.getUUID("shoulderCarrier") : null;

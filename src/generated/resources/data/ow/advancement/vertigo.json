@@ -1,0 +1,45 @@
+{
+  "parent": "ow:endless_canopy",
+  "criteria": {
+    "summit": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "ow:karst_spires",
+                "position": {
+                  "y": {
+                    "min": 100.0
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.vertigo.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:pine_sapling"
+    },
+    "title": {
+      "translate": "ow.advancements.vertigo.title"
+    }
+  },
+  "requirements": [
+    [
+      "summit"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

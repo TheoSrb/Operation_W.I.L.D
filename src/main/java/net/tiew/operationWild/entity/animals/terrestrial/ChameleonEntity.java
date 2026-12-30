@@ -48,6 +48,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.core.OWTags;
 import net.tiew.operationWild.core.OWUtils;
@@ -1532,6 +1533,7 @@ public class ChameleonEntity extends OWEntity implements IOWEntity, IOWTamable, 
         carrier.addEffect(new MobEffectInstance(OWEffects.CAMOUFLAGE_EFFECT.getDelegate(), duration, 0, false, false, true));
 
         camouflageBurst(carrier, true, 1.0f);
+        OWAdvancementAwards.grant(carrier, OWAdvancements.NOT_HERE);
         return true;
     }
 

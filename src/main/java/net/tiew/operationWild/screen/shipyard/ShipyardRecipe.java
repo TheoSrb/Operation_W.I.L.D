@@ -64,6 +64,15 @@ public enum ShipyardRecipe {
         return costs().stream().allMatch(cost -> cost.held(inventory) >= cost.count());
     }
 
+    public static List<Cost> wreckCosts() {
+        return List.of(
+                new Cost(OWItems.STEEL_INGOT.get(), 32),
+                new Cost(Items.IRON_BLOCK, 8),
+                new Cost(Items.GLASS, 24),
+                new Cost(Items.REDSTONE_BLOCK, 6),
+                new Cost(OWItems.BATTERY.get(), 3));
+    }
+
     public void consume(Inventory inventory) {
         for (Cost cost : costs()) {
             int left = cost.count();

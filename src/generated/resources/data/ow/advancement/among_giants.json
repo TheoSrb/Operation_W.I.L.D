@@ -1,0 +1,39 @@
+{
+  "parent": "ow:first_steps",
+  "criteria": {
+    "redwood_forest": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "ow:redwood_forest"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.among_giants.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:redwood_sapling"
+    },
+    "title": {
+      "translate": "ow.advancements.among_giants.title"
+    }
+  },
+  "requirements": [
+    [
+      "redwood_forest"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1921,7 +1921,7 @@ public class OrangutanEntity extends OWEntity implements IOWEntity, IOWTamable, 
         this.entityData.set(VARIANT, tag.getInt("Variant"));
         this.foodGiven = tag.getInt("foodGiven");
         this.foodWanted = tag.getInt("foodWanted");
-        if (tag.contains("mouthItem")) this.entityData.set(DATA_MOUTH_ITEM, ItemStack.parse(this.registryAccess(), tag.getCompound("mouthItem")).orElse(ItemStack.EMPTY));
+        this.entityData.set(DATA_MOUTH_ITEM, tag.contains("mouthItem") ? ItemStack.parseOptional(this.registryAccess(), tag.getCompound("mouthItem")) : ItemStack.EMPTY);
         this.mouthItemTicks = tag.getInt("mouthItemTicks");
         this.setNoGravity(false);
         if (this.getSkinIndex() != 0) { this.nbtRestoring = true; this.changeSkin(this.getSkinIndex(), false); this.nbtRestoring = false; }

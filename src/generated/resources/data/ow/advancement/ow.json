@@ -5,6 +5,7 @@
     }
   },
   "display": {
+    "announce_to_chat": false,
     "background": "ow:textures/block/redwood_log.png",
     "description": {
       "translate": "ow.advancements.ow.description"
@@ -13,6 +14,7 @@
       "count": 1,
       "id": "ow:plant_fiber"
     },
+    "show_toast": false,
     "title": {
       "translate": "ow.advancements.ow.title"
     }

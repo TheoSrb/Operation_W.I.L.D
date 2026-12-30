@@ -131,6 +131,7 @@ public class OWConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> INCANDESCENT_MEADOW = registerKey("incandescent_meadow");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OIL_DEPOSIT = registerKey("oil_deposit");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ABYSS_SKELETON = registerKey("abyss_skeleton");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SEACRAWLER_WRECK = registerKey("seacrawler_wreck");
 
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         RuleTest stoneReplaceable = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
@@ -351,6 +352,7 @@ public class OWConfiguredFeatures {
         register(context, INCANDESCENT_MEADOW, OWFeatures.INCANDESCENT_MEADOW.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, OIL_DEPOSIT, OWFeatures.OIL_DEPOSIT.get(), NoneFeatureConfiguration.INSTANCE);
         register(context, ABYSS_SKELETON, OWFeatures.ABYSS_SKELETON.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, SEACRAWLER_WRECK, OWFeatures.SEACRAWLER_WRECK.get(), NoneFeatureConfiguration.INSTANCE);
     }
 
     private static void createLavenderFields(BootstrapContext<ConfiguredFeature<?, ?>> context) {

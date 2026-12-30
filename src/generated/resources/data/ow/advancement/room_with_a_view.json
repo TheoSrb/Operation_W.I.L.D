@@ -1,5 +1,5 @@
 {
-  "parent": "ow:made_to_measure",
+  "parent": "ow:watchtower",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

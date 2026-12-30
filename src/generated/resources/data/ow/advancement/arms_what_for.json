@@ -1,5 +1,5 @@
 {
-  "parent": "ow:renowned_tamer",
+  "parent": "ow:master_of_disguise",
   "criteria": {
     "tamed_boa": {
       "conditions": {

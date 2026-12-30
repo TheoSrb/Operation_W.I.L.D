@@ -158,6 +158,7 @@ public class OWPlacedFeatures {
     public static final ResourceKey<PlacedFeature> INCANDESCENT_MEADOW_PLACED = registerKey("incandescent_meadow_placed");
     public static final ResourceKey<PlacedFeature> OIL_DEPOSIT_PLACED = registerKey("oil_deposit_placed");
     public static final ResourceKey<PlacedFeature> ABYSS_SKELETON_PLACED = registerKey("abyss_skeleton_placed");
+    public static final ResourceKey<PlacedFeature> SEACRAWLER_WRECK_PLACED = registerKey("seacrawler_wreck_placed");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
         var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
@@ -462,6 +463,7 @@ public class OWPlacedFeatures {
         register(context, ABYSSAL_LAVA_FALL_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSSAL_LAVA_FALL), List.of());
         register(context, INCANDESCENT_MEADOW_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.INCANDESCENT_MEADOW), List.of());
         register(context, OIL_DEPOSIT_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.OIL_DEPOSIT), abyssFloorPlacement(3));
+        register(context, SEACRAWLER_WRECK_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.SEACRAWLER_WRECK), List.of(net.minecraft.world.level.levelgen.placement.RarityFilter.onAverageOnceEvery(250), InSquarePlacement.spread()));
         register(context, ABYSS_SKELETON_PLACED, configuredFeatures.getOrThrow(OWConfiguredFeatures.ABYSS_SKELETON), List.of(net.minecraft.world.level.levelgen.placement.RarityFilter.onAverageOnceEvery(4), InSquarePlacement.spread(), HeightRangePlacement.uniform(VerticalAnchor.absolute(-130), VerticalAnchor.absolute(-120)), BiomeFilter.biome()));
     }
 

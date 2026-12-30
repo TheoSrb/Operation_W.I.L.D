@@ -54,7 +54,7 @@ public class OWPendingSouls extends SavedData {
         List<ItemStack> stacks = pending.remove(player.getUUID());
         if (stacks == null || stacks.isEmpty()) return;
         for (ItemStack stack : stacks) {
-            if (!player.getInventory().add(stack.copy())) player.drop(stack.copy(), false);
+            net.tiew.operationWild.quests.story.OWExpeditionBags.giveAtHome(player, stack);
         }
         setDirty();
         player.sendSystemMessage(net.minecraft.network.chat.Component

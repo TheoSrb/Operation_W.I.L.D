@@ -1,5 +1,5 @@
 {
-  "parent": "ow:captain",
+  "parent": "ow:black_tide",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

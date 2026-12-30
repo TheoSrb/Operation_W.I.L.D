@@ -1,0 +1,36 @@
+{
+  "parent": "ow:yee_haw",
+  "criteria": {
+    "hide_rug": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ow:tiger_rug",
+              "ow:lion_rug"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.bedside_rug.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:tiger_rug"
+    },
+    "title": {
+      "translate": "ow.advancements.bedside_rug.title"
+    }
+  },
+  "requirements": [
+    [
+      "hide_rug"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

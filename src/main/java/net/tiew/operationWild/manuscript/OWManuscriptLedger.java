@@ -18,6 +18,8 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
+import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.core.OWSaddlerUnlocks;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.misc.Submarine;
@@ -160,7 +162,9 @@ public final class OWManuscriptLedger extends SavedData {
 
     public void recordNote(ServerPlayer player, String id) {
         OWNote note = OWNotes.get(id, player.clientInformation().language());
-        if (note == null || !addNote(player, id)) return;
+        if (note == null) return;
+        OWAdvancementAwards.grant(player, OWAdvancements.BEDTIME_READING);
+        if (!addNote(player, id)) return;
         syncPickedNotes(player);
         announce(player.server, player.getUUID(), OWManuscriptNotice.NOTE, id, note.heading());
     }

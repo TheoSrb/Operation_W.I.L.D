@@ -1,0 +1,26 @@
+{
+  "parent": "ow:failed_experiment",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.deep_tinkerer.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:submarine_upgrade_table"
+    },
+    "title": {
+      "translate": "ow.advancements.deep_tinkerer.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

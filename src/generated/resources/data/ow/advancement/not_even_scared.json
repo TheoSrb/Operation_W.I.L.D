@@ -1,0 +1,45 @@
+{
+  "parent": "ow:pinch_me",
+  "criteria": {
+    "centipede": {
+      "trigger": "minecraft:impossible"
+    },
+    "emperor_scorpion": {
+      "trigger": "minecraft:impossible"
+    },
+    "spider_crab": {
+      "trigger": "minecraft:impossible"
+    },
+    "tarantula": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.not_even_scared.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "ow:tarantula_leg"
+    },
+    "title": {
+      "translate": "ow.advancements.not_even_scared.title"
+    }
+  },
+  "requirements": [
+    [
+      "centipede"
+    ],
+    [
+      "emperor_scorpion"
+    ],
+    [
+      "spider_crab"
+    ],
+    [
+      "tarantula"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

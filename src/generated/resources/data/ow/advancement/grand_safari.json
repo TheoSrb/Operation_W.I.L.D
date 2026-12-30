@@ -1,0 +1,57 @@
+{
+  "parent": "ow:king_of_the_savanna",
+  "criteria": {
+    "buffalo": {
+      "trigger": "minecraft:impossible"
+    },
+    "elephant": {
+      "trigger": "minecraft:impossible"
+    },
+    "giraffe": {
+      "trigger": "minecraft:impossible"
+    },
+    "hippopotamus": {
+      "trigger": "minecraft:impossible"
+    },
+    "lion": {
+      "trigger": "minecraft:impossible"
+    },
+    "rhinoceros": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.grand_safari.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "ow:tusk"
+    },
+    "title": {
+      "translate": "ow.advancements.grand_safari.title"
+    }
+  },
+  "requirements": [
+    [
+      "buffalo"
+    ],
+    [
+      "elephant"
+    ],
+    [
+      "giraffe"
+    ],
+    [
+      "hippopotamus"
+    ],
+    [
+      "lion"
+    ],
+    [
+      "rhinoceros"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

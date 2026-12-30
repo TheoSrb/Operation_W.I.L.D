@@ -1,5 +1,5 @@
 {
-  "parent": "ow:renowned_tamer",
+  "parent": "ow:armored_backpack",
   "criteria": {
     "tamed_goblin_shark": {
       "conditions": {

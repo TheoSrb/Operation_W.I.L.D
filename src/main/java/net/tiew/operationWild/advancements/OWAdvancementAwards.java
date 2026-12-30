@@ -30,20 +30,26 @@ public final class OWAdvancementAwards {
 
     public static void grantTaming(ServerPlayer player, EntityType<?> species, ResourceLocation id) {
         grant(player, id);
-        fillNotebook(player, BuiltInRegistries.ENTITY_TYPE.getKey(species).getPath());
+        recordSpecies(player, BuiltInRegistries.ENTITY_TYPE.getKey(species).getPath());
     }
 
-    public static void refreshNotebook(ServerPlayer player) {
+    public static void refreshCollections(ServerPlayer player) {
         OWAdvancements.TAMING.forEach((species, id) -> {
             AdvancementHolder advancement = player.server.getAdvancements().get(id);
             if (advancement != null && player.getAdvancements().getOrStartProgress(advancement).isDone()) {
-                fillNotebook(player, species);
+                recordSpecies(player, species);
             }
         });
     }
 
-    private static void fillNotebook(ServerPlayer player, String species) {
-        AdvancementHolder notebook = player.server.getAdvancements().get(OWAdvancements.WELL_FILLED_NOTEBOOK);
-        if (notebook != null) player.getAdvancements().award(notebook, species);
+    private static void recordSpecies(ServerPlayer player, String species) {
+        grant(player, OWAdvancements.FIRST_FRIEND);
+        award(player, OWAdvancements.WELL_FILLED_NOTEBOOK, species);
+        OWAdvancements.COLLECTIONS.keySet().forEach(collection -> award(player, collection, species));
+    }
+
+    private static void award(ServerPlayer player, ResourceLocation id, String criterion) {
+        AdvancementHolder advancement = player.server.getAdvancements().get(id);
+        if (advancement != null) player.getAdvancements().award(advancement, criterion);
     }
 }

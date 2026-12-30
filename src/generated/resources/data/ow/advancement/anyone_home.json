@@ -1,0 +1,26 @@
+{
+  "parent": "ow:sunday_diver",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.anyone_home.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:shipyard_blueprint"
+    },
+    "title": {
+      "translate": "ow.advancements.anyone_home.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

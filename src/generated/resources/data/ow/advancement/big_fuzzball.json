@@ -1,5 +1,5 @@
 {
-  "parent": "ow:renowned_tamer",
+  "parent": "ow:the_north_remembers",
   "criteria": {
     "tamed_kodiak": {
       "conditions": {

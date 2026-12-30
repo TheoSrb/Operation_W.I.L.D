@@ -1,0 +1,12 @@
+{
+  "feature": "ow:seacrawler_wreck",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 250
+    },
+    {
+      "type": "minecraft:in_square"
+    }
+  ]
+}

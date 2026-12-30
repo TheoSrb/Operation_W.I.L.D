@@ -1,0 +1,54 @@
+{
+  "parent": "ow:first_steps",
+  "criteria": {
+    "alpine_berries": {
+      "conditions": {
+        "item": {
+          "items": "ow:alpine_berries"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "dates": {
+      "conditions": {
+        "item": {
+          "items": "ow:dates"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "savage_berries": {
+      "conditions": {
+        "item": {
+          "items": "ow:savage_berries"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.wild_harvest.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:alpine_berries"
+    },
+    "title": {
+      "translate": "ow.advancements.wild_harvest.title"
+    }
+  },
+  "requirements": [
+    [
+      "savage_berries"
+    ],
+    [
+      "alpine_berries"
+    ],
+    [
+      "dates"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

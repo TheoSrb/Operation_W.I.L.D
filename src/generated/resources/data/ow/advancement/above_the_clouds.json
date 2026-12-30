@@ -1,5 +1,5 @@
 {
-  "parent": "ow:growing_wings",
+  "parent": "ow:lord_of_the_peaks",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

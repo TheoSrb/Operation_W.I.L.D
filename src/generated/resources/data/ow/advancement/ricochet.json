@@ -1,5 +1,5 @@
 {
-  "parent": "ow:ow",
+  "parent": "ow:back_to_basics",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

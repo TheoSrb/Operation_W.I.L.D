@@ -1,5 +1,5 @@
 {
-  "parent": "ow:giant_robot",
+  "parent": "ow:deep_tinkerer",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

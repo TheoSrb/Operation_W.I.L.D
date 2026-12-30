@@ -1,0 +1,26 @@
+{
+  "parent": "ow:fender_bender",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.good_as_new.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:crab_claw_wrench"
+    },
+    "title": {
+      "translate": "ow.advancements.good_as_new.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

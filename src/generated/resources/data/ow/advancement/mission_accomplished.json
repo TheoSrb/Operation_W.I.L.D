@@ -1,5 +1,5 @@
 {
-  "parent": "ow:homework_done",
+  "parent": "ow:first_steps",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

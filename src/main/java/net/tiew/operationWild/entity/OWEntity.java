@@ -3753,9 +3753,12 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
 
         entity.moveTo(vec3.x(), vec3.y(), vec3.z(), Mth.wrapDegrees(level().random.nextFloat() * 360.0F), 0.0F);
         level().addFreshEntity(entity);
-
+        OWAdvancementAwards.grant(partner1.getOwner(), OWAdvancements.HAPPY_EVENT);
+        OWAdvancementAwards.grant(partner2.getOwner(), OWAdvancements.HAPPY_EVENT);
 
         if (spawnTwins) {
+            OWAdvancementAwards.grant(partner1.getOwner(), OWAdvancements.TWO_FOR_ONE);
+            OWAdvancementAwards.grant(partner2.getOwner(), OWAdvancements.TWO_FOR_ONE);
             OWEntity twin = (OWEntity) partner1.getType().create(level());
             twin.finalizeSpawn((ServerLevelAccessor) level(), difficulty, MobSpawnType.BREEDING, null);
 

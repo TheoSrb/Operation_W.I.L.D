@@ -1,5 +1,5 @@
 {
-  "parent": "ow:ow",
+  "parent": "ow:watch_your_step",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

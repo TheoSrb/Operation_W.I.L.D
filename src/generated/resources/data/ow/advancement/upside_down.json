@@ -1,0 +1,27 @@
+{
+  "parent": "ow:a_hundred_legs",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.upside_down.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:centipede_carapace"
+    },
+    "title": {
+      "translate": "ow.advancements.upside_down.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

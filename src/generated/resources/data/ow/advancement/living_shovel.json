@@ -1,5 +1,5 @@
 {
-  "parent": "ow:renowned_tamer",
+  "parent": "ow:first_friend",
   "criteria": {
     "tamed_mole": {
       "conditions": {

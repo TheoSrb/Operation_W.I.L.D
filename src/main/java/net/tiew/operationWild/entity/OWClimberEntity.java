@@ -266,6 +266,8 @@ public abstract class OWClimberEntity extends OWEntity {
 
     public boolean isClinging() { return MantisCling.isSurfaced(this.clingMode()); }
 
+    public boolean hangsUpsideDown() { return this.isClinging() && this.surfaceDirection() == Direction.UP; }
+
     protected Direction surfaceDirection() {
         if (!this.isClinging()) return Direction.DOWN;
         Vector3f normal = this.targetOrientation().transform(new Vector3f(0f, 1f, 0f));

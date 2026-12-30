@@ -1,0 +1,41 @@
+{
+  "parent": "ow:ow",
+  "criteria": {
+    "primitive_weapon": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ow:primitive_spear",
+              "ow:primitive_javelin",
+              "ow:primitive_boomerang",
+              "ow:primitive_hammer",
+              "ow:primitive_slingshot",
+              "ow:primitive_sickle",
+              "ow:primitive_electric_mace"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.back_to_basics.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:primitive_spear"
+    },
+    "title": {
+      "translate": "ow.advancements.back_to_basics.title"
+    }
+  },
+  "requirements": [
+    [
+      "primitive_weapon"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

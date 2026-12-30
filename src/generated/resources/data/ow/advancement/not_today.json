@@ -1,5 +1,5 @@
 {
-  "parent": "ow:shoulder_perch",
+  "parent": "ow:slow_and_steady",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"
@@ -12,7 +12,7 @@
     "frame": "challenge",
     "icon": {
       "count": 1,
-      "id": "ow:sloth_spawn_egg"
+      "id": "minecraft:clock"
     },
     "title": {
       "translate": "ow.advancements.not_today.title"

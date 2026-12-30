@@ -1,0 +1,26 @@
+{
+  "parent": "ow:back_to_basics",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.yee_haw.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:primitive_lasso"
+    },
+    "title": {
+      "translate": "ow.advancements.yee_haw.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

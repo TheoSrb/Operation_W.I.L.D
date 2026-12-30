@@ -1,5 +1,5 @@
 {
-  "parent": "ow:ow",
+  "parent": "ow:wild_harvest",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

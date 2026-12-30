@@ -18,6 +18,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.tiew.operationWild.advancements.OWAdvancements;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.tiew.operationWild.entity.misc.Submarine;
 import net.tiew.operationWild.item.OWItems;
 
@@ -61,6 +63,7 @@ public class CrabClawWrenchItem extends Item {
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 5, 0.12, 0.12, 0.12, 0.05);
         showHull(player, vehicle);
         if (!vehicle.isHullDamaged()) {
+            OWAdvancementAwards.grant(player, OWAdvancements.GOOD_AS_NEW);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.PLAYERS, 1.0f, 1.0f);
             level.sendParticles(ParticleTypes.WAX_ON, vehicle.getX(), vehicle.getY(0.5), vehicle.getZ(), 24,
                     vehicle.getBbWidth() * 0.45, vehicle.getBbHeight() * 0.35, vehicle.getBbWidth() * 0.45, 0.0);

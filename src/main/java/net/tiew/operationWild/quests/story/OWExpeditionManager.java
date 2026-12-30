@@ -1,5 +1,6 @@
 package net.tiew.operationWild.quests.story;
 
+import com.mojang.logging.LogUtils;
 import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.tiew.operationWild.advancements.OWAdvancements;
 import net.minecraft.ChatFormatting;
@@ -19,9 +20,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.tiew.operationWild.core.OWCurrency;
 import net.tiew.operationWild.core.OWTamingXp;
@@ -33,7 +34,9 @@ import net.tiew.operationWild.networking.packets.to_client.SyncStoryQuestsPacket
 import net.tiew.operationWild.team.OWTribeManager;
 import net.tiew.operationWild.worldgen.dimension.OWDimensions;
 import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -46,6 +49,7 @@ import java.util.UUID;
 
 public final class OWExpeditionManager {
 
+    private static final Logger LOGGER = LogUtils.getLogger();
     private static final TicketType<ChunkPos> TICKET =
             TicketType.create("ow_expedition", Comparator.comparingLong(ChunkPos::toLong), 200);
     private static final int TICKET_RADIUS = 3;
@@ -53,12 +57,14 @@ public final class OWExpeditionManager {
     private static final int LOAD_TIMEOUT = 2400;
     private static final long SEARCH_BUDGET_NANOS = 8_000_000L;
     private static final double SITE_REACHED = 20.0;
+    private static final double GROUND_PROBE = 0.1;
 
     private static final Map<UUID, Job> JOBS = new HashMap<>();
     private static final Set<UUID> TRANSFERS = new HashSet<>();
 
     private static final class Job {
         private @Nullable OWExpeditionSearch search;
+        private @Nullable OWExpeditionCopy copy;
         private int loadTicks;
         private final List<UUID> crew;
 
@@ -70,12 +76,8 @@ public final class OWExpeditionManager {
     private OWExpeditionManager() {
     }
 
-    public static @Nullable ServerLevel level(MinecraftServer server) {
-        return server.getLevel(OWDimensions.EXPEDITION);
-    }
-
     public static boolean isExpedition(Level level) {
-        return level.dimension().equals(OWDimensions.EXPEDITION);
+        return OWDimensions.isExpedition(level.dimension());
     }
 
     public static boolean isTransferring(Entity entity) {
@@ -88,8 +90,13 @@ public final class OWExpeditionManager {
             sync(player);
             return;
         }
-        List<UUID> crew = OWExpeditionCrew.validate(player, quest, wanted);
         OWExpedition expedition = OWExpeditionData.get(player.server).active(player.getUUID());
+        if ((expedition == null || expedition.world().isEmpty()) && !player.level().dimension().equals(Level.OVERWORLD)) {
+            notify(player, Component.translatable("owquests.message.overworld_only"), ChatFormatting.RED);
+            sync(player);
+            return;
+        }
+        List<UUID> crew = OWExpeditionCrew.validate(player, quest, wanted);
         if (expedition != null && expedition.quest() == quest) resume(player, crew);
         else start(player, quest, crew);
     }
@@ -102,7 +109,7 @@ public final class OWExpeditionManager {
         MinecraftServer server = player.server;
         OWExpeditionData data = OWExpeditionData.get(server);
         OWExpeditionData.Progress progress = data.progress(player.getUUID());
-        if (level(server) == null || !canDepart(player) || progress.active().isPresent() || !progress.isAccessible(quest)) {
+        if (!canDepart(player) || progress.active().isPresent() || !progress.isAccessible(quest)) {
             sync(player);
             return;
         }
@@ -122,7 +129,7 @@ public final class OWExpeditionManager {
 
     private static void resume(ServerPlayer player, List<UUID> crew) {
         OWExpedition expedition = OWExpeditionData.get(player.server).active(player.getUUID());
-        if (expedition != null && !expedition.inside() && canDepart(player) && level(player.server) != null) {
+        if (expedition != null && !expedition.inside() && canDepart(player)) {
             JOBS.putIfAbsent(player.getUUID(), new Job(crew));
         }
         sync(player);
@@ -130,18 +137,18 @@ public final class OWExpeditionManager {
 
     public static void backToCheckpoint(ServerPlayer player) {
         OWExpedition expedition = OWExpeditionData.get(player.server).active(player.getUUID());
-        if (expedition == null || !expedition.inside() || !isExpedition(player.level()) || !player.isAlive()) return;
+        if (expedition == null || !expedition.inside() || !expedition.isIn(player.level()) || !player.isAlive()) return;
         expedition.checkpoint().ifPresent(checkpoint ->
-                transfer(player, player.serverLevel(), Vec3.atBottomCenterOf(checkpoint), player.getYRot(), player.getXRot()));
+                transfer(player, player.serverLevel(), respawnPosition(player.serverLevel(), checkpoint), player.getYRot(), player.getXRot()));
     }
 
     public static void leave(ServerPlayer player) {
         OWExpeditionData data = OWExpeditionData.get(player.server);
         OWExpedition expedition = data.active(player.getUUID());
         if (expedition == null || !player.isAlive()) return;
-        JOBS.remove(player.getUUID());
+        dropJob(player.getUUID());
         if (expedition.inside()) {
-            data.setActive(player.getUUID(), expedition.left());
+            data.setActive(player.getUUID(), expedition.left(pause(player, expedition)));
             sendHome(player, expedition);
         }
         sync(player);
@@ -151,9 +158,10 @@ public final class OWExpeditionManager {
         OWExpeditionData data = OWExpeditionData.get(player.server);
         OWExpedition expedition = data.active(player.getUUID());
         if (expedition == null || !player.isAlive()) return;
-        JOBS.remove(player.getUUID());
+        dropJob(player.getUUID());
         data.setActive(player.getUUID(), null);
         if (expedition.inside()) sendHome(player, expedition);
+        OWExpeditionBags.forgetPaused(player);
         notify(player, Component.translatable("owquests.message.abandoned", expedition.quest().title()), ChatFormatting.GRAY);
         sync(player);
     }
@@ -199,9 +207,10 @@ public final class OWExpeditionManager {
     public static void reset(ServerPlayer player) {
         OWExpeditionData data = OWExpeditionData.get(player.server);
         OWExpedition expedition = data.active(player.getUUID());
-        JOBS.remove(player.getUUID());
+        dropJob(player.getUUID());
         data.setProgress(player.getUUID(), OWExpeditionData.Progress.EMPTY);
         if (expedition != null && expedition.inside()) sendHome(player, expedition);
+        OWExpeditionBags.forgetPaused(player);
         sync(player);
     }
 
@@ -211,7 +220,7 @@ public final class OWExpeditionManager {
                 ServerPlayer player = server.getPlayerList().getPlayer(id);
                 Job job = JOBS.get(id);
                 if (player == null || !player.isAlive()) {
-                    JOBS.remove(id);
+                    dropJob(id);
                     if (player != null) sync(player);
                 } else {
                     tickJob(player, job);
@@ -224,14 +233,15 @@ public final class OWExpeditionManager {
         for (ServerPlayer player : List.copyOf(server.getPlayerList().getPlayers())) {
             OWExpedition expedition = data.active(player.getUUID());
             if (expedition != null && expedition.inside()) tickInside(player, data, expedition);
+            returnBag(player);
         }
     }
 
     private static void tickInside(ServerPlayer player, OWExpeditionData data, OWExpedition expedition) {
         if (!player.isAlive()) return;
-        if (!isExpedition(player.level())) {
-            data.setActive(player.getUUID(), expedition.left());
-            OWExpeditionCrew.sendHome(player.server, expedition.crew());
+        if (!expedition.isIn(player.level())) {
+            data.setActive(player.getUUID(), expedition.left(Optional.empty()));
+            OWExpeditionCrew.sendHome(player.server, expedition);
             sync(player);
             return;
         }
@@ -253,75 +263,135 @@ public final class OWExpeditionManager {
 
     private static void tickJob(ServerPlayer player, Job job) {
         MinecraftServer server = player.server;
-        ServerLevel level = level(server);
         if (server.getTickCount() % 20 == 0) OWExpeditionCrew.keepLoaded(server, job.crew);
         OWExpeditionData data = OWExpeditionData.get(server);
         OWExpedition expedition = data.active(player.getUUID());
-        if (level == null || expedition == null || expedition.inside() || !canDepart(player)) {
-            JOBS.remove(player.getUUID());
+        if (expedition == null || expedition.inside() || !canDepart(player)) {
+            dropJob(player.getUUID());
             sync(player);
             return;
         }
-        if (expedition.site().isEmpty() || expedition.checkpoint().isEmpty()) {
-            if (job.search == null) {
-                job.search = new OWExpeditionSearch(level, expedition.quest(), mirroredPosition(player, level), data.sites());
+        if (expedition.world().isPresent() && !OWExpeditionWorlds.exists(server, expedition.world().get())) {
+            expedition = expedition.restarted();
+            data.setActive(player.getUUID(), expedition);
+        }
+        if (expedition.world().isEmpty() && !player.level().dimension().equals(Level.OVERWORLD)) {
+            fail(player, Component.translatable("owquests.message.overworld_only"));
+            return;
+        }
+        if (expedition.site().isEmpty()) {
+            tickSearch(player, job, data, expedition);
+        } else if (expedition.world().isEmpty()) {
+            tickCopy(player, job, data, expedition);
+        } else {
+            tickArrival(player, job, data, expedition);
+        }
+    }
+
+    private static void tickSearch(ServerPlayer player, Job job, OWExpeditionData data, OWExpedition expedition) {
+        if (job.search == null) job.search = new OWExpeditionSearch(player.server.overworld(), expedition.quest(), player.blockPosition());
+        switch (job.search.step(SEARCH_BUDGET_NANOS)) {
+            case FOUND -> data.setActive(player.getUUID(), expedition.located(job.search.site()));
+            case FAILED -> {
+                data.setActive(player.getUUID(), null);
+                fail(player, Component.translatable("owquests.message.no_site", expedition.quest().title()));
             }
-            switch (job.search.step(SEARCH_BUDGET_NANOS)) {
-                case FOUND -> {
-                    data.addSite(job.search.site());
-                    data.setActive(player.getUUID(), expedition.located(job.search.site(), job.search.arrival()));
-                }
-                case FAILED -> {
-                    JOBS.remove(player.getUUID());
-                    data.setActive(player.getUUID(), null);
-                    notify(player, Component.translatable("owquests.message.no_site", expedition.quest().title()), ChatFormatting.RED);
-                    sync(player);
-                }
-                default -> {
-                }
+            default -> {
+            }
+        }
+    }
+
+    private static void tickCopy(ServerPlayer player, Job job, OWExpeditionData data, OWExpedition expedition) {
+        if (job.copy == null) {
+            if (OWExpeditionCopy.isBusy()) return;
+            try {
+                job.copy = OWExpeditionCopy.begin(player.server);
+            } catch (OWExpeditionCopy.NoSpaceException exception) {
+                fail(player, Component.translatable("owquests.message.no_space"));
+            } catch (IOException exception) {
+                LOGGER.error("Unable to copy the world for a story quest", exception);
+                fail(player, Component.translatable("owquests.message.copy_failed"));
             }
             return;
         }
-        BlockPos site = expedition.site().get();
-        BlockPos checkpoint = expedition.checkpoint().get();
+        OWExpeditionCopy.State state = job.copy.poll();
+        if (state == OWExpeditionCopy.State.RUNNING) return;
+        String world = job.copy.id();
+        job.copy = null;
+        if (state == OWExpeditionCopy.State.DONE) data.setActive(player.getUUID(), expedition.restarted().copiedTo(world));
+        else fail(player, Component.translatable("owquests.message.copy_failed"));
+    }
+
+    private static void tickArrival(ServerPlayer player, Job job, OWExpeditionData data, OWExpedition expedition) {
+        ServerLevel level = OWExpeditionWorlds.open(player.server, expedition.world().orElseThrow());
+        Vec3 wanted = expedition.pausedAt().map(OWExpedition.ReturnPoint::position)
+                .orElseGet(() -> firstPosition(player, expedition));
+        BlockPos arrival = BlockPos.containing(wanted);
+        BlockPos site = expedition.site().orElseThrow();
         boolean needsSite = !expedition.built() || expedition.quest().submerged() && !job.crew.isEmpty();
         if (job.loadTicks % 20 == 0) {
-            keepLoaded(level, checkpoint);
+            keepLoaded(level, arrival);
             if (needsSite) keepLoaded(level, site);
         }
         if (++job.loadTicks > LOAD_TIMEOUT) {
-            JOBS.remove(player.getUUID());
-            notify(player, Component.translatable("owquests.message.timeout"), ChatFormatting.RED);
-            sync(player);
+            fail(player, Component.translatable("owquests.message.timeout"));
             return;
         }
-        if (!isLoaded(level, checkpoint) || needsSite && !isLoaded(level, site)) return;
+        if (!isLoaded(level, arrival) || needsSite && !isLoaded(level, site)) return;
         JOBS.remove(player.getUUID());
-        if (!expedition.built()) {
-            BlockPos arrival = OWExpeditionSite.findGround(level, checkpoint, 24);
-            expedition = expedition.builtAt(OWExpeditionSite.build(level, expedition.quest(), site));
-            expedition = expedition.withCheckpoint(arrival != null ? arrival : BlockPos.containing(settle(level, Vec3.atBottomCenterOf(checkpoint))));
-        }
-        enter(player, level, data, expedition, job.crew);
+        OWExpedition ready = expedition.built() ? expedition : expedition.builtAt(OWExpeditionSite.build(level, expedition.quest(), site));
+        enter(player, level, data, ready, standingPosition(player, level, wanted), job.crew);
     }
 
-    private static void enter(ServerPlayer player, ServerLevel level, OWExpeditionData data, OWExpedition expedition, List<UUID> crew) {
-        BlockPos checkpoint = expedition.checkpoint().orElseThrow();
+    private static Vec3 firstPosition(ServerPlayer player, OWExpedition expedition) {
+        if (player.level().dimension().equals(Level.OVERWORLD)) return player.position();
+        return expedition.checkpoint().map(Vec3::atBottomCenterOf)
+                .orElseGet(() -> Vec3.atBottomCenterOf(player.server.overworld().getSharedSpawnPos()));
+    }
+
+    private static Vec3 standingPosition(ServerPlayer player, ServerLevel level, Vec3 wanted) {
+        level.getChunk(BlockPos.containing(wanted));
+        AABB box = player.getDimensions(player.getPose()).makeBoundingBox(wanted);
+        boolean free = !collides(player, level, box);
+        boolean held = player.getAbilities().flying || level.containsAnyLiquid(box) || collides(player, level, box.move(0.0, -GROUND_PROBE, 0.0));
+        return free && held ? wanted : settle(level, wanted);
+    }
+
+    private static boolean collides(ServerPlayer player, ServerLevel level, AABB box) {
+        return level.getBlockCollisions(player, box.deflate(1.0E-5)).iterator().hasNext();
+    }
+
+    private static void enter(ServerPlayer player, ServerLevel level, OWExpeditionData data, OWExpedition expedition, Vec3 position, List<UUID> crew) {
+        BlockPos arrival = BlockPos.containing(position);
         BlockPos site = expedition.site().orElseThrow();
+        float yRot = expedition.pausedAt().map(OWExpedition.ReturnPoint::yRot).orElse(player.getYRot());
+        float xRot = expedition.pausedAt().map(OWExpedition.ReturnPoint::xRot).orElse(player.getXRot());
         OWExpedition.ReturnPoint point = new OWExpedition.ReturnPoint(player.level().dimension(), player.position(), player.getYRot(), player.getXRot());
         OWExpedition entered = expedition.entered(point);
+        if (entered.checkpoint().isEmpty()) entered = entered.withCheckpoint(arrival);
         data.setActive(player.getUUID(), entered);
-        float yaw = (float) (Mth.atan2(site.getZ() - checkpoint.getZ(), site.getX() - checkpoint.getX()) * Mth.RAD_TO_DEG) - 90.0F;
-        List<OWExpeditionCrew.Member> members = OWExpeditionCrew.bring(player, level, expedition.quest(), checkpoint, site, crew);
+        List<OWExpeditionCrew.Member> members = OWExpeditionCrew.bring(player, level, expedition.quest(), arrival, site, crew);
         if (!members.isEmpty()) data.setActive(player.getUUID(), entered.withCrew(members));
-        transfer(player, level, Vec3.atBottomCenterOf(checkpoint), yaw, 0.0F);
+        transfer(player, level, position, yRot, xRot);
+        if (player.level() == level) OWExpeditionBags.enter(player, OWDimensions.expeditionId(level.dimension()));
         announceChapter(player, expedition.quest(), expedition.chapter());
         sync(player);
     }
 
-    private static void sendHome(ServerPlayer player, @Nullable OWExpedition expedition) {
+    private static Optional<OWExpedition.ReturnPoint> pause(ServerPlayer player, OWExpedition expedition) {
+        if (!expedition.isIn(player.level())) return Optional.empty();
+        return Optional.of(new OWExpedition.ReturnPoint(player.level().dimension(), player.position(), player.getYRot(), player.getXRot()));
+    }
+
+    private static void fail(ServerPlayer player, Component message) {
+        dropJob(player.getUUID());
+        notify(player, message, ChatFormatting.RED);
+        sync(player);
+    }
+
+    static void sendHome(ServerPlayer player, @Nullable OWExpedition expedition) {
         MinecraftServer server = player.server;
-        if (expedition != null) OWExpeditionCrew.sendHome(server, expedition.crew());
+        if (expedition != null) OWExpeditionCrew.sendHome(server, expedition);
         Optional<OWExpedition.ReturnPoint> returnPoint = expedition != null ? expedition.returnPoint() : Optional.empty();
         ServerLevel origin = player.serverLevel();
         ServerLevel destination = returnPoint.map(point -> server.getLevel(point.dimension())).orElse(null);
@@ -342,20 +412,31 @@ public final class OWExpeditionManager {
         if (isExpedition(origin)) {
             OWExpeditionData data = OWExpeditionData.get(server);
             for (Entity entity : origin.getAllEntities()) {
-                if (!data.isCrew(entity.getUUID()) && entity instanceof OwnableEntity owned && player.getUUID().equals(owned.getOwnerUUID()) && entity.isAlive()) {
+                if (!data.isCrew(entity.getUUID()) && !OWExpeditionDoubles.isDouble(entity) && entity instanceof OwnableEntity owned && player.getUUID().equals(owned.getOwnerUUID()) && entity.isAlive()) {
                     companions.add(entity);
                 }
             }
         }
         transfer(player, destination, position, yRot, xRot);
-        for (Entity companion : companions) transfer(companion, destination, position, companion.getYRot(), companion.getXRot());
+        if (!isExpedition(player.level())) OWExpeditionBags.leave(player);
+        for (Entity companion : companions) {
+            OWExpeditionBags.empty(companion);
+            transfer(companion, destination, position, companion.getYRot(), companion.getXRot());
+        }
         if (!companions.isEmpty()) OWTribeManager.refreshEntitiesOfPlayer(server, player.getUUID());
     }
 
+    private static void returnBag(ServerPlayer player) {
+        if (!player.isAlive() || isExpedition(player.level()) || !OWExpeditionBags.isWearingQuestBag(player)) return;
+        player.closeContainer();
+        OWExpeditionBags.leave(player);
+    }
+
     public static void rescue(ServerPlayer player) {
+        returnBag(player);
         if (!isExpedition(player.level()) || bypasses(player)) return;
         OWExpedition expedition = OWExpeditionData.get(player.server).active(player.getUUID());
-        if (expedition != null && expedition.inside()) return;
+        if (expedition != null && expedition.inside() && expedition.isIn(player.level())) return;
         sendHome(player, expedition);
     }
 
@@ -415,11 +496,6 @@ public final class OWExpeditionManager {
         return player.isSpectator() || player.isCreative() && player.hasPermissions(2);
     }
 
-    private static BlockPos mirroredPosition(ServerPlayer player, ServerLevel level) {
-        double scale = DimensionType.getTeleportationScale(player.level().dimensionType(), level.dimensionType());
-        return level.getWorldBorder().clampToBounds(player.getX() * scale, player.getY(), player.getZ() * scale);
-    }
-
     static void keepLoaded(ServerLevel level, BlockPos pos) {
         ChunkPos chunk = new ChunkPos(pos);
         level.getChunkSource().addRegionTicket(TICKET, chunk, TICKET_RADIUS, chunk);
@@ -459,11 +535,29 @@ public final class OWExpeditionManager {
     }
 
     public static void forget(UUID player) {
-        JOBS.remove(player);
+        dropJob(player);
+    }
+
+    private static void dropJob(UUID player) {
+        Job job = JOBS.remove(player);
+        if (job != null && job.copy != null) job.copy.cancel();
+    }
+
+    public static void cancelJobs() {
+        for (UUID player : List.copyOf(JOBS.keySet())) dropJob(player);
+    }
+
+    public static boolean isPreparing(MinecraftServer server, String world) {
+        OWExpeditionData data = OWExpeditionData.get(server);
+        for (UUID player : JOBS.keySet()) {
+            OWExpedition expedition = data.active(player);
+            if (expedition != null && expedition.world().filter(world::equals).isPresent()) return true;
+        }
+        return false;
     }
 
     public static void clear() {
-        JOBS.clear();
+        cancelJobs();
         TRANSFERS.clear();
         OWExpeditionCrew.clear();
     }

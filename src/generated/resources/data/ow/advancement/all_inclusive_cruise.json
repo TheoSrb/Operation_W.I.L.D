@@ -1,5 +1,5 @@
 {
-  "parent": "ow:unleashed",
+  "parent": "ow:ocean_giant",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

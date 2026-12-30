@@ -1,7 +1,6 @@
 package net.tiew.operationWild.quests.story;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -11,13 +10,16 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerRespawnPositionEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerSetSpawnEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.worldgen.dimension.OWDimensions;
@@ -32,11 +34,29 @@ public final class OWExpeditionEvents {
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
         OWExpeditionManager.tick(event.getServer());
+        OWExpeditionWorlds.tick(event.getServer());
+    }
+
+    @SubscribeEvent
+    public static void onServerStarting(ServerStartingEvent event) {
+        OWExpeditionWorlds.onServerStarting(event.getServer());
+    }
+
+    @SubscribeEvent
+    public static void onServerStopping(ServerStoppingEvent event) {
+        OWExpeditionManager.cancelJobs();
+    }
+
+    @SubscribeEvent
+    public static void onJoin(EntityJoinLevelEvent event) {
+        if (!event.loadedFromDisk() || !(event.getLevel() instanceof ServerLevel level) || !OWExpeditionManager.isExpedition(level)) return;
+        if (OWExpeditionCrew.isReplaced(level, event.getEntity().getUUID())) event.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent event) {
         OWExpeditionManager.clear();
+        OWExpeditionWorlds.clear();
     }
 
     @SubscribeEvent
@@ -55,7 +75,7 @@ public final class OWExpeditionEvents {
     public static void onRespawnPosition(PlayerRespawnPositionEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !OWExpeditionManager.isExpedition(player.level())) return;
         OWExpedition expedition = OWExpeditionData.get(player.server).active(player.getUUID());
-        if (expedition == null || !expedition.inside() || expedition.checkpoint().isEmpty()) return;
+        if (expedition == null || !expedition.inside() || !expedition.isIn(player.level()) || expedition.checkpoint().isEmpty()) return;
         ServerLevel level = player.serverLevel();
         Vec3 position = OWExpeditionManager.respawnPosition(level, expedition.checkpoint().get());
         event.setDimensionTransition(new DimensionTransition(level, position, Vec3.ZERO, player.getYRot(), 0.0F, DimensionTransition.DO_NOTHING));
@@ -63,14 +83,14 @@ public final class OWExpeditionEvents {
 
     @SubscribeEvent
     public static void onSetSpawn(PlayerSetSpawnEvent event) {
-        if (event.getNewSpawn() != null && OWDimensions.EXPEDITION.equals(event.getSpawnLevel())) event.setCanceled(true);
+        if (event.getNewSpawn() != null && OWDimensions.isExpedition(event.getSpawnLevel())) event.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void onTravel(EntityTravelToDimensionEvent event) {
         Entity entity = event.getEntity();
         if (OWExpeditionManager.isTransferring(entity)) return;
-        if (!OWExpeditionManager.isExpedition(entity.level()) && !OWDimensions.EXPEDITION.equals(event.getDimension())) return;
+        if (!OWExpeditionManager.isExpedition(entity.level()) && !OWDimensions.isExpedition(event.getDimension())) return;
         if (entity instanceof ServerPlayer player && OWExpeditionManager.bypasses(player)) return;
         event.setCanceled(true);
     }
@@ -99,8 +119,9 @@ public final class OWExpeditionEvents {
 
     private static boolean isProtected(@Nullable LevelAccessor accessor, BlockPos pos) {
         if (!(accessor instanceof ServerLevel level) || !OWExpeditionManager.isExpedition(level)) return false;
-        MinecraftServer server = level.getServer();
-        for (BlockPos site : OWExpeditionData.get(server).sites()) {
+        for (OWExpedition expedition : OWExpeditionData.get(level.getServer()).in(level)) {
+            if (!expedition.built() || expedition.site().isEmpty()) continue;
+            BlockPos site = expedition.site().get();
             if (Math.abs(site.getX() - pos.getX()) <= OWExpeditionSite.PROTECTED_RADIUS
                     && Math.abs(site.getZ() - pos.getZ()) <= OWExpeditionSite.PROTECTED_RADIUS
                     && Math.abs(site.getY() - pos.getY()) <= OWExpeditionSite.PROTECTED_HEIGHT) return true;

@@ -27,6 +27,7 @@ import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.tiew.operationWild.entity.breakout.OWBreakLevel;
 import net.tiew.operationWild.block.OWBlocks;
 import net.tiew.operationWild.block.custom.MarkedMudBlock;
@@ -1423,6 +1424,7 @@ public class CrocodileEntity extends OWSemiWaterEntity implements IOWEntity, IOW
         this.setDeathRolling(true);
         this.setDeathRollProgress(0);
         deathRollCooldown = DEATH_ROLL_TOTAL_TICKS + DEATH_ROLL_COOLDOWN_TICKS;
+        if (this.isTame()) OWAdvancementAwards.grant(this.getControllingPassenger(), OWAdvancements.SPIN_CYCLE);
 
         this.level().playSound(null, getX(), getY(), getZ(), OWSounds.CROCODILE_MOUTH_CRUSH.get(),
                 SoundSource.HOSTILE, 1.6f, 0.65f);

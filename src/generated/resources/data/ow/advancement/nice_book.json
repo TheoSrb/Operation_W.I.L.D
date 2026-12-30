@@ -1,6 +1,12 @@
 {
-  "parent": "ow:ow_taming",
+  "parent": "ow:legendary_adventurer",
   "criteria": {
+    "anglerfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "bathynome": {
+      "trigger": "minecraft:impossible"
+    },
     "boa": {
       "trigger": "minecraft:impossible"
     },
@@ -35,6 +41,9 @@
       "trigger": "minecraft:impossible"
     },
     "giraffe": {
+      "trigger": "minecraft:impossible"
+    },
+    "goblin_shark": {
       "trigger": "minecraft:impossible"
     },
     "gorilla": {
@@ -131,6 +140,12 @@
   },
   "requirements": [
     [
+      "anglerfish"
+    ],
+    [
+      "bathynome"
+    ],
+    [
       "boa"
     ],
     [
@@ -165,6 +180,9 @@
     ],
     [
       "giraffe"
+    ],
+    [
+      "goblin_shark"
     ],
     [
       "gorilla"

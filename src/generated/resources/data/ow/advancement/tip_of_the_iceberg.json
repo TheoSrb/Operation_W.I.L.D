@@ -1,0 +1,39 @@
+{
+  "parent": "ow:ash_holidays",
+  "criteria": {
+    "iceberg_sea": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "ow:iceberg_sea"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.tip_of_the_iceberg.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:firn"
+    },
+    "title": {
+      "translate": "ow.advancements.tip_of_the_iceberg.title"
+    }
+  },
+  "requirements": [
+    [
+      "iceberg_sea"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

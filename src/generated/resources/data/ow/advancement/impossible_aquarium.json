@@ -1,0 +1,45 @@
+{
+  "parent": "ow:abyssal_terror",
+  "criteria": {
+    "anglerfish": {
+      "trigger": "minecraft:impossible"
+    },
+    "bathynome": {
+      "trigger": "minecraft:impossible"
+    },
+    "colossal_squid": {
+      "trigger": "minecraft:impossible"
+    },
+    "goblin_shark": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.impossible_aquarium.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "ow:bathynome_bucket"
+    },
+    "title": {
+      "translate": "ow.advancements.impossible_aquarium.title"
+    }
+  },
+  "requirements": [
+    [
+      "anglerfish"
+    ],
+    [
+      "bathynome"
+    ],
+    [
+      "colossal_squid"
+    ],
+    [
+      "goblin_shark"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

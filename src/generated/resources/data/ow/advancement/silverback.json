@@ -1,5 +1,5 @@
 {
-  "parent": "ow:renowned_tamer",
+  "parent": "ow:lord_of_the_canopy",
   "criteria": {
     "tamed_gorilla": {
       "conditions": {

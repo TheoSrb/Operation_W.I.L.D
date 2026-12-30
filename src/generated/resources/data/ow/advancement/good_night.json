@@ -1,5 +1,5 @@
 {
-  "parent": "ow:ow",
+  "parent": "ow:ow_taming",
   "criteria": {
     "item.ow.tranquilizer_arrow": {
       "conditions": {

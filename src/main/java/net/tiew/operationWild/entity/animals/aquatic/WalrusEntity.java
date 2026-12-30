@@ -44,6 +44,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.core.OWPlacedBlocks;
 import net.tiew.operationWild.core.OWTags;
@@ -841,6 +842,7 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
 
     private void burstBlubber(ServerLevel level) {
         int released = blubber.release(level);
+        if (released >= RETURNED_VOLLEY) OWAdvancementAwards.grant(this.getControllingPassenger(), OWAdvancements.RETURN_TO_SENDER);
         float force = Mth.clamp((float) released / OWAttacksConstants.Walrus.BLUBBER_FULL_FORCE_COUNT, 0f, 1f);
 
         if (released > 0) startSecondaryCooldown();
@@ -859,6 +861,7 @@ public class WalrusEntity extends OWSemiWaterEntity implements IOWEntity, IOWTam
         repelAround(level, force);
     }
 
+    private static final int RETURNED_VOLLEY = 5;
     private static final int WAVE_BLUBBER_COLOR = 0xE8C9A4;
 
     private void repelAround(ServerLevel level, float force) {

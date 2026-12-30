@@ -30,6 +30,9 @@ public class OWFeatures {
     public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWAbyssSkeletonFeature> ABYSS_SKELETON =
             FEATURES.register("abyss_skeleton", () -> new net.tiew.operationWild.worldgen.feature.OWAbyssSkeletonFeature(NoneFeatureConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWSeaCrawlerWreckFeature> SEACRAWLER_WRECK =
+            FEATURES.register("seacrawler_wreck", () -> new net.tiew.operationWild.worldgen.feature.OWSeaCrawlerWreckFeature(NoneFeatureConfiguration.CODEC));
+
     public static final DeferredHolder<Feature<?>, net.tiew.operationWild.worldgen.feature.OWOilMeadowFeature> OIL_MEADOW =
             FEATURES.register("oil_meadow", () -> new net.tiew.operationWild.worldgen.feature.OWOilMeadowFeature(NoneFeatureConfiguration.CODEC));
 

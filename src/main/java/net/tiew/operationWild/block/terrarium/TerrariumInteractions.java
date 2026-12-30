@@ -20,6 +20,8 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.tiew.operationWild.advancements.OWAdvancements;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.tiew.operationWild.entity.OWCarriedCompanions;
 import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity;
@@ -72,6 +74,7 @@ public final class TerrariumInteractions {
         if (OWCarriedCompanions.getCarried(player) instanceof TarantulaEntity carried) {
             if (!hasRoom(level, box) || !carried.canPilotAttacks(player)) return;
             carried.moveIntoTerrarium(box.min(), floorPoint(level, box, aim));
+            OWAdvancementAwards.grant(player, OWAdvancements.UNDER_GLASS);
             return;
         }
 

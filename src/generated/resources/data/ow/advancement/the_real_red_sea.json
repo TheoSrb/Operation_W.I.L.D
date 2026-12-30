@@ -1,0 +1,39 @@
+{
+  "parent": "ow:tip_of_the_iceberg",
+  "criteria": {
+    "scarlet_ocean": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "ow:scarlet_ocean"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.the_real_red_sea.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:red_dye"
+    },
+    "title": {
+      "translate": "ow.advancements.the_real_red_sea.title"
+    }
+  },
+  "requirements": [
+    [
+      "scarlet_ocean"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

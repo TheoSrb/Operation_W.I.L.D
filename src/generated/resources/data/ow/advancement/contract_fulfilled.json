@@ -1,5 +1,5 @@
 {
-  "parent": "ow:made_to_measure",
+  "parent": "ow:bounty_hunter",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

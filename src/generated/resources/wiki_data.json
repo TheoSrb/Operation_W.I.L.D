@@ -941,6 +941,126 @@
       "title": {
         "fr_fr": "Mission accomplie"
       }
+    },
+    {
+      "constant": "FIRST_FRIEND",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé votre premier animal."
+      },
+      "id": "ow:first_friend",
+      "title": {
+        "fr_fr": "Le début d'une amitié"
+      }
+    },
+    {
+      "constant": "GRAND_SAFARI",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé un Buffle, une Girafe, un Rhinocéros, un Éléphant, un Hippopotame et un Lion."
+      },
+      "id": "ow:grand_safari",
+      "title": {
+        "fr_fr": "Grand safari"
+      }
+    },
+    {
+      "constant": "NOT_EVEN_SCARED",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé une Tarentule, un Scorpion Empereur, un Scolopendre et un Crabe-araignée."
+      },
+      "id": "ow:not_even_scared",
+      "title": {
+        "fr_fr": "Même pas peur"
+      }
+    },
+    {
+      "constant": "IMPOSSIBLE_AQUARIUM",
+      "description": {
+        "fr_fr": "Vous avez apprivoisé un Poisson-lanterne, un Bathynome, un Requin gobelin et un Calamar Colossal."
+      },
+      "id": "ow:impossible_aquarium",
+      "title": {
+        "fr_fr": "L'aquarium impossible"
+      }
+    },
+    {
+      "constant": "FIRST_STEPS",
+      "description": {
+        "fr_fr": "Vous avez découvert un biome de surface d'Operation W.I.L.D."
+      },
+      "id": "ow:first_steps",
+      "title": {
+        "fr_fr": "Terre inconnue"
+      }
+    },
+    {
+      "constant": "WILD_HARVEST",
+      "description": {
+        "fr_fr": "Vous avez goûté aux baies sauvages, aux baies alpines et aux dattes."
+      },
+      "id": "ow:wild_harvest",
+      "title": {
+        "fr_fr": "Cueillette sauvage"
+      }
+    },
+    {
+      "constant": "HANG_ON",
+      "description": {
+        "fr_fr": "Vous avez fabriqué un grappin."
+      },
+      "id": "ow:hang_on",
+      "title": {
+        "fr_fr": "Accroche-toi !"
+      }
+    },
+    {
+      "constant": "BEDTIME_READING",
+      "description": {
+        "fr_fr": "Vous avez lu une note d'aventurier."
+      },
+      "id": "ow:bedtime_reading",
+      "title": {
+        "fr_fr": "Lecture de chevet"
+      }
+    },
+    {
+      "constant": "ANYONE_HOME",
+      "description": {
+        "fr_fr": "Vous êtes entré dans une station immergée."
+      },
+      "id": "ow:anyone_home",
+      "title": {
+        "fr_fr": "Il y a quelqu'un ?"
+      }
+    },
+    {
+      "constant": "FAILED_EXPERIMENT",
+      "description": {
+        "fr_fr": "Vous avez trouvé un laboratoire en ruine dans l'océan écarlate."
+      },
+      "id": "ow:failed_experiment",
+      "title": {
+        "fr_fr": "L'expérience a mal tourné"
+      }
+    },
+    {
+      "constant": "BLACK_TIDE",
+      "description": {
+        "fr_fr": "Vous avez trouvé une exploitation pétrolière en ruine dans l'abysse pétrolifère."
+      },
+      "id": "ow:black_tide",
+      "title": {
+        "fr_fr": "Marée noire"
+      }
+    },
+    {
+      "constant": "BACK_TO_BASICS",
+      "description": {
+        "fr_fr": "Vous avez fabriqué une arme primitive."
+      },
+      "id": "ow:back_to_basics",
+      "title": {
+        "fr_fr": "Retour aux sources"
+      }
     }
   ],
   "blocks": [
@@ -4797,7 +4917,7 @@
         "created": "2026-12-30T10:22:50.4253958+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/bosses/PlantEmpressEntity.java",
-        "last_modified": "2026-12-30T16:35:44.8026102+01:00",
+        "last_modified": "2026-12-30T19:35:05.6912852+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 60817
       },
@@ -5711,7 +5831,7 @@
         "created": "2026-12-30T10:22:51.2645929+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/TigerEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5812804+01:00",
+        "last_modified": "2026-12-30T19:35:06.4581015+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 97611
       },
@@ -7729,7 +7849,7 @@
         "created": "2026-12-30T10:22:51.2742231+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/KodiakEntity.java",
-        "last_modified": "2026-12-30T16:35:46.606352+01:00",
+        "last_modified": "2026-12-30T19:35:06.4697484+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 77864
       },
@@ -9572,7 +9692,7 @@
         "created": "2026-12-30T10:22:51.227251+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/CrocodileEntity.java",
-        "last_modified": "2026-12-30T16:35:46.4894589+01:00",
+        "last_modified": "2026-12-30T19:35:06.4119858+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 100328
       },
@@ -11219,7 +11339,7 @@
         "created": "2026-12-30T10:22:51.2614492+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/BoaEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5748177+01:00",
+        "last_modified": "2026-12-30T19:35:06.4541219+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 63256
       },
@@ -12944,7 +13064,7 @@
         "created": "2026-12-30T10:22:51.2309192+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/OrcaEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5011886+01:00",
+        "last_modified": "2026-12-30T19:35:06.4183691+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 102978
       },
@@ -13928,7 +14048,7 @@
         "created": "2026-12-30T10:22:51.269643+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/ElephantEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5972861+01:00",
+        "last_modified": "2026-12-30T19:35:06.4647475+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 140224
       },
@@ -15020,7 +15140,7 @@
         "created": "2026-12-30T10:22:51.2487086+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/KangarooEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5433779+01:00",
+        "last_modified": "2026-12-30T19:35:06.4399964+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 73876
       },
@@ -15805,7 +15925,7 @@
         "created": "2026-12-30T10:22:51.2563845+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/RedPandaEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5663436+01:00",
+        "last_modified": "2026-12-30T19:35:06.4505498+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 80211
       },
@@ -17168,7 +17288,7 @@
         "created": "2026-12-30T10:22:51.2522499+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/ChameleonEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5547831+01:00",
+        "last_modified": "2026-12-30T19:35:06.4447114+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 95243
       },
@@ -18554,7 +18674,7 @@
         "created": "2026-12-30T10:22:51.2558824+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/TarantulaEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5640266+01:00",
+        "last_modified": "2026-12-30T19:35:06.4490431+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 85024
       },
@@ -19965,7 +20085,7 @@
         "created": "2026-12-30T10:22:51.2466828+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/GorillaEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5355743+01:00",
+        "last_modified": "2026-12-30T19:35:06.4364897+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 86063
       },
@@ -20889,7 +21009,7 @@
         "created": "2026-12-30T10:22:51.2243193+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/HippopotamusEntity.java",
-        "last_modified": "2026-12-30T16:35:46.4805064+01:00",
+        "last_modified": "2026-12-30T19:35:06.4072519+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 75771
       },
@@ -21917,7 +22037,7 @@
         "created": "2026-12-30T10:22:51.2456757+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/LionEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5313693+01:00",
+        "last_modified": "2026-12-30T19:35:06.4350073+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 130307
       },
@@ -23044,7 +23164,7 @@
         "created": "2026-12-30T10:22:51.258418+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/PeacockEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5701616+01:00",
+        "last_modified": "2026-12-30T19:35:06.4515766+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 86002
       },
@@ -24533,7 +24653,7 @@
         "created": "2026-12-30T10:22:51.2444472+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/GiraffeEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5276854+01:00",
+        "last_modified": "2026-12-30T19:35:06.4334559+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 54860
       },
@@ -25981,7 +26101,7 @@
         "created": "2026-12-30T10:22:51.2512442+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/KomodoDragonEntity.java",
-        "last_modified": "2026-12-30T16:35:46.549976+01:00",
+        "last_modified": "2026-12-30T19:35:06.4426232+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 58064
       },
@@ -27322,7 +27442,7 @@
         "created": "2026-12-30T10:22:51.2671253+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/CassowaryEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5889377+01:00",
+        "last_modified": "2026-12-30T19:35:06.4611417+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 34842
       },
@@ -28678,7 +28798,7 @@
         "created": "2026-12-30T10:22:51.2599224+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/PrayingMantisEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5726171+01:00",
+        "last_modified": "2026-12-30T19:35:06.4536202+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 29999
       },
@@ -29932,7 +30052,7 @@
         "created": "2026-12-30T10:22:51.2548492+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/CentipedeEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5618194+01:00",
+        "last_modified": "2026-12-30T19:35:06.4467169+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 40987
       },
@@ -31276,7 +31396,7 @@
         "created": "2026-12-30T10:22:51.2397306+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/EmperorScorpionEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5184441+01:00",
+        "last_modified": "2026-12-30T19:35:06.4276462+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 33312
       },
@@ -32814,7 +32934,7 @@
         "created": "2026-12-30T10:22:51.2717031+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/RhinocerosEntity.java",
-        "last_modified": "2026-12-30T16:35:46.6007274+01:00",
+        "last_modified": "2026-12-30T19:35:06.466355+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 74124
       },
@@ -34317,7 +34437,7 @@
         "created": "2026-12-30T10:22:51.2434413+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/MooseEntity.java",
-        "last_modified": "2026-12-30T16:35:46.525668+01:00",
+        "last_modified": "2026-12-30T19:35:06.4318304+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 33903
       },
@@ -35759,7 +35879,7 @@
         "created": "2026-12-30T10:22:51.2418897+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/BuffaloEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5230354+01:00",
+        "last_modified": "2026-12-30T19:35:06.4306033+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 30701
       },
@@ -37281,7 +37401,7 @@
         "created": "2026-12-30T10:22:51.2187848+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/WalrusEntity.java",
-        "last_modified": "2026-12-30T16:35:46.4618941+01:00",
+        "last_modified": "2026-12-30T19:35:06.3996534+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 66221
       },
@@ -38736,7 +38856,7 @@
         "created": "2026-12-30T10:22:51.2817489+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/flying/VultureEntity.java",
-        "last_modified": "2026-12-30T16:35:46.6229945+01:00",
+        "last_modified": "2026-12-30T19:35:06.4782828+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 74957
       },
@@ -40152,7 +40272,7 @@
         "created": "2026-12-30T10:22:51.2797419+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/flying/ToucanEntity.java",
-        "last_modified": "2026-12-30T16:35:46.6199101+01:00",
+        "last_modified": "2026-12-30T19:35:06.4767745+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 62857
       },
@@ -41450,7 +41570,7 @@
         "created": "2026-12-30T10:22:51.277735+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/flying/OwlEntity.java",
-        "last_modified": "2026-12-30T16:35:46.6155982+01:00",
+        "last_modified": "2026-12-30T19:35:06.473264+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 50188
       },
@@ -42932,7 +43052,7 @@
         "created": "2026-12-30T10:22:51.2787385+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/flying/CondorEntity.java",
-        "last_modified": "2026-12-30T16:35:46.6173792+01:00",
+        "last_modified": "2026-12-30T19:35:06.4752694+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 69762
       },
@@ -44484,7 +44604,7 @@
         "created": "2026-12-30T10:22:51.2288439+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/ColossalSquidEntity.java",
-        "last_modified": "2026-12-30T16:35:46.4919621+01:00",
+        "last_modified": "2026-12-30T19:35:06.412989+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 120426
       },
@@ -45889,7 +46009,7 @@
         "created": "2026-12-30T10:22:51.2298499+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/WhaleEntity.java",
-        "last_modified": "2026-12-30T16:35:46.4943767+01:00",
+        "last_modified": "2026-12-30T19:35:06.4151224+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 73688
       },
@@ -47292,7 +47412,7 @@
         "created": "2026-12-30T10:22:51.2258278+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/MantaEntity.java",
-        "last_modified": "2026-12-30T16:35:46.4851697+01:00",
+        "last_modified": "2026-12-30T19:35:06.4089452+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 63376
       },
@@ -48622,7 +48742,7 @@
         "created": "2026-12-30T10:22:51.2213008+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/OarfishEntity.java",
-        "last_modified": "2026-12-30T16:35:46.4678279+01:00",
+        "last_modified": "2026-12-30T19:35:06.402497+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 54366
       },
@@ -49781,7 +49901,7 @@
         "created": "2026-12-30T10:22:51.2232818+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/JellyfishEntity.java",
-        "last_modified": "2026-12-30T16:35:46.4769447+01:00",
+        "last_modified": "2026-12-30T19:35:06.4055794+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 65981
       },
@@ -51123,7 +51243,7 @@
         "created": "2026-12-30T10:22:51.2630858+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/SlothEntity.java",
-        "last_modified": "2026-12-30T16:35:46.576272+01:00",
+        "last_modified": "2026-12-30T19:35:06.4569868+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 58661
       },
@@ -52744,7 +52864,7 @@
         "created": "2026-12-30T10:22:51.2471868+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/OrangutanEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5391983+01:00",
+        "last_modified": "2026-12-30T19:35:06.438655+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 85671
       },
@@ -54127,7 +54247,7 @@
         "created": "2026-12-30T10:22:51.2757284+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/MoleEntity.java",
-        "last_modified": "2026-12-30T16:35:46.6118981+01:00",
+        "last_modified": "2026-12-30T19:35:06.4715606+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 109518
       },
@@ -56037,7 +56157,7 @@
         "created": "2026-12-30T10:22:51.2650921+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/FennecEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5846656+01:00",
+        "last_modified": "2026-12-30T19:35:06.4601112+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 69441
       },
@@ -57294,7 +57414,7 @@
         "created": "2026-12-30T10:22:51.2407988+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/terrestrial/PorcupineEntity.java",
-        "last_modified": "2026-12-30T16:35:46.5209573+01:00",
+        "last_modified": "2026-12-30T19:35:06.4290962+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 31784
       },
@@ -58593,7 +58713,7 @@
         "created": "2026-12-30T10:22:51.2223054+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/HammerheadSharkEntity.java",
-        "last_modified": "2026-12-30T16:35:46.4723864+01:00",
+        "last_modified": "2026-12-30T19:35:06.4045313+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 58215
       },
@@ -59967,7 +60087,7 @@
         "created": "2026-12-30T10:22:51.2309192+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/GoblinSharkEntity.java",
-        "last_modified": "2026-12-30T16:35:46.4974915+01:00",
+        "last_modified": "2026-12-30T19:35:06.4168338+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 16005
       },
@@ -61137,7 +61257,7 @@
         "created": "2026-12-30T10:22:51.2197896+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/AnglerfishEntity.java",
-        "last_modified": "2026-12-30T16:35:46.4648137+01:00",
+        "last_modified": "2026-12-30T19:35:06.4007813+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 20829
       },
@@ -62311,7 +62431,7 @@
         "created": "2026-12-30T10:22:51.2172785+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/SpiderCrabEntity.java",
-        "last_modified": "2026-12-30T16:35:46.4574639+01:00",
+        "last_modified": "2026-12-30T19:35:06.3981364+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 44161
       },
@@ -63374,7 +63494,7 @@
         "created": "2026-12-30T10:22:51.2267316+01:00",
         "created_date": "2026-12-30",
         "file": "src/main/java/net/tiew/operationWild/entity/animals/aquatic/BathynomeEntity.java",
-        "last_modified": "2026-12-30T16:35:46.4874201+01:00",
+        "last_modified": "2026-12-30T19:35:06.4104503+01:00",
         "last_modified_date": "2026-12-30",
         "size_bytes": 48602
       },
@@ -73781,7 +73901,7 @@
   "meta": {
     "generator": "OW Wiki Data",
     "languages": {
-      "fr_fr": 3263
+      "fr_fr": 3295
     },
     "mod_id": "ow",
     "mod_version": "0.0.1",

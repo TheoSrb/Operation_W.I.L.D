@@ -1,5 +1,5 @@
 {
-  "parent": "ow:shoulder_perch",
+  "parent": "ow:living_shovel",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

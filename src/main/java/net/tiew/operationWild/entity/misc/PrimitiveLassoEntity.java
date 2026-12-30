@@ -1,5 +1,7 @@
 package net.tiew.operationWild.entity.misc;
 
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -23,6 +25,8 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
+import net.tiew.operationWild.advancements.OWAdvancements;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.entity.bosses.OWBossEntity;
@@ -199,6 +203,7 @@ public class PrimitiveLassoEntity extends Projectile {
             this.pullBack();
             return;
         }
+        if (mob instanceof Animal && !(mob instanceof TamableAnimal beast && beast.isTame())) OWAdvancementAwards.grant(owner, OWAdvancements.YEE_HAW);
         this.entityData.set(DATA_TARGET, mob.getId());
         this.entityData.set(DATA_STATE, HOLDING);
         this.entityData.set(DATA_ROPE, Mth.clamp(owner.distanceTo(mob), minRope(mob), MAX_ROPE));

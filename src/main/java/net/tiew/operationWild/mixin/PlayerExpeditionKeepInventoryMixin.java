@@ -14,6 +14,6 @@ public abstract class PlayerExpeditionKeepInventoryMixin {
     @WrapOperation(method = {"dropEquipment", "getBaseExperienceReward"}, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/GameRules;getBoolean(Lnet/minecraft/world/level/GameRules$Key;)Z"))
     private boolean ow$keepInventoryInExpedition(GameRules rules, GameRules.Key<GameRules.BooleanValue> key, Operation<Boolean> original) {
-        return original.call(rules, key) || ((Player) (Object) this).level().dimension().equals(OWDimensions.EXPEDITION);
+        return original.call(rules, key) || OWDimensions.isExpedition(((Player) (Object) this).level().dimension());
     }
 }

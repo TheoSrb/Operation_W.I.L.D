@@ -1,5 +1,5 @@
 {
-  "parent": "ow:ow",
+  "parent": "ow:first_steps",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

@@ -1,5 +1,5 @@
 {
-  "parent": "ow:renowned_tamer",
+  "parent": "ow:river_giant",
   "criteria": {
     "tamed_crocodile": {
       "conditions": {

@@ -41,6 +41,7 @@ public final class OWChampionManager {
         for (ServerLevel level : server.getAllLevels()) {
             for (Entity e : level.getAllEntities()) {
                 if (!(e instanceof OWEntity owE) || !owE.isTame() || owE.isDeadOrDying() || !owE.canRepresentTribe()) continue;
+                if (net.tiew.operationWild.quests.story.OWExpeditionDoubles.isDouble(owE)) continue;
                 UUID owner = owE.getOwnerUUID();
                 if (owner == null || !team.isMember(owner)) continue;
                 OWArenaFighter snapshot = OWArenaFighter.of(owE, ownerNameOf(team, owner));

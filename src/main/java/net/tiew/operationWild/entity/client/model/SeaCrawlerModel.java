@@ -112,6 +112,11 @@ public class SeaCrawlerModel<T extends SeaCrawlerEntity> extends HierarchicalMod
         this.ALL2.render(poseStack, vertexConsumer, packedLight, packedOverlay, color);
     }
 
+    public void setRepair(float progress) {
+        this.back_screw_1.visible = progress >= 0.4F;
+        this.back_screw_3.visible = progress >= 0.8F;
+    }
+
     @Override
     public ModelPart root() {
         return this.ALL2;

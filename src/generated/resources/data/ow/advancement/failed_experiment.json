@@ -1,0 +1,27 @@
+{
+  "parent": "ow:captain",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.failed_experiment.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:seawraith_blueprint"
+    },
+    "title": {
+      "translate": "ow.advancements.failed_experiment.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

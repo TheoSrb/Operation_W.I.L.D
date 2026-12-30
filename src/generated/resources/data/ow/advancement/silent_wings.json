@@ -1,5 +1,5 @@
 {
-  "parent": "ow:renowned_tamer",
+  "parent": "ow:living_shovel",
   "criteria": {
     "tamed_owl": {
       "conditions": {

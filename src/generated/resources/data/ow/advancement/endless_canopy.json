@@ -1,0 +1,39 @@
+{
+  "parent": "ow:first_steps",
+  "criteria": {
+    "canopy_rainforest": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "ow:canopy_rainforest"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.endless_canopy.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:ebony_sapling"
+    },
+    "title": {
+      "translate": "ow.advancements.endless_canopy.title"
+    }
+  },
+  "requirements": [
+    [
+      "canopy_rainforest"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

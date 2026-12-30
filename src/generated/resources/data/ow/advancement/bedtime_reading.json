@@ -1,0 +1,26 @@
+{
+  "parent": "ow:exploration",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.bedtime_reading.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:adventurer_note"
+    },
+    "title": {
+      "translate": "ow.advancements.bedtime_reading.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

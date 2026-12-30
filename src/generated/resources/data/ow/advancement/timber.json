@@ -1,5 +1,5 @@
 {
-  "parent": "ow:ow",
+  "parent": "ow:steel_age",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

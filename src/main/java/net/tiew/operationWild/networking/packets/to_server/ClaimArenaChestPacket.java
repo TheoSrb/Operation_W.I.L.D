@@ -72,7 +72,7 @@ public record ClaimArenaChestPacket(boolean tribeChest) implements CustomPacketP
 
             List<ItemStack> loot = rollLoot(server, level, sp, chest);
             for (ItemStack stack : loot) {
-                if (!sp.getInventory().add(stack.copy())) sp.drop(stack.copy(), false);
+                net.tiew.operationWild.quests.story.OWExpeditionBags.giveAtHome(sp, stack);
             }
 
             int coins = chest.rollCoins(level.getRandom());

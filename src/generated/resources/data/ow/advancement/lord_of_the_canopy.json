@@ -1,5 +1,5 @@
 {
-  "parent": "ow:renowned_tamer",
+  "parent": "ow:slow_and_steady",
   "criteria": {
     "tamed_orangutan": {
       "conditions": {

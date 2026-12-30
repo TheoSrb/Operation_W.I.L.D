@@ -1,9 +1,15 @@
 package net.tiew.operationWild.advancements;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.levelgen.structure.Structure;
 import net.tiew.operationWild.OperationWild;
 
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Stream;
 
 public class OWAdvancements {
 
@@ -104,6 +110,41 @@ public class OWAdvancements {
     public static final ResourceLocation OVERRIPE = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "overripe");
     public static final ResourceLocation FENDER_BENDER = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "fender_bender");
     public static final ResourceLocation MISSION_ACCOMPLISHED = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "mission_accomplished");
+    public static final ResourceLocation FIRST_FRIEND = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "first_friend");
+    public static final ResourceLocation GRAND_SAFARI = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "grand_safari");
+    public static final ResourceLocation NOT_EVEN_SCARED = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "not_even_scared");
+    public static final ResourceLocation IMPOSSIBLE_AQUARIUM = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "impossible_aquarium");
+    public static final ResourceLocation FIRST_STEPS = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "first_steps");
+    public static final ResourceLocation WILD_HARVEST = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "wild_harvest");
+    public static final ResourceLocation HANG_ON = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "hang_on");
+    public static final ResourceLocation BEDTIME_READING = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "bedtime_reading");
+    public static final ResourceLocation ANYONE_HOME = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "anyone_home");
+    public static final ResourceLocation FAILED_EXPERIMENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "failed_experiment");
+    public static final ResourceLocation BLACK_TIDE = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "black_tide");
+    public static final ResourceLocation BACK_TO_BASICS = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "back_to_basics");
+    public static final ResourceLocation AMONG_GIANTS = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "among_giants");
+    public static final ResourceLocation PURPLE_FIELDS = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "purple_fields");
+    public static final ResourceLocation NOT_A_MIRAGE = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "not_a_mirage");
+    public static final ResourceLocation ENDLESS_CANOPY = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "endless_canopy");
+    public static final ResourceLocation VERTIGO = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "vertigo");
+    public static final ResourceLocation ASH_HOLIDAYS = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "ash_holidays");
+    public static final ResourceLocation TIP_OF_THE_ICEBERG = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "tip_of_the_iceberg");
+    public static final ResourceLocation THE_REAL_RED_SEA = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "the_real_red_sea");
+    public static final ResourceLocation DANCE_PARTY = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "dance_party");
+    public static final ResourceLocation ONE_PER_ARM = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "one_per_arm");
+    public static final ResourceLocation UPSIDE_DOWN = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "upside_down");
+    public static final ResourceLocation GUARDIAN_ANGEL = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "guardian_angel");
+    public static final ResourceLocation NOT_HERE = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "not_here");
+    public static final ResourceLocation RETURN_TO_SENDER = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "return_to_sender");
+    public static final ResourceLocation SPIN_CYCLE = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "spin_cycle");
+    public static final ResourceLocation HAPPY_EVENT = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "happy_event");
+    public static final ResourceLocation TWO_FOR_ONE = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "two_for_one");
+    public static final ResourceLocation YEE_HAW = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "yee_haw");
+    public static final ResourceLocation GOOD_AS_NEW = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "good_as_new");
+    public static final ResourceLocation DEEP_TINKERER = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "deep_tinkerer");
+    public static final ResourceLocation UNDER_GLASS = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "under_glass");
+    public static final ResourceLocation FLUTE_PLAYER = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "flute_player");
+    public static final ResourceLocation BEDSIDE_RUG = ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, "bedside_rug");
 
     public static final Map<String, ResourceLocation> TAMING = Map.ofEntries(
             Map.entry("kodiak", KODIAK_TAMED_ADVANCEMENT),
@@ -145,5 +186,26 @@ public class OWAdvancements {
             Map.entry("fennec", FENNEC_TAMED_ADVANCEMENT),
             Map.entry("porcupine", PORCUPINE_TAMED_ADVANCEMENT),
             Map.entry("owl", OWL_TAMED_ADVANCEMENT),
-            Map.entry("toucan", TOUCAN_TAMED_ADVANCEMENT));
+            Map.entry("toucan", TOUCAN_TAMED_ADVANCEMENT),
+            Map.entry("goblin_shark", GOBLIN_SHARK_TAMED_ADVANCEMENT),
+            Map.entry("anglerfish", ANGLERFISH_TAMED_ADVANCEMENT),
+            Map.entry("bathynome", BATHYNOME_TAMED_ADVANCEMENT));
+
+    public static final List<ResourceLocation> CATEGORIES = Stream.of("adventure", "exploration", "ow_taming", "ow")
+            .map(category -> ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, category))
+            .toList();
+
+    public static final Map<ResourceLocation, Set<String>> COLLECTIONS = Map.of(
+            GRAND_SAFARI, Set.of("buffalo", "giraffe", "rhinoceros", "elephant", "hippopotamus", "lion"),
+            NOT_EVEN_SCARED, Set.of("tarantula", "emperor_scorpion", "centipede", "spider_crab"),
+            IMPOSSIBLE_AQUARIUM, Set.of("anglerfish", "bathynome", "goblin_shark", "colossal_squid"));
+
+    public static final Map<ResourceKey<Structure>, ResourceLocation> STRUCTURES = Map.of(
+            structure("submerged_station"), ANYONE_HOME,
+            structure("scarlet_lab"), FAILED_EXPERIMENT,
+            structure("oil_rig"), BLACK_TIDE);
+
+    private static ResourceKey<Structure> structure(String name) {
+        return ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(OperationWild.MOD_ID, name));
+    }
 }

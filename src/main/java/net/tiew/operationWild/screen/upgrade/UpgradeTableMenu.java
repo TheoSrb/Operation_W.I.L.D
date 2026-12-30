@@ -10,6 +10,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.tiew.operationWild.advancements.OWAdvancements;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.tiew.operationWild.block.OWBlocks;
 import net.tiew.operationWild.entity.misc.SubmarineModule;
 import net.tiew.operationWild.item.custom.SubmarineModuleItem;
@@ -69,6 +71,7 @@ public class UpgradeTableMenu extends AbstractContainerMenu {
         access.execute((level, pos) -> {
             if (!player.isCreative()) UpgradeRecipes.consume(module, player.getInventory());
             player.getInventory().placeItemBackInInventory(SubmarineModuleItem.iconOf(module));
+            OWAdvancementAwards.grant(player, OWAdvancements.DEEP_TINKERER);
             level.playSound(null, pos, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1.0f, 1.0f);
         });
         return true;

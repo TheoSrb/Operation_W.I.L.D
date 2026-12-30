@@ -1,0 +1,39 @@
+{
+  "parent": "ow:among_giants",
+  "criteria": {
+    "lavender_fields": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "ow:lavender_fields"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.purple_fields.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:lavender"
+    },
+    "title": {
+      "translate": "ow.advancements.purple_fields.title"
+    }
+  },
+  "requirements": [
+    [
+      "lavender_fields"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

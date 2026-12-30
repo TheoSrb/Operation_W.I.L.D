@@ -1,5 +1,5 @@
 {
-  "parent": "ow:ow",
+  "parent": "ow:call_of_the_king",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

@@ -199,6 +199,7 @@ public final class OWArenaManager {
         if (team == null) return out;
         for (ServerLevel level : server.getAllLevels()) {
             if (level.dimension().equals(OWDimensions.ARENA)) continue; // pas de recrutement dans l'arène
+            if (OWDimensions.isExpedition(level.dimension())) continue;
             for (Entity e : level.getAllEntities()) {
                 if (!(e instanceof OWEntity owE) || !owE.isTame()) continue;
                 if (!owE.canFightInArena()) continue;

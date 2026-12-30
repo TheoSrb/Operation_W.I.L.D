@@ -43,6 +43,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.core.OWTags;
 import net.tiew.operationWild.effect.OWTrance;
@@ -128,6 +129,7 @@ public class ToucanEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
     private static final int[] SERENADE_NOTE_START = serenadeNoteStarts();
     private static final int[] SERENADE_NOTE_AT = serenadeNoteTimeline();
     private static final int SERENADE_BAR_STEPS = 8;
+    private static final int DANCE_FLOOR = 4;
     private static final float SERENADE_CHIRP_PITCH = 1.2f;
     private static final int SERENADE_RING_TICKS = 10;
     private static final int SERENADE_RING_NOTES = 18;
@@ -1244,9 +1246,13 @@ public class ToucanEntity extends OWSemiFlyingEntity implements IOWEntity, IOWTa
     private void releaseSerenadeWave(Player carrier) {
         this.level().playSound(null, carrier.getX(), carrier.getY() + 1, carrier.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.6f, 1.2f);
         this.level().playSound(null, carrier.getX(), carrier.getY() + 1, carrier.getZ(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1.4f, 1.0f);
+        int dancers = 0;
         for (LivingEntity target : serenadeTargets(carrier)) {
-            if (OWTrance.entrance(target, Toucan.TRANCE_TICKS)) noteBurst(target);
+            if (!OWTrance.entrance(target, Toucan.TRANCE_TICKS)) continue;
+            noteBurst(target);
+            dancers++;
         }
+        if (dancers >= DANCE_FLOOR) OWAdvancementAwards.grant(carrier, OWAdvancements.DANCE_PARTY);
         choirTicks = hasContagiousChoir() ? Toucan.TRANCE_TICKS : 0;
     }
 

@@ -1,0 +1,27 @@
+{
+  "parent": "ow:predatory_smile",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.spin_cycle.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "ow:crocodile_scale"
+    },
+    "title": {
+      "translate": "ow.advancements.spin_cycle.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

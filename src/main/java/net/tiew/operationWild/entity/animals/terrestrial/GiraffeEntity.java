@@ -42,6 +42,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.tiew.operationWild.advancements.OWAdvancements;
 import net.tiew.operationWild.core.OWTags;
 import net.tiew.operationWild.effect.OWEffects;
@@ -996,6 +997,7 @@ public class GiraffeEntity extends OWEntity implements IOWEntity, IOWTamable, IO
                 30, 0.4, 0.6, 0.4, 0.3);
         level.sendParticles(OWSkinFx.tint(this, SENTINEL_DUST), this.getX(), this.getY() + this.getBbHeight() * 0.8, this.getZ(), 20, 0.6, 0.6, 0.6, 0.02);
         playSoundAt(ally, SoundEvents.TOTEM_USE, 0.6f, 1.4f);
+        OWAdvancementAwards.grant(ally, OWAdvancements.GUARDIAN_ANGEL);
     }
 
     private void tickClientEffects() {

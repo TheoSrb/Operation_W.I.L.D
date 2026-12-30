@@ -1,5 +1,5 @@
 {
-  "parent": "ow:renowned_tamer",
+  "parent": "ow:eight_legged_friend",
   "criteria": {
     "tamed_emperor_scorpion": {
       "conditions": {

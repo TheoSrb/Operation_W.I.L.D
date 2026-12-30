@@ -1,5 +1,5 @@
 {
-  "parent": "ow:renowned_tamer",
+  "parent": "ow:where_the_buffalo_roam",
   "criteria": {
     "tamed_hippopotamus": {
       "conditions": {

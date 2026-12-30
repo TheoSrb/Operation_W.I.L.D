@@ -2,10 +2,13 @@ package net.tiew.operationWild.advancements;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.StructureManager;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.tiew.operationWild.entity.animals.terrestrial.TarantulaEntity;
+import net.tiew.operationWild.entity.OWClimberEntity;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.entity.IOWCarriedCompanion;
 import net.tiew.operationWild.entity.animals.flying.CondorEntity;
@@ -28,9 +31,17 @@ public final class OWAdvancementEvents {
         return true;
     }
 
+    private static void discoverStructures(ServerPlayer player) {
+        StructureManager structures = player.serverLevel().structureManager();
+        if (!structures.hasAnyStructureAt(player.blockPosition())) return;
+        OWAdvancements.STRUCTURES.forEach((structure, id) -> {
+            if (structures.getStructureWithPieceAt(player.blockPosition(), holder -> holder.is(structure)).isValid()) OWAdvancementAwards.grant(player, id);
+        });
+    }
+
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) OWAdvancementAwards.refreshNotebook(player);
+        if (event.getEntity() instanceof ServerPlayer player) OWAdvancementAwards.refreshCollections(player);
     }
 
     @SubscribeEvent
@@ -43,11 +54,15 @@ public final class OWAdvancementEvents {
             if (submarine instanceof SeaTitanEntity) OWAdvancementAwards.grant(player, OWAdvancements.GIANT_ROBOT);
             if (isFullyLoaded(submarine)) OWAdvancementAwards.grant(player, OWAdvancements.FULLY_LOADED);
         }
+        if (!player.isSpectator()) discoverStructures(player);
+        if (player.getVehicle() instanceof OWClimberEntity climber && climber.hangsUpsideDown()) {
+            OWAdvancementAwards.grant(player, OWAdvancements.UPSIDE_DOWN);
+        }
+        int tarantulas = 0;
         for (Entity passenger : player.getPassengers()) {
-            if (passenger instanceof IOWCarriedCompanion companion && companion.isCarried()) {
-                OWAdvancementAwards.grant(player, OWAdvancements.SHOULDER_PERCH);
-                return;
-            }
+            if (!(passenger instanceof IOWCarriedCompanion companion) || !companion.isCarried()) continue;
+            OWAdvancementAwards.grant(player, OWAdvancements.SHOULDER_PERCH);
+            if (passenger instanceof TarantulaEntity && ++tarantulas == 2) OWAdvancementAwards.grant(player, OWAdvancements.ONE_PER_ARM);
         }
     }
 }

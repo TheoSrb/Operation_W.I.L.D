@@ -1,5 +1,5 @@
 {
-  "parent": "ow:made_to_measure",
+  "parent": "ow:big_fuzzball",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"

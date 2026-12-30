@@ -1,0 +1,26 @@
+{
+  "parent": "ow:one_per_arm",
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "ow.advancements.under_glass.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ow:oak_terrarium"
+    },
+    "title": {
+      "translate": "ow.advancements.under_glass.title"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

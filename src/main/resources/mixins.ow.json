@@ -53,7 +53,8 @@
     "CinematicCameraMixin",
     "CinematicGameRendererMixin",
     "CinematicMouseMixin",
-    "CinematicToastMixin"
+    "CinematicToastMixin",
+    "AdvancementTabOrderMixin"
   ],
   "mixins": [
     "StunImmobileMixin",
@@ -101,7 +102,7 @@
     "SlothRewindWalkMixin",
     "SlothMossFreezeMobMixin",
     "DeathMessageSpeciesMixin",
-    "MinecraftServerExpeditionMixin",
+    "MinecraftServerAccessor",
     "MinecraftServerCloseLoopMixin",
     "PlayerExpeditionKeepInventoryMixin",
     "ServerPlayerExpeditionKeepInventoryMixin"

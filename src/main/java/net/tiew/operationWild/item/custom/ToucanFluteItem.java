@@ -22,6 +22,8 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
+import net.tiew.operationWild.advancements.OWAdvancements;
+import net.tiew.operationWild.advancements.OWAdvancementAwards;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.OWSemiWaterEntity;
 import net.tiew.operationWild.entity.OWWaterEntity;
@@ -40,6 +42,7 @@ public class ToucanFluteItem extends Item {
     private static final int[] NOTES = {6, 10, 13, 10, 18};
     private static final double WALKING_DISTANCE = 12.0;
     private static final int ATTEMPTS = 80;
+    private static final int PROCESSION = 5;
     private static final double EXTRA_RADIUS = 5.0;
 
     public ToucanFluteItem(Properties properties) {
@@ -73,6 +76,7 @@ public class ToucanFluteItem extends Item {
         int called = recall(server, player, player.isShiftKeyDown());
         player.displayClientMessage(called == 0 ? Component.translatable("message.ow.toucan_flute.none")
                 : Component.translatable("message.ow.toucan_flute.recalled", called), true);
+        if (called >= PROCESSION) OWAdvancementAwards.grant(player, OWAdvancements.FLUTE_PLAYER);
         if (called > 0) stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
         return stack;
     }

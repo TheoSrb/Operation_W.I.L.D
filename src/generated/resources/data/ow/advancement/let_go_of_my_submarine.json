@@ -1,5 +1,5 @@
 {
-  "parent": "ow:captain",
+  "parent": "ow:fender_bender",
   "criteria": {
     "impossible": {
       "trigger": "minecraft:impossible"
