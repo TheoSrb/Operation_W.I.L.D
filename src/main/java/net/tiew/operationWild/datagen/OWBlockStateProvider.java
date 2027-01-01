@@ -27,6 +27,9 @@ import net.tiew.operationWild.block.custom.ReedBlock;
 import net.tiew.operationWild.block.custom.AbyssalKelpBlock;
 import net.tiew.operationWild.block.custom.GlowingKelpBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 import java.util.function.Function;
@@ -58,6 +61,7 @@ public class OWBlockStateProvider extends BlockStateProvider {
         blockWithItem(OWBlocks.TOPAZ_ORE);
         blockWithItem(OWBlocks.DEEPSLATE_TOPAZ_ORE);
         blockWithItem(OWBlocks.STEEL_BLOCK);
+        blockWithItem(OWBlocks.TEMPLE_DOOR);
         wreck(OWBlocks.SEATITAN_WRECK_TORSO.get(), "seatitan_wreck_torso", 0);
         wreck(OWBlocks.SEATITAN_WRECK_ARM.get(), "seatitan_wreck_arm", 90);
         wreck(OWBlocks.SEATITAN_WRECK_LEG.get(), "seatitan_wreck_leg", 90);
@@ -135,6 +139,13 @@ public class OWBlockStateProvider extends BlockStateProvider {
         blockItem(OWBlocks.SMOOTH_IVORY_SLAB);
         blockItem(OWBlocks.IVORY_BRICK_STAIRS);
         blockItem(OWBlocks.IVORY_BRICK_SLAB);
+        blockWithItem(OWBlocks.TEMPLE_BRICKS);
+        blockWithItem(OWBlocks.MOSSY_TEMPLE_BRICKS);
+        blockWithItem(OWBlocks.CRACKED_TEMPLE_BRICKS);
+        blockWithItem(OWBlocks.CHISELED_TEMPLE_BRICKS);
+        blockWithItem(OWBlocks.TEMPLE_BLOCK);
+        masonry(OWBlocks.TEMPLE_BRICKS, OWBlocks.TEMPLE_BRICK_STAIRS, OWBlocks.TEMPLE_BRICK_SLAB, OWBlocks.TEMPLE_BRICK_WALL);
+        masonry(OWBlocks.MOSSY_TEMPLE_BRICKS, OWBlocks.MOSSY_TEMPLE_BRICK_STAIRS, OWBlocks.MOSSY_TEMPLE_BRICK_SLAB, OWBlocks.MOSSY_TEMPLE_BRICK_WALL);
         meatBlock(OWBlocks.MEAT_BLOCK);
         meatBlock(OWBlocks.COOKED_MEAT_BLOCK);
         dragonFruit();
@@ -892,6 +903,16 @@ public class OWBlockStateProvider extends BlockStateProvider {
         second.face(Direction.WEST).uvs(0, 0, 16, 16).texture(secondTexture).tintindex(tint).end();
         second.face(Direction.EAST).uvs(16, 0, 0, 16).texture(secondTexture).tintindex(tint).end();
         second.emissivity(shine, shine == 15 ? 15 : 0);
+    }
+
+    private void masonry(DeferredBlock<Block> block, DeferredBlock<StairBlock> stairs, DeferredBlock<SlabBlock> slab, DeferredBlock<WallBlock> wall) {
+        ResourceLocation texture = blockTexture(block.get());
+        stairsBlock(stairs.get(), texture);
+        slabBlock(slab.get(), texture, texture);
+        wallBlock(wall.get(), texture);
+        blockItem(stairs);
+        blockItem(slab);
+        simpleBlockItem(wall.get(), models().wallInventory(wall.getId().getPath() + "_inventory", texture));
     }
 
     private void blockItem(DeferredBlock<?> deferredBlock) {

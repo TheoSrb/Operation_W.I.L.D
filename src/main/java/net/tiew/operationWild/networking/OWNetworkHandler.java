@@ -177,6 +177,10 @@ public class OWNetworkHandler {
         registrar.playToClient(ArenaVictoryPacket.TYPE, ArenaVictoryPacket.STREAM_CODEC, ArenaVictoryPacket::handle);
         registrar.playToClient(SyncStoryQuestsPacket.TYPE, SyncStoryQuestsPacket.STREAM_CODEC, SyncStoryQuestsPacket::handle);
         registrar.playToClient(net.tiew.operationWild.networking.packets.to_client.SyncExpeditionCrewPacket.TYPE, net.tiew.operationWild.networking.packets.to_client.SyncExpeditionCrewPacket.STREAM_CODEC, net.tiew.operationWild.networking.packets.to_client.SyncExpeditionCrewPacket::handle);
+        registrar.playToClient(StoryShakePacket.TYPE, StoryShakePacket.STREAM_CODEC, StoryShakePacket::handle);
+        registrar.playToClient(StoryTumblePacket.TYPE, StoryTumblePacket.STREAM_CODEC, StoryTumblePacket::handle);
+        registrar.playToClient(StoryDialoguePacket.TYPE, StoryDialoguePacket.STREAM_CODEC, StoryDialoguePacket::handle);
+        registrar.playToServer(StoryDialogueHeardPacket.TYPE, StoryDialogueHeardPacket.STREAM_CODEC, StoryDialogueHeardPacket::handle);
     }
 
     public static void sendToServer(CustomPacketPayload packet) {

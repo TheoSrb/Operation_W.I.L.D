@@ -117,6 +117,7 @@ public final class OWExpeditionWorlds {
         for (String id : List.copyOf(OPENED.keySet())) {
             Opened opened = OPENED.get(id);
             if (!check && opened.closingTicks == 0) continue;
+            if (opened.level.getLevelData() instanceof OWExpeditionClock.Data clock) clock.refresh();
             boolean owned = data.ownsWorld(id);
             if (!owned && !data.hasStrays(id)) {
                 for (ServerPlayer player : List.copyOf(opened.level.players())) OWExpeditionManager.sendHome(player, null);

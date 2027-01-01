@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,symbol=water": {
+      "model": "ow:block/temple_emblem_water"
+    },
+    "facing=north,symbol=night": {
+      "model": "ow:block/temple_emblem_night"
+    },
+    "facing=north,symbol=height": {
+      "model": "ow:block/temple_emblem_height"
+    },
+    "facing=north,symbol=hunt": {
+      "model": "ow:block/temple_emblem_hunt"
+    },
+    "facing=east,symbol=water": {
+      "model": "ow:block/temple_emblem_water",
+      "y": 90
+    },
+    "facing=east,symbol=night": {
+      "model": "ow:block/temple_emblem_night",
+      "y": 90
+    },
+    "facing=east,symbol=height": {
+      "model": "ow:block/temple_emblem_height",
+      "y": 90
+    },
+    "facing=east,symbol=hunt": {
+      "model": "ow:block/temple_emblem_hunt",
+      "y": 90
+    },
+    "facing=south,symbol=water": {
+      "model": "ow:block/temple_emblem_water",
+      "y": 180
+    },
+    "facing=south,symbol=night": {
+      "model": "ow:block/temple_emblem_night",
+      "y": 180
+    },
+    "facing=south,symbol=height": {
+      "model": "ow:block/temple_emblem_height",
+      "y": 180
+    },
+    "facing=south,symbol=hunt": {
+      "model": "ow:block/temple_emblem_hunt",
+      "y": 180
+    },
+    "facing=west,symbol=water": {
+      "model": "ow:block/temple_emblem_water",
+      "y": 270
+    },
+    "facing=west,symbol=night": {
+      "model": "ow:block/temple_emblem_night",
+      "y": 270
+    },
+    "facing=west,symbol=height": {
+      "model": "ow:block/temple_emblem_height",
+      "y": 270
+    },
+    "facing=west,symbol=hunt": {
+      "model": "ow:block/temple_emblem_hunt",
+      "y": 270
+    }
+  }
+}

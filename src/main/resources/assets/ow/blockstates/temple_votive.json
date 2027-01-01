@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "ow:block/temple_votive"
+    },
+    "lit=true": {
+      "model": "ow:block/temple_votive_lit"
+    }
+  }
+}

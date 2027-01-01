@@ -1,6 +1,7 @@
 package net.tiew.operationWild.event;
 
 import net.neoforged.api.distmarker.Dist;
+import net.tiew.operationWild.entity.client.model.misc.CollectorModel;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -11,6 +12,7 @@ import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.core.OWKeysBinding;
 import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.entity.client.model.*;
+import net.tiew.operationWild.entity.client.model.BasiliskModel;
 import net.tiew.operationWild.entity.client.model.misc.*;
 import net.tiew.operationWild.entity.client.model.skin.TigerModelSkins;
 import net.tiew.operationWild.entity.client.model.BoaTailPartModel;
@@ -96,6 +98,7 @@ public class ModClientEventBusEvents {
     public static void registerLayer(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(DivingSuitModel.LAYER_LOCATION, DivingSuitModel::createBodyLayer);
         event.registerLayerDefinition(SharkFlippersModel.LAYER_LOCATION, SharkFlippersModel::createBodyLayer);
+        event.registerLayerDefinition(CollectorModel.LAYER_LOCATION, CollectorModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.misc.KangarooBootsModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.misc.KangarooBootsModel::createBodyLayer);
         event.registerLayerDefinition(CrocodileModel.LAYER_LOCATION, CrocodileModel::createBodyLayer);
         event.registerLayerDefinition(OrcaModel.LAYER_LOCATION, OrcaModel::createBodyLayer);
@@ -154,6 +157,7 @@ public class ModClientEventBusEvents {
         event.registerLayerDefinition(PlantEmpressModel.LAYER_LOCATION, PlantEmpressModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MorvethModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MorvethModel::createBodyLayer);
         event.registerLayerDefinition(net.tiew.operationWild.entity.client.model.MayaGuardianModel.LAYER_LOCATION, net.tiew.operationWild.entity.client.model.MayaGuardianModel::createBodyLayer);
+        event.registerLayerDefinition(BasiliskModel.LAYER_LOCATION, BasiliskModel::createBodyLayer);
 
         event.registerLayerDefinition(CrocodileTailPartModel.LAYER_TAIL1, CrocodileTailPartModel::createTail1Layer);
         event.registerLayerDefinition(CrocodileTailPartModel.LAYER_TAIL2, CrocodileTailPartModel::createTail2Layer);

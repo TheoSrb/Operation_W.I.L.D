@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,tear=true": {
+      "model": "ow:block/temple_altar"
+    },
+    "facing=north,tear=false": {
+      "model": "ow:block/temple_altar_empty"
+    },
+    "facing=east,tear=true": {
+      "model": "ow:block/temple_altar",
+      "y": 90
+    },
+    "facing=east,tear=false": {
+      "model": "ow:block/temple_altar_empty",
+      "y": 90
+    },
+    "facing=south,tear=true": {
+      "model": "ow:block/temple_altar",
+      "y": 180
+    },
+    "facing=south,tear=false": {
+      "model": "ow:block/temple_altar_empty",
+      "y": 180
+    },
+    "facing=west,tear=true": {
+      "model": "ow:block/temple_altar",
+      "y": 270
+    },
+    "facing=west,tear=false": {
+      "model": "ow:block/temple_altar_empty",
+      "y": 270
+    }
+  }
+}

@@ -64,7 +64,7 @@ final class OWCinematicOverlay {
             if (elapsed < 0.0 || elapsed >= effect.duration()) continue;
             double progress = elapsed / effect.duration();
             if (effect.type() == OWCinematicEffect.Type.FLASH) {
-                quad(graphics, 0, 0, width, height, argb((float) ((1.0 - progress) * (1.0 - progress)), effect.color()));
+                quad(graphics, 0, 0, width, height, argb((float) ((1.0 - progress) * (1.0 - progress)) * Math.min(1f, effect.strength()), effect.color()));
             } else if (effect.type() == OWCinematicEffect.Type.BLACKOUT) {
                 quad(graphics, 0, 0, width, height, argb((float) OWEasing.smoother(Math.min(progress, 1.0 - progress) * 4.0), effect.color()));
             }

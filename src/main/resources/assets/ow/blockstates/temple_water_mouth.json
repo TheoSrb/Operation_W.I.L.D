@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "eyes=false,facing=north": {
+      "model": "ow:block/temple_water_mouth"
+    },
+    "eyes=true,facing=north": {
+      "model": "ow:block/temple_water_mouth_eyes"
+    },
+    "eyes=false,facing=east": {
+      "model": "ow:block/temple_water_mouth",
+      "y": 90
+    },
+    "eyes=true,facing=east": {
+      "model": "ow:block/temple_water_mouth_eyes",
+      "y": 90
+    },
+    "eyes=false,facing=south": {
+      "model": "ow:block/temple_water_mouth",
+      "y": 180
+    },
+    "eyes=true,facing=south": {
+      "model": "ow:block/temple_water_mouth_eyes",
+      "y": 180
+    },
+    "eyes=false,facing=west": {
+      "model": "ow:block/temple_water_mouth",
+      "y": 270
+    },
+    "eyes=true,facing=west": {
+      "model": "ow:block/temple_water_mouth_eyes",
+      "y": 270
+    },
+    "eyes=false,facing=up": {
+      "model": "ow:block/temple_water_mouth",
+      "x": 270
+    },
+    "eyes=true,facing=up": {
+      "model": "ow:block/temple_water_mouth_eyes",
+      "x": 270
+    },
+    "eyes=false,facing=down": {
+      "model": "ow:block/temple_water_mouth",
+      "x": 90
+    },
+    "eyes=true,facing=down": {
+      "model": "ow:block/temple_water_mouth_eyes",
+      "x": 90
+    }
+  }
+}

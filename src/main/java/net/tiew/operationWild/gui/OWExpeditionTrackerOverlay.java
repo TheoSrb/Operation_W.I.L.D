@@ -18,6 +18,8 @@ import net.tiew.operationWild.client.OWClientStoryQuests;
 import net.tiew.operationWild.networking.packets.to_client.SyncStoryQuestsPacket;
 import net.tiew.operationWild.quests.story.OWStoryChapter;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.util.Locale;
 
 @EventBusSubscriber(modid = OperationWild.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
@@ -44,8 +46,9 @@ public final class OWExpeditionTrackerOverlay {
         GuiGraphics g = event.getGuiGraphics();
         Font font = mc.font;
         Component title = active.quest().title();
-        boolean pointing = active.inside() && active.chapter() == OWStoryChapter.TRAIL && active.site().isPresent();
-        Component objective = objective(player, active, pointing);
+        BlockPos goal = goal(active);
+        boolean pointing = goal != null;
+        Component objective = objective(player, active, goal);
         int textW = Math.max(font.width(title), font.width(objective) + (pointing ? 14 : 0));
         int w = Math.max(MIN_WIDTH, textW + PADDING * 2);
         int h = 37;
@@ -53,7 +56,7 @@ public final class OWExpeditionTrackerOverlay {
         g.drawString(font, title, X + PADDING, Y + 5, 0xFFF2C14E);
         int textX = X + PADDING;
         if (pointing) {
-            renderArrow(g, player, active.site().get(), textX + 4.5F, Y + 20.5F, event.getPartialTick().getGameTimeDeltaPartialTick(false));
+            renderArrow(g, player, goal, textX + 4.5F, Y + 20.5F, event.getPartialTick().getGameTimeDeltaPartialTick(false));
             textX += 14;
         }
         g.drawString(font, objective, textX, Y + 17, 0xFFE8E8E8);
@@ -70,10 +73,20 @@ public final class OWExpeditionTrackerOverlay {
         }
     }
 
-    private static Component objective(LocalPlayer player, SyncStoryQuestsPacket.Active active, boolean pointing) {
+    private static @Nullable BlockPos goal(SyncStoryQuestsPacket.Active active) {
+        if (!active.inside()) return null;
+        if (active.objective().isPresent()) return active.target().orElse(null);
+        return active.chapter() == OWStoryChapter.TRAIL ? active.site().orElse(null) : null;
+    }
+
+    private static Component objective(LocalPlayer player, SyncStoryQuestsPacket.Active active, @Nullable BlockPos site) {
         if (!active.inside()) return Component.translatable("owquests.objective.preparing");
-        if (pointing) {
-            BlockPos site = active.site().get();
+        if (active.objective().isPresent()) {
+            if (site == null) return active.objective().get();
+            double distance = Math.sqrt(site.distToCenterSqr(player.position()));
+            return Component.translatable("owquests.objective.distance", active.objective().get(), Mth.floor(distance));
+        }
+        if (site != null) {
             double dx = site.getX() + 0.5 - player.getX();
             double dz = site.getZ() + 0.5 - player.getZ();
             return Component.translatable("owquests.objective.trail", Mth.floor(Math.sqrt(dx * dx + dz * dz)));

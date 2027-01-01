@@ -29,6 +29,7 @@ public class OWParticles {
     public static final Supplier<SimpleParticleType> OIL_SMOKE = PARTICLE_TYPES.register("oil_smoke", () -> new SimpleParticleType(true));
     public static final Supplier<SimpleParticleType> TOXIC_MIST = PARTICLE_TYPES.register("toxic_mist", () -> new SimpleParticleType(false));
     public static final Supplier<SimpleParticleType> GROUND_HAZE = PARTICLE_TYPES.register("ground_haze", () -> new SimpleParticleType(false));
+    public static final Supplier<SimpleParticleType> TEMPLE_DUST = PARTICLE_TYPES.register("temple_dust", () -> new SimpleParticleType(true));
     public static final Supplier<SimpleParticleType> MIDNIGHT_VAPOR = PARTICLE_TYPES.register("midnight_vapor", () -> new SimpleParticleType(false));
     public static final Supplier<ParticleType<EmpressFxOptions>> PLANT_EMPRESS_FX = PARTICLE_TYPES.register("plant_empress_fx", () -> new ParticleType<EmpressFxOptions>(true) {
         @Override

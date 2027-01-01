@@ -44,6 +44,8 @@ import net.tiew.operationWild.entity.misc.TranquilizerArrow;
 import net.tiew.operationWild.entity.misc.TranquilizerDart;
 import net.tiew.operationWild.item.OWItems;
 import net.tiew.operationWild.item.custom.DivingSuitItem;
+import net.tiew.operationWild.quests.story.OWExpeditionManager;
+import net.tiew.operationWild.quests.story.OWStoryQuest;
 
 import java.util.List;
 
@@ -56,7 +58,7 @@ public class ServerEvents {
     public static void onServerPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player)) return;
 
-        int waterDepth = player.isInWater() ? (int) (player.level().getSeaLevel() - player.getY()) : -1;
+        int waterDepth = player.isInWater() && !player.serverLevel().isFlat() && !OWExpeditionManager.isInside(player, OWStoryQuest.BURIED_TEMPLE) ? (int) (player.level().getSeaLevel() - player.getY()) : -1;
         float waterPressure = net.tiew.operationWild.core.OWUtils.getWaterPressure(waterDepth);
         boolean inSubmarine = player.getRootVehicle() instanceof net.tiew.operationWild.entity.misc.Submarine
                 || player.getVehicle() instanceof net.tiew.operationWild.entity.misc.Submarine

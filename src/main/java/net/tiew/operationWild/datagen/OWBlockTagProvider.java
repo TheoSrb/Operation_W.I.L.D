@@ -409,8 +409,11 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(OWBlocks.SCARIFIED_DARK_OAK_LOG.get())
                 .add(OWBlocks.SCARIFIED_MANGROVE_LOG.get())
                 .add(OWBlocks.SCARIFIED_SPRUCE_LOG.get());
-        tag(BlockTags.STAIRS).add(OWBlocks.SMOOTH_IVORY_STAIRS.get()).add(OWBlocks.IVORY_BRICK_STAIRS.get());
-        tag(BlockTags.SLABS).add(OWBlocks.SMOOTH_IVORY_SLAB.get()).add(OWBlocks.IVORY_BRICK_SLAB.get());
+        tag(BlockTags.STAIRS).add(OWBlocks.SMOOTH_IVORY_STAIRS.get()).add(OWBlocks.IVORY_BRICK_STAIRS.get()).add(OWBlocks.TEMPLE_BRICK_STAIRS.get()).add(OWBlocks.MOSSY_TEMPLE_BRICK_STAIRS.get());
+        tag(BlockTags.INFINIBURN_OVERWORLD).add(OWBlocks.TEMPLE_HEARTH.get());
+        tag(BlockTags.SLABS).add(OWBlocks.SMOOTH_IVORY_SLAB.get()).add(OWBlocks.IVORY_BRICK_SLAB.get()).add(OWBlocks.TEMPLE_BRICK_SLAB.get()).add(OWBlocks.MOSSY_TEMPLE_BRICK_SLAB.get());
+        tag(BlockTags.WALLS).add(OWBlocks.TEMPLE_BRICK_WALL.get()).add(OWBlocks.MOSSY_TEMPLE_BRICK_WALL.get());
+        tag(BlockTags.STONE_BRICKS).add(OWBlocks.TEMPLE_BRICKS.get()).add(OWBlocks.MOSSY_TEMPLE_BRICKS.get()).add(OWBlocks.CRACKED_TEMPLE_BRICKS.get()).add(OWBlocks.CHISELED_TEMPLE_BRICKS.get());
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(OWBlocks.FIRN.get());
         tag(BlockTags.SNOW).add(OWBlocks.FIRN.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
@@ -458,6 +461,17 @@ public class OWBlockTagProvider extends BlockTagsProvider {
                 .add(OWBlocks.IVORY_BRICKS.get())
                 .add(OWBlocks.IVORY_BRICK_STAIRS.get())
                 .add(OWBlocks.IVORY_BRICK_SLAB.get())
+                .add(OWBlocks.TEMPLE_BRICKS.get())
+                .add(OWBlocks.TEMPLE_BRICK_STAIRS.get())
+                .add(OWBlocks.TEMPLE_BRICK_SLAB.get())
+                .add(OWBlocks.TEMPLE_BRICK_WALL.get())
+                .add(OWBlocks.MOSSY_TEMPLE_BRICKS.get())
+                .add(OWBlocks.MOSSY_TEMPLE_BRICK_STAIRS.get())
+                .add(OWBlocks.MOSSY_TEMPLE_BRICK_SLAB.get())
+                .add(OWBlocks.MOSSY_TEMPLE_BRICK_WALL.get())
+                .add(OWBlocks.CRACKED_TEMPLE_BRICKS.get())
+                .add(OWBlocks.CHISELED_TEMPLE_BRICKS.get())
+                .add(OWBlocks.TEMPLE_BLOCK.get())
                 .add(OWBlocks.IVORY_PILLAR.get())
                 .add(OWBlocks.CHISELED_IVORY_BLOCK.get())
                 .add(OWBlocks.IVORY_FRIEZE.get())

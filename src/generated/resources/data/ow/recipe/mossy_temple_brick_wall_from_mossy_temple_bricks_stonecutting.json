@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "ow:mossy_temple_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "ow:mossy_temple_brick_wall"
+  }
+}

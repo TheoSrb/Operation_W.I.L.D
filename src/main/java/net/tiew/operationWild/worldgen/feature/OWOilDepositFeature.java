@@ -128,7 +128,7 @@ public class OWOilDepositFeature extends Feature<NoneFeatureConfiguration> {
                 for (int y = Math.min(floor, top - 1); y <= top; y++) {
                     boolean skin = y >= top - 1;
                     boolean oily = mouth || distance < CORE || skin && (trickle || random.nextFloat() < 0.07F);
-                    level.setBlock(cursor.set(x, y, z), oily ? oil(size, false) : rim(random, size, x, y, z), 2);
+                    soak(level, cursor.set(x, y, z), oily ? oil(size, false) : rim(random, size, x, y, z));
                 }
             }
         }
@@ -156,9 +156,9 @@ public class OWOilDepositFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
         BlockState oil = oil(size, false);
-        level.setBlock(new BlockPos(x, floor, z), oil, 2);
-        if (size == Size.MEDIUM && distance < 0.75D) level.setBlock(new BlockPos(x, floor - 1, z), oil, 2);
-        if (size == Size.MEDIUM && distance < 0.4D) level.setBlock(new BlockPos(x, floor + 1, z), oil, 2);
+        soak(level, new BlockPos(x, floor, z), oil);
+        if (size == Size.MEDIUM && distance < 0.75D) soak(level, new BlockPos(x, floor - 1, z), oil);
+        if (size == Size.MEDIUM && distance < 0.4D) soak(level, new BlockPos(x, floor + 1, z), oil);
         return true;
     }
 
@@ -169,14 +169,14 @@ public class OWOilDepositFeature extends Feature<NoneFeatureConfiguration> {
             int rise = (int) Math.round(size.rim * Math.exp(-away * away) + random.nextDouble() * 0.6D);
             for (int y = floor; y <= floor + rise; y++) {
                 boolean leak = random.nextFloat() < 0.14F;
-                level.setBlock(cursor.set(x, y, z), leak ? oil(size, false) : rim(random, size, x, y, z), 2);
+                soak(level, cursor.set(x, y, z), leak ? oil(size, false) : rim(random, size, x, y, z));
             }
             return true;
         }
         double hollow = distance / PIT_EDGE;
         int bed = Math.max(OWOilAbyss.LOWEST_FLOOR, floor - (int) Math.round(size.pit * (1.0D - hollow * hollow)));
         for (int y = floor; y > bed; y--) level.setBlock(cursor.set(x, y, z), Blocks.WATER.defaultBlockState(), 2);
-        for (int y = bed; y > bed - 2; y--) level.setBlock(cursor.set(x, y, z), oil(size, false), 2);
+        for (int y = bed; y > bed - 2; y--) soak(level, cursor.set(x, y, z), oil(size, false));
         return true;
     }
 
@@ -198,6 +198,11 @@ public class OWOilDepositFeature extends Feature<NoneFeatureConfiguration> {
             int floor = OWOilAbyss.floor(level, x, z, origin.getY() + SEARCH_UP, origin.getY() - SEARCH_DOWN);
             if (floor != OWOilAbyss.NO_FLOOR) level.setBlock(new BlockPos(x, floor, z), oil(size, true), 2);
         }
+    }
+
+    private static void soak(WorldGenLevel level, BlockPos pos, BlockState state) {
+        level.setBlock(pos, state, 2);
+        if (state.is(OWBlocks.OIL_DEPOSIT.get())) level.getChunk(pos).removeBlockEntity(pos);
     }
 
     public static BlockState oil(Size size, boolean vent) {

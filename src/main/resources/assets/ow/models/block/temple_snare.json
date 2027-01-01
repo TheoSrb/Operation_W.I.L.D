@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "ow:block/temple_snare",
+    "bottom": "ow:block/temple_block",
+    "side": "ow:block/temple_block"
+  }
+}

@@ -10,6 +10,7 @@ import net.minecraft.world.level.biome.Biomes;
 import net.tiew.operationWild.worldgen.biome.OWBiomes;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.function.Predicate;
 
 public enum OWStoryQuest implements StringRepresentable {
@@ -23,8 +24,8 @@ public enum OWStoryQuest implements StringRepresentable {
             biome -> biome.is(OWBiomes.BIOLOGICAL_ABYSS_BIOME));
 
     public static final Codec<OWStoryQuest> CODEC = StringRepresentable.fromEnum(OWStoryQuest::values);
-    private static final OWStoryQuest[] VALUES = values();
-    public static final int COUNT = VALUES.length;
+    private static final List<OWStoryQuest> OFFERED = List.of(BURIED_TEMPLE);
+    public static final int COUNT = OFFERED.size();
 
     private final String id;
     private final int tamingXpCost;
@@ -46,11 +47,27 @@ public enum OWStoryQuest implements StringRepresentable {
     }
 
     public static @Nullable OWStoryQuest byIndex(int index) {
-        return index >= 0 && index < COUNT ? VALUES[index] : null;
+        return index >= 0 && index < COUNT ? OFFERED.get(index) : null;
+    }
+
+    public static List<OWStoryQuest> offered() {
+        return OFFERED;
+    }
+
+    public int index() {
+        return OFFERED.indexOf(this);
+    }
+
+    public boolean isOffered() {
+        return OFFERED.contains(this);
+    }
+
+    public @Nullable OWStoryQuest next() {
+        return isOffered() ? byIndex(index() + 1) : null;
     }
 
     public @Nullable OWStoryQuest previous() {
-        return byIndex(ordinal() - 1);
+        return byIndex(index() - 1);
     }
 
     @Override

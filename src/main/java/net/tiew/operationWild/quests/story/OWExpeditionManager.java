@@ -24,6 +24,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.tiew.operationWild.cinematic.OWCinematics;
 import net.tiew.operationWild.core.OWCurrency;
 import net.tiew.operationWild.core.OWTamingXp;
 import net.tiew.operationWild.manuscript.OWManuscriptLedger;
@@ -33,6 +34,9 @@ import net.tiew.operationWild.networking.packets.to_client.SyncExpeditionCrewPac
 import net.tiew.operationWild.networking.packets.to_client.SyncStoryQuestsPacket;
 import net.tiew.operationWild.team.OWTribeManager;
 import net.tiew.operationWild.worldgen.dimension.OWDimensions;
+import net.tiew.operationWild.block.custom.TempleRevival;
+import net.tiew.operationWild.quests.story.temple.OWTempleRun;
+import net.tiew.operationWild.quests.story.temple.OWTempleRuns;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
@@ -46,6 +50,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
 public final class OWExpeditionManager {
 
@@ -55,7 +60,6 @@ public final class OWExpeditionManager {
     private static final int TICKET_RADIUS = 3;
     private static final int LOADED_RADIUS = 2;
     private static final int LOAD_TIMEOUT = 2400;
-    private static final long SEARCH_BUDGET_NANOS = 8_000_000L;
     private static final double SITE_REACHED = 20.0;
     private static final double GROUND_PROBE = 0.1;
 
@@ -63,7 +67,7 @@ public final class OWExpeditionManager {
     private static final Set<UUID> TRANSFERS = new HashSet<>();
 
     private static final class Job {
-        private @Nullable OWExpeditionSearch search;
+        private @Nullable CompletableFuture<Optional<BlockPos>> search;
         private @Nullable OWExpeditionCopy copy;
         private int loadTicks;
         private final List<UUID> crew;
@@ -84,7 +88,14 @@ public final class OWExpeditionManager {
         return TRANSFERS.contains(entity.getUUID());
     }
 
+    public static boolean isInside(ServerPlayer player, OWStoryQuest quest) {
+        if (!isExpedition(player.level())) return false;
+        OWExpedition expedition = OWExpeditionData.get(player.server).active(player.getUUID());
+        return expedition != null && expedition.inside() && expedition.quest() == quest;
+    }
+
     public static void depart(ServerPlayer player, OWStoryQuest quest, List<UUID> wanted) {
+        if (!quest.isOffered()) return;
         if (OWExpeditionCrew.tribeOf(player) == null) {
             notify(player, Component.translatable("owquests.message.need_tribe"), ChatFormatting.RED);
             sync(player);
@@ -138,8 +149,17 @@ public final class OWExpeditionManager {
     public static void backToCheckpoint(ServerPlayer player) {
         OWExpedition expedition = OWExpeditionData.get(player.server).active(player.getUUID());
         if (expedition == null || !expedition.inside() || !expedition.isIn(player.level()) || !player.isAlive()) return;
-        expedition.checkpoint().ifPresent(checkpoint ->
-                transfer(player, player.serverLevel(), respawnPosition(player.serverLevel(), checkpoint), player.getYRot(), player.getXRot()));
+        if (expedition.checkpoint().isEmpty() || OWCinematics.isWatching(player)) return;
+        if (TempleRevival.recall(player)) return;
+        ServerLevel level = player.serverLevel();
+        transfer(player, level, respawnPosition(level, expedition.checkpoint().get()), player.getYRot(), player.getXRot());
+        player.setDeltaMovement(Vec3.ZERO);
+    }
+
+    public static void reach(ServerPlayer player, BlockPos checkpoint) {
+        OWExpeditionData data = OWExpeditionData.get(player.server);
+        OWExpedition expedition = data.active(player.getUUID());
+        if (expedition != null && expedition.inside() && expedition.isIn(player.level())) data.setActive(player.getUUID(), expedition.withCheckpoint(checkpoint));
     }
 
     public static void leave(ServerPlayer player) {
@@ -166,10 +186,28 @@ public final class OWExpeditionManager {
         sync(player);
     }
 
+    public static void updateChapter(ServerPlayer player, OWStoryChapter chapter) {
+        OWExpeditionData data = OWExpeditionData.get(player.server);
+        OWExpedition expedition = data.active(player.getUUID());
+        if (expedition == null || expedition.chapter() == chapter) return;
+        data.setActive(player.getUUID(), expedition.withChapter(chapter));
+        announceChapter(player, expedition.quest(), chapter);
+    }
+
+    public static void finish(ServerPlayer player) {
+        OWExpedition expedition = OWExpeditionData.get(player.server).active(player.getUUID());
+        if (expedition != null && expedition.inside()) complete(player, expedition);
+    }
+
     public static boolean advance(ServerPlayer player) {
         OWExpeditionData data = OWExpeditionData.get(player.server);
         OWExpedition expedition = data.active(player.getUUID());
         if (expedition == null || !expedition.inside()) return false;
+        OWTempleRun run = OWTempleRuns.of(player);
+        if (run != null) {
+            run.skip(player);
+            return true;
+        }
         if (expedition.chapter().isLast()) {
             complete(player, expedition);
             return true;
@@ -190,7 +228,7 @@ public final class OWExpeditionManager {
         if (first) {
             OWCurrency.grantWildCoins(player, quest.coinReward());
             OWTamingXp.grantTamingXp(player, quest.tamingXpReward());
-            OWStoryQuest next = OWStoryQuest.byIndex(quest.ordinal() + 1);
+            OWStoryQuest next = quest.next();
             if (next != null) OWManuscriptLedger.announce(player, OWManuscriptNotice.QUEST, next.getSerializedName(), next.title());
         }
         sync(player);
@@ -250,7 +288,7 @@ public final class OWExpeditionManager {
             expedition = expedition.withCrew(crew);
             data.setActive(player.getUUID(), expedition);
         }
-        if (expedition.chapter() != OWStoryChapter.TRAIL || expedition.site().isEmpty()) return;
+        if (expedition.quest() == OWStoryQuest.BURIED_TEMPLE || expedition.chapter() != OWStoryChapter.TRAIL || expedition.site().isEmpty()) return;
         BlockPos site = expedition.site().get();
         double dx = player.getX() - site.getX() - 0.5;
         double dz = player.getZ() - site.getZ() - 0.5;
@@ -289,16 +327,21 @@ public final class OWExpeditionManager {
     }
 
     private static void tickSearch(ServerPlayer player, Job job, OWExpeditionData data, OWExpedition expedition) {
-        if (job.search == null) job.search = new OWExpeditionSearch(player.server.overworld(), expedition.quest(), player.blockPosition());
-        switch (job.search.step(SEARCH_BUDGET_NANOS)) {
-            case FOUND -> data.setActive(player.getUUID(), expedition.located(job.search.site()));
-            case FAILED -> {
-                data.setActive(player.getUUID(), null);
-                fail(player, Component.translatable("owquests.message.no_site", expedition.quest().title()));
-            }
-            default -> {
-            }
+        if (job.search == null) {
+            OWExpeditionSearch search = new OWExpeditionSearch(player.server.overworld(), expedition.quest(), player.blockPosition());
+            job.search = CompletableFuture.supplyAsync(search::run);
         }
+        if (!job.search.isDone()) return;
+        Optional<BlockPos> site = job.search.exceptionally(exception -> {
+            LOGGER.error("Unable to find a site for a story quest", exception);
+            return Optional.empty();
+        }).join();
+        if (site.isPresent()) {
+            data.setActive(player.getUUID(), expedition.located(site.get()));
+            return;
+        }
+        data.setActive(player.getUUID(), null);
+        fail(player, Component.translatable("owquests.message.no_site", expedition.quest().title()));
     }
 
     private static void tickCopy(ServerPlayer player, Job job, OWExpeditionData data, OWExpedition expedition) {
@@ -371,6 +414,7 @@ public final class OWExpeditionManager {
         if (entered.checkpoint().isEmpty()) entered = entered.withCheckpoint(arrival);
         data.setActive(player.getUUID(), entered);
         List<OWExpeditionCrew.Member> members = OWExpeditionCrew.bring(player, level, expedition.quest(), arrival, site, crew);
+        members.addAll(entered.fallen());
         if (!members.isEmpty()) data.setActive(player.getUUID(), entered.withCrew(members));
         transfer(player, level, position, yRot, xRot);
         if (player.level() == level) OWExpeditionBags.enter(player, OWDimensions.expeditionId(level.dimension()));
@@ -531,7 +575,8 @@ public final class OWExpeditionManager {
         OWExpedition active = progress.active().orElse(null);
         OWNetworkHandler.sendToClient(new SyncStoryQuestsPacket(progress.completed(), progress.unlocked(),
                 Optional.ofNullable(active).map(expedition -> new SyncStoryQuestsPacket.Active(expedition.quest(), expedition.chapter(),
-                        expedition.inside(), JOBS.containsKey(player.getUUID()), expedition.inside() ? expedition.site() : Optional.empty()))), player);
+                        expedition.inside(), JOBS.containsKey(player.getUUID()), expedition.inside() ? expedition.site() : Optional.empty(),
+                        OWTempleRuns.objective(player), OWTempleRuns.target(player)))), player);
     }
 
     public static void forget(UUID player) {

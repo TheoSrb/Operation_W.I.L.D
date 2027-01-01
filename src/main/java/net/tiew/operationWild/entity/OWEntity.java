@@ -107,6 +107,7 @@ import net.tiew.operationWild.entity.misc.*;
 import net.tiew.operationWild.entity.quests.ascent.AscentMission;
 import net.tiew.operationWild.entity.variants.*;
 import net.tiew.operationWild.networking.packets.to_client.*;
+import net.tiew.operationWild.quests.story.OWExpeditionManager;
 import net.tiew.operationWild.screen.entity.OWChooseNameScreen;
 import net.tiew.operationWild.team.OWTeam;
 import net.tiew.operationWild.team.OWTribesSavedData;
@@ -5383,7 +5384,8 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
         flushPlatform();
         super.die(damageSource);
 
-        if (!this.level().isClientSide()) {
+        boolean questDeath = OWExpeditionManager.isExpedition(this.level());
+        if (!this.level().isClientSide() && !questDeath) {
             net.minecraft.server.MinecraftServer srv = this.level().getServer();
             if (srv != null) {
                 net.tiew.operationWild.waypoint.OWWaypointData.get(srv).remove(this.getUUID());
@@ -5398,7 +5400,7 @@ public class OWEntity extends TamableAnimal implements MenuProvider, IOWEntity, 
             this.spawnAtLocation(stack);
         }
 
-        if (!this.level().isClientSide() && shouldDropSoulOnDeath()) {
+        if (!this.level().isClientSide() && shouldDropSoulOnDeath() && !questDeath) {
             this.spawnAtLocation(this.captureSoul());
         }
 

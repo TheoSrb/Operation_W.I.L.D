@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "eyes=false,facing=north,lit=false": {
+      "model": "ow:block/temple_fire_mouth"
+    },
+    "eyes=true,facing=north,lit=false": {
+      "model": "ow:block/temple_fire_mouth_eyes"
+    },
+    "eyes=false,facing=north,lit=true": {
+      "model": "ow:block/temple_fire_mouth_lit"
+    },
+    "eyes=true,facing=north,lit=true": {
+      "model": "ow:block/temple_fire_mouth_lit"
+    },
+    "eyes=false,facing=east,lit=false": {
+      "model": "ow:block/temple_fire_mouth",
+      "y": 90
+    },
+    "eyes=true,facing=east,lit=false": {
+      "model": "ow:block/temple_fire_mouth_eyes",
+      "y": 90
+    },
+    "eyes=false,facing=east,lit=true": {
+      "model": "ow:block/temple_fire_mouth_lit",
+      "y": 90
+    },
+    "eyes=true,facing=east,lit=true": {
+      "model": "ow:block/temple_fire_mouth_lit",
+      "y": 90
+    },
+    "eyes=false,facing=south,lit=false": {
+      "model": "ow:block/temple_fire_mouth",
+      "y": 180
+    },
+    "eyes=true,facing=south,lit=false": {
+      "model": "ow:block/temple_fire_mouth_eyes",
+      "y": 180
+    },
+    "eyes=false,facing=south,lit=true": {
+      "model": "ow:block/temple_fire_mouth_lit",
+      "y": 180
+    },
+    "eyes=true,facing=south,lit=true": {
+      "model": "ow:block/temple_fire_mouth_lit",
+      "y": 180
+    },
+    "eyes=false,facing=west,lit=false": {
+      "model": "ow:block/temple_fire_mouth",
+      "y": 270
+    },
+    "eyes=true,facing=west,lit=false": {
+      "model": "ow:block/temple_fire_mouth_eyes",
+      "y": 270
+    },
+    "eyes=false,facing=west,lit=true": {
+      "model": "ow:block/temple_fire_mouth_lit",
+      "y": 270
+    },
+    "eyes=true,facing=west,lit=true": {
+      "model": "ow:block/temple_fire_mouth_lit",
+      "y": 270
+    }
+  }
+}

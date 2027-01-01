@@ -23,6 +23,7 @@ import net.tiew.operationWild.entity.animals.aquatic.*;
 import net.tiew.operationWild.entity.animals.flying.CondorEntity;
 import net.tiew.operationWild.entity.animals.flying.VultureEntity;
 import net.tiew.operationWild.entity.animals.terrestrial.*;
+import net.tiew.operationWild.entity.bosses.BasiliskEntity;
 import net.tiew.operationWild.entity.bosses.PlantEmpressEntity;
 import net.tiew.operationWild.entity.misc.*;
 import net.tiew.operationWild.networking.OWNetworkHandler;
@@ -93,7 +94,10 @@ public class ModEventBusEvents {
         event.put(OWEntityRegistry.SEATITAN.get(), net.tiew.operationWild.entity.misc.SeaTitanEntity.createAttributes().build());
         event.put(OWEntityRegistry.PLANT_EMPRESS.get(), PlantEmpressEntity.createAttributes().build());
         event.put(OWEntityRegistry.MORVETH.get(), net.tiew.operationWild.entity.bosses.MorvethEntity.createAttributes().build());
+        event.put(OWEntityRegistry.COLLECTOR.get(), net.tiew.operationWild.entity.misc.CollectorEntity.createAttributes().build());
+        event.put(OWEntityRegistry.TEMPLE_TIGER.get(), TigerEntity.createAttributes().build());
         event.put(OWEntityRegistry.MAYA_GUARDIAN.get(), net.tiew.operationWild.entity.bosses.MayaGuardianEntity.createAttributes().build());
+        event.put(OWEntityRegistry.BASILISK.get(), BasiliskEntity.createAttributes().build());
 
         event.put(OWEntityRegistry.SEABUG_SHARD_0.get(), SeaBugShard0Entity.createAttributes().build());
         event.put(OWEntityRegistry.SEABUG_SHARD_1.get(), SeaBugShard1Entity.createAttributes().build());

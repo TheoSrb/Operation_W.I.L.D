@@ -2,6 +2,8 @@ package net.tiew.operationWild.networking.packets.to_client;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -22,14 +24,24 @@ public record SyncStoryQuestsPacket(List<OWStoryQuest> completed, List<OWStoryQu
     private static final StreamCodec<net.minecraft.network.FriendlyByteBuf, OWStoryQuest> QUEST = NeoForgeStreamCodecs.enumCodec(OWStoryQuest.class);
     private static final StreamCodec<net.minecraft.network.FriendlyByteBuf, OWStoryChapter> CHAPTER = NeoForgeStreamCodecs.enumCodec(OWStoryChapter.class);
 
-    public record Active(OWStoryQuest quest, OWStoryChapter chapter, boolean inside, boolean preparing, Optional<BlockPos> site) {
+    public record Active(OWStoryQuest quest, OWStoryChapter chapter, boolean inside, boolean preparing, Optional<BlockPos> site,
+                         Optional<Component> objective, Optional<BlockPos> target) {
+        private static final StreamCodec<RegistryFriendlyByteBuf, Goal> GOAL = StreamCodec.composite(
+                ByteBufCodecs.optional(BlockPos.STREAM_CODEC), Goal::site,
+                ByteBufCodecs.optional(ComponentSerialization.STREAM_CODEC), Goal::objective,
+                ByteBufCodecs.optional(BlockPos.STREAM_CODEC), Goal::target,
+                Goal::new);
+
         private static final StreamCodec<RegistryFriendlyByteBuf, Active> STREAM_CODEC = StreamCodec.composite(
                 QUEST, Active::quest,
                 CHAPTER, Active::chapter,
                 ByteBufCodecs.BOOL, Active::inside,
                 ByteBufCodecs.BOOL, Active::preparing,
-                ByteBufCodecs.optional(BlockPos.STREAM_CODEC), Active::site,
-                Active::new);
+                GOAL, active -> new Goal(active.site(), active.objective(), active.target()),
+                (quest, chapter, inside, preparing, goal) -> new Active(quest, chapter, inside, preparing, goal.site(), goal.objective(), goal.target()));
+
+        private record Goal(Optional<BlockPos> site, Optional<Component> objective, Optional<BlockPos> target) {
+        }
     }
 
     public static final Type<SyncStoryQuestsPacket> TYPE = new Type<>(

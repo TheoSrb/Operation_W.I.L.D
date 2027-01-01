@@ -38,7 +38,7 @@ public class CondorGliderItem extends Item {
     public static boolean canGlide(Player player) {
         return player.isAlive() && !player.onGround() && !player.isInWater() && !player.isInLava() && !player.isPassenger()
                 && !player.isFallFlying() && !player.getAbilities().flying && !player.onClimbable() && !player.isSpectator()
-                && !player.isShiftKeyDown() && !player.isSleeping() && !held(player).isEmpty() && ToucanEntity.carriedOn(player) == null;
+                && !player.isShiftKeyDown() && !player.isSleeping() && !held(player).isEmpty() && !player.getCooldowns().isOnCooldown(held(player).getItem()) && ToucanEntity.carriedOn(player) == null;
     }
 
     @Override

@@ -33,12 +33,14 @@ import net.tiew.operationWild.enchantment.OWEnchantmentsEffects;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.entity.OWEntityRegistry;
 import net.tiew.operationWild.entity.client.render.*;
+import net.tiew.operationWild.entity.client.render.BasiliskRenderer;
 import net.tiew.operationWild.entity.client.render.misc.*;
 import net.tiew.operationWild.entity.misc.SeaBugEntity;
 import net.tiew.operationWild.event.ColorEvents;
 import net.tiew.operationWild.gui.HeartRenderHandler;
 import net.tiew.operationWild.item.OWCreativeTabs;
 import net.tiew.operationWild.item.OWItems;
+import net.tiew.operationWild.particle.HazeParticle;
 import net.tiew.operationWild.particle.ElectricParticles;
 import net.tiew.operationWild.particle.GoldTrailParticle;
 import net.tiew.operationWild.particle.NapParticles;
@@ -345,6 +347,9 @@ public class OperationWild {
             EntityRenderers.register(OWEntityRegistry.PLANT_EMPRESS.get(), PlantEmpressRenderer::new);
             EntityRenderers.register(OWEntityRegistry.MORVETH.get(), net.tiew.operationWild.entity.client.render.MorvethRenderer::new);
             EntityRenderers.register(OWEntityRegistry.MAYA_GUARDIAN.get(), net.tiew.operationWild.entity.client.render.MayaGuardianRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.BASILISK.get(), BasiliskRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.COLLECTOR.get(), net.tiew.operationWild.entity.client.render.CollectorRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.TEMPLE_TIGER.get(), TempleTigerRenderer::new);
             EntityRenderers.register(OWEntityRegistry.EMPRESS_SEED.get(), net.tiew.operationWild.entity.client.render.EmpressHazardRenderer::new);
             EntityRenderers.register(OWEntityRegistry.EMPRESS_THORN_BUSH.get(), net.tiew.operationWild.entity.client.render.EmpressSproutRenderer::new);
             EntityRenderers.register(OWEntityRegistry.EMPRESS_ROOT_SPIKE.get(), net.tiew.operationWild.entity.client.render.EmpressHazardRenderer::new);
@@ -372,6 +377,8 @@ public class OperationWild {
 
 
             EntityRenderers.register(OWEntityRegistry.SOUL_GHOST.get(), SoulGhostRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.TEMPLE_BOULDER.get(), TempleBoulderRenderer::new);
+            EntityRenderers.register(OWEntityRegistry.TEMPLE_RUBBLE.get(), TempleRubbleRenderer::new);
 
             HeartRenderHandler.register();
 
@@ -477,6 +484,7 @@ public class OperationWild {
             event.registerSpriteSet(OWParticles.OIL_SMOKE.get(), sprites -> new net.tiew.operationWild.particle.HazeParticle.Provider(sprites, net.tiew.operationWild.particle.HazeParticle.Style.SMOKE));
             event.registerSpriteSet(OWParticles.TOXIC_MIST.get(), sprites -> new net.tiew.operationWild.particle.HazeParticle.Provider(sprites, net.tiew.operationWild.particle.HazeParticle.Style.TOXIC));
             event.registerSpriteSet(OWParticles.GROUND_HAZE.get(), sprites -> new net.tiew.operationWild.particle.HazeParticle.Provider(sprites, net.tiew.operationWild.particle.HazeParticle.Style.GROUND));
+            event.registerSpriteSet(OWParticles.TEMPLE_DUST.get(), sprites -> new HazeParticle.Provider(sprites, HazeParticle.Style.DUST));
             event.registerSpriteSet(OWParticles.MIDNIGHT_VAPOR.get(), sprites -> new net.tiew.operationWild.particle.HazeParticle.Provider(sprites, net.tiew.operationWild.particle.HazeParticle.Style.VAPOR));
             event.registerSpriteSet(OWParticles.PLANT_EMPRESS_FX.get(),
                     net.tiew.operationWild.particle.EmpressFxParticle.Provider::new);

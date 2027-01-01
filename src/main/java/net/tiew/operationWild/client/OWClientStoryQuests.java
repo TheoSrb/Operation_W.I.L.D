@@ -1,5 +1,8 @@
 package net.tiew.operationWild.client;
 
+import net.minecraft.client.Minecraft;
+import net.tiew.operationWild.gui.OWStoryDialogueScreen;
+import net.tiew.operationWild.networking.packets.to_client.StoryDialoguePacket;
 import net.tiew.operationWild.networking.packets.to_client.SyncExpeditionCrewPacket;
 import net.tiew.operationWild.networking.packets.to_client.SyncStoryQuestsPacket;
 import net.tiew.operationWild.quests.story.OWStoryQuest;
@@ -28,6 +31,11 @@ public final class OWClientStoryQuests {
         crew = packet;
     }
 
+    public static void openDialogue(StoryDialoguePacket packet) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (!packet.lines().isEmpty() && minecraft.screen == null) minecraft.setScreen(new OWStoryDialogueScreen(packet));
+    }
+
     public static void forgetCrew() {
         crew = null;
     }
@@ -38,6 +46,15 @@ public final class OWClientStoryQuests {
 
     public static @Nullable SyncStoryQuestsPacket.Active active() {
         return data.active().orElse(null);
+    }
+
+    public static boolean isInside() {
+        SyncStoryQuestsPacket.Active active = active();
+        return active != null && active.inside();
+    }
+
+    public static boolean isInside(OWStoryQuest quest) {
+        return isInside() && active().quest() == quest;
     }
 
     public static boolean isCompleted(OWStoryQuest quest) {

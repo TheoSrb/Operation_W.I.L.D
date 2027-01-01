@@ -51,7 +51,7 @@ record OWManuscriptProgress(String key, OWManuscriptIcon icon, @Nullable OWManus
             skinTotal += OWSkinScreens.catalogue(entry.type()).size();
         }
         int quests = 0;
-        for (OWStoryQuest quest : OWStoryQuest.values()) {
+        for (OWStoryQuest quest : OWStoryQuest.offered()) {
             if (OWClientStoryQuests.isCompleted(quest)) quests++;
         }
         int bosses = (int) OWManuscriptBosses.playable().stream()

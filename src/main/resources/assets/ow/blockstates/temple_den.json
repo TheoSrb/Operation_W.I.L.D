@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,sleep=deep": {
+      "model": "ow:block/temple_den_deep"
+    },
+    "facing=north,sleep=light": {
+      "model": "ow:block/temple_den_light"
+    },
+    "facing=north,sleep=empty": {
+      "model": "ow:block/temple_den_empty"
+    },
+    "facing=east,sleep=deep": {
+      "model": "ow:block/temple_den_deep",
+      "y": 90
+    },
+    "facing=east,sleep=light": {
+      "model": "ow:block/temple_den_light",
+      "y": 90
+    },
+    "facing=east,sleep=empty": {
+      "model": "ow:block/temple_den_empty",
+      "y": 90
+    },
+    "facing=south,sleep=deep": {
+      "model": "ow:block/temple_den_deep",
+      "y": 180
+    },
+    "facing=south,sleep=light": {
+      "model": "ow:block/temple_den_light",
+      "y": 180
+    },
+    "facing=south,sleep=empty": {
+      "model": "ow:block/temple_den_empty",
+      "y": 180
+    },
+    "facing=west,sleep=deep": {
+      "model": "ow:block/temple_den_deep",
+      "y": 270
+    },
+    "facing=west,sleep=light": {
+      "model": "ow:block/temple_den_light",
+      "y": 270
+    },
+    "facing=west,sleep=empty": {
+      "model": "ow:block/temple_den_empty",
+      "y": 270
+    }
+  }
+}

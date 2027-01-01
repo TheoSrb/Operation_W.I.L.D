@@ -144,6 +144,31 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
                 new String[]{"S", "G"}, 'S', Items.STRING, 'G', OWItems.WHALE_GREASE.get());
     }
 
+    private void templeBrickRecipes(RecipeOutput output) {
+        ItemLike bricks = OWBlocks.TEMPLE_BRICKS.get();
+        ItemLike slab = OWBlocks.TEMPLE_BRICK_SLAB.get();
+        ItemLike mossy = OWBlocks.MOSSY_TEMPLE_BRICKS.get();
+        masonry(output, bricks, OWBlocks.TEMPLE_BRICK_STAIRS.get(), slab, OWBlocks.TEMPLE_BRICK_WALL.get());
+        masonry(output, mossy, OWBlocks.MOSSY_TEMPLE_BRICK_STAIRS.get(), OWBlocks.MOSSY_TEMPLE_BRICK_SLAB.get(), OWBlocks.MOSSY_TEMPLE_BRICK_WALL.get());
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, mossy).requires(bricks).requires(Items.VINE)
+                .unlockedBy(getHasName(bricks), has(bricks)).save(output);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(bricks), RecipeCategory.BUILDING_BLOCKS, OWBlocks.CRACKED_TEMPLE_BRICKS.get(), 0.1F, 200)
+                .unlockedBy(getHasName(bricks), has(bricks)).save(output);
+        chiseledBuilder(RecipeCategory.BUILDING_BLOCKS, OWBlocks.CHISELED_TEMPLE_BRICKS.get(), Ingredient.of(slab))
+                .unlockedBy(getHasName(slab), has(slab)).save(output);
+        carve(output, OWBlocks.CHISELED_TEMPLE_BRICKS.get(), bricks, 1);
+        carve(output, OWBlocks.TEMPLE_BLOCK.get(), bricks, 1);
+    }
+
+    private void masonry(RecipeOutput output, ItemLike bricks, ItemLike stairs, ItemLike slab, ItemLike wall) {
+        stairBuilder(stairs, Ingredient.of(bricks)).unlockedBy(getHasName(bricks), has(bricks)).save(output);
+        slab(output, RecipeCategory.BUILDING_BLOCKS, slab, bricks);
+        wall(output, RecipeCategory.BUILDING_BLOCKS, wall, bricks);
+        carve(output, stairs, bricks, 1);
+        carve(output, slab, bricks, 2);
+        carve(output, wall, bricks, 1);
+    }
+
     private void ivoryRecipes(RecipeOutput recipeOutput) {
         ItemLike ivory = OWBlocks.IVORY_BLOCK.get();
         ItemLike smooth = OWBlocks.SMOOTH_IVORY.get();
@@ -207,6 +232,7 @@ public class OWRecipeProvider extends RecipeProvider implements IConditionBuilde
     @Override
     protected void buildRecipes(RecipeOutput recipeOutput) {
         ivoryRecipes(recipeOutput);
+        templeBrickRecipes(recipeOutput);
         craftedGearRecipes(recipeOutput);
         animalPartRecipes(recipeOutput);
         steelRecipes(recipeOutput);

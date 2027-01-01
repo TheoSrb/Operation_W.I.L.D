@@ -137,6 +137,9 @@ public class OWItems {
     public static final DeferredHolder<Item, Item> TIGER_FUR = ITEMS.register("tiger_fur", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> BOA_TONG = ITEMS.register("boa_tong", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> PREDATOR_TOOTH = ITEMS.register("predator_tooth", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> RUNE_JAGUAR = ITEMS.register("rune_jaguar", () -> new Item(new Item.Properties().stacksTo(1).fireResistant().rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final DeferredHolder<Item, Item> RUNE_SERPENT = ITEMS.register("rune_serpent", () -> new Item(new Item.Properties().stacksTo(1).fireResistant().rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final DeferredHolder<Item, Item> OBSIDIAN_TEAR = ITEMS.register("obsidian_tear", () -> new Item(new Item.Properties().stacksTo(1).fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC)));
     public static final DeferredHolder<Item, Item> VENOMOUS_TOOTH = ITEMS.register("venomous_tooth", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> VENOMOUS_GLANDS = ITEMS.register("venomous_glands", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> PEACOCK_FEATHER = ITEMS.register("peacock_feather", () -> new Item(new Item.Properties()));
@@ -182,6 +185,7 @@ public class OWItems {
     public static final DeferredHolder<Item, Item> THICK_LEATHER = ITEMS.register("thick_leather", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> VERY_THICK_LEATHER = ITEMS.register("very_thick_leather", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> GIANT_BONE = ITEMS.register("giant_bone", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> ADVENTURER_TORCH = ITEMS.register("adventurer_torch", () -> new AdventurerTorchItem(new Item.Properties().stacksTo(1)));
     public static final DeferredHolder<Item, Item> MOOSE_ANTLER = ITEMS.register("moose_antler", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> LION_HEART = ITEMS.register("lion_heart", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> FENNEC_EAR = ITEMS.register("fennec_ear", () -> new Item(new Item.Properties()));

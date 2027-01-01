@@ -3,6 +3,7 @@ package net.tiew.operationWild.quests.story;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.DerivedLevelData;
 import net.minecraft.world.level.storage.ServerLevelData;
@@ -30,11 +31,24 @@ public final class OWExpeditionClock extends SavedData {
 
     public static final class Data extends DerivedLevelData {
         private final ServerLevelData overworld;
+        private final GameRules rules = new GameRules();
         private @Nullable OWExpeditionClock clock;
 
         public Data(WorldData world, ServerLevelData overworld) {
             super(world, overworld);
             this.overworld = overworld;
+            this.refresh();
+        }
+
+        public void refresh() {
+            rules.assignFrom(overworld.getGameRules(), null);
+            rules.getRule(GameRules.RULE_DOFIRETICK).set(false, null);
+            rules.getRule(GameRules.RULE_DO_VINES_SPREAD).set(false, null);
+        }
+
+        @Override
+        public GameRules getGameRules() {
+            return rules;
         }
 
         public void bind(ServerLevel level) {

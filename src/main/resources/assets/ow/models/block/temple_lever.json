@@ -1,0 +1,233 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "ow:block/temple_lever",
+    "side": "ow:block/temple_block",
+    "rod": "ow:block/temple_lever_rod",
+    "particle": "ow:block/temple_block"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        5
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            1,
+            0,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            5,
+            0,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            5,
+            0,
+            15,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#side",
+          "uv": [
+            1,
+            5,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#side",
+          "uv": [
+            1,
+            5,
+            15,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        6,
+        -5
+      ],
+      "to": [
+        9,
+        8,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rod",
+          "uv": [
+            14,
+            0,
+            16,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#rod",
+          "uv": [
+            14,
+            0,
+            16,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            0,
+            11,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            0,
+            11,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#rod",
+          "uv": [
+            12,
+            0,
+            14,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#rod",
+          "uv": [
+            12,
+            0,
+            14,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          7,
+          6
+        ],
+        "axis": "x",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        5.5,
+        5.5,
+        -8
+      ],
+      "to": [
+        10.5,
+        8.5,
+        -5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            4,
+            5,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            4,
+            5,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#rod",
+          "uv": [
+            6,
+            4,
+            9,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#rod",
+          "uv": [
+            6,
+            4,
+            9,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            8,
+            5,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#rod",
+          "uv": [
+            0,
+            8,
+            5,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          7,
+          6
+        ],
+        "axis": "x",
+        "angle": 45
+      }
+    }
+  ]
+}

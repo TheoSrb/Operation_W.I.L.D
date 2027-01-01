@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "facing=north,seen=false": {
+      "model": "ow:block/temple_loose_slab"
+    },
+    "facing=north,seen=true": {
+      "model": "ow:block/temple_night_slab_seen"
+    },
+    "facing=east,seen=false": {
+      "model": "ow:block/temple_loose_slab"
+    },
+    "facing=east,seen=true": {
+      "model": "ow:block/temple_night_slab_seen",
+      "y": 90
+    },
+    "facing=south,seen=false": {
+      "model": "ow:block/temple_loose_slab"
+    },
+    "facing=south,seen=true": {
+      "model": "ow:block/temple_night_slab_seen",
+      "y": 180
+    },
+    "facing=west,seen=false": {
+      "model": "ow:block/temple_loose_slab"
+    },
+    "facing=west,seen=true": {
+      "model": "ow:block/temple_night_slab_seen",
+      "y": 270
+    }
+  }
+}

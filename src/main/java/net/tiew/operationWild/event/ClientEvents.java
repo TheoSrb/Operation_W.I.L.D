@@ -6,6 +6,8 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.api.distmarker.OnlyIn;
+import net.tiew.operationWild.client.OWClientStoryQuests;
+import net.tiew.operationWild.quests.story.OWStoryQuest;
 import net.tiew.operationWild.entity.skin.OWCosmeticSkin;
 import net.tiew.operationWild.entity.skin.OWCosmeticSkins;
 import net.tiew.operationWild.ClientConfig;
@@ -71,6 +73,7 @@ import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.effect.OWEffects;
 import net.tiew.operationWild.entity.OWEntity;
 import net.tiew.operationWild.gui.*;
+import net.tiew.operationWild.item.custom.AdventurerTorchEvents;
 import net.tiew.operationWild.item.OWItems;
 import net.tiew.operationWild.item.custom.MayaBlowpipeItem;
 import net.tiew.operationWild.entity.attacks.OWAttackLogic;
@@ -268,7 +271,7 @@ public class ClientEvents {
     }
 
     private static void openBook(Minecraft minecraft, OWManuscriptSection section) {
-        minecraft.setScreen(new OWManuscriptScreen(section));
+        minecraft.setScreen(new OWManuscriptScreen(OWClientStoryQuests.isInside() ? OWManuscriptSection.QUESTS : section));
         minecraft.player.playSound(SoundEvents.BOOK_PAGE_TURN);
     }
 
@@ -900,7 +903,7 @@ public class ClientEvents {
             ).forEach(entity -> spawnGoldTrailParticles(player, entity, entity.getYRot()));
         }
 
-        int waterDepth = player.isInWater() ? (int) (player.level().getSeaLevel() - player.getY()) : -1;
+        int waterDepth = player.isInWater() && player.level().getLevelData() instanceof ClientLevel.ClientLevelData data && data.getHorizonHeight(player.level()) > player.level().getMinBuildHeight() && !OWClientStoryQuests.isInside(OWStoryQuest.BURIED_TEMPLE) ? (int) (player.level().getSeaLevel() - player.getY()) : -1;
         float waterPressure = getWaterPressure(waterDepth);
 
         if (localPlayer && waterPressure >= 4 && !player.isCreative() && !player.isSpectator() && player.isAlive() && !isInSubmarine(player)
@@ -2587,8 +2590,16 @@ public class ClientEvents {
         }
     }
 
+    private static void keepAdventurerTorch(Minecraft mc) {
+        if (mc.player == null || mc.screen != null || !AdventurerTorchEvents.isTorch(mc.player.getMainHandItem())) return;
+        while (mc.options.keyDrop.consumeClick()) {
+        }
+    }
+
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Pre event) {
+
+        keepAdventurerTorch(Minecraft.getInstance());
 
         OWFeedingEffects.tick(Minecraft.getInstance());
 

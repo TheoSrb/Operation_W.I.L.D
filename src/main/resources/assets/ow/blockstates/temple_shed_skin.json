@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ow:block/temple_shed_skin"
+    },
+    "facing=east": {
+      "model": "ow:block/temple_shed_skin",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ow:block/temple_shed_skin",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ow:block/temple_shed_skin",
+      "y": 270
+    }
+  }
+}

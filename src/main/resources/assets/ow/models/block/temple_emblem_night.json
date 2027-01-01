@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "ow:block/temple_emblem_night",
+    "side": "ow:block/temple_block",
+    "top": "ow:block/temple_block",
+    "bottom": "ow:block/temple_block"
+  }
+}

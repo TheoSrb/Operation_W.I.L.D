@@ -262,6 +262,7 @@ public class OWEntityLootTableProvider extends EntityLootSubProvider {
         this.add(OWEntityRegistry.PLANT_EMPRESS.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.MORVETH.get(), LootTable.lootTable());
         this.add(OWEntityRegistry.MAYA_GUARDIAN.get(), LootTable.lootTable());
+        this.add(OWEntityRegistry.BASILISK.get(), LootTable.lootTable());
 
     }
 

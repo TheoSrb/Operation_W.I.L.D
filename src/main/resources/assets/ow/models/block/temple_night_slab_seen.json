@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "ow:block/temple_night_slab_seen",
+    "bottom": "ow:block/temple_block",
+    "side": "ow:block/temple_loose_slab_side"
+  }
+}

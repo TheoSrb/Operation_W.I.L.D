@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "eye=false,power=0": {
+      "model": "minecraft:block/deepslate_tiles"
+    },
+    "eye=false,power=1": {
+      "model": "ow:block/temple_idol_1"
+    },
+    "eye=false,power=2": {
+      "model": "ow:block/temple_idol_2"
+    },
+    "eye=false,power=3": {
+      "model": "ow:block/temple_idol_3"
+    },
+    "eye=true,power=0": {
+      "model": "minecraft:block/deepslate_tiles"
+    },
+    "eye=true,power=1": {
+      "model": "ow:block/temple_idol_2"
+    },
+    "eye=true,power=2": {
+      "model": "ow:block/temple_idol_3"
+    },
+    "eye=true,power=3": {
+      "model": "ow:block/temple_idol_3"
+    }
+  }
+}

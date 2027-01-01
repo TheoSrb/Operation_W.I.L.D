@@ -79,7 +79,11 @@ public record OWExpedition(OWStoryQuest quest, OWStoryChapter chapter, Optional<
         return new OWExpedition(quest, chapter, site, checkpoint, built, inside, returnPoint, List.copyOf(members), world, pausedAt);
     }
 
+    public List<OWExpeditionCrew.Member> fallen() {
+        return crew.stream().filter(OWExpeditionCrew.Member::fallen).map(OWExpeditionCrew.Member::mourned).toList();
+    }
+
     public OWExpedition left(Optional<ReturnPoint> pause) {
-        return new OWExpedition(quest, chapter, site, checkpoint, built, false, returnPoint, List.of(), world, pause);
+        return new OWExpedition(quest, chapter, site, checkpoint, built, false, returnPoint, fallen(), world, pause);
     }
 }

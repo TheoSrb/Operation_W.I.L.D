@@ -20,7 +20,7 @@ public enum OWManuscriptSection {
     BOSSES(OWManuscriptIcon.item(OWItems.PREDATOR_TOOTH), OWManuscriptLedger.NEWS_BOSS, OWManuscriptBossPage::new),
     NOTES(OWManuscriptIcon.item(OWItems.ADVENTURER_NOTE), OWManuscriptLedger.NEWS_NOTE, OWManuscriptNotesPage::new),
     TRIBE(OWManuscriptIcon.BANNER, OWManuscriptLedger.NEWS_TRIBE, OWManuscriptTribe::front),
-    QUESTS(OWManuscriptIcon.item(() -> Items.MAP), OWManuscriptLedger.NEWS_QUEST, OWManuscriptQuests::new),
+    QUESTS(OWManuscriptIcon.item(() -> Items.MAP), OWManuscriptLedger.NEWS_QUEST, OWManuscriptExpedition::front),
     SETTINGS(OWManuscriptIcon.GEAR, null, null);
 
     private final OWManuscriptIcon icon;

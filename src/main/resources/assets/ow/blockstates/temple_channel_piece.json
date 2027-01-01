@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "ow:block/temple_channel_piece",
+        "y": 0
+      },
+      {
+        "model": "ow:block/temple_channel_piece",
+        "y": 90
+      }
+    ]
+  }
+}

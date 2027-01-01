@@ -36,6 +36,7 @@ public class HazeParticle extends TextureSheetParticle {
         SMOKE(0.075f, 0.080f, 0.085f, 0.62f, 0.35f, 1.35f, 90, 60, 0.985f, 0),
         TOXIC(0.30f, 0.62f, 0.26f, 0.38f, 0.9f, 1.7f, 70, 50, 0.97f, 150),
         GROUND(0.26f, 0.40f, 0.29f, 0.40f, 1.3f, 2.4f, 100, 60, 0.97f, 110),
+        DUST(0.47f, 0.41f, 0.34f, 0.62f, 0.7f, 2.6f, 34, 26, 0.93f, 0),
         VAPOR(0.15f, 0.15f, 0.33f, 0.42f, 1.5f, 3.4f, 110, 70, 0.985f, 150);
 
         private final float red;

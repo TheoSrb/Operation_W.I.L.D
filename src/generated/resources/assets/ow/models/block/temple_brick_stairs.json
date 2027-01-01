@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "ow:block/temple_bricks",
+    "side": "ow:block/temple_bricks",
+    "top": "ow:block/temple_bricks"
+  }
+}

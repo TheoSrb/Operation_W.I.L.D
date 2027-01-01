@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,safe=true": {
+      "model": "ow:block/temple_plan_safe"
+    },
+    "facing=north,safe=false": {
+      "model": "ow:block/temple_plan_loose"
+    },
+    "facing=east,safe=true": {
+      "model": "ow:block/temple_plan_safe",
+      "y": 90
+    },
+    "facing=east,safe=false": {
+      "model": "ow:block/temple_plan_loose",
+      "y": 90
+    },
+    "facing=south,safe=true": {
+      "model": "ow:block/temple_plan_safe",
+      "y": 180
+    },
+    "facing=south,safe=false": {
+      "model": "ow:block/temple_plan_loose",
+      "y": 180
+    },
+    "facing=west,safe=true": {
+      "model": "ow:block/temple_plan_safe",
+      "y": 270
+    },
+    "facing=west,safe=false": {
+      "model": "ow:block/temple_plan_loose",
+      "y": 270
+    }
+  }
+}

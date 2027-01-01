@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ow:block/temple_claw_marks"
+    },
+    "facing=east": {
+      "model": "ow:block/temple_claw_marks",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ow:block/temple_claw_marks",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ow:block/temple_claw_marks",
+      "y": 270
+    }
+  }
+}

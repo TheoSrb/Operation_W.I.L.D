@@ -17,6 +17,7 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.tiew.operationWild.OperationWild;
 import net.tiew.operationWild.client.OWClientArenaReward;
 import net.tiew.operationWild.client.OWClientManuscript;
+import net.tiew.operationWild.client.OWClientStoryQuests;
 import net.tiew.operationWild.core.OWArena;
 import net.tiew.operationWild.core.OWKeysBinding;
 import net.tiew.operationWild.event.ClientEvents;
@@ -96,7 +97,7 @@ public class OWManuscriptScreen extends Screen {
         ClientEvents.isNotifiedOWBook = false;
         OWNetworkHandler.sendToServer(ManuscriptActionPacket.open());
         OWNetworkHandler.sendToServer(new OpenTribeMenuPacket());
-        OWNetworkHandler.sendToServer(new StoryQuestActionPacket(StoryQuestActionPacket.Action.OPEN, OWStoryQuest.values()[0]));
+        OWNetworkHandler.sendToServer(new StoryQuestActionPacket(StoryQuestActionPacket.Action.OPEN, OWStoryQuest.offered().getFirst()));
     }
 
     OWManuscriptFigures figures() {
@@ -415,7 +416,7 @@ public class OWManuscriptScreen extends Screen {
         if (note != null) return true;
         if (chapter.key(key, scanCode, modifiers) || chapter.typing()) return true;
         if (OWKeysBinding.OW_ENTITY_JOURNAL.matches(key, scanCode)
-                || section == OWManuscriptSection.TRIBE && OWKeysBinding.OW_TRIBE_MENU.matches(key, scanCode)
+                || (section == OWManuscriptSection.TRIBE || section == entry && OWClientStoryQuests.isInside()) && OWKeysBinding.OW_TRIBE_MENU.matches(key, scanCode)
                 || section == OWManuscriptSection.QUESTS && OWKeysBinding.OW_STORY_QUESTS.matches(key, scanCode)) {
             shut();
             return true;

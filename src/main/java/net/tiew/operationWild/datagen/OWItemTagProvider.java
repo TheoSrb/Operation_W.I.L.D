@@ -29,8 +29,10 @@ public class OWItemTagProvider extends ItemTagsProvider {
         copy(OWTags.Blocks.REDWOOD_LOGS, OWTags.Items.REDWOOD_LOGS);
         tag(ItemTags.LOGS_THAT_BURN).addTag(OWTags.Items.REDWOOD_LOGS);
         tag(ItemTags.PLANKS).add(OWBlocks.REDWOOD_PLANKS.get().asItem());
-        tag(ItemTags.STAIRS).add(OWBlocks.SMOOTH_IVORY_STAIRS.get().asItem()).add(OWBlocks.IVORY_BRICK_STAIRS.get().asItem());
-        tag(ItemTags.SLABS).add(OWBlocks.SMOOTH_IVORY_SLAB.get().asItem()).add(OWBlocks.IVORY_BRICK_SLAB.get().asItem());
+        tag(ItemTags.STAIRS).add(OWBlocks.SMOOTH_IVORY_STAIRS.get().asItem()).add(OWBlocks.IVORY_BRICK_STAIRS.get().asItem()).add(OWBlocks.TEMPLE_BRICK_STAIRS.get().asItem()).add(OWBlocks.MOSSY_TEMPLE_BRICK_STAIRS.get().asItem());
+        tag(ItemTags.SLABS).add(OWBlocks.SMOOTH_IVORY_SLAB.get().asItem()).add(OWBlocks.IVORY_BRICK_SLAB.get().asItem()).add(OWBlocks.TEMPLE_BRICK_SLAB.get().asItem()).add(OWBlocks.MOSSY_TEMPLE_BRICK_SLAB.get().asItem());
+        tag(ItemTags.WALLS).add(OWBlocks.TEMPLE_BRICK_WALL.get().asItem()).add(OWBlocks.MOSSY_TEMPLE_BRICK_WALL.get().asItem());
+        tag(ItemTags.STONE_BRICKS).add(OWBlocks.TEMPLE_BRICKS.get().asItem()).add(OWBlocks.MOSSY_TEMPLE_BRICKS.get().asItem()).add(OWBlocks.CRACKED_TEMPLE_BRICKS.get().asItem()).add(OWBlocks.CHISELED_TEMPLE_BRICKS.get().asItem());
         tag(ItemTags.WOODEN_STAIRS).add(OWBlocks.REDWOOD_STAIRS.get().asItem());
         tag(ItemTags.WOODEN_SLABS).add(OWBlocks.REDWOOD_SLAB.get().asItem());
         tag(ItemTags.WOODEN_FENCES).add(OWBlocks.REDWOOD_FENCE.get().asItem());

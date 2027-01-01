@@ -327,6 +327,17 @@ public class OWBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(OWBlocks.IVORY_FRIEZE.get());
         this.add(OWBlocks.SMOOTH_IVORY_SLAB.get(), this::createSlabItemTable);
         this.add(OWBlocks.IVORY_BRICK_SLAB.get(), this::createSlabItemTable);
+        dropSelf(OWBlocks.TEMPLE_BRICKS.get());
+        dropSelf(OWBlocks.TEMPLE_BRICK_STAIRS.get());
+        dropSelf(OWBlocks.TEMPLE_BRICK_WALL.get());
+        dropSelf(OWBlocks.MOSSY_TEMPLE_BRICKS.get());
+        dropSelf(OWBlocks.MOSSY_TEMPLE_BRICK_STAIRS.get());
+        dropSelf(OWBlocks.MOSSY_TEMPLE_BRICK_WALL.get());
+        dropSelf(OWBlocks.CRACKED_TEMPLE_BRICKS.get());
+        dropSelf(OWBlocks.CHISELED_TEMPLE_BRICKS.get());
+        dropSelf(OWBlocks.TEMPLE_BLOCK.get());
+        this.add(OWBlocks.TEMPLE_BRICK_SLAB.get(), this::createSlabItemTable);
+        this.add(OWBlocks.MOSSY_TEMPLE_BRICK_SLAB.get(), this::createSlabItemTable);
         this.add(OWBlocks.MEAT_BLOCK.get(), this::intactMeat);
         this.add(OWBlocks.COOKED_MEAT_BLOCK.get(), this::intactMeat);
 

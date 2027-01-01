@@ -85,6 +85,7 @@
     "PlatformPlayerMovementMixin",
     "ServerLevelPlatformMixin",
     "PlayerPlatformReachMixin",
+    "LevelChunkOilMixin",
     "LevelTicksPlatformMixin",
     "ClipContextAccessor",
     "BlockGetterPlatformClipMixin",

@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "beast=jaguar,facing=north": {
+      "model": "ow:block/temple_totem_jaguar"
+    },
+    "beast=serpent,facing=north": {
+      "model": "ow:block/temple_totem_serpent"
+    },
+    "beast=condor,facing=north": {
+      "model": "ow:block/temple_totem_condor"
+    },
+    "beast=caiman,facing=north": {
+      "model": "ow:block/temple_totem_caiman"
+    },
+    "beast=jaguar,facing=east": {
+      "model": "ow:block/temple_totem_jaguar",
+      "y": 90
+    },
+    "beast=serpent,facing=east": {
+      "model": "ow:block/temple_totem_serpent",
+      "y": 90
+    },
+    "beast=condor,facing=east": {
+      "model": "ow:block/temple_totem_condor",
+      "y": 90
+    },
+    "beast=caiman,facing=east": {
+      "model": "ow:block/temple_totem_caiman",
+      "y": 90
+    },
+    "beast=jaguar,facing=south": {
+      "model": "ow:block/temple_totem_jaguar",
+      "y": 180
+    },
+    "beast=serpent,facing=south": {
+      "model": "ow:block/temple_totem_serpent",
+      "y": 180
+    },
+    "beast=condor,facing=south": {
+      "model": "ow:block/temple_totem_condor",
+      "y": 180
+    },
+    "beast=caiman,facing=south": {
+      "model": "ow:block/temple_totem_caiman",
+      "y": 180
+    },
+    "beast=jaguar,facing=west": {
+      "model": "ow:block/temple_totem_jaguar",
+      "y": 270
+    },
+    "beast=serpent,facing=west": {
+      "model": "ow:block/temple_totem_serpent",
+      "y": 270
+    },
+    "beast=condor,facing=west": {
+      "model": "ow:block/temple_totem_condor",
+      "y": 270
+    },
+    "beast=caiman,facing=west": {
+      "model": "ow:block/temple_totem_caiman",
+      "y": 270
+    }
+  }
+}

@@ -12,6 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -50,15 +51,30 @@ public final class OWExpeditionCrew {
 
     private static final Map<UUID, Integer> ATTEMPTS = new HashMap<>();
 
-    public record Member(UUID id, OWExpedition.ReturnPoint home, boolean sitting, boolean following, BlockPos last, Optional<CompoundTag> bag) {
+    public record Member(UUID id, OWExpedition.ReturnPoint home, boolean sitting, boolean following, BlockPos last, Optional<CompoundTag> bag,
+                         Optional<CompoundTag> snapshot, boolean fallen) {
         public static final Codec<Member> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 UUIDUtil.STRING_CODEC.fieldOf("id").forGetter(Member::id),
                 OWExpedition.ReturnPoint.CODEC.fieldOf("home").forGetter(Member::home),
                 Codec.BOOL.fieldOf("sitting").forGetter(Member::sitting),
                 Codec.BOOL.fieldOf("following").forGetter(Member::following),
                 BlockPos.CODEC.fieldOf("last").forGetter(Member::last),
-                CompoundTag.CODEC.optionalFieldOf("bag").forGetter(Member::bag)
+                CompoundTag.CODEC.optionalFieldOf("bag").forGetter(Member::bag),
+                CompoundTag.CODEC.optionalFieldOf("snapshot").forGetter(Member::snapshot),
+                Codec.BOOL.optionalFieldOf("fallen", false).forGetter(Member::fallen)
         ).apply(instance, Member::new));
+
+        private Member at(BlockPos pos) {
+            return new Member(id, home, sitting, following, pos, bag, snapshot, fallen);
+        }
+
+        private Member dead() {
+            return new Member(id, home, sitting, following, last, bag, snapshot, true);
+        }
+
+        Member mourned() {
+            return new Member(id, home, sitting, following, last, Optional.empty(), Optional.empty(), true);
+        }
     }
 
     private OWExpeditionCrew() {
@@ -84,8 +100,13 @@ public final class OWExpeditionCrew {
         return result;
     }
 
+    private static boolean hasFallen(ServerPlayer player, UUID id) {
+        OWExpedition active = OWExpeditionData.get(player.server).active(player.getUUID());
+        return active != null && active.crew().stream().anyMatch(member -> member.fallen() && member.id().equals(id));
+    }
+
     private static boolean canJoin(ServerPlayer player, OWTeam team, OWStoryQuest quest, OWEntity creature) {
-        if (!creature.canRepresentTribe()) return false;
+        if (!creature.canRepresentTribe() || hasFallen(player, creature.getUUID())) return false;
         UUID owner = creature.getOwnerUUID();
         if (owner == null || !creature.isTame() || !creature.isAlive() || creature.isKnockedOut() || !team.isMember(owner)) return false;
         if (OWExpeditionManager.isExpedition(creature.level()) || creature.level().dimension().equals(OWDimensions.ARENA)) return false;
@@ -137,6 +158,8 @@ public final class OWExpeditionCrew {
                 continue;
             }
             OWExpedition.ReturnPoint home = new OWExpedition.ReturnPoint(creature.level().dimension(), creature.position(), creature.getYRot(), creature.getXRot());
+            CompoundTag snapshot = new CompoundTag();
+            creature.saveAsPassenger(snapshot);
             boolean sitting = creature.isSitting();
             boolean following = creature.isFollowingOwner();
             creature.setSitting(false);
@@ -154,7 +177,7 @@ public final class OWExpeditionCrew {
             CompoundTag questBag = data.crewBag(world, id);
             if (questBag != null) OWExpeditionBags.load(arrived, questBag);
             settleIn(arrived, false, true);
-            members.add(new Member(id, home, sitting, following, arrived.blockPosition(), Optional.of(bag)));
+            members.add(new Member(id, home, sitting, following, arrived.blockPosition(), Optional.of(bag), snapshot.isEmpty() ? Optional.empty() : Optional.of(snapshot), false));
         }
         return members;
     }
@@ -193,7 +216,7 @@ public final class OWExpeditionCrew {
             Entity entity = expedition.getEntity(member.id());
             if (entity == null || entity.blockPosition().closerThan(member.last(), 8.0)) continue;
             if (updated == null) updated = new ArrayList<>(members);
-            updated.set(i, new Member(member.id(), member.home(), member.sitting(), member.following(), entity.blockPosition(), member.bag()));
+            updated.set(i, member.at(entity.blockPosition()));
         }
         return updated != null ? List.copyOf(updated) : members;
     }
@@ -206,7 +229,44 @@ public final class OWExpeditionCrew {
         }
     }
 
+    public static void mourn(ServerLevel expedition, UUID id) {
+        OWExpeditionData data = OWExpeditionData.get(expedition.getServer());
+        for (ServerPlayer player : expedition.getServer().getPlayerList().getPlayers()) {
+            OWExpedition active = data.active(player.getUUID());
+            if (active == null || !active.isIn(expedition)) continue;
+            List<Member> crew = new ArrayList<>(active.crew());
+            for (int i = 0; i < crew.size(); i++) {
+                if (!crew.get(i).id().equals(id)) continue;
+                crew.set(i, crew.get(i).dead());
+                data.setActive(player.getUUID(), active.withCrew(crew));
+                player.sendSystemMessage(Component.translatable("owquests.message.crew_fallen").withStyle(ChatFormatting.GRAY));
+                return;
+            }
+        }
+    }
+
+    private static boolean revive(MinecraftServer server, Member member) {
+        if (member.snapshot().isEmpty()) return true;
+        ServerLevel destination = server.getLevel(member.home().dimension());
+        Vec3 position = member.home().position();
+        if (destination == null || OWExpeditionManager.isExpedition(destination)) {
+            destination = server.overworld();
+            position = Vec3.atBottomCenterOf(destination.getSharedSpawnPos());
+        }
+        OWExpeditionManager.keepLoaded(destination, BlockPos.containing(position));
+        destination.getChunk(BlockPos.containing(position));
+        if (destination.getEntity(member.id()) != null) return true;
+        Entity revived = EntityType.loadEntityRecursive(member.snapshot().get(), destination, entity -> entity);
+        if (!(revived instanceof OWEntity creature)) return true;
+        Vec3 spot = isAquatic(creature) ? position : OWExpeditionManager.settle(destination, position);
+        creature.moveTo(spot.x, spot.y, spot.z, member.home().yRot(), member.home().xRot());
+        destination.addWithUUID(creature);
+        settleIn(creature, member.sitting(), member.following());
+        return true;
+    }
+
     private static boolean returnHome(MinecraftServer server, String world, Member member) {
+        if (member.fallen()) return revive(server, member);
         ServerLevel expedition = OWExpeditionWorlds.get(server, world);
         if (expedition == null || !(expedition.getEntity(member.id()) instanceof OWEntity creature) || !creature.isAlive()) return false;
         ServerLevel destination = server.getLevel(member.home().dimension());

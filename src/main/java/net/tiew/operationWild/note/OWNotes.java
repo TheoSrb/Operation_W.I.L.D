@@ -120,7 +120,7 @@ public final class OWNotes {
                 .replaceAll("[^a-z0-9]+", "_").replaceAll("^_|_$", "");
     }
 
-    private static String decode(byte[] bytes) {
+    public static String decode(byte[] bytes) {
         try {
             return StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
         } catch (CharacterCodingException exception) {

@@ -28,6 +28,7 @@ import java.util.Set;
 public final class OWPlayerPoses {
 
     private static final List<OWPlayerPose<?>> POSES = List.of(
+            OWTumblePose.INSTANCE,
             OWGrabbedPoses.CROCODILE,
             OWGrabbedPoses.TIGER,
             OWGrabbedPoses.BOA,

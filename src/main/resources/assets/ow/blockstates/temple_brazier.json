@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "ow:block/temple_brazier"
+    },
+    "lit=true": {
+      "model": "ow:block/temple_brazier_lit"
+    }
+  }
+}

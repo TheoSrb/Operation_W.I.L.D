@@ -22,6 +22,7 @@ public final class OWExpeditionSite {
     }
 
     public static BlockPos build(ServerLevel level, OWStoryQuest quest, BlockPos around) {
+        if (quest == OWStoryQuest.BURIED_TEMPLE) return around;
         BlockPos ground = findGround(level, around, 12);
         if (ground == null) {
             return new BlockPos(around.getX(), level.getHeight(Heightmap.Types.WORLD_SURFACE, around.getX(), around.getZ()), around.getZ());

@@ -689,4 +689,59 @@ public class OWCreativeTabs {
                                 OWBlocks.IVORY_FRIEZE,
                                 OWItems.PLANT_EMPRESS_MUSIC_DISC);
                     }).build());
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> QUESTS_TAB = CREATIVE_MODE_TABS.register("quests",
+            () -> CreativeModeTab.builder()
+                    .icon(() -> new ItemStack(OWItems.RUNE_JAGUAR.get()))
+                    .title(Component.translatable("creativetab.ow.quests"))
+                    .withTabsBefore(BLOCKS_TAB.getKey())
+                    .displayItems((parameters, output) -> {
+                        add(output,
+                                OWItems.RUNE_JAGUAR,
+                                OWItems.RUNE_SERPENT,
+                                OWItems.OBSIDIAN_TEAR,
+                                OWBlocks.TEMPLE_BRICKS,
+                                OWBlocks.TEMPLE_BRICK_STAIRS,
+                                OWBlocks.TEMPLE_BRICK_SLAB,
+                                OWBlocks.TEMPLE_BRICK_WALL,
+                                OWBlocks.MOSSY_TEMPLE_BRICKS,
+                                OWBlocks.MOSSY_TEMPLE_BRICK_STAIRS,
+                                OWBlocks.MOSSY_TEMPLE_BRICK_SLAB,
+                                OWBlocks.MOSSY_TEMPLE_BRICK_WALL,
+                                OWBlocks.CRACKED_TEMPLE_BRICKS,
+                                OWBlocks.CHISELED_TEMPLE_BRICKS,
+                                OWBlocks.TEMPLE_BLOCK,
+                                OWBlocks.TEMPLE_DOOR,
+                                OWBlocks.TEMPLE_EMBLEM,
+                                OWBlocks.TEMPLE_RUNE_SOCKET,
+                                OWBlocks.TEMPLE_FIRE_MOUTH,
+                                OWBlocks.TEMPLE_WATER_MOUTH,
+                                OWBlocks.TEMPLE_SLUICE,
+                                OWBlocks.TEMPLE_WIND_MOUTH,
+                                OWBlocks.TEMPLE_NIGHT_SLAB,
+                                OWBlocks.TEMPLE_NIGHT_EYE,
+                                OWBlocks.TEMPLE_VOTIVE,
+                                OWBlocks.TEMPLE_TOTEM,
+                                OWBlocks.TEMPLE_SNARE,
+                                OWBlocks.TEMPLE_DEN,
+                                OWBlocks.TEMPLE_LEVER,
+                                OWBlocks.TEMPLE_DORMANT_STONE,
+                                OWBlocks.TEMPLE_LOOSE_SLAB,
+                                OWBlocks.TEMPLE_CHANNEL,
+                                OWBlocks.TEMPLE_BRAZIER,
+                                OWBlocks.TEMPLE_CHANNEL_GAP,
+                                OWBlocks.TEMPLE_CHANNEL_PIECE,
+                                OWBlocks.TEMPLE_CHECKPOINT,
+                                OWBlocks.TEMPLE_SCONCE,
+                                OWBlocks.TEMPLE_HEARTH,
+                                OWBlocks.TEMPLE_ALTAR,
+                                OWBlocks.TEMPLE_FAULT,
+                                OWBlocks.TEMPLE_JAW,
+                                OWBlocks.TEMPLE_GLOOM,
+                                OWBlocks.TEMPLE_IDOL,
+                                OWItems.ADVENTURER_TORCH,
+                                OWBlocks.TEMPLE_PLAN,
+                                OWBlocks.TEMPLE_CLAW_MARKS,
+                                OWBlocks.TEMPLE_SHED_SKIN);
+                    }).build());
 }

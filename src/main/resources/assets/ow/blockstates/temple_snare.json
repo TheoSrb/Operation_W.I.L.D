@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "pressed=false": {
+      "model": "ow:block/temple_snare"
+    },
+    "pressed=true": {
+      "model": "ow:block/temple_snare_pressed"
+    }
+  }
+}

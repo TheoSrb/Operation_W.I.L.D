@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,rune=empty": {
+      "model": "ow:block/temple_rune_socket"
+    },
+    "facing=north,rune=jaguar": {
+      "model": "ow:block/temple_rune_socket_jaguar"
+    },
+    "facing=north,rune=serpent": {
+      "model": "ow:block/temple_rune_socket_serpent"
+    },
+    "facing=east,rune=empty": {
+      "model": "ow:block/temple_rune_socket",
+      "y": 90
+    },
+    "facing=east,rune=jaguar": {
+      "model": "ow:block/temple_rune_socket_jaguar",
+      "y": 90
+    },
+    "facing=east,rune=serpent": {
+      "model": "ow:block/temple_rune_socket_serpent",
+      "y": 90
+    },
+    "facing=south,rune=empty": {
+      "model": "ow:block/temple_rune_socket",
+      "y": 180
+    },
+    "facing=south,rune=jaguar": {
+      "model": "ow:block/temple_rune_socket_jaguar",
+      "y": 180
+    },
+    "facing=south,rune=serpent": {
+      "model": "ow:block/temple_rune_socket_serpent",
+      "y": 180
+    },
+    "facing=west,rune=empty": {
+      "model": "ow:block/temple_rune_socket",
+      "y": 270
+    },
+    "facing=west,rune=jaguar": {
+      "model": "ow:block/temple_rune_socket_jaguar",
+      "y": 270
+    },
+    "facing=west,rune=serpent": {
+      "model": "ow:block/temple_rune_socket_serpent",
+      "y": 270
+    }
+  }
+}
